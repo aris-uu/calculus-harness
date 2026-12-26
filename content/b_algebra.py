@@ -467,167 +467,778 @@ q(r"Ali $#d#$ tahun lebih tua dari Budi. Jumlah umur mereka $#2*b+d#$ tahun. Ber
 
 # ---------- pangkat ----------
 node("b_exp_prod", "Mengalikan pangkat", "Product of powers", "a_pow b_var", 2.6)
-q(r"Sederhanakan $x^{#a#} \cdot x^{#b#}$", "x**(a+b)", {"x**(a*b)": "b_exp_pow"}, a="3..6", b="2..5")
-q(r"Sederhanakan $#c#x^{#a#} \cdot #d#x$", "c*d*x**(a+1)", {"c*d*x**a": "", "(c+d)*x**(a+1)": ""}, a="2..5", c="2..5", d="3..6")
+lesson("Pangkat menghitung banyaknya faktor. $x^3$ berisi tiga faktor $x$ dan $x^2$ berisi dua, jadi hasil kalinya berisi lima faktor.",
+       r"x^a\cdot x^b=x^{a+b}", ex=1,
+       trap="$x$ tanpa pangkat berarti $x^1$. Ia tetap menyumbang satu faktor.")
+q(r"Sederhanakan $x^{#a#} \cdot x^{#b#}$", "x**(a+b)",
+  {"x**(a*b)": ("b_exp_pow", "Pangkatnya kamu kalikan. Ada $#a#$ faktor $x$, lalu $#b#$ faktor lagi. Berapa semuanya?")},
+  steps=[S("Hitung faktornya", l="#a#+#b# =", a="a+b", skill="a_pow", ask="Ada berapa faktor $x$ di setiap pangkat, dan berapa semuanya?", why="Semua faktor $x$ berderet dalam satu perkalian."),
+         S("Tulis satu pangkat", r"x^{#a#}\cdot x^{#b#}=x^{#a+b#}", a="x**(a+b)", ask="Bagaimana menulis semua faktor itu sebagai satu pangkat?", why="Bilangan pokoknya tetap $x$. Yang bertambah hanya banyaknya faktor.")],
+  a="3..6", b="2..5")
+q(r"Sederhanakan $#c#x^{#a#} \cdot #d#x$", "c*d*x**(a+1)",
+  {"c*d*x**a": ("", "Koefisiennya sudah benar. $x$ yang kedua juga satu faktor. Berapa pangkatnya?"),
+   "(c+d)*x**(a+1)": ("", "Pangkatnya sudah benar. Angka di depan kamu jumlahkan. Operasi apa yang ada di antara keduanya?")},
+  steps=[S("Kalikan angkanya", l=r"#c#\cdot#d# =", a="c*d", skill="a_mulfact", ask="Berapa hasil kali koefisiennya?", why="Urutan perkalian boleh ditukar, jadi angka dikumpulkan dengan angka."),
+         S("Gabungkan pangkatnya", l=r"x^{#a#}\cdot x =", a="x**(a+1)", ask="Ada berapa faktor $x$ semuanya?", why="$x$ sendirian berarti $x^1$, jadi pangkatnya bertambah satu."),
+         S("Tulis bersama", l=r"#c#x^{#a#}\cdot#d#x =", a="c*d*x**(a+1)", skill="b_var", ask="Bagaimana menulis angka dan pangkatnya bersama?", why="Koefisien ditulis di depan tanpa tanda kali.")],
+  a="2..5", c="2..5", d="3..6")
 
 node("b_exp_quot", "Membagi pangkat", "Quotient of powers", "b_exp_prod a_fr_simp", 2.7)
-q(r"Sederhanakan $\dfrac{x^{#a#}}{x^{#b#}}$", "x**(a-b)", {"x**Rational(a,b)": ""}, a=[6, 8, 9, 10, 12], b="2..4")
+lesson("Setiap faktor $x$ di penyebut menghapus satu faktor $x$ di pembilang. Yang tersisa adalah selisih banyaknya faktor.",
+       r"\frac{x^a}{x^b}=x^{a-b}\quad(x\ne0)",
+       trap="Pangkatnya dikurangkan, bukan dibagi.")
+q(r"Sederhanakan $\dfrac{x^{#a#}}{x^{#b#}}$", "x**(a-b)",
+  {"x**Rational(a,b)": ("", "Pangkatnya kamu bagi. Dari $#a#$ faktor di atas, berapa yang habis karena $#b#$ faktor di bawah?"),
+   "x**(a+b)": ("b_exp_prod", "Pangkatnya kamu jumlahkan. Itu untuk perkalian. Di sini faktornya saling menghapus.")},
+  steps=[S("Pisahkan yang sama", r"\frac{x^{#b#}\cdot x^{#a-b#}}{x^{#b#}}", skill="b_exp_prod", ask="Faktor sebanyak berapa yang ada di atas dan di bawah?", why="$#a#$ faktor di pembilang bisa dibagi menjadi $#b#$ faktor dan $#a-b#$ faktor."),
+         S("Hapus faktor bersama", l=r"\frac{x^{#a#}}{x^{#b#}} =", a="x**(a-b)", skill="a_fr_simp", ask="Berapa faktor $x$ yang tersisa di atas?", why="$x^{#b#}$ dibagi $x^{#b#}$ adalah $1$.")],
+  a=[6, 8, 9, 10, 12], b="2..4")
 
 node("b_exp_pow", "Pangkat dari pangkat", "Power of a power", "b_exp_prod", 2.7, "b_exp_prod")
-q(r"Sederhanakan $(x^{#a#})^{#b#}$", "x**(a*b)", {"x**(a+b)": "b_exp_prod", "x**(a**b)": ""}, a="2..7", b="2..5", where="a+b!=a*b")
+lesson("$(x^3)^2$ berarti $x^3$ ditulis dua kali sebagai faktor. Setiap kali membawa tiga faktor $x$, jadi semuanya enam.",
+       r"(x^a)^b=x^{ab}",
+       trap=r"Bedakan dengan $x^3\cdot x^2$, yang berisi $3+2$ faktor.")
+q(r"Sederhanakan $(x^{#a#})^{#b#}$", "x**(a*b)",
+  {"x**(a+b)": ("b_exp_prod", r"Pangkatnya kamu jumlahkan. Itu untuk $x^{#a#}\cdot x^{#b#}$. Di sini $x^{#a#}$ muncul berapa kali?"),
+   "x**(a**b)": ("", "Kamu memangkatkan pangkatnya. Tulis $x^{#a#}$ sebanyak $#b#$ kali, lalu hitung faktornya.")},
+  steps=[S("Tulis sebagai perkalian", r"(x^{#a#})^{#b#}=\underbrace{x^{#a#}\cdots x^{#a#}}_{#b#\text{ kali}}", skill="a_pow", ask="Apa yang dikalikan berulang, dan berapa kali?", why="Bilangan pokok dari pangkat luar adalah seluruh $x^{#a#}$."),
+         S("Hitung faktornya", l=r"#b#\cdot#a# =", a="a*b", skill="a_mulfact", ask="Berapa faktor $x$ semuanya?", why="Setiap kelompok berisi $#a#$ faktor."),
+         S("Tulis satu pangkat", l="(x^{#a#})^{#b#} =", a="x**(a*b)", ask="Bagaimana menulisnya sebagai satu pangkat?", why="Bilangan pokoknya tetap $x$.")],
+  a="2..7", b="2..5", where="a+b!=a*b")
 
 node("b_exp_dist", "Pangkat dari hasil kali dan hasil bagi", "Power of a product or quotient", "b_exp_pow b_coef_pow a_pow_frac", 2.9)
-q(r"Sederhanakan $(#c#x^{#a#})^{#b#}$", "c**b*x**(a*b)", {"c*x**(a*b)": "b_coef_pow", "c*b*x**(a*b)": "a_pow", "c**b*x**(a+b)": "b_exp_pow"}, c="2..4", a="3..5", b="2..3")
+lesson("Pangkat di luar kurung mengenai setiap faktor di dalamnya, termasuk angkanya. Itu karena seluruh isi kurung ditulis berulang.",
+       r"(ab)^n=a^nb^n,\qquad\left(\frac ab\right)^n=\frac{a^n}{b^n}",
+       trap="Ini hanya untuk perkalian dan pembagian. $(a+b)^2$ bukan $a^2+b^2$.")
+q(r"Sederhanakan $(#c#x^{#a#})^{#b#}$", "c**b*x**(a*b)",
+  {"c*x**(a*b)": ("b_coef_pow", "Pangkat $x$ sudah benar. Angka $#c#$ juga di dalam kurung. Berapa kali ia muncul?"),
+   "c*b*x**(a*b)": ("a_pow", r"Pangkat $x$ sudah benar. $#c#^{#b#}$ kamu hitung sebagai $#c#\times#b#$."),
+   "c**b*x**(a+b)": ("b_exp_pow", "Angkanya sudah benar. $x^{#a#}$ muncul $#b#$ kali. Berapa faktor $x$ semuanya?")},
+  steps=[S("Pangkatkan setiap faktor", "#c#^{#b#}\\cdot(x^{#a#})^{#b#}", ask="Faktor apa saja yang ada di dalam kurung?", why="Isi kurung ditulis $#b#$ kali, jadi $#c#$ dan $x^{#a#}$ masing-masing muncul $#b#$ kali."),
+         S("Hitung angkanya", l="#c#^{#b#} =", a="c**b", skill="a_pow", ask="Berapa $#c#$ pangkat $#b#$?", why="Pangkat berarti perkalian berulang."),
+         S("Hitung pangkat x", l="(x^{#a#})^{#b#} =", a="x**(a*b)", skill="b_exp_pow", ask="Berapa faktor $x$ semuanya?", why="$#b#$ kelompok yang masing-masing berisi $#a#$ faktor."),
+         S("Tulis bersama", l="(#c#x^{#a#})^{#b#} =", a="c**b*x**(a*b)", ask="Seperti apa hasil akhirnya?", why="Angka kembali menjadi koefisien.")],
+  c="2..4", a="3..5", b="2..3")
 
 node("b_exp_zero", "Pangkat nol", "Zero exponent", "b_exp_quot", 2.8)
-q(r"Hitung $#a#^0$", "1", {"0": "", "a": ""}, a="3..25")
-q(r"Hitung $#a#x^0$ untuk $x \neq 0$.", "a", {"1": "b_coef_pow", "0": ""}, a="2..25")
+lesson("Setiap kali pangkat turun satu, nilainya dibagi bilangan pokoknya: $8$, $4$, $2$. Satu langkah lagi memberi $1$.",
+       r"2^3=8,\ 2^2=4,\ 2^1=2,\ 2^0=1\qquad a^0=1\ (a\ne0)", ex=2,
+       trap="Pangkat nol tidak membuat hasilnya nol.")
+q(r"Hitung $#a#^0$", "1",
+  {"0": ("", r"Coba bagi: $#a#^1\div#a#^1$ bernilai berapa? Menurut aturan pembagian, itu juga $#a#^{1-1}$."),
+   "a": ("", "Itu $#a#^1$. Turunkan pangkatnya satu lagi. Apa yang terjadi pada nilainya?")},
+  steps=[S("Tulis sebagai pembagian", r"#a#^0=#a#^{1-1}=\frac{#a#^1}{#a#^1}", skill="b_exp_quot", ask="Pembagian pangkat mana yang selisihnya nol?", why="Aturan pembagian pangkat harus tetap berlaku saat kedua pangkatnya sama."),
+         S("Hitung", l="#a#^0 =", a="1", skill="a_fr_simp", ask="Berapa bilangan yang dibagi dirinya sendiri?", why="Ini berlaku untuk semua bilangan pokok selain nol.")],
+  a="3..25")
+q(r"Hitung $#a#x^0$ untuk $x \neq 0$.", "a",
+  {"1": ("b_coef_pow", "$x^0$ memang $1$. Pangkat nol itu hanya milik $x$. Bagaimana dengan $#a#$?"),
+   "0": ("", "$x^0$ bukan nol. Berapa nilainya?")},
+  steps=[S("Hitung pangkatnya", l="x^0 =", a="1", ask="Bagian mana yang berpangkat nol?", why="Tanpa kurung, pangkat hanya mengenai $x$."),
+         S("Kalikan koefisiennya", l="#a#x^0 =", a="a", skill="b_coef_pow", ask="Berapa setelah dikali $#a#$?", why="Mengalikan dengan $1$ tidak mengubah koefisiennya.")],
+  a="2..25")
 
 node("b_exp_neg", "Pangkat negatif", "Negative exponents", "b_exp_zero a_neg_sub", 3.0)
-q(r"Hitung $#a#^{-#n#}$", "Rational(1,a**n)", {"-a**n": "", "-Rational(1,a**n)": ""}, a="2..10", n="1..3", where="a**n<=125")
-q(r"Hitung $\left(\dfrac{#a#}{#b#}\right)^{-2}$", "Rational(b**2,a**2)", {"Rational(a**2,b**2)": "", "-Rational(a**2,b**2)": ""}, a="1..5", b="2..9", where="gcd(a,b)==1 and a<b")
+lesson("Teruskan polanya: $2^1=2$, $2^0=1$, lalu dibagi $2$ lagi menjadi $2^{-1}=\\frac12$. Pangkat negatif berarti membagi sebanyak itu, jadi hasilnya kebalikan dari pangkat positifnya.",
+       r"a^{-n}=\frac{1}{a^n}\quad(a\ne0)",
+       trap="Tanda minus di pangkat tidak membuat bilangannya negatif.")
+q(r"Hitung $#a#^{-#n#}$", "Rational(1,a**n)",
+  {"-a**n": ("", "Tanda minusnya ada di pangkat. Ia menyuruh membagi, bukan membuat hasilnya negatif."),
+   "-Rational(1,a**n)": ("", "Kebalikannya sudah benar. Dari mana tanda minus di depannya? Membagi $1$ dengan bilangan positif memberi hasil positif.")},
+  steps=[S("Balik menjadi pecahan", r"#a#^{-#n#}=\frac{1}{#a#^{#n#}}", ask="Apa arti tanda minus pada pangkat?", why="$#a#^{#n#}$ dikali $#a#^{-#n#}$ harus $#a#^0=1$, jadi keduanya saling berkebalikan."),
+         S("Hitung pangkatnya", l="#a#^{-#n#} =", a="Rational(1,a**n)", skill="a_pow", ask="Berapa nilai penyebutnya?", why="Penyebutnya pangkat biasa.")],
+  a="2..10", n="1..3", where="a**n<=125")
+q(r"Hitung $\left(\dfrac{#a#}{#b#}\right)^{-2}$", "Rational(b**2,a**2)",
+  {"Rational(a**2,b**2)": ("", "Kuadratnya sudah benar, tetapi tanda minus pada pangkat belum dipakai."),
+   "-Rational(a**2,b**2)": ("", "Tanda minus pada pangkat tidak menjadi tanda hasilnya. Ia membalik pecahannya."),
+   "Rational(b,a)": ("a_pow_frac", "Pecahannya sudah dibalik. Pangkat duanya belum dihitung.")},
+  steps=[S("Balik pecahannya", r"\left(\frac{#a#}{#b#}\right)^{-2}=\left(\frac{#b#}{#a#}\right)^{2}", skill="a_fr_div", ask="Apa kebalikan dari pecahan ini?", why=r"$1$ dibagi $\frac{#a#}{#b#}$ sama dengan $\frac{#b#}{#a#}$."),
+         S("Kuadratkan", r"\frac{#b#^2}{#a#^2}=#Rational(b*b,a*a)#", a="Rational(b**2,a**2)", skill="a_pow_frac", ask="Berapa kuadrat pecahan yang sudah dibalik?", why="Pembilang dan penyebut sama-sama dikuadratkan.")],
+  a="1..5", b="2..9", where="gcd(a,b)==1 and a<b")
 
 node("b_exp_negx", "Menulis pecahan aljabar dengan pangkat negatif", "Rewriting with negative exponents", "b_exp_neg b_exp_dist", 3.2)
-mc(r"$\dfrac{#a#}{x^{#n#}}$ sama dengan", "$#a#x^{-#n#}$", ["$#a#x^{1/#n#}$", r"$\dfrac{1}{#a#}x^{-#n#}$", "$-#a#x^{#n#}$"], a="2..7", n="2..5")
-mc(r"$#a#x^{-#n#}$ sama dengan", r"$\dfrac{#a#}{x^{#n#}}$", [(r"$\dfrac{1}{#a#x^{#n#}}$", "b_coef_pow"), "$-#a#x^{#n#}$", r"$\dfrac{x^{#n#}}{#a#}$"], a="2..7", n="2..5")
-mc(r"$\dfrac{1}{#a#x^{#n#}}$ sama dengan", r"$\dfrac{1}{#a#}x^{-#n#}$", [("$#a#x^{-#n#}$", "b_coef_pow"), "$-#a#x^{#n#}$", "$(#a#x)^{-#n#}$"], a="2..7", n="2..5")
+lesson("Pangkat berganti tanda saat pindah melewati garis pecahan. Yang pindah hanya faktor yang punya pangkat itu. Koefisiennya tinggal di tempat.",
+       r"\frac{3}{x^2}=3x^{-2},\qquad\frac{1}{3x^2}=\frac13x^{-2}", ex=1,
+       trap="Pada $3x^{-2}$, angka $3$ tidak ikut turun, karena pangkatnya hanya milik $x$.")
+mc(r"$\dfrac{#a#}{x^{#n#}}$ sama dengan", "$#a#x^{-#n#}$",
+   [("$#a#x^{1/#n#}$", "b_exp_fr", "Pangkat pecahan berarti akar. Untuk menaikkan faktor dari penyebut, apa yang berubah pada pangkatnya?"),
+    (r"$\dfrac{1}{#a#}x^{-#n#}$", "", "Pangkatnya sudah benar. Angka $#a#$ sudah di pembilang sejak awal. Apakah ia perlu pindah?"),
+    ("$-#a#x^{#n#}$", "b_exp_neg", "Tanda minusnya milik pangkat, bukan koefisien. Coba $x=1$. Bentuk awal bernilai $#a#$.")],
+   steps=[S("Pisahkan koefisiennya", r"\frac{#a#}{x^{#n#}}=#a#\cdot\frac{1}{x^{#n#}}", skill="a_fr_mul", ask="Bagian mana yang ada di pembilang, dan mana di penyebut?", why="Hanya $x^{#n#}$ yang perlu dipindah."),
+          S("Naikkan pangkatnya", r"#a#\cdot x^{-#n#}=#a#x^{-#n#}", skill="b_exp_neg", ask=r"Bagaimana menulis $\frac{1}{x^{#n#}}$ tanpa pecahan?", why="Membagi dengan $x^{#n#}$ sama dengan mengalikan dengan $x^{-#n#}$.")],
+   a="2..7", n="2..5")
+mc(r"$#a#x^{-#n#}$ sama dengan", r"$\dfrac{#a#}{x^{#n#}}$",
+   [(r"$\dfrac{1}{#a#x^{#n#}}$", "b_coef_pow", "$x$ memang turun ke penyebut. Pangkat $-#n#$ hanya menempel pada $x$. Bagaimana dengan $#a#$?"),
+    ("$-#a#x^{#n#}$", "b_exp_neg", "Pangkat negatif tidak membuat hasilnya negatif. Coba $x=1$."),
+    (r"$\dfrac{x^{#n#}}{#a#}$", "", "Posisinya tertukar: yang turun adalah $x^{#n#}$, sedangkan $#a#$ tetap di atas.")],
+   steps=[S("Lihat milik siapa pangkatnya", "#a#x^{-#n#}=#a#\\cdot(x^{-#n#})", skill="b_coef_pow", ask="Apa yang langsung ditempeli pangkat negatifnya?", why="Tanpa kurung, angka $#a#$ tidak ikut dipangkatkan."),
+          S("Tulis sebagai pecahan", r"#a#\cdot\frac{1}{x^{#n#}}=\frac{#a#}{x^{#n#}}", skill="b_exp_neg", ask="Bagaimana menulis $x^{-#n#}$ sebagai pecahan?", why="$#a#$ mengalikan pembilangnya, yaitu $1$.")],
+   a="2..7", n="2..5")
+mc(r"$\dfrac{1}{#a#x^{#n#}}$ sama dengan", r"$\dfrac{1}{#a#}x^{-#n#}$",
+   [("$#a#x^{-#n#}$", "b_coef_pow", r"Coba $x=1$. Bentuk awal bernilai $\frac{1}{#a#}$, pilihan ini $#a#$."),
+    ("$-#a#x^{#n#}$", "b_exp_neg", r"Coba $x=1$. Bentuk awal bernilai $\frac{1}{#a#}$, yang positif."),
+    ("$(#a#x)^{-#n#}$", "b_exp_dist", "Dengan kurung ini, $#a#$ ikut dipangkatkan $#n#$. Di soal, apakah $#a#$ punya pangkat?")],
+   steps=[S("Pisahkan koefisiennya", r"\frac{1}{#a#x^{#n#}}=\frac{1}{#a#}\cdot\frac{1}{x^{#n#}}", skill="a_fr_mul", ask="Bagaimana memecahnya menjadi dua pecahan yang dikalikan?", why="$#a#$ dan $x^{#n#}$ keduanya faktor di penyebut."),
+          S("Naikkan pangkatnya", r"\frac{1}{#a#}x^{-#n#}", skill="b_exp_neg", ask="Faktor mana yang punya pangkat untuk dinaikkan?", why="$#a#$ tetap di penyebut karena pangkat $#n#$ bukan miliknya.")],
+   a="2..7", n="2..5")
 
 node("b_exp_fr", "Pangkat pecahan dan bentuk akar", "Fractional exponents and radicals", "b_exp_pow a_cbrt a_fr_mean", 3.3)
-mc(r"$\sqrt[#n#]{x^{#m#}}$ sama dengan", "$x^{#m#/#n#}$", ["$x^{#n#/#m#}$", "$x^{#m+n#}$", "$x^{#m*n#}$"], m="2..8", n=[3, 4, 5], where="gcd(m,n)==1")
-mc(r"$#s:r[0]#$ sama dengan", "$#v#^{1/#r[1]#}$", ["$#v#^{#r[1]#}$", "$#v#^{-#r[1]#}$", r"$\dfrac{#v#}{#r[1]#}$"], r=[("\\sqrt{x}", 2, "x"), ("\\sqrt[3]{x}", 3, "x"), ("\\sqrt[4]{x}", 4, "x"), ("\\sqrt{t}", 2, "t"), ("\\sqrt[3]{t}", 3, "t"), ("\\sqrt{u}", 2, "u"), ("\\sqrt[3]{u}", 3, "u"), ("\\sqrt[5]{u}", 5, "u")], v=[SYM["x"], SYM["t"], SYM["u"]], where="str(v)==r[2]")
+lesson(r"Kuadratkan $x^{1/2}$ dan kamu dapat $x^1$. Jadi $x^{1/2}$ adalah bilangan yang kuadratnya $x$, yaitu $\sqrt x$. Penyebut pangkat menjadi jenis akar, pembilangnya tetap pangkat.",
+       r"x^{m/n}=\sqrt[n]{x^m}\quad(x>0)",
+       trap="Akar biasa adalah akar pangkat dua, jadi penyebutnya $2$ meski tidak tertulis.")
+mc(r"$\sqrt[#n#]{x^{#m#}}$ sama dengan", "$x^{#m#/#n#}$",
+   [("$x^{#n#/#m#}$", "", "Pecahannya terbalik. Kalau akar pangkat $#n#$ dipangkatkan $#n#$, hasilnya harus $x^{#m#}$."),
+    ("$x^{#m+n#}$", "b_exp_prod", "Pangkatnya kamu jumlahkan. Akar pangkat $#n#$ sama dengan pangkat berapa?"),
+    ("$x^{#m*n#}$", "", "Itu hasil memangkatkan dengan $#n#$. Akar adalah kebalikannya.")],
+   steps=[S("Tulis akarnya sebagai pangkat", r"\sqrt[#n#]{x^{#m#}}=(x^{#m#})^{1/#n#}", ask="Pangkat berapa yang membatalkan pangkat $#n#$?", why=r"$(\ldots)^{1/#n#}$ yang dipangkatkan $#n#$ kembali ke isinya, sama seperti akar pangkat $#n#$."),
+          S("Kalikan pangkatnya", r"x^{#m#\cdot\frac{1}{#n#}}=x^{#m#/#n#}", skill="b_exp_pow", ask="Bagaimana menggabungkan pangkat dari pangkat?", why="Aturan pangkat dari pangkat tetap berlaku untuk pecahan.")],
+   m="2..8", n=[3, 4, 5], where="gcd(m,n)==1")
+mc(r"$#s:r[0]#$ sama dengan", "$#v#^{1/#r[1]#}$",
+   [("$#v#^{#r[1]#}$", "", "Itu kebalikannya. Kalau hasil akar dipangkatkan $#r[1]#$, kamu harus kembali ke $#v#$."),
+    ("$#v#^{-#r[1]#}$", "b_exp_neg", "Pangkat negatif berarti dibagi. Akar tidak membagi $1$ dengan apa pun."),
+    (r"$\dfrac{#v#}{#r[1]#}$", "a_sqrt", r"Akar bukan pembagian dengan $#r[1]#$. Bilangan apa yang dipangkatkan $#r[1]#$ menjadi $#v#$?")],
+   msg=r"$(#v#^{1/#r[1]#})^{#r[1]#}=#v#^{1}=#v#$, dan itulah arti $#s:r[0]#$.",
+   r=[("\\sqrt{x}", 2, "x"), ("\\sqrt[3]{x}", 3, "x"), ("\\sqrt[4]{x}", 4, "x"), ("\\sqrt{t}", 2, "t"), ("\\sqrt[3]{t}", 3, "t"), ("\\sqrt{u}", 2, "u"), ("\\sqrt[3]{u}", 3, "u"), ("\\sqrt[5]{u}", 5, "u")], v=[SYM["x"], SYM["t"], SYM["u"]], where="str(v)==r[2]")
 
 node("b_exp_fr_eval", "Menghitung pangkat pecahan", "Evaluating fractional powers", "b_exp_fr b_exp_neg", 3.5)
-q(r"Hitung $#b**n#^{#m#/#n#}$", "b**m", {"Rational(b**n*m,n)": "", "b**n*m": ""}, b="2..5", m="2..5", n=[2, 3, 4], where="gcd(m,n)==1 and b**m<=125 and b**n<=125")
-q(r"Hitung $#b**k#^{-1/#k#}$", "Rational(1,b)", {"-b": "b_exp_neg", "-Rational(b**k,k)": "b_exp_fr"}, b="2..12", k=[2, 3], where="b**k<=144")
+lesson("Kerjakan akarnya dulu supaya bilangannya mengecil, baru pangkatnya. Kalau ada tanda minus, ambil kebalikannya di akhir.",
+       r"8^{2/3}=(\sqrt[3]{8})^2=2^2=4,\qquad8^{-2/3}=\frac14",
+       trap=r"$8^{2/3}$ tidak dihitung sebagai $8\times\frac23$.")
+q(r"Hitung $#b**n#^{#m#/#n#}$", "b**m",
+  {"Rational(b**n*m,n)": ("", r"Kamu mengalikan $#b**n#$ dengan $\frac{#m#}{#n#}$. Penyebut $#n#$ pada pangkat berarti akar."),
+   "b**n*m": ("", r"Coba akarnya dulu. Bilangan apa yang dipangkatkan $#n#$ menjadi $#b**n#$?"),
+   "b": ("", "Akarnya sudah benar. Pembilang pangkatnya, $#m#$, belum dipakai.")},
+  steps=[S("Tarik akarnya", l="#b**n#^{1/#n#} =", a="b", skill="b_exp_fr", ask="Bilangan apa yang dipangkatkan $#n#$ menjadi $#b**n#$?", why="Penyebut pangkat menentukan jenis akarnya."),
+         S("Pangkatkan", l="#b**n#^{#m#/#n#} =", a="b**m", skill="a_pow", ask="Berapa hasil tadi dipangkatkan $#m#$?", why="Urutan boleh dibalik, tetapi memangkatkan $#b**n#$ dulu memberi bilangan besar.")],
+  b="2..5", m="2..5", n=[2, 3, 4], where="gcd(m,n)==1 and b**m<=125 and b**n<=125")
+q(r"Hitung $#b**k#^{-1/#k#}$", "Rational(1,b)",
+  {"-b": ("b_exp_neg", "Akarnya sudah benar. Tanda minus pada pangkat berarti kebalikan, bukan lawan."),
+   "-Rational(b**k,k)": ("b_exp_fr", r"Kamu mengalikan dengan $-\frac{1}{#k#}$. Pangkat $\frac{1}{#k#}$ berarti akar, dan tanda minusnya berarti kebalikan."),
+   "b": ("b_exp_neg", "Akarnya sudah benar. Tanda minus pada pangkat belum dipakai.")},
+  steps=[S("Tarik akarnya", l="#b**k#^{1/#k#} =", a="b", skill="b_exp_fr", ask="Berapa nilainya kalau tanda minusnya diabaikan dulu?", why="$#b#^{#k#}=#b**k#$."),
+         S("Ambil kebalikannya", l="#b**k#^{-1/#k#} =", a="Rational(1,b)", skill="b_exp_neg", ask="Apa pengaruh tanda minus pada pangkat?", why="Pangkat negatif berarti $1$ dibagi pangkat positifnya.")],
+  b="2..12", k=[2, 3], where="b**k<=144")
 
 node("b_exp_fr_ops", "Sifat pangkat dengan pangkat pecahan", "Exponent laws with fractions", "b_exp_fr b_exp_quot a_fr_addint a_fr_neg", 3.6)
-q(r"Tulis sebagai satu pangkat: $x^{#r[0]#/#r[1]#} \cdot #x**n#$. Isi pangkatnya: $x^{\ldots}$", "Rational(r[0],r[1])+n", {"Rational(r[0],r[1])*n": "b_exp_prod", "Rational(r[0]+n,r[1])": "a_fr_addint"}, r=[(1, 2), (3, 2), (1, 3), (2, 3), (4, 3), (1, 4), (3, 4), (2, 5)], n="1..3")
-q(r"Tulis sebagai satu pangkat: $\dfrac{x^{#n#}}{\sqrt{x}}$. Isi pangkatnya: $x^{\ldots}$", "n-Rational(1,2)", {"2*n": "b_exp_quot", "n+Rational(1,2)": "b_exp_quot"}, n="2..9")
-q(r"Berapa $\dfrac{#a#}{#b#} - 1$? (Dipakai saat menurunkan $x^{#a#/#b#}$.)", "Rational(a,b)-1", {"Rational(a-1,b)": "a_fr_addint"}, a="1..5", b="2..7", where="gcd(a,b)==1 and a!=b")
+lesson("Aturan pangkat tidak berubah untuk pecahan: kali berarti tambah, bagi berarti kurang. Yang perlu hati-hati hanya hitungan pecahannya, jadi tulis bilangan bulatnya dengan penyebut yang sama.",
+       r"x^{1/2}\cdot x^2=x^{\frac12+\frac42}=x^{5/2}",
+       trap=r"$\frac12-1=-\frac12$. Yang dikurangkan $\frac22$, bukan pembilangnya saja dikurangi $1$.")
+q(r"Tulis sebagai satu pangkat: $x^{#r[0]#/#r[1]#} \cdot #x**n#$. Isi pangkatnya: $x^{\ldots}$", "Rational(r[0],r[1])+n",
+  {"Piecewise((Rational(r[0],r[1])*n, Ne(r[0]*n,r[0]+n)),(nan,True))": ("b_exp_prod", "Pangkatnya kamu kalikan. Untuk perkalian dengan bilangan pokok sama, apa yang dilakukan pada pangkat?"),
+   "Piecewise((Rational(r[0]+n,r[1]), Eq(r[0]*n,r[0]+n)),(nan,True))": ("a_fr_addint", r"Kedua pangkatnya dijumlahkan: $\frac{#r[0]#}{#r[1]#}+#n#$. Berapa $#n#$ kalau ditulis per $#r[1]#$?"),
+   "Piecewise((Rational(r[0]+n,r[1]), Ne(r[0]*n,r[0]+n)),(nan,True))": ("a_fr_addint", "Kamu menambahkan $#n#$ ke pembilang. Berapa $#n#$ kalau ditulis per $#r[1]#$?")},
+  steps=[S("Jumlahkan pangkatnya", r"\frac{#r[0]#}{#r[1]#}+#n#", skill="b_exp_prod", ask="Apa yang terjadi pada pangkat saat $x$ dikalikan?", why="Pangkat menghitung faktor, termasuk yang pecahan."),
+         S("Samakan penyebut", r"\frac{#r[0]#}{#r[1]#}+\frac{#n*r[1]#}{#r[1]#}=#Rational(r[0],r[1])+n#", a="Rational(r[0],r[1])+n", skill="a_fr_addint", ask="Bagaimana menulis $#n#$ dengan penyebut $#r[1]#$?", why=r"$#n#$ satuan berisi $#n*r[1]#$ potong berukuran $\frac{1}{#r[1]#}$.")],
+  r=[(1, 2), (3, 2), (1, 3), (2, 3), (4, 3), (1, 4), (3, 4), (2, 5)], n="1..3")
+q(r"Tulis sebagai satu pangkat: $\dfrac{x^{#n#}}{\sqrt{x}}$. Isi pangkatnya: $x^{\ldots}$", "n-Rational(1,2)",
+  {"2*n": ("b_exp_quot", r"Pangkatnya kamu bagi dengan $\frac12$. Pembagian $x$ mengurangkan pangkat."),
+   "n+Rational(1,2)": ("b_exp_quot", r"$\sqrt x=x^{1/2}$ sudah benar. Akarnya ada di penyebut. Pangkatnya ditambah atau dikurang?")},
+  steps=[S("Tulis akarnya sebagai pangkat", r"\frac{x^{#n#}}{x^{1/2}}", skill="b_exp_fr", ask=r"Pangkat berapa yang sama dengan $\sqrt x$?", why="Setelah semuanya berupa pangkat, aturan pembagian bisa dipakai."),
+         S("Kurangkan pangkatnya", r"#n#-\frac12=\frac{#2*n#}{2}-\frac12=#n-Rational(1,2)#", a="n-Rational(1,2)", skill="b_exp_quot", ask="Berapa selisih kedua pangkatnya?", why="Faktor di penyebut menghapus faktor di pembilang.")],
+  n="2..9")
+q(r"Berapa $\dfrac{#a#}{#b#} - 1$? (Dipakai saat menurunkan $x^{#a#/#b#}$.)", "Rational(a,b)-1",
+  {"Rational(a-1,b)": ("a_fr_addint", r"Kamu mengurangi pembilangnya saja dengan $1$. Itu sama dengan mengurangi $\frac{1}{#b#}$. Berapa $1$ kalau ditulis per $#b#$?"),
+   "Piecewise((1-Rational(a,b), Ne(2*a,b+1)),(nan,True))": ("a_neg_sub", r"Besarnya sudah benar, urutannya terbalik. Kamu mulai dari $\frac{#a#}{#b#}$.")},
+  steps=[S("Samakan penyebut", r"\frac{#a#}{#b#}-\frac{#b#}{#b#}", skill="a_fr_addint", ask="Bagaimana menulis $1$ dengan penyebut $#b#$?", why="Satu utuh terdiri dari $#b#$ potong."),
+         S("Kurangkan", r"\frac{#a#-#b#}{#b#}=#Rational(a-b,b)#", a="Rational(a-b,b)", skill="a_fr_neg", ask="Berapa selisih pembilangnya?", why="Ukuran potongannya sudah sama, jadi cukup menghitung banyaknya.")],
+  a="1..5", b="2..7", where="gcd(a,b)==1 and a!=b")
 
 node("b_exp_radx", "Akar di penyebut sebagai pangkat", "Radicals in denominators as powers", "b_exp_negx b_exp_fr", 3.6)
-mc(r"$\dfrac{1}{#s:r[0]#}$ sama dengan", "$#v#^{-1/#r[1]#}$", ["$#v#^{1/#r[1]#}$", "$#v#^{-#r[1]#}$", "$-#v#^{1/#r[1]#}$"], r=[("\\sqrt{x}", 2, "x"), ("\\sqrt[3]{x}", 3, "x"), ("\\sqrt[4]{x}", 4, "x"), ("\\sqrt{t}", 2, "t"), ("\\sqrt[3]{t}", 3, "t"), ("\\sqrt{u}", 2, "u"), ("\\sqrt[3]{u}", 3, "u"), ("\\sqrt[5]{u}", 5, "u")], v=[SYM["x"], SYM["t"], SYM["u"]], where="str(v)==r[2]")
-mc(r"$\dfrac{#a#}{\sqrt[#n#]{x^#m#}}$ sama dengan", "$#a#x^{-#m#/#n#}$", ["$#a#x^{-#n#/#m#}$", "$#a#x^{#m#/#n#}$", r"$\dfrac{1}{#a#}x^{-#m#/#n#}$"], a="2..12", m="2..4", n="3..5", where="m<n and gcd(m,n)==1")
+lesson("Kerjakan dua langkah berurutan. Akar menjadi pangkat pecahan, lalu naik dari penyebut membuat pangkatnya negatif.",
+       r"\frac{1}{\sqrt x}=\frac{1}{x^{1/2}}=x^{-1/2}", ex=2,
+       trap="Yang berganti tanda adalah pangkatnya. Pecahannya tidak dibalik.")
+mc(r"$\dfrac{1}{#s:r[0]#}$ sama dengan", "$#v#^{-1/#r[1]#}$",
+   [("$#v#^{1/#r[1]#}$", "b_exp_neg", "Itu akarnya sendiri. Akarnya ada di penyebut, jadi apa tanda pangkatnya?"),
+    ("$#v#^{-#r[1]#}$", "b_exp_fr", "Tanda minusnya sudah benar. Akar pangkat $#r[1]#$ sama dengan pangkat berapa?"),
+    ("$-#v#^{1/#r[1]#}$", "b_exp_neg", "Pangkatnya sudah pecahan. Tanda minus seharusnya di pangkat. Coba $#v#=1$. Bentuk awal bernilai $1$.")],
+   steps=[S("Ubah akarnya", r"\frac{1}{#s:r[0]#}=\frac{1}{#v#^{1/#r[1]#}}", skill="b_exp_fr", ask="Pangkat berapa yang sama dengan akar itu?", why="Jenis akarnya menjadi penyebut pangkat."),
+          S("Naikkan ke pembilang", "#v#^{-1/#r[1]#}", skill="b_exp_negx", ask="Apa yang berubah saat pangkat naik dari penyebut?", why="Hanya tandanya yang berganti.")],
+   r=[("\\sqrt{x}", 2, "x"), ("\\sqrt[3]{x}", 3, "x"), ("\\sqrt[4]{x}", 4, "x"), ("\\sqrt{t}", 2, "t"), ("\\sqrt[3]{t}", 3, "t"), ("\\sqrt{u}", 2, "u"), ("\\sqrt[3]{u}", 3, "u"), ("\\sqrt[5]{u}", 5, "u")], v=[SYM["x"], SYM["t"], SYM["u"]], where="str(v)==r[2]")
+mc(r"$\dfrac{#a#}{\sqrt[#n#]{x^#m#}}$ sama dengan", "$#a#x^{-#m#/#n#}$",
+   [("$#a#x^{-#n#/#m#}$", "b_exp_fr", "Tanda dan koefisiennya sudah benar. Pecahannya terbalik: jenis akar menjadi penyebut."),
+    ("$#a#x^{#m#/#n#}$", "b_exp_neg", "Pecahannya sudah benar. Akarnya ada di penyebut, jadi pangkatnya harus berganti tanda saat naik."),
+    (r"$\dfrac{1}{#a#}x^{-#m#/#n#}$", "b_exp_negx", "Pangkatnya sudah benar. Angka $#a#$ sudah di pembilang. Apakah ia ikut pindah?")],
+   steps=[S("Ubah akarnya", r"\frac{#a#}{x^{#m#/#n#}}", skill="b_exp_fr", ask="Bagaimana menulis akar itu sebagai pangkat pecahan?", why="$#m#$ tetap menjadi pembilang pangkat, dan jenis akar $#n#$ menjadi penyebutnya."),
+          S("Naikkan ke pembilang", "#a#x^{-#m#/#n#}", skill="b_exp_negx", ask="Faktor mana yang pindah, dan apa yang berubah?", why="Bentuk seperti ini siap diturunkan dengan aturan pangkat.")],
+   a="2..12", m="2..4", n="3..5", where="m<n and gcd(m,n)==1")
 
 # ---------- bentuk akar ----------
 node("b_rad_simp", "Menyederhanakan akar bilangan", "Simplifying radicals", "a_sqrt a_factors", 2.8)
-q(r"Sederhanakan $\sqrt{#a*a*b#}$ ke bentuk $m\sqrt{n}$.", "a*sqrt(b)", {"a**2*sqrt(b)": "", "b*sqrt(a)": ""}, form="surd", a="2..10", b=[2, 3, 5, 6, 7], where="a*a*b<=300")
+lesson("Akar boleh dipecah pada perkalian. Cari faktor kuadrat sempurna yang terbesar, lalu keluarkan akarnya.",
+       r"\sqrt{12}=\sqrt{4\cdot3}=\sqrt4\cdot\sqrt3=2\sqrt3",
+       trap="Yang keluar adalah akar dari faktor itu: dari $4$ yang keluar $2$.")
+q(r"Sederhanakan $\sqrt{#a*a*b#}$ ke bentuk $m\sqrt{n}$.", "a*sqrt(b)",
+  {"a**2*sqrt(b)": ("", r"Faktornya sudah tepat. Yang keluar dari akar adalah $\sqrt{#a*a#}$. Berapa itu?"),
+   "b*sqrt(a)": ("", r"Coba kuadratkan jawabanmu: $#b#^2\cdot#a#=#b*b*a#$. Seharusnya $#a*a*b#$.")},
+  form="surd",
+  steps=[S("Cari faktor kuadrat", r"#a*a*b#=#a*a#\cdot#b#", skill="a_factors", ask="Kuadrat sempurna terbesar mana yang membagi $#a*a*b#$?", why="Coba $4$, $9$, $16$, $25$, dan seterusnya. $#b#$ tidak punya faktor kuadrat lagi."),
+         S("Pecah akarnya", r"\sqrt{#a*a#}\cdot\sqrt{#b#}", ask="Bagaimana akar dari sebuah perkalian ditulis?", why=r"Kuadrat dari $\sqrt a\cdot\sqrt b$ adalah $ab$."),
+         S("Hitung akarnya", l=r"\sqrt{#a*a*b#} =", a="a*sqrt(b)", skill="a_sqrt", ask=r"Berapa $\sqrt{#a*a#}$?", why="Angka ditulis di depan akar, dan di antaranya ada tanda kali yang tersirat.")],
+  a="2..10", b=[2, 3, 5, 6, 7], where="a*a*b<=300")
 
 node("b_rad_mul", "Mengalikan dan membagi akar", "Multiplying and dividing radicals", "b_rad_simp a_fr_mul", 3.0)
-q(r"Hitung $#a#\sqrt{#b#} \cdot \sqrt{#b#}$", "a*b", {"a*b**2": "a_sqrt", "a*sqrt(b)": ""}, a="2..6", b=[2, 3, 5, 7])
-q(r"Hitung $\dfrac{\sqrt{#a*a*b#}}{\sqrt{#b#}}$", "a", {"a**2": "a_sqrt"}, a="2..7", b=[2, 3, 5])
+lesson("Akar dikali akar bisa digabung di bawah satu akar, begitu juga pembagian. Akar yang dikali dirinya sendiri kembali ke bilangannya.",
+       r"\sqrt a\cdot\sqrt b=\sqrt{ab},\qquad\sqrt a\cdot\sqrt a=a",
+       trap=r"$\sqrt3\cdot\sqrt3=3$. Hasilnya bukan $9$ dan bukan $\sqrt3$.")
+q(r"Hitung $#a#\sqrt{#b#} \cdot \sqrt{#b#}$", "a*b",
+  {"a*b**2": ("a_sqrt", r"$\sqrt{#b#}\cdot\sqrt{#b#}=\sqrt{#b*b#}$. Akarnya belum kamu hitung."),
+   "a*sqrt(b)": ("", r"Kedua akar masih kamu tulis sebagai satu $\sqrt{#b#}$. Berapa $\sqrt{#b#}$ dikali dirinya sendiri?")},
+  steps=[S("Kalikan akarnya", l=r"\sqrt{#b#}\cdot\sqrt{#b#} =", a="b", skill="a_sqrt", ask=r"Berapa $\sqrt{#b#}$ kalau dikuadratkan?", why=r"$\sqrt{#b#}$ adalah bilangan yang kuadratnya $#b#$."),
+         S("Kalikan angkanya", l=r"#a#\sqrt{#b#}\cdot\sqrt{#b#} =", a="a*b", skill="a_mulfact", ask="Berapa setelah dikali $#a#$?", why="Angka di depan akar hanya sebuah pengali.")],
+  a="2..6", b=[2, 3, 5, 7])
+q(r"Hitung $\dfrac{\sqrt{#a*a*b#}}{\sqrt{#b#}}$", "a",
+  {"a**2": ("a_sqrt", r"Pembagiannya sudah benar: $#a*a*b#\div#b#=#a*a#$. Hasilnya masih di bawah akar."),
+   "a*sqrt(b)": ("b_rad_simp", r"Itu pembilangnya. Masih perlu dibagi $\sqrt{#b#}$.")},
+  steps=[S("Gabungkan akarnya", r"\sqrt{\frac{#a*a*b#}{#b#}}=\sqrt{#a*a#}", ask="Bagaimana menulis pembagian ini di bawah satu akar?", why="Akar juga boleh dipecah atau digabung pada pembagian."),
+         S("Hitung akarnya", l=r"\sqrt{#a*a#} =", a="a", skill="a_sqrt", ask="Berapa akarnya?", why=r"Cek: $#a#\sqrt{#b#}=\sqrt{#a*a*b#}$.")],
+  a="2..7", b=[2, 3, 5])
 
 node("b_rad_add", "Menjumlah akar sejenis", "Adding radicals", "b_rad_simp b_like", 3.0)
-q(r"Sederhanakan $\sqrt{#a*a*c#} + #b#\sqrt{#c#}$", "(a+b)*sqrt(c)", {"b*sqrt(a*a*c+c)": "", "(a*a+b)*sqrt(c)": "b_rad_simp"}, form="surd", a="2..5", b="2..5", c=[2, 3, 5])
+lesson(r"Akar dengan isi yang sama digabung seperti suku sejenis: tiga $\sqrt2$ ditambah dua $\sqrt2$ adalah lima $\sqrt2$. Sederhanakan dulu setiap akar supaya isinya bisa dibandingkan.",
+       r"\sqrt8+3\sqrt2=2\sqrt2+3\sqrt2=5\sqrt2",
+       trap=r"Isi akar tidak dijumlahkan: $\sqrt2+\sqrt2$ bukan $\sqrt4$.")
+q(r"Sederhanakan $\sqrt{#a*a*c#} + #b#\sqrt{#c#}$", "(a+b)*sqrt(c)",
+  {"b*sqrt(a*a*c+c)": ("", r"Isi akarnya kamu jumlahkan. Coba $\sqrt9+\sqrt{16}$ dan $\sqrt{25}$. Apakah sama?"),
+   "(a*a+b)*sqrt(c)": ("b_rad_simp", r"Penjumlahannya sudah benar. Yang keluar dari $\sqrt{#a*a*c#}$ adalah $\sqrt{#a*a#}$, bukan $#a*a#$."),
+   "(1+b)*sqrt(c)": ("b_rad_simp", r"Kamu menghitung $\sqrt{#a*a*c#}$ sebagai satu $\sqrt{#c#}$. Sederhanakan dulu akar itu.")},
+  form="surd",
+  steps=[S("Sederhanakan akar pertama", l=r"\sqrt{#a*a*c#} =", a="a*sqrt(c)", skill="b_rad_simp", ask="Kuadrat sempurna mana yang bisa dikeluarkan?", why=r"$#a*a*c#=#a*a#\cdot#c#$. Sekarang isi kedua akar sama."),
+         S("Jumlahkan banyaknya", r"#a#\sqrt{#c#}+#b#\sqrt{#c#}=#a+b#\sqrt{#c#}", a="(a+b)*sqrt(c)", skill="b_like", ask=r"Ada berapa $\sqrt{#c#}$ semuanya?", why=r"$\sqrt{#c#}$ berperan seperti $x$ pada suku sejenis.")],
+  a="2..5", b="2..5", c=[2, 3, 5])
 
 node("b_rad_sum", "Akar tidak bisa dibagi ke penjumlahan", "Roots do not split over sums", "a_sqrt a_order", 2.7)
-q(r"Hitung $\sqrt{#a**2# + #b**2#}$", "sqrt(a**2+b**2)", {"a+b": "", "a**2+b**2": "a_sqrt"}, a=[3, 4, 5, 6, 7, 8, 9, 12, 15, 16, 24], b=[3, 4, 5, 6, 7, 8, 9, 12, 15, 16, 24], where="(a*a+b*b)**0.5%1==0")
-mc(r"Bentuk paling sederhana dari $\sqrt{x^2 + #a*a#}$ adalah", r"$\sqrt{x^2 + #a*a#}$ (sudah sederhana)", ["$x + #a#$", "$x + #a*a#$", "$|x| + #a#$"], a="2..12")
+lesson(r"Tanda akar bekerja seperti kurung, jadi jumlahkan dulu isinya. Bayangkan segitiga siku-siku: sisi miring $\sqrt{a^2+b^2}$ selalu lebih pendek daripada $a+b$.",
+       r"\sqrt{9+16}=\sqrt{25}=5,\qquad\sqrt9+\sqrt{16}=7",
+       trap="Akar boleh dipecah pada perkalian, tidak pada penjumlahan.")
+q(r"Hitung $\sqrt{#a**2# + #b**2#}$", "sqrt(a**2+b**2)",
+  {"a+b": ("", "Kamu mengakarkan setiap suku. Jumlahkan dulu yang ada di bawah akar."),
+   "a**2+b**2": ("a_sqrt", "Jumlahnya sudah benar. Akarnya belum dihitung.")},
+  steps=[S("Jumlahkan isinya", l="#a*a#+#b*b# =", a="a*a+b*b", skill="a_order", ask="Apa yang harus selesai sebelum akarnya dihitung?", why="Garis di atas akar mengelompokkan isinya, sama seperti kurung."),
+         S("Hitung akarnya", r"\sqrt{#a*a+b*b#}=#sqrt(a*a+b*b)#", a="sqrt(a**2+b**2)", skill="a_sqrt", ask="Bilangan positif apa yang kuadratnya sebesar itu?", why="Hasilnya lebih kecil dari $#a#+#b#=#a+b#$.")],
+  a=[3, 4, 5, 6, 7, 8, 9, 12, 15, 16, 24], b=[3, 4, 5, 6, 7, 8, 9, 12, 15, 16, 24], where="(a*a+b*b)**0.5%1==0")
+mc(r"Bentuk paling sederhana dari $\sqrt{x^2 + #a*a#}$ adalah", r"$\sqrt{x^2 + #a*a#}$ (sudah sederhana)",
+   [("$x + #a#$", "", r"Coba kuadratkan $x+#a#$. Selain $x^2$ dan $#a*a#$, suku apa yang muncul?"),
+    ("$x + #a*a#$", "", "Coba $x=0$. Bentuk awal bernilai $#a#$, pilihan ini $#a*a#$."),
+    ("$|x| + #a#$", "", r"Coba $x=#a#$. Bentuk awal bernilai $\sqrt{#2*a*a#}$, pilihan ini $#2*a#$. Apakah kuadratnya sama?")],
+   msg=r"Kuadrat dari $x+#a#$ adalah $x^2+#2*a#x+#a*a#$. Suku tengahnya membuat keduanya berbeda.",
+   a="2..12")
 
 node("b_rad_var", "Akar dari kuadrat variabel: √(x²) = |x|", "The root of a square is |x|", "a_abs b_exp_fr", 3.4)
-mc(r"Untuk semua bilangan real $x$, $\sqrt{#s:r[0]#^2}$ sama dengan", "$|#s:r[1]#|$", ["$#s:r[1]#$", r"$\pm #s:r[0]#$", "$#s:r[2]#$"], r=[("x", "x", "-x")] + [(f"(x - {a})", f"x - {a}", f"{a} - x") for a in range(1, 11)] + [(f"(x + {a})", f"x + {a}", f"-x - {a}") for a in range(1, 5)])
-q(r"Hitung $\sqrt{(#a# - #b#)^2}$", "b-a", {"a-b": ""}, a="2..5", b="8..13")
+lesson(r"Tanda akar selalu memberi hasil yang tidak negatif. Saat $x=-3$, $\sqrt{x^2}=\sqrt9=3$, bukan $-3$. Hasilnya jarak $x$ dari nol, yaitu $|x|$.",
+       r"\sqrt{x^2}=|x|", viz=dict(fns=["abs(x)", dict(e="x", dash=1, c=2)], x=(-4, 4), y=(-4, 4)),
+       trap=r"$\sqrt{x^2}=x$ hanya benar kalau $x\ge0$.")
+mc(r"Untuk semua bilangan real $x$, $\sqrt{#s:r[0]#^2}$ sama dengan", "$|#s:r[1]#|$",
+   [("$#s:r[1]#$", "", "Pilih $x$ yang membuat $#s:r[1]#$ negatif, misalnya $x=-20$. Bisakah akar menghasilkan bilangan negatif?"),
+    (r"$\pm #s:r[0]#$", "a_sqrt", "Tanda akar menyatakan satu bilangan, yaitu yang tidak negatif. Dua jawaban muncul saat menyelesaikan persamaan."),
+    ("$#s:r[2]#$", "", "Coba $x=20$. Apa tanda pilihan ini?")],
+   msg=r"Kuadrat menghapus tanda, dan akar mengembalikan besarnya saja. Besar tanpa tanda adalah nilai mutlak.",
+   r=[("x", "x", "-x")] + [(f"(x - {a})", f"x - {a}", f"{a} - x") for a in range(1, 11)] + [(f"(x + {a})", f"x + {a}", f"-x - {a}") for a in range(1, 5)])
+q(r"Hitung $\sqrt{(#a# - #b#)^2}$", "b-a",
+  {"a-b": ("", "Kamu menghapus akar dan kuadrat begitu saja. Hitung dari dalam: berapa $(#a-b#)^2$?"),
+   "(a-b)**2": ("a_sqrt", "Kuadratnya sudah benar. Akarnya belum dihitung.")},
+  steps=[S("Hitung isi kurung", l="#a#-#b# =", a="a-b", skill="a_neg_sub", ask="Berapa selisih di dalam kurung?", why="Isinya negatif, dan di sinilah tandanya penting."),
+         S("Kuadratkan", l="(#a-b#)^2 =", a="(a-b)**2", skill="a_pow_neg", ask="Berapa kuadratnya?", why="Tanda negatifnya hilang."),
+         S("Tarik akarnya", l=r"\sqrt{#(a-b)**2#} =", a="b-a", skill="a_sqrt", ask="Berapa akar yang tidak negatif?", why=r"Hasilnya $|#a-b#|=#b-a#$.")],
+  a="2..5", b="8..13")
 
 node("b_rat_den", "Merasionalkan penyebut", "Rationalising the denominator", "b_rad_mul a_fr_equiv", 3.2)
-q(r"Rasionalkan penyebut $\dfrac{#a#}{\sqrt{#b#}}$", "a*sqrt(b)/b", {"a*sqrt(b)": "", "Rational(a,b)": ""}, form="ratden", a="1..9", b=[2, 3, 5, 6, 7], where="gcd(a,b)==1")
+lesson(r"Kalikan pembilang dan penyebut dengan akar yang sama. Nilainya tetap karena itu sama dengan dikali $1$, dan akar di penyebut hilang karena $\sqrt b\cdot\sqrt b=b$.",
+       r"\frac{3}{\sqrt2}=\frac{3}{\sqrt2}\cdot\frac{\sqrt2}{\sqrt2}=\frac{3\sqrt2}{2}",
+       trap="Mengalikan penyebutnya saja mengubah nilai pecahan.")
+q(r"Rasionalkan penyebut $\dfrac{#a#}{\sqrt{#b#}}$", "a*sqrt(b)/b",
+  {"a*sqrt(b)": ("", r"Pembilangnya sudah benar. Penyebutnya sekarang $\sqrt{#b#}\cdot\sqrt{#b#}$. Berapa itu?"),
+   "Rational(a,b)": ("", r"Penyebutnya sudah benar. Pembilang juga harus dikali $\sqrt{#b#}$ supaya nilainya tetap.")},
+  form="ratden",
+  steps=[S("Kalikan dengan satu", r"\frac{#a#}{\sqrt{#b#}}\cdot\frac{\sqrt{#b#}}{\sqrt{#b#}}", skill="a_fr_equiv", ask="Akar apa yang harus dikalikan supaya penyebutnya menjadi bilangan bulat?", why=r"$\frac{\sqrt{#b#}}{\sqrt{#b#}}=1$, jadi nilai pecahannya tidak berubah."),
+         S("Hitung penyebutnya", l=r"\sqrt{#b#}\cdot\sqrt{#b#} =", a="b", skill="b_rad_mul", ask="Berapa penyebutnya sekarang?", why="Akar yang dikuadratkan kembali ke isinya."),
+         S("Tulis hasilnya", l=r"\frac{#a#}{\sqrt{#b#}} =", a="a*sqrt(b)/b", ask="Berapa pembilangnya sekarang?", why=r"$#a#$ dan $#b#$ tidak punya faktor bersama, jadi ini sudah paling sederhana.")],
+  a="1..9", b=[2, 3, 5, 6, 7], where="gcd(a,b)==1")
 
 node("b_conj", "Mengalikan dengan bentuk sekawan", "Using conjugates", "b_rat_den b_diffsq b_dist_sub", 3.8)
-q(r"Jabarkan $(\sqrt{x + #a#} - #b#)(\sqrt{x + #a#} + #b#)$", "x+a-b**2", {"x+a+b**2": "", "x+a-b": ""}, a="3..9", b="2..5", where="a!=b*b")
-q(r"Rasionalkan penyebut $\dfrac{1}{\sqrt{#a#} - #b#}$", "(sqrt(a)+b)/(a-b**2)", {"(sqrt(a)-b)/(a-b**2)": "", "(sqrt(a)+b)/(a+b**2)": "b_diffsq"}, form="ratden", a=[2, 3, 5, 6, 7, 10, 11, 13, 14, 15], b=[1, 2, 3], where="a>b*b")
+lesson(r"Bentuk sekawan dari $\sqrt a-b$ adalah $\sqrt a+b$. Saat keduanya dikalikan, suku tengahnya saling menghapus dan akarnya hilang. Karena itu ia dipakai untuk membersihkan akar dari penyebut, dan nanti dari limit.",
+       r"(\sqrt a-b)(\sqrt a+b)=a-b^2", ex=2,
+       trap=r"Mengalikan dengan $\sqrt a-b$ sendiri masih menyisakan suku $-2b\sqrt a$.")
+q(r"Jabarkan $(\sqrt{x + #a#} - #b#)(\sqrt{x + #a#} + #b#)$", "x+a-b**2",
+  {"x+a+b**2": ("", "Suku akarnya sudah habis. Apa tanda $-#b#$ kali $#b#$?"),
+   "x+a-b": ("", "Suku pertama sudah benar. Suku terakhirnya $-#b#$ kali $#b#$. Berapa itu?")},
+  steps=[S("Pakai selisih kuadrat", r"(\sqrt{x+#a#})^2-#b#^2", skill="b_diffsq", ask="Pola perkalian apa yang cocok dengan jumlah kali selisih?", why=r"Suku $+#b#\sqrt{x+#a#}$ dan $-#b#\sqrt{x+#a#}$ saling menghapus."),
+         S("Hitung kuadrat akarnya", l=r"(\sqrt{x+#a#})^2 =", a="x+a", skill="b_rad_mul", ask="Berapa akar yang dikuadratkan?", why="Kuadrat membatalkan akar, dan seluruh isinya keluar."),
+         S("Gabungkan", "x+#a#-#b*b#=#x+a-b*b#", a="x+a-b**2", skill="b_like", ask="Berapa sisa konstantanya?", why="$#a#$ dan $-#b*b#$ sejenis.")],
+  a="3..9", b="2..5", where="a!=b*b")
+q(r"Rasionalkan penyebut $\dfrac{1}{\sqrt{#a#} - #b#}$", "(sqrt(a)+b)/(a-b**2)",
+  {"(sqrt(a)-b)/(a-b**2)": ("", "Penyebutnya sudah benar. Pembilang dikali dengan bentuk sekawannya. Apa tandanya?"),
+   "(sqrt(a)+b)/(a+b**2)": ("b_diffsq", r"Pembilangnya sudah benar. Di penyebut, $-#b#$ dikali $+#b#$. Apa tandanya?")},
+  form="ratden",
+  steps=[S("Pilih bentuk sekawan", r"\frac{1}{\sqrt{#a#}-#b#}\cdot\frac{\sqrt{#a#}+#b#}{\sqrt{#a#}+#b#}", skill="b_rat_den", ask="Apa yang harus dikalikan supaya akarnya hilang dari penyebut?", why="Pembilang dan penyebut dikali hal yang sama, jadi nilainya tetap."),
+         S("Hitung penyebutnya", l=r"(\sqrt{#a#}-#b#)(\sqrt{#a#}+#b#) =", a="a-b*b", skill="b_diffsq", ask="Berapa penyebutnya sekarang?", why="$#a#-#b#^2$, tanpa suku akar."),
+         S("Tulis hasilnya", l=r"\frac{1}{\sqrt{#a#}-#b#} =", a="(sqrt(a)+b)/(a-b**2)", ask="Apa pembilangnya?", why="$1$ dikali bentuk sekawan adalah bentuk sekawan itu sendiri.")],
+  a=[2, 3, 5, 6, 7, 10, 11, 13, 14, 15], b=[1, 2, 3], where="a>b*b")
 
 # ---------- polinom ----------
 node("b_poly", "Derajat dan suku utama polinom", "Degree and leading term", "b_terms", 2.7)
-q(r"Berapa derajat polinom $#a#x^2 - #b#x^{#n#} + x$?", "n", {"2": "", "n+3": ""}, a="6..9", b="2..5", n="4..7")
-q(r"Berapa koefisien suku utama dari $#a#x^2 - #b#x^{#n#} + x$?", "-b", {"a": "", "b": ""}, a="6..9", b="2..5", n="4..7")
+lesson("Derajat adalah pangkat tertinggi dari $x$. Suku yang memuat pangkat itu disebut suku utama. Untuk $x$ yang sangat besar, suku inilah yang menentukan nilai polinomnya.",
+       r"5x^2-3x^4+1:\quad\text{derajat }4,\quad\text{suku utama }-3x^4",
+       trap="Suku utama belum tentu ditulis paling depan.")
+q(r"Berapa derajat polinom $#a#x^2 - #b#x^{#n#} + x$?", "n",
+  {"2": ("", "Itu pangkat suku yang ditulis pertama. Adakah pangkat yang lebih tinggi?"),
+   "n+3": ("", "Semua pangkatnya kamu jumlahkan. Yang dicari satu pangkat yang paling tinggi.")},
+  steps=[S("Baca semua pangkat", r"2,\quad #n#,\quad 1", skill="b_terms", ask="Berapa pangkat $x$ di setiap suku?", why="$x$ tanpa pangkat berarti $x^1$."),
+         S("Ambil yang tertinggi", a="n", ask="Mana yang paling besar?", why="Urutan penulisan suku tidak berpengaruh.")],
+  a="6..9", b="2..5", n="4..7")
+q(r"Berapa koefisien suku utama dari $#a#x^2 - #b#x^{#n#} + x$?", "-b",
+  {"a": ("", "Itu koefisien suku yang ditulis pertama. Suku mana yang pangkatnya tertinggi?"),
+   "b": ("b_terms", "Sukunya sudah benar. Tanda di depannya ikut menjadi bagian koefisien."),
+   "Piecewise((n, And(Ne(n,a),Ne(n,b))),(nan,True))": ("", "Itu derajatnya. Yang ditanya bilangan yang mengalikan $x^{#n#}$.")},
+  steps=[S("Cari suku utama", "-#b#x^{#n#}", ask="Suku mana yang pangkatnya paling tinggi?", why="$x^{#n#}$ tumbuh lebih cepat daripada $x^2$ dan $x$."),
+         S("Baca koefisiennya", a="-b", skill="b_terms", ask="Bilangan apa yang mengalikannya, termasuk tandanya?", why="Mengurangi $#b#x^{#n#}$ sama dengan menambah $-#b#x^{#n#}$.")],
+  a="6..9", b="2..5", n="4..7")
 
 node("b_poly_add", "Menjumlah dan mengurangkan polinom", "Adding and subtracting polynomials", "b_dist_sub b_unlike", 3.0)
-q(r"Sederhanakan $(#a#x^2 - #b#x + #c#) - (#d#x^2 - #e#x - #f#)$", "(a-d)*x**2+(e-b)*x+c+f", {"(a-d)*x**2-(e+b)*x+c-f": "b_dist_neg"}, a="4..7", b="2..5", c="2..5", d="1..3", e="2..5", f="2..6", where="d>1 and b!=e")
+lesson("Buka kurungnya, lalu gabungkan suku dengan pangkat yang sama. Pada pengurangan, setiap suku di kurung kedua berganti tanda.",
+       r"(3x^2-x)-(x^2-4x)=3x^2-x-x^2+4x=2x^2+3x",
+       trap="Suku kedua dan ketiga di kurung yang dikurangkan juga berganti tanda.")
+q(r"Sederhanakan $(#a#x^2 - #b#x + #c#) - (#d#x^2 - #e#x - #f#)$", "(a-d)*x**2+(e-b)*x+c+f",
+  {"(a-d)*x**2-(e+b)*x+c-f": ("b_dist_neg", "Suku $x^2$ sudah benar. Tanda minus di depan kurung juga mengenai $-#e#x$ dan $-#f#$."),
+   "(a-d)*x**2+(e-b)*x+c-f": ("b_dist_neg", "Suku $x^2$ dan $x$ sudah benar. Suku terakhir di kurung kedua, $-#f#$, juga berganti tanda."),
+   "(a+d)*x**2-(b+e)*x+c-f": ("", "Itu hasil menjumlahkan. Operasi di antara kedua kurung adalah pengurangan.")},
+  work=work(vals={"-(#d#x^2-#e#x-#f#)": "-d*x**2+e*x+f"}),
+  steps=[S("Buka kurung kedua", l="-(#d#x^2-#e#x-#f#) =", a="-d*x**2+e*x+f", skill="b_dist_neg", ask="Menjadi apa setiap suku setelah dikurangkan?", why="Ketiga suku sama-sama dikali $-1$."),
+         S("Gabungkan suku x²", l="#a#x^2-#d#x^2 =", a="(a-d)*x**2", skill="b_like", ask="Berapa $x^2$ yang tersisa?", why="Hanya suku dengan pangkat yang sama boleh digabung."),
+         S("Gabungkan suku x", l="-#b#x+#e#x =", a="(e-b)*x", skill="b_like", ask="Berapa jumlah kedua suku $x$?", why="Suku kedua sudah menjadi positif."),
+         S("Tulis semuanya", r"#(a-d)*x**2+(e-b)*x+c+f#", a="(a-d)*x**2+(e-b)*x+c+f", ask="Berapa konstantanya, dan seperti apa hasil lengkapnya?", why="Konstantanya $#c#+#f#=#c+f#$.")],
+  a="4..7", b="2..5", c="2..5", d="1..3", e="2..5", f="2..6", where="d>1 and b!=e")
 
 node("b_foil", "Mengalikan dua binomial", "Multiplying binomials", "b_dist_neg b_exp_prod", 3.0)
-q(r"Jabarkan $(x + #a#)(x - #b#)$", "expand((x+a)*(x-b))", {"x**2-a*b": "", "x**2+(a+b)*x-a*b": "a_neg_add"}, form="expanded", a="2..7", b="2..7", where="a!=b")
-q(r"Jabarkan $(#p#x - #a#)(x - #b#)$", "expand((p*x-a)*(x-b))", {"p*x**2+a*b": "", "p*x**2-(a+b)*x+a*b": ""}, form="expanded", p="2..4", a="2..5", b="2..5")
+lesson("Setiap suku di kurung pertama dikali setiap suku di kurung kedua, jadi ada empat hasil kali. Pada gambar, keempatnya adalah potongan dari satu persegi panjang.",
+       r"(x+a)(x+b)=x^2+(a+b)x+ab", fig=area([("x", 3), ("3", 2)], [("x", 3), ("2", 1.4)], [["x²", "3x"], ["2x", "6"]]),
+       trap="Dua hasil kali silang menjadi suku $x$. Kalau suku itu tidak ada di jawabanmu, periksa lagi.")
+q(r"Jabarkan $(x + #a#)(x - #b#)$", "expand((x+a)*(x-b))",
+  {"x**2-a*b": ("", "Kamu mengalikan suku pertama dengan pertama dan terakhir dengan terakhir. Masih ada dua hasil kali silang."),
+   "x**2+(a+b)*x-a*b": ("a_neg_add", "Suku pertama dan terakhir sudah benar. Suku silangnya $#a#x$ dan $-#b#x$. Berapa jumlahnya?"),
+   "x**2+(b-a)*x-a*b": ("a_neg_add", "Suku tengahmu terbalik tandanya. Hitung lagi $#a#x-#b#x$."),
+   "x**2+(a-b)*x+a*b": ("a_neg_mul", "Suku tengah sudah benar. Apa tanda $#a#$ kali $-#b#$?")},
+  form="expanded", work=work(vals={"(x+#a#)(x-#b#)": "expand((x+a)*(x-b))"}),
+  steps=[S("Kalikan semua pasangan", "x^2-#b#x+#a#x-#a*b#", skill="b_dist_neg", ask="Apa keempat hasil kalinya?", why="$x$ dikali seluruh kurung kedua, lalu $#a#$ dikali seluruh kurung kedua."),
+         S("Gabungkan suku silang", l="-#b#x+#a#x =", a="(a-b)*x", skill="b_like", ask="Suku mana yang sejenis?", why="Kedua suku silang sama-sama memuat $x$."),
+         S("Tulis hasilnya", l="(x+#a#)(x-#b#) =", a="expand((x+a)*(x-b))", ask="Seperti apa hasil akhirnya?", why="Cek dengan $x=#b#$. Kedua bentuk bernilai nol.")],
+  a="2..7", b="2..7", where="a!=b")
+q(r"Jabarkan $(#p#x - #a#)(x - #b#)$", "expand((p*x-a)*(x-b))",
+  {"p*x**2+a*b": ("", "Suku pertama dan terakhir sudah benar. Dua hasil kali silangnya belum ada."),
+   "p*x**2-(a+b)*x+a*b": ("", r"Pada suku silang, $-#b#$ dikali $#p#x$, bukan hanya $x$."),
+   "p*x**2-(p*b+a)*x-a*b": ("a_neg_mul", "Suku tengah sudah benar. Apa tanda $-#a#$ kali $-#b#$?")},
+  form="expanded", work=work(vals={"(#p#x-#a#)(x-#b#)": "expand((p*x-a)*(x-b))"}),
+  steps=[S("Kalikan semua pasangan", "#p#x^2-#p*b#x-#a#x+#a*b#", skill="b_dist_neg", ask="Apa keempat hasil kalinya?", why="Tanda minus ikut dengan suku di belakangnya."),
+         S("Gabungkan suku silang", l="-#p*b#x-#a#x =", a="-(p*b+a)*x", skill="b_like", ask="Berapa jumlah kedua suku silang?", why="Keduanya negatif, jadi besarnya dijumlahkan."),
+         S("Tulis hasilnya", l="(#p#x-#a#)(x-#b#) =", a="expand((p*x-a)*(x-b))", ask="Seperti apa hasil akhirnya?", why="Konstantanya positif karena berasal dari dua faktor negatif.")],
+  p="2..4", a="2..5", b="2..5")
 
 node("b_sq", "Kuadrat jumlah dan selisih", "Squares of binomials", "b_foil", 3.1)
-q(r"Jabarkan $(x + #a#)^2$", "expand((x+a)**2)", {"x**2+a**2": "", "x**2+a*x+a**2": ""}, form="expanded", a="2..12")
-q(r"Jabarkan $(#p#x - #a#)^2$", "expand((p*x-a)**2)", {"p**2*x**2-a**2": "", "p**2*x**2+a**2": "", "p*x**2-2*a*p*x+a**2": "b_coef_pow"}, form="expanded", p="2..6", a="2..7")
+lesson("Kuadrat berarti kurungnya dikali dirinya sendiri. Dua hasil kali silangnya sama, seperti dua persegi panjang $3x$ pada gambar, jadi suku tengahnya dua kali lipat.",
+       r"(a+b)^2=a^2+2ab+b^2,\qquad(a-b)^2=a^2-2ab+b^2", fig=area([("x", 3), ("3", 1.8)], [("x", 3), ("3", 1.8)], [["x²", "3x"], ["3x", "9"]]),
+       trap="$(x+3)^2$ bukan $x^2+9$. Coba $x=1$: nilainya $16$ dan $10$.")
+q(r"Jabarkan $(x + #a#)^2$", "expand((x+a)**2)",
+  {"x**2+a**2": ("", "Coba $x=1$. Bentuk awal bernilai $#(1+a)**2#$, jawabanmu $#1+a*a#$. Bagian mana yang hilang?"),
+   "x**2+a*x+a**2": ("", "Suku pertama dan terakhir sudah benar. Suku silang $#a#x$ muncul berapa kali?")},
+  form="expanded",
+  steps=[S("Tulis sebagai perkalian", "(x+#a#)(x+#a#)=x^2+#a#x+#a#x+#a*a#", skill="b_foil", ask="Apa saja hasil kalinya kalau kurungnya ditulis dua kali?", why="Kuadrat adalah perkalian dua kurung yang sama."),
+         S("Gabungkan suku silang", l="#a#x+#a#x =", a="2*a*x", skill="b_like", ask="Berapa jumlah kedua suku silang?", why="Keduanya sama, dari sinilah angka $2$ di rumus."),
+         S("Tulis hasilnya", l="(x+#a#)^2 =", a="expand((x+a)**2)", ask="Seperti apa hasil akhirnya?", why="Konstantanya $#a#^2=#a*a#$.")],
+  a="2..12")
+q(r"Jabarkan $(#p#x - #a#)^2$", "expand((p*x-a)**2)",
+  {"p**2*x**2-a**2": ("", "Itu hasil $(#p#x-#a#)(#p#x+#a#)$. Di sini kedua kurungnya sama."),
+   "p**2*x**2+a**2": ("", "Kuadrat setiap suku sudah benar. Dua suku silangnya belum ada."),
+   "p*x**2-2*a*p*x+a**2": ("b_coef_pow", "Suku tengah dan terakhir sudah benar. Pada $(#p#x)^2$, angka $#p#$ juga dikuadratkan."),
+   "p**2*x**2-a*p*x+a**2": ("", "Hampir benar. Suku silang $-#a*p#x$ muncul dua kali."),
+   "p**2*x**2+2*a*p*x+a**2": ("a_neg_mul", "Besarnya sudah benar semua. Apa tanda $#p#x$ kali $-#a#$?")},
+  form="expanded", work=work(vals={"(#p#x)^2": "p**2*x**2", r"2\cdot#p#x\cdot#a#": "2*a*p*x", "(#p#x-#a#)^2": "expand((p*x-a)**2)"}),
+  steps=[S("Kuadratkan suku pertama", l="(#p#x)^2 =", a="p**2*x**2", skill="b_coef_pow", ask="Berapa kuadrat seluruh suku pertama?", why="Koefisiennya ada di dalam kurung, jadi ikut dikuadratkan."),
+         S("Hitung suku tengah", l=r"-2\cdot#p#x\cdot#a# =", a="-2*a*p*x", ask="Berapa jumlah kedua hasil kali silang?", why="$-#a*p#x$ muncul dua kali."),
+         S("Tulis hasilnya", l="(#p#x-#a#)^2 =", a="expand((p*x-a)**2)", ask="Apa suku terakhirnya, dan seperti apa hasil lengkapnya?", why="$(-#a#)^2=#a*a#$ positif.")],
+  p="2..6", a="2..7")
 
 node("b_diffsq", "Hasil kali jumlah dan selisih", "Product of sum and difference", "b_foil", 3.1)
-q(r"Jabarkan $(#p#x - #a#)(#p#x + #a#)$", "p**2*x**2-a**2", {"p**2*x**2+a**2": "a_neg_mul", "p*x**2-a**2": "b_coef_pow"}, form="expanded", p="2..5", a="3..7")
+lesson("Kedua hasil kali silangnya sama besar tetapi berlawanan tanda, jadi saling menghapus. Yang tersisa hanya kuadrat pertama dikurangi kuadrat kedua.",
+       r"(a-b)(a+b)=a^2-b^2",
+       trap="Bedakan dengan $(a-b)^2$, yang masih punya suku tengah.")
+q(r"Jabarkan $(#p#x - #a#)(#p#x + #a#)$", "p**2*x**2-a**2",
+  {"p**2*x**2+a**2": ("a_neg_mul", "Suku silangnya memang habis. Apa tanda $-#a#$ kali $#a#$?"),
+   "p*x**2-a**2": ("b_coef_pow", r"Konstantanya sudah benar. Berapa $#p#x\cdot#p#x$?"),
+   "p**2*x**2-2*a*p*x-a**2": ("a_neg_add", "Suku silangnya $+#a*p#x$ dan $-#a*p#x$. Berapa jumlahnya?")},
+  form="expanded",
+  steps=[S("Kalikan semua pasangan", "(#p#x)^2+#a*p#x-#a*p#x-#a*a#", skill="b_foil", ask="Apa keempat hasil kalinya?", why="Perhatikan tanda kedua suku silang."),
+         S("Hapus suku silang", l="(#p#x-#a#)(#p#x+#a#) =", a="p**2*x**2-a**2", skill="b_coef_pow", ask="Apa yang tersisa setelah suku yang berlawanan digabung?", why="$(#p#x)^2=#p*p#x^2$, dan konstantanya tetap negatif.")],
+  p="2..5", a="3..7")
 
 node("b_polymul", "Mengalikan polinom", "Multiplying polynomials", "b_foil b_poly_add", 3.3)
-q(r"Jabarkan $(x - #a#)(x^2 + #b#x + #c#)$", "expand((x-a)*(x**2+b*x+c))", {"x**3-a*c": ""}, form="expanded", a="2..4", b="2..5", c="1..5")
+lesson("Caranya sama dengan dua binomial: setiap suku pertama mengalikan seluruh kurung kedua. Lalu kumpulkan suku menurut pangkatnya, dari yang tertinggi.",
+       r"(x-2)(x^2+3x+1)=x(x^2+3x+1)-2(x^2+3x+1)",
+       trap="Dua suku kali tiga suku memberi enam hasil kali. Hitung apakah semuanya sudah ada.")
+q(r"Jabarkan $(x - #a#)(x^2 + #b#x + #c#)$", "expand((x-a)*(x**2+b*x+c))",
+  {"x**3-a*c": ("", "Itu hanya suku pertama dan terakhir. Masih ada empat hasil kali lain."),
+   "expand((x+a)*(x**2+b*x+c))": ("b_dist_neg", "Besarnya sudah lengkap, tetapi $#a#$ kamu kalikan sebagai bilangan positif."),
+   "x**3+(b-a)*x**2+(c+a*b)*x-a*c": ("b_dist_neg", r"Hanya suku $x$ yang belum tepat. Apa tanda $-#a#\cdot#b#x$?")},
+  form="expanded", work=work(vals={"x(x^2+#b#x+#c#)": "x**3+b*x**2+c*x", "-#a#(x^2+#b#x+#c#)": "-a*x**2-a*b*x-a*c", "(x-#a#)(x^2+#b#x+#c#)": "expand((x-a)*(x**2+b*x+c))"}),
+  steps=[S("Kalikan dengan x", l="x(x^2+#b#x+#c#) =", a="x**3+b*x**2+c*x", skill="b_exp_prod", ask="Berapa $x$ kali seluruh kurung kedua?", why="Setiap pangkat naik satu."),
+         S("Kalikan dengan konstantanya", l="-#a#(x^2+#b#x+#c#) =", a="-a*x**2-a*b*x-a*c", skill="b_dist_neg", ask="Berapa $-#a#$ kali seluruh kurung kedua?", why="Ketiga suku menjadi negatif."),
+         S("Kumpulkan menurut pangkat", l="(x-#a#)(x^2+#b#x+#c#) =", a="expand((x-a)*(x**2+b*x+c))", skill="b_poly_add", ask="Berapa jumlah suku $x^2$, dan berapa jumlah suku $x$?", why="Suku $x^2$ berasal dari $#b#x^2-#a#x^2$, suku $x$ dari $#c*x#-#a*b*x#$.")],
+  a="2..4", b="2..5", c="1..5")
 
 node("b_cube", "Pangkat tiga binomial", "Cubes of binomials", "b_polymul b_sq", 3.5)
-q(r"Jabarkan $(x #+a#)^3$", "expand((x+a)**3)", {"x**3+a**3": "b_sq", "x**3+3*a*x**2+3*a*x+a**3": ""}, form="expanded", a=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
-q(r"Jabarkan $(#v# + h)^3 - #v**3#$", "expand((v+h)**3-v**3)", {"h**3": "b_sq", "3*v**2*h+3*v*h**2": ""}, form="expanded", v=[SYM[c] for c in "xtuyzr"])
+lesson("Kuadratkan dulu, lalu kalikan sekali lagi. Suku $a^2b$ muncul tiga kali karena $b$ bisa diambil dari salah satu dari tiga kurung. Begitu juga $ab^2$.",
+       r"(a+b)^3=a^3+3a^2b+3ab^2+b^3",
+       trap="Pangkat $a$ turun dan pangkat $b$ naik. Pada setiap suku jumlah pangkatnya $3$.")
+q(r"Jabarkan $(x #+a#)^3$", "expand((x+a)**3)",
+  {"x**3+a**3": ("b_sq", "Itu hanya suku pertama dan terakhir. Pangkat tiga berarti tiga kurung yang dikalikan."),
+   "x**3+3*a*x**2+3*a*x+a**3": ("", r"Suku $x^2$ sudah benar. Pada suku $x$, bilangan $#a#$ dipakai dua kali: $3\cdot(#a#)^2$."),
+   "x**3+a*x**2+a**2*x+a**3": ("", "Pangkatnya sudah benar semua. Berapa kali suku $x^2$ dan suku $x$ muncul?")},
+  form="expanded", work=work(vals={"(x#+a#)^2": "expand((x+a)**2)", "(x#+a#)^3": "expand((x+a)**3)"}),
+  steps=[S("Kuadratkan dulu", l="(x#+a#)^2 =", a="expand((x+a)**2)", skill="b_sq", ask="Berapa hasil kali dua kurung yang pertama?", why="Pangkat tiga adalah kuadrat dikali sekali lagi."),
+         S("Kalikan sekali lagi", "(#expand((x+a)**2)#)(x#+a#)", skill="b_polymul", ask="Apa yang masih harus dikalikan?", why="Tinggal kurung ketiga."),
+         S("Kumpulkan", l="(x#+a#)^3 =", a="expand((x+a)**3)", skill="b_poly_add", ask="Berapa jumlah suku $x^2$ dan suku $x$?", why=r"Suku $x^2$: $#2*a#+(#a#)=#3*a#$. Suku $x$: $#a*a#+#2*a*a#=#3*a*a#$.")],
+  a=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
+q(r"Jabarkan $(#v# + h)^3 - #v**3#$", "expand((v+h)**3-v**3)",
+  {"h**3": ("b_sq", r"Kamu menghitung $(#v#+h)^3$ sebagai $#v**3#+h^3$. Suku silangnya hilang."),
+   "3*v**2*h+3*v*h**2": ("", "Suku silangnya sudah benar. Setelah $#v**3#$ dikurangkan, $h^3$ masih ada."),
+   "v**2*h+v*h**2+h**3": ("", "Pangkatnya sudah benar. Berapa kali suku $#v**2#h$ muncul?")},
+  form="expanded", work=work(vals={"(#v#+h)^3": "expand((v+h)**3)"}),
+  steps=[S("Jabarkan pangkat tiganya", l="(#v#+h)^3 =", a="expand((v+h)**3)", ask="Berapa hasil penjabaran $(a+b)^3$ dengan $a=#v#$ dan $b=h$?", why="Koefisiennya $1, 3, 3, 1$."),
+         S("Kurangkan", l="(#v#+h)^3-#v**3# =", a="expand((v+h)**3-v**3)", skill="b_poly_add", ask="Suku mana yang habis?", why="Semua yang tersisa memuat $h$. Ini yang membuat $h$ bisa dicoret saat menghitung turunan dari definisi.")],
+  v=[SYM[c] for c in "xtuyzr"])
 
 # ---------- pemfaktoran ----------
 node("b_fac_gcf", "Mengeluarkan faktor persekutuan", "Factoring out the GCF", "b_dist a_gcf b_exp_quot", 3.0)
-q(r"Faktorkan $#g*a#x^2 + #g*b#x$ sampai tuntas.", "g*x*(a*x+b)", form="factored", g="2..5", a="2..5", b="3..7", where="gcd(a,b)==1")
-q(r"Faktorkan $#a#xh #+b*h**2#$", "h*(a*x+b*h)", {"x*h*(a+b)": "b_unlike"}, form="factored", a="2..9", b=[-7, -5, -3, -1, 1, 3, 5, 7], where="gcd(a,b)==1")
+lesson("Memfaktorkan adalah kebalikan dari membuka kurung. Cari faktor terbesar yang ada di setiap suku, tulis di depan, lalu isi kurungnya dengan hasil bagi setiap suku.",
+       r"6x^2+9x=3x\cdot2x+3x\cdot3=3x(2x+3)",
+       trap="Periksa dengan mengalikan kembali. Hasilnya harus sama dengan bentuk awal.")
+q(r"Faktorkan $#g*a#x^2 + #g*b#x$ sampai tuntas.", "g*x*(a*x+b)",
+  {"g*(a*x+b)": ("", "Kalikan kembali: suku pertama menjadi $#g*a#x$, bukan $#g*a#x^2$. Faktor apa yang tertinggal?"),
+   "g*x*(a*x+b*x)": ("b_exp_quot", "Suku pertama di dalam kurung sudah benar. $#g*b#x$ dibagi $#g#x$ tidak lagi memuat $x$."),
+   "g*x*(a*x+g*b)": ("", "Suku kedua belum dibagi $#g#$. Kalikan kembali untuk memeriksa.")},
+  form="factored",
+  steps=[S("Cari faktor terbesar", "#g*a#x^2=#g#x\\cdot#a#x,\\quad #g*b#x=#g#x\\cdot#b#", skill="a_gcf", ask="Angka dan pangkat $x$ mana yang ada di kedua suku?", why="FPB $#g*a#$ dan $#g*b#$ adalah $#g#$, dan kedua suku punya paling tidak satu $x$."),
+         S("Tulis di depan kurung", "#g#x(#a*x+b#)", a="g*x*(a*x+b)", ask="Apa yang tersisa dari setiap suku?", why="$#a#$ dan $#b#$ tidak punya faktor bersama lagi, jadi sudah tuntas.")],
+  g="2..5", a="2..5", b="3..7", where="gcd(a,b)==1")
+q(r"Faktorkan $#a#xh #+b*h**2#$", "h*(a*x+b*h)",
+  {"x*h*(a+b)": ("b_unlike", "Suku kedua memuat $h^2$, bukan $xh$. Apa saja yang ada di kedua suku?"),
+   "h*(a*x+b)": ("b_exp_quot", "Suku pertama sudah benar. $h^2$ dibagi $h$ masih menyisakan satu $h$.")},
+  form="factored",
+  steps=[S("Cari faktor bersama", r"#a#xh=h\cdot#a#x,\quad #b*h**2#=h\cdot(#b*h#)", ask="Huruf mana yang ada di kedua suku?", why="$x$ hanya ada di suku pertama."),
+         S("Tulis di depan kurung", "h(#a*x+b*h#)", a="h*(a*x+b*h)", ask="Apa yang tersisa dari setiap suku?", why="Langkah ini yang membuat $h$ di pembilang bisa dicoret dengan $h$ di penyebut.")],
+  a="2..9", b=[-7, -5, -3, -1, 1, 3, 5, 7], where="gcd(a,b)==1")
 
 node("b_fac_tri", "Memfaktorkan x² + bx + c", "Factoring x² + bx + c", "b_foil b_fac_gcf", 3.2)
-q(r"Faktorkan $#expand((x-a)*(x+b))#$", "(x-a)*(x+b)", {"(x+a)*(x-b)": "a_neg_add"}, form="factored", a="2..7", b="2..7", where="a!=b")
-q(r"Faktorkan $#expand((x-a)*(x-b))#$", "(x-a)*(x-b)", {"(x+a)*(x+b)": "a_neg_mul"}, form="factored", a="2..6", b="3..7", where="a<b")
+lesson("Kalau $(x+p)(x+q)$ dijabarkan, suku tengahnya memuat jumlah $p+q$ dan konstantanya hasil kali $pq$. Jadi cari dua bilangan yang cocok untuk keduanya sekaligus.",
+       r"x^2+(p+q)x+pq=(x+p)(x+q)",
+       trap="Konstanta positif berarti kedua bilangan bertanda sama. Konstanta negatif berarti berlawanan tanda.")
+q(r"Faktorkan $#expand((x-a)*(x+b))#$", "(x-a)*(x+b)",
+  {"(x+a)*(x-b)": ("a_neg_add", "Hasil kalinya sudah $-#a*b#$. Jumlahnya menjadi $#a-b#$, padahal koefisien $x$ adalah $#b-a#$."),
+   "(x-a)*(x-b)": ("a_neg_mul", "Dua bilangan negatif memberi konstanta positif. Di soal konstantanya $-#a*b#$."),
+   "(x+a)*(x+b)": ("a_neg_mul", "Dua bilangan positif memberi konstanta positif. Di soal konstantanya $-#a*b#$.")},
+  form="factored",
+  steps=[S("Cari dua bilangan", r"(-#a#)\cdot#b#=-#a*b#,\quad -#a#+#b#=#b-a#", skill="a_factors", ask="Dua bilangan mana yang hasil kalinya konstanta dan jumlahnya koefisien $x$?", why="Daftar dulu pasangan faktor $#a*b#$, lalu atur tandanya. Hasil kalinya negatif, jadi tandanya berlawanan."),
+         S("Tulis faktornya", a="(x-a)*(x+b)", ask="Bagaimana kedua bilangan itu masuk ke dalam kurung?", why="Setiap bilangan masuk bersama tandanya.")],
+  a="2..7", b="2..7", where="a!=b")
+q(r"Faktorkan $#expand((x-a)*(x-b))#$", "(x-a)*(x-b)",
+  {"(x+a)*(x+b)": ("a_neg_mul", "Hasil kalinya sudah $#a*b#$. Jumlahnya harus $-#a+b#$. Dua bilangan negatif juga memberi hasil kali positif."),
+   "(x-a)*(x+b)": ("a_neg_mul", "Tanda yang berlawanan memberi konstanta negatif. Di soal konstantanya $#a*b#$.")},
+  form="factored",
+  steps=[S("Cari dua bilangan", r"(-#a#)(-#b#)=#a*b#,\quad -#a#+(-#b#)=-#a+b#", skill="a_neg_mul", ask="Dua bilangan mana yang hasil kalinya konstanta dan jumlahnya koefisien $x$?", why="Hasil kalinya positif dan jumlahnya negatif, jadi keduanya negatif."),
+         S("Tulis faktornya", a="(x-a)*(x-b)", ask="Bagaimana kedua bilangan itu masuk ke dalam kurung?", why="Cek suku tengahnya: $-#b#x-#a#x=-#a+b#x$.")],
+  a="2..6", b="3..7", where="a<b")
 
 node("b_fac_tri2", "Memfaktorkan ax² + bx + c", "Factoring ax² + bx + c", "b_fac_tri", 3.5)
-q(r"Faktorkan $#expand((p*x-a)*(x+b))#$", "(p*x-a)*(x+b)", {"(p*x+a)*(x-b)": "a_neg_add"}, form="factored", p="2..3", a="1..5", b="1..5", where="gcd(a,p)==1 and p*b!=a")
+lesson("Kalikan koefisien $x^2$ dengan konstantanya, lalu cari dua bilangan dengan hasil kali sebesar itu dan jumlah sebesar koefisien $x$. Pecah suku tengah dengan kedua bilangan itu, lalu keluarkan faktor dua-dua.",
+       r"2x^2+5x-3=2x^2+6x-x-3=2x(x+3)-(x+3)=(2x-1)(x+3)",
+       trap="Suku pertama dan terakhir bisa cocok padahal tengahnya tidak. Selalu periksa suku tengahnya.")
+q(r"Faktorkan $#expand((p*x-a)*(x+b))#$", "(p*x-a)*(x+b)",
+  {"(p*x+a)*(x-b)": ("a_neg_add", "Suku pertama dan terakhir sudah benar. Suku tengahmu $#a-p*b#x$, tandanya terbalik."),
+   "Piecewise(((p*x-b)*(x+a), Ne(a,b)),(nan,True))": ("", "Suku pertama dan terakhir sudah benar. Suku tengahmu $#p*a-b#x$. Coba tukar letak $#a#$ dan $#b#$.")},
+  form="factored",
+  steps=[S("Cari dua bilangan", r"#p*b#\cdot(-#a#)=-#p*a*b#,\quad #p*b#+(-#a#)=#p*b-a#", skill="b_fac_tri", ask="Dua bilangan mana yang hasil kalinya $-#p*a*b#$ dan jumlahnya koefisien $x$?", why="Kedua bilangan ini adalah koefisien dua hasil kali silang."),
+         S("Pecah suku tengahnya", "#p#x^2+#p*b#x-#a*x#-#a*b#", skill="b_like", ask="Bagaimana suku tengah ditulis sebagai dua suku?", why="Nilainya tidak berubah, tetapi sekarang setiap pasangan punya faktor bersama."),
+         S("Keluarkan faktor", "#p#x(x+#b#)-#a#(x+#b#)", skill="b_fac_gcf", ask="Faktor apa yang keluar dari dua suku pertama, dan dari dua suku terakhir?", why="Kedua kurung menjadi sama. Itu tanda pasangan bilangannya tepat."),
+         S("Gabungkan", a="(p*x-a)*(x+b)", ask="Apa yang mengalikan kurung yang sama?", why="$x+#b#$ muncul di kedua bagian, jadi ia menjadi faktor.")],
+  p="2..3", a="1..5", b="1..5", where="gcd(a,p)==1 and p*b!=a")
 
 node("b_fac_ds", "Memfaktorkan selisih kuadrat", "Factoring a difference of squares", "b_diffsq b_fac_gcf a_sqrt", 3.2)
-q(r"Faktorkan $x^2 - #a*a#$", "(x-a)*(x+a)", {"(x-a)**2": "b_sq"}, form="factored", a="2..12")
-q(r"Faktorkan $#p*p#x^2 - #a*a#$", "(p*x-a)*(p*x+a)", {"(p*x-a)**2": "b_sq", "(p**2*x-a)*(x+a)": "b_coef_pow"}, form="factored", p="2..5", a="3..7", where="gcd(a,p)==1")
+lesson("Kalau hanya ada dua kuadrat dengan tanda kurang di antaranya, bentuk itu berasal dari jumlah kali selisih. Cari akar setiap kuadrat, lalu tulis kedua kurungnya.",
+       r"a^2-b^2=(a-b)(a+b)", ex=2,
+       trap="Jumlah kuadrat seperti $x^2+9$ tidak bisa difaktorkan dengan bilangan real.")
+q(r"Faktorkan $x^2 - #a*a#$", "(x-a)*(x+a)",
+  {"(x-a)**2": ("b_sq", "Coba jabarkan $(x-#a#)^2$. Muncul suku tengah $-#2*a#x$ yang tidak ada di soal."),
+   "(x-a**2)*(x+a**2)": ("a_sqrt", "Bentuknya sudah tepat. Konstantanya $#a*a#^2$ kalau dikalikan kembali. Berapa akar $#a*a#$?")},
+  form="factored",
+  steps=[S("Tulis sebagai dua kuadrat", "x^2-#a#^2", skill="a_sqrt", ask="Bilangan apa yang kuadratnya $#a*a#$?", why="Polanya memerlukan bilangan sebelum dikuadratkan."),
+         S("Tulis faktornya", a="(x-a)*(x+a)", ask="Apa kedua kurungnya?", why="Suku silang $+#a#x$ dan $-#a#x$ saling menghapus.")],
+  a="2..12")
+q(r"Faktorkan $#p*p#x^2 - #a*a#$", "(p*x-a)*(p*x+a)",
+  {"(p*x-a)**2": ("b_sq", "Kuadrat selisih punya suku tengah. Di soal tidak ada suku $x$."),
+   "(p**2*x-a)*(x+a)": ("b_coef_pow", "Kalikan kembali. Muncul suku $x$ yang tidak habis. Berapa akar $#p*p#x^2$ seluruhnya?"),
+   "(p*x-a**2)*(p*x+a**2)": ("a_sqrt", "Suku pertama sudah benar. Berapa akar $#a*a#$?")},
+  form="factored",
+  steps=[S("Tulis sebagai dua kuadrat", "(#p#x)^2-#a#^2", skill="b_coef_pow", ask="Apa yang kuadratnya $#p*p#x^2$, dan apa yang kuadratnya $#a*a#$?", why="Koefisien $#p*p#$ ikut diakarkan menjadi $#p#$."),
+         S("Tulis faktornya", a="(p*x-a)*(p*x+a)", ask="Apa kedua kurungnya?", why="Suku silang $+#a*p#x$ dan $-#a*p#x$ saling menghapus.")],
+  p="2..5", a="3..7", where="gcd(a,p)==1")
 
 node("b_fac_ps", "Memfaktorkan kuadrat sempurna", "Factoring perfect squares", "b_sq b_fac_tri", 3.3)
-q(r"Faktorkan $#expand((x-a)**2)#$", "(x-a)**2", {"(x-a)*(x+a)": "b_fac_ds", "(x+a)**2": ""}, form="factored", a=[-12, -10, -9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12])
+lesson("Kalau suku pertama dan terakhir berupa kuadrat, curigai kuadrat sempurna. Pastikan suku tengahnya tepat dua kali hasil kali kedua akarnya.",
+       r"a^2\pm2ab+b^2=(a\pm b)^2",
+       trap=r"$x^2+10x+16$ berawal dan berakhir dengan kuadrat, tetapi $2\cdot4\ne10$. Itu bukan kuadrat sempurna.")
+q(r"Faktorkan $#expand((x-a)**2)#$", "(x-a)**2",
+  {"(x-a)*(x+a)": ("b_fac_ds", "Itu $x^2-#a*a#$, tanpa suku tengah. Di soal ada suku $#-2*a#x$."),
+   "(x+a)**2": ("", "Bilangannya sudah benar. Jabarkan kembali: suku tengahnya menjadi $#2*a#x$. Di soal $#-2*a#x$.")},
+  form="factored",
+  steps=[S("Akarkan konstantanya", r"#a*a#=#abs(a)#^2", skill="a_sqrt", ask="Kuadrat dari bilangan berapa konstantanya?", why="Suku pertama adalah kuadrat dari $x$."),
+         S("Cocokkan suku tengah", r"#-2*a#=2\cdot(#-a#)", skill="b_sq", ask="Apakah koefisien $x$ dua kali bilangan itu, dan apa tandanya?", why="Tanda suku tengah menentukan tanda di dalam kurung."),
+         S("Tulis kuadratnya", a="(x-a)**2", ask="Seperti apa kuadratnya?", why="Kedua faktornya sama, jadi ditulis sebagai pangkat dua.")],
+  a=[-12, -10, -9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12])
 
 node("b_fac_group", "Memfaktorkan dengan mengelompokkan", "Factoring by grouping", "b_fac_gcf b_polymul", 3.6)
-q(r"Faktorkan sampai tuntas: $#expand((x+a)*(x**2+b))#$", "(x+a)*(x**2+b)", form="factored", a="2..6", b=[2, 3, 5, 7])
+lesson("Kalau ada empat suku, coba pasangkan dua-dua. Keluarkan faktor dari setiap pasangan. Kalau kedua kurungnya sama, kurung itu menjadi faktor bersama.",
+       r"x^3+2x^2+3x+6=x^2(x+2)+3(x+2)=(x+2)(x^2+3)",
+       trap="$x^2(x+2)+3(x+2)$ belum selesai, karena masih berupa penjumlahan.")
+q(r"Faktorkan sampai tuntas: $#expand((x+a)*(x**2+b))#$", "(x+a)*(x**2+b)",
+  {"(x+a)*b*x**2": ("b_unlike", "Kurungnya sudah benar. Pengalinya $x^2$ dan $#b#$ dijumlahkan, bukan dikalikan."),
+   "Piecewise(((x+b)*(x**2+a), Ne(a,b)),(nan,True))": ("", "Coba jabarkan kembali. Suku $x^2$ menjadi $#b#x^2$. Coba tukar letak $#a#$ dan $#b#$.")},
+  form="factored",
+  steps=[S("Pasangkan", "(x^3+#a#x^2)+(#b#x+#a*b#)", ask="Dua suku mana yang punya faktor bersama?", why="Pasangan yang baik menghasilkan kurung yang sama."),
+         S("Keluarkan faktor", "x^2(x+#a#)+#b#(x+#a#)", skill="b_fac_gcf", ask="Faktor apa yang keluar dari setiap pasangan?", why="$#a*b#$ dibagi $#b#$ adalah $#a#$."),
+         S("Keluarkan kurungnya", a="(x+a)*(x**2+b)", skill="b_fac_gcf", ask="Apa yang mengalikan kurung yang sama?", why="$x^2+#b#$ selalu positif, jadi tidak bisa difaktorkan lagi.")],
+  a="2..6", b=[2, 3, 5, 7])
 
 node("b_fac_cubes", "Jumlah dan selisih pangkat tiga", "Sum and difference of cubes", "b_polymul a_cbrt b_fac_gcf", 3.8)
-mc(r"$x^3 #+-a**3#$ sama dengan", "$(x #+-a#)(x^2 #+a*x# + #a*a#)$", ["$(x #+-a#)(x^2 #+-a*x# + #a*a#)$", "$(x #+-a#)^3$", "$(x #+-a#)(x^2 + #a*a#)$"], a=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 10])
+lesson("Kurung pertama memuat kedua akar pangkat tiganya. Suku tengah di kurung kedua dipasang supaya semua suku lain habis saat dikalikan kembali.",
+       r"a^3-b^3=(a-b)(a^2+ab+b^2),\qquad a^3+b^3=(a+b)(a^2-ab+b^2)",
+       trap="Kurung pertama bertanda sama dengan soal. Suku tengah di kurung kedua berlawanan.")
+mc(r"$x^3 #+-a**3#$ sama dengan", "$(x #+-a#)(x^2 #+a*x# + #a*a#)$",
+   [("$(x #+-a#)(x^2 #+-a*x# + #a*a#)$", "", "Kalikan kembali dan lihat suku $x^2$. Jumlahnya $#-2*a*x**2#$, padahal seharusnya habis."),
+    ("$(x #+-a#)^3$", "b_cube", "Pangkat tiga dari kurung masih punya suku $x^2$ dan $x$. Di soal kedua suku itu tidak ada."),
+    ("$(x #+-a#)(x^2 + #a*a#)$", "", "Kalikan kembali. Muncul $#-a*x**2#$ yang tidak punya pasangan untuk menghapusnya.")],
+   steps=[S("Tulis sebagai pangkat tiga", "#-a**3#=(#-a#)^3", skill="a_cbrt", ask="Bilangan apa yang dipangkatkan tiga menjadi konstanta ini?", why="Bilangan itu masuk ke kurung pertama bersama $x$."),
+          S("Susun kurung kedua", r"(x#+-a#)(x^2#+a*x#+#a*a#)", ask="Suku tengah apa yang membuat suku $x^2$ habis?", why="Dari $x\\cdot(#a*x#)$ dan $#-a#\\cdot x^2$, suku $x^2$ berjumlah nol. Suku $x$ juga habis dengan cara yang sama.")],
+   a=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 10])
 
 node("b_fac_full", "Memfaktorkan sampai tuntas", "Factoring completely", "b_fac_ds b_fac_tri", 3.7)
-q(r"Faktorkan sampai tuntas: $#c#x^3 - #c*a*a#x$", "c*x*(x-a)*(x+a)", form="factored", c="2..5", a="2..5")
-q(r"Faktorkan sampai tuntas: $#c#x^2 - #c*(a+b)#x + #c*a*b#$", "(x-a)*(x-b)*c", form="factored", c="2..4", a="1..3", b="2..5", where="a<b")
+lesson("Keluarkan faktor bersama lebih dulu, karena setelah itu polanya biasanya terlihat. Lalu periksa setiap kurung: masih bisa difaktorkan lagi?",
+       r"2x^3-18x=2x(x^2-9)=2x(x-3)(x+3)",
+       trap="Faktor yang dikeluarkan tetap ditulis di depan sampai akhir.")
+q(r"Faktorkan sampai tuntas: $#c#x^3 - #c*a*a#x$", "c*x*(x-a)*(x+a)",
+  {"c*x*(x-a)**2": ("b_sq", "Faktor depannya sudah benar. $x^2-#a*a#$ tidak punya suku tengah, jadi bukan kuadrat selisih."),
+   "c*(x-a)*(x+a)": ("b_fac_gcf", "Kedua kurungnya sudah benar. Kalau dikalikan kembali, pangkat tertingginya hanya $x^2$. Faktor apa yang hilang?"),
+   "x*(x-a)*(x+a)": ("b_fac_gcf", "Tinggal koefisiennya. $#c#$ yang dikeluarkan tetap menjadi faktor.")},
+  form="factored",
+  steps=[S("Keluarkan faktor bersama", "#c#x(x^2-#a*a#)", skill="b_fac_gcf", ask="Faktor apa yang ada di kedua suku?", why="$#c*a*a#=#c#\\cdot#a*a#$, dan kedua suku punya satu $x$."),
+         S("Periksa kurungnya", a="c*x*(x-a)*(x+a)", skill="b_fac_ds", ask="Pola apa yang terlihat di dalam kurung?", why="$#a*a#$ adalah kuadrat $#a#$, jadi isinya selisih kuadrat.")],
+  c="2..5", a="2..5")
+q(r"Faktorkan sampai tuntas: $#c#x^2 - #c*(a+b)#x + #c*a*b#$", "(x-a)*(x-b)*c",
+  {"(x-a)*(x-b)": ("b_fac_gcf", "Kedua kurungnya sudah benar. Kalikan kembali: koefisien $x^2$ menjadi $1$. Di soal $#c#$."),
+   "(x+a)*(x+b)*c": ("a_neg_mul", "Faktor depannya sudah benar. Suku tengahnya negatif dan konstantanya positif. Apa tanda kedua bilangan?")},
+  form="factored",
+  steps=[S("Keluarkan faktor bersama", "#c#(#expand((x-a)*(x-b))#)", skill="b_fac_gcf", ask="Angka berapa yang membagi ketiga koefisien?", why="Bilangan di dalam kurung mengecil, jadi lebih mudah dicari pasangannya."),
+         S("Faktorkan kurungnya", a="(x-a)*(x-b)*c", skill="b_fac_tri", ask="Dua bilangan mana yang hasil kalinya $#a*b#$ dan jumlahnya $-#a+b#$?", why="Keduanya negatif: $-#a#$ dan $-#b#$.")],
+  c="2..4", a="1..3", b="2..5", where="a<b")
 
 node("b_fac_common", "Mengeluarkan faktor berbentuk kurung", "Factoring out a common bracket", "b_fac_gcf b_dist_sub b_exp_dist", 4.2)
-q(r"Faktorkan: $#a#(x + #b#)^2 \cdot x + (x + #b#)^3$", "(x+b)**2*((a+1)*x+b)", {"(x+b)**2*(a*x+1)": ""}, form="factored", a="2..5", b="1..5", where="gcd(a+1,b)==1")
-q(r"Faktorkan: $x(x - #a#)^2 - #b#(x - #a#)$", "(x-a)*(x**2-a*x-b)", {"(x-a)*(x-b)": ""}, form="factored", a="2..5", b="2..7", where="(a*a+4*b)**0.5%1!=0")
+lesson("Kurung yang muncul di setiap suku diperlakukan seperti satu huruf. Keluarkan dengan pangkat terkecil yang ada, lalu sederhanakan yang tersisa di dalam. Bentuk seperti ini sering muncul setelah menurunkan hasil kali.",
+       r"x(x+1)^2+(x+1)^3=(x+1)^2\left[x+(x+1)\right]=(x+1)^2(2x+1)",
+       trap="Dari $(x+1)^3$ yang tersisa adalah $x+1$, bukan $1$.")
+q(r"Faktorkan: $#a#(x + #b#)^2 \cdot x + (x + #b#)^3$", "(x+b)**2*((a+1)*x+b)",
+  {"(x+b)**2*(a*x+1)": ("b_exp_quot", "Faktor depannya sudah benar. $(x+#b#)^3$ dibagi $(x+#b#)^2$ menyisakan apa?"),
+   "(x+b)**3*(a*x+1)": ("", "Suku pertama hanya punya dua faktor $(x+#b#)$, jadi yang bisa keluar paling banyak pangkat dua.")},
+  form="factored",
+  steps=[S("Ambil pangkat terkecil", "(x+#b#)^2", skill="b_fac_gcf", ask="Berapa faktor $(x+#b#)$ yang dimiliki kedua suku?", why="Suku pertama punya dua, suku kedua punya tiga."),
+         S("Tulis sisanya", r"(x+#b#)^2\left[#a#x+(x+#b#)\right]", skill="b_exp_quot", ask="Apa yang tersisa dari setiap suku?", why="Dari pangkat tiga masih tersisa satu faktor $(x+#b#)$."),
+         S("Sederhanakan", "(x+#b#)^2(#a+1#x+#b#)", a="(x+b)**2*((a+1)*x+b)", skill="b_like", ask="Suku mana yang sejenis di dalam kurung siku?", why="$#a#x+x=#a+1#x$.")],
+  a="2..5", b="1..5", where="gcd(a+1,b)==1")
+q(r"Faktorkan: $x(x - #a#)^2 - #b#(x - #a#)$", "(x-a)*(x**2-a*x-b)",
+  {"(x-a)*(x-b)": ("b_exp_quot", "Faktor depannya sudah benar. $(x-#a#)^2$ dibagi $(x-#a#)$ masih menyisakan satu kurung, bukan $1$."),
+   "(x-a)*(x**2-a-b)": ("b_dist", "Tinggal satu tempat: $x(x-#a#)$. Apakah $x$ juga mengalikan $#a#$?")},
+  form="factored",
+  steps=[S("Keluarkan kurungnya", r"(x-#a#)\left[x(x-#a#)-#b#\right]", skill="b_fac_gcf", ask="Berapa faktor $(x-#a#)$ yang dimiliki kedua suku?", why="Suku kedua hanya punya satu, jadi hanya satu yang keluar."),
+         S("Sederhanakan", l=r"x(x-#a#)-#b# =", a="x**2-a*x-b", skill="b_dist", ask="Seperti apa isi kurung siku setelah dibuka?", why="$x$ mengalikan kedua suku di dalam kurung."),
+         S("Tulis hasilnya", a="(x-a)*(x**2-a*x-b)", ask="Seperti apa hasilnya, dan bisakah kurung kedua difaktorkan lagi?", why="Tidak ada dua bilangan bulat dengan hasil kali $-#b#$ dan jumlah $-#a#$, jadi berhenti di sini.")],
+  a="2..5", b="2..7", where="(a*a+4*b)**0.5%1!=0")
 
 node("b_fac_exp", "Memfaktorkan dengan pangkat pecahan atau negatif", "Factoring with fractional or negative powers", "b_fac_common b_exp_fr_ops b_exp_negx", 4.8)
-mc(r"$x^{1/2} #+c#x^{-1/2}$ sama dengan", "$x^{-1/2}(x #+c#)$", ["$x^{-1/2}(x^{1/2} #+c#)$", "$x^{1/2}(1 #+c#x)$", "$x^{1/2}(x #+c#)$"], c=[-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9])
-mc(r"$x^{#a#/3} - #b#x^{#a-3#/3}$ sama dengan", "$x^{#a-3#/3}(x - #b#)$", ["$x^{#a-3#/3}(x^{1/3} - #b#)$", "$x^{#a#/3}(1 - #b#x)$", "$x^{#a-3#/3}(1 - #b#)$"], a=[4, 5, 7], b="2..6")
+lesson("Aturannya tetap sama: keluarkan pangkat yang paling kecil. Sisa setiap suku didapat dengan mengurangkan pangkat, jadi tidak ada lagi pangkat pecahan di dalam kurung.",
+       r"x^{1/2}+3x^{-1/2}=x^{-1/2}(x+3)",
+       trap=r"$-\frac12$ lebih kecil daripada $\frac12$, jadi yang keluar $x^{-1/2}$.")
+mc(r"$x^{1/2} #+c#x^{-1/2}$ sama dengan", "$x^{-1/2}(x #+c#)$",
+   [("$x^{-1/2}(x^{1/2} #+c#)$", "b_exp_fr_ops", r"Faktor depannya sudah benar. Kalikan kembali: $x^{-1/2}\cdot x^{1/2}=x^0=1$, bukan $x^{1/2}$."),
+    ("$x^{1/2}(1 #+c#x)$", "b_exp_quot", r"Kalikan kembali suku kedua: pangkatnya $\frac12+1=\frac32$. Di soal pangkatnya $-\frac12$."),
+    ("$x^{1/2}(x #+c#)$", "b_exp_fr_ops", r"Isi kurungnya sudah benar. Kalikan kembali: suku pertama menjadi $x^{3/2}$. Pangkat mana yang lebih kecil?")],
+   steps=[S("Cari pangkat terkecil", r"-\frac12<\frac12", skill="a_neg_order", ask="Pangkat mana yang lebih kecil?", why="Dengan mengeluarkan yang terkecil, sisa pangkatnya tidak negatif."),
+          S("Kurangkan pangkatnya", r"\frac12-\left(-\frac12\right)=1,\qquad-\frac12-\left(-\frac12\right)=0", skill="b_exp_fr_ops", ask="Berapa sisa pangkat setiap suku?", why="Mengeluarkan faktor sama dengan membagi, dan membagi berarti mengurangkan pangkat."),
+          S("Tulis hasilnya", "x^{-1/2}(x#+c#)", skill="b_fac_common", ask="Apa isi kurungnya?", why="$x^1=x$ dan $x^0=1$.")],
+   c=[-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9])
+mc(r"$x^{#a#/3} - #b#x^{#a-3#/3}$ sama dengan", "$x^{#a-3#/3}(x - #b#)$",
+   [("$x^{#a-3#/3}(x^{1/3} - #b#)$", "b_exp_fr_ops", r"Faktor depannya sudah benar. Berapa $\frac{#a#}{3}-\frac{#a-3#}{3}$?"),
+    ("$x^{#a#/3}(1 - #b#x)$", "b_exp_quot", r"Kalikan kembali suku kedua: pangkatnya $\frac{#a#}{3}+1$. Di soal lebih kecil dari $\frac{#a#}{3}$."),
+    ("$x^{#a-3#/3}(1 - #b#)$", "", "Suku pertama masih menyisakan pangkat $x$ setelah dibagi. Sisanya bukan $1$.")],
+   steps=[S("Cari pangkat terkecil", r"\frac{#a-3#}{3}<\frac{#a#}{3}", skill="a_fr_comp", ask="Pangkat mana yang lebih kecil?", why="Yang keluar adalah pangkat yang dimiliki kedua suku."),
+          S("Kurangkan pangkatnya", r"\frac{#a#}{3}-\frac{#a-3#}{3}=1", skill="b_exp_fr_ops", ask="Berapa sisa pangkat di suku pertama?", why="Suku kedua habis pangkatnya dan menyisakan koefisien $#b#$."),
+          S("Tulis hasilnya", "x^{#a-3#/3}(x-#b#)", skill="b_fac_common", ask="Apa isi kurungnya?", why="Dari bentuk ini langsung terlihat kapan ekspresinya nol.")],
+   a=[4, 5, 7], b="2..6")
 
 # ---------- persamaan kuadrat ----------
 node("b_zero", "Sifat hasil kali nol", "Zero product property", "b_eq2 a_zero", 3.1)
-q(r"Selesaikan $(x - #a#)(#p#x + #b#) = 0$", ["a", "-Rational(b,p)"], {"-a": "b_eq1"}, labels=["$x_1 =$", "$x_2 =$"], un=True, a="2..7", p="2..3", b="1..7", where="gcd(b,p)==1")
+lesson("Hasil kali bernilai nol hanya kalau paling tidak satu faktornya nol. Jadi satu persamaan dengan dua faktor bisa dipecah menjadi dua persamaan kecil.",
+       r"AB=0\ \Longleftrightarrow\ A=0\ \text{ atau }\ B=0",
+       trap="Ini hanya berlaku untuk nol. Dari $AB=6$ kita belum tahu apa-apa tentang $A$.")
+q(r"Selesaikan $(x - #a#)(#p#x + #b#) = 0$", ["a", "-Rational(b,p)"],
+  {"-a": ("b_eq1", "Masukkan $x=-#a#$ ke kurung pertama. Hasilnya $-#2*a#$, bukan nol."),
+   "Rational(b,p)": ("b_eq2", "Masukkan jawabanmu ke kurung kedua. Kedua sukunya positif, jadi jumlahnya tidak nol."),
+   "Piecewise((-b, Ne(a,b)),(nan,True))": ("b_eq2", "$-#b#$ adalah nilai $#p#x$. Masih perlu dibagi.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["a", "-Rational(b,p)"])),
+  steps=[S("Pecah menjadi dua", r"x-#a#=0\quad\text{atau}\quad #p#x+#b#=0", ask="Kapan hasil kali dua bilangan bernilai nol?", why="Kedua kurung diperiksa sendiri-sendiri."),
+         S("Selesaikan yang pertama", l="x_1 =", a="a", skill="b_eq1", ask="Berapa $x$ yang membuat kurung pertama nol?", why="Selisihnya nol saat $x$ sama dengan $#a#$."),
+         S("Selesaikan yang kedua", l="x_2 =", a="-Rational(b,p)", skill="b_eq2", ask="Berapa $x$ yang membuat kurung kedua nol?", why="$#p#x=-#b#$, lalu dibagi $#p#$.")],
+  a="2..7", p="2..3", b="1..7", where="gcd(b,p)==1")
 
 node("b_q_fac", "Persamaan kuadrat dengan pemfaktoran", "Quadratics by factoring", "b_zero b_fac_tri", 3.4)
-q(r"Selesaikan $#expand((x-a)*(x+b))# = 0$", ["a", "-b"], {"-a": "b_zero"}, labels=["$x_1 =$", "$x_2 =$"], un=True, a="2..7", b="1..6", where="a!=b")
-q(r"Selesaikan $x^2 = #a#x$", ["0", "a"], {"-a": "b_zero"}, labels=["$x_1 =$", "$x_2 =$"], un=True, a="2..20")
+lesson("Kumpulkan semua suku di satu ruas sampai ruas lainnya nol. Setelah difaktorkan, setiap kurung memberi satu penyelesaian.",
+       r"x^2-x-6=0\ \Rightarrow\ (x-3)(x+2)=0\ \Rightarrow\ x=3\text{ atau }x=-2",
+       trap="Jangan membagi kedua ruas dengan $x$. Penyelesaian $x=0$ bisa hilang.")
+q(r"Selesaikan $#expand((x-a)*(x+b))# = 0$", ["a", "-b"],
+  {"-a": ("b_zero", "$-#a#$ adalah bilangan di dalam kurung. Berapa $x$ supaya $x-#a#$ bernilai nol?"),
+   "b": ("b_zero", "$#b#$ adalah bilangan di dalam kurung. Berapa $x$ supaya $x+#b#$ bernilai nol?")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["a", "-b"])),
+  steps=[S("Faktorkan", "(x-#a#)(x+#b#)=0", skill="b_fac_tri", ask="Dua bilangan mana yang hasil kalinya $-#a*b#$ dan jumlahnya $#b-a#$?", why="Ruas kanannya sudah nol, jadi pemfaktoran langsung berguna."),
+         S("Nolkan kurung pertama", l="x_1 =", a="a", skill="b_zero", ask="Berapa $x$ yang membuat kurung pertama nol?", why="Hasil kalinya nol kalau salah satu kurungnya nol."),
+         S("Nolkan kurung kedua", l="x_2 =", a="-b", skill="b_zero", ask="Berapa $x$ yang membuat kurung kedua nol?", why="Tandanya berlawanan dengan bilangan di dalam kurung.")],
+  a="2..7", b="1..6", where="a!=b")
+q(r"Selesaikan $x^2 = #a#x$", ["0", "a"],
+  {"-a": ("b_zero", "Coba masukkan $x=-#a#$. Ruas kiri positif, ruas kanan negatif.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["0", "a"])),
+  steps=[S("Nolkan ruas kanan", "x^2-#a#x=0", skill="b_eq_both", ask="Bagaimana supaya salah satu ruas menjadi nol?", why="Kalau dibagi $x$, penyelesaian $x=0$ hilang, karena membagi dengan nol tidak boleh."),
+         S("Faktorkan", "x(x-#a#)=0", skill="b_fac_gcf", ask="Faktor apa yang ada di kedua suku?", why="$x$ sendiri adalah sebuah faktor."),
+         S("Nolkan faktor pertama", l="x_1 =", a="0", skill="b_zero", ask="Kapan faktor pertama nol?", why="Faktor pertamanya hanya $x$."),
+         S("Nolkan faktor kedua", l="x_2 =", a="a", skill="b_zero", ask="Kapan faktor kedua nol?", why="Kedua nilai memenuhi persamaan awal.")],
+  a="2..20")
 
 node("b_q_sqrt", "Persamaan kuadrat dengan akar", "Quadratics by square roots", "b_eq2 b_rad_simp", 3.2)
-q(r"Selesaikan $#a#x^2 = #a*b*b#$", ["b", "-b"], labels=["$x_1 =$", "$x_2 =$"], un=True, a="2..5", b="2..6")
-q(r"Selesaikan $(x - #a#)^2 = #b*b#$", ["a+b", "a-b"], labels=["$x_1 =$", "$x_2 =$"], un=True, a="1..6", b="2..7", where="a!=b")
+lesson(r"Kalau $x$ hanya muncul di dalam satu kuadrat, sendirikan kuadrat itu, lalu tarik akarnya. Dua bilangan yang berlawanan punya kuadrat yang sama, jadi tulis $\pm$.",
+       r"x^2=c\ \Rightarrow\ x=\pm\sqrt c\quad(c\ge0)", ex=2,
+       trap=r"$\sqrt9$ sendiri hanya $3$. Tanda $\pm$ ditulis karena persamaannya punya dua penyelesaian.")
+q(r"Selesaikan $#a#x^2 = #a*b*b#$", ["b", "-b"],
+  {"b*b": ("a_sqrt", "Itu nilai $x^2$. Bilangan apa yang kuadratnya $#b*b#$?"),
+   "a*b*b": ("b_eq1", "Itu ruas kanannya. Bagi dulu dengan $#a#$, lalu tarik akarnya.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["b", "-b"])),
+  steps=[S("Sendirikan kuadratnya", l="x^2 =", a="b*b", skill="b_eq1", ask="Bagaimana dari $#a#x^2$ menjadi $x^2$?", why="Pangkat hanya mengenai $x$, jadi $#a#$ dibagi lebih dulu."),
+         S("Ambil akar positif", l="x_1 =", a="b", skill="a_sqrt", ask="Bilangan positif apa yang kuadratnya $#b*b#$?", why=r"Ini $\sqrt{#b*b#}$."),
+         S("Ambil lawannya", l="x_2 =", a="-b", skill="a_pow_neg", ask="Bilangan lain apa yang kuadratnya juga $#b*b#$?", why="Kuadrat bilangan negatif juga positif.")],
+  a="2..5", b="2..6")
+q(r"Selesaikan $(x - #a#)^2 = #b*b#$", ["a+b", "a-b"],
+  {"b-a": ("b_eq1", "Dari $x-#a#=#b#$, tambahkan $#a#$ ke kedua ruas. Kamu mengurangkannya."),
+   "a+b*b": ("a_sqrt", "Akarnya belum ditarik. Berapa $x-#a#$ kalau kuadratnya $#b*b#$?"),
+   "Piecewise((b, Ne(a,2*b)),(nan,True))": ("b_eq1", "Itu nilai $x-#a#$. Yang ditanya $x$.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["a+b", "a-b"])),
+  steps=[S("Tarik akarnya", r"x-#a#=\pm#b#", skill="a_sqrt", ask="Berapa saja nilai isi kurungnya?", why="Kurungnya satu kesatuan, jadi tidak perlu dijabarkan."),
+         S("Pakai tanda tambah", l="x_1 =", a="a+b", skill="b_eq1", ask="Berapa $x$ kalau isi kurungnya positif?", why="Tambahkan $#a#$ ke kedua ruas."),
+         S("Pakai tanda kurang", l="x_2 =", a="a-b", skill="b_eq1", ask="Berapa $x$ kalau isi kurungnya negatif?", why="Kedua penyelesaian berjarak $#b#$ dari $#a#$.")],
+  a="1..6", b="2..7", where="a!=b")
 
 node("b_q_csq", "Melengkapkan kuadrat", "Completing the square", "b_fac_ps b_q_sqrt a_fr_add", 3.9)
-q(r"Isi titik-titik: $x^2 - #2*a#x + #c# = (x - #a#)^2 + \ldots$", "c-a*a", {"c+a*a": "", "c": ""}, a="2..6", c="1..15", where="c!=a*a")
-q(r"Berapa bilangan yang harus ditambahkan ke $x^2 + #b#x$ agar menjadi kuadrat sempurna?", "Rational(b*b,4)", {"Rational(b,2)": "", "b*b": ""}, b="3..16")
+lesson("Kuadrat $(x+p)^2$ punya suku tengah $2px$ dan konstanta $p^2$, jadi $p$ adalah setengah koefisien $x$. Tambahkan $p^2$ untuk melengkapi kuadratnya, lalu kurangi lagi supaya nilainya tetap.",
+       r"x^2+bx=\left(x+\tfrac b2\right)^2-\left(\tfrac b2\right)^2",
+       trap="Bagi dua dulu, baru kuadratkan.")
+q(r"Isi titik-titik: $x^2 - #2*a#x + #c# = (x - #a#)^2 + \ldots$", "c-a*a",
+  {"c+a*a": ("", "Kuadrat $(x-#a#)^2$ sudah membawa $+#a*a#$. Supaya konstantanya $#c#$, itu harus ditambah lagi atau dikurangi?"),
+   "c": ("", "Coba $x=0$. Ruas kiri $#c#$. Ruas kanan sudah $#a*a#$ sebelum titik-titiknya diisi.")},
+  steps=[S("Jabarkan kuadratnya", l="(x-#a#)^2 =", a="expand((x-a)**2)", skill="b_sq", ask="Konstanta apa yang dibawa oleh kuadrat itu?", why="Suku $x^2$ dan $x$ sudah cocok dengan ruas kiri."),
+         S("Perbaiki konstantanya", l="#c#-#a*a# =", a="c-a*a", skill="a_neg_sub", ask="Berapa yang harus ditambahkan supaya konstantanya $#c#$?", why="Yang dibawa kuadrat itu $#a*a#$, yang dibutuhkan $#c#$.")],
+  a="2..6", c="1..15", where="c!=a*a")
+q(r"Berapa bilangan yang harus ditambahkan ke $x^2 + #b#x$ agar menjadi kuadrat sempurna?", "Rational(b*b,4)",
+  {"Rational(b,2)": ("", "Setengahnya sudah benar. Itu bilangan di dalam kurung. Konstantanya kuadrat bilangan itu."),
+   "b*b": ("", "Kamu mengkuadratkan koefisiennya langsung. Bilangan di dalam kurung hanya setengahnya.")},
+  steps=[S("Ambil setengah koefisien", l="p =", a="Rational(b,2)", skill="b_fac_ps", ask="Bilangan apa yang dua kalinya $#b#$?", why="Pada $(x+p)^2$, koefisien $x$ adalah $2p$."),
+         S("Kuadratkan", l="p^2 =", a="Rational(b*b,4)", skill="a_pow_frac", ask="Berapa konstanta pada $(x+p)^2$?", why=r"Hasilnya $x^2+#b#x+#Rational(b*b,4)#=\left(x+#Rational(b,2)#\right)^2$.")],
+  b="3..16")
 
 node("b_q_form", "Rumus kuadrat", "Quadratic formula", "b_q_sqrt b_eval_neg b_rad_simp a_fr_simp", 3.8)
-q(r"Selesaikan $x^2 - #2*a#x #+a*a-b# = 0$", ["a+sqrt(b)", "a-sqrt(b)"], labels=["$x_1 =$", "$x_2 =$"], un=True, a="1..5", b=[2, 3, 5, 6, 7, 10])
-q(r"Selesaikan $#p#x^2 + #b*x# - #c# = 0$", ["(-b+sqrt(b*b+4*p*c))/(2*p)", "(-b-sqrt(b*b+4*p*c))/(2*p)"], labels=["$x_1 =$", "$x_2 =$"], un=True, p="2..3", b=[1, 3, 5], c=[1, 2, 3], where="(b*b+4*p*c)**0.5%1!=0")
+lesson("Rumus ini adalah hasil melengkapkan kuadrat untuk $ax^2+bx+c=0$, jadi selalu bisa dipakai. Tulis dulu $a$, $b$, dan $c$ lengkap dengan tandanya.",
+       r"x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\quad(a\ne0)", ex=2,
+       trap="Seluruh pembilang dibagi $2a$, termasuk $-b$.")
+q(r"Selesaikan $x^2 - #2*a#x #+a*a-b# = 0$", ["a+sqrt(b)", "a-sqrt(b)"],
+  {"-a+sqrt(b)": ("b_eval_neg", "Akarnya sudah benar. Di sini $b=-#2*a#$. Berapa $-b$?"),
+   "a+2*sqrt(b)": ("a_fr_simp", r"Pembilangnya $#2*a#\pm2\sqrt{#b#}$. Hanya suku pertama yang kamu bagi $2$."),
+   "2*a+2*sqrt(b)": ("", "Itu baru pembilangnya. Masih perlu dibagi $2a$, yaitu $2$.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["a+sqrt(b)", "a-sqrt(b)"])),
+  steps=[S("Baca koefisiennya", "a=1,\\quad b=-#2*a#,\\quad c=#a*a-b#", skill="b_terms", ask="Berapa $a$, $b$, dan $c$ dengan tandanya?", why="Tanda yang salah di sini terbawa sampai akhir."),
+         S("Hitung isi akar", l="b^2-4ac =", a="4*b", skill="b_eval_neg", ask="Berapa $b^2-4ac$?", why="$(-#2*a#)^2=#4*a*a#$, lalu dikurangi $4\\cdot(#a*a-b#)=#4*(a*a-b)#$."),
+         S("Sederhanakan akarnya", l=r"\sqrt{#4*b#} =", a="2*sqrt(b)", skill="b_rad_simp", ask="Kuadrat sempurna mana yang bisa keluar?", why="$#4*b#=4\\cdot#b#$."),
+         S("Ambil tanda tambah", l="x_1 =", a="a+sqrt(b)", skill="a_fr_simp", ask="Berapa hasilnya setelah pembilang dibagi $2$?", why=r"$\frac{#2*a#+2\sqrt{#b#}}{2}$. Kedua suku dibagi $2$."),
+         S("Ambil tanda kurang", l="x_2 =", a="a-sqrt(b)", ask="Berapa penyelesaian yang satunya?", why="Hanya tanda di depan akar yang berbeda.")],
+  a="1..5", b=[2, 3, 5, 6, 7, 10])
+q(r"Selesaikan $#p#x^2 + #b*x# - #c# = 0$", ["(-b+sqrt(b*b+4*p*c))/(2*p)", "(-b-sqrt(b*b+4*p*c))/(2*p)"],
+  {"(b+sqrt(b*b+4*p*c))/(2*p)": ("", "Isi akar dan penyebutnya sudah benar. Rumusnya mulai dengan $-b$, dan di sini $b=#b#$."),
+   "Piecewise(((-b+sqrt(b*b-4*p*c))/(2*p), b*b>4*p*c),(nan,True))": ("a_neg_mul", r"Periksa isi akarnya. $c=-#c#$ negatif, jadi apa tanda $-4ac$?"),
+   "(-b+sqrt(b*b+4*p*c))/2": ("", r"Pembilangnya sudah benar. Penyebutnya $2a$, dan di sini $a=#p#$.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["(-b+sqrt(b*b+4*p*c))/(2*p)", "(-b-sqrt(b*b+4*p*c))/(2*p)"])),
+  steps=[S("Baca koefisiennya", "a=#p#,\\quad b=#b#,\\quad c=-#c#", skill="b_terms", ask="Berapa $a$, $b$, dan $c$ dengan tandanya?", why="Tanda kurang di depan $#c#$ menjadi milik $c$."),
+         S("Hitung isi akar", l="b^2-4ac =", a="b*b+4*p*c", skill="b_eval_neg", ask="Berapa $b^2-4ac$?", why=r"$-4\cdot#p#\cdot(-#c#)=+#4*p*c#$."),
+         S("Ambil tanda tambah", r"x_1=\frac{-#b#+\sqrt{#b*b+4*p*c#}}{#2*p#}", l="x_1 =", a="(-b+sqrt(b*b+4*p*c))/(2*p)", ask="Bagaimana rumusnya setelah diisi, dengan tanda tambah?", why="$#b*b+4*p*c#$ bukan kuadrat sempurna, jadi akarnya dibiarkan."),
+         S("Ambil tanda kurang", r"x_2=\frac{-#b#-\sqrt{#b*b+4*p*c#}}{#2*p#}", l="x_2 =", a="(-b-sqrt(b*b+4*p*c))/(2*p)", ask="Berapa penyelesaian yang satunya?", why="Hanya tanda di depan akar yang berbeda.")],
+  p="2..3", b=[1, 3, 5], c=[1, 2, 3], where="(b*b+4*p*c)**0.5%1!=0")
 
 node("b_q_disc", "Diskriminan dan banyaknya akar", "Discriminant", "b_q_form", 3.9)
-mc(r"Berapa banyak akar real dari $x^2 + #b#x + #c# = 0$?", "#s:r[1]#", ["#s:r[2]#", "#s:r[3]#", "Tak hingga"], b="2..8", c="1..16", r=[(1, "Dua", "Satu", "Tidak ada"), (0, "Satu", "Dua", "Tidak ada"), (-1, "Tidak ada", "Satu", "Dua")], where="(b*b>4*c)-(b*b<4*c)==r[0]")
-q(r"Berapa nilai positif $k$ agar $x^2 + kx + #a*a# = 0$ punya tepat satu akar real?", "2*a", {"a": "", "4*a": ""}, labels=["$k =$"], a="2..12")
+lesson("Diskriminan adalah isi akar pada rumus kuadrat. Kalau positif, tanda $\\pm$ memberi dua akar. Geser $c$ dan lihat kapan grafiknya memotong, menyentuh, atau tidak mencapai sumbu-$x$.",
+       r"D=b^2-4ac:\quad D>0\text{ dua},\quad D=0\text{ satu},\quad D<0\text{ tidak ada akar real}",
+       viz=dict(fns=["x**2-2*x+c"], x=(-3, 5), y=(-5, 5), sliders=[("c", -3, 4, .5, -1)]), ex=2,
+       trap="Banyaknya akar ditentukan oleh tanda $D$, bukan oleh besarnya.")
+mc(r"Berapa banyak akar real dari $x^2 + #b#x + #c# = 0$?", "#s:r[1]#",
+   [("#s:r[2]#", "", "#s:r[4]# Di sini $D=#b*b#-#4*c#=#b*b-4*c#$."),
+    ("#s:r[3]#", "", "#s:r[5]# Di sini $D=#b*b#-#4*c#=#b*b-4*c#$."),
+    ("Tak hingga", "", "Setiap akar memberi satu faktor. Persamaan berderajat dua punya paling banyak dua.")],
+   steps=[S("Hitung diskriminan", r"D=#b#^2-4\cdot1\cdot#c#=#b*b-4*c#", skill="b_eval", ask="Berapa $b^2-4ac$?", why="Akar real memerlukan isi akar yang tidak negatif."),
+          S("Lihat tandanya", "#s:r[6]#", ask="Apa artinya untuk tanda $\\pm$ di rumus?", why="#s:r[7]#")],
+   b="2..8", c="1..16", r=[
+    (1, "Dua", "Satu", "Tidak ada", "Satu akar muncul kalau $D=0$.", "Tidak ada akar real kalau $D$ negatif.", "D>0", "Akar dari $D$ bisa ditambahkan dan dikurangkan, dan hasilnya berbeda."),
+    (0, "Satu", "Dua", "Tidak ada", "Dua akar muncul kalau $D$ positif.", "Tidak ada akar real kalau $D$ negatif.", "D=0", "Menambah atau mengurangi nol memberi hasil yang sama."),
+    (-1, "Tidak ada", "Satu", "Dua", "Satu akar muncul kalau $D=0$.", "Dua akar muncul kalau $D$ positif.", "D<0", "Tidak ada bilangan real yang kuadratnya negatif.")], where="(b*b>4*c)-(b*b<4*c)==r[0]")
+q(r"Berapa nilai positif $k$ agar $x^2 + kx + #a*a# = 0$ punya tepat satu akar real?", "2*a",
+  {"a": ("", "Coba $k=#a#$: $D=#a*a#-#4*a*a#$ negatif, jadi tidak ada akar real."),
+   "4*a": ("", "Coba $k=#4*a#$: $D=#16*a*a#-#4*a*a#$ positif, jadi ada dua akar."),
+   "4*a*a": ("a_sqrt", "Itu nilai $k^2$. Berapa $k$?")},
+  labels=["$k =$"],
+  steps=[S("Tulis syaratnya", r"D=k^2-4\cdot1\cdot#a*a#=0", ask="Berapa diskriminan harus bernilai supaya akarnya hanya satu?", why="Tanda $\\pm$ baru tidak berpengaruh kalau yang ditambahkan nol."),
+         S("Sendirikan kuadratnya", l="k^2 =", a="4*a*a", skill="b_eq1", ask="Berapa $k^2$?", why=r"$4\cdot#a*a#=#4*a*a#$."),
+         S("Ambil akar positif", l="k =", a="2*a", skill="b_q_sqrt", ask="Berapa $k$ yang positif?", why="Persamaannya menjadi $(x+#a#)^2=0$.")],
+  a="2..12")
 
 node("b_q_sub", "Persamaan berbentuk kuadrat", "Equations quadratic in form", "b_q_fac b_exp_pow b_q_sqrt", 4.2)
-q(r"Berapa banyak penyelesaian real dari $#expand((x**2-a)*(x**2-b))# = 0$?", "n", {"w": ""}, a=[-9, -4, -2, -1, 1, 2, 3, 4, 9], b=[-5, -3, 1, 2, 4, 5, 7, 9, 16, 25], where="a<b", let={"n": "2+sign(a)+sign(b)", "w": "Piecewise((2,n>3),(4,True))"})
-q(r"Selesaikan $u^2 - #a+b#u + #a*b# = 0$ dengan $u = x^2$. Berapa $x$ positif yang terbesar?", "sqrt(b)", {"b": ""}, a=[1, 2, 3, 4, 5], b=[9, 16, 25, 36, 49])
+lesson("Kalau yang muncul hanya $x^4$ dan $x^2$, beri nama $u=x^2$. Persamaannya menjadi kuadrat biasa dalam $u$. Setelah $u$ ketemu, kembali ke $x$.",
+       r"x^4-5x^2+4=0\ \xrightarrow{\ u=x^2\ }\ u^2-5u+4=0", ex=2,
+       trap="$u=x^2$ tidak bisa negatif. Nilai $u$ yang negatif tidak memberi $x$ real.")
+q(r"Berapa banyak penyelesaian real dari $#expand((x**2-a)*(x**2-b))# = 0$?", "n",
+  {"Piecewise((2,n>3),(nan,True))": ("b_q_sqrt", "Itu banyaknya nilai $u=x^2$. Setiap $u$ yang positif memberi berapa $x$?"),
+   "Piecewise((4,n<4),(nan,True))": ("", "Kamu menghitung dua $x$ untuk setiap $u$. Salah satu $u$ negatif. Adakah $x$ real yang kuadratnya negatif?"),
+   "Piecewise((2,Eq(n,0)),(nan,True))": ("", "Itu banyaknya nilai $u$. Keduanya negatif. Adakah $x$ real yang kuadratnya negatif?"),
+   "Piecewise((1,Eq(n,2)),(nan,True))": ("b_q_sqrt", "Memang hanya satu nilai $u$ yang bisa dipakai. $x^2=#b#$ punya berapa penyelesaian?")},
+  steps=[S("Misalkan u", "u=x^2:\\quad #expand((u-a)*(u-b))#=0", skill="b_exp_pow", ask="Apa yang bisa diberi nama supaya persamaannya kuadrat?", why="$x^4=(x^2)^2=u^2$."),
+         S("Selesaikan untuk u", r"(u#+-a#)(u#+-b#)=0\ \Rightarrow\ u=#a#\text{ atau }u=#b#", skill="b_q_fac", ask="Berapa saja nilai $u$?", why="Kuadrat dalam $u$ difaktorkan seperti biasa."),
+         S("Hitung x untuk setiap u", r"\text{banyaknya }x=#n#", a="n", skill="b_q_sqrt", ask="Setiap nilai $u$ memberi berapa $x$ real?", why="$u$ positif memberi dua $x$, dan $u$ negatif tidak memberi satu pun.")],
+  a=[-9, -4, -2, -1, 1, 2, 3, 4, 9], b=[-5, -3, 1, 2, 4, 5, 7, 9, 16, 25], where="a<b", let={"n": "2+sign(a)+sign(b)", "w": "Piecewise((2,n>3),(4,True))"})
+q(r"Selesaikan $u^2 - #a+b#u + #a*b# = 0$ dengan $u = x^2$. Berapa $x$ positif yang terbesar?", "sqrt(b)",
+  {"b": ("", "Itu nilai $u$ yang terbesar. Yang ditanya $x$, dan $u=x^2$."),
+   "sqrt(a)": ("", "Itu $x$ positif dari $u=#a#$. Nilai $u$ yang satunya memberi $x$ yang lebih besar.")},
+  steps=[S("Selesaikan untuk u", r"(u-#a#)(u-#b#)=0\ \Rightarrow\ u=#a#\text{ atau }u=#b#", skill="b_q_fac", ask="Berapa saja nilai $u$?", why="Dua bilangan dengan hasil kali $#a*b#$ dan jumlah $#a+b#$."),
+         S("Ambil u terbesar", l="x^2 =", a="b", ask="Nilai $u$ mana yang memberi $x$ terbesar?", why="Untuk $x$ positif, $x$ yang lebih besar punya kuadrat yang lebih besar."),
+         S("Kembali ke x", l="x =", a="sqrt(b)", skill="b_q_sqrt", ask="Berapa $x$ yang positif?", why="Penyelesaian lengkapnya masih memuat lawan setiap $x$.")],
+  a=[1, 2, 3, 4, 5], b=[9, 16, 25, 36, 49])
 
 node("b_q_words", "Soal cerita persamaan kuadrat", "Quadratic word problems", "b_q_fac b_words_eq", 4.0)
-q(r"Panjang sebuah persegi panjang $#d#$ m lebih dari lebarnya, dan luasnya $#w*(w+d)#\ \text{m}^2$. Berapa meter lebarnya?", "w", {"w+d": ""}, w="3..9", d="1..6")
+lesson("Beri nama yang ditanya, lalu susun persamaannya dari kalimat soal. Persamaan kuadrat bisa memberi dua akar. Pilih yang masuk akal untuk situasinya.",
+       r"x(x+2)=24\ \Rightarrow\ (x-4)(x+6)=0\ \Rightarrow\ x=4",
+       trap="Panjang tidak bisa negatif, jadi akar negatifnya dibuang.")
+q(r"Panjang sebuah persegi panjang $#d#$ m lebih dari lebarnya, dan luasnya $#w*(w+d)#\ \text{m}^2$. Berapa meter lebarnya?", "w",
+  {"w+d": ("", "Itu panjangnya. Yang ditanya lebarnya."),
+   "-w-d": ("", "Itu memang akar persamaannya. Bisakah lebar bernilai negatif?")},
+  work=work(solve=("x", ["w", "-w-d"])),
+  steps=[S("Beri nama", r"\text{lebar}=x,\quad\text{panjang}=x+#d#", skill="b_words", ask="Kalau lebarnya $x$, berapa panjangnya?", why="Yang ditanya diberi nama $x$."),
+         S("Susun persamaan", "x(x+#d#)=#w*(w+d)#", skill="b_words_eq", ask="Bagaimana luasnya ditulis dengan $x$?", why="Luas adalah lebar kali panjang."),
+         S("Nolkan dan faktorkan", "x^2+#d*x#-#w*(w+d)#=(x-#w#)(x+#w+d#)=0", skill="b_q_fac", ask="Dua bilangan mana yang hasil kalinya $-#w*(w+d)#$ dan selisihnya $#d#$?", why="Kurung dibuka dulu, lalu semua suku dikumpulkan di satu ruas."),
+         S("Pilih akar yang mungkin", "x=#w#", a="w", ask="Akar mana yang bisa menjadi lebar?", why="Cek: $#w#\\cdot#w+d#=#w*(w+d)#$.")],
+  w="3..9", d="1..6")
 
 # ---------- pecahan aljabar ----------
 node("b_rat_undef", "Kapan pecahan aljabar tidak terdefinisi", "When a rational expression is undefined", "a_zero b_zero", 3.2)
