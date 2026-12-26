@@ -137,7 +137,8 @@ def _params(params, let, where, seed, first=None):
 def ev(e, env):
     if not isinstance(e, str):
         return sp.sympify(e)
-    return parse_expr(e, local_dict={**SYM, **env}, transformations=standard_transformations)
+    v = parse_expr(e, local_dict={**SYM, **env}, transformations=standard_transformations)
+    return sp.Integer(v) if type(v) is int else v   # "r[1]" of a list parameter
 
 
 def same(a, b):
