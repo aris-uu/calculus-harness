@@ -1,0 +1,45 @@
+.teaching { width:min(100%,1120px); margin:0 auto; padding:0 16px 48px; overflow-wrap:anywhere }
+.teaching .bar { margin:0 -12px 8px }
+.teach-grid,.teach-card,.teaching form,.paper { display:grid; gap:16px; align-content:start; grid-template-columns:minmax(0,1fr) }
+.teach-grid { align-items:start }
+.teach-card,.sheet-page { padding:16px; background:var(--md-sys-color-surface-container-low); border-radius:24px }
+.teaching label { display:grid; gap:6px; min-width:0; font-size:14px; font-weight:500 }
+.teaching :is(select,input) { width:100%; min-width:0; height:52px; padding:0 12px; border-radius:8px; color:inherit; background:var(--md-sys-color-surface); border:1px solid var(--md-sys-color-outline); font:400 16px var(--md-ref-typeface-plain) }
+.teaching summary { cursor:pointer; padding:12px 0; color:var(--c1); min-height:48px }
+.teach-row,.name-line,.class-stat,.teach-chip { display:flex; align-items:center; gap:8px }
+.teach-row { flex-wrap:wrap }
+.teach-chip,.class-stat { font:500 14px/20px var(--md-ref-typeface-plain); cursor:pointer; background:none; border:0; color:inherit; min-height:48px; text-align:left }
+.teach-chip { border:1px solid var(--md-sys-color-outline); border-radius:14px; padding:6px 12px; max-width:100% }
+.teaching button[aria-pressed=true] { color:var(--md-sys-color-on-secondary-container); background:var(--md-sys-color-secondary-container); border-color:transparent; font-weight:700 }
+.teaching button:hover,.class-stat:hover { background:var(--md-sys-color-surface-container-high) }
+.teaching md-icon { flex:none }
+.teaching .class-stat { width:100%; justify-content:space-between; padding:12px; border-radius:14px; text-decoration:none; font-size:16px }
+.class-stat b { background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); min-width:36px; padding:6px; border-radius:16px; text-align:center }
+.classes h3 { color:var(--c1); margin-bottom:6px }
+.classes .class-delete { --md-text-button-label-text-color:var(--md-sys-color-error); justify-self:start }
+.class-code { letter-spacing:.12em; user-select:all }
+.sheet-fields { display:grid; grid-template-columns:1fr 1.6fr; gap:12px }
+.sheet-page { background:var(--md-sys-color-surface-container-lowest) }
+.sheet-page>.teach-row { margin-bottom:24px }
+.paper article { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; border-top:1px solid var(--md-sys-color-outline-variant); padding-top:16px }
+.paper ol { padding-left:24px; margin:12px 0 }
+.paper li,.teach-step { padding:6px 0 }
+.paper .working { height:76px }
+.name-line span { flex:1; border-bottom:1px solid currentColor; height:20px }
+@media screen {
+  .paper .teach-math { overflow-x:auto; padding-block:4px }
+}
+@media (min-width:800px) {
+  .teach-grid { grid-template-columns:320px minmax(0,1fr); gap:24px }
+  .teach-card,.sheet-page { padding:24px }
+  .teaching .bar { margin:12px -12px }
+}
+@media print {
+  @page { margin:15mm }
+  body:has(.teaching) { height:auto; background:white; color:black; font-size:11pt; --c1:black; --c2:#555; --md-sys-color-surface:white; --md-sys-color-on-surface:black; --md-sys-color-on-surface-variant:black; --md-sys-color-primary-container:#eee }
+  #app:has(.teaching),.teaching,.teach-grid,.sheet-page,.paper { display:block; padding:0; margin:0; background:white; min-height:0; overflow:visible }
+  .teaching .no-paper { display:none }
+  .paper article { break-inside:avoid; padding:4mm 0; border-color:#bbb }
+  .paper .name-line { margin:4mm 0 }
+  .paper .fig { max-height:48mm }
+}
