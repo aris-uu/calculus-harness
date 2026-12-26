@@ -387,7 +387,7 @@ q(r"Diketahui $f(x) = #x**3+q*x#$ pada $[0, #b#]$. Tentukan kemiringan tali busu
          S("Turunkan", l="f'(x) =", a="3*x**2+q", skill="t_lin", ask=r"Berapa $f'(x)$?", why=r"$f$ polinom, jadi kontinu dan terdiferensialkan. Syarat teoremanya terpenuhi."),
          S("Samakan", r"3c^2 #+q# = #b*b+q# \;\Rightarrow\; c^2 = \frac{#b*b#}{3}", "p_mvt", ask=r"Persamaan apa yang dipenuhi $c$?", why=r"Teorema itu menjamin ada $c$ dengan $f'(c)$ sama dengan kemiringan tali busur."),
          S("Pilih yang di dalam selang", r"c = \frac{#b#}{\sqrt{3}}", "b_q_sqrt", l="c =", a="b/sqrt(3)", ask=r"Akar mana yang terletak di $(0, #b#)$?", why=r"$-\frac{#b#}{\sqrt{3}}$ berada di luar selang.")],
-  b="2..5", q=[-3, -2, -1, 1, 2, 3, 4], where="b*b+q>0 and not {b**3+q*b, Rational(b*b,3), Rational(b,2)} & {b*b+q}", **ANY)
+  b="2..5", q=[-3, -2, -1, 1, 2, 3, 4], where="b*b+q>0 and not {b**3+q*b, ((b*b)/(3)), ((b)/(2))} & {b*b+q}", **ANY)
 
 quiz("uts-1", "Latihan UTS 1", "Practice midterm 1", 100, "uts1_1 uts1_2 uts1_3 uts1_4 uts1_5 uts1_6 uts1_7 uts1_8", "reals ineq functions limit_def limit_inf limit_trig cont deriv_def deriv_rules related linapprox extrema sketch mvt", kind="uts")
 
@@ -541,7 +541,7 @@ q(r"Diketahui $f(x) = #m*x**(k*x)#$ untuk $x > 0$. Tentukan $f'(x)$ dan nilai $x
   {"m*k*x**(k*x)": ("x_powtower", r"Aturan pangkat hanya berlaku kalau pangkatnya konstan. Di sini pangkatnya memuat $x$."),
    "m*k*x**(k*x)*log(x)": ("x_powtower", r"Itu menganggap bilangan pokoknya konstan. Di sini keduanya memuat $x$. Pakai $\ln$ dulu."),
    "k*(log(x)+1)": ("x_logdiff", r"Itu $\frac{f'(x)}{f(x)}$. Kalikan dengan $f(x)$."),
-   "E": ("e_eq_log", r"$\ln x = -1$. Pangkat berapa dari $e$ yang memberi $x$?")},
+   "-1": ("e_eq_log", r"$\ln x = -1$. Pangkat berapa dari $e$ yang memberi $x$?")},
   labels=["$f'(x) =$", "$x =$"], pos=True, work=work(vals={"f'(x)": "m*k*x**(k*x)*(log(x)+1)", r"\ln f(x)": "log(m)+k*x*log(x)"}, solve=("x", ["exp(-1)"])),
   steps=[S("Ambil ln", r"\ln f(x) = \ln\left(#m*x**(k*x)#\right) = #log(m)+k*x*log(x)#", "x_logdiff", ask=r"Bagaimana menurunkan pangkat yang memuat $x$?", why=r"$\ln$ membawa pangkatnya turun menjadi faktor."),
          S("Turunkan kedua ruas", r"\frac{f'(x)}{f(x)} = #k#\ln x + #k*x#\cdot\frac{1}{x} = #k#\ln x + #k#", "t_prod", ask=r"Berapa turunan $#k*x*log(x)#$?", why="Aturan hasil kali di kanan, aturan rantai di kiri."),
@@ -591,7 +591,7 @@ q(r"Lempeng datar serba sama menempati daerah di bawah $y = #k*x**2#$, di atas s
          S("Momen terhadap sumbu-$y$", r"M_y = \int_0^{#b#} x\cdot #k*x**2#\,dx = #Rational(k*b**4,4)#", "i_mass2", l="M_y =", a="Rational(k*b**4,4)", ask=r"Pita di $x$ berjarak berapa dari sumbu-$y$?", why="Jarak kali luas pita, lalu dijumlahkan."),
          S("Momen terhadap sumbu-$x$", r"M_x = \int_0^{#b#} \frac{1}{2}\left(#k*x**2#\right)^2dx = #Rational(k*k*b**5,10)#", "i_mass2", l="M_x =", a="Rational(k*k*b**5,10)", ask=r"Seberapa tinggi titik berat satu pita?", why=r"Setengah tingginya, jadi momennya $\frac{y}{2}\cdot y$."),
          S("Bagi dengan luas", r"\bar{x} = \frac{M_y}{L} = #Rational(3*b,4)#, \quad \bar{y} = \frac{M_x}{L} = #Rational(3*k*b*b,10)#", "a_fr_complex", l=r"\bar{y} =", a="Rational(3*k*b*b,10)", ask="Bagaimana momen menjadi koordinat?", why=r"$\bar{x}$ memakai $M_y$ dan $\bar{y}$ memakai $M_x$.")],
-  b="1..5", k="1..5", where="not {Rational(b,2), Rational(3*k*b*b,5), Rational(k*b**4,4)} & {Rational(k*b**3,3), Rational(3*b,4), Rational(3*k*b*b,10)} and len({Rational(b,2), Rational(3*k*b*b,5), Rational(k*b**4,4)})==3")
+  b="1..5", k="1..5", where="not {((b)/(2)), ((3*k*b*b)/(5)), ((k*b**4)/(4))} & {((k*b**3)/(3)), ((3*b)/(4)), ((3*k*b*b)/(10))} and len({((b)/(2)), ((3*k*b*b)/(5)), ((k*b**4)/(4))})==3")
 
 quiz("uas-1", "Latihan UAS 1", "Practice final 1", 120, "uas1_1 uas1_2 uas1_3 uas1_4 uas1_5 uas1_6 uas1_7 uas1_8", "riemann ftc mvtint numint work mass lnexp ode1 invtrig", kind="uas")
 
@@ -671,7 +671,7 @@ q(r"Batang sepanjang $#L# \text{ m}$ punya rapat massa $\rho(x) = #a+b*x# \text{
          S("Tulis momennya", r"M = \int_0^{#L#} x(#a+b*x#)\,dx = \int_0^{#L#} (#a*x+b*x**2#)\,dx", "i_mass1", ask="Seberapa besar sumbangan tiap potongan?", why="Jarak dari ujung kiri kali massanya."),
          S("Hitung momennya", l="M =", a="Rational(3*a*L*L+2*b*L**3,6)", skill="i_ftc2", ask="Berapa momennya?", why=r"Antiturunannya $#a*x**2/2+b*x**3/3#$."),
          S("Bagi", r"\bar{x} = \frac{M}{m} = \frac{#Rational(3*a*L*L+2*b*L**3,6)#}{#a*L+Rational(b*L*L,2)#}", "a_fr_div", l=r"\bar{x} =", a="Rational(3*a*L+2*b*L*L,6*a+3*b*L)", ask="Bagaimana momen menjadi letak?", why=r"Hasilnya lebih besar dari $#Rational(L,2)#$, sesuai dengan ujung kanan yang lebih berat.")],
-  L="2..6", a="1..4", b="1..4", where="not {Rational(L,2), Rational(3*a*L*L+2*b*L**3,6), (a+b*L)*L} & {a*L+Rational(b*L*L,2), Rational(3*a*L+2*b*L*L,6*a+3*b*L)}")
+  L="2..6", a="1..4", b="1..4", where="not {((L)/(2)), ((3*a*L*L+2*b*L**3)/(6)), (a+b*L)*L} & {a*L+((b*L*L)/(2)), ((3*a*L+2*b*L*L)/(6*a+3*b*L))}")
 
 exam("uas2_7", "hyper", "x_hyp x_hyp_inv e_inv a_sqrt", 5)
 q(r"Diketahui $\sinh x = #Rational(r[0],r[1])#$. Tentukan nilai eksak $\cosh x$ dan $x$.", ["Rational(r[2],r[1])", "log(Rational(r[0]+r[2],r[1]))"],

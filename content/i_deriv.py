@@ -42,8 +42,10 @@ lesson(r"$f'(x)$, $y'$, $\dfrac{dy}{dx}$ dan $D_x y$ adalah lambang untuk hal ya
 match(r"Diketahui $f(x) = x^2 + #a#x$. Pasangkan tiap lambang dengan artinya.",
       [(r"$f(#c#)$", r"bilangan: tinggi grafik di $x = #c#$"), (r"$f'(#c#)$", r"bilangan: kemiringan grafik di $x = #c#$"),
        (r"$f'(x)$", r"fungsi: kemiringan grafik di setiap $x$"), (r"$\dfrac{d}{dx}$", r"perintah: turunkan terhadap $x$")],
+      steps=[S("Baca masukan", r"f(#c#),\quad f'(#c#)", ask="Lambang mana yang sudah memakai masukan tertentu?", why=r"Pada $x=#c#$, nilai fungsi dan kemiringan masing-masing berupa bilangan."),
+             S("Bedakan perintah dan hasil", r"\frac{d}{dx}f(x)=f'(x)", ask="Mana perintah untuk menurunkan dan mana fungsi hasilnya?", why=r"Operator $\frac{d}{dx}$ bekerja pada $f(x)$. Hasilnya memberi kemiringan untuk tiap $x$.")],
       msg=r"Dengan tanda ′ berarti kemiringan, tanpa tanda ′ berarti tinggi. Kalau di dalam kurung ada bilangan, hasilnya satu bilangan; kalau ada $x$, hasilnya fungsi.", a="2..9", c="2..5", where="a!=c")
-mc(r"Titik $(\sqrt{#a#}, #b#)$ ada pada sebuah kurva. Nilai $\dfrac{dy}{dx}$ di titik itu adalah", "kemiringan kurva di titik itu; rumus turunannya harus dicari dulu",
+mc(r"Titik $(\sqrt{#a#}, #b#)$ ada pada sebuah kurva. Nilai $\dfrac{dy}{dx}$ di titik itu adalah", "kemiringan garis singgung di titik itu, yang belum bisa ditentukan dari koordinat saja",
    [(r"$\dfrac{#b#}{\sqrt{#a#}}$, yaitu $y$ dibagi $x$", "", r"$\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurva di titik itu. Yang kamu hitung adalah kemiringan garis dari titik asal ke titik itu."),
     (r"$\dfrac{\sqrt{#a#}}{#b#}$, yaitu $x$ dibagi $y$", "", r"Koordinat titik tidak dibagi satu sama lain. $\dfrac{dy}{dx}$ menanyakan seberapa miring kurvanya di sana."),
     (r"$#b#$, yaitu nilai $y$ di titik itu", "", r"$#b#$ adalah tinggi titiknya. Kemiringan adalah hal lain.")],
@@ -70,7 +72,7 @@ for _h in (-1, 0, 1):
                 _v, _m = _s * _d * _d / 3 + _k, _s * _d
                 if abs(_v) < 4.6: _hs.append((_h, _k, _s, _h + _d, "><"[_v < 0], "><"[_m < 0], "<>"[_v < 0], "<>"[_m < 0]))
 node("t_graph", "Dari grafik f ke grafik f′", "From the graph of f to the graph of f′", "t_idea c_read_inc c_read_sign", 5.25, topic="deriv_def")
-lesson(r"Di setiap $x$, baca kemiringan grafik $f$. Bilangan itulah tinggi grafik $f'$ di $x$ yang sama. Grafik $f$ naik: $f'$ di atas sumbu-$x$. Grafik $f$ turun: $f'$ di bawah sumbu-$x$. Garis singgung $f$ mendatar: $f'$ memotong atau menyentuh sumbu-$x$.",
+lesson(r"Di setiap $x$, baca kemiringan grafik $f$. Bilangan itulah tinggi grafik $f'$ di $x$ yang sama. Kemiringan positif menempatkan grafik $f'$ di atas sumbu-$x$, kemiringan negatif di bawahnya. Garis singgung $f$ mendatar: $f'$ memotong atau menyentuh sumbu-$x$.",
        r"\text{tinggi grafik } f' \text{ di } x = \text{kemiringan grafik } f \text{ di } x",
        viz=dict(x=(-4, 4), y=(-4, 4), fns=("x**3/6-x", dict(e="x**2/2-1", dash=1, c=2)), sliders=(("a", -3, 3, ".1", -2),), tangent=dict(fn=0, at="a"), pts=(("a", "a**2/2-1"),)),
        trap=r"Menebak bahwa $f'$ negatif karena grafik $f$ di bawah sumbu-$x$. Yang menentukan tanda $f'$ adalah arah grafik $f$, bukan tingginya.")
@@ -79,6 +81,8 @@ mc(r"Lihat titik $P$ pada grafik $y = f(x)$, di $x = #t[3]#$. Mana yang benar?",
     (r"$f(#t[3]#) #s:t[6]# 0$ dan $f'(#t[3]#) #s:t[5]# 0$", "c_read_sign", r"Arah grafiknya sudah benar. Untuk $f(#t[3]#)$: apakah $P$ di atas atau di bawah sumbu-$x$?"),
     (r"$f(#t[3]#) #s:t[6]# 0$ dan $f'(#t[3]#) #s:t[7]# 0$", "c_read", r"$f(#t[3]#)$ adalah tinggi titik $P$, $f'(#t[3]#)$ adalah kemiringan grafik di $P$. Baca keduanya terpisah.")],
    fig=lambda p: plot([lambda x: p["t"][2] * (x - p["t"][0]) ** 2 / 3 + p["t"][1]], pts=[(p["t"][3], p["t"][2] * (p["t"][3] - p["t"][0]) ** 2 / 3 + p["t"][1], True, "P")]),
+   steps=[S("Baca tinggi", r"f(#t[3]#) #s:t[4]# 0", ask=r"Di mana letak $P$ terhadap sumbu-$x$?", why=r"Ordinat positif di atas sumbu dan negatif di bawahnya."),
+          S("Baca kemiringan", r"f'(#t[3]#) #s:t[5]# 0", ask=r"Ke arah mana garis singgung di $P$ jika dibaca dari kiri ke kanan?", why=r"Garis yang menanjak memiliki kemiringan positif, sedangkan yang menurun memiliki kemiringan negatif.")],
    msg=r"Tinggi $P$ memberi tanda $f(#t[3]#)$. Arah grafik di $P$ memberi tanda $f'(#t[3]#)$.", t=_hs)
 match(r"Di kiri ada grafik $f$, di kanan ada grafik turunannya. Pasangkan.", [(_ff(0, 0), _ff(0, 1)), (_ff(1, 0), _ff(1, 1)), (_ff(2, 0), _ff(2, 1))],
       msg=r"Cari dulu tempat garis singgung $f$ mendatar: di sana $f'$ bernilai $0$. Lalu cocokkan: $f$ naik berarti $f'$ di atas sumbu-$x$. Garis lurus kemiringannya tetap, jadi $f'$-nya garis mendatar.",
@@ -143,7 +147,7 @@ node("t_diffable", "Di mana fungsi tidak punya turunan", "Where a function is no
 lesson(r"Turunan ada di suatu titik kalau grafiknya di sana punya satu garis singgung yang tidak tegak. Jadi turunan tidak ada di titik putus, di sudut patah, dan di titik yang garis singgungnya tegak.",
        r"f \text{ punya turunan di } a \;\Rightarrow\; f \text{ kontinu di } a \qquad (\text{tidak berlaku sebaliknya})",
        viz=dict(x=(-4, 4), y=(-1, 5), fns=("abs(x)",), sliders=(("h", -3, 3, ".1", 2),), secant=dict(fn=0, a="0", h="h")),
-       trap=r"Menganggap kontinu sudah cukup. $|x|$ kontinu di $0$, tetapi dari kiri kemiringannya $-1$ dan dari kanan $1$.")
+       ex=2, trap=r"Menganggap kontinu sudah cukup. $|x|$ kontinu di $0$, tetapi dari kiri kemiringannya $-1$ dan dari kanan $1$.")
 graph(r"Ketuk semua nilai $x$ di mana $f$ tidak punya turunan.",
       dict(fns=(dict(e="x-p+k", hi="p"), dict(e="p-x+k", lo="p", hi="r"), dict(e="(x-r)/2+j", lo="r")), pts=(("r", "p-r+k"), ("r", "j", "open"))),
       dict(t="x", ok=["p", "r"], tol=.4),
@@ -345,6 +349,7 @@ q(r"Diketahui $f(#c#) = #p#$, $f'(#c#) = #r#$, $g(#c#) = #u#$, dan $g'(#c#) = #v
 q(r"Seorang teman menduga $(fg)' = f' \cdot g'$. Uji dugaan itu dengan $f(x) = x^{#m#}$ dan $g(x) = x^{#n#}$.", ["(m+n)*x**(m+n-1)", "m*n*x**(m+n-2)"],
   {"m*n*x**(m+n-2)": ("", r"Untuk $(fg)'$, kalikan dulu $x^{#m#} \cdot x^{#n#}$, baru turunkan."), "m*n*x**(m*n-1)": ("b_exp_prod", r"$x^{#m#} \cdot x^{#n#}$ pangkatnya dijumlahkan, bukan dikalikan."), "m*x**(m-1)+n*x**(n-1)": ("", r"Itu turunan $x^{#m#} + x^{#n#}$, jumlahnya.")},
   labels=["$(fg)' =$", "$f' \\cdot g' =$"],
+  work=work(vals={"fg": "x**(m+n)", "(fg)'": "(m+n)*x**(m+n-1)", "f'g'": "m*n*x**(m+n-2)"}),
   steps=[S("Kalikan dulu", r"fg = x^{#m#} \cdot x^{#n#} = x^{#m+n#}", "b_exp_prod", "Pangkat dijumlahkan saat dikalikan.", ask=r"Berapa $x^{#m#} \cdot x^{#n#}$?"),
          S("Turunkan", l="(fg)' =", a="(m+n)*x**(m+n-1)", skill="t_pow", why="Ini turunan yang sebenarnya.", ask=r"Berapa turunan $x^{#m+n#}$?"),
          S("Hitung dugaannya", l=r"f' \cdot g' =", line=r"f' \cdot g' = #m*x**(m-1)# \cdot #n*x**(n-1)# = #m*n*x**(m+n-2)#", a="m*n*x**(m+n-2)", skill="t_pow", why="Pangkatnya pun berbeda, jadi dugaan itu salah. Satu contoh sudah cukup untuk menjatuhkannya.", ask=r"Berapa $f'$ dan $g'$ masing-masing?")],
@@ -380,6 +385,7 @@ q(r"Diketahui $f(#c#) = #p#$, $f'(#c#) = #r#$, $g(#c#) = #u#$, dan $g'(#c#) = #v
   {"Rational(r,v)": ("", r"Itu $\dfrac{f'}{g'}$. Uji aturan itu pada $\dfrac{x^3}{x}$: apakah hasilnya $2x$?"),
    "Rational(p*v-r*u,u*u)": ("", r"Urutannya terbalik: mulai dari $f'g$."), "r*u-p*v": ("", r"Pembilangnya benar. Masih harus dibagi $g(#c#)^2$."),
    "Rational(r*u-p*v,u)": ("", r"Pembilangnya benar. Penyebutnya $g(#c#)^2$, bukan $g(#c#)$.")},
+  work=work(vals={"f'g-fg'": "r*u-p*v", "g^2": "u**2", "(f/g)'(#c#)": "(r*u-p*v)/u**2"}),
   steps=[S("Tulis aturannya", r"\left(\dfrac{f}{g}\right)' = \dfrac{f'g - fg'}{g^2}", why=r"Turunan pembilang disebut lebih dulu.", ask="Apa bunyi aturan hasil bagi?"),
          S("Pembilang", l="f'g - fg' =", line=r"f'g - fg' = (#r#)(#u#) - (#p#)(#v#) = #r*u-p*v#", a="r*u-p*v", skill="a_order_neg", why=r"$(#r#)(#u#) = #r*u#$ dan $(#p#)(#v#) = #p*v#$.", ask=r"Berapa $f'g$ dan $fg'$ di $x = #c#$?"),
          S("Bagi kuadrat penyebut", l=r"\left(\dfrac{f}{g}\right)'(#c#) =", a="Rational(r*u-p*v,u*u)", skill="a_fr_simp", why=r"$g(#c#)^2 = #u*u#$.", ask=r"Berapa $g(#c#)^2$?")],
@@ -449,6 +455,7 @@ lesson(r"Supaya sambungan dua rumus di $x = c$ mulus, dua syarat harus dipenuhi:
 q(r"Diketahui $f(x) = \begin{cases} #a*x**2# & x \leq #c# \\ mx + b & x > #c# \end{cases}$. Tentukan $m$ dan $b$ supaya $f$ punya turunan di $x = #c#$.", ["2*a*c", "-a*c*c"],
   {"a*c": ("t_pow", r"Itu membuat tingginya cocok kalau $b = 0$. Kemiringan dari kiri adalah turunan $#a*x**2#$ di $x = #c#$."), "a*c*c": ("t_notation", r"Itu tinggi grafik di $x = #c#$. $m$ adalah kemiringan.")},
   labels=["$m =$", "$b =$"],
+  work=work(vals={"m": "2*a*c", "b": "-a*c*c"}),
   steps=[S("Samakan kemiringan", l="m =", a="2*a*c", skill="t_at", why=r"Kemiringan dari kiri: turunan $#a*x**2#$ adalah $#2*a*x#$, lalu $x = #c#$. Kemiringan garis di kanan adalah $m$.", ask=r"Berapa kemiringan $#a*x**2#$ di $x = #c#$?"),
          S("Samakan tinggi", r"#a# \cdot #c#^2 = #2*a*c# \cdot #c# + b", "l_cont", r"Kalau tingginya berbeda, grafiknya putus di $x = #c#$.", ask=r"Berapa tinggi kedua rumus di $x = #c#$?"),
          S("Selesaikan b", l="b =", line=r"b = #a*c*c# - #2*a*c*c# = #-a*c*c#", a="-a*c*c", skill="b_eq1", why=r"Garis $y = #2*a*c#x #+-a*c*c#$ adalah garis singgung $y = #a*x**2#$ di $x = #c#$.", ask=r"Berapa $b$ kalau $#a*c*c# = #2*a*c*c# + b$?")],
@@ -462,7 +469,7 @@ mc(r"$f(x) = \begin{cases} x^2 & x \leq #c# \\ #2*c#x + #d# & x > #c# \end{cases
 node("t_deflim", "Mengenali limit sebagai turunan", "Recognising a limit as a derivative", "t_def t_at", 5.45, topic="deriv_rules")
 lesson(r"Limit berbentuk $\frac{f(a+h) - f(a)}{h}$ adalah $f'(a)$. Cocokkan bentuknya: apa $f$-nya dan berapa $a$-nya? Setelah itu cukup pakai aturan turunan.",
        r"\lim_{h \to 0} \frac{f(a+h) - f(a)}{h} = f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}",
-       trap=r"Mengira hasilnya $0$ karena pembilangnya menuju $0$. Penyebutnya juga menuju $0$.")
+       ex=2, trap=r"Mengira hasilnya $0$ karena pembilangnya menuju $0$. Penyebutnya juga menuju $0$.")
 mc(r"$\displaystyle\lim_{h \to 0} \dfrac{(#c# + h)^{#n#} - #c**n#}{h}$ adalah turunan dari fungsi apa, di titik mana?", r"$f(x) = x^{#n#}$ di $x = #c#$",
    [(r"$f(x) = x^{#n#}$ di $x = 0$", "", r"Yang menuju $0$ adalah $h$. Bilangan yang ditambah $h$ adalah titiknya."),
     (r"$f(x) = #n#x^{#n-1#}$ di $x = #c#$", "", r"Itu sudah turunannya. Yang ditanya fungsi sebelum diturunkan: apa yang dipangkatkan $#n#$?"),
@@ -470,12 +477,14 @@ mc(r"$\displaystyle\lim_{h \to 0} \dfrac{(#c# + h)^{#n#} - #c**n#}{h}$ adalah tu
    msg=r"$f(#c# + h) = (#c# + h)^{#n#}$ dan $f(#c#) = #c#^{#n#} = #c**n#$ cocok dengan $f(x) = x^{#n#}$ di $x = #c#$.", c=[2, 3, 4], n=[3, 4, 5], where="c**n<700")
 q(r"Berapa $\displaystyle\lim_{h \to 0} \dfrac{(#c# + h)^{#n#} - #c**n#}{h}$? Baca sebagai turunan, tanpa menjabarkan.", "n*c**(n-1)",
   {"0": ("", r"Pembilangnya memang menuju $0$, tetapi penyebutnya juga. Bentuk apa ini?"), "c**n": ("t_notation", r"Itu $f(#c#)$. Limit ini adalah $f'(#c#)$."), "c**(n-1)": ("t_pow", r"Fungsi dan titiknya sudah benar. Pangkat $#n#$ seharusnya turun ke depan.")},
+  work=work(vals={"f(x)": "x**n", "f'(x)": "n*x**(n-1)", "f'(#c#)": "n*c**(n-1)"}),
   steps=[S("Cocokkan bentuknya", r"f(x) = x^{#n#}, \quad a = #c#", why=r"$f(#c# + h) = (#c# + h)^{#n#}$ dan $f(#c#) = #c**n#$.", ask=r"Fungsi apa yang nilainya $(#c# + h)^{#n#}$ di $x = #c# + h$?"),
          S("Turunkan", l="f'(x) =", a="n*x**(n-1)", skill="t_pow", why="Limitnya adalah $f'(#c#)$, jadi aturan pangkat bisa dipakai.", ask=r"Berapa turunan $x^{#n#}$?"),
          S("Masukkan titiknya", l="f'(#c#) =", a="n*c**(n-1)", skill="t_at", why=r"$#n# \cdot #c#^{#n-1#} = #n*c**(n-1)#$.", ask=r"Berapa $f'(#c#)$?")],
   c=[2, 3, 4, 5], n=[3, 4, 5, 6], where="c**(n-1)<130", first=dict(c=2, n=5))
 q(r"Berapa $\displaystyle\lim_{x \to #c*c#} \dfrac{\sqrt{x} - #c#}{x - #c*c#}$? Baca sebagai turunan $\sqrt{x}$.", "Rational(1,2*c)",
   {"0": ("", r"Pembilangnya memang menuju $0$, tetapi penyebutnya juga. Bentuk apa ini?"), "c": ("t_notation", r"Itu $f(#c*c#) = \sqrt{#c*c#}$. Limit ini adalah $f'(#c*c#)$."), "Rational(1,2*c*c)": ("a_sqrt", r"Turunannya $\frac{1}{2\sqrt{x}}$. Berapa $\sqrt{#c*c#}$?")},
+  work=work(vals={"f(x)": "sqrt(x)", "f'(x)": "1/(2*sqrt(x))", "f'(#c*c#)": "1/(2*c)"}),
   steps=[S("Cocokkan bentuknya", r"f(x) = \sqrt{x}, \quad a = #c*c#, \quad f(a) = #c#", why=r"Bentuknya $\frac{f(x) - f(a)}{x - a}$ dengan $x \to a$.", ask=r"Apa $f$ dan apa $a$ di limit ini?"),
          S("Turunkan", l="f'(x) =", a="1/(2*sqrt(x))", skill="t_powfr", why=r"$\sqrt{x} = x^{1/2}$.", ask=r"Berapa turunan $\sqrt{x}$?"),
          S("Masukkan titiknya", l="f'(#c*c#) =", a="Rational(1,2*c)", skill="t_at", why=r"$\sqrt{#c*c#} = #c#$.", ask=r"Berapa $f'(#c*c#)$?")],
@@ -522,6 +531,7 @@ q(r"Berapa $\displaystyle\lim_{h \to 0} \dfrac{\sin\left(#s:u[1]# + h\right) - \
    "1": ("t_deflim", r"$\dfrac{\sin h}{h} \to 1$, tetapi pembilang ini bukan $\sin h$. Limit ini berbentuk turunan: dari fungsi apa, di titik mana?"),
    "sin(u[0])": ("t_deflim", r"Itu $f(a)$. Limit ini adalah $f'(a)$.")},
   form="any",
+  work=work(vals={"f(x)": "sin(x)", "f'(x)": "cos(x)", "f'(#u[0]#)": "cos(u[0])"}),
   steps=[S("Cocokkan bentuknya", r"\lim_{h \to 0} \dfrac{f(a+h) - f(a)}{h} \text{ dengan } f(x) = \sin x,\ a = #s:u[1]#", "t_deflim", "Ini definisi turunan, jadi tidak perlu dihitung dari awal.", ask=r"Limit ini adalah turunan fungsi apa?"),
          S("Turunkan", l="f'(x) =", a="cos(x)", why=r"Turunan $\sin x$.", ask=r"Berapa turunan $\sin x$?"),
          S("Masukkan sudutnya", l=r"f'(a) =", a="cos(u[0])", skill="d_special_r", why=r"$a = #s:u[1]#$.", ask=r"Berapa $\cos #s:u[1]#$?")],
@@ -624,7 +634,7 @@ match(r"Pasangkan bentuk yang artinya sama.", [(r"$#s:g[0]#^{#n#} x$", r"$#s:g[1
 node("t_layers", "Fungsi luar dan fungsi dalam", "Outer and inner function", "t_input c_decomp", 5.45, topic="chain")
 lesson(r"Bayangkan menghitung $y$ untuk satu nilai $x$. Yang dihitung pertama adalah fungsi dalam, yang dihitung terakhir adalah fungsi luar. Beri nama fungsi dalamnya $u$.",
        r"y = \cos^3(5x): \qquad x \;\to\; 5x \;\to\; \cos(5x) \;\to\; \big(\cos(5x)\big)^3",
-       trap=r"$\cos^3 u$ berarti $(\cos u)^3$. Pangkatnya dikerjakan terakhir, jadi pangkat itulah fungsi terluar.")
+       ex=2, trap=r"$\cos^3 u$ berarti $(\cos u)^3$. Pangkatnya dikerjakan terakhir, jadi pangkat itulah fungsi terluar.")
 tap(r"$y = \cos^{#n#}(#a*x**2-b*x#)$. Ketuk fungsi paling dalam: yang dihitung pertama.", r"y = <<all:<<c:\cos>><<n:^{#n#}>>\left( <<u:#a*x**2-b*x#>> \right)>>", "u",
     {"c": ("t_input", r"Sebelum $\cos$ bisa bekerja, ia butuh masukan. Apa yang harus dihitung dulu?"), "n": ("d_trig_pow", r"Pangkat $#n#$ dikerjakan terakhir, pada hasil $\cos$."), "all": ("", r"Itu seluruh $y$. Bagian mana yang dihitung paling awal?")},
     msg=r"Urutannya: hitung $#a*x**2-b*x#$, ambil $\cos$-nya, lalu pangkatkan $#n#$.", a="2..6", b="2..7", n=[2, 3, 4, 5], first=dict(a=4, b=2, n=3))
@@ -693,6 +703,7 @@ flaw(r"Ketuk baris pertama yang salah dalam menurunkan $y = #s:g[0]#(#a*x**2+b*x
      msg=r"Kedua turunan sudah benar, tetapi digabung dengan cara yang salah. $\dfrac{du}{dx}$ mengalikan dari luar; isinya tetap $u = #a*x**2+b*x#$.", a="2..6", b=[-5, -3, -2, 2, 3, 5], g=[(r"\sin", r"\cos"), (r"\tan", r"\sec^2")], first=dict(a=4, b=-2, g=(r"\sin", r"\cos")))
 q(r"Di suatu titik, $u$ berubah $#a#$ kali secepat $x$, dan $y$ berubah $#s:t[0]#$ kali secepat $u$. Berapa $\dfrac{dy}{dx}$ di titik itu?", "a*t[1]",
   {"a+t[1]": ("", r"Coba dengan bilangan: $x$ naik $1$, jadi $u$ naik $#a#$. Kalau $u$ naik $#a#$, berapa $y$ naik?"), "t[1]": ("", r"Itu $\dfrac{dy}{du}$. $u$ sendiri juga berubah lebih cepat daripada $x$."), "a": ("", r"Itu $\dfrac{du}{dx}$. Bagaimana $y$ menanggapi perubahan $u$?")},
+  work=work(vals={"du/dx": "a", "dy/du": "t[1]", "dy/dx": "a*t[1]"}),
   steps=[S("Tulis yang diketahui", r"\dfrac{du}{dx} = #a#, \quad \dfrac{dy}{du} = #s:t[0]#", "t_notation", "“Berubah sekian kali secepat” adalah turunan.", ask=r"Turunan mana yang bernilai $#a#$, dan mana yang bernilai $#s:t[0]#$?"),
          S("Ikuti satu langkah kecil", r"\Delta x = 1 \;\Rightarrow\; \Delta u = #a# \;\Rightarrow\; \Delta y = #s:t[0]# \cdot #a#", why=r"Perubahan $x$ diperbesar dua kali berturut-turut.", ask=r"Kalau $x$ naik $1$, berapa $u$ naik, lalu berapa $y$ naik?"),
          S("Kalikan", l=r"\dfrac{dy}{dx} =", a="a*t[1]", why=r"$\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$.", ask="Bagaimana kedua laju itu digabung?")],
@@ -700,6 +711,7 @@ q(r"Di suatu titik, $u$ berubah $#a#$ kali secepat $x$, dan $y$ berubah $#s:t[0]
 q(r"Garis penuh adalah grafik $y = \sin(#a#x)$, garis satunya $y = \sin x$. Berapa kemiringan $y = \sin(#a#x)$ di $x = 0$?", "a",
   {"1": ("", r"Itu kemiringan $\sin x$ di $0$. Grafik $\sin(#a#x)$ di sana lebih curam: isinya, $#a#x$, juga berubah."), "0": ("t_at", r"Itu tingginya, $\sin 0$. Yang ditanya kemiringannya.")},
   fig=lambda p: plot([lambda x: math.sin(i(p, "a") * x), lambda x: math.sin(x)], xr=(-math.pi / 2, math.pi / 2), yr=(-1.5, 1.5), pi=True),
+  work=work(vals={"y": "sin(a*x)", "y'": "a*cos(a*x)", "y'(0)": "a"}),
   steps=[S("Turunkan", l="y' =", a="a*cos(a*x)", why=r"Luar: $\cos(#a#x)$. Dalam: $#a#$.", ask=r"Berapa turunan $\sin(#a#x)$?"),
          S("Masukkan x = 0", l="y'(0) =", line=r"y'(0) = #a#\cos 0 = #a#", a="a", skill="d_axis", why=r"$\cos 0 = 1$. $\sin(#a#x)$ bergerak $#a#$ kali secepat $\sin x$, jadi $#a#$ kali lebih curam.", ask=r"Berapa $\cos 0$?")],
   a="2..6", first=dict(a=2))
@@ -863,6 +875,7 @@ q(r"Diketahui $g(#c#) = #d#$, $g'(#c#) = #p#$, $f'(#c#) = #r#$, $f(#d#) = #w#$, 
    "v": ("t_chain", r"$f'(g(#c#))$ sudah benar. Masih harus dikali $g'(#c#)$."),
    "w": ("t_at", r"Itu $F(#c#)$, nilainya. Yang ditanya turunannya."),
    "w*p": ("t_chain", r"Fungsi luarnya juga harus diturunkan: pakai $f'(#d#)$, bukan $f(#d#)$.")},
+  work=work(vals={"g(#c#)": "d", "f'(#d#)": "v", "g'(#c#)": "p", "F'(#c#)": "v*p"}),
   steps=[S("Tulis aturannya", r"F'(#c#) = f'(g(#c#)) \cdot g'(#c#)", "t_chain", r"Turunkan luarnya dengan isi dibiarkan, lalu kalikan turunan dalamnya.", ask=r"Bagaimana aturan rantai untuk $f(g(x))$ di $x = #c#$?"),
          S("Cari masukan f", r"g(#c#) = #d#", "c_comp", r"$f$ menerima $g(#c#)$, bukan $#c#$.", ask=r"Bilangan apa yang masuk ke $f$?"),
          S("Masukkan nilainya", l="F'(#c#) =", line=r"F'(#c#) = f'(#d#) \cdot g'(#c#) = (#v#)(#p#) = #v*p#", a="v*p", skill="a_neg_mul", ask=r"Berapa $f'(#d#) \cdot g'(#c#)$?", why=r"$f'(#c#) = #r#$ tidak dipakai sama sekali.")],
@@ -872,6 +885,7 @@ q(r"Diketahui $F(x) = f(x^2)$ dan $f'(#c*c#) = #m#$. Berapa $F'(#c#)$?", "2*c*m"
    "c*c*m": ("t_chain", r"Yang mengalikan adalah turunan $x^2$, bukan $x^2$ itu sendiri."),
    "2*c*c*m": ("t_at", r"Turunan $x^2$ dihitung di $x = #c#$, bukan di $#c*c#$."),
    "2*m": ("t_pow", r"Turunan $x^2$ adalah $2x$. Berapa nilainya di $x = #c#$?")},
+  work=work(vals={"u": "x**2", "du/dx": "2*x", "F'(#c#)": "2*c*m"}),
   steps=[S("Turunkan", r"F'(x) = f'(x^2) \cdot 2x", "t_chain", r"Luar: $f$. Dalam: $x^2$.", ask=r"Apa rumus $F'(x)$?"),
          S("Masukkan x", l="F'(#c#) =", line=r"F'(#c#) = f'(#c*c#) \cdot #2*c# = #m# \cdot #2*c# = #2*c*m#", a="2*c*m", skill="a_neg_mul", ask=r"Berapa $x^2$ dan $2x$ di $x = #c#$?", why=r"Masukan $f'$ adalah $#c#^2 = #c*c#$, sedangkan $2x$ dihitung di $x = #c#$.")],
   c="2..6", m=[-5, -3, -2, 2, 3, 4, 7], where="m!=c and m!=2*c", first=dict(c=3, m=4))
@@ -881,7 +895,7 @@ match(r"$f$ sembarang fungsi yang punya turunan. Pasangkan dengan turunannya.", 
 node("t_chain_mix", "Memilih dan menggabungkan aturan", "Choosing and combining the rules", "t_chain_root t_trigmix b_fac_common", 5.85, topic="chain")
 lesson(r"Tanyakan: apa yang dikerjakan terakhir kalau $y$ dihitung? Perkalian berarti aturan hasil kali, pembagian berarti hasil bagi, fungsi seperti $\sin$ atau pangkat berarti aturan rantai. Setelah itu tangani tiap bagiannya.",
        r"\big(x^2\sin(3x)\big)' = \underbrace{2x\sin(3x)}_{f'g} + \underbrace{x^2 \cdot 3\cos(3x)}_{f\,g'}",
-       trap=r"$\sin(x^2)$ komposisi, $x^2 \sin x$ hasil kali. Yang satu memakai aturan rantai, yang lain aturan hasil kali.")
+       ex=2, trap=r"$\sin(x^2)$ komposisi, $x^2 \sin x$ hasil kali. Yang satu memakai aturan rantai, yang lain aturan hasil kali.")
 match(r"Aturan mana yang dipakai pertama untuk tiap fungsi?", [(r"$x^{#n#}\sin x$", "hasil kali"), (r"$\sin(x^{#n#})$", "rantai"), (r"$\dfrac{\sin x}{x^{#n#}}$", "hasil bagi"), (r"$x^{#n#} + \sin x$", "jumlah: suku demi suku")],
       msg=r"Lihat operasi yang dikerjakan terakhir: kali, $\sin$, bagi, atau tambah.", n="2..13")
 q(r"Turunkan $y = x^{#m#}#s:g[0]#(#g[3]#x)$.", "m*x**(m-1)*g[1]+x**m*g[2]*g[3]",
@@ -1018,7 +1032,7 @@ q(r"Batu dilempar ke atas dari tepi tebing. Tingginya di atas permukaan laut $s(
          S("Kecepatan saat itu", l="v(#w#) =", a="10*m-10*w", skill="t_at", ask=r"Berapa $v(#w#)$?", why="Negatif, karena batunya bergerak turun."),
          S("Laju", l=r"|v(#w#)| =", a="10*w-10*m", skill="a_abs", ask="Apa bedanya laju dengan kecepatan?", why="Laju tidak punya tanda.")],
   m="1..4", w="3..7", where="w>2*m and w!=10*m", first=dict(m=1, w=4))
-mc(r"Bola dilempar ke atas. Di titik tertinggi, bagaimana $v$ dan $a$ (arah atas positif)?", r"$v = 0$ dan $a = -10$ m/detik²",
+mc(r"Bola dilempar tegak ke atas tanpa hambatan udara. Gunakan $g=10$ m/detik². Di titik tertinggi, bagaimana $v$ dan $a$ (arah atas positif)?", r"$v = 0$ dan $a = -10$ m/detik²",
    [(r"$v = 0$ dan $a = 0$", "t_motion", r"Kalau $a = 0$, kecepatannya tidak berubah dan bola akan diam di sana selamanya."),
     (r"$v = -10$ m/detik dan $a = 0$", "t_motion", r"$v = -10$ m/detik berarti bola sudah turun. Di puncak bola berhenti sesaat."),
     (r"$v > 0$ dan $a = -10$ m/detik²", "t_motion", r"Percepatannya benar. Tetapi kalau $v > 0$, bola masih naik, jadi belum di puncak.")],
@@ -1028,9 +1042,9 @@ mc(r"Bola dilempar ke atas. Di titik tertinggi, bagaimana $v$ dan $a$ (arah atas
 # Turunan implisit (implicit)
 # ====================================================================
 node("t_yofx", "y bergantung pada x", "y depends on x", "t_chain t_prod", 5.75, topic="implicit")
-lesson(r"Pada kurva, $y$ berubah ketika $x$ berubah. Jadi $y$ adalah fungsi dari $x$ yang rumusnya belum diketahui, dan $y^3$ adalah komposisi. Setiap kali $y$ diturunkan terhadap $x$, aturan rantai memunculkan $\dfrac{dy}{dx}$.",
+lesson(r"Pada bagian kurva yang dapat ditulis sebagai $y=f(x)$, kita bisa menurunkan $y^3$ sebagai komposisi meski rumus $f$ belum diketahui. Setiap kali $y$ diturunkan terhadap $x$, aturan rantai memunculkan $\dfrac{dy}{dx}$.",
        r"\frac{d}{dx}\,x^3 = 3x^2 \qquad \frac{d}{dx}\,y^3 = 3y^2\,\frac{dy}{dx} \qquad \frac{d}{dx}(xy) = y + x\,\frac{dy}{dx}",
-       trap=r"Menulis $\dfrac{d}{dx}y^3 = 3y^2$. Itu turunan terhadap $y$, padahal yang diminta terhadap $x$.")
+       ex=3, trap=r"Menulis $\dfrac{d}{dx}y^3 = 3y^2$. Itu turunan terhadap $y$, padahal yang diminta terhadap $x$.")
 match(r"Turunkan terhadap $x$, dengan $y$ fungsi dari $x$. Pasangkan.", [(r"$x^{#n#}$", r"$#n#x^{#n-1#}$"), (r"$y^{#n#}$", r"$#n#y^{#n-1#}\,y'$"), (r"$#n#xy$", r"$#n#y + #n#x\,y'$"), (r"$#n#y$", r"$#n#\,y'$")], [r"$#n#y^{#n-1#}$"],
       msg=r"Hanya suku yang memuat $y$ yang menghasilkan $y'$. $#n#xy$ adalah hasil kali $x$ dan $y$, jadi ada dua bagian.", n="3..14")
 mc(r"$y$ adalah fungsi dari $x$. Apa hasil $\dfrac{d}{dx}\big(#s:t[0]#\big)$?", r"$#s:t[1]#\,y'$",
@@ -1044,6 +1058,7 @@ q(r"$y$ adalah fungsi dari $x$, dan $\dfrac{d}{dx}\big(#s:t[0]#\big) = A + B\,y'
    "n*x**m*y**(n-1)": ("", r"Tertukar. $y'$ muncul dari faktor $y$, jadi bagian ini adalah $B$."),
    "m*x**(m-1)": ("t_prod", r"Saat faktor $x$ diturunkan, faktor $y$ dibiarkan, tidak hilang.")},
   labels=["$A =$", "$B =$"], form="any", let={"m": "t[1]", "n": "t[2]"},
+  work=work(vals={"A": "m*x**(m-1)*y**n", "B": "n*x**m*y**(n-1)"}),
   steps=[S("Turunkan faktor x", l="A =", a="m*x**(m-1)*y**n", skill="t_prod", ask=r"Berapa turunan faktor $x$, dengan faktor $y$ dibiarkan?", why=r"Bagian pertama aturan hasil kali. Belum ada $y'$ di sini."),
          S("Turunkan faktor y", r"#x**m# \cdot \dfrac{d}{dx}(#y**n#) = #x**m# \cdot #n*y**(n-1)#\,y'", "t_chain", r"$y$ bergantung pada $x$, jadi aturan rantai memunculkan $y'$.", ask=r"Berapa turunan faktor $y$ terhadap $x$?"),
          S("Baca B", l="B =", a="n*x**m*y**(n-1)", ask=r"Apa yang mengalikan $y'$?", why=r"Semua yang berdiri di depan $y'$.")],
@@ -1175,6 +1190,8 @@ lesson(r"Setiap “bertambah sekian per detik” adalah turunan terhadap $t$. Tu
        trap=r"Mencampur nilai dengan laju. “Saat jari-jarinya $5$ cm” adalah $r = 5$, bukan $\dfrac{dr}{dt} = 5$.")
 match(r"Sebuah balon berbentuk bola. Pasangkan kalimat dengan lambangnya ($V$ volume, $r$ jari-jari, $t$ detik).",
       [(r"jari-jarinya bertambah $#a#$ cm per detik", r"$\dfrac{dr}{dt} = #a#$"), (r"udara keluar $#a#$ cm³ per detik", r"$\dfrac{dV}{dt} = -#a#$"), (r"saat jari-jarinya $#a#$ cm", r"$r = #a#$"), (r"seberapa cepat volumenya berubah?", r"$\dfrac{dV}{dt} = \,?$")], [r"$\dfrac{dr}{dt} = -#a#$"],
+      steps=[S("Bedakan nilai dan laju", r"r=#a#,\qquad \frac{dr}{dt}=#a#", ask="Apa beda satuan cm dan cm per detik?", why=r"Yang pertama menyatakan ukuran pada satu saat, yang kedua menyatakan pertambahannya per satuan waktu."),
+             S("Baca arah perubahan", r"\frac{dV}{dt}=-#a#", ask="Apa yang terjadi pada volume ketika udara keluar?", why=r"Volume berkurang, sehingga laju perubahannya negatif.")],
       msg=r"Kata “per detik” menandakan turunan terhadap $t$. Udara keluar berarti volumenya mengecil, jadi turunannya negatif.", a="2..14")
 _rs = [("Kedalaman air di bak turun $%s$ cm per menit.", r"\dfrac{dh}{dt}", "-", "h", "kedalaman", (2, 3, 5)), ("Sisi persegi bertambah $%s$ cm per detik.", r"\dfrac{ds}{dt}", "", "s", "panjang sisi", (2, 3, 4)),
        ("Mobil mendekati rumahmu dengan laju $%s$ km/jam. $x$ adalah jaraknya dari rumahmu.", r"\dfrac{dx}{dt}", "-", "x", "jarak", (40, 60, 80)), ("Bola salju mencair sehingga volumenya berkurang $%s$ cm³ per menit.", r"\dfrac{dV}{dt}", "-", "V", "volume", (6, 8, 10)),
@@ -1204,6 +1221,7 @@ _rel = [(a, b, c, sp.sympify(d, locals=SYM), sp.sympify(e, locals=SYM), SYM[c]) 
 q(r"Diketahui $#s:u[0]#$, dan keduanya berubah menurut waktu. Kalau ditulis $\dfrac{d#s:u[1]#}{dt} = K \cdot \dfrac{d#s:u[2]#}{dt}$, apa $K$?", "u[3]",
   {"u[4]": ("t_pow", r"Itu $#s:u[1]#$ sendiri. Ruas kanan juga harus diturunkan."), "u[3]/u[5]": ("t_pow", r"Periksa pangkat $#s:u[2]#$ setelah diturunkan: pangkatnya berkurang satu saja.")},
   labels=["$K =$"], form="any",
+  work=work(vals={"#s:u[1]#": "u[4]", "K": "u[3]"}),
   steps=[S("Turunkan terhadap hurufnya", l=r"\dfrac{d#s:u[1]#}{d#s:u[2]#} =", a="u[3]", skill="t_powfr", ask=r"Berapa turunan ruas kanan terhadap $#s:u[2]#$?", why=r"Bilangan di depannya dibiarkan."),
          S("Aturan rantai", r"\dfrac{d#s:u[1]#}{dt} = \dfrac{d#s:u[1]#}{d#s:u[2]#} \cdot \dfrac{d#s:u[2]#}{dt}", "t_chain", r"$#s:u[2]#$ sendiri berubah menurut $t$.", ask=r"Faktor apa yang muncul karena $#s:u[2]#$ bergantung pada $t$?"),
          S("Baca K", l="K =", a="u[3]", ask=r"Apa yang mengalikan $\dfrac{d#s:u[2]#}{dt}$?", why="Nilainya masih berubah menurut ukurannya, jadi belum berupa bilangan.")],
@@ -1226,16 +1244,18 @@ q(r"Tetesan minyak membentuk lingkaran di permukaan air. Jari-jarinya bertambah 
    "0": ("t_at", r"Sepertinya $r = #r#$ dimasukkan sebelum menurunkan. Luasnya terus berubah, jadi turunkan dulu."),
    "pi*r**2*v": ("t_pow", r"Yang mengalikan $\dfrac{dr}{dt}$ adalah turunan luas, bukan luasnya sendiri."),
    "pi*v**2": ("t_rel_diff", r"Lajunya tidak dimasukkan ke rumus luas. Turunkan $A = \pi r^2$ terhadap $t$.")},
+  work=work(vals={"dr/dt": "v", "dA/dr": "2*pi*r", "dA/dt": "2*pi*r*v"}),
   steps=[S("Terjemahkan", r"\dfrac{dr}{dt} = #v#, \quad \dfrac{dA}{dt} = \,? \;\text{ saat }\; r = #r#", "t_rel_setup", "Kata “per detik” menandakan turunan terhadap waktu.", ask="Apa yang diketahui, dan apa yang ditanya, sebagai turunan?"),
          S("Persamaannya", r"A = \pi r^2", "d_circ", r"Berlaku setiap saat, jadi boleh diturunkan terhadap $t$.", ask=r"Apa hubungan $A$ dan $r$?"),
          S("Turunkan terhadap t", r"\dfrac{dA}{dt} = 2\pi r \cdot \dfrac{dr}{dt}", "t_rel_diff", r"$r$ bergantung pada $t$: aturan rantai.", ask=r"Berapa turunan $\pi r^2$ terhadap $t$?"),
          S("Baru masukkan nilainya", l=r"\dfrac{dA}{dt} =", line=r"\dfrac{dA}{dt} = 2\pi \cdot #r# \cdot #v# = #2*pi*r*v#", a="2*pi*r*v", skill="t_at", ask=r"Berapa hasilnya di $r = #r#$?", why=r"Semakin besar lingkarannya, semakin cepat luasnya bertambah.")],
   r=[3, 4, 5, 6, 8, 10], v=[2, 3, 4, 5], where="r!=v", first=dict(r=5, v=2))
-q(r"Udara ditiupkan ke balon berbentuk bola sebanyak $#K#\pi$ cm³/detik. Seberapa cepat jari-jarinya bertambah (cm/detik) saat jari-jarinya $#r#$ cm? Volume bola $V = \dfrac{4}{3}\pi r^3$.", "Rational(K,4*r*r)",
+q(r"Volume balon berbentuk bola bertambah $#K#\pi$ cm³/detik. Seberapa cepat jari-jarinya bertambah (cm/detik) saat jari-jarinya $#r#$ cm? Volume bola $V = \dfrac{4}{3}\pi r^3$.", "Rational(K,4*r*r)",
   {"4*pi*r**2*K*pi": ("b_formula", r"Yang diketahui $\dfrac{dV}{dt}$, yang ditanya $\dfrac{dr}{dt}$. Jadi bagi, bukan kalikan, dengan $4\pi r^2$."),
    "4*r**2*K": ("b_formula", r"Yang diketahui $\dfrac{dV}{dt}$, yang ditanya $\dfrac{dr}{dt}$. Jadi bagi, bukan kalikan, dengan $4\pi r^2$."),
    "Rational(3*K,4*r**3)": ("t_rel_diff", r"Yang membagi adalah turunan volumenya terhadap $r$, bukan volumenya sendiri."),
    "4*pi*r**2": ("t_rel_diff", r"Itu $\dfrac{dV}{dr}$. Hubungkan dengan $\dfrac{dV}{dt} = #K#\pi$ dan $\dfrac{dr}{dt}$.")},
+  work=work(vals={"dV/dt": "K*pi", "dV/dr": "4*pi*r*r", "dr/dt": "K/(4*r*r)"}),
   steps=[S("Terjemahkan", r"\dfrac{dV}{dt} = #K#\pi, \quad \dfrac{dr}{dt} = \,? \;\text{ saat }\; r = #r#", "t_rel_setup", r"cm³ per detik adalah laju volume.", ask="Laju apa yang diketahui, dan laju apa yang ditanya?"),
          S("Turunkan terhadap t", r"\dfrac{dV}{dt} = 4\pi r^2 \cdot \dfrac{dr}{dt}", "t_rel_diff", r"$\frac{4}{3} \cdot 3 = 4$, dan $r$ bergantung pada $t$.", ask=r"Berapa turunan $\frac{4}{3}\pi r^3$ terhadap $t$?"),
          S("Masukkan nilainya", r"#K#\pi = 4\pi \cdot #r*r# \cdot \dfrac{dr}{dt}", "t_at", r"$r^2 = #r*r#$.", ask=r"Bagaimana persamaannya di $r = #r#$?"),
@@ -1249,6 +1269,7 @@ q(r"Tangga $#u[2]#$ m bersandar pada dinding tegak. Kakinya bergeser menjauhi di
    "u[1]": ("t_notation", r"Itu tinggi ujung atasnya. Yang ditanya lajunya."),
    "0": ("t_at", r"Sepertinya nilainya dimasukkan sebelum menurunkan. Hanya panjang tangga yang tetap.")},
   fig=lambda p: rtri("x", "y", str(p["u"][2])),
+  work=work(vals={"y": "u[1]", "dx/dt": "v", "dy/dt": "-u[0]*v/u[1]"}),
   steps=[S("Terjemahkan", r"\dfrac{dx}{dt} = #v#, \quad \dfrac{dy}{dt} = \,? \;\text{ saat }\; x = #u[0]#", "t_rel_setup", r"$x$ adalah jarak kaki tangga ke dinding.", ask="Laju apa yang diketahui, dan laju apa yang ditanya?"),
          S("Persamaannya", r"x^2 + y^2 = #u[2]#^2", "d_pyth", r"Panjang tangga tidak berubah, jadi boleh langsung ditulis $#u[2]#$.", ask=r"Apa hubungan $x$, $y$, dan panjang tangga?"),
          S("Turunkan terhadap t", r"2x\dfrac{dx}{dt} + 2y\dfrac{dy}{dt} = 0", "t_rel_diff", r"Ruas kanan tetap, jadi turunannya $0$.", ask="Berapa turunan tiap suku terhadap waktu?"),
@@ -1260,6 +1281,7 @@ q(r"Mobil A mendekati perempatan dari barat dengan laju $#a#$ km/jam. Mobil B me
    "b-a": ("t_rel_diff", r"Laju tidak bisa langsung dikurangkan karena arahnya tegak lurus. Pakai $s^2 = x^2 + y^2$, lalu turunkan."),
    "u[1]*b-u[0]*a": ("b_formula", r"Masih harus dibagi $s$, jarak kedua mobil saat itu."),
    "u[2]": ("t_notation", r"Itu jaraknya saat itu. Yang ditanya laju perubahannya.")},
+  work=work(vals={"dx/dt": "-a", "dy/dt": "b", "s": "u[2]", "ds/dt": "(u[1]*b-u[0]*a)/u[2]"}),
   steps=[S("Terjemahkan", r"\dfrac{dx}{dt} = -#a#, \quad \dfrac{dy}{dt} = #b#, \quad \dfrac{ds}{dt} = \,?", "t_rel_setup", r"$x$ jarak A dan $y$ jarak B ke perempatan. $x$ mengecil, $y$ membesar.", ask=r"Apa tanda $\dfrac{dx}{dt}$ dan $\dfrac{dy}{dt}$?"),
          S("Persamaannya", r"s^2 = x^2 + y^2", "d_pyth", "Kedua jalan tegak lurus.", ask=r"Apa hubungan $s$ dengan $x$ dan $y$?"),
          S("Turunkan terhadap t", r"s\dfrac{ds}{dt} = x\dfrac{dx}{dt} + y\dfrac{dy}{dt}", "t_rel_diff", r"Semua suku punya faktor $2$, jadi langsung dibagi $2$.", ask="Berapa turunan kedua ruas terhadap waktu?"),
@@ -1280,23 +1302,25 @@ q(r"Tangki berbentuk kerucut terbalik, tingginya $#n*R#$ m dan jari-jari atasnya
    "Q*pi*d*d/n**2": ("b_formula", r"Yang diketahui $\dfrac{dV}{dt}$, yang ditanya $\dfrac{dh}{dt}$. Jadi bagi, bukan kalikan."),
    "3*Q*n*n/(pi*d**3)": ("t_rel_diff", r"Yang membagi adalah turunan volume terhadap $h$, bukan volumenya sendiri.")},
   form="any",
+  work=work(vals={"r": "h/n", "V": "pi*h**3/(3*n**2)", "dV/dh": "pi*h**2/n**2", "dh/dt": "Q*n*n/(pi*d*d)"}),
   steps=[S("Terjemahkan", r"\dfrac{dV}{dt} = #Q#, \quad \dfrac{dh}{dt} = \,? \;\text{ saat }\; h = #d#", "t_rel_setup", r"m³ per menit adalah laju volume.", ask="Laju apa yang diketahui, dan laju apa yang ditanya?"),
          S("Hubungkan r dan h", r"\dfrac{r}{h} = \dfrac{#R#}{#n*R#} \;\Rightarrow\; r = \dfrac{h}{#n#}", "d_sim_var", r"Penampang air sebangun dengan penampang tangkinya.", ask=r"Berapa $r$ dinyatakan dalam $h$?"),
-         S("Volume dalam h saja", r"V = \dfrac{1}{3}\pi\left(\dfrac{h}{#n#}\right)^2 h = \dfrac{\pi h^3}{#3*n*n#}", "d_vol_cyl", r"Sekarang hanya ada satu besaran yang berubah.", ask=r"Bagaimana $V = \frac{1}{3}\pi r^2 h$ setelah $r$ diganti?"),
+         S("Volume dalam h saja", r"V = \dfrac{1}{3}\pi\left(\dfrac{h}{#n#}\right)^2 h = \dfrac{\pi h^3}{#3*n*n#}", "d_vol_cyl", r"Dengan mengganti $r$, volume dapat dinyatakan sebagai fungsi $h$ saja.", ask=r"Bagaimana $V = \frac{1}{3}\pi r^2 h$ setelah $r$ diganti?"),
          S("Turunkan terhadap t", r"\dfrac{dV}{dt} = \dfrac{\pi h^2}{#n*n#} \cdot \dfrac{dh}{dt}", "t_rel_diff", r"$\frac{3}{#3*n*n#} = \frac{1}{#n*n#}$.", ask=r"Berapa turunan $V$ terhadap $t$?"),
          S("Masukkan dan selesaikan", l=r"\dfrac{dh}{dt} =", line=r"\dfrac{dh}{dt} = \dfrac{#Q# \cdot #n*n#}{\pi \cdot #d*d#} = #Q*n*n/(pi*d*d)#", a="Q*n*n/(pi*d*d)", skill="b_formula", ask=r"Berapa $\dfrac{dh}{dt}$?", why=r"Makin dalam airnya, makin luas permukaannya, jadi makin lambat naiknya.")],
   n=[2, 3], R="2..4", Q=[2, 3, 4, 5, 8], d="2..6", where="d<n*R and d!=n and d*d!=3*n*n", first=dict(n=2, R=3, Q=5, d=4))
-q(r"Seseorang setinggi $#d:Rational(p,10)#$ m berjalan menjauhi lampu jalan setinggi $#H#$ m dengan laju $#v#$ m/detik. Seberapa cepat bayangannya bertambah panjang (m/detik)?", "Rational(p*v,10*H-p)",
+q(r"Di jalan datar, seseorang setinggi $#d:Rational(p,10)#$ m berjalan menjauhi lampu jalan setinggi $#H#$ m dengan laju $#v#$ m/detik. Seberapa cepat bayangannya bertambah panjang (m/detik)?", "Rational(p*v,10*H-p)",
   {"Rational(10*H*v,10*H-p)": ("", r"Itu laju ujung bayangan terhadap tiang lampu. Panjang bayangan dihitung dari kaki orangnya."),
    "Rational(p*v,10*H)": ("d_sim_var", r"Alas segitiga besarnya $x + s$, bukan $x$: jarak orang ke tiang ditambah panjang bayangan."),
    "v": ("t_rel_diff", r"Bayangannya tidak bertambah secepat langkah orangnya. Hubungkan $s$ dan $x$ dengan kesebangunan.")},
   form="any",
+  work=work(vals={"s": "p*x/(10*H-p)", "dx/dt": "v", "ds/dt": "p*v/(10*H-p)"}),
   steps=[S("Terjemahkan", r"\dfrac{dx}{dt} = #v#, \quad \dfrac{ds}{dt} = \,?", "t_rel_setup", r"$x$ jarak orang ke tiang, $s$ panjang bayangannya.", ask="Laju apa yang diketahui, dan laju apa yang ditanya?"),
          S("Kesebangunan", r"\dfrac{s}{#d:Rational(p,10)#} = \dfrac{x + s}{#H#}", "d_sim_var", r"Segitiga kecil: orang dan bayangannya. Segitiga besar: tiang dan jarak sampai ujung bayangan.", ask="Dua segitiga mana yang sebangun, dan berapa alas masing-masing?"),
          S("Nyatakan s dalam x", l="s =", line=r"#d:H-Rational(p,10)#\,s = #d:Rational(p,10)#\,x \;\Rightarrow\; s = #Rational(p,10*H-p)*x#", a="Rational(p,10*H-p)*x", skill="b_formula2", ask=r"Bagaimana $s$ dibuat sendirian?", why=r"Kali silang: $#H#s = #d:Rational(p,10)#x + #d:Rational(p,10)#s$."),
          S("Turunkan terhadap t", l=r"\dfrac{ds}{dt} =", a="Rational(p*v,10*H-p)", skill="t_rel_diff", ask=r"Berapa turunan $s$ terhadap waktu?", why=r"$\dfrac{ds}{dt} = #Rational(p,10*H-p)# \cdot #v#$. Hasilnya sama di mana pun orang itu berada.")],
   p=[15, 16, 18], H=[4, 5, 6], v=[1, 2, 3], where="(10*H-p)%p==0 or H*10-p in (32,42,45,35,24)", first=dict(p=15, H=6, v=2))
-mc(r"Air dituang ke gelas berbentuk kerucut dengan debit tetap. Bagaimana kecepatan naiknya permukaan air?", r"Makin lama makin lambat, karena permukaannya makin luas",
+mc(r"Air dituang ke gelas berbentuk kerucut yang melebar ke atas dengan debit tetap. Bagaimana kecepatan naiknya permukaan air?", r"Makin lama makin lambat, karena permukaannya makin luas",
    [(r"Tetap, karena debitnya tetap", "t_rel_diff", r"Debit yang tetap adalah $\dfrac{dV}{dt}$. Di dekat dasar kerucut, sedikit air saja sudah menaikkan permukaan banyak."),
     (r"Makin lama makin cepat, karena airnya makin banyak", "", r"Bayangkan satu sendok air di dasar kerucut dan satu sendok di dekat bibirnya. Mana yang menaikkan permukaan lebih banyak?"),
     (r"Tidak bisa diketahui tanpa ukuran gelasnya", "", r"Ukurannya menentukan berapa lajunya, tetapi pelebaran ke atas berlaku untuk semua kerucut terbalik.")],
@@ -1313,13 +1337,14 @@ q(r"Balon udara naik tegak dengan laju $#v#$ m/detik. Kamu berdiri $#d#$ m dari 
    "v/(d*sqrt(u[2]))": ("t_trig4", r"Turunan $\tan\theta$ adalah $\sec^2\theta$. Kuadratnya hilang."),
    "v": ("t_rel_setup", r"Itu laju ketinggiannya, dalam m/detik. Yang ditanya laju sudutnya.")},
   form="any", fig=lambda p: rtri(str(p["d"]), "y", "", "θ"),
+  work=work(vals={"dy/dt": "v", r"dy/d\theta": "d*u[2]", r"d\theta/dt": "v/(d*u[2])"}),
   steps=[S("Terjemahkan", r"\dfrac{dy}{dt} = #v#, \quad \dfrac{d\theta}{dt} = \,? \;\text{ saat }\; \theta = #s:u[1]#", "t_rel_setup", r"$y$ adalah ketinggian balon.", ask="Laju apa yang diketahui, dan laju apa yang ditanya?"),
          S("Persamaannya", r"\tan\theta = \dfrac{y}{#d#}", "d_ratio", r"Jarak mendatar $#d#$ m tetap, jadi boleh langsung ditulis.", ask=r"Perbandingan mana yang memuat $y$ dan $#d#$?"),
          S("Turunkan terhadap t", r"\sec^2\theta \cdot \dfrac{d\theta}{dt} = \dfrac{1}{#d#} \cdot \dfrac{dy}{dt}", "t_rel_diff", r"$\theta$ bergantung pada $t$, jadi aturan rantai memunculkan $\dfrac{d\theta}{dt}$.", ask=r"Berapa turunan $\tan\theta$ terhadap waktu?"),
          S("Nilai sec² saat itu", r"\sec^2 #s:u[1]# = #u[2]#", "d_tan_val", r"$\sec^2\theta = 1 + \tan^2\theta$.", ask=r"Berapa $\sec^2\theta$ di sudut itu?"),
          S("Selesaikan", l=r"\dfrac{d\theta}{dt} =", line=r"\dfrac{d\theta}{dt} = \dfrac{#v#}{#d#} : #u[2]# = #v/(d*u[2])#", a="v/(d*u[2])", skill="a_fr_div", ask=r"Berapa $\dfrac{d\theta}{dt}$?", why=r"Bagi kedua ruas dengan $\sec^2\theta$.")],
   v=[2, 3, 4, 5], d=[20, 30, 40, 50, 60], u=_th, first=dict(v=3, d=30, u=_th[0]))
-mc(r"Balon naik tegak dengan laju tetap, dilihat dari titik yang jauhnya tetap. Bagaimana laju perubahan sudut elevasinya $\theta$?", r"Makin lama makin kecil, karena $\sec^2\theta$ makin besar",
+mc(r"Balon naik tegak dengan laju tetap dari permukaan tanah. Pengamat diam di tanah, beberapa meter dari titik lepasnya. Bagaimana laju perubahan sudut elevasinya $\theta$?", r"Makin lama makin kecil, karena $\sec^2\theta$ makin besar",
    [(r"Tetap, karena laju naiknya tetap", "t_trig4", r"$\dfrac{dy}{dt}$ yang tetap. Dari $\sec^2\theta \cdot \dfrac{d\theta}{dt} = \dfrac{1}{d} \cdot \dfrac{dy}{dt}$, apa yang terjadi kalau $\sec^2\theta$ membesar?"),
     (r"Makin lama makin besar, karena sudutnya makin besar", "t_notation", r"Sudutnya memang membesar, tetapi itu nilainya. $\theta$ tidak pernah melewati $\frac{\pi}{2}$: mungkinkah ia bertambah makin cepat terus?"),
     (r"$0$, karena jarak mendatarnya tetap", "t_rel_setup", r"Yang tetap jaraknya, bukan sudutnya. Pandanganmu harus terus naik mengikuti balon.")],
@@ -1350,6 +1375,7 @@ q(r"Hampiri $\sqrt{#d:r*r+Rational(e,10)#}$ dengan hampiran linear $f(x) = \sqrt
    "r": ("t_linapprox", r"Itu $\sqrt{#r*r#}$. Perbaiki dengan menambahkan kemiringan kali pergeserannya."),
    "r-Rational(e,20*r)": ("a_neg_sub", r"Ukurannya benar. $#d:r*r+Rational(e,10)#$ lebih besar atau lebih kecil dari $#r*r#$? Akarnya mengikuti.")},
   form="decimal",
+  work=work(vals={"dx": "e/10", "dy": "e/(20*r)", "L": "r+e/(20*r)"}),
   steps=[S("Pilih a", r"a = #r*r#, \quad f(#r*r#) = #r#", "a_sqrt_est", r"Kuadrat terdekat yang akarnya bulat.", ask=r"Bilangan kuadrat apa yang dekat dengan $#d:r*r+Rational(e,10)#$?"),
          S("Kemiringan di a", r"f'(#r*r#) = \dfrac{1}{2\sqrt{#r*r#}} = #Rational(1,2*r)#", "t_powfr", r"$f'(x) = \dfrac{1}{2\sqrt{x}}$.", ask=r"Berapa kemiringan $\sqrt{x}$ di $#r*r#$?"),
          S("Pergeserannya", r"x - a = #d:Rational(e,10)#", "a_dec_add", r"$#d:r*r+Rational(e,10)# - #r*r#$.", ask=r"Berapa jauh $x$ dari $#r*r#$, dengan tandanya?"),
@@ -1375,6 +1401,7 @@ lesson(r"$\Delta y$ adalah perubahan sebenarnya pada kurva. $dy$ adalah perubaha
 q(r"Diketahui $y = #s:u[0]#$. Kalau ditulis $dy = K\,dx$, apa $K$?", "u[2]",
   {"u[1]": ("t_notation", r"Itu $y$ sendiri. $K$ adalah turunannya."), "u[3]": ("t_chain", r"Turunan luarnya sudah benar. Masih harus dikali turunan isinya.")},
   labels=["$K =$"], form="any",
+  work=work(vals={"y": "u[1]", "K": "u[2]"}),
   steps=[S("Tulis artinya", r"dy = f'(x)\,dx", why=r"$dy$ adalah kemiringan garis singgung dikali pergeseran $dx$.", ask=r"Apa hubungan $dy$ dengan $f'(x)$?"),
          S("Turunkan", l="K =", a="u[2]", skill="t_chain", ask=r"Berapa turunan $#s:u[0]#$?", why=r"Yang mengalikan $dx$ adalah $f'(x)$.")],
   u=[(tex(f), f, sp.diff(f, SYM["x"]), w) for f, w in ((e, sp.sympify(z, locals=SYM)) for e, z in (
@@ -1383,6 +1410,7 @@ q(r"Diketahui $y = #s:u[0]#$. Kalau ditulis $dy = K\,dx$, apa $K$?", "u[2]",
 q(r"Untuk $y = x^2$, $x$ berubah dari $#c#$ menjadi $#d:c+Rational(e,10)#$. Berapa $dy$ dan $\Delta y$?", ["Rational(2*c*e,10)", "Rational(2*c*e,10)+Rational(e*e,100)"],
   {"Rational(2*c*e,10)+Rational(e*e,100)": ("", r"Tertukar. $dy$ dihitung dari garis singgungnya, $\Delta y$ dari kurvanya."), "2*c": ("", r"Itu $f'(#c#)$. $dy$ masih harus dikali $dx = #d:Rational(e,10)#$."), "Rational(e*e,100)": ("c_fn_eval", r"$\Delta y$ bukan $(\Delta x)^2$. Hitung $(#d:c+Rational(e,10)#)^2 - #c#^2$.")},
   labels=["$dy =$", r"$\Delta y =$"],
+  work=work(vals={"dx": "e/10", "dy": "2*c*e/10", r"\Delta y": "2*c*e/10+e**2/100"}),
   steps=[S("Pergeserannya", r"dx = \Delta x = #d:Rational(e,10)#", "a_dec_add", r"$#d:c+Rational(e,10)# - #c#$.", ask=r"Berapa $\Delta x$?"),
          S("Lewat garis singgung", l="dy =", line=r"dy = 2x\,dx = 2 \cdot #c# \cdot #d:Rational(e,10)# = #d:Rational(2*c*e,10)#", a="Rational(2*c*e,10)", skill="a_dec_mul", ask=r"Berapa $f'(#c#)\,dx$?", why=r"$f'(x) = 2x$, dihitung di titik awal $x = #c#$."),
          S("Lewat kurva", l=r"\Delta y =", line=r"\Delta y = (#d:c+Rational(e,10)#)^2 - #c#^2 = #d:Rational(2*c*e,10)+Rational(e*e,100)#", a="Rational(2*c*e,10)+Rational(e*e,100)", skill="b_sq", ask=r"Berapa $f(#d:c+Rational(e,10)#) - f(#c#)$?", why=r"Bedanya dengan $dy$ hanya $(\Delta x)^2 = #d:Rational(e*e,100)#$.")],
@@ -1400,11 +1428,12 @@ q(r"Sisi kubus diukur $#s#$ cm dengan galat paling besar $#d:Rational(e,100)#$ c
    "3*s*s": ("t_diff", r"Itu $\dfrac{dV}{ds}$. Masih harus dikali $ds = #d:Rational(e,100)#$."),
    "Rational(s*s*e,100)": ("t_pow", r"Turunan $s^3$ adalah $3s^2$: pengali $3$-nya hilang."),
    "Rational(s**3*e,100)": ("t_diff", r"Yang mengalikan $ds$ adalah turunan volumenya, bukan volumenya sendiri.")},
+  work=work(vals={"ds": "e/100", "dV/ds": "3*s**2", "dV": "3*s**2*e/100"}),
   steps=[S("Tulis rumusnya", r"V = s^3, \quad ds = #d:Rational(e,100)#", "d_vol", r"Galat pengukuran berperan sebagai $ds$.", ask=r"Apa rumus volume, dan bilangan mana yang menjadi $ds$?"),
          S("Diferensialnya", r"dV = 3s^2\,ds", "t_diff", r"$dV = V'(s)\,ds$.", ask=r"Berapa $dV$, dinyatakan dalam $s$ dan $ds$?"),
          S("Masukkan nilainya", l="dV =", line=r"dV = 3 \cdot #s*s# \cdot #d:Rational(e,100)# = #d:Rational(3*s*s*e,100)#", a="Rational(3*s*s*e,100)", skill="a_dec_mul", ask=r"Berapa $3 \cdot #s#^2 \cdot #d:Rational(e,100)#$?", why=r"Jadi volumenya $#s**3#$ cm³, meleset paling banyak sekitar $#d:Rational(3*s*s*e,100)#$ cm³.")],
   s=[2, 4, 5, 6, 10, 20], e=[1, 2, 5, 10], first=dict(s=10, e=5))
-q(r"Pengukuran #s:u[0]# meleset $#p#\%$. Kira-kira berapa persen #s:u[1]# yang dihitung darinya meleset?", "p*u[2]",
+q(r"Pengukuran #s:u[0]# meleset $#p#\%$. Gunakan diferensial untuk memperkirakan persentase galat pada #s:u[1]#.", "p*u[2]",
   {"p": ("", r"$#s:u[3]#$ memuat ukuran itu dengan pangkat $#u[2]#$. Coba dengan ukuran $1$ menjadi $1{,}01$: berapa pangkat $#u[2]#$-nya?"), "p**u[2]": ("a_pct_of", r"Persennya tidak dipangkatkan. Dari $\dfrac{dy}{y} = n\dfrac{dx}{x}$, pangkatnya menjadi pengali.")},
   steps=[S("Tulis rumusnya", r"#s:u[3]#", "d_circ", r"Yang penting pangkat ukurannya, yaitu $#u[2]#$. Pengali seperti $\pi$ akan habis.", ask=r"Ukuran itu muncul dengan pangkat berapa?"),
          S("Bagi dy dengan y", r"\dfrac{dy}{y} = \dfrac{k \cdot #u[2]#x^{#u[2]-1#}\,dx}{k\,x^{#u[2]#}} = #u[2]# \cdot \dfrac{dx}{x}", "t_diff", r"Untuk $y = k\,x^{#u[2]#}$. Hampir semua faktornya habis dicoret.", ask=r"Apa yang tersisa dari $\dfrac{dy}{y}$?"),
