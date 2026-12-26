@@ -12,7 +12,7 @@ export interface Learning {
   changed(f: () => void): () => void;
   today(g: Graph): Promise<Day>; startSession(g: Graph, goal: Goal): Promise<Session>;
   learner(g: Graph): Promise<Learner>;
-  /** Deletes everything about this student, here and on the server. False: not done. */
+  /** Deletes everything about this student, here and, with an account, on the server together with the account. False: not done. */
   wipe?(): Promise<boolean>;
 }
 /** Nothing known and nothing planned: until the modules are there. */
@@ -30,10 +30,13 @@ export let learn: Learning = none;
 /** Before the first screen. In development ?fake=<situation> replaces everything with dev/fake-learn.ts. */
 export async function startLearning() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).has("fake")) learn = (await import("../dev/fake-learn.ts")).default;
-  else learn = Object.assign({ ...none }, ...(await Promise.all(Object.values(import.meta.glob("./learn/{log,plan,model}.ts")).map((f) => f()))));
+  else learn = Object.assign({ ...none }, ...(await Promise.all(Object.values(import.meta.glob("./learn/{log,plan,model}.ts")).map((f) => f()))), { wipe: ((await import("./sync.ts")) as Pick<Learning, "wipe">).wipe });
   await learn.start();
 }
 export const begin = async (goal: Goal) => { learn.setSession(await learn.startSession(await loadGraph(), goal)); location.hash = "#/latihan"; };
+
+/** Today's plan follows a new target or pace, unless some of it is done already. */
+export const replan = () => { const d = learn.day(); if (d && !d.tasks.some((t) => t.done)) learn.setDay({ ...d, date: "" }); };
 
 // ---- dates ----
 

@@ -12,7 +12,7 @@ import { loadGraph, loadQuestions, type Graph, type Paper, type Variant } from "
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Attempt, Learner, Profile } from "./learn/types.ts";
-import { able, course, date, DAY, iso, learn, paperSkills, target } from "./learning.ts";
+import { able, course, date, DAY, iso, learn, paperSkills, replan, target } from "./learning.ts";
 import { day, go, left, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { svg, text } from "./tex.ts";
 import "./papers.css";
@@ -119,7 +119,7 @@ function choose(root: HTMLElement, g: Graph, pre?: string) {
   let pick = pre ?? now?.paper ?? (now?.topics.length || !known ? "lain" : ""), name = now?.title ?? "", when = pre && pre !== now?.paper ? "" : now?.date ?? "";
   const topics = new Set(now?.paper ? [] : now?.topics);
   const ok = () => (pick === "lain" ? topics.size > 0 : !!pick);
-  const save = () => { const t: NonNullable<Profile["target"]> = { topics: pick === "lain" ? [...topics] : g.quizzes.find((q) => q.id === pick)!.topics, ...(pick === "lain" ? (name.trim() ? { title: name.trim() } : {}) : { paper: pick }), ...(when ? { date: when } : {}) }; learn.setProfile({ target: t, seen: true }); };
+  const save = () => { const t: NonNullable<Profile["target"]> = { topics: pick === "lain" ? [...topics] : g.quizzes.find((q) => q.id === pick)!.topics, ...(pick === "lain" ? (name.trim() ? { title: name.trim() } : {}) : { paper: pick }), ...(when ? { date: when } : {}) }; learn.setProfile({ target: t, seen: true }); replan(); };
   const soon = (n: number) => iso(new Date(Date.now() + n * DAY));
   const by = new Map<number, typeof g.gates>();
   for (const t of course(g)) if (t.skills.length) by.set(t.week, [...(by.get(t.week) ?? []), t]);
@@ -133,7 +133,7 @@ function choose(root: HTMLElement, g: Graph, pre?: string) {
     <section class="date"><h2 class="sec">${L("Kapan?", "When?")}</h2><div class="chips">
       ${([[1, L("Besok", "Tomorrow")], [2, L("Lusa", "In 2 days")], [7, L("Minggu depan", "Next week")]] as const).map(([n, l]) => html`<button class="chip label-l" aria-pressed=${when === soon(n)} @click=${() => { when = when === soon(n) ? "" : soon(n); draw(); }}>${l}</button>`)}</div>
       <md-outlined-text-field type="date" label=${L("Tanggal", "Date")} min=${soon(0)} .value=${when} @input=${(e: Event) => { when = (e.target as MdOutlinedTextField).value; draw(); }}></md-outlined-text-field></section>
-    ${now ? html`<md-text-button class="drop" @click=${() => { learn.setProfile({ target: undefined }); location.hash = "#/kuis"; }}>${L("Hapus target", "Remove the target")}</md-text-button>` : nothing}</div>
+    ${now ? html`<md-text-button class="drop" @click=${() => { learn.setProfile({ target: undefined }); replan(); location.hash = "#/kuis"; }}>${L("Hapus target", "Remove the target")}</md-text-button>` : nothing}</div>
     <div class="dock"><md-text-button class="mid" ?disabled=${!ok()} @click=${() => { save(); location.hash = "#/"; }}>${L("Simpan", "Save")}</md-text-button>
       <md-filled-button class="mid" ?disabled=${!ok()} @click=${() => { save(); go(pick === "lain" ? { t: "today" } : { t: "paper", id: pick }); }}>${icon("play", "icon")}${L("Mulai belajar", "Start studying")}</md-filled-button></div></div>`, root);
   draw();

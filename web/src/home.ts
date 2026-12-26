@@ -11,7 +11,7 @@ import { loadGraph, type Graph } from "./data.ts";
 import { L, title } from "./i18n.ts";
 import { googleLogo, icon, microsoftLogo, type IconName } from "./icon.ts";
 import type { Learner, Task, Why } from "./learn/types.ts";
-import { able, current, DAY, daysTo, goalName, learn, midnight, monday, paperSkills, target } from "./learning.ts";
+import { able, current, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target } from "./learning.ts";
 import { cookieShape, day, go, left, mark, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { load, login, names, providers, signIn, user } from "./store.ts";
 import { svg, text } from "./tex.ts";
@@ -99,7 +99,7 @@ const KIND: Record<Task["kind"], IconName> = { lesson: "book", repair: "repair",
 const name = (g: Graph, id: string) => { const n = g.byId.get(id) ?? g.topic.get(id); return n ? title(n) : ""; };
 export function why(g: Graph, w: Why | undefined, goal?: string) {
   switch (w?.t) {
-    case "blocked": return L(`Untuk ${lower(name(g, w.by))}`, `For ${lower(name(g, w.by))}`);
+    case "blocked": return L(`Untuk ${lower(name(g, w.skill))}`, `For ${lower(name(g, w.skill))}`);
     case "due": return L("Waktunya diulang", "Due again");
     case "next": return w.topic ? name(g, w.topic) : L("Materi berikutnya", "Next up");
     case "goal": return goal ? L(`Untuk ${goal}`, `For ${goal}`) : L("Untuk kuismu", "For your quiz");
@@ -152,7 +152,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
       ${own ? row({ cls: "now", href: "#/latihan", start: html`<span class="disc">${icon("play")}</span>`, head: goalName(g, open.goal), sub: L("Belum selesai", "Unfinished") }) : nothing}
       ${tasks.map((x) => row({
         cls: `${x.done ? "done" : ""} ${fresh(x) ? "fresh" : ""} ${!own && x === next && open ? "now" : ""}`,
-        ...(x.done ? { href: x.skills[0] ? `#/materi/${x.skills[0]}` : "#/topik" } : { click: () => go({ t: "task", id: x.id }) }),
+        ...(x.done ? { href: g.byId.has(x.skills[0]) ? `#/materi/${x.skills[0]}` : "#/topik" } : { click: () => go({ t: "task", id: x.id }) }),
         start: x.done ? html`<span class="disc">${mark("held")}</span>` : html`<span class="disc">${icon(KIND[x.kind])}</span>`,
         head: label(g, x), sub: x.done ? undefined : why(g, x.why, t?.title), end: x.done ? undefined : mins(x.minutes),
       }))}</ul>`;
@@ -167,6 +167,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
     return html`<section><h2 class="sec">${L("Minggu ini", "This week")}<span class="aside">${n && n < want ? L(`${n} dari ${want} sesi`, `${n} of ${want} sessions`) : L(`${n || want} sesi`, `${n || want} sessions`)}</span></h2>
       <ol class="days">${Array.from({ length: 7 }, (_, i) => { const d = midnight(from.getTime() + i * DAY + DAY / 2), did = on.has(d.getTime()); return html`<li class="${did ? "did" : ""} ${d.getTime() === now ? "is" : ""}"><span class="vh">${day(d, { weekday: "long" })}${did ? `, ${L("latihan", "practised")}` : ""}</span><span aria-hidden="true">${day(d, { weekday: "short" })}</span>${did ? mark("held") : html`<i></i>`}</li>`; })}</ol></section>`;
   };
+  const probe = () => { const p = load(); return p?.done ? nothing : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), sub: p?.events.length ? L(`${p.events.length} soal terjawab`, `${p.events.length} answered`) : L("12–20 soal · 15 mnt", "12–20 questions · 15 min"), end: icon("right") })}</ul>`; };
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const thenNow = () => {
     const a = learner.thenAndNow().at(-1), b = a && learner.attempts(a.skills[0]).filter((x) => x.t > a.t && x.first === "right").at(-1);
@@ -176,14 +177,17 @@ async function dashboard(root: HTMLElement, g: Graph) {
   const draw = () => {
     if (!alive) return;
     render(html`${top({ cls: "w2", title: html`<span class="word">Kalkulus</span>`, end: html`${navigator.onLine ? nothing : html`<span class="off label-l">${icon("offline")}Offline</span>`}${avatar()}` })}
-      <div class="pg w2 home"><div class="col">${hero()}${today()}</div><div class="col side">${week()}${mastered()}${thenNow()}</div></div>`, root);
+      <div class="pg w2 home"><div class="col">${hero()}${today()}</div><div class="col side">${probe()}${week()}${mastered()}${thenNow()}</div></div>`, root);
   };
   draw();
   const keep = () => sessionStorage.setItem(SEEN, JSON.stringify({ day: plan.date, done: (learn.day() ?? plan).tasks.filter((t) => t.done).map((t) => t.id), ready: old.ready }));
   keep();
   const stop = learn.changed(async () => { learner = await learn.learner(g); draw(); keep(); });
+  /** A new day, a new plan. */
+  const wake = () => { if (!document.hidden && plan.date !== iso(new Date())) dispatchEvent(new HashChangeEvent("hashchange")); };
+  document.addEventListener("visibilitychange", wake);
   addEventListener("online", draw); addEventListener("offline", draw);
-  return () => { alive = false; stop(); removeEventListener("online", draw); removeEventListener("offline", draw); };
+  return () => { alive = false; stop(); document.removeEventListener("visibilitychange", wake); removeEventListener("online", draw); removeEventListener("offline", draw); };
 }
 
 /** The same problem, once missed and later solved. */
