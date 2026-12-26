@@ -418,7 +418,7 @@ q(r"Titik $T(#p+u[0]#, #q+u[1]#)$ terletak pada lingkaran $x^2 + y^2 #+-2*p#x #+
          S("Baca pusat dan jari-jari", r"(a, b) = (#p#, #q#), \quad r = #sqrt(u[0]**2+u[1]**2)#", "c_circle", ask="Berapa pusat dan jari-jarinya?", why=r"Bentuk bakunya $(x - a)^2 + (y - b)^2 = r^2$."),
          S("Kemiringan jari-jari", r"\frac{#q+u[1]# - (#q#)}{#p+u[0]# - (#p#)} = #Rational(u[1],u[0])#", "c_slope", ask=r"Berapa kemiringan garis dari pusat ke $T$?", why="Selisih $y$ dibagi selisih $x$."),
          S("Ambil yang tegak lurus", l="m =", a="-Rational(u[0],u[1])", skill="c_par", ask="Apa hubungan garis singgung dengan jari-jari?", why=r"Keduanya tegak lurus, jadi hasil kali kemiringannya $-1$.")],
-  p=[-4, -3, -2, 1, 2, 3, 4], q=[-3, -2, -1, 1, 2, 5], u=[(3, 4), (4, 3), (-3, 4), (4, -3), (6, 8), (8, -6), (5, 12)], where="p!=q and p!=-q and p*p+q*q!=u[0]**2+u[1]**2 and -p!=isqrt(u[0]**2+u[1]**2)")
+  p=[-4, -3, -2, 1, 2, 3, 4], q=[-3, -2, -1, 1, 2, 5], u=[(3, 4), (4, 3), (-3, 4), (4, -3), (6, 8), (8, -6), (5, 12)], where="p!=q and p!=-q and p*p+q*q!=u[0]**2+u[1]**2")
 
 exam("uts2_3", "limit", "l_onesided c_abs_pw b_fac_tri b_rat_cancel", 5)
 q(r"Diketahui $f(x) = \dfrac{#x**2+(b-a)*x-a*b#}{|#x-a#|}$. Tentukan $\displaystyle\lim_{x \to #a#^-} f(x)$ dan $\displaystyle\lim_{x \to #a#^+} f(x)$.", ["-a-b", "a+b"],

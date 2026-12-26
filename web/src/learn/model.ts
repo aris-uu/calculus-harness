@@ -171,7 +171,8 @@ export async function learner(g: Graph): Promise<Learner> {
       function walk(k: string) {
         if (visited.has(k) || !g.byId.has(k) || ready(l, k)) return;
         visited.add(k);
-        const below = g.byId.get(k)!.req.filter(x => g.byId.has(x) && !ready(l, x));
+        // further down only on evidence: one hard step does not put everything below it in doubt
+        const below = g.byId.get(k)!.req.filter(x => g.byId.has(x) && !ready(l, x) && (seed.key || skills.get(x)!.n));
         if (below.length) below.forEach(walk);
         else lowest.add(k);
       }
