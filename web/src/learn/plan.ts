@@ -2,7 +2,7 @@ import { loadLesson, loadQuestion, type Exam, type Gate, type Graph, type Skill 
 import type { QMeta } from "../engine.ts";
 import * as log from "./log.ts";
 import { demonstrated, fast, independent, learner, ready } from "./model.ts";
-import type { Activity, Attempt, Day, Draft, Goal, Learner, Mode, Session, Task, Why } from "./types.ts";
+import type { Activity, Attempt, Day, Draft, Goal, Learner, Mode, Run, Session, Task, Why } from "./types.ts";
 
 const minute = 60000;
 const unique = <T>(xs: T[]) => [...new Set(xs)];
@@ -31,19 +31,27 @@ function recent(g: Graph, l: Learner) {
   return ids.sort((a, b) => Number(l.mastery(b).wins === 2) - Number(l.mastery(a).wins === 2));
 }
 
+// Without the first test or an answer nothing is known about a foundation, and nothing is held against it.
+const doubted = (l: Learner, k: string) => !ready(l, k) && (!!log.probe()?.events.length || l.attempts(k).length > 0);
 // Prefer the lowest accessible gap that unlocks the most upcoming material.
 function blockers(g: Graph, l: Learner, ids: string[]) {
   const score = new Map<string, number>();
   for (const [i, k] of ids.slice(0, 8).entries()) {
-    for (const gap of l.gaps(k)) if (usable(g, gap)) score.set(gap, (score.get(gap) ?? 0) + (i ? 1 / i : 8));
+    for (const gap of l.gaps(k)) if (usable(g, gap) && doubted(l, gap)) score.set(gap, (score.get(gap) ?? 0) + (i ? 1 / i : 8));
   }
   return [...score.keys()].sort((a, b) => score.get(b)! - score.get(a)!);
 }
 
 export async function today(g: Graph): Promise<Day> {
   const date = localDay(Date.now()), saved = log.day();
-  if (saved?.date === date) return saved;
-  const l = await learner(g), { minutes = 25, target } = log.profile();
+  const from = JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, !!log.probe()?.done]);
+  if (saved?.date === date && (saved.from === from || saved.tasks.some(t => t.done))) return saved;
+  const day = { ...compose(g, await learner(g), date), from };
+  log.setDay(day);
+  return day;
+}
+function compose(g: Graph, l: Learner, date: string): Day {
+  const { minutes = 25, target } = log.profile();
   const topics = course(g), ordered = unique(topics.flatMap(skillIds)).filter(k => usable(g, k));
   const wanted = target && (!target.date || target.date >= date)
     ? scope(g, [...target.topics, ...(target.paper ? [target.paper] : [])]).ids : [];
@@ -53,13 +61,13 @@ export async function today(g: Graph): Promise<Day> {
   const tasks: Task[] = [];
   if (lesson) {
     const topic = topics.find(t => t.skills.includes(lesson))?.id ?? g.byId.get(lesson)?.topic;
-    const gaps = unique([...log.deferred().filter(k => usable(g, k)), ...blockers(g, l, upcoming),
-      ...(topic ? l.gaps(topic).filter(k => usable(g, k)) : [])]).filter(k => k !== lesson);
+    const gaps = unique([...log.deferred().filter(k => usable(g, k) && !demonstrated(l.state(k))), ...blockers(g, l, upcoming),
+      ...(topic ? l.gaps(topic).filter(k => usable(g, k) && doubted(l, k)) : [])]).filter(k => k !== lesson);
     const repair = gaps[0], due = l.due().filter(k => usable(g, k) && k !== repair);
     const recentIds = recent(g, l);
     const mix = unique([lesson, ...recentIds, ...(repair ? [repair] : [])]).slice(0, 4);
     const limit = minutes >= 10 ? 4 : minutes >= 5 ? 3 : 2;
-    if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: lesson, by: repair }));
+    if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: repair, by: lesson }));
     if (due.length && tasks.length < limit - 1) {
       const budget = Math.max(1, Math.min(Math.ceil(minutes * 0.25), due.length * 2));
       tasks.push(task("review", due.slice(0, budget * 3), budget, { t: "due" }));
@@ -73,16 +81,14 @@ export async function today(g: Graph): Promise<Day> {
     next.minutes = Math.max(1, minutes - sum(tasks));
     for (const t of tasks) t.id = date + "/" + t.id;
   }
-  const day = { date, minutes, tasks };
-  log.setDay(day);
-  return day;
+  return { date, minutes, tasks };
 }
 
 function lessons(g: Graph, l: Learner, ids: string[], minutes: number) {
   const order = [...ids].sort((a, b) => +demonstrated(l.state(a)) - +demonstrated(l.state(b)));
   const next = order.slice(0, Math.max(1, Math.floor(minutes / 8)));
   const repair = blockers(g, l, next).find(k => !next.includes(k)), tasks: Task[] = [];
-  if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: next[0], by: repair }));
+  if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: repair, by: next[0] }));
   for (const [i, k] of next.entries()) tasks.push(task("lesson", [k], Math.ceil((minutes - sum(tasks)) / (next.length - i)), { t: "goal" }));
   return tasks;
 }
@@ -137,12 +143,18 @@ function reviews(g: Graph, l: Learner, ids: string[], max: number) {
 
 async function tasksFor(g: Graph, goal: Goal, l: Learner, minutes: number): Promise<Task[]> {
   switch (goal.t) {
-    case "today": return (await today(g)).tasks.filter(t => !t.done);
+    case "today": {
+      const { date, tasks } = await today(g), left = tasks.filter(t => !t.done);
+      return left.length ? left : compose(g, l, date).tasks; // all done, and wants more
+    }
     case "task": return (await today(g)).tasks.filter(t => t.id === goal.id);
     case "topic":
     case "paper": return lessons(g, l, scope(g, [goal.id]).ids, minutes);
     case "skill": return lessons(g, l, usable(g, goal.id) ? [goal.id] : [], minutes);
-    case "test": return usable(g, goal.id) ? [task("lesson", [goal.id], minutes, { t: "goal" })] : [];
+    case "test": {
+      const ids = scope(g, [goal.id]).ids.filter(k => goal.id === k || !demonstrated(l.state(k)));
+      return ids.map(k => task("lesson", [k], minutes / ids.length, { t: "goal" }));
+    }
     case "cram": return cram(g, l, goal.id, minutes);
     case "fix": {
       const items = unique(goal.lost).filter(k => g.exam.get(k)?.qs.some(q => q.n > 0));
@@ -186,35 +198,193 @@ function pick(s: Session, qs: QMeta[], prefer?: string, reserved: Version[] = []
   return best;
 }
 
-function supply(g: Graph, l: Learner, a: Activity): Activity {
-  const skills = a.t === "problem" ? a.skills : [a.skill];
-  const missing = unique(skills.flatMap(k => g.byId.get(k)?.req ?? [])).filter(k => !ready(l, k));
-  return missing.length ? { ...a, supplied: missing } : a;
-}
-function problem(s: Session, x: Source, mode: Mode, why?: Why, reserved?: Version[], force?: Version): Activity | null {
-  const v = force ?? pick(s, x.qs, undefined, reserved);
+const isRepair = (t: Task) => t.kind === "repair";
+const missing = (g: Graph, l: Learner, skills: string[]) => unique(skills.flatMap(k => g.byId.get(k)?.req ?? [])).filter(k => doubted(l, k));
+const supply = (g: Graph, l: Learner, skills: string[]) => { const supplied = missing(g, l, skills); return supplied.length ? { supplied } : {}; };
+const lessonOf = (x: Source) => "les" in x && x.les ? loadLesson(x.id).catch(() => undefined) : undefined;
+async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, why?: Why, reserved: Version[] = [], force?: Version): Promise<Activity | null> {
+  const ex = (await lessonOf(x))?.ex; // its first version is the example of the lesson
+  const v = force ?? pick(s, x.qs, undefined, ex ? [{ q: ex, v: 0 }, ...reserved] : reserved);
   if (!v) return null;
-  const labelled = mode === "detour" || (mode === "practice" && (s.run?.wins.length ?? 0) < 2);
-  return { t: "problem", ...v, skills: uses(x), mode, labelled, why };
+  const labelled = mode === "detour" || (mode === "practice" && Math.max(s.run?.wins.length ?? 0, l.mastery(x.id).wins) < 2);
+  return { t: "problem", ...v, skills: uses(x), mode, labelled, why, ...supply(g, l, uses(x)) };
 }
-async function guide(s: Session, x: Source, stage: number, why?: Why, force?: Version, failed?: string) {
-  const candidates = x.qs.filter(q => q.steps && q.n);
-  if (!force && !candidates.length) return null;
-  let prefer: string | undefined;
-  if ("les" in x && x.les) prefer = (await loadLesson(x.id).catch(() => undefined))?.ex;
-  while (force || candidates.length) {
-    const v = force ?? pick(s, candidates, prefer);
-    if (!v) break;
-    const item = (await loadQuestion(v.q).catch(() => undefined))?.v[v.v];
-    const ask = (item?.st ?? []).flatMap((step, i) => step.a ? [i] : []);
+/** A worked problem with steps left blank: a few late ones first (stage 1), then most. failed: only the step that went wrong. */
+async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number, why?: Why, failed?: string): Promise<Activity | null> {
+  const ex = (await lessonOf(x))?.ex, gone = missing(g, l, uses(x)).filter(k => k !== failed), own = uses(x)[0];
+  for (let qs = x.qs.filter(q => q.steps && q.n); qs.length;) {
+    const v = pick(s, qs, ex, ex ? [{ q: ex, v: 0 }] : [])!;
+    const st = (await loadQuestion(v.q).catch(() => undefined))?.v[v.v]?.st ?? [];
+    const all = st.flatMap((step, i) => step.a ? [i] : []), ask = all.filter(i => !gone.includes(st[i].k ?? ""));
     if (ask.length) {
-      const target = failed ? ask.find(i => item?.st?.[i].k === failed) : undefined;
+      const target = failed ? ask.find(i => (st[i].k ?? own) === failed) : undefined;
       const n = stage === 1 ? Math.min(2, Math.ceil(ask.length / 3)) : Math.ceil(0.8 * ask.length);
-      const blanks = target === undefined ? ask.slice(-n) : [target];
-      return { t: "guided", ...v, skill: uses(x)[0], blanks, why } satisfies Activity;
+      return { t: "guided", ...v, skill: own, blanks: target === undefined ? ask.slice(-n) : [target], why, ...(gone.length ? { supplied: gone } : {}) };
     }
-    if (force) break;
-    candidates.splice(candidates.findIndex(q => q.id === v.q), 1);
+    qs = qs.filter(q => q.id !== v.q);
   }
   return null;
+}
+
+// ---- a task under way ----
+
+function begin(l: Learner, t: Task, test = false): Run {
+  const known = demonstrated(l.state(t.skills[0])), skip = known || l.mastery(t.skills[0]).wins > 0; // seen the lesson on another day
+  return { wins: [], fast: 0, misses: 0, count: 0, guided: 0, need: skip ? 0 : isRepair(t) ? 1 : 2, learnt: skip, known, test };
+}
+/** Counts what was just done. */
+function tally(g: Graph, r: Run, t: Task, now: Activity, x?: Attempt) {
+  const failed = x?.failed?.at(-1) ?? x?.tag;
+  if (now.t === "learn") r.learnt = true;
+  if (now.t === "guided") r.guided++;
+  if (t.kind === "fix") {
+    if (r.stage === "retry" && x?.first === "right") r.stage = "end";
+    else if (r.stage === "retry" || r.stage === "step") {
+      r.repair = failed;
+      r.guided = 0; r.learnt = false;
+      r.stage = failed && usable(g, failed) ? "repair" : r.stage === "retry" ? "step" : "fresh";
+    } else if (r.stage === "fresh") r.stage = "end";
+  }
+  if (now.t !== "problem" || !x) return;
+  r.count++;
+  if (independent(x)) {
+    r.wins = unique([...r.wins, key(now)]); r.misses = 0;
+    if (fast(g, x)) r.fast++;
+    return;
+  }
+  r.misses++; r.repair = failed;
+  if (x.first !== "right") { r.wins = []; r.fast = 0; }
+  if (r.misses < 2 || t.kind === "fix") return;
+  // twice in a row: a shorter fill-in; and someone who tested out gets the lesson after all
+  if (r.test) Object.assign(r, { test: false, learnt: false, count: 0, need: 2 });
+  else r.need = r.guided + 1;
+  r.misses = 0;
+}
+/** The next activity of the running task; null when it is done. */
+async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> {
+  const t = s.queue![0], r = s.run!, [k] = t.skills, x = g.byId.get(k), { why } = t;
+  const seen = new Set(s.done.slice(s.taskStart ?? 0).flatMap(({ a }) => a.t === "problem" ? a.skills : []));
+  const late = s.ms - (s.taskMs ?? 0) >= t.minutes * minute, cram = s.goal.t === "cram";
+  switch (t.kind) {
+    case "review": {
+      const next = late ? undefined : reviews(g, l, t.skills.filter(k => l.state(k) === "refresh" && !seen.has(k)), 1)[0];
+      return next ? problem(g, l, s, source(g, next)!, "review", why) : null;
+    }
+    case "mix": {
+      const all = t.skills.filter(k => l.state(k) !== "new" || ready(l, k));
+      let left = all.filter(k => !seen.has(k));
+      if (cram && !late && !left.length && all.length && r.count < 12) left = [all[r.count % all.length]];
+      const next = cram && late ? undefined : reviews(g, l, left, 1)[0];
+      return next ? problem(g, l, s, source(g, next)!, "check", why) : null;
+    }
+    case "fix": {
+      const exam = g.exam.get(k)!;
+      if ((r.stage ??= "retry") === "retry") {
+        const lost = l.attempts().findLast(a => a.q.split(".")[0] === k && a.first !== "right");
+        return problem(g, l, s, exam, "fix", why, [], lost && { q: lost.q, v: lost.v });
+      }
+      if (r.stage === "step") { const a = await guide(g, l, s, exam, 2, why); if (a) return a; }
+      if (r.stage === "repair") {
+        const y = g.byId.get(r.repair!)!;
+        if (!r.learnt && y.les) return { t: "learn", skill: y.id, why };
+        const a = r.guided ? null : await guide(g, l, s, y, 1, why);
+        if (a) return a;
+      }
+      if (r.stage === "end") return null;
+      r.stage = "fresh";
+      return problem(g, l, s, exam, "fix", why);
+    }
+    default: {
+      if (!x || !usable(g, k)) return null;
+      if (r.wins.length >= 3 || r.count >= 8 || (cram && late) || (!r.known && r.count && demonstrated(l.state(k)))) return null;
+      if (r.test) return problem(g, l, s, x, "test", why);
+      // two quick successes: the last one comes unlabelled in the mix
+      if (r.wins.length === 2 && r.fast >= 2 && s.queue!.some(y => y.kind === "mix" && y.skills.includes(k))) return null;
+      if (!r.learnt && x.les) return { t: "learn", skill: k, why };
+      if (r.guided < r.need) {
+        const a = await guide(g, l, s, x, r.count ? 1 : r.guided + 1, why, r.count ? r.repair : undefined);
+        if (a) return a;
+        r.guided = r.need;
+      }
+      return problem(g, l, s, x, "practice", why);
+    }
+  }
+}
+/** Ticks the task off, and any other lesson of the day whose skill was shown on the way. */
+function finish(l: Learner, t: Task) {
+  if (isRepair(t)) log.defer(t.skills[0], true);
+  const d = log.day(), ends = (y: Task) => !y.done && (y.id === t.id || (y.kind === "lesson" || isRepair(y)) && y.skills[0] === t.skills[0] && demonstrated(l.state(y.skills[0])));
+  if (d?.tasks.some(ends)) log.setDay({ ...d, tasks: d.tasks.map(y => ends(y) ? { ...y, done: true } : y) });
+}
+/** Goes on to the next activity, over as many finished tasks as it takes. */
+async function onward(g: Graph, l: Learner, s: Session): Promise<Session> {
+  s.draft = undefined;
+  while (s.queue?.length) {
+    s.run ??= begin(l, s.queue[0], s.goal.t === "test");
+    const now = await step(g, l, s);
+    if (now) return { ...s, now };
+    finish(l, s.queue[0]);
+    s = { ...s, queue: s.queue.slice(1), run: undefined, taskStart: s.done.length, taskMs: s.ms };
+  }
+  return { ...s, now: null, ended: true };
+}
+
+// ---- what the player calls ----
+
+const copy = (s: Session): Session => structuredClone(s);
+export async function startSession(g: Graph, goal: Goal): Promise<Session> {
+  const l = await learner(g), old = log.session();
+  // "I can do this" on a lesson: only that task changes, the rest of the session stays
+  if (goal.t === "test" && old?.now?.t === "learn" && old.now.skill === goal.id && old.run && !old.open.length && !old.ended) {
+    const s = copy(old);
+    return onward(g, l, { ...s, run: { ...begin(l, s.queue![0], true), known: false } });
+  }
+  const wish = goal.t === "cram" ? goal.minutes : goal.t === "test" ? 5 : goal.t === "fix" ? 8 * goal.lost.length : goal.t === "topic" || goal.t === "paper" ? log.profile().minutes ?? 25 : 10;
+  const base: Session = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), goal, minutes: wish, started: Date.now(), ms: 0, done: [], now: null, open: [] };
+  if (goal.t === "mock") return base; // the player lays out the paper
+  const queue = await tasksFor(g, goal, l, wish);
+  const s = await onward(g, l, { ...base, queue, minutes: Math.max(1, Math.round(sum(queue))), taskStart: 0, taskMs: 0 });
+  if (!s.now) throw new Error("nothing to practise");
+  return s;
+}
+/** After the current activity, with its attempt if it had one. */
+export async function advance(g: Graph, from: Session, x?: Attempt): Promise<Session> {
+  const s = copy(from), now = s.now, l = await learner(g);
+  if (!now) return s;
+  s.done.push({ a: now, ...(x ? { attempt: x.id } : {}) });
+  s.ms += x?.ms ?? s.draft?.ms ?? 0;
+  const o = s.open.at(-1);
+  if (!o) { if (s.run && s.queue?.length) tally(g, s.run, s.queue[0], now, x); return onward(g, l, s); }
+  // a detour: two short problems, one more for each miss, never more than four
+  if (now.t === "problem") {
+    o.n = (o.n ?? 0) + 1;
+    if (x && !independent(x) && o.n + o.left.length < 4) {
+      const more = await problem(g, l, s, g.byId.get(o.skill)!, "detour", undefined, o.left.flatMap(a => a.t === "learn" ? [] : [a]));
+      if (more) o.left.push(more);
+    }
+  }
+  const next = o.left.shift();
+  if (next) return { ...s, now: next, draft: undefined };
+  if (x && !independent(x)) log.defer(o.skill);
+  return leave(s);
+}
+const leave = (s: Session): Session => { const o = s.open.at(-1)!; return { ...s, open: s.open.slice(0, -1), now: o.a, draft: o.draft }; };
+/** Leaves the current problem for a lower skill. Two deep already: unchanged, and the skill waits for another day. */
+export async function detour(g: Graph, from: Session, skill: string, draft: Draft): Promise<Session> {
+  const x = g.byId.get(skill), a = from.now;
+  if (!a || !x || !usable(g, skill) || from.open.length >= 2 || from.open.some(o => o.skill === skill)) { if (x) log.defer(skill); return from; }
+  const s = copy(from), l = await learner(g), left: Activity[] = [];
+  const first = x.les ? { t: "learn", skill } as Activity : await guide(g, l, s, x, 1);
+  if (first) left.push(first);
+  for (let i = 0; i < 2; i++) {
+    const p = await problem(g, l, s, x, "detour", undefined, left.flatMap(a => a.t === "learn" ? [] : [a]));
+    if (p) left.push(p);
+  }
+  return { ...s, open: [...s.open, { a, draft: structuredClone(draft), skill, left: left.slice(1), n: 0 }], now: left[0], draft: undefined };
+}
+/** Back to the unfinished line before the detour is over. */
+export function back(_: Graph, s: Session): Session {
+  if (!s.open.length) return s;
+  log.defer(s.open.at(-1)!.skill);
+  return leave(copy(s));
 }
