@@ -211,15 +211,15 @@ async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, 
 }
 /** A worked problem with steps left blank: a few late ones first (stage 1), then most. failed: only the step that went wrong. */
 async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number, why?: Why, failed?: string): Promise<Activity | null> {
-  const ex = (await lessonOf(x))?.ex, gone = new Set(missing(g, l, uses(x))), own = uses(x)[0];
+  const ex = (await lessonOf(x))?.ex, gone = missing(g, l, uses(x)).filter(k => k !== failed), own = uses(x)[0];
   for (let qs = x.qs.filter(q => q.steps && q.n); qs.length;) {
     const v = pick(s, qs, ex, ex ? [{ q: ex, v: 0 }] : [])!;
     const st = (await loadQuestion(v.q).catch(() => undefined))?.v[v.v]?.st ?? [];
-    const all = st.flatMap((step, i) => step.a ? [i] : []), ask = all.filter(i => !gone.has(st[i].k ?? ""));
+    const all = st.flatMap((step, i) => step.a ? [i] : []), ask = all.filter(i => !gone.includes(st[i].k ?? ""));
     if (ask.length) {
       const target = failed ? ask.find(i => (st[i].k ?? own) === failed) : undefined;
       const n = stage === 1 ? Math.min(2, Math.ceil(ask.length / 3)) : Math.ceil(0.8 * ask.length);
-      return { t: "guided", ...v, skill: own, blanks: target === undefined ? ask.slice(-n) : [target], why, ...supply(g, l, uses(x)) };
+      return { t: "guided", ...v, skill: own, blanks: target === undefined ? ask.slice(-n) : [target], why, ...(gone.length ? { supplied: gone } : {}) };
     }
     qs = qs.filter(q => q.id !== v.q);
   }
