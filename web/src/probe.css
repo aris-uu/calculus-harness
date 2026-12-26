@@ -4,6 +4,9 @@
 .home .acts { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .home .login { display: grid; gap: 16px; width: min(320px, 100vw - 48px); }
 .home .login md-outlined-text-field { --md-outlined-text-field-container-shape: 16px; }
+.home .login md-outlined-button { --md-outlined-button-container-height: 56px; --md-outlined-button-label-text-size: 16px; --md-outlined-button-icon-size: 20px; --md-outlined-button-label-text-color: var(--md-sys-color-on-surface); --md-outlined-button-hover-label-text-color: var(--md-sys-color-on-surface); --md-outlined-button-pressed-label-text-color: var(--md-sys-color-on-surface); --md-outlined-button-focus-label-text-color: var(--md-sys-color-on-surface); }
+.home .failed { color: var(--md-sys-color-error); text-align: center; }
+.home .note { margin-top: 8px; text-align: start; }
 .home .known { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-height: 40dvh; padding: 4px 0; overflow-y: auto; }
 .home .known > *, .home .who { max-width: 100%; min-width: 0; }
 .home .known span, .home .who span { display: block; max-width: 45vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,4 +1,4 @@
-// Cloudflare hosting. The first deploy creates the database and writes its id here.
+// Cloudflare hosting. The secrets for sign-in are not here: see "Sign-in" in the README.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "calc-trainer",
@@ -8,5 +8,9 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "calc-trainer" }]
+  "vars": {
+    "BASE_URL": "https://calc-trainer.arisuuarisuu.workers.dev", // must match the address registered at Google and Microsoft
+    "MICROSOFT_TENANT": "db6e1183-4c65-405c-82ce-7cd53fa6e9dc" // Institut Teknologi Bandung: no other Microsoft accounts get in
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "calc-trainer", "database_id": "bf1bc888-1ebd-4886-87e1-5723b65d63c5", "migrations_dir": "migrations" }]
 }

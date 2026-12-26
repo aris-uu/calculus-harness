@@ -6,11 +6,10 @@ import "@material/web/iconbutton/icon-button.js";
 import "@material/web/button/filled-button.js";
 import "@material/web/button/text-button.js";
 import "./base.css";
-import { syncAll } from "./store.ts";
+import { start } from "./store.ts";
 import { applyTheme } from "./theme.ts";
 
 applyTheme();
-syncAll();
 type Screen = (root: HTMLElement, arg: string) => Promise<void | (() => void)> | void | (() => void);
 const screens: Record<string, () => Promise<{ show: Screen }>> = {
   "": () => import("./probe.ts"),
@@ -29,5 +28,6 @@ async function route() {
   scrollTo(0, 0);
   leave = await show(root, decodeURIComponent(arg));
 }
+await start();
 addEventListener("hashchange", route);
 route();

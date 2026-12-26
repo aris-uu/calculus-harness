@@ -17,7 +17,7 @@ Screens: `#/` start and probe, `#/hasil` results, `#/graf` skill graph with ever
 
 ## Names
 
-People sign in with a name only. There is no password: it keeps progress apart on a shared device and protects nothing. Progress is stored on that device, so signing in with the same name on another device starts empty.
+On this PC, and on Cloudflare until sign-in is set up, people give a name only. There is no password: it keeps progress apart on a shared device and protects nothing. Progress is stored on that device, so signing in with the same name on another device starts empty.
 
 ## Collected results
 
@@ -35,9 +35,42 @@ npm run results        # copies all runs into ../results
 
 - `npm run deploy` again after every change. The first deploy writes the database id into `wrangler.jsonc`: keep it.
 - Results cannot be read over the web. `npm run results` reads them with your Cloudflare login.
-- Anyone with the address can use the app and send runs. If the free daily limit is reached, runs stay on the phone and are sent later.
+- Until sign-in is set up, anyone with the address can use the app and send runs. If the free daily limit is reached, runs stay on the phone and are sent later.
 - `npm run cloud` runs the same thing on this PC, with a local database (`npm run results -- --local`).
-- To delete collected results from Cloudflare: `npx wrangler d1 execute DB --remote --command "DELETE FROM runs"`.
+- To delete collected results from Cloudflare: `npx wrangler d1 execute DB --remote --command "DELETE FROM runs"` (names only) or `"DELETE FROM user"` (accounts, with their runs and sessions).
+
+## Sign-in with ITB (Microsoft) or Google
+
+`web/auth.ts`, with [Better Auth](https://better-auth.com). Each button appears once its two secrets and `AUTH_SECRET` are set. From then on the app needs a sign-in, and progress follows the account to other devices. Deploy first, then:
+
+**Google**: [console.cloud.google.com](https://console.cloud.google.com/auth/overview)
+
+1. Create a project, then set up Google Auth Platform: app name, your email, audience *External*.
+2. *Clients* > *Create client* > *Web application*. Authorised redirect URI: `https://calc-trainer.arisuuarisuu.workers.dev/api/auth/callback/google`
+3. *Audience* > *Publish app*.
+
+**Microsoft**: [entra.microsoft.com](https://entra.microsoft.com), signed in with your ITB account
+
+1. *Entra ID* > *App registrations* > *New registration*. Account type: *Single tenant only*. Redirect URI, type *Web*: `https://calc-trainer.arisuuarisuu.workers.dev/api/auth/callback/microsoft`
+2. The client ID is *Application (client) ID* on the overview page.
+3. *Certificates & secrets* > *New client secret*. Copy its *Value*, not its ID. It expires after 24 months at most; sign-in with ITB stops then, until you set a new one.
+
+If ITB does not let you register an app, register it in a Microsoft directory of your own (signing up for Azure creates one) with account type *Multiple Entra ID tenants*. Nothing else changes: `MICROSOFT_TENANT` stays ITB's, so still only ITB accounts get in. If students are then told that an administrator must approve, only ITB's IT department (DTI) can do that. Google works without any of this.
+
+**Secrets**, from `web/`. Each command asks for the value; never put them in a file that is committed.
+
+```
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put MICROSOFT_CLIENT_ID
+npx wrangler secret put MICROSOFT_CLIENT_SECRET
+npx wrangler secret put AUTH_SECRET             # 32 or more random characters; changing it signs everyone out
+```
+
+- Only ITB's own Microsoft accounts get in (`MICROSOFT_TENANT` in `wrangler.jsonc`). Any Google account does.
+- Google and ITB accounts are never merged, even with the same email: that would let one take over the other.
+- Stored: name, email, the provider's account number, runs. Not stored: passwords (the app never sees them), Google's and Microsoft's tokens, photos, IP addresses.
+- Another address for the site: change `BASE_URL` in `wrangler.jsonc` and both redirect URIs.
 
 ## Content
 

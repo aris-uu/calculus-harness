@@ -8,7 +8,7 @@ export function readRun(x: any): Run {
   if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || !s.events.length || s.events.length > 500) throw new Error("bad result");
   return { name, session: { seed: s.seed, started: s.started, done: !!s.done, events: s.events } };
 }
-export function fileName({ name, session: s }: Run) {
+export function fileName({ name, session: s }: Pick<Run, "name" | "session">) {
   const slug = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "tanpa-nama";
   return `${slug}_${new Date(s.started).toISOString().slice(0, 16).replace(/:/g, "")}_${Math.abs(s.seed)}.json`;
 }

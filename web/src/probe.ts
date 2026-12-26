@@ -4,15 +4,18 @@ import "@material/web/progress/circular-progress.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/ripple/ripple.js";
 import "@material/web/textfield/outlined-text-field.js";
+import "@material/web/button/outlined-button.js";
+import "@material/web/dialog/dialog.js";
+import type { MdDialog } from "@material/web/dialog/dialog.js";
 import type { MdOutlinedTextField } from "@material/web/textfield/outlined-text-field.js";
 import "./probe.css";
 import { html, nothing, render } from "lit";
 import { isChoice, loadGraph, loadQuestion, type ChoiceVariant, type Variant } from "./data.ts";
 import { Engine, rng, type Pick } from "./engine.ts";
-import { icon } from "./icon.ts";
+import { googleLogo, icon, microsoftLogo } from "./icon.ts";
 import { check, type InputVariant } from "./math.ts";
 import type { mountMathInput as Mount } from "./mathinput.ts";
-import { load, login, logout, names, save, user, type Session } from "./store.ts";
+import { account, load, login, logout, names, providers, save, signIn, signOut, user, type Session } from "./store.ts";
 import { rich, svg, text } from "./tex.ts";
 import { isDark, toggleTheme } from "./theme.ts";
 
@@ -30,6 +33,15 @@ function stopwatch() {
   return () => { document.removeEventListener("visibilitychange", flip); return Math.max(1, Math.round(sum + (from ? performance.now() - from : 0))); };
 }
 
+/** Why coming back from Google or Microsoft failed, if it did. Read once, then taken out of the address. */
+let failed = (() => {
+  const q = new URLSearchParams(location.search);
+  if (!q.has("gagal") && !q.has("error")) return "";
+  history.replaceState(null, "", location.pathname + location.hash);
+  const e = q.get("error") ?? "";
+  return e === "access_denied" ? "" : e === "account_not_linked" ? "Email ini sudah dipakai dengan cara masuk yang lain." : "Gagal masuk. Coba lagi.";
+})();
+
 export function show(root: HTMLElement) {
   let alive = true, cleanup = () => {};
   /** A fresh container per view: Lit keeps its state on the element it renders into. */
@@ -39,9 +51,20 @@ export function show(root: HTMLElement) {
     const me = user(), s = load();
     const enter = (name: string) => { login(name); if (user()) home(); };
     const typed = (e: SubmitEvent) => { e.preventDefault(); enter(view.querySelector<MdOutlinedTextField>("md-outlined-text-field")!.value); };
-    const view = page("home");
+    const view = page("home"), ways = providers();
+    const enterWith = async (way: string) => {
+      const all = view.querySelectorAll<HTMLButtonElement>(".login md-outlined-button");
+      all.forEach((b) => (b.disabled = true)); failed = "";
+      try { await signIn(way); } catch { failed = "Gagal masuk. Coba lagi."; if (alive) home(); }
+    };
+    const dialog = () => view.querySelector<MdDialog>("md-dialog")!;
+    const leave = async (e: Event) => {
+      const b = e.currentTarget as HTMLButtonElement; b.disabled = true;
+      if (await signOut()) return home();
+      b.disabled = false; dialog().querySelector(".note")!.textContent = "Tidak ada koneksi. Coba lagi.";
+    };
     render(html`
-      <div class="bar">${me ? html`<md-text-button class="who" aria-label="Ganti nama: ${me}" title="Ganti nama" @click=${() => { logout(); home(); }}>${icon("person", "icon")}<span>${me}</span></md-text-button>` : nothing}<span class="sp"></span>
+      <div class="bar">${me ? html`<md-text-button class="who" aria-label=${`${ways.length ? "Akun" : "Ganti nama"}: ${me}`} title=${ways.length ? "Akun" : "Ganti nama"} @click=${() => { if (ways.length) dialog().show(); else { logout(); home(); } }}>${icon("person", "icon")}<span>${me}</span></md-text-button>` : nothing}<span class="sp"></span>
         <md-icon-button aria-label="Tema" title="Tema" @click=${() => { toggleTheme(); home(); }}>${icon(isDark() ? "light" : "dark")}</md-icon-button>
         <md-icon-button aria-label="Peta materi" title="Peta materi" @click=${() => go("#/graf")}>${icon("graph")}</md-icon-button>
       </div>
@@ -50,13 +73,22 @@ export function show(root: HTMLElement) {
           ${s?.done
             ? html`<md-filled-button @click=${() => go("#/hasil")}>${icon("insights", "icon")}Hasil</md-filled-button><md-text-button @click=${() => probe(s)}>Lanjutkan</md-text-button>`
             : html`<md-filled-button @click=${() => probe(s)}>${icon("play", "icon")}${s?.events.length ? "Lanjutkan" : "Mulai"}</md-filled-button>${s?.events.length ? html`<md-text-button @click=${() => go("#/hasil")}>Hasil</md-text-button>` : nothing}`}
+        </div>` : ways.length ? html`<div class="login">
+          ${ways.includes("microsoft") ? html`<md-outlined-button @click=${() => enterWith("microsoft")}>${microsoftLogo}Masuk dengan akun ITB</md-outlined-button>` : nothing}
+          ${ways.includes("google") ? html`<md-outlined-button @click=${() => enterWith("google")}>${googleLogo}Masuk dengan Google</md-outlined-button>` : nothing}
+          ${failed ? html`<p class="failed" role="alert">${failed}</p>` : nothing}
         </div>` : html`<form class="login" @submit=${typed}>
           <md-outlined-text-field label="Nama" required no-asterisk autocomplete="off" autocapitalize="words" enterkeyhint="go"
             @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); view.querySelector("form")!.requestSubmit(); } }}></md-outlined-text-field>
           <md-filled-button type="submit">Masuk</md-filled-button>
           ${names().length ? html`<div class="known">${names().map((n) => html`<md-filled-tonal-button type="button" @click=${() => enter(n)}>${icon("person", "icon")}<span>${n}</span></md-filled-tonal-button>`)}</div>` : nothing}
         </form>`}
-      </div>`, view);
+      </div>
+      ${me && ways.length ? html`<md-dialog>
+        <div slot="headline">${me}</div>
+        <div slot="content">${account()!.email}<div class="note failed" role="alert"></div></div>
+        <div slot="actions"><md-text-button @click=${() => dialog().close()}>Batal</md-text-button><md-text-button @click=${leave}>Keluar</md-text-button></div>
+      </md-dialog>` : nothing}`, view);
   };
 
   async function probe(old: Session | null) {

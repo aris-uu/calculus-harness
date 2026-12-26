@@ -19,15 +19,20 @@ const sql = (q: string): any[] => {
 const read = (path: string) => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 mkdirSync(DIR, { recursive: true });
 let fresh = 0, total = 0;
-for (let last = 0; ; ) {
-  const rows = sql(`SELECT rowid AS id, name, saved, session FROM runs WHERE rowid > ${last} ORDER BY rowid LIMIT ${PAGE}`);
-  for (const r of rows) {
-    last = r.id; total++;
-    const run = readRun({ name: r.name, session: JSON.parse(r.session) }), path = join(DIR, fileName(run)), old = read(path);
-    if (old && (old.session.events.length > run.session.events.length || (old.session.events.length === run.session.events.length && old.session.done === run.session.done))) continue;
-    writeFileSync(path, JSON.stringify({ name: run.name, saved: new Date(r.saved).toISOString(), session: run.session }, null, 1));
-    fresh++; console.log(fileName(run), `${run.session.events.length} answers${run.session.done ? "" : ", not finished"}`);
+/** `query` gives id, name, saved, session and, for people who signed in, email and way ("google" or "microsoft"). */
+function copy(query: (after: number) => string) {
+  for (let last = 0; ; ) {
+    const rows = sql(`${query(last)} LIMIT ${PAGE}`);
+    for (const r of rows) {
+      last = r.id; total++;
+      const run = readRun({ name: r.name, session: JSON.parse(r.session) }), path = join(DIR, fileName(run)), old = read(path);
+      if (old && (old.session.events.length > run.session.events.length || (old.session.events.length === run.session.events.length && old.session.done === run.session.done))) continue;
+      writeFileSync(path, JSON.stringify({ name: run.name, ...(r.email ? { email: r.email, way: r.way } : {}), saved: new Date(r.saved).toISOString(), session: run.session }, null, 1));
+      fresh++; console.log(fileName(run), `${run.session.events.length} answers${run.session.done ? "" : ", not finished"}`);
+    }
+    if (rows.length < PAGE) break;
   }
-  if (rows.length < PAGE) break;
 }
+copy((n) => `SELECT rowid AS id, name, saved, session FROM runs WHERE rowid > ${n} ORDER BY rowid`);
+copy((n) => `SELECT run.rowid AS id, u.name, u.email, (SELECT providerId FROM account WHERE userId = u.id) AS way, run.saved, run.session FROM run JOIN "user" u ON u.id = run.user_id WHERE run.rowid > ${n} ORDER BY run.rowid`);
 console.log(`${fresh} new or updated, ${total} in all: ${DIR}`);

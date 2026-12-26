@@ -7,8 +7,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --test test/",
-    "cloud": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy",
+    "cloud": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "results": "node results-download.ts"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@material-symbols/svg-400": "^0.51.0",
     "@material/material-color-utilities": "^0.4.0",
     "@material/web": "^2.5.0",
+    "better-auth": "^1.7.32",
     "katex": "^0.19.2",
     "lit": "^3.3.3",
     "mathlive": "0.111.4"
