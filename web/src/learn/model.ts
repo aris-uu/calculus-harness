@@ -1,0 +1,199 @@
+import { probeNodes, type Graph } from "../data.ts";
+import { Engine } from "../engine.ts";
+import { history, probe } from "./log.ts";
+import { interval, rating, retrievability, review, type Memory, type Rating } from "./fsrs.ts";
+import type { Attempt, Learner, SkillState } from "./types.ts";
+
+const DAY = 86400000;
+export function independent(a: Attempt) {
+  return a.mode !== "guided" && a.first === "right" && a.out === "right" && a.help <= 2;
+}
+export const demonstrated = (state: SkillState) => state === "can" || state === "held" || state === "refresh";
+const version = (a: Attempt) => a.q + "/" + a.v;
+interface Evidence {
+  belief: number;
+  seen: Attempt[];
+  wins: Set<string>;
+  mixed: boolean;
+  slip?: string;
+  gap?: boolean;
+  passed?: number;
+  held?: boolean;
+  memory?: Memory;
+  last?: number;
+  due?: number;
+}
+
+function prior() {
+  const s = probe();
+  const key = s?.events.length ? JSON.stringify([s.seed, s.events.map(e => [e.q, e.out, e.tag, e.ms])]) : "";
+  return { key, s };
+}
+
+function initial(g: Graph, { key, s }: ReturnType<typeof prior>, log: readonly Attempt[]) {
+  const engine = key && s ? new Engine(probeNodes(g), g.combos, { seed: s.seed, events: s.events }) : null;
+  const data = new Map<string, Evidence>();
+  for (const n of g.nodes) {
+    const ix = !n.topic ? engine?.ix.get(n.id) : undefined;
+    const belief = ix !== undefined ? engine!.p[ix] : 0.05 + 0.8 / (1 + Math.exp(1.15 * (n.lv - 2.5)));
+    data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false });
+  }
+  return { key, log, data, count: 0, times: [] as number[], lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
+}
+type Replay = ReturnType<typeof initial>;
+const cache = new WeakMap<Graph, Replay>();
+
+// Partial transfers are a planner policy outside FSRS. Interpolate the change
+// to each trace, never issue an independent win for a prerequisite.
+function update(e: Evidence, t: number, grade: Rating, weight = 1) {
+  const prev = e.memory, next = review(prev ?? null, (t - (e.last ?? t)) / DAY, grade);
+  if (weight < 1) {
+    next.stability = weight * next.stability + (1 - weight) * (prev?.stability ?? 0);
+    next.stabilityFast = weight * next.stabilityFast + (1 - weight) * (prev?.stabilityFast ?? 0);
+    next.difficulty = weight * next.difficulty + (1 - weight) * (prev?.difficulty ?? 5);
+  }
+  e.memory = next;
+  e.last = t;
+  e.due = t + interval(next) * DAY;
+}
+
+function typical(times: number[]) {
+  if (times.length < 3) return undefined;
+  return times.slice().sort((a, b) => a - b)[times.length >> 1];
+}
+function cost(a: Attempt) { return a.skills.length > 1 ? 1.5 : "o" in a.item ? 0.8 : 1; }
+
+/** Pace before this attempt. The bounded window keeps replay linear and
+ * gives the student's more recent work greater influence. */
+export function fast(g: Graph, a: Attempt) {
+  const times = cache.get(g)?.times ?? [];
+  const pace = typical(times);
+  return rating(a, pace && pace * cost(a)) === 4;
+}
+
+function apply(g: Graph, r: Replay, a: Attempt) {
+  const direct = new Set(a.skills), miss = new Set([...(a.failed ?? []), ...(a.tag ? [a.tag] : [])]);
+  const isolated = direct.size === 1 && !g.exam.has(a.q.split(".")[0]) && a.mode !== "mock";
+  if (isolated && a.first === "wrong" && !miss.size) miss.add(a.skills[0]);
+  for (const id of new Set([...direct, ...miss])) r.data.get(id)?.seen.push(a);
+
+  if (a.first === "wrong") {
+    r.lost.set(a.q, a);
+    r.recovered.delete(a.q);
+  }
+  for (const id of miss) {
+    const e = r.data.get(id);
+    if (!e) continue;
+    // One ambiguous miss is a slip. Repeating that very problem gives no
+    // further diagnostic evidence, even if a correction was entered.
+    if ((isolated && direct.has(id)) || (e.slip && e.slip !== version(a))) {
+      e.gap = true;
+      e.wins.clear(); e.mixed = false; e.passed = undefined; e.held = false;
+      e.belief *= 0.35;
+    }
+    e.slip ??= version(a);
+    update(e, a.t, 1);
+  }
+  if (!independent(a)) return;
+
+  const pace = typical(r.times), grade = rating(a, pace && pace * cost(a));
+  if (!a.help && a.ms > 0) {
+    r.times.push(a.ms / cost(a));
+    if (r.times.length > 31) r.times.shift();
+  }
+  const before = r.lost.get(a.q);
+  if (before) { r.recovered.set(a.q, before); r.lost.delete(a.q); }
+
+  const weights = new Map<string, number>();
+  for (const id of direct) {
+    for (const parent of g.byId.get(id)?.req ?? []) weights.set(parent, 0.25);
+  }
+  for (const step of a.item.st ?? []) if (step.k) weights.set(step.k, 0.5);
+  for (const id of direct) weights.set(id, 1);
+  for (const [id, weight] of weights) {
+    const e = r.data.get(id);
+    if (!e || miss.has(id)) continue;
+    e.belief += (1 - e.belief) * (grade === 2 ? 0.4 : 0.58) * weight;
+    if (weight === 1) {
+      e.slip = undefined;
+      e.wins.add(version(a));
+      e.mixed ||= !a.labelled || a.mode === "check" || a.mode === "mock";
+      if (e.passed !== undefined && a.t >= e.due!) e.held = true;
+      if (e.wins.size >= 3 && e.mixed && e.passed === undefined) {
+        e.passed = a.t; e.gap = false;
+      }
+    }
+    update(e, a.t, grade, weight);
+  }
+}
+
+export function ready(l: Learner, id: string) {
+  return demonstrated(l.state(id)) || (l.state(id) === "new" && l.p(id) > 0.7);
+}
+
+/** Replay only the suffix unless sync inserted older evidence or the probe changed. */
+export async function learner(g: Graph): Promise<Learner> {
+  const log = history(), seed = prior();
+  let r = cache.get(g);
+  if (!r || r.log !== log || r.key !== seed.key) {
+    r = initial(g, seed, log);
+    cache.set(g, r);
+  }
+  while (r.count < log.length) apply(g, r, log[r.count++]);
+  const now = Date.now(), count = log.length;
+  // Keep views at a point in time, even if another screen appends an answer.
+  const skills = new Map<string, { state: SkillState; p: number; wins: number; passed?: number; due?: number; n: number; seen: Attempt[]; gap?: boolean }>();
+  for (const [id, e] of r.data) {
+    const recall = e.memory ? retrievability(e.memory, (now - e.last!) / DAY) : 1;
+    const state = e.passed !== undefined ? now >= e.due! ? "refresh" : e.held ? "held" : "can"
+      : e.wins.size || e.gap ? "learning" : "new";
+    skills.set(id, { state, p: e.belief * recall, wins: Math.min(e.mixed ? 3 : 2, e.wins.size),
+      passed: e.passed, due: e.due, n: e.seen.length, seen: e.seen, gap: e.gap });
+  }
+  const then = [...r.recovered.values()].sort((a, b) => b.t - a.t);
+  const state = (id: string) => skills.get(id)?.state ?? "new";
+  const p = (id: string) => skills.get(id)?.p ?? 0;
+  const l: Learner = {
+    state, p,
+    mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: 3 }),
+    due: () => [...skills.keys()].filter(id => state(id) === "refresh").sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
+    topic(id) {
+      const t = g.topic.get(id), ids = t?.skills.length ? t.skills : t?.req ?? [];
+      const states = ids.map(state), can = states.filter(demonstrated).length;
+      const status = !states.length || states.every(s => s === "new") ? "new" : can < states.length ? "learning"
+        : states.includes("refresh") ? "refresh" : states.every(s => s === "held") ? "held" : "can";
+      return { can, total: ids.length, state: status };
+    },
+    gaps(id) {
+      const t = g.topic.get(id);
+      const roots = t ? [...t.req, ...t.skills.flatMap(k => g.byId.get(k)?.req ?? [])] : g.byId.get(id)?.req ?? [];
+      const lowest = new Set<string>(), visited = new Set<string>();
+      function walk(k: string) {
+        if (visited.has(k) || !g.byId.has(k) || ready(l, k)) return;
+        visited.add(k);
+        const below = g.byId.get(k)!.req.filter(x => g.byId.has(x) && !ready(l, x));
+        if (below.length) below.forEach(walk);
+        else lowest.add(k);
+      }
+      roots.forEach(walk);
+      return [...lowest].sort((a, b) => Number(!!skills.get(b)?.gap) - Number(!!skills.get(a)?.gap) || p(a) - p(b));
+    },
+    fixed: () => [...skills.keys()].filter(id => (skills.get(id)!.passed ?? -Infinity) >= now - 7 * DAY)
+      .sort((a, b) => skills.get(b)!.passed! - skills.get(a)!.passed!),
+    thenAndNow: () => then.slice(),
+    attempts(id) {
+      if (!id) return log.slice(0, count);
+      const skill = skills.get(id);
+      return skill?.seen.slice(0, skill.n) ?? [];
+    },
+    sessionsThisWeek() {
+      const start = new Date(now);
+      start.setHours(0, 0, 0, 0);
+      start.setDate(start.getDate() - (start.getDay() + 6) % 7);
+      const sessions = new Set<string>();
+      for (const a of log.slice(0, count)) if (a.t >= +start && a.t <= now) sessions.add(a.ctx ?? new Date(a.t).toDateString());
+      return sessions.size;
+    },
+  };
+  return l;
+}
