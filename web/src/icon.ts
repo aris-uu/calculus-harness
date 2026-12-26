@@ -48,8 +48,15 @@ import history from "@material-symbols/svg-400/rounded/history.svg?raw";
 import fix from "@material-symbols/svg-400/rounded/rule.svg?raw";
 import bolt from "@material-symbols/svg-400/rounded/bolt.svg?raw";
 import eventAdd from "@material-symbols/svg-400/rounded/calendar_add_on.svg?raw";
+import bulb from "@material-symbols/svg-400/rounded/lightbulb.svg?raw";
+import info from "@material-symbols/svg-400/rounded/info.svg?raw";
+import link from "@material-symbols/svg-400/rounded/link.svg?raw";
+import dots from "@material-symbols/svg-400/rounded/more_vert.svg?raw";
+import eye from "@material-symbols/svg-400/rounded/visibility.svg?raw";
+import eyeOff from "@material-symbols/svg-400/rounded/visibility_off.svg?raw";
+import skip from "@material-symbols/svg-400/rounded/skip_next.svg?raw";
 
-const all = { person, back, fwd, close, check, graph, play, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd };
+const all = { person, back, fwd, close, check, graph, play, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
 export type IconName = keyof typeof all;
 const inner = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")]));
 /** Use inside md-* components with slot="icon", or alone. */
