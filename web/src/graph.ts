@@ -13,7 +13,7 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/textfield/filled-text-field.js";
 import { html, nothing, render, svg as svgTpl } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import { isChoice, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
+import { isChoice, isInput, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
 import { icon } from "./icon.ts";
 import { estimate, STATE, stateIcon, values, type Estimate, type State } from "./results.ts";
 import { load } from "./store.ts";
@@ -357,7 +357,7 @@ export async function show(root: HTMLElement, arg: string) {
       ${v.f ? svg(v.f) : nothing}
       ${isChoice(v)
         ? html`<ul class="opts">${v.o.map((o, k) => html`<li class=${k ? "" : "ok"}><span class="scroll">${rich(o)}</span>${k ? nothing : html`<span role="img" aria-label="Jawaban yang benar" title="Jawaban yang benar">${icon("check")}</span>`}</li>`)}</ul>`
-        : html`<div class="key"><span role="img" aria-label="Jawaban" title="Jawaban">${icon("check")}</span><div class="scroll">${values(v, v.a)}</div></div>`}
+        : html`<div class="key"><span role="img" aria-label="Jawaban" title="Jawaban">${icon("check")}</span><div class="scroll">${values(v, isInput(v) ? v.a : [])}</div></div>`}
     </article>`;
   };
   const sheet = () => {

@@ -1,0 +1,122 @@
+# How the app is put together
+
+Static, phone-first web app (Vite, TypeScript, Lit templates without components, Material 3 web components, MathLive, KaTeX). No live AI. Content comes ready-made from `content/` (see CONTENT.md). Read `D:/projects/learning/calc-course-plan.md` §2–§8 and §10 for the reasons; where this file differs, this file wins.
+
+## What it feels like
+
+One line: **open it, see today's plan, press one button, learn one thing properly, stop.**
+
+### First visit
+1. Name or sign-in (exists), then one question, "Mau mulai dari mana?": **Tes awal** (recommended; the adaptive probe, 12 to 20 questions, resumable) · **Ada kuis** (choose paper or topics and date) · **Perbaiki kuis terakhir** · **Langsung latihan** (choose a topic). Any choice leads to a question within two taps. The probe can be taken later from the dashboard; without it the model starts from its priors and learns from practice.
+2. After the probe: the result as *where you start* (a few skills, by name), then straight into today's plan.
+
+### Dashboard (Beranda)
+From top to bottom, on a phone one screen without scrolling for the first three:
+1. **Target**: next quiz or exam, days left, "Siap 7 dari 12" as a count of demonstrated skills, never a predicted grade. Without a target: the course week the student is in.
+2. **Hari ini**: 2 to 4 tasks (`Task`) with kind, skill names, minutes and done state, and one large button, "Mulai" / "Lanjutkan", which runs them in order. Any task can be tapped by itself. When all are done, a calm finished state with "Lanjut lagi" for more.
+3. **Minggu ini**: the week as 7 dots and "2 dari 3 sesi". No streaks, no loss.
+4. **Baru dikuasai**, and one "dulu dan sekarang" card when there is one.
+
+Wide screens: two columns, navigation rail instead of the bottom bar.
+
+### A lesson (Math Academy style, `Task.kind = "lesson"`)
+1. **Penjelasan**: idea, rule, picture or interactive plot, the usual trap. One screen.
+2. **Contoh**: a worked example, revealed step by step; every step has "Kenapa?".
+3. **Lengkapi**: the same kind of problem with steps left blank, first one or two late steps, then more (faded). Only steps with an `a` can be blank.
+4. **Latihan**: independent problems until 3 independent successes on different versions, of which at least one of another question type when there is one. Two misses in a row: back to a shorter "Lengkapi", or a detour if one step keeps failing.
+Someone who gets the first two independent problems right at a good pace is not made to do more. "Aku sudah bisa" on the first screen starts a test (`Mode "test"`, 2–3 problems without help).
+
+### Detour
+When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" with two buttons, do it now (about 3 minutes) or show this step and go on. Then learn → 2 to 4 short problems → back to the very same line. At most two deep; deeper gaps are given as the step's answer and become a `repair` task for another day.
+
+## Rules for every screen
+- Material 3: components, colour roles, type scale, shape, state layers, motion. No filler text, subtitles, taglines, emoji or explanatory captions. A control has a plain label or a clear icon with an accessible name and tooltip.
+- Design for 360 px first, then check 390, 768 and 1280, light and dark, with long names and with nothing in it yet. Nothing may shift, overflow sideways or sit under the keyboard. Touch targets are at least 48 px.
+- Never use colour alone. Everything works by keyboard and with a screen reader; every drag has another way (arrow keys or tapping). Respect `prefers-reduced-motion`.
+- Tone: short, calm, exact. No "Oops", no "Salah!", no exclamation marks, no praise for easy things. Never name a school level. Wrong is cheap.
+- All interface text goes through `L("Indonesian", "English")` and titles through `title(x)` (`i18n.ts`). Indonesian is natural, everyday student language ("kamu").
+- Loading: no spinner before 300 ms. Errors say what to do. Everything keeps working offline once loaded, and any screen can be reloaded at any moment without losing a line of work.
+
+## Modules and owners
+
+| File | What |
+|---|---|
+| `src/data.ts`, `src/i18n.ts`, `src/learn/types.ts` | shared shapes: change only in small, additive ways |
+| `src/math.ts` | reading and comparing maths, form of answers |
+| `src/lines.ts` | line-by-line checker: `checkLine(v, lines, i): LineVerdict`, `finalLine(...)` |
+| `src/worksheet.ts` | working area with several lines, chips for left sides, copy line, undo: `mountWorksheet(host, v, opts): WorksheetView` |
+| `src/mathinput.ts`, `src/keys.ts` | one maths field and the docked keyboard |
+| `src/kinds/index.ts` | all questions without typing: `mountKind(host, kind, v, opts): KindView` |
+| `src/plot.ts` | interactive plot: `mountPlot(host, spec, opts): PlotView` |
+| `src/learn/log.ts` | attempts, profile, day plan, session on this device (IndexedDB, loaded before the first screen); syncs through `src/sync.ts` |
+| `src/learn/model.ts` | `learner(g): Promise<Learner>`: pure function of probe and attempts |
+| `src/learn/fsrs.ts` | FSRS-7 |
+| `src/learn/plan.ts` | `today()`, `startSession(goal)`, `advance(session, result)`, `detour(...)` |
+| `src/player.ts` + `src/problem.ts`, `src/lesson.ts` | runs a `Session`: learn, guided, problem, detour, end screen. Routes `latihan` (current session) and `soal/<qid>/<v>` (shared problem) |
+| `src/home.ts`, `topics.ts`, `skill.ts`, `papers.ts`, `progress.ts`, `settings.ts`, `shell.ts` | screens and navigation |
+| `src/classes.ts`, `src/sheet.ts` | lecturer page, printable sheets, quiz builder |
+| `worker.ts`, `auth.ts`, `migrations/`, `results-server.ts` | server on Cloudflare and on this PC |
+| `src/probe.ts`, `results.ts`, `graph.ts`, `engine.ts` | the first test, its results, the full graph |
+
+### Interfaces between them
+
+```ts
+// lines.ts
+export type LineVerdict =
+  | { kind: "ok" } | { kind: "done" }                       // done: this line is the finished answer
+  | { kind: "nudge"; code: string }                         // can't be read or isn't finished: not an attempt
+  | { kind: "ask"; text: string; options: [string, string][] } // ambiguous: label and the LaTeX it stands for
+  | { kind: "side"; text: string }                          // right expression, wrong left side ("Kamu sudah menurunkan. Apakah ini masih f(x)?")
+  | { kind: "wrong"; tag?: string; msg?: string; step?: number } // step: the solution step this line most likely belongs to
+  | { kind: "unsure" };                                     // couldn't check: said honestly, never counted as wrong
+export function checkLine(v: InputVariant, lines: Line[], i: number): LineVerdict;
+
+// worksheet.ts: also used with one line only
+export interface WorksheetView { lines(): Line[]; mark(i: number, v: LineVerdict | null): void; focus(i?: number): void; setDisabled(b: boolean): void; destroy(): void }
+export function mountWorksheet(host: HTMLElement, v: InputVariant, o: { lines?: Line[]; live: boolean; onLine(i: number): void; onChange(): void }): WorksheetView; // live: check each line on Enter
+
+// kinds/index.ts
+export interface KindView { value(): unknown | null; set(value: unknown): void; setDisabled(b: boolean): void; reveal(): void; destroy(): void } // null: nothing to check yet; reveal: marks the right answer in place
+export interface KindVerdict { out: "right" | "wrong"; tag?: string; msg?: string }
+export function mountKind(host: HTMLElement, kind: QKind, v: Variant, o: { seed: number; onChange(): void; onSubmit(): void }): KindView;
+export function checkKind(kind: QKind, v: Variant, value: unknown): KindVerdict;
+
+// plot.ts
+export interface PlotView { set(slider: string, v: number): void; destroy(): void }
+export function mountPlot(host: HTMLElement, g: PlotSpec, o?: { task?: GraphTask; onChange?(value: unknown): void }): PlotView;
+
+// learn/log.ts (all reads are immediate after start())
+export function start(): Promise<void>; export function attempts(): Attempt[]; export function record(a: Attempt): void;
+export function profile(): Profile; export function setProfile(p: Partial<Profile>): void;
+export function session(): Session | null; export function setSession(s: Session | null): void;   // debounced to disk, saved at once on pagehide
+export function day(): Day | null; export function setDay(d: Day): void;
+export function changed(f: () => void): () => void;
+
+// learn/plan.ts
+export function today(g: Graph): Promise<Day>;
+export function startSession(g: Graph, goal: Goal): Promise<Session>;
+export function advance(g: Graph, s: Session, a?: Attempt): Promise<Session>;                    // next activity, or ended
+export function detour(g: Graph, s: Session, skill: string, draft: Draft): Promise<Session>;    // pushes on `open`
+export function back(g: Graph, s: Session): Session;                                            // leaves a detour, restores the draft
+```
+
+Pure modules (`lines`, `math`, `learn/*` except `log`, `plot` maths, `kinds` checks) must run in Node, because the tests do (`node --test`, TypeScript with types stripped: no enums, no parameter properties, imports with `.ts`).
+
+## How mastery works
+
+- Evidence: `Attempt`. An independent success is `first: "right"`, `help` 0 to 2, not in `guided`. Discussion, reading a lesson or the key is exposure and never counts.
+- **Can do** (`can`): 3 independent successes on different versions, at least one with `labelled: false` or in a mixed set when possible. A recognised mistake in an exam problem is evidence against the skill it reveals; other misses there only against the failed steps' skills.
+- **Held**: passed again after a delay chosen by FSRS-7. **Refresh**: due. FSRS memory is kept per skill; a success on a skill also counts, with a weight, for the skills it exercises (its solution steps), so that one good problem can clear several reviews.
+- One miss is a slip. A gap needs the same mistake in two different problems, or a miss on the skill by itself.
+- The probe gives the starting belief for foundation skills; practice overrides it.
+
+## Working on it
+
+```
+cd web && npm ci
+PORT=5181 RESULTS_DIR=<temp dir> npx vite            # use your own port; ALWAYS set RESULTS_DIR: the default folder holds real people's answers
+node dev/shot.mjs http://localhost:5181/ out.png --do steps.mjs   # screenshots and clicks; see the file's header
+npm test ; npx tsc --noEmit
+```
+
+Look at every screen you change in screenshots (360 and 1280 wide, light and dark) and fix what looks off before calling it done. This PC is short of memory: close servers and browsers when you are not using them. Port 5178 belongs to the owner: leave it alone.

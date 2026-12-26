@@ -360,7 +360,9 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
   return size(inp) > 1.3 * size(ans) + 3 ? "finish" : null;
 }
 
-export interface InputVariant { p: string; a: string[]; l?: string[]; un?: 1; form?: string; pos?: 1; f?: string; bad?: [string, string][]; }
+export interface InputVariant { p: string; a: string[]; l?: string[]; un?: 1; form?: string; pos?: 1; f?: string;
+  /** Known mistakes: value, the skill it reveals ("" if none), response. */
+  bad?: [string, string, string?][]; }
 export type Verdict = { kind: "nudge"; code: string; field: number } | { kind: "right" } | { kind: "wrong"; tag: string };
 
 function prompts(p: string): string[] {

@@ -9,6 +9,7 @@
     "test": "node --test test/",
     "cloud": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
     "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "shot": "node dev/shot.mjs",
     "results": "node results-download.ts"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@types/katex": "^0.16.8",
     "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "wrangler": "^4.177.0"

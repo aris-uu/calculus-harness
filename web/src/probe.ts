@@ -10,7 +10,7 @@ import type { MdDialog } from "@material/web/dialog/dialog.js";
 import type { MdOutlinedTextField } from "@material/web/textfield/outlined-text-field.js";
 import "./probe.css";
 import { html, nothing, render } from "lit";
-import { isChoice, loadGraph, loadQuestion, type ChoiceVariant, type Variant } from "./data.ts";
+import { isChoice, loadGraph, loadQuestion, probeNodes, type ChoiceVariant, type Variant } from "./data.ts";
 import { Engine, rng, type Pick } from "./engine.ts";
 import { googleLogo, icon, microsoftLogo } from "./icon.ts";
 import { check, type InputVariant } from "./math.ts";
@@ -96,7 +96,7 @@ export function show(root: HTMLElement) {
     const [g, { mountMathInput }] = await Promise.all([loadGraph(), field()]);
     const ses: Session = old ?? { seed: (Math.random() * 2 ** 31) | 0, started: Date.now(), events: [], done: false };
     await painted();
-    const E = new Engine(g.nodes, g.combos, { seed: ses.seed + ses.events.length, events: ses.events });
+    const E = new Engine(probeNodes(g), g.combos, { seed: ses.seed + ses.events.length, events: ses.events });
     const from = ses.events.length;
     const more = from > 0 && E.done(); // the student chose to go on after the end: 8 more questions
     ses.done = false; save(ses);

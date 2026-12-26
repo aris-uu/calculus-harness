@@ -11,7 +11,7 @@ import "@material/web/progress/circular-progress.js";
 import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
 import { html, nothing, render, type TemplateResult } from "lit";
-import { isChoice, loadGraph, loadQuestion, type Gate, type Graph, type Variant } from "./data.ts";
+import { isChoice, isInput, loadGraph, loadQuestion, probeNodes, type Gate, type Graph, type Variant } from "./data.ts";
 import { Engine } from "./engine.ts";
 import { icon, type IconName } from "./icon.ts";
 import { load, save, user, type Answered, type Session } from "./store.ts";
@@ -43,7 +43,7 @@ export async function estimate(g: Graph, s: Session): Promise<Estimate> {
   const key = `${s.seed}/${s.started}/${s.events.length}`;
   if (memo?.key === key) return memo.est;
   await frame();
-  const engine = new Engine(g.nodes, g.combos, { seed: s.seed, events: s.events });
+  const engine = new Engine(probeNodes(g), g.combos, { seed: s.seed, events: s.events });
   const p = (id: string) => engine.p[engine.ix.get(id)!];
   const state = (id: string): State | undefined => {
     if (!engine.ix.has(id)) return undefined;
@@ -75,7 +75,7 @@ export const stateIcon = (s: State, slot?: string) => html`<span class="st ${s}"
 
 /** The answer key of a typed question, or what was typed. */
 export const values = (v: Variant, a: string[]): TemplateResult =>
-  html`<span class="vals">${a.map((x, i) => html`<span>${!isChoice(v) && v.l?.[i] ? html`${text(v.l[i])} ` : nothing}${tex(`\\displaystyle ${x}`)}</span>`)}</span>`;
+  html`<span class="vals">${a.map((x, i) => html`<span>${isInput(v) && v.l?.[i] ? html`${text(v.l[i])} ` : nothing}${tex(`\\displaystyle ${x}`)}</span>`)}</span>`;
 
 // ---- the screen ----
 
@@ -158,7 +158,7 @@ export async function show(root: HTMLElement) {
 
   const row = (cls: string, ic: IconName, label: string, body: unknown) =>
     html`<div class="ans ${cls}"><span class="ic" role="img" aria-label=${label} title=${label}>${icon(ic)}</span><div class="scroll">${body}</div></div>`;
-  const key = (v: Variant) => (isChoice(v) ? rich(v.o[0]) : values(v, v.a));
+  const key = (v: Variant) => (isChoice(v) ? rich(v.o[0]) : values(v, isInput(v) ? v.a : []));
   const mine = (v: Variant, e: Answered) => (isChoice(v) ? (e.choice === undefined ? nothing : rich(v.o[e.choice])) : values(v, e.typed ?? []));
   const answers = () => html`<ol class="answers">${s.events.map((e, i) => {
     const v = variants[i];

@@ -1,0 +1,88 @@
+// What is recorded about a student's practice, and what the planner hands to the player. docs/ARCHITECTURE.md explains the rules.
+import type { Variant } from "../data.ts";
+
+/** guided: a worked example with blanks to fill in; never counts as a success. practice: normal, help allowed. detour: short repair inside another problem. review: due again. check: no help, no ticks per line; test: "I can do this already".
+ *  fix: repairing a lost quiz question. mock: whole paper, marked at the end. shared: a single problem from a link. */
+export type Mode = "guided" | "practice" | "detour" | "review" | "check" | "test" | "fix" | "mock" | "shared";
+/** Highest help used: 0 none, 1 where, 2 question, 3 rule, 4 worked example like this, 5 next line, 6 the answer key. From 3 on it is not an independent success. */
+export type Help = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+/** What someone said when they tapped "I'm stuck". */
+export type Stuck = "start" | "question" | "algebra" | "rule";
+export interface Line { l: string; x: string } // left side (label, may be "") and right side, LaTeX
+
+/** One finished question. Append-only: progress is always worked out again from these. */
+export interface Attempt {
+  id: string; t: number;             // unique; time it was finished
+  q: string; v: number; item: Variant; // the question as asked, so that a later content build cannot change what was answered
+  skills: string[];                  // the skill it belongs to, or all skills of an exam problem
+  out: "right" | "wrong" | "skip";   // skip: gave up, or opened the key before answering
+  first: "right" | "wrong" | "skip"; // the first full answer, before any correction
+  help: Help; tries: number; ms: number; mode: Mode;
+  labelled: boolean;                 // the student could see which skill this is about
+  typed?: string[]; lines?: Line[]; pick?: unknown; // the last answer, and the working
+  tag?: string;                      // skill revealed by a recognised mistake
+  failed?: string[];                 // skills of the steps that went wrong
+  unknown?: string;                  // a wrong answer nobody has written a response for
+  stuck?: Stuck; flagged?: string;   // "this feedback is wrong"
+  ctx?: string;                      // session or paper
+}
+
+export type SkillState = "new" | "learning" | "can" | "held" | "refresh"; // held: also passed a delayed check. refresh: could do it, due again
+export type Goal =
+  | { t: "today" }                                       // the tasks of the day, in order
+  | { t: "task"; id: string }                            // one task of the day
+  | { t: "topic"; id: string } | { t: "skill"; id: string }
+  | { t: "review" }
+  | { t: "paper"; id: string }                           // prepare for a paper: its topics
+  | { t: "cram"; id: string; minutes: number }           // paper or topic ids joined by ","; the time there is
+  | { t: "fix"; paper: string; lost: string[] }          // exam problem ids
+  | { t: "test"; id: string };                           // test out of a skill
+/** Why the student gets this now; shown as a short label. */
+export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" };
+export type Activity =
+  | { t: "learn"; skill: string; why?: Why }             // explanation, then the worked example step by step
+  | { t: "guided"; q: string; v: number; skill: string; blanks: number[]; why?: Why } // the same kind of problem with some steps (numbers) left for the student
+  | { t: "problem"; q: string; v: number; skills: string[]; mode: Mode; labelled: boolean; why?: Why }
+/** One thing to do today. lesson: a new skill, all stages. repair: a gap below the course. review: due skills together. mix: small unlabelled quiz over recent skills. fix: quiz correction. */
+export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
+/** The plan of a day: made once, on the first visit of that day, and kept; finished tasks stay in it. */
+export interface Day { date: string; tasks: Task[]; minutes: number }
+export interface Session {
+  id: string; goal: Goal; minutes: number; started: number; ms: number; // ms: active time so far
+  done: { a: Activity; attempt?: string }[];
+  now: Activity | null;
+  /** Problems left open for a detour, innermost last, each with its unfinished work. At most two. */
+  open: { a: Activity; draft: Draft; skill: string; left: Activity[] }[];
+  draft?: Draft; ended?: boolean;
+}
+/** Unfinished work on a problem: everything needed to come back to the same line. */
+export interface Draft { lines: Line[]; at: number; value?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[] }
+
+/** Settings that follow the account. */
+export interface Profile {
+  /** The paper or exam being worked towards. date: YYYY-MM-DD. topics: for one that is not in the app. */
+  target?: { paper?: string; title?: string; topics: string[]; date?: string };
+  week?: number;      // sessions wanted per week
+  minutes?: number;   // wanted per day of practice
+  seen?: boolean;     // has been through the first choice
+  hide?: string[];    // topics the student has put aside
+  share?: Record<string, boolean>; // class id: may the lecturer see me by name
+}
+export interface Learner {
+  state(skill: string): SkillState;
+  /** Chance that the skill is mastered, 0 to 1. */
+  p(skill: string): number;
+  /** Independent successes so far and needed. */
+  mastery(skill: string): { wins: number; need: number };
+  /** Skills due for review, most urgent first. */
+  due(): string[];
+  topic(id: string): { can: number; total: number; state: SkillState };
+  /** The lowest missing skills under a topic or skill, best to start with first. */
+  gaps(id: string): string[];
+  /** Newly mastered in the last 7 days. */
+  fixed(): string[];
+  /** Problems once lost that the student has since shown they can do: for "then and now". */
+  then(): Attempt[];
+  attempts(skill?: string): Attempt[];
+  sessionsThisWeek(): number;
+}

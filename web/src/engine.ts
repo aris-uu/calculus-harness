@@ -6,7 +6,9 @@
 // A question may need several skills at once: a right answer is evidence for all of them, a wrong one says at least one is missing.
 // Next question: the one expected to remove the most uncertainty (which skills are gaps, and where to start) per unit of the student's time.
 
-export interface QMeta { id: string; kind: "input" | "mc"; n: number; opts: number }
+export type QKind = "input" | "mc" | "tap" | "flaw" | "order" | "match" | "signs" | "numline" | "graph";
+/** steps: has a worked solution. */
+export interface QMeta { id: string; kind: QKind; n: number; opts: number; steps?: boolean }
 export interface NodeMeta { id: string; req: string[]; lv: number; core: boolean; qs: QMeta[] }
 export interface ComboMeta { id: string; uses: string[]; qs: QMeta[] }
 export type Outcome = "right" | "wrong" | "skip";
@@ -266,7 +268,7 @@ export class Engine {
         }
         h += e;
       } return h; };
-      const gain = H0 - left(0, N), per = (nodeN.has(c.id) ? 0.7 : 1) / (c.combo ? COST.multi : COST[q.kind]);
+      const gain = H0 - left(0, N), per = (nodeN.has(c.id) ? 0.7 : 1) / (c.combo ? COST.multi : (q.kind === "mc" ? COST.mc : COST.input));
       res.push({ id: c.id, uses: c.uses.map((i) => this.nodes[i].id), q, combo: c.combo, gain, pi, score: gain * per, full: () => (gain + START * (F0 - left(N, 2 * N))) * per });
     }
     if (!res.length) return null;
