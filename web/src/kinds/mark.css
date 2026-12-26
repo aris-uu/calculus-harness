@@ -1,0 +1,6 @@
+/* The badges for "right answer" and "your answer": filled and solid against outlined and dashed. Also used by plot.ts. */
+.k-badge { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; box-sizing: border-box; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); animation: k-pop .4s cubic-bezier(.38, 1.21, .22, 1) backwards; }
+.k-badge md-icon { --md-icon-size: 16px; }
+.k-badge svg { width: 16px; height: 16px; }
+[data-m="no"] > .k-badge, [data-m="no"] > b > .k-badge, .own > .k-badge, .mine > .k-badge, .was + .k-badge, .no > .k-badge { background: var(--md-sys-color-surface); color: var(--md-sys-color-error); border: 1.5px dashed var(--md-sys-color-error); }
+@keyframes k-pop { from { transform: scale(0); } }
