@@ -27,8 +27,16 @@ import list from "@material-symbols/svg-400/rounded/list.svg?raw";
 import add from "@material-symbols/svg-400/rounded/add.svg?raw";
 import fit from "@material-symbols/svg-400/rounded/fit_screen.svg?raw";
 import focus from "@material-symbols/svg-400/rounded/filter_center_focus.svg?raw";
+import bulb from "@material-symbols/svg-400/rounded/lightbulb.svg?raw";
+import info from "@material-symbols/svg-400/rounded/info.svg?raw";
+import link from "@material-symbols/svg-400/rounded/link.svg?raw";
+import dots from "@material-symbols/svg-400/rounded/more_vert.svg?raw";
+import eye from "@material-symbols/svg-400/rounded/visibility.svg?raw";
+import eyeOff from "@material-symbols/svg-400/rounded/visibility_off.svg?raw";
+import warn from "@material-symbols/svg-400/rounded/warning.svg?raw";
+import skip from "@material-symbols/svg-400/rounded/skip_next.svg?raw";
 
-const all = { person, back, fwd, close, check, graph, play, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus };
+const all = { person, back, fwd, close, check, graph, play, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, bulb, info, link, dots, eye, eyeOff, warn, skip };
 export type IconName = keyof typeof all;
 const inner = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")]));
 /** Use inside md-* components with slot="icon", or alone. */

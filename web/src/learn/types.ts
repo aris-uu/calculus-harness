@@ -36,13 +36,16 @@ export type Goal =
   | { t: "paper"; id: string }                           // prepare for a paper: its topics
   | { t: "cram"; id: string; minutes: number }           // paper or topic ids joined by ","; the time there is
   | { t: "fix"; paper: string; lost: string[] }          // exam problem ids
-  | { t: "test"; id: string };                           // test out of a skill
+  | { t: "test"; id: string }                            // test out of a skill
+  | { t: "mock"; id: string };                           // a whole paper, marked at the end
 /** Why the student gets this now; shown as a short label. */
 export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" };
-export type Activity =
+/** Prerequisites for which the player can supply the corresponding step. */
+export type Activity = { supplied?: string[] } & (
   | { t: "learn"; skill: string; why?: Why }             // explanation, then the worked example step by step
   | { t: "guided"; q: string; v: number; skill: string; blanks: number[]; why?: Why } // the same kind of problem with some steps (numbers) left for the student
   | { t: "problem"; q: string; v: number; skills: string[]; mode: Mode; labelled: boolean; why?: Why }
+);
 /** One thing to do today. lesson: a new skill, all stages. repair: a gap below the course. review: due skills together. mix: small unlabelled quiz over recent skills. fix: quiz correction. */
 export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
 /** The plan of a day: made once, on the first visit of that day, and kept; finished tasks stay in it. */
@@ -54,9 +57,22 @@ export interface Session {
   /** Problems left open for a detour, innermost last, each with its unfinished work. At most two. */
   open: { a: Activity; draft: Draft; skill: string; left: Activity[] }[];
   draft?: Draft; ended?: boolean;
+  /** A whole paper, run by the player: all its problems, each with its unfinished work. */
+  mock?: { items: { q: string; v: number; skills: string[]; pts: number }[]; drafts: (Draft | null)[]; hide?: boolean };
 }
 /** Unfinished work on a problem: everything needed to come back to the same line. */
-export interface Draft { lines: Line[]; at: number; value?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[] }
+export interface Draft { lines: Line[]; at: number; value?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[];
+  /** The player's own notes: what it has said and shown on this question so far. */
+  more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[] } }
+/** What is shown under the student's work. step: number of a solution step. */
+export type Card =
+  | { t: "say"; text: string; known?: boolean }          // response to a wrong answer; known: written for exactly this mistake
+  | { t: "ask"; step: number }                           // asks for this one line
+  | { t: "ok"; step: number }                            // that line was right; what comes next
+  | { t: "hint"; level: Help; step: number; other?: boolean }
+  | { t: "alike" }                                       // a similar question and its answer: "I don't get the question"
+  | { t: "stop"; skill: string; step: number; said?: string } // offers a detour
+  | { t: "back"; skill: string };                        // just returned from one
 
 /** Settings that follow the account. */
 export interface Profile {
@@ -82,7 +98,7 @@ export interface Learner {
   /** Newly mastered in the last 7 days. */
   fixed(): string[];
   /** Problems once lost that the student has since shown they can do: for "then and now". */
-  then(): Attempt[];
+  thenAndNow(): Attempt[];
   attempts(skill?: string): Attempt[];
   sessionsThisWeek(): number;
 }
