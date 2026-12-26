@@ -1076,7 +1076,7 @@ q(r"Hitung $#a#^{#n#}$", "a**n",
            ask="Ada berapa faktor $#a#$ dalam perkalian ini?", why="Pangkat menghitung salinan bilangan pokok, termasuk salinan pertama."),
          S("Kalikan bertahap", r"#a**(n-1)#\times#a#=#a**n#", skill="a_mulmulti", a="a**n", l=r"#a**(n-1)#\times#a# =",
            ask="Berapa hasil setelah faktor terakhir ikut dikalikan?", why="Hasil dari $#n-1#$ faktor pertama adalah $#a**(n-1)#$. Kalikan sekali lagi dengan $#a#$.")],
-  let={"product_text": "Symbol(r'\\times '.join([str(a)]*int(n)))"}, a="2..10", n="2..5", where="a**n!=a*n and (a**n<=130 or a==10 and n<5)")
+  let={"product_text": "Symbol(r'\\times '.join(['{}'.format(a)]*n))"}, a="2..10", n="2..5", where="a**n!=a*n and (a**n<=130 or a==10 and n<5)")
 
 node("a_pow_neg", "Pangkat bilangan negatif", "Powers of negative numbers", "a_pow a_neg_mul", 2.0)
 lesson("Kurung menentukan apakah tanda negatif ikut dipangkatkan. Kalau ikut, tiap pasangan faktor negatif menghasilkan tanda positif. Pangkat ganjil menyisakan satu faktor negatif.",
@@ -1100,7 +1100,7 @@ q(r"Hitung $(-#a#)^{#n#}$", "(-a)**n",
            ask="Berapa tanda negatif tersisa setelah dipasangkan?", why="Setiap pasangan membalik tanda dua kali. Hanya tanda yang tidak berpasangan yang menentukan tanda akhir."),
          S("Hitung hasil", "(-#a#)^{#n#}=#(-a)**n#", a="(-a)**n", l="(-#a#)^{#n#} =",
            ask="Apa hasil setelah tanda dan besarnya digabung?", why="Besarnya $#a#^{#n#}=#a**n#$. Sisanya nol untuk hasil positif dan satu untuk hasil negatif.")],
-  let={"product_text": "Symbol(r'\\times '.join(['(-'+str(a)+')']*int(n)))"}, a="2..6", n="2..4")
+  let={"product_text": "Symbol(r'\\times '.join(['(-{})'.format(a)]*n))"}, a="2..6", n="2..4")
 
 node("a_pow_frac", "Pangkat pecahan sebagai bilangan pokok", "Powers of fractions", "a_pow a_fr_mul", 2.0)
 lesson("Kalau seluruh pecahan dipangkatkan, setiap faktor memuat pembilang dan penyebut. Keduanya muncul berulang sebanyak pangkatnya.",
