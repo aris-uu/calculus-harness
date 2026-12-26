@@ -11,7 +11,7 @@ interface Entry { a: Attempt; sent: boolean }
 interface DraftRow { at: number; tab: string; session: Session | null }
 function empty() {
   const meta: Meta = { profile: {}, at: 0, sent: 0, day: null, later: [] };
-  return { meta, list: [] as Attempt[], rows: new Map<string, Entry>(), session: null as Session | null };
+  return { meta, list: [] as Attempt[], rows: new Map<string, Entry>(), session: null as Session | null, at: 0 };
 }
 type Copy = ReturnType<typeof empty>;
 const people = new Map<string, Copy>();
@@ -34,6 +34,8 @@ export const profile = () => current.meta.profile;
 export const profileAt = () => current.meta.at;
 export const day = () => current.meta.day;
 export const session = () => current.session;
+/** When the session last changed, on whichever device. */
+export const sessionAt = () => current.at;
 export const deferred = () => current.meta.later;
 
 const name = "calc-trainer.practice.v1";
@@ -91,7 +93,7 @@ function append(copy: Copy, rows: Entry[]) {
 let tab = "";
 function tabKey() {
   if (!tab) {
-    tab = crypto.randomUUID();
+    tab = Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(36)).join("-");
     try {
       const old = sessionStorage.getItem(name);
       if (old) tab = old;
@@ -113,7 +115,8 @@ async function read(key: string, copy: Copy) {
         append(copy, rows.result);
         if (meta.result) copy.meta = meta.result;
         const saved = (drafts.result as DraftRow[]).sort((a, b) => b.at - a.at);
-        copy.session = (saved.find(d => d.tab === tabKey()) ?? saved[0])?.session ?? null;
+        const mine = saved.find(d => d.tab === tabKey()) ?? saved[0];
+        if (mine) { copy.session = mine.session; copy.at = mine.at; }
         resolve();
       };
       tx.onabort = () => resolve();
@@ -203,7 +206,14 @@ export function defer(skill: string, done = false) {
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 export function setSession(s: Session | null) {
-  current.session = s;
+  put(s, Math.max(current.at + 1, Date.now()));
+}
+/** Takes a session from another device if it is newer. Not a change made here: its own time is kept. */
+export function mergeSession(s: Session | null, at: number) {
+  if (at > current.at) put(s, at);
+}
+function put(s: Session | null, at: number) {
+  current.session = s; current.at = at;
   clearTimeout(timer);
   timer = setTimeout(flush, 180);
   notify();
@@ -213,7 +223,7 @@ export function flush() {
   clearTimeout(timer); timer = undefined;
   if (!person || !db) return;
   try {
-    const row: DraftRow = { tab: tabKey(), at: Date.now(), session: current.session };
+    const row: DraftRow = { tab: tabKey(), at: current.at, session: current.session };
     const tx = db.transaction("drafts", "readwrite");
     tx.objectStore("drafts").put(row, [person, row.tab]);
     tx.commit?.();
@@ -229,10 +239,8 @@ export async function sendNow() {
   try { await sync?.(); } catch { /* any unacknowledged rows stay local */ }
 }
 const safe = (m: Meta) => m.sent >= m.at;
-/** Called only after server sign-out. Check *again* in the deletion transaction,
- * including any work another tab has saved since the last successful sync. */
-export async function forgetSent(key: string) {
-  if (person !== key || pending().length || !safe(current.meta)) return;
+/** Deletes everything of one person on this device, if ok() still holds inside the transaction. */
+async function erase(key: string, ok: (m: Meta | undefined, rows: Entry[]) => boolean): Promise<boolean> {
   flush();
   if (db) {
     const cleared = await new Promise<boolean>(resolve => {
@@ -240,17 +248,28 @@ export async function forgetSent(key: string) {
         const tx = db!.transaction(["entries", "meta", "drafts"], "readwrite");
         const entries = tx.objectStore("entries"), meta = tx.objectStore("meta");
         const get = meta.get(key), rows = entries.getAll(range(key));
+        let done = false;
         rows.onsuccess = () => {
-          if ((get.result && !safe(get.result)) || rows.result.some(x => !x.sent)) return;
+          if (!ok(get.result, rows.result)) return;
           entries.delete(range(key)); meta.delete(key); tx.objectStore("drafts").delete(range(key));
-          tx.oncomplete = () => resolve(true);
+          done = true;
         };
-        tx.oncomplete = tx.onabort = () => resolve(false);
+        tx.oncomplete = () => resolve(done);
+        tx.onabort = () => resolve(false);
       } catch { resolve(false); }
     });
-    if (!cleared) return;
+    if (!cleared) return false;
     channel?.postMessage({ key, clear: true });
   }
   people.delete(key);
-  if (person === key) current = empty();
+  if (person === key) { current = empty(); people.set(key, current); notify(); }
+  return true;
 }
+/** Called only after server sign-out. Checks *again* in the deletion transaction,
+ * including any work another tab has saved since the last successful sync. */
+export async function forgetSent(key: string) {
+  if (person !== key || pending().length || !safe(current.meta)) return;
+  await erase(key, (m, rows) => (!m || safe(m)) && rows.every(x => x.sent));
+}
+/** Removes the current person's practice from this device, sent or not. False: not done. */
+export const clearLocal = async () => !!person && erase(person, () => true);
