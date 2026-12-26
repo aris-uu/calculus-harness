@@ -124,7 +124,7 @@ html:has(.play) .mi-board { padding-top: 6px; }
 }
 /* a detour lies over the problem it came from */
 .strip { position: relative; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 0; background: none; color: var(--md-sys-color-on-surface-variant); font: 400 15px/24px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; overflow: hidden; animation: pv-fade .4s; }
-.strip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.strip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .strip md-icon { flex: none; }
 .under { display: block; height: 10px; border-bottom: 2px solid var(--md-sys-color-outline-variant); }
 

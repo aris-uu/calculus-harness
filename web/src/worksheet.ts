@@ -114,7 +114,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     render(labels.length ? html`<button type="button" title=${name} aria-label=${name+" "+l} aria-expanded=${panel==="labels" && at===i}
       @click=${choose}>${l ? tex(l+"=") : L("Bebas","Free")}${icon(arrow)}</button>` : nothing,slot("ws-label"));
     render(html`<span class=${success ? "ws-ok" : ""} role="img" aria-label=${success ? L("Sesuai","Correct") : L("Belum dikonfirmasi","Unconfirmed")}>${icon(success ? tick : neutral)}</span>`,slot("ws-mark"));
-    const message = m?.kind === "side" || m?.kind === "ask" ? m.text : m?.kind === "wrong" ? m.msg ?? L("Cek lagi baris ini","Check this line")
+    const message = m?.kind === "side" || m?.kind === "ask" ? m.text : m?.kind === "wrong" ? L("Cek lagi baris ini","Check this line") /* what is wrong stands in the card below */
       : m?.kind === "nudge" ? NUDGE[m.code] : m?.kind === "unsure" ? NUDGE.unsure : "";
     const select = (x: string) => {
       change(i, rows => rows[i].x = x, i);

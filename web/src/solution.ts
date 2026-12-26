@@ -50,7 +50,7 @@ export function solution(v: Variant): Step[] | null {
 export function mine(v: Variant, d: Draft): TemplateResult | null {
   if (isInput(v)) {
     const x = d.lines.filter((l) => l.x), last = x.at(-1), all = d.more?.typed ?? (v.a.length > 1 ? x.map((l) => l.x) : last ? [last.x] : []);
-    return all.length ? html`${mline(all.map((s, i) => `${(all.length > 1 ? (v.l?.[i] ?? "") : last?.l || v.l?.[0] || "").replace(/\$/g, "")} ${s}`.trim()).join("\\quad "))}` : null;
+    return all.length ? html`${mline(all.map((s, i) => `${(all.length > 1 ? (v.l?.[i] ?? "") : last?.l || v.l?.[0] || "").replace(/\$/g, "").replace(/[^=\s]$/, "$& =")} ${s}`.trim()).join("\\quad "))}` : null;
   }
   return isChoice(v) && typeof d.value === "number" ? html`<div>${rich(v.o[d.value])}</div>` : null;
 }
