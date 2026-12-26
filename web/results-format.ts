@@ -104,7 +104,7 @@ export function readDraft(x: any) {
   valid(fields(g,"t id paper lost minutes") && (["today","review"].includes(g.t) ||
     (g.t === "fix" && key(g.paper) && list(g.lost,key)) ||
     (["task","topic","skill","paper","cram","test","mock"].includes(g.t) &&
-      typeof g.id === "string" && /^[\w.:-]+([/,][\w.:-]+)*$/.test(g.id) && (g.t !== "cram" || integer(g.minutes,1440)))));
+      typeof g.id === "string" && /^[\w:-]+([/,][\w:-]+)*$/.test(g.id) && (g.t !== "cram" || integer(g.minutes,1440)))));
   const m = s.mock;
   if (m !== undefined) valid(fields(m,"items drafts hide") && (m.hide === undefined || typeof m.hide === "boolean") &&
     list(m.items,i => fields(i,"q v skills pts") && question(i) && list(i.skills,key) && Number.isFinite(i.pts)) &&

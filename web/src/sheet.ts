@@ -18,8 +18,7 @@ function skills(g: Graph, id: string) {
 }
 function shuffled<T>(items: T[], n: number) {
   const copy = items.slice();
-  for (let i = copy.length - 1; i; --i) {
-    if (i < 0) break;
+  for (let i = copy.length - 1; i > 0; --i) {
     n = (n * 48271) % 2147483647;
     const j = n % (i + 1);
     [copy[i],copy[j]] = [copy[j],copy[i]];
@@ -105,7 +104,7 @@ export async function show(root: HTMLElement, arg: string) {
       .map(t => html`<option value=${t.id}>${title(t)}</option>`);
     function add(id: string) { if (id && d.ids.length < 12 && !d.ids.includes(id)) { d.ids.push(id); void build(); } }
     const shuffle = L("Acak soal","Shuffle question");
-    render(html`<div class="teach sheet">
+    render(html`<div class="teaching worksheets">
       <div class="bar no-paper"><md-icon-button href="#/" title=${home} aria-label=${home}>${icon("back")}</md-icon-button>
         <h1 class="title-l">${heading}</h1><span class="sp"></span>
         <md-filled-button ?disabled=${!items.length} @click=${async () => { await document.fonts.ready; window.print(); }}>${L("Cetak","Print")}</md-filled-button></div>
