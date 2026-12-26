@@ -1,5 +1,4 @@
-// shell, content and version are injected at build time. Default waiting
-// lifecycle: all old tabs must close before this worker can take over.
+// Activate only after the complete new shell has passed integrity checks.
 const root = self.registration.scope;
 const prefix = "kalkulus:" + root + ":";
 const cacheName = prefix + version;
@@ -10,7 +9,7 @@ async function cached(href, background = false) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(href);
   if (hit) return hit;
-  const response = await fetch(href, {
+  const response = await fetch(href === url("index.html") ? root : href, {
     integrity: entries.get(href), cache: "no-cache", credentials: "omit", redirect: "error",
     priority: background ? "low" : "auto",
   });
@@ -25,7 +24,7 @@ async function fill(files, concurrency) {
     for (const file of remaining) await cached(url(file), true);
   }));
 }
-self.addEventListener("install", event => event.waitUntil(fill(Object.keys(shell), 6)));
+self.addEventListener("install", event => event.waitUntil(fill(Object.keys(shell), 6).then(() => self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil((async () => {
   for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== cacheName) await caches.delete(key);
   await self.clients.claim();

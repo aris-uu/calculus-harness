@@ -104,12 +104,12 @@ def _double_root(p):
     return row if p["k"] > 0 else row.translate(str.maketrans("+-", "-+"))
 
 
-signs(r"Diketahui $f'(x)=#s:sg#(#x-a#)^2(#x-b#)$. Lengkapi tabel tandanya untuk menentukan di mana $f$ naik dan turun.",
+signs(r"Diketahui $f'(x)=(#x-a#)^2(#k*(x-b)#)$. Lengkapi tabel tandanya untuk menentukan di mana $f$ naik dan turun.",
       ["lo", "hi"], [("$f'(x)$", _double_root, "00")], k=[-1, 1], a=[-3, -2, -1, 1, 2, 3], b=[-3, -2, -1, 1, 2, 3], where="a!=b",
-      let={"sg": "'' if k>0 else '-'", "lo": "Min(a,b)", "hi": "Max(a,b)", "kiri": "'-' if k>0 else '+'", "kanan": "'+' if k>0 else '-'"},
+      let={"lo": "Min(a,b)", "hi": "Max(a,b)", "kiri": "'-' if k>0 else '+'", "kanan": "'+' if k>0 else '-'"},
       steps=[S("Cari nol", r"x=#lo#,\quad x=#hi#", "p_crit", ask="Kapan salah satu faktor nol?", why="Tanda turunan hanya mungkin berganti di titik-titik ini."),
              S("Periksa kuadrat", r"(#x-a#)^2>0\quad(x\ne #a#)", "b_sign", ask=r"Apakah $(#x-a#)^2$ bisa negatif?", why=r"Kuadrat tak negatif, jadi tanda tidak berganti saat melewati $x=#a#$."),
-             S("Baca faktor lainnya", r"x<#b#:\ #s:kiri#\qquad x>#b#:\ #s:kanan#", "b_ineq_poly", ask=r"Di mana tanda $f'$ berganti?", why=r"Tanda $f'$ mengikuti $#s:sg#(#x-b#)$ kecuali di $x=#a#$, tempat turunannya nol. Tanda $+$ berarti $f$ naik, $-$ berarti turun.")])
+             S("Baca faktor lainnya", r"x<#b#:\ #s:kiri#\qquad x>#b#:\ #s:kanan#", "b_ineq_poly", ask=r"Di mana tanda $f'$ berganti?", why=r"Tanda $f'$ mengikuti $(#k*(x-b)#)$ kecuali di $x=#a#$, tempat turunannya nol. Tanda $+$ berarti $f$ naik, $-$ berarti turun.")])
 
 node("p_concave", "Kecekungan grafik", "Concavity", "p_mono t_high", 6.2, topic="extrema", conf="p_mono")
 lesson(r"Geser $a$ ke kanan. Kalau kemiringan bertambah, grafik cekung ke atas. Kalau kemiringan berkurang, grafik cekung ke bawah.",
@@ -341,7 +341,7 @@ node("p_opt_check", "Membuktikan minimum atau maksimum mutlak", "Justifying a gl
      "p_opt_domain p_open p_absmax p_second", 6.4, topic="optim")
 lesson(r"Minimum mutlak harus mengalahkan semua ukuran yang diizinkan, bukan hanya yang di dekatnya. Jika fungsi turun terus sampai $c$ lalu naik terus, $F(c)$ pasti yang terkecil.",
        r"F'<0\ \text{di }(a,c),\quad F'>0\ \text{di }(c,b)\Rightarrow F(c)=\min_{(a,b)}F\quad(F\text{ kontinu})",
-       trap=r"$F''(c)>0$ di satu titik hanya menjamin minimum lokal.")
+       trap=r"Jika $F'(c)=0$ dan $F''(c)>0$, uji ini hanya menjamin minimum lokal.")
 mc(r"Luas bahan $A$ terdiferensialkan untuk $x>0$. Diketahui $A'(#a#)=0$. Informasi tambahan mana yang menjamin minimum mutlak di $#a#$?",
    r"$A'<0$ untuk $0<x<#a#$ dan $A'>0$ untuk $x>#a#$",
    [(r"$A''(#a#)>0$", "p_second", "Itu menjamin minimum lokal. Bagaimana dengan rancangan yang ukurannya jauh berbeda?"),
@@ -396,11 +396,24 @@ q(r"Dari tiap sudut karton persegi bersisi $#6*a#$ cm dipotong persegi bersisi $
          S("Uji maksimum", l="x=", a="a", skill="p_opt_check", ask="Akar mana yang masuk batas, dan apa tanda turunan di kedua sisinya?", why=r"$V'>0$ untuk $0<x<#a#$ dan $V'<0$ untuk $#a#<x<#3*a#$. Jadi $V$ terbesar di $x=#a#$.")])
 
 
+q(r"Pagar sepanjang $#4*a#$ m dipakai seluruhnya untuk tiga sisi kebun persegi panjang di tepi tembok. Dua sisi tegak lurus tembok masing-masing panjangnya $x$ m. Karena ada jalan, $x$ paling besar $#b#$ m. Berapa luas maksimum kebun dalam m$^2$?",
+  "b*(4*a-2*b)",
+  {"2*a*a": ("p_opt_domain", r"Luas itu dicapai saat $x=#a#$. Apakah kebun selebar itu muat sebelum jalan?"),
+   "b": ("p_opt_objective", r"Itu lebar kebun. Kalikan dengan panjang sisi sejajar tembok untuk memperoleh luas."),
+   "b*(4*a-b)": ("p_opt_constraint", r"Ada dua sisi selebar $x$ yang menghabiskan pagar. Berapa sisa pagar untuk sisi ketiga?")},
+  a="4..9", b="2..7", where="b<a", labels=[r"$A_{\max}=$"],
+  work=work(vals={"y": "4*a-2*x", "A(x)": "x*(4*a-2*x)", "A'(x)": "4*a-4*x", "A(#b#)": "b*(4*a-2*b)"}),
+  steps=[S("Tentukan batas", r"0<x\le #b#", "p_opt_domain", ask="Apakah lebar terbesar yang diizinkan boleh dipakai?", why=r"Jalan membatasi lebar, dan pada batas itu sisa pagar masih positif."),
+         S("Susun luas", l="A(x)=", a="x*(4*a-2*x)", skill="p_opt_model", ask="Berapa panjang pagar yang tersisa setelah kedua sisi dipasang?", why=r"Sisi sejajar tembok panjangnya $#4*a#-2x$ meter."),
+         S("Periksa arah", l="A'(x)=", a="4*a-4*x", skill="p_mono", ask="Apakah turunan bisa nol sebelum mencapai jalan?", why=r"Turunan baru nol di $x=#a#$, di luar selang yang diizinkan. Pada seluruh selang itu turunan positif."),
+         S("Hitung luas maksimum", l="A(#b#)=", a="b*(4*a-2*b)", skill="p_opt_check", ask="Di ujung mana luas terbesar tercapai?", why=r"Luas terus naik sampai batas kanan. Ukuran kebun terbaik adalah $#b#$ m kali $#4*a-2*b#$ m.")])
+
 # 3.5
 node("p_sketch", "Sketsa grafik dengan turunan", "Curve sketching with derivatives",
      "p_inflect p_first l_asym c_intercept", 6.5, topic="sketch")
 lesson(r"Tandai daerah asal, titik potong, dan asimtot. Gunakan tanda $f'$ untuk arah grafik dan tanda $f''$ untuk kecekungannya. Letakkan titik ekstrem dan titik belok pada ketinggian yang diberikan oleh $f$.",
        r"(x,f(x)),\qquad f'\ \text{menentukan arah},\quad f''\ \text{menentukan kecekungan}",
+       viz=dict(x=(-5,5), y=(-6,6), fns=["x+4/x", dict(e="x", dash=1)], vlines=[0], pts=[(-2,-4),(2,4)]),
        trap=r"Jangan sambungkan cabang grafik melintasi asimtot tegak.")
 def _flip(row):
     return lambda p: row if p["k"] > 0 else row.translate(str.maketrans("+-", "-+"))
@@ -442,9 +455,12 @@ signs(r"Lengkapi tabel untuk membuat sketsa $f(x)=#k*x##s:s#\dfrac{#a*a#}{#x-b#}
       ["b-a", "b", "b+a"], [("$f'(x)$", _flip("+--+"), "0u0"), ("$f''(x)$", _flip("--++"), _flip("-u+"))],
       k=[-1, 1], a="1..4", b=[-3, -2, -1, 1, 2, 3], let={"s": "'+' if k>0 else '-'", "t": "'-' if k>0 else '+'"},
       steps=[S("Catat daerah asal", r"x\ne #b#", "l_asym", ask=r"Di mana $f$ tidak terdefinisi?", why=r"Penyebut nol di $x=#b#$. Di sana ada asimtot tegak, jadi $f$, $f'$, dan $f''$ tidak ada."),
-             S("Cari titik stasioner", l="f'(x)=", a="k-k*a*a/(x-b)**2", skill="t_pow", ask="Kapan turunannya nol?", why=r"Turunan $(#x-b#)^{-1}$ adalah $-(#x-b#)^{-2}$. Nol saat $(#x-b#)^2=#a*a#$, yaitu di $#b-a#$ dan $#b+a#$."),
+             S("Cari titik stasioner", l="f'(x)=", a="k-k*a*a/(x-b)**2", skill="t_pow", ask="Kapan turunannya nol?", why=r"Turunan $(#x-b#)^{-1}$ adalah $-(#x-b#)^{-2}$. Turunan $f'$ nol saat $(#x-b#)^2=#a*a#$, yaitu di $#b-a#$ dan $#b+a#$."),
              S("Baca arah", r"f':\quad #s:s#\ 0\ #s:t#\ \text{t.a.}\ #s:t#\ 0\ #s:s#", "p_first", ask=r"Apa tanda $f'$ di dekat dan jauh dari asimtot?", why=r"Di dekat $x=#b#$ suku pecahan lebih besar dari $1$. Jauh dari sana lebih kecil dari $1$. Singkatan t.a. berarti tidak ada."),
-             S("Turunkan lagi", l="f''(x)=", a="2*k*a*a/(x-b)**3", skill="t_high", ask="Bagaimana tanda turunan kedua di kedua sisi asimtot?", why=r"Pangkat tiga mengikuti tanda $#x-b#$, jadi kecekungan berganti saat melewati $x=#b#$. Tidak ada titik belok karena $f(#b#)$ tidak ada.")])
+             S("Turunkan lagi", l="f''(x)=", a="2*k*a*a/(x-b)**3", skill="t_high", ask="Bagaimana tanda turunan kedua di kedua sisi asimtot?", why=r"Pangkat tiga mengikuti tanda $#x-b#$, jadi kecekungan berganti saat melewati $x=#b#$. Tidak ada titik belok karena $f(#b#)$ tidak ada."),
+             S("Baca kecekungan", r"f'':\quad #s:t#\ #s:t#\ #s:t#\ \text{t.a.}\ #s:s#\ #s:s#\ #s:s#", "p_concave",
+               ask=r"Apa pengaruh tanda pembilang terhadap kecekungan tiap cabang?",
+               why=r"Di kanan asimtot penyebut positif, jadi tanda $f''$ sama dengan tanda $#2*k*a*a#$. Di kiri asimtot tandanya berlawanan.")])
 
 # 3.6
 node("p_rolle", "Teorema Rolle", "Rolle’s theorem", "l_cont t_diffable p_crit", 6.1, topic="mvt")
