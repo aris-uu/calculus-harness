@@ -121,7 +121,7 @@ def _params(params, let, where, seed, first=None):
         pools.append(list(v))
     rnd = random.Random(seed)
     combos = [c for c in itertools.product(*pools)
-              if not where or eval(where, {"gcd": math.gcd, "len": len}, dict(zip(names, c)))]
+              if not where or eval(where, {"gcd": math.gcd, "len": len, "Rational": sp.Rational}, dict(zip(names, c)))]
     rnd.shuffle(combos)
     if first:
         f = tuple(first[k] for k in names)

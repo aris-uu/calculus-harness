@@ -24,7 +24,8 @@ export async function classes(db: Env["DB"], id: string, method: string, x: any)
       UNION ALL SELECT code,title,0,alias FROM member JOIN classroom USING(code) WHERE student=? ORDER BY title`, id, id).all();
     return { rooms: rows.results.map((r: any) => ({ ...r, owner: !!r.owner })) };
   }
-  valid(method === "POST" && fields(x, "user action title code alias summary"));
+  const allowed = new Map([["create","title"],["summary","summary"],["join","code alias"],["lookup","code"],["leave","code"],["report","code"],["delete","code"]]);
+  valid(method === "POST" && allowed.has(x?.action) && fields(x, "user action " + allowed.get(x.action)));
   if (x.action === "create") {
     const title = displayName(x.title);
     const code = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
@@ -42,6 +43,9 @@ export async function classes(db: Env["DB"], id: string, method: string, x: any)
   }
   const code = x.code;
   valid(typeof code === "string" && codePattern.test(code));
+  if (x.action === "delete") {
+    return await sql("DELETE FROM classroom WHERE code=? AND teacher=? RETURNING code", code, id).first() ? 204 : 404;
+  }
   if (x.action === "leave") {
     await sql("DELETE FROM member WHERE code=? AND student=?", code, id).run();
     return 204;
