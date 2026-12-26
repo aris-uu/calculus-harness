@@ -148,7 +148,7 @@ def same(a, b):
     vs = sorted(d.free_symbols, key=str)
     if not vs:
         return abs(complex(d)) < 1e-9
-    f = sp.lambdify(vs, d, "cmath")
+    f = sp.lambdify(vs, d, [{"Abs": abs}, "cmath"])   # cmath has no Abs, which ln|x| needs
     n = 0
     for pt in (0.37, 1.63, 2.71, 3.19, 5.47, 7.13):
         try:
@@ -162,7 +162,7 @@ def same(a, b):
 
 
 def tex(v):
-    return sp.latex(v, ln_notation=True, fold_short_frac=False)
+    return sp.latex(v, ln_notation=True, fold_short_frac=False, inv_trig_style="full")
 
 
 def dec(v):
