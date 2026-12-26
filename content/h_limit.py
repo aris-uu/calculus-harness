@@ -158,7 +158,7 @@ mc(r"Limit mana yang boleh langsung dihitung dengan memasukkan $x = #c#$?", "$" 
 
 node("l_form", "Membaca hasil substitusi: bilangan, 0/0, atau k/0", "Reading the form: a number, 0/0 or k/0", "l_subst b_rat_undef", 5.3, topic="limit")
 lesson(r"Masukkan dulu $x = c$, lalu baca hasilnya. Kalau keluar bilangan, itu limitnya. Kalau keluar $\dfrac00$, limitnya belum diketahui dan bentuknya harus diubah dulu.",
-       r"\frac{0}{0} \Rightarrow \text{ubah bentuknya} \qquad \frac{k}{0}\ (k \neq 0) \Rightarrow \text{tidak ada limit berupa bilangan}", ex=1,
+       r"\frac{0}{0} \Rightarrow \text{ubah bentuknya} \qquad \frac{k}{0}\ (k \neq 0) \Rightarrow \text{tidak ada limit berupa bilangan}", ex=2,
        trap=r"Menjawab $\dfrac00$ dengan $0$, $1$, atau “tidak ada”. $\dfrac00$ hanya berarti cara ini belum cukup.")
 match(r"Masukkan $x = #c#$ ke tiap fungsi. Pasangkan dengan kesimpulannya untuk $x \to #c#$.",
       [(r"$\dfrac{x^2 - #c**2#}{x - #c#}$", r"$\dfrac00$: ubah dulu bentuknya"),
@@ -354,7 +354,7 @@ q(r"Hitung $" + lim("0", r"\dfrac{|#k#x - #m#| - #m#}{x}") + "$.", "-k",
 # ================================================== limit_def ==================================================
 node("l_def", "Definisi limit dengan ε dan δ", "The ε–δ definition of a limit", "l_idea b_abs_ineq f_quant", 5.8, topic="limit_def")
 lesson(r"$\varepsilon$ adalah toleransi keluaran yang diminta, $\delta$ jarak masukan yang kita cari untuk memenuhinya. Limitnya $L$ kalau untuk $\varepsilon$ sekecil apa pun selalu ada $\delta$. Pada gambar, $e$ adalah $\varepsilon$ dan $d$ adalah $\delta$: kecilkan $d$ sampai kurva di antara kedua garis tegak seluruhnya masuk ke pita.",
-       r"\text{Untuk setiap } \varepsilon > 0 \text{ ada } \delta > 0: \quad 0 < |x - c| < \delta \ \Rightarrow\ |f(x) - L| < \varepsilon", ex=1,
+       r"\text{Untuk setiap } \varepsilon > 0 \text{ ada } \delta > 0: \quad 0 < |x - c| < \delta \ \Rightarrow\ |f(x) - L| < \varepsilon", ex=2,
        viz=dict(x=(0, 4), y=(0, 5), fns=["x**2/2", dict(e="2+e", dash=1, c=2), dict(e="2-e", dash=1, c=2)], pts=[(2, 2, "open")], sliders=[("e", 0.2, 1.5, 0.1, 0.8), ("d", 0.05, 1.2, 0.05, 0.8)], fill_=dict(fn=1, g=2, lo="0", hi="4"), vlines=["2-d", "2+d"]),
        trap=r"Membalik urutannya. $\varepsilon$ diberikan dulu, lalu $\delta$ menyesuaikan. $\delta$ boleh bergantung pada $\varepsilon$, tidak sebaliknya.")
 numline(r"Tandai semua $x$ yang memenuhi $0 < |#x-c#| < #d#$.", [("c-d", "c", "()"), ("c", "c+d", "()")],
@@ -787,7 +787,7 @@ mc(r"Grafik mana yang memenuhi $" + lim("#c#^-", r"f(x) = -\infty") + "$, $" + l
 # ================================================== cont ==================================================
 node("l_cont", "Kekontinuan di satu titik", "Continuity at a point", "l_pw l_factor", 5.6, topic="cont")
 lesson(r"$f$ kontinu di $c$ kalau tiga hal terpenuhi: $f(c)$ ada, limitnya di $c$ ada, dan keduanya sama. Kalau satu saja gagal, grafiknya terputus di sana: berlubang, melompat, atau punya titik yang terlepas.",
-       r"\lim_{x\to c} f(x) = f(c)", ex=1,
+       r"\lim_{x\to c} f(x) = f(c)", ex=2,
        trap=r"Berhenti setelah menemukan limitnya. Limit yang ada belum cukup, nilainya harus sama dengan $f(c)$.")
 _h = lambda p, x: i(p, "k") + (x - i(p, "c")) / 2
 match(r"Mengapa $f$ tidak kontinu di $x = #c#$? Pasangkan grafik dengan alasannya.",

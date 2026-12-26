@@ -42,8 +42,10 @@ lesson(r"$f'(x)$, $y'$, $\dfrac{dy}{dx}$ dan $D_x y$ adalah lambang untuk hal ya
 match(r"Diketahui $f(x) = x^2 + #a#x$. Pasangkan tiap lambang dengan artinya.",
       [(r"$f(#c#)$", r"bilangan: tinggi grafik di $x = #c#$"), (r"$f'(#c#)$", r"bilangan: kemiringan grafik di $x = #c#$"),
        (r"$f'(x)$", r"fungsi: kemiringan grafik di setiap $x$"), (r"$\dfrac{d}{dx}$", r"perintah: turunkan terhadap $x$")],
+      steps=[S("Baca masukan", r"f(#c#),\quad f'(#c#)", ask="Lambang mana yang sudah memakai masukan tertentu?", why=r"Pada $x=#c#$, nilai fungsi dan kemiringan masing-masing berupa bilangan."),
+             S("Bedakan perintah dan hasil", r"\frac{d}{dx}f(x)=f'(x)", ask="Mana perintah untuk menurunkan dan mana fungsi hasilnya?", why=r"Operator $\frac{d}{dx}$ bekerja pada $f(x)$. Hasilnya memberi kemiringan untuk tiap $x$.")],
       msg=r"Dengan tanda ′ berarti kemiringan, tanpa tanda ′ berarti tinggi. Kalau di dalam kurung ada bilangan, hasilnya satu bilangan; kalau ada $x$, hasilnya fungsi.", a="2..9", c="2..5", where="a!=c")
-mc(r"Titik $(\sqrt{#a#}, #b#)$ ada pada sebuah kurva. Nilai $\dfrac{dy}{dx}$ di titik itu adalah", "kemiringan kurva di titik itu; rumus turunannya harus dicari dulu",
+mc(r"Titik $(\sqrt{#a#}, #b#)$ ada pada sebuah kurva. Nilai $\dfrac{dy}{dx}$ di titik itu adalah", "kemiringan garis singgung di titik itu, yang belum bisa ditentukan dari koordinat saja",
    [(r"$\dfrac{#b#}{\sqrt{#a#}}$, yaitu $y$ dibagi $x$", "", r"$\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurva di titik itu. Yang kamu hitung adalah kemiringan garis dari titik asal ke titik itu."),
     (r"$\dfrac{\sqrt{#a#}}{#b#}$, yaitu $x$ dibagi $y$", "", r"Koordinat titik tidak dibagi satu sama lain. $\dfrac{dy}{dx}$ menanyakan seberapa miring kurvanya di sana."),
     (r"$#b#$, yaitu nilai $y$ di titik itu", "", r"$#b#$ adalah tinggi titiknya. Kemiringan adalah hal lain.")],
@@ -70,7 +72,7 @@ for _h in (-1, 0, 1):
                 _v, _m = _s * _d * _d / 3 + _k, _s * _d
                 if abs(_v) < 4.6: _hs.append((_h, _k, _s, _h + _d, "><"[_v < 0], "><"[_m < 0], "<>"[_v < 0], "<>"[_m < 0]))
 node("t_graph", "Dari grafik f ke grafik f′", "From the graph of f to the graph of f′", "t_idea c_read_inc c_read_sign", 5.25, topic="deriv_def")
-lesson(r"Di setiap $x$, baca kemiringan grafik $f$. Bilangan itulah tinggi grafik $f'$ di $x$ yang sama. Grafik $f$ naik: $f'$ di atas sumbu-$x$. Grafik $f$ turun: $f'$ di bawah sumbu-$x$. Garis singgung $f$ mendatar: $f'$ memotong atau menyentuh sumbu-$x$.",
+lesson(r"Di setiap $x$, baca kemiringan grafik $f$. Bilangan itulah tinggi grafik $f'$ di $x$ yang sama. Kemiringan positif menempatkan grafik $f'$ di atas sumbu-$x$, kemiringan negatif di bawahnya. Garis singgung $f$ mendatar: $f'$ memotong atau menyentuh sumbu-$x$.",
        r"\text{tinggi grafik } f' \text{ di } x = \text{kemiringan grafik } f \text{ di } x",
        viz=dict(x=(-4, 4), y=(-4, 4), fns=("x**3/6-x", dict(e="x**2/2-1", dash=1, c=2)), sliders=(("a", -3, 3, ".1", -2),), tangent=dict(fn=0, at="a"), pts=(("a", "a**2/2-1"),)),
        trap=r"Menebak bahwa $f'$ negatif karena grafik $f$ di bawah sumbu-$x$. Yang menentukan tanda $f'$ adalah arah grafik $f$, bukan tingginya.")
@@ -79,6 +81,8 @@ mc(r"Lihat titik $P$ pada grafik $y = f(x)$, di $x = #t[3]#$. Mana yang benar?",
     (r"$f(#t[3]#) #s:t[6]# 0$ dan $f'(#t[3]#) #s:t[5]# 0$", "c_read_sign", r"Arah grafiknya sudah benar. Untuk $f(#t[3]#)$: apakah $P$ di atas atau di bawah sumbu-$x$?"),
     (r"$f(#t[3]#) #s:t[6]# 0$ dan $f'(#t[3]#) #s:t[7]# 0$", "c_read", r"$f(#t[3]#)$ adalah tinggi titik $P$, $f'(#t[3]#)$ adalah kemiringan grafik di $P$. Baca keduanya terpisah.")],
    fig=lambda p: plot([lambda x: p["t"][2] * (x - p["t"][0]) ** 2 / 3 + p["t"][1]], pts=[(p["t"][3], p["t"][2] * (p["t"][3] - p["t"][0]) ** 2 / 3 + p["t"][1], True, "P")]),
+   steps=[S("Baca tinggi", r"f(#t[3]#) #s:t[4]# 0", ask=r"Di mana letak $P$ terhadap sumbu-$x$?", why=r"Ordinat positif di atas sumbu dan negatif di bawahnya."),
+          S("Baca kemiringan", r"f'(#t[3]#) #s:t[5]# 0", ask=r"Ke arah mana garis singgung di $P$ jika dibaca dari kiri ke kanan?", why=r"Garis yang menanjak memiliki kemiringan positif, sedangkan yang menurun memiliki kemiringan negatif.")],
    msg=r"Tinggi $P$ memberi tanda $f(#t[3]#)$. Arah grafik di $P$ memberi tanda $f'(#t[3]#)$.", t=_hs)
 match(r"Di kiri ada grafik $f$, di kanan ada grafik turunannya. Pasangkan.", [(_ff(0, 0), _ff(0, 1)), (_ff(1, 0), _ff(1, 1)), (_ff(2, 0), _ff(2, 1))],
       msg=r"Cari dulu tempat garis singgung $f$ mendatar: di sana $f'$ bernilai $0$. Lalu cocokkan: $f$ naik berarti $f'$ di atas sumbu-$x$. Garis lurus kemiringannya tetap, jadi $f'$-nya garis mendatar.",
@@ -143,7 +147,7 @@ node("t_diffable", "Di mana fungsi tidak punya turunan", "Where a function is no
 lesson(r"Turunan ada di suatu titik kalau grafiknya di sana punya satu garis singgung yang tidak tegak. Jadi turunan tidak ada di titik putus, di sudut patah, dan di titik yang garis singgungnya tegak.",
        r"f \text{ punya turunan di } a \;\Rightarrow\; f \text{ kontinu di } a \qquad (\text{tidak berlaku sebaliknya})",
        viz=dict(x=(-4, 4), y=(-1, 5), fns=("abs(x)",), sliders=(("h", -3, 3, ".1", 2),), secant=dict(fn=0, a="0", h="h")),
-       trap=r"Menganggap kontinu sudah cukup. $|x|$ kontinu di $0$, tetapi dari kiri kemiringannya $-1$ dan dari kanan $1$.")
+       ex=2, trap=r"Menganggap kontinu sudah cukup. $|x|$ kontinu di $0$, tetapi dari kiri kemiringannya $-1$ dan dari kanan $1$.")
 graph(r"Ketuk semua nilai $x$ di mana $f$ tidak punya turunan.",
       dict(fns=(dict(e="x-p+k", hi="p"), dict(e="p-x+k", lo="p", hi="r"), dict(e="(x-r)/2+j", lo="r")), pts=(("r", "p-r+k"), ("r", "j", "open"))),
       dict(t="x", ok=["p", "r"], tol=.4),
@@ -463,7 +467,7 @@ mc(r"$f(x) = \begin{cases} x^2 & x \leq #c# \\ #2*c#x + #d# & x > #c# \end{cases
 node("t_deflim", "Mengenali limit sebagai turunan", "Recognising a limit as a derivative", "t_def t_at", 5.45, topic="deriv_rules")
 lesson(r"Limit berbentuk $\frac{f(a+h) - f(a)}{h}$ adalah $f'(a)$. Cocokkan bentuknya: apa $f$-nya dan berapa $a$-nya? Setelah itu cukup pakai aturan turunan.",
        r"\lim_{h \to 0} \frac{f(a+h) - f(a)}{h} = f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}",
-       trap=r"Mengira hasilnya $0$ karena pembilangnya menuju $0$. Penyebutnya juga menuju $0$.")
+       ex=2, trap=r"Mengira hasilnya $0$ karena pembilangnya menuju $0$. Penyebutnya juga menuju $0$.")
 mc(r"$\displaystyle\lim_{h \to 0} \dfrac{(#c# + h)^{#n#} - #c**n#}{h}$ adalah turunan dari fungsi apa, di titik mana?", r"$f(x) = x^{#n#}$ di $x = #c#$",
    [(r"$f(x) = x^{#n#}$ di $x = 0$", "", r"Yang menuju $0$ adalah $h$. Bilangan yang ditambah $h$ adalah titiknya."),
     (r"$f(x) = #n#x^{#n-1#}$ di $x = #c#$", "", r"Itu sudah turunannya. Yang ditanya fungsi sebelum diturunkan: apa yang dipangkatkan $#n#$?"),
@@ -625,7 +629,7 @@ match(r"Pasangkan bentuk yang artinya sama.", [(r"$#s:g[0]#^{#n#} x$", r"$#s:g[1
 node("t_layers", "Fungsi luar dan fungsi dalam", "Outer and inner function", "t_input c_decomp", 5.45, topic="chain")
 lesson(r"Bayangkan menghitung $y$ untuk satu nilai $x$. Yang dihitung pertama adalah fungsi dalam, yang dihitung terakhir adalah fungsi luar. Beri nama fungsi dalamnya $u$.",
        r"y = \cos^3(5x): \qquad x \;\to\; 5x \;\to\; \cos(5x) \;\to\; \big(\cos(5x)\big)^3",
-       trap=r"$\cos^3 u$ berarti $(\cos u)^3$. Pangkatnya dikerjakan terakhir, jadi pangkat itulah fungsi terluar.")
+       ex=2, trap=r"$\cos^3 u$ berarti $(\cos u)^3$. Pangkatnya dikerjakan terakhir, jadi pangkat itulah fungsi terluar.")
 tap(r"$y = \cos^{#n#}(#a*x**2-b*x#)$. Ketuk fungsi paling dalam: yang dihitung pertama.", r"y = <<all:<<c:\cos>><<n:^{#n#}>>\left( <<u:#a*x**2-b*x#>> \right)>>", "u",
     {"c": ("t_input", r"Sebelum $\cos$ bisa bekerja, ia butuh masukan. Apa yang harus dihitung dulu?"), "n": ("d_trig_pow", r"Pangkat $#n#$ dikerjakan terakhir, pada hasil $\cos$."), "all": ("", r"Itu seluruh $y$. Bagian mana yang dihitung paling awal?")},
     msg=r"Urutannya: hitung $#a*x**2-b*x#$, ambil $\cos$-nya, lalu pangkatkan $#n#$.", a="2..6", b="2..7", n=[2, 3, 4, 5], first=dict(a=4, b=2, n=3))
@@ -882,7 +886,7 @@ match(r"$f$ sembarang fungsi yang punya turunan. Pasangkan dengan turunannya.", 
 node("t_chain_mix", "Memilih dan menggabungkan aturan", "Choosing and combining the rules", "t_chain_root t_trigmix b_fac_common", 5.85, topic="chain")
 lesson(r"Tanyakan: apa yang dikerjakan terakhir kalau $y$ dihitung? Perkalian berarti aturan hasil kali, pembagian berarti hasil bagi, fungsi seperti $\sin$ atau pangkat berarti aturan rantai. Setelah itu tangani tiap bagiannya.",
        r"\big(x^2\sin(3x)\big)' = \underbrace{2x\sin(3x)}_{f'g} + \underbrace{x^2 \cdot 3\cos(3x)}_{f\,g'}",
-       trap=r"$\sin(x^2)$ komposisi, $x^2 \sin x$ hasil kali. Yang satu memakai aturan rantai, yang lain aturan hasil kali.")
+       ex=2, trap=r"$\sin(x^2)$ komposisi, $x^2 \sin x$ hasil kali. Yang satu memakai aturan rantai, yang lain aturan hasil kali.")
 match(r"Aturan mana yang dipakai pertama untuk tiap fungsi?", [(r"$x^{#n#}\sin x$", "hasil kali"), (r"$\sin(x^{#n#})$", "rantai"), (r"$\dfrac{\sin x}{x^{#n#}}$", "hasil bagi"), (r"$x^{#n#} + \sin x$", "jumlah: suku demi suku")],
       msg=r"Lihat operasi yang dikerjakan terakhir: kali, $\sin$, bagi, atau tambah.", n="2..13")
 q(r"Turunkan $y = x^{#m#}#s:g[0]#(#g[3]#x)$.", "m*x**(m-1)*g[1]+x**m*g[2]*g[3]",
@@ -1029,9 +1033,9 @@ mc(r"Bola dilempar tegak ke atas tanpa hambatan udara. Gunakan $g=10$ m/detik².
 # Turunan implisit (implicit)
 # ====================================================================
 node("t_yofx", "y bergantung pada x", "y depends on x", "t_chain t_prod", 5.75, topic="implicit")
-lesson(r"Pada kurva, $y$ berubah ketika $x$ berubah. Jadi $y$ adalah fungsi dari $x$ yang rumusnya belum diketahui, dan $y^3$ adalah komposisi. Setiap kali $y$ diturunkan terhadap $x$, aturan rantai memunculkan $\dfrac{dy}{dx}$.",
+lesson(r"Pada bagian kurva yang dapat ditulis sebagai $y=f(x)$, kita bisa menurunkan $y^3$ sebagai komposisi meski rumus $f$ belum diketahui. Setiap kali $y$ diturunkan terhadap $x$, aturan rantai memunculkan $\dfrac{dy}{dx}$.",
        r"\frac{d}{dx}\,x^3 = 3x^2 \qquad \frac{d}{dx}\,y^3 = 3y^2\,\frac{dy}{dx} \qquad \frac{d}{dx}(xy) = y + x\,\frac{dy}{dx}",
-       trap=r"Menulis $\dfrac{d}{dx}y^3 = 3y^2$. Itu turunan terhadap $y$, padahal yang diminta terhadap $x$.")
+       ex=3, trap=r"Menulis $\dfrac{d}{dx}y^3 = 3y^2$. Itu turunan terhadap $y$, padahal yang diminta terhadap $x$.")
 match(r"Turunkan terhadap $x$, dengan $y$ fungsi dari $x$. Pasangkan.", [(r"$x^{#n#}$", r"$#n#x^{#n-1#}$"), (r"$y^{#n#}$", r"$#n#y^{#n-1#}\,y'$"), (r"$#n#xy$", r"$#n#y + #n#x\,y'$"), (r"$#n#y$", r"$#n#\,y'$")], [r"$#n#y^{#n-1#}$"],
       msg=r"Hanya suku yang memuat $y$ yang menghasilkan $y'$. $#n#xy$ adalah hasil kali $x$ dan $y$, jadi ada dua bagian.", n="3..14")
 mc(r"$y$ adalah fungsi dari $x$. Apa hasil $\dfrac{d}{dx}\big(#s:t[0]#\big)$?", r"$#s:t[1]#\,y'$",
@@ -1176,6 +1180,8 @@ lesson(r"Setiap “bertambah sekian per detik” adalah turunan terhadap $t$. Tu
        trap=r"Mencampur nilai dengan laju. “Saat jari-jarinya $5$ cm” adalah $r = 5$, bukan $\dfrac{dr}{dt} = 5$.")
 match(r"Sebuah balon berbentuk bola. Pasangkan kalimat dengan lambangnya ($V$ volume, $r$ jari-jari, $t$ detik).",
       [(r"jari-jarinya bertambah $#a#$ cm per detik", r"$\dfrac{dr}{dt} = #a#$"), (r"udara keluar $#a#$ cm³ per detik", r"$\dfrac{dV}{dt} = -#a#$"), (r"saat jari-jarinya $#a#$ cm", r"$r = #a#$"), (r"seberapa cepat volumenya berubah?", r"$\dfrac{dV}{dt} = \,?$")], [r"$\dfrac{dr}{dt} = -#a#$"],
+      steps=[S("Bedakan nilai dan laju", r"r=#a#,\qquad \frac{dr}{dt}=#a#", ask="Apa beda satuan cm dan cm per detik?", why=r"Yang pertama menyatakan ukuran pada satu saat, yang kedua menyatakan pertambahannya per satuan waktu."),
+             S("Baca arah perubahan", r"\frac{dV}{dt}=-#a#", ask="Apa yang terjadi pada volume ketika udara keluar?", why=r"Volume berkurang, sehingga laju perubahannya negatif.")],
       msg=r"Kata “per detik” menandakan turunan terhadap $t$. Udara keluar berarti volumenya mengecil, jadi turunannya negatif.", a="2..14")
 _rs = [("Kedalaman air di bak turun $%s$ cm per menit.", r"\dfrac{dh}{dt}", "-", "h", "kedalaman", (2, 3, 5)), ("Sisi persegi bertambah $%s$ cm per detik.", r"\dfrac{ds}{dt}", "", "s", "panjang sisi", (2, 3, 4)),
        ("Mobil mendekati rumahmu dengan laju $%s$ km/jam. $x$ adalah jaraknya dari rumahmu.", r"\dfrac{dx}{dt}", "-", "x", "jarak", (40, 60, 80)), ("Bola salju mencair sehingga volumenya berkurang $%s$ cm³ per menit.", r"\dfrac{dV}{dt}", "-", "V", "volume", (6, 8, 10)),
