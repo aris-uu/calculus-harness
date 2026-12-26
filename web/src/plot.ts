@@ -49,7 +49,7 @@ export function mountPlot(host: HTMLElement, g: PlotSpec, o: { task?: GraphTask;
   // ---- what is drawn: `on` says which sliders matter ----
   const jobs: { on: Set<string>; run(): void }[] = [];
   const job = (on: Iterable<string>, run: () => void) => { jobs.push({ on: new Set([...on].filter((n) => n in env)), run }); };
-  const e = (x: string): Expr => compile(x);
+  const e = (x: string | number): Expr => compile(String(x)); // the content writes some limits as plain numbers
   const fns = (g.fns ?? []).map((f) => {
     const c = e(f.e), lo = f.lo === undefined ? null : e(f.lo), hi = f.hi === undefined ? null : e(f.hi);
     const here: Env = Object.create(env);
@@ -348,7 +348,7 @@ export function mountPlot(host: HTMLElement, g: PlotSpec, o: { task?: GraphTask;
   function xTask(t: Extract<GraphTask, { t: "x" }>): Task {
     interface Hit { x: number; el: HTMLButtonElement; tag: HTMLElement; line: SVGElement }
     let on: Hit[] = [], shown = false, cur = snap((x0 + x1) / 2, step.x);
-    const f = fns[0], yOf = (x: number) => { const y = f ? f.fx(x) : 0; return Number.isFinite(y) ? Math.max(y0, Math.min(y1, y)) : 0; };
+    const yOf = (x: number) => { const y = fns.map((f) => f.fx(x)).find(Number.isFinite) ?? 0; return Math.max(y0, Math.min(y1, y)); };
     const caret = h("button", "plot-cur", over) as HTMLButtonElement;
     const clear = (p: Hit) => { p.el.remove(); p.tag.remove(); p.line.remove(); on = on.filter((q) => q !== p); };
     const make = (x: number, cls = ""): Hit => {
@@ -360,7 +360,7 @@ export function mountPlot(host: HTMLElement, g: PlotSpec, o: { task?: GraphTask;
     const toggle = (x: number) => { const p = on.find((q) => Math.abs(q.x - x) < step.x / 2); if (p) clear(p); else on.push(make(x)); changed(); };
     onTap((px, py) => {
       let best = 44, x = inv(px, py)[0]; // near the curve: the place on the curve, not straight below the finger
-      for (const p of f?.px ?? []) for (let i = 0; i < p.length; i += 2) { const d = Math.hypot(p[i] - px, p[i + 1] - py); if (d < best) { best = d; x = Xi(p[i]); } }
+      for (const p of fns.flatMap((f) => f.px)) for (let i = 0; i < p.length; i += 2) { const d = Math.hypot(p[i] - px, p[i + 1] - py); if (d < best) { best = d; x = Xi(p[i]); } }
       cur = snap(Math.max(x0, Math.min(x1, x)), step.x); toggle(cur);
     });
     const show = (p: Hit, m: Mark) => {
@@ -425,7 +425,7 @@ export function mountPlot(host: HTMLElement, g: PlotSpec, o: { task?: GraphTask;
         ends.forEach((el, i) => { at(el, ...hold(m, i ? 1 : -1)); el.disabled = this.off; el.hidden = shown && (i === 0 || !done); el.setAttribute("aria-label", L(`Kemiringan ${num(m)}`, `Slope ${num(m)}`)); el.tabIndex = i ? 0 : -1; });
         badged(ends[1], !shown ? "" : ok ? "ok" : "no");
         key.hidden = !both; if (both) { at(key, ...hold(t.ok, -1)); badged(key, "ok"); }
-        render(badge(!shown ? "" : ok && done ? "ok" : "no"), rb); r.hidden = shown && !done;
+        rb.dataset.m = !shown ? "" : ok ? "ok" : "no"; render(badge(rb.dataset.m as Mark), rb); r.hidden = shown && !done;
         reads.forEach((f) => f());
         if (both && rk.hidden) { rk.hidden = false; const b = h("b", "", rk); render(badge("ok"), b); render(tex("m ="), h("span", "", rk)); h("span", "plot-n", rk).textContent = num(t.ok, 2); }
       },

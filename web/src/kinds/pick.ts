@@ -33,8 +33,8 @@ export function mountFlaw(host: HTMLElement, v: FlawVariant, o: KindOpts): KindV
     render(html`<div class="lines" role="radiogroup" aria-label=${L("Baris", "Lines")} aria-disabled=${off}>
     ${shows.map((x, i) => html`<button class="line" role="radio" aria-checked=${sel === i} data-m=${mark(i)} ?disabled=${off} tabindex=${sel === i || (sel < 0 && !i) ? 0 : -1} @click=${() => pick(i)}>
       <md-ripple ?disabled=${off}></md-ripple><span class="n" aria-hidden="true">${i + 1}</span>
-      <span class="two"><span class="fit ${shown && i === v.ok ? "old" : ""}">${x}</span>
-        ${shown && i === v.ok ? html`<span class="fix"><span class="to" role="img" aria-label=${L("seharusnya", "should be")}>${ic("down")}</span><span class="fit">${fix}</span></span>` : nothing}</span>${badge(mark(i))}</button>`)}</div>`, host);
+      <span class="two"><span class="fit one ${shown && i === v.ok ? "old" : ""}">${x}</span>
+        ${shown && i === v.ok ? html`<span class="fix"><span class="to" role="img" aria-label=${L("seharusnya", "should be")}>${ic("down")}</span><span class="fit one">${fix}</span></span>` : nothing}</span>${badge(mark(i))}</button>`)}</div>`, host);
     if (shown) fit?.run();
   };
   let fit: ReturnType<typeof fitter> | undefined;
