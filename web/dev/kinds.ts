@@ -1,11 +1,12 @@
 // Try-out page for questions without typing and plots, with hard examples. ?k=<kind or plot>&i=<number>; without i all of that kind.
+// &real=<version> shows the built content instead (python content/build.py): every question of that kind, or every plot of a lesson or question; &id=<start of an id>.
 // window.K is the list of views on the page, with their variants.
 import "@fontsource-variable/roboto-flex";
 import "@material/web/button/filled-button.js";
 import "@material/web/button/text-button.js";
 import "../src/base.css";
 import { html, render } from "lit";
-import type { PlotSpec, Variant } from "../src/data.ts";
+import { loadGraph, loadLesson, loadQuestions, type PlotSpec, type Variant } from "../src/data.ts";
 import type { QKind } from "../src/engine.ts";
 import { checkKind, mountKind, type KindView } from "../src/kinds/index.ts";
 import { mountPlot } from "../src/plot.ts";
@@ -57,8 +58,22 @@ const plots: [string, PlotSpec][] = [
 
 const q = new URLSearchParams(location.search), app = document.getElementById("app")!, K: any[] = (window as any).K = [];
 const kind = q.get("k") ?? "mc", only = q.get("i"), seed = Number(q.get("seed") ?? 7);
-const kinds = [...new Set(Q.map(([k]) => k)), "plot"];
-render(html`<div class="bar" style="overflow-x:auto">${kinds.map((k) => html`<md-text-button href="?k=${k}">${k}</md-text-button>`)}<md-text-button @click=${toggleTheme}>◐</md-text-button></div>
+const real = q.get("real"), id = q.get("id") ?? "";
+if (real !== null) {
+  const G = await loadGraph(), of = [...G.nodes, ...G.exams].filter((n) => n.id.startsWith(id.split(".")[0]));
+  if (kind === "plot") plots.length = 0; else Q.length = 0;
+  for (const n of of) {
+    if (kind === "plot" && "les" in n && n.les) { const l = await loadLesson(n.id); if (l.g) plots.push([`${n.id}: ${l.idea}`, l.g]); }
+    for (const x of n.qs.some((m) => m.kind === kind || kind === "plot") ? await loadQuestions(n.id) : []) {
+      const v = x.v[+real % x.v.length];
+      if (!x.id.startsWith(id)) continue;
+      if (x.kind === kind) Q.push([x.kind, { ...v, p: `${x.id}: ${v.p}` }]);
+      else if (kind === "plot" && x.kind !== "graph" && v.g) plots.push([`${x.id}: ${v.p}`, v.g]);
+    }
+  }
+}
+const kinds = ["mc", "tap", "flaw", "order", "match", "signs", "numline", "graph", "plot"];
+render(html`<div class="bar" style="overflow-x:auto">${kinds.map((k) => html`<md-text-button href="/dev/kinds.html?k=${k}${real === null ? "" : "&real=0"}">${k}</md-text-button>`)}<md-text-button @click=${toggleTheme}>◐</md-text-button></div>
   <main style="padding:8px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:56px;width:100%;max-width:640px;margin:0 auto"></main>`, app);
 const main = app.querySelector("main")!;
 const section = (p: string) => { const s = document.createElement("section"); s.style.cssText = "display:grid;gap:20px;grid-template-columns:minmax(0,1fr)"; s.innerHTML = `<p class="title-l" style="line-height:34px"></p><div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>`; render(text(p), s.children[0] as HTMLElement); main.append(s); return s; };
