@@ -34,11 +34,12 @@ export async function show(root: HTMLElement, arg: string) {
   }
   function submit(action: string, data: object) {
     void run(async () => {
-      const result = await classRequest<{ code: string }>(action,data,id);
       if (action === "lookup") {
-        invite = { ...data,...result } as typeof invite;
+        const result = await classRequest<{ teacher: string; title: string }>(action,data,id);
+        invite = { code: (data as { code: string }).code, ...result };
         return;
       }
+      const result = await classRequest<{ code: string } | undefined>(action,data,id);
       invite = undefined;
       membershipChanged();
       await refresh(result?.code);
@@ -89,7 +90,8 @@ export async function show(root: HTMLElement, arg: string) {
         html`<div class="teach-grid"><aside class="teach-card">
           ${rooms.length ? html`<nav>${rooms.map(r => html`<button class="class-stat" aria-pressed=${String(selected===r.code)}
             @click=${() => run(async () => { invite = undefined; await refresh(r.code); })}>${r.title}${r.owner ? icon("person") : nothing}</button>`)}</nav>` : nothing}
-          ${field(L("Kode kelas","Class code"),L("Cari kelas","Find class"),s => submit("lookup",{ code:s.toUpperCase() }),true)}
+          <details ?open=${!rooms.length || codePattern.test(arg)}><summary>${L("Gabung kelas","Join a class")}</summary>
+            ${field(L("Kode kelas","Class code"),L("Cari kelas","Find class"),s => submit("lookup",{ code:s.toUpperCase() }),true)}</details>
           <details><summary>${L("Buat kelas","Create class")}</summary>
           ${field(L("Nama kelas","Class name"),L("Buat","Create"),title => submit("create",{ title }))}</details>
         </aside>

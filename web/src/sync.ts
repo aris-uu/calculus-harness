@@ -7,16 +7,17 @@ const post = (x: Item) => fetch("./api/results", { method: "POST", headers: { "c
 const waiting = new Map<string, Item>();
 let timer = 0, busy = false, off = false, wait = 15e3;
 export function push(name: string, session: Session, user?: string, delay = 400) {
-  if (off || !session.events.length) return;
+  if (off || deleting || !session.events.length) return;
   waiting.set(`${user ?? name}/${session.started}`, { name, session, user });
   clearTimeout(timer); timer = window.setTimeout(send, delay);
 }
 /** Sends one run now. True once the server has it. */
 export const deliver = async (name: string, session: Session, user?: string) => (await post({ name, session, user })).status === 204;
 async function send() {
-  if (busy) return;
+  if (busy || deleting) return;
   busy = true;
   for (const [k, x] of [...waiting]) {
+    if (deleting || !waiting.has(k)) break;
     try {
       const r = await post(x);
       if (r.status === 404 || r.status === 405) { off = true; waiting.clear(); break; } // hosted as a plain static site
@@ -31,6 +32,7 @@ async function send() {
 addEventListener("online", () => void send());
 
 import { account, user } from "./store.ts";
+import { drain } from "../server/queue.ts";
 import { L } from "./i18n.ts";
 import type { Attempt, Learner, Profile, Session as Practice } from "./learn/types.ts";
 import { loadGraph, type Graph } from "./data.ts";
@@ -62,7 +64,9 @@ export async function classRequest<T>(action?: string, data: object = {}, id = a
     ...(action ? { method: "POST", body: JSON.stringify({ ...data, action, user: id }) } : {}),
   });
   if (!r.ok || id !== account()?.id) throw new Error(String(r.status));
-  return r.status === 204 ? undefined as T : r.json();
+  const result = r.status === 204 ? undefined : await r.json();
+  if (id !== account()?.id) throw new Error("401");
+  return result as T;
 }
 export async function mySummary() {
   if (!log || !model) return;
@@ -125,18 +129,8 @@ async function transfer(pull: boolean) {
     await request("profile", { profile: log.profile(), profileAt: at });
     check(); sentAt = at; log.markSent([], at);
   }
-  const pending = log.pending(), encoder = new TextEncoder();
-  for (let i = 0; i < pending.length;) {
-    let size = 0;
-    const attempts: Attempt[] = [];
-    while (i < pending.length && attempts.length < 40) {
-      size += encoder.encode(JSON.stringify(pending[i])).length + 1;
-      if (attempts.length && size > 126000) break;
-      attempts.push(pending[i++]);
-    }
-    await request("attempts", { attempts });
-    check(); log.markSent(attempts.map(a => a.id));
-  }
+  await drain(log.pending(), async attempts => { await request("attempts", { attempts }); },
+    ids => { check(); log.markSent(ids); });
   if (!id || !model) return;
   const stamp = log.sessionAt();
   if (stamp > draftAt) {

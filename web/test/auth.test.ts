@@ -213,10 +213,12 @@ test("classes require accounts and consent, suppress small cells and revoke on l
 test("two devices resume the newest draft, including an explicit end", async () => {
   const env = site(), a = await student(env,1), phone = await student(env,1), b = await student(env,2);
   const session = { id: "s", goal: { t: "today" }, started: 1, minutes: 20, ms: 100, done: [], open: [],
+    queue: [{ id: "lesson/a_fr_add", kind: "lesson", skills: ["a_fr_add"], minutes: 10, done: false }],
+    run: { wins: [], fast: 0, misses: 0, count: 0, guided: 0, need: 1 },
     now: { t: "learn", skill: "a_fr_add" } };
   const put = (data = {}) => a.write("draft",{ at: 10, session, ...data });
   assert.equal((await put({ user: b.user })).status,403);
-  for (const change of [{ now: {} }, { done: [null] }, { open: [{}] }, { goal: { t: "skill", id: "../../x" } }, { draft: { lines: [] } }])
+  for (const change of [{ now: {} }, { run: {} }, { queue: [null] }, { done: [null] }, { open: [{}] }, { goal: { t: "skill", id: "../../x" } }, { draft: { lines: [] } }])
     assert.equal((await put({ session: { ...session,...change } })).status,400);
   assert.equal((await put()).status,204);
   assert.deepEqual(await (await phone.b.go("/api/draft")).json(),{ at: 10, session });

@@ -52,7 +52,7 @@ export function readAttempts(x: any): Attempt[] {
       (!("st" in v) || list(v.st, s => fields(s, "d x a l k w q") && str(s.x, 4096) && str(s.d, 4096))) &&
       list(a.skills, key) && a.skills.length && outcome(a.out) && outcome(a.first) &&
       integer(a.help, 6) && integer(a.tries, 100000) && integer(a.ms, 31 * 86400000) &&
-      ["guided","practice","detour","review","check","test","fix","mock","shared"].includes(a.mode) && typeof a.labelled === "boolean" &&
+      modes.includes(a.mode) && typeof a.labelled === "boolean" &&
       (a.typed === undefined || list(a.typed, s => str(s, 4096))) &&
       (a.lines === undefined || list(a.lines, l => fields(l, "l x") && str(l.l, 1024) && str(l.x, 4096), 128)) &&
       (a.failed === undefined || list(a.failed, key)) && (a.tag === undefined || a.tag === "" || key(a.tag)) &&
@@ -95,16 +95,25 @@ export function readDraft(x: any) {
   valid(fields(x,"user at session") && integer(x.at,Date.now()+86400000) && x.at > 0);
   const s = x.session;
   if (s === null) return;
-  valid(fields(s,"id goal minutes started ms done now open draft ended mock") && safe(s) && key(s.id) &&
+  valid(fields(s,"id goal minutes started ms done now open draft ended mock queue taskStart taskMs run") && safe(s) && key(s.id) &&
     integer(s.minutes,1440) && integer(s.started) && integer(s.ms) && (s.ended === undefined || typeof s.ended === "boolean") &&
     (s.now === null || activity(s.now)) && (s.draft === undefined || draft(s.draft)) &&
     list(s.done,d => fields(d,"a attempt") && activity(d.a) && (d.attempt === undefined || key(d.attempt)),256) &&
-    list(s.open,o => fields(o,"a draft skill left") && activity(o.a) && draft(o.draft) && key(o.skill) && list(o.left,activity),2));
+    list(s.open,o => fields(o,"a draft skill left n") && (o.n === undefined || integer(o.n)) && activity(o.a) && draft(o.draft) && key(o.skill) && list(o.left,activity),2));
   const g = s.goal;
   valid(fields(g,"t id paper lost minutes") && (["today","review"].includes(g.t) ||
     (g.t === "fix" && key(g.paper) && list(g.lost,key)) ||
     (["task","topic","skill","paper","cram","test","mock"].includes(g.t) &&
       typeof g.id === "string" && /^[\w:-]+([/,][\w:-]+)*$/.test(g.id) && (g.t !== "cram" || integer(g.minutes,1440)))));
+  if (s.queue !== undefined) valid(list(s.queue,t => fields(t,"id kind skills topic minutes done why") &&
+    str(t.id) && ["lesson","repair","review","mix","fix"].includes(t.kind) && list(t.skills,key) &&
+    (t.topic === undefined || key(t.topic)) && Number.isFinite(t.minutes) && t.minutes >= 0 && typeof t.done === "boolean"));
+  for (const n of [s.taskStart,s.taskMs]) if (n !== undefined) valid(integer(n));
+  const r = s.run;
+  if (r !== undefined) valid(fields(r,"wins fast misses count guided need learnt known test stage repair") &&
+    list(r.wins,w => str(w)) && [r.fast,r.misses,r.count,r.guided,r.need].every(n => integer(n)) &&
+    [r.learnt,r.known,r.test].every(v => v === undefined || typeof v === "boolean") &&
+    (r.stage === undefined || ["retry","step","repair","fresh","end"].includes(r.stage)) && (r.repair === undefined || key(r.repair)));
   const m = s.mock;
   if (m !== undefined) valid(fields(m,"items drafts hide") && (m.hide === undefined || typeof m.hide === "boolean") &&
     list(m.items,i => fields(i,"q v skills pts") && question(i) && list(i.skills,key) && Number.isFinite(i.pts)) &&

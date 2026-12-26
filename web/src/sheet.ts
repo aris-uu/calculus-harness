@@ -82,7 +82,12 @@ export async function show(root: HTMLElement, arg: string) {
     count: 6, level: 0, seed: seed(), edits: [[],[]], version: 0, key: false };
   try {
     const stored = JSON.parse(sessionStorage.getItem(key) ?? "null");
-    if (stored && (!arg || stored.arg === arg) && stored.ids.every((id: string) => skills(g,id).length)) d = stored;
+    if (stored && (!arg || stored.arg === arg) && Array.isArray(stored.ids) && stored.ids.length <= 12 &&
+      stored.ids.every((id: string) => skills(g,id).length) && [0,1].includes(stored.version) &&
+      [0,1,2,3].includes(stored.level) && Number.isInteger(stored.count) && stored.count > 0 && stored.count <= 24 &&
+      Number.isSafeInteger(stored.seed) && stored.seed > 0 && typeof stored.key === "boolean" &&
+      Array.isArray(stored.edits) && stored.edits.length === 2 && stored.edits.every((xs: unknown) =>
+        Array.isArray(xs) && xs.length <= 24 && xs.every(n => n === null || Number.isSafeInteger(n) && n >= 0))) d = stored;
   } catch { /* optional session storage */ }
   let rows: Awaited<ReturnType<typeof bank>> = [], error = false, loading = false, request = 0;
   const selected = () => [...new Set(d.ids.flatMap(id => skills(g,id)))];
