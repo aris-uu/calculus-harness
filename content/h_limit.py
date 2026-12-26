@@ -30,7 +30,7 @@ q(r"Berdasarkan grafik $y = f(x)$, berapa $" + lim("#c#", "f(x)") + "$?", "L",
          S("Dekati dari kanan", r"f(x) \to #L#", "c_read", ask=r"Sekarang dari kanan. Tingginya menuju berapa?", why="Kurva dari kanan berujung di titik kosong yang sama."),
          S("Simpulkan", l=lim("#c#", "f(x) ="), a="L", ask="Apakah titik penuh ikut menentukan limit?", why=r"Titik penuh hanya memberi tahu $f(#c#) = #V#$. Limit melihat $x$ di sekitar $#c#$, bukan tepat di $#c#$.")],
   c=[-2, -1, 1, 2], L=[-2, -1, 1, 2, 3], V=[-3, -1, 1, 2, 4], m=[-1, 1], where="L!=V and c!=L and c!=V and abs(L-V)>1")
-q(r"Tabel ini memuat nilai $f(x)$ di sekitar $x = #c#$. $$\begin{array}{c|ccccc} x & #d:c-Rational(1,10)# & #d:c-Rational(1,100)# & #c# & #d:c+Rational(1,100)# & #d:c+Rational(1,10)# \\ \hline f(x) & #d:L-Rational(m,10)# & #d:L-Rational(m,100)# & #V# & #d:L+Rational(m,100)# & #d:L+Rational(m,10)# \end{array}$$ Menuju berapa $f(x)$ jika $x \to #c#$?", "L",
+q(r"Tabel ini memuat nilai $f(x)$ di sekitar $x = #c#$. $$\begin{array}{c|ccccc} x & #d:c-Rational(1,10)# & #d:c-Rational(1,100)# & #c# & #d:c+Rational(1,100)# & #d:c+Rational(1,10)# \\ \hline f(x) & #d:L-Rational(m,10)# & #d:L-Rational(m,100)# & #V# & #d:L+Rational(m,100)# & #d:L+Rational(m,10)# \end{array}$$ Berdasarkan pola di kedua sisi, perkirakan limit $f(x)$ saat $x \to #c#$.", "L",
   {"V": ("l_idea", r"Itu $f(#c#)$, nilai tepat di $x = #c#$. Lihat kolom di kiri dan kanannya: nilainya makin dekat ke berapa?"),
    "L-Rational(m,100)": ("l_idea", r"Itu nilai di $x = #d:c-Rational(1,100)#$. Kalau $x$ lebih dekat lagi ke $#c#$, nilainya masih berubah. Menuju berapa?"),
    "L+Rational(m,100)": ("l_idea", r"Itu nilai di $x = #d:c+Rational(1,100)#$. Kalau $x$ lebih dekat lagi ke $#c#$, nilainya masih berubah. Menuju berapa?")},
@@ -114,7 +114,7 @@ q(r"Diketahui $" + lim("#c#", "f(x) = #A#") + "$. Berapa $" + lim("#c#", r"\left
          S("Limit faktor kedua", l=lim("#c#", "f(x) ="), a="A", ask="Faktor yang lain sudah diketahui limitnya. Berapa?", why="Ini diberikan di soal."),
          S("Kalikan", l=lim("#c#", r"\left[(x^2 + #k#)\,f(x)\right] ="), a="(c**2+k)*A", ask="Bagaimana kedua limit itu digabung?", why="Limit dari hasil kali adalah hasil kali limit, karena keduanya ada.")],
   c="2..4", k="1..5", A=[-3, -2, 2, 3, 5], where="A!=c")
-mc(r"Diketahui $" + lim("#c#", "f(x) = 0") + "$ dan $" + lim("#c#", "g(x) = 0") + "$. Berapa $" + lim("#c#", r"\dfrac{f(x)}{g(x)}") + "$?", r"Belum bisa ditentukan tanpa rumus $f$ dan $g$",
+mc(r"Diketahui $" + lim("#c#", "f(x) = 0") + "$ dan $" + lim("#c#", "g(x) = 0") + "$. Berapa $" + lim("#c#", r"\dfrac{f(x)}{g(x)}") + "$?", r"Belum bisa ditentukan dari kedua limit itu saja",
    [(r"$1$", "l_laws", r"Coba $f(x) = #k#(x - #c#)$ dan $g(x) = x - #c#$. Keduanya menuju $0$. Berapa hasil baginya?"),
     (r"$0$", "l_laws", r"Coba $f(x) = #k#(x - #c#)$ dan $g(x) = x - #c#$. Keduanya menuju $0$. Berapa hasil baginya?"),
     (r"Tidak ada", "l_laws", r"Coba $f(x) = #k#(x - #c#)$ dan $g(x) = x - #c#$. Hasil baginya $#k#$ untuk setiap $x \neq #c#$, jadi limitnya ada.")],
@@ -379,7 +379,7 @@ mc(r"Untuk suatu $\varepsilon$, $\delta = #d:Rational(d,100)#$ sudah memenuhi de
    msg=r"Memperkecil $\delta$ hanya mengurangi $x$ yang harus diperiksa, jadi selalu tetap aman. Karena itu $\delta$ tidak tunggal.", d=[2, 4, 6, 8, 10, 12, 14, 16, 20, 30, 40, 60])
 
 node("l_def_lin", "Bukti ε–δ untuk fungsi linear", "ε–δ proofs for linear functions", "l_def", 6.0, topic="limit_def")
-lesson(r"Untuk $f(x) = mx + b$, jarak keluaran selalu $|m|$ kali jarak masukan. Jadi $\delta = \dfrac{\varepsilon}{|m|}$ cukup. Pada gambar kemiringannya $2$: lebar $\delta$ selalu separuh tinggi $\varepsilon$.",
+lesson(r"Untuk $f(x) = mx + b$ dengan $m \ne 0$, jarak keluaran selalu $|m|$ kali jarak masukan. Jadi $\delta = \dfrac{\varepsilon}{|m|}$ cukup. Pada gambar kemiringannya $2$: lebar $\delta$ selalu separuh tinggi $\varepsilon$.",
        r"|(mx + b) - (mc + b)| = |m|\,|x - c| < |m|\,\delta = \varepsilon", ex=1,
        viz=dict(x=(0, 4), y=(-1, 7), fns=["2*x-1", dict(e="3+e", dash=1, c=2), dict(e="3-e", dash=1, c=2)], pts=[(2, 3)], sliders=[("e", 0.2, 3, 0.1, 1.6)], fill_=dict(fn=1, g=2, lo="0", hi="4"), vlines=["2-e/2", "2+e/2"]),
        trap=r"Memulai bukti dari $|f(x) - L| < \varepsilon$. Itu coret-coretan untuk mencari $\delta$. Buktinya berjalan dari $0 < |x - c| < \delta$ menuju $|f(x) - L| < \varepsilon$.")
@@ -410,7 +410,7 @@ node("l_def_quad", "Bukti ε–δ untuk fungsi kuadrat", "ε–δ proofs for qua
 lesson(r"Untuk $x^2$, selisihnya $|x + c|\,|x - c|$, dan $|x + c|$ ikut berubah dengan $x$. Batasi dulu: kalau $\delta \leq 1$, maka $|x + c|$ kurang dari suatu bilangan $K$. Setelah itu caranya sama seperti fungsi linear dengan kemiringan $K$.",
        r"|x^2 - c^2| = |x + c|\,|x - c| < K\,|x - c|, \qquad \delta = \min\left\{1, \frac{\varepsilon}{K}\right\}", ex=1,
        trap=r"Memilih $\delta = \dfrac{\varepsilon}{|x + c|}$. $\delta$ harus dipilih sebelum $x$, jadi tidak boleh memuat $x$.")
-q(r"Jika $|x - #c#| < 1$, maka $|x + #a#| < K$. Berapa $K$ terkecil yang pasti benar?", "c+a+1",
+q(r"Jika $|x - #c#| < 1$, maka $|x + #a#| < K$. Berapa nilai terkecil $K$ agar ketaksamaan ini selalu berlaku?", "c+a+1",
   {"c+a": ("b_abs_ineq", r"Itu nilai $x + #a#$ tepat di $x = #c#$. Karena $|x - #c#| < 1$, $x$ bisa sampai mendekati berapa?"),
    "c+a-1": ("b_abs_ineq", r"Itu batas bawahnya. Untuk $K$ kita perlu nilai $x + #a#$ yang paling besar."),
    "a+1": ("b_abs_ineq", r"$|x - #c#| < 1$ tidak berarti $x < 1$. Uraikan menjadi pertidaksamaan ganda.")},
@@ -441,6 +441,13 @@ order(r"Susun bukti bahwa $" + lim("#c#", "x^2 = #c*c#") + "$.",
       msg=r"$|x + #c#|$ baru bisa dibatasi setelah diketahui $|x - #c#| < 1$. $\delta$ tidak boleh memuat $x$.", c="1..12")
 
 # ================================================== limit_trig ==================================================
+mc(r"Untuk membuktikan $\lim_{x\to #c#}x^2=#c**2#$, Rani memilih $\delta=\dfrac{\varepsilon}{|x+#c#|}$ setelah melihat nilai $x$. Mengapa pilihan ini tidak sah?",
+   r"Satu $\delta$ harus berlaku untuk semua $x$ yang memenuhi $0<|x-#c#|<\delta$.",
+   [(r"$\delta$ tidak boleh bergantung pada $\varepsilon$.", "l_def", r"Toleransi $\varepsilon$ diberikan lebih dahulu. Kita boleh menyesuaikan $\delta$ dengannya."),
+    (r"$\delta$ harus selalu sama dengan $\varepsilon$.", "l_def_lin", r"Untuk $f(x)=2x$, jarak keluaran dua kali jarak masukan. Apakah $\delta=\varepsilon$ cukup?"),
+    (r"Faktorisasi $x^2-#c**2#=(x-#c#)(x+#c#)$ hanya berlaku untuk $x>0$.", "l_factor", r"Kalikan kedua faktor. Identitas ini berlaku untuk semua bilangan real.")],
+   msg=r"Batasi dulu $|x-#c#|<1$ sehingga $|x+#c#|<#2*c+1#$. Pilihan $\delta=\min\{1,\varepsilon/#2*c+1#\}$ kini berlaku serentak untuk semua $x$ dalam lingkungan itu.", c="1..9")
+
 node("l_squeeze", "Teorema apit", "The squeeze theorem", "l_laws b_ineq_comp d_trig_fn", 5.7, topic="limit_trig")
 lesson(r"Kalau $g(x)$ selalu berada di antara $f(x)$ dan $h(x)$ di sekitar $c$, dan keduanya menuju $L$ yang sama, $g(x)$ ikut menuju $L$. Pada gambar, $x \sin\dfrac1x$ terus berayun, tetapi terjepit di antara $-|x|$ dan $|x|$.",
        r"f(x) \leq g(x) \leq h(x),\ \ \lim_{x\to c} f(x) = \lim_{x\to c} h(x) = L \ \Rightarrow\ \lim_{x\to c} g(x) = L", ex=1,
@@ -882,7 +889,7 @@ q(r"Berapa $k$ supaya $f(x) = \begin{cases} #x**2+b# & x < #c# \\ kx - #d# & x \
   c="2..5", v="2..6", d="1..7", where="c*v-d!=c*c")
 q(r"Tentukan $a$ dan $b$ supaya $f(x) = \begin{cases} #x+m# & x \leq #p# \\ ax + b & #p# < x < #r# \\ #n-x# & x \geq #r# \end{cases}$ kontinu di semua bilangan real.", ["A", "Y-A*p"],
   {"-A": ("c_slope", r"Potongan tengah harus menghubungkan $(#p#, #p+m#)$ dan $(#r#, #n-r#)$. Hitung lagi kemiringannya, perhatikan urutan pengurangannya.")},
-  labels=["$a =$", "$b =$"], let={"Y": "p+m", "n": "Y+A*(r-p)+r"},
+  labels=["$a =$", "$b =$"], work=work(vals={"a":"A", "b":"Y-A*p"}), let={"Y": "p+m", "n": "Y+A*(r-p)+r"},
   steps=[S(r"Syarat di $x = #p#$", "#p*Symbol('a')# + b = #p+m#", "l_pw", ask=r"Berapa nilai potongan kiri di $x = #p#$? Samakan dengan $ax + b$ di titik itu.", why=r"$#x+m#$ bernilai $#p+m#$ di $x = #p#$."),
          S(r"Syarat di $x = #r#$", "#r*Symbol('a')# + b = #n-r#", "l_pw", ask=r"Lakukan hal yang sama di $x = #r#$.", why=r"$#n-x#$ bernilai $#n-r#$ di $x = #r#$."),
          S("Kurangkan", l="a =", a="A", skill="b_sys", ask=r"Kurangkan kedua persamaan supaya $b$ hilang.", why=r"$#(r-p)*Symbol('a')# = #n-r-Y#$. Ini sama dengan kemiringan garis yang menghubungkan kedua ujung."),
