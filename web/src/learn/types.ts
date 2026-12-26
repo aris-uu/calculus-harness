@@ -82,7 +82,7 @@ export interface Learner {
   /** Newly mastered in the last 7 days. */
   fixed(): string[];
   /** Problems once lost that the student has since shown they can do: for "then and now". */
-  then(): Attempt[];
+  thenAndNow(): Attempt[]; // not "then": a function of that name would make `await learner(g)` hang
   attempts(skill?: string): Attempt[];
   sessionsThisWeek(): number;
 }
