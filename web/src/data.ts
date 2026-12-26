@@ -31,7 +31,7 @@ export interface Work {
 /** An interactive plot; see plotspec() in content/dsl.py. All strings are LaTeX expressions in x and the slider names. */
 export interface PlotSpec {
   x: [number, number]; y: [number, number]; pi?: 1;
-  fns?: { e: string; lo?: string; hi?: string; dash?: 1; c?: 1 | 2 | 3 }[];
+  fns?: { e: string; lo?: string; hi?: string; dash?: 1; c?: 1 | 2 | 3; l?: string }[]; // l: text beside the curve
   pts?: { x: string; y: string; open?: 1; l?: string }[];
   sliders?: { n: string; min: number; max: number; step: number; v: number }[];
   tangent?: { fn: number; at: string }; secant?: { fn: number; a: string; h: string };
@@ -54,6 +54,7 @@ export interface MatchVariant extends Common { l: string[]; r: string[] }
 export interface SignsVariant extends Common { x: string[]; rows: { l: string; s: string; z: string }[] }
 /** ok: [from, to, from included, to included]; null is infinity; a point has from = to. */
 export interface LineVariant extends Common { lo: number; hi: number; ok: [number | null, number | null, boolean, boolean][] }
+/** x: places on the first curve. slope: of a line through the first curve at x = at. region: the cuts split the visible x-range; the parts are numbered from the left, from 0, outer ones included. */
 export type GraphTask = { t: "point"; x: number; y: number; tol: number } | { t: "x"; ok: number[]; tol: number } | { t: "slope"; at: number; ok: number; tol: number } | { t: "region"; cuts: number[]; ok: number[] };
 export interface GraphVariant extends Common { g: PlotSpec; task: GraphTask }
 
