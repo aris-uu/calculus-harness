@@ -7,7 +7,8 @@ import { deliver, push } from "./sync.ts";
 import * as practice from "./learn/log.ts";
 /** `item` is the question as it was asked, so that a later content build cannot change what was answered. */
 export interface Answered extends Event { v: number; item?: Variant; typed?: string[]; choice?: number; ms: number }
-export interface Session { seed: number; started: number; events: Answered[]; done: boolean }
+/** calc: the run covers calculus too; without it, only the foundations. */
+export interface Session { seed: number; started: number; events: Answered[]; done: boolean; calc?: 1 }
 export interface Account { id: string; name: string; email: string }
 interface Who { providers: string[]; user: Account | null }
 
@@ -17,17 +18,20 @@ const write = (k: string, x: unknown) => { try { x == null ? localStorage.remove
 
 let who: Who = read<Who>(WHO) ?? { providers: [], user: null };
 /** names: most recent first. */
-let users = read<{ on: boolean; names: string[] }>(USERS) ?? { on: false, names: [] };
+/** as: the name shown, where it was changed; progress stays under the first one. */
+let users = read<{ on: boolean; names: string[]; as?: Record<string, string> }>(USERS) ?? { on: false, names: [] };
 addEventListener("storage", (e) => { if (e.key === USERS || e.key === WHO) location.reload(); }); // someone else signed in in another tab
 const id = (name: string) => name.toLocaleLowerCase("id");
+const shown = (n: string) => users.as?.[id(n)] ?? n;
+const clean = (raw: string) => raw.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, 40).trim();
 const named = (name: string) => `${PROBE}:${id(name)}`, owned = (a: Account) => `${PROBE}@${a.id}`;
 const cleared = (a: Account) => `${owned(a)}.cleared`; // start of the run last thrown away here: must not come back from the server
 
 /** Ways to sign in; none: a name is enough. */
 export const providers = () => who.providers;
 export const account = () => (who.providers.length ? who.user : null);
-export const user = (): string | null => (who.providers.length ? who.user?.name ?? null : users.on ? users.names[0] ?? null : null);
-export const names = () => users.names;
+export const user = (): string | null => (who.providers.length ? who.user?.name ?? null : users.on && users.names.length ? shown(users.names[0]) : null);
+export const names = () => users.names.map(shown);
 const key = () => (who.providers.length ? who.user && owned(who.user) : users.on && users.names.length ? named(users.names[0]) : null);
 practice.identity(key, () => load());
 
@@ -80,14 +84,31 @@ export async function signOut() {
 }
 
 export async function login(raw: string) {
-  const typed = raw.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, 40).trim();
+  const typed = clean(raw);
   if (!typed) return;
-  const name = users.names.find((n) => id(n) === id(typed)) ?? typed;
+  const known = users.names.find((n) => id(shown(n)) === id(typed));
+  let name = known ?? typed;
+  if (!known) for (let i = 2; users.names.some((n) => id(n) === id(name)); i++) name = `${typed} ${i}`; // someone who changed their name still has their progress under this one
   // progress from before there were names goes to the first person who signs in
   if (!users.names.length) { const old = read<Session>(PROBE); if (old) { write(named(name), old); write(PROBE, null); } }
-  users = { on: true, names: [name, ...users.names.filter((n) => n !== name)] };
+  users = { ...users, on: true, names: [name, ...users.names.filter((n) => n !== name)], ...(known || name === typed ? {} : { as: { ...users.as, [id(name)]: typed } }) };
   write(USERS, users);
   await practice.start();
+}
+/** Changes the name shown and keeps all progress. False: someone else on this device has that name. */
+export function rename(raw: string): boolean {
+  const typed = clean(raw), me = users.names[0];
+  if (!typed || users.names.some((n) => n !== me && id(shown(n)) === id(typed))) return false;
+  users = { ...users, as: { ...users.as, [id(me)]: typed } };
+  write(USERS, users);
+  return true;
+}
+/** Takes the current person off this device's list; returns where their first test is kept. */
+export function forget(): string {
+  const me = users.names[0], { [id(me)]: _, ...as } = users.as ?? {};
+  users = { on: false, names: users.names.slice(1), as };
+  write(USERS, users);
+  return named(me);
 }
 export function logout() { users = { ...users, on: false }; write(USERS, users); void practice.start(); }
 
@@ -99,9 +120,11 @@ export const save = (s: Session | null) => {
   write(k, s);
   if (s) push(user()!, structuredClone(s), me?.id);
 };
+/** A new student does the first test before anything else. Someone who already practised without it is not locked out. */
+export const needsTest = () => !!user() && !load()?.done && !practice.attempts().length && !practice.profile().seen;
 /** Sends what is already on this device, for runs made offline or before results were collected. Never another account's run. */
 const syncAll = () => {
   const me = account();
   if (me) { const s = load(); if (s) push(me.name, s, me.id, 0); }
-  else if (!who.providers.length) for (const n of users.names) { const s = read<Session>(named(n)); if (s) push(n, s, undefined, 0); }
+  else if (!who.providers.length) for (const n of users.names) { const s = read<Session>(named(n)); if (s) push(shown(n), s, undefined, 0); }
 };

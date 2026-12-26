@@ -43,12 +43,12 @@ export const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() 
 export const teachable = (g: Graph, k: string) => { const s = g.byId.get(k); return !!s && (!!s.les || s.qs.length > 0); };
 export const whyText = (g: Graph, w: Why): string => ({
   blocked: () => L(`Dibutuhkan untuk ${lower(nameOf(g, (w as { by: string }).by))}`, `Needed for ${lower(nameOf(g, (w as { by: string }).by))}`),
-  due: () => L("Waktunya diulang", "Due for review"),
-  next: () => { const t = g.topic.get((w as { topic?: string }).topic ?? ""); return t ? L(`Berikutnya di ${title(t)}`, `Next in ${title(t)}`) : L("Berikutnya di urutan materi", "Next in the course"); },
-  goal: () => L("Keluar di targetmu", "Part of your target"),
-  foundation: () => L("Dasar untuk materi kuliah", "Foundation for the course"),
-  mix: () => L("Campuran materi terakhir", "Mix of recent topics"),
-  gap: () => L("Beberapa kali meleset", "Missed a few times"),
+  due: () => L("Perlu diulang", "Due for review"),
+  next: () => { const t = g.topic.get((w as { topic?: string }).topic ?? ""); return t ? L(`Berikutnya di ${title(t)}`, `Next in ${title(t)}`) : L("Materi berikutnya", "Next in the course"); },
+  goal: () => L("Untuk kuis atau ujianmu", "For your quiz or exam"),
+  foundation: () => L("Dasar untuk materi kuliah", "Needed for the course"),
+  mix: () => L("Campuran materi yang baru dipelajari", "Mix of recent topics"),
+  gap: () => L("Beberapa kali salah", "Missed a few times"),
 }[w.t]());
 
 /** Active time in ms, on top of what a draft already has; stops while the app is in the background. */

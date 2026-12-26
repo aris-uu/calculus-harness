@@ -72,7 +72,7 @@ function question(item: Item, answer: boolean) {
 }
 
 export async function show(root: HTMLElement, arg: string) {
-  const retry = L("Sambungkan lagi lalu coba lagi","Reconnect and try again");
+  const retry = L("Coba lagi", "Try again");
   const home = L("Beranda","Home"), heading = L("Lembar soal","Worksheets");
   let g: Graph;
   try { g = await loadGraph(); }
@@ -108,14 +108,14 @@ export async function show(root: HTMLElement, arg: string) {
     const options = (items: { id: string; title: string; en: string }[]) => items.filter(t => !d.ids.includes(t.id) && skills(g,t.id).length)
       .map(t => html`<option value=${t.id}>${title(t)}</option>`);
     function add(id: string) { if (id && d.ids.length < 12 && !d.ids.includes(id)) { d.ids.push(id); void build(); } }
-    const shuffle = L("Acak soal","Shuffle question");
+    const shuffle = L("Ganti soal", "Swap question");
     render(html`<div class="teaching worksheets">
       <div class="bar no-paper"><md-icon-button href="#/" title=${home} aria-label=${home}>${icon("back")}</md-icon-button>
         <h1 class="title-l">${heading}</h1><span class="sp"></span>
         <md-filled-button ?disabled=${!items.length} @click=${async () => { await document.fonts.ready; window.print(); }}>${L("Cetak","Print")}</md-filled-button></div>
       <div class="teach-grid">
         <aside class="teach-card no-paper">
-          <label>${L("Topik atau keterampilan","Topic or skill")}
+          <label>${L("Topik atau materi", "Topic or skill")}
             <select ?disabled=${d.ids.length >= 12} @change=${(e: Event) => { const s = e.target as HTMLSelectElement; add(s.value); s.value = ""; }}>
               <option value="">${L("Tambahkan…","Add…")}</option>
               <optgroup label=${L("Topik","Topics")}>${options(g.gates)}</optgroup>
@@ -130,16 +130,16 @@ export async function show(root: HTMLElement, arg: string) {
             <label>${L("Kesulitan","Difficulty")}<select @change=${(e: Event) => { d.level = Number((e.target as HTMLSelectElement).value); void build(); }}>
               ${levels.map((l,i) => html`<option value=${i} ?selected=${d.level === i}>${l}</option>`)}</select></label>
           </div>
-          ${required.length ? html`<details><summary class="label-l">${L("Prasyarat di luar pilihan","Prerequisites outside selection")} (${required.length})</summary>
+          ${required.length ? html`<details><summary class="label-l">${L("Materi dasar yang belum dipilih", "Basics not selected")} (${required.length})</summary>
             ${required.map(id => html`<md-text-button ?disabled=${d.ids.length >= 12} @click=${() => add(id)}>${icon("add","icon")}${label(id)}</md-text-button>`)}</details>` : nothing}
         </aside>
         <section class="sheet-page">
           <div class="teach-row no-paper">
             ${["A","B"].map((v,i) => html`<button class="teach-chip" aria-pressed=${String(i === d.version)} @click=${() => { d.version = i; draw(); }}>${L("Versi ","Version ")}${v}</button>`)}
-            <button class="teach-chip" aria-pressed=${String(d.key)} @click=${() => { d.key = !d.key; draw(); }}>${icon("check")}${L("Kunci","Key")}</button>
+            <button class="teach-chip" aria-pressed=${String(d.key)} @click=${() => { d.key = !d.key; draw(); }}>${icon("check")}${L("Kunci", "Solution")}</button>
           </div>
           ${error ? html`<md-text-button @click=${() => build(false)}>${retry}</md-text-button>` : loading ? nothing :
-            !items.length ? html`<p role="status">${L("Pilih topik lain untuk dicetak.","Choose another printable topic.")}</p>` :
+            !items.length ? html`<p role="status">${L("Belum ada soal cetak untuk topik ini. Pilih topik lain.", "No printable questions for this topic. Choose another.")}</p>` :
             html`<div class="paper">
               <h2 class="title-l">${d.key ? L("Kunci jawaban","Answer key") : L("Kalkulus","Calculus")} · ${version}</h2>
               ${d.key ? nothing : html`<div class="name-line">${L("Nama","Name")}<span></span></div>`}

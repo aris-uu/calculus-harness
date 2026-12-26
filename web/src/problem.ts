@@ -18,12 +18,12 @@ import { rich, svg, text } from "./tex.ts";
 import type { WorksheetView } from "./worksheet.ts";
 
 const LEVEL: Record<Level, () => string> = {
-  1: () => L("Di mana", "Where"), 2: () => L("Pertanyaan", "Question"), 3: () => L("Aturan", "Rule"), 4: () => L("Contoh serupa", "Similar example"), 5: () => L("Langkah ini", "This step"),
+  1: () => L("Petunjuk", "Hint"), 2: () => L("Pertanyaan", "Question"), 3: () => L("Aturan", "Rule"), 4: () => L("Contoh serupa", "Similar example"), 5: () => L("Jawaban langkah ini", "Answer to this step"),
 };
 /** Long statements get smaller type, so that the work keeps its room. */
 export const sizeOf = (p: string) => (p.replace(/\$[^$]*\$/g, "xxxxxx").length > 150 ? "small" : "");
 const quietTitle: Partial<Record<Problem["mode"], () => string>> = {
-  review: () => L("Ulangan singkat", "Quick review"), check: () => L("Tanpa bantuan", "On your own"), test: () => L("Tanpa bantuan", "On your own"), fix: () => L("Perbaikan kuis", "Quiz correction"),
+  review: () => L("Ulang materi", "Review"), check: () => L("Tanpa bantuan", "On your own"), test: () => L("Tanpa bantuan", "On your own"), fix: () => L("Perbaikan soal kuis", "Quiz corrections"),
 };
 
 export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | undefined, c: Ctx): Promise<View> {
@@ -129,10 +129,10 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     const step = x.step ?? (sk && st ? st.findIndex((s) => s.k === sk) : -1), at = step >= 0 ? step : where().step;
     if (offer(sk, miss[sk] ?? 0)) return say({ t: "stop", skill: sk, step: at, said: x.msg });
     if (x.msg) return say({ t: "say", text: x.msg, known: true });
-    if (x.line !== undefined) return say({ t: "say", text: x.line ? L(`Baris ${x.line + 1} tidak mengikuti baris ${x.line}.`, `Line ${x.line + 1} doesn't follow from line ${x.line}.`) : L("Baris 1 belum cocok dengan soalnya.", "Line 1 doesn't match the problem yet.") });
+    if (x.line !== undefined) return say({ t: "say", text: x.line ? L(`Baris ${x.line + 1} tidak sesuai dengan baris ${x.line}.`, `Line ${x.line + 1} doesn't follow from line ${x.line}.`) : L("Baris 1 belum cocok dengan soalnya.", "Line 1 doesn't match the problem yet.") });
     const k = typed && v.a.length === 1 && !ws ? keyStep(st, d.at) : null;
     if (k !== null) return askLine(k);
-    say({ t: "say", text: L("Belum tepat.", "Not yet right.") });
+    say({ t: "say", text: L("Belum tepat.", "Not quite.") });
   }
   const offer = (sk: string, n: number) => a.mode !== "shared" && teachable(c.g, sk) && offerStop(sk, a.skills, n, model.state(sk), c.s.open.length, m.declined);
 
@@ -151,7 +151,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     const good = r.kind === "right", sk = skillAt(st, step, own);
     d.at = good ? step + 1 : step; m.reached = 0;
     if (!good) { (d.failed ??= []).push(sk); const miss = (m.missed ??= {}); miss[sk] = (miss[sk] ?? 0) + 1; }
-    backToWork(good ? { t: "ok", step } : offer(sk, m.missed![sk]) ? { t: "stop", skill: sk, step } : { t: "say", text: L(`Perbedaannya mulai di sini: ${lower(st![step].d)}.`, `This is where it differs: ${lower(st![step].d)}.`) });
+    backToWork(good ? { t: "ok", step } : offer(sk, m.missed![sk]) ? { t: "stop", skill: sk, step } : { t: "say", text: L(`Cek langkah ini: ${lower(st![step].d)}.`, `Check this step: ${lower(st![step].d)}.`) });
   }
   function backToWork(x?: Card) { m.card = x; draw(); mountWork(); c.save({ ...d, ms: time.ms() }); draw(); show(); }
 
@@ -179,9 +179,9 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (m.card?.t === "ask") backToWork();
     choose(L("Aku bingung", "I'm stuck"), [
       { label: L("Tidak tahu mulai dari mana", "I don't know how to start"), run: as("start", () => (st ? give(all.includes(2) ? 2 : 1, step) : rules.has(own) ? give(3, 0) : openTheKey())) },
-      { label: L("Tidak paham soalnya", "I don't get the question"), run: as("question", () => { if (!alike) return rules.has(own) ? void lesson(own) : openTheKey(); d.help = more(d.help, 4); say({ t: "alike" }); refocus(); }) },
-      { label: L("Hitungannya macet", "I can't do the algebra"), run: as("algebra", () => { if (st && sk !== own && a.mode !== "shared" && teachable(c.g, sk) && c.s.open.length < 2) say({ t: "stop", skill: sk, step }); else if (st) give(5, step); else openTheKey(); }) },
-      { label: L("Lupa rumusnya", "I forgot the rule"), run: as("rule", () => { const k = rules.has(sk) ? sk : own; if (rules.has(k)) { if (all.includes(3)) give(3, step); else void lesson(k); } else if (st) give(all.includes(3) ? 3 : 5, step); else openTheKey(); }) },
+      { label: L("Tidak paham soalnya", "I don't understand the question"), run: as("question", () => { if (!alike) return rules.has(own) ? void lesson(own) : openTheKey(); d.help = more(d.help, 4); say({ t: "alike" }); refocus(); }) },
+      { label: L("Macet di hitungannya", "I'm stuck on the algebra"), run: as("algebra", () => { if (st && sk !== own && a.mode !== "shared" && teachable(c.g, sk) && c.s.open.length < 2) say({ t: "stop", skill: sk, step }); else if (st) give(5, step); else openTheKey(); }) },
+      { label: L("Lupa rumusnya", "I forgot the formula"), run: as("rule", () => { const k = rules.has(sk) ? sk : own; if (rules.has(k)) { if (all.includes(3)) give(3, step); else void lesson(k); } else if (st) give(all.includes(3) ? 3 : 5, step); else openTheKey(); }) },
     ]);
   }
   async function lesson(k: string) { d.help = more(d.help, 3); store(); over = await openLesson(c.g, k, refocus); }
@@ -189,7 +189,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     store();
     if (step >= 0) d.at = Math.max(0, step);
     if (phase === "work") { await dropBoard(); }
-    if (phase === "right") { if (!(await c.detour(skill, c.s.draft ?? draft0()))) snack(L("Lanjutkan soal ini dulu", "Finish this problem first")); return; } // this question is over: it leads back to the next one
+    if (phase === "right") { if (!(await c.detour(skill, c.s.draft ?? draft0()))) snack(L("Selesaikan soal ini dulu", "Finish this problem first")); return; } // this question is over: it leads back to the next one
     if (!(await c.detour(skill, { ...d, ms: time.ms() }))) { if (input || ws) mountWorkAgain(); showStep(step); }
   }
   function mountWorkAgain() { ws?.destroy(); ws = undefined; mountWork(); }
@@ -222,20 +222,20 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   async function skip() { store(); if (phase === "busy") return; phase = "busy"; time.stop(); await dropBoard(); await c.finish(done(d.first ? "wrong" : "skip")); c.next(); }
 
   // ---- drawing ----
-  const report = () => { m.flagged = m.card && "text" in m.card ? m.card.text : m.card?.t === "stop" ? m.card.said ?? "stop" : L("penilaian", "marking"); store(); draw(); snack(L("Dicatat", "Noted")); };
-  const flag = () => html`<md-icon-button class="flag" ?disabled=${!!m.flagged} aria-label=${L("Tanggapan ini keliru", "This feedback is wrong")} title=${L("Tanggapan ini keliru", "This feedback is wrong")} @click=${report}>${icon("flag")}</md-icon-button>`;
+  const report = () => { m.flagged = m.card && "text" in m.card ? m.card.text : m.card?.t === "stop" ? m.card.said ?? "stop" : L("penilaian", "marking"); store(); draw(); snack(L("Laporan tersimpan", "Report saved")); };
+  const flag = () => html`<md-icon-button class="flag" ?disabled=${!!m.flagged} aria-label=${L("Laporkan penilaian yang salah", "Report wrong feedback")} title=${L("Laporkan penilaian yang salah", "Report wrong feedback")} @click=${report}>${icon("flag")}</md-icon-button>`;
   const stopCard = (skill: string, step: number, said?: string) => html`<div class="card stop">${said ? html`<div class="row"><p class="body-l">${text(said)}</p>${flag()}</div>` : nothing}
-    <p class="title-m">${L("Berhenti sebentar: ", "Quick stop: ")}${lower(nameOf(c.g, skill))}</p>
-    <div class="links"><md-filled-tonal-button @click=${() => void detour(skill, step)}>${L("Sekarang, 3 menit", "Now, 3 minutes")}</md-filled-tonal-button><md-text-button @click=${() => showStep(step)}>${L("Tunjukkan langkah ini", "Show this step")}</md-text-button></div></div>`;
+    <p class="title-m">${L(`Latihan ${lower(nameOf(c.g, skill))} dulu?`, `Practise ${lower(nameOf(c.g, skill))} first?`)}</p>
+    <div class="links"><md-filled-tonal-button @click=${() => void detour(skill, step)}>${L("Latihan 3 menit", "Practise for 3 minutes")}</md-filled-tonal-button><md-text-button @click=${() => showStep(step)}>${L("Tunjukkan langkah ini", "Show this step")}</md-text-button></div></div>`;
   function card(x: Card | undefined): unknown {
     if (!x) return nothing;
     switch (x.t) {
-      case "back": return html`<p class="card back body-l">${icon("check")}<span>${L("Itu langkah yang tadi kurang: ", "That was the step you were missing: ")}${lower(nameOf(c.g, x.skill))}</span></p>`;
+      case "back": return html`<p class="card back body-l">${icon("check")}<span>${L(`Kamu sudah melatih ${lower(nameOf(c.g, x.skill))}. Lanjutkan soalnya.`, `You have practised ${lower(nameOf(c.g, x.skill))}. Now finish the problem.`)}</span></p>`;
       case "say": return html`<div class="card row"><p class="body-l">${text(x.text)}</p>${flag()}</div>`;
       case "ok": return html`<div class="card row good">${icon("check")}<div>${mline(st![x.step].x)}<p class="body-l">${L("Berikutnya: ", "Next: ")}${lower(st![x.step + 1].d)}</p></div></div>`;
-      case "ask": return html`<div class="card ask"><div class="row"><p class="body-l">${L("Belum tepat. Satu baris ini dulu: ", "Not yet right. This line first: ")}${st![x.step].q ? text(st![x.step].q!) : lower(st![x.step].d)}</p><md-icon-button aria-label=${L("Lewati", "Skip")} title=${L("Lewati", "Skip")} @click=${() => backToWork()}>${icon("close")}</md-icon-button></div>${key}</div>`;
+      case "ask": return html`<div class="card ask"><div class="row"><p class="body-l">${L("Belum tepat. Coba baris ini dulu: ", "Not quite. Try this line first: ")}${st![x.step].q ? text(st![x.step].q!) : lower(st![x.step].d)}</p><md-icon-button aria-label=${L("Lewati", "Skip")} title=${L("Lewati", "Skip")} @click=${() => backToWork()}>${icon("close")}</md-icon-button></div>${key}</div>`;
       case "stop": return stopCard(x.skill, x.step, x.said);
-      case "alike": return html`<div class="card hint"><p class="label-l">${L("Soal serupa dan jawabannya", "A similar question and its answer")}</p><p class="body-l">${text(alike!.p)}</p>${mline(solution(alike!)!.at(-1)!.x)}<div class="links"><md-text-button @click=${openExample}>${L("Lihat langkahnya", "See the steps")}</md-text-button></div></div>`;
+      case "alike": return html`<div class="card hint"><p class="label-l">${L("Soal serupa", "Similar problem")}</p><p class="body-l">${text(alike!.p)}</p>${mline(solution(alike!)!.at(-1)!.x)}<div class="links"><md-text-button @click=${openExample}>${L("Lihat langkahnya", "See the steps")}</md-text-button></div></div>`;
       case "hint": return hintCard(x.level as Level, x.step, !!x.other);
     }
   }
@@ -246,7 +246,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     return html`<div class="card hint">
       <div class="row head"><p class="label-l">${LEVEL[lv]()}</p>${i > 0 ? html`<md-icon-button aria-label=${L("Petunjuk sebelumnya", "Previous hint")} title=${L("Petunjuk sebelumnya", "Previous hint")} @click=${() => turn(all[i - 1])}>${icon("left")}</md-icon-button>` : nothing}
         ${i < all.length - 1 ? html`<md-icon-button aria-label=${L("Petunjuk berikutnya", "Next hint")} title=${L("Petunjuk berikutnya", "Next hint")} @click=${() => turn(all[i + 1])}>${icon("right")}</md-icon-button>` : nothing}</div>
-      ${other ? html`<p class="body-m muted">${L("Petunjuk ini memakai cara lain dari caramu.", "This hint follows a different method from yours.")}</p>` : nothing}
+      ${other ? html`<p class="body-m muted">${L("Petunjuk ini memakai cara yang berbeda dari caramu.", "This hint uses a different method from yours.")}</p>` : nothing}
       ${lv === 1 ? html`<p class="body-l">${n && !other ? (n === 1 ? L("Baris 1 benar. ", "Line 1 is right. ") : L(`Baris 1 sampai ${n} benar. `, `Lines 1 to ${n} are right. `)) : nothing}${step || n ? L("Berikutnya: ", "Next: ") : L("Mulai dari: ", "Start with: ")}${text(lower(s!.d))}</p>`
         : lv === 2 ? html`<p class="body-l">${text(s!.q!)}</p>`
         : lv === 3 ? (r?.rule ? html`<div class="rule">${mline(r.rule)}</div><div class="links"><md-text-button @click=${() => void lesson(sk)}>${L("Buka penjelasan", "Open the explanation")}</md-text-button></div>` : html`<p class="body-l">${text(r?.idea ?? s?.w ?? "")}</p>`)
@@ -256,7 +256,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   /** One short sentence about this answer; nothing when there is nothing to add. */
   function verdict(): string {
     const h = d.help as Help;
-    if (!independent(h)) return L("Benar, dengan bantuan. Berikutnya coba sendiri.", "Right, with help. Try the next one on your own.");
+    if (!independent(h)) return L("Benar. Soal berikutnya coba tanpa bantuan.", "Right. Try the next one without help.");
     if (d.first === "wrong") return L("Benar setelah diperbaiki.", "Right after a correction.");
     return L("Benar.", "Right.");
   }
@@ -265,7 +265,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (phase === "right") return top
       ? html`<div class="won" role="status">${ring(top.wins, top.need, top.before, true)}<div><p class="title-l">${nameOf(c.g, top.skill)}</p><p class="body-l">${L("Sekarang kamu bisa", "You can do this now")}</p></div></div>`
       : html`<div class="row" role="status">${one ? ring(one.wins, one.need, one.before) : html`<span class="yes">${icon("check")}</span>`}<p class="body-l">${verdict()}${v.msg ? html` ${text(v.msg)}` : nothing}</p></div>`;
-    if (phase === "wrong") return html`<div class="row" role="status"><p class="body-l">${m.card?.t === "say" ? text(m.card.text) : html`${L("Belum tepat.", "Not yet right.")}${!typed && v.msg ? html` ${text(v.msg)}` : nothing}`}</p>${flag()}</div>`;
+    if (phase === "wrong") return html`<div class="row" role="status"><p class="body-l">${m.card?.t === "say" ? text(m.card.text) : html`${L("Belum tepat.", "Not quite.")}${!typed && v.msg ? html` ${text(v.msg)}` : nothing}`}</p>${flag()}</div>`;
     return !sol && v.msg ? html`<p class="body-l">${text(v.msg)}</p>` : nothing;
   }
   function draw() {

@@ -12,22 +12,22 @@ import { L } from "./i18n.ts";
 import { startLearning } from "./learning.ts";
 import { noLoad, trail } from "./parts.ts";
 import { shell, type Frame } from "./shell.ts";
-import { start, user } from "./store.ts";
+import { needsTest, start, user } from "./store.ts";
 import { applyTheme } from "./theme.ts";
 
 applyTheme();
 type Screen = (root: HTMLElement, arg: string) => Promise<void | (() => void)> | void | (() => void);
-/** open: works without a name. */
-const screens: Record<string, { load: () => Promise<{ show: Screen }>; name?: string; frame?: Frame; open?: 1 }> = {
+/** open: works without a name. free: also before the first test. */
+const screens: Record<string, { load: () => Promise<{ show: Screen }>; name?: string; frame?: Frame; open?: 1; free?: 1 }> = {
   "": { load: () => import("./home.ts") },
-  cek: { load: () => import("./probe.ts"), name: L("Tes awal", "First test"), frame: "none" },
+  cek: { load: () => import("./probe.ts"), name: L("Tes awal", "First test"), frame: "none", free: 1 },
   topik: { load: () => import("./topics.ts"), name: L("Topik", "Topics") },
   materi: { load: () => import("./skill.ts"), name: L("Materi", "Skill"), frame: "wide" },
   latihan: { load: () => import("./player.ts"), name: L("Latihan", "Practice"), frame: "none" },
   soal: { load: () => import("./player.ts"), name: L("Soal", "Problem"), frame: "none", open: 1 },
   kuis: { load: () => import("./papers.ts"), name: L("Kuis", "Quizzes") },
   kemajuan: { load: () => import("./progress.ts"), name: L("Kemajuan", "Progress") },
-  setelan: { load: () => import("./settings.ts"), name: L("Setelan", "Settings") },
+  setelan: { load: () => import("./settings.ts"), name: L("Setelan", "Settings"), free: 1 },
   kelas: { load: () => import("./classes.ts"), name: L("Kelas", "Class"), frame: "none", open: 1 },
   cetak: { load: () => import("./sheet.ts"), name: L("Cetak", "Print"), frame: "none", open: 1 },
   hasil: { load: () => import("./results.ts"), name: L("Hasil tes awal", "First test result") },
@@ -40,18 +40,18 @@ addEventListener("frame", (e) => shell(app, here().name, (e as CustomEvent<Frame
 const here = () => { const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("/"); return { name: name in screens ? name : "", arg: decodeURIComponent(rest.join("/")) }; };
 
 async function route() {
-  const mine = ++turn, { name, arg } = here(), s = screens[name], signedOut = !user() && !s.open;
+  const mine = ++turn, { name, arg } = here(), s = screens[name], toHome = !s.open && (!user() || (!s.free && needsTest())); // signing in, then the first test, come before the other screens
   const root = document.createElement("main");
   root.style.display = "contents";
   try {
-    const { show } = await (signedOut ? screens[""] : s).load();
+    const { show } = await (toHome ? screens[""] : s).load();
     if (mine !== turn) return;
     leave?.(); leave = undefined;
-    shell(app, name, signedOut ? "none" : s.frame ?? "all");
+    shell(app, name, toHome ? "none" : s.frame ?? "all");
     document.title = s.name ? `${s.name} · Kalkulus` : "Kalkulus";
     app.replaceChildren(root); // while it is empty, base styles show that something is loading
     scrollTo(0, 0);
-    const end = await show(root, signedOut ? "" : arg);
+    const end = await show(root, toHome ? "" : arg);
     if (mine === turn) { leave = end; if (history.state?.y) scrollTo(0, history.state.y); } else end?.();
   } catch (e) {
     if (mine !== turn) return;

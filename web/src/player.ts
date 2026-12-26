@@ -27,7 +27,7 @@ export async function show(root: HTMLElement, arg: string) {
   /** A shared problem has a small session of its own, so that opening a link never touches the day's practice. */
   const keep = (x: Session) => { s = x; if (shared) { try { localStorage.setItem(SHARED, JSON.stringify(x)); } catch { /* full or private: goes on in memory */ } } else log.setSession(x); };
   const trouble = (retry: () => void) => { clearTimeout(wait); view?.destroy(); view = undefined; const p = document.createElement("div"); p.className = "pv"; el.replaceChildren(p);
-    render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => go("#/")}>${icon("close")}</md-icon-button></header><div class="pv-body empty"><p class="title-l">${L("Soal belum bisa dimuat. Periksa koneksimu.", "The problem couldn't be loaded. Check your connection.")}</p></div>${dock({ label: L("Coba lagi", "Try again"), run: retry })}`, p); };
+    render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => go("#/")}>${icon("close")}</md-icon-button></header><div class="pv-body empty"><p class="title-l">${L("Soal gagal dimuat. Periksa koneksimu.", "The problem didn't load. Check your connection.")}</p></div>${dock({ label: L("Coba lagi", "Try again"), run: retry })}`, p); };
   /** The planner only names the paper; its problems are laid out here. */
   const paper = async () => {
     const p = s.goal.t === "mock" && !s.mock ? g.quizzes.find((y) => y.id === (s.goal as { id: string }).id) : undefined;
@@ -105,14 +105,14 @@ export async function show(root: HTMLElement, arg: string) {
     const day = await today(g).catch(() => null), next: Task | undefined = s.goal.t === "test" || s.goal.t === "today" || s.goal.t === "task" ? day?.tasks.find((t) => !t.done) : undefined;
     const on = () => void begin({ t: "today" });
     const row = (k: string) => { const x = m.mastery(k), full = can.includes(k); return html`<li>${ring(full ? x.need : Math.min(x.wins, x.need - 1), x.need)}<span class="body-l">${nameOf(g, k)}</span>${full ? nothing : html`<span class="body-m muted">${L(`${x.wins} dari ${x.need}`, `${x.wins} of ${x.need}`)}</span>`}</li>`; };
-    const kinds: Record<Task["kind"], string> = { lesson: L("Materi baru", "New"), repair: L("Dasar", "Foundation"), review: L("Ulangan", "Review"), mix: L("Campuran", "Mixed"), fix: L("Perbaikan kuis", "Quiz correction") };
+    const kinds: Partial<Record<Task["kind"], string>> = { mix: L("Soal campuran", "Mixed problems"), fix: L("Perbaiki soal kuis", "Fix quiz problems") };
     render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => go("#/")}>${icon("close")}</md-icon-button></header>
       <div class="pv-body end">
         ${can.length ? html`<section><h1 class="headline-m">${L("Sekarang kamu bisa", "You can now do")}</h1><ul class="skills">${can.map(row)}</ul></section>` : html`<h1 class="headline-m">${L("Selesai", "Done")}</h1>`}
-        ${rest.length ? html`<section><h2 class="title-s muted">${L("Masih berjalan", "In progress")}</h2><ul class="skills">${rest.map(row)}</ul></section>` : nothing}
-        ${next ? html`<section><h2 class="title-s muted">${L("Berikutnya", "Next")}</h2><button class="nextup" @click=${on}><md-ripple></md-ripple><span class="label-l">${kinds[next.kind]}</span><span class="title-m">${next.skills.slice(0, 3).map((k) => nameOf(g, k)).join(", ") || (next.topic && g.topic.get(next.topic) ? title(g.topic.get(next.topic)!) : "")}</span><span class="body-m">${next.minutes} ${L("menit", "min")}</span></button></section>` : nothing}
+        ${rest.length ? html`<section><h2 class="title-s muted">${L("Masih dipelajari", "Still learning")}</h2><ul class="skills">${rest.map(row)}</ul></section>` : nothing}
+        ${next ? html`<section><h2 class="title-s muted">${L("Berikutnya", "Next")}</h2><button class="nextup" @click=${on}><md-ripple></md-ripple><span class="title-m">${kinds[next.kind] || next.skills.slice(0, 3).map((k) => nameOf(g, k)).join(", ") || (next.topic && g.topic.get(next.topic) ? title(g.topic.get(next.topic)!) : "")}</span><span class="body-m">${next.minutes} ${L("menit", "min")}</span></button></section>` : nothing}
       </div>
-      ${next ? dock({ label: L("Lanjut", "Continue"), run: on }, { label: L("Cukup untuk sekarang", "That's enough for now"), run: () => go("#/") }) : dock({ label: L("Selesai", "Done"), run: () => go("#/") })}`, page);
+      ${next ? dock({ label: L("Lanjut", "Continue"), run: on }, { label: L("Nanti saja", "Later"), run: () => go("#/") }) : dock({ label: L("Selesai", "Done"), run: () => go("#/") })}`, page);
     focusMain(page);
     const off = onEnter(() => (next ? on() : go("#/")));
     return { destroy: off };

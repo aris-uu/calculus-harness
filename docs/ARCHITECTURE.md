@@ -7,7 +7,7 @@ Static, phone-first web app (Vite, TypeScript, Lit templates without components,
 One line: **open it, see today's plan, press one button, learn one thing properly, stop.**
 
 ### First visit
-1. Name or sign-in (exists), then one question, "Mau mulai dari mana?": **Tes awal** (recommended; the adaptive probe, 12 to 20 questions, resumable) · **Ada kuis** (choose paper or topics and date) · **Perbaiki kuis terakhir** · **Langsung latihan** (choose a topic). Any choice leads to a question within two taps. The probe can be taken later from the dashboard; without it the model starts from its priors and learns from practice.
+1. Name or sign-in, then the **first test**, which everyone does (decided 2026-12-27). Before it starts, one screen says how long it takes and how many questions to expect (`src/length.ts`, from the engine's limits) and that it can be stopped and continued. Until it is done, every screen leads there, except settings and those that work without a name (shared problems, class, print). Someone who already practised without it is not locked out. Interface copy (decided 2026-12-27): no subtitles unless a screen is unclear without one; put a status at the end of the row; plain words a student would use, the same word for the same thing ("sudah bisa", "belum bisa", "perlu diulang", "yang salah").
 2. After the probe: the result as *where you start* (a few skills, by name), then straight into today's plan.
 
 ### Dashboard (Beranda)
@@ -108,7 +108,7 @@ Pure modules (`lines`, `math`, `learn/*` except `log`, `plot` maths, `kinds` che
 - **Can do** (`can`): 3 independent successes on different versions, at least one with `labelled: false` or in a mixed set when possible. A recognised mistake in an exam problem is evidence against the skill it reveals; other misses there only against the failed steps' skills.
 - **Held**: passed again after a delay chosen by FSRS-7. **Refresh**: due. FSRS memory is kept per skill; a success on a skill also counts, with a weight, for the skills it exercises (its solution steps), so that one good problem can clear several reviews.
 - One miss is a slip. A gap needs the same mistake in two different problems, or a miss on the skill by itself.
-- The probe gives the starting belief for foundation skills; practice overrides it.
+- The probe gives the starting belief for every skill it covers, calculus included; practice overrides it.
 
 ## Working on it
 

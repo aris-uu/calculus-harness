@@ -29,8 +29,8 @@ export default {
     await p.begin({ t: "skill", id: SKILL }); await until(p, "problem");
     const v = await p.item(), before = await p.session();
     await p.type([v.st?.[0].a ?? v.a[0]]); await p.enter(); await p.shot("first-line");
-    await p.click("Aku bingung"); await p.click("Hitungannya macet"); await p.shot("offer");
-    if (await p.page.locator(".card.stop").count()) await p.click("Sekarang");
+    await p.click("Aku bingung"); await p.click("Macet di hitungannya"); await p.shot("offer");
+    if (await p.page.locator(".card.stop").count()) await p.click("Latihan 3 menit");
     else await p.page.evaluate(() => 0);
     await p.wait(600); await p.shot("detour"); await p.page.reload(); await p.wait(1500); await p.shot("detour-reloaded");
     for (let i = 0; i < 8 && (await p.session()).open.length; i++) { await p.solve(); await p.shot(`detour-${i}`); }

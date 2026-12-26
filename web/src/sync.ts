@@ -31,7 +31,7 @@ async function send() {
 }
 addEventListener("online", () => void send());
 
-import { account, user } from "./store.ts";
+import { account, forget, user } from "./store.ts";
 import { drain } from "../server/queue.ts";
 import { L } from "./i18n.ts";
 import * as log from "./learn/log.ts";
@@ -167,20 +167,17 @@ export async function wipe(): Promise<boolean> {
     if (id !== account()?.id || name !== user()) return false;
     if (id) {
       const r = await fetch("./api/wipe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ user: id }) });
-      if (r.status === 409) alert(L("Hapus dulu kelas yang masih punya anggota.", "Delete classes that still have members first."));
+      if (r.status === 409) alert(L("Kelasmu masih punya anggota. Hapus kelasnya dulu.", "Your class still has members. Delete the class first."));
       if (r.status !== 204 || id !== account()?.id) return false;
     }
     clearTimeout(retry);
     for (const [k,x] of waiting) if (id ? x.user === id : !x.user && name === x.name) waiting.delete(k);
     if (!await log.clearLocal()) return false;
-    const key = "calc-trainer.probe.v1" + (id ? "@" + id : ":" + name.toLocaleLowerCase("id"));
+    const key = id ? "calc-trainer.probe.v1@" + id : forget();
     localStorage.removeItem(key);
     if (id) {
       localStorage.removeItem(key + ".cleared");
       localStorage.removeItem("calc-trainer.account.v1");
-    } else {
-      const k = "calc-trainer.users.v1", u = JSON.parse(localStorage.getItem(k) ?? "null");
-      if (u) localStorage.setItem(k, JSON.stringify({ on: false, names: u.names.filter((n: string) => n !== name) }));
     }
     current = "";
     return true;

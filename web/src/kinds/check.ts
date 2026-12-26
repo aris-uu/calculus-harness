@@ -63,7 +63,7 @@ const checks: { [K in Exclude<QKind, "input">]: (v: any, x: any) => KindVerdict 
   numline(v: LineVariant, x: Interval[]) {
     const a = joined(x), b = joined(v.ok as Interval[]);
     if (a.length !== b.length || a.some((p, i) => p[0] !== b[i][0] || p[1] !== b[i][1])) return wrong();
-    return a.every((p, i) => p[2] === b[i][2] && p[3] === b[i][3]) ? right : wrong("", L("Batasnya sudah benar. Apakah ujungnya ikut?", "The ends are in the right places. Are they included?"));
+    return a.every((p, i) => p[2] === b[i][2] && p[3] === b[i][3]) ? right : wrong("", L("Letak ujungnya sudah benar. Apakah ujungnya termasuk?", "The ends are in the right places. Are they included?"));
   },
   graph({ task: t }: GraphVariant, x: any) {
     switch (t.t) {

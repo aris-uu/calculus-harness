@@ -110,10 +110,10 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     const l = label(lines[i].l), m = marks.get(i), success = m?.kind === "ok" || m?.kind === "done";
     item.classList.toggle("ws-active",i === at);
     const choose = () => { panel = panel === "labels" && i === at ? "" : "labels"; focus(i); };
-    const name = L("Pilih ruas kiri","Choose left side");
+    const name = L("Pilih ruas kiri", "Choose the left side");
     render(labels.length ? html`<button type="button" title=${name} aria-label=${name+" "+l} aria-expanded=${panel==="labels" && at===i}
-      @click=${choose}>${l ? tex(l+"=") : L("Bebas","Free")}${icon(arrow)}</button>` : nothing,slot("ws-label"));
-    render(html`<span class=${success ? "ws-ok" : ""} role="img" aria-label=${success ? L("Sesuai","Correct") : L("Belum dikonfirmasi","Unconfirmed")}>${icon(success ? tick : neutral)}</span>`,slot("ws-mark"));
+      @click=${choose}>${l ? tex(l+"=") : L("Kosong", "None")}${icon(arrow)}</button>` : nothing,slot("ws-label"));
+    render(html`<span class=${success ? "ws-ok" : ""} role="img" aria-label=${success ? L("Benar", "Right") : L("Belum diperiksa", "Not checked")}>${icon(success ? tick : neutral)}</span>`,slot("ws-mark"));
     const message = m?.kind === "side" || m?.kind === "ask" ? m.text : m?.kind === "wrong" ? L("Cek lagi baris ini","Check this line") /* what is wrong stands in the card below */
       : m?.kind === "nudge" ? NUDGE[m.code] : m?.kind === "unsure" ? NUDGE.unsure : "";
     const select = (x: string) => {
@@ -130,7 +130,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     };
     render(html`${message ? html`<div class="ws-message">${text(message)}</div>` : nothing}
       ${m?.kind === "ask" ? html`<div class="ws-chips">${m.options.map(([t,x]) => html`<button type="button" @click=${()=>select(x)}>${tex(t)}</button>`)}</div>` : nothing}
-      ${chips.length ? html`<div class="ws-chips">${chips.map(s => html`<button type="button" @click=${()=>pick(s)}>${s ? tex(s+(panel==="labels"?"=":"")) : L("Bebas","Free")}</button>`)}</div>` : nothing}`,slot("ws-feedback"));
+      ${chips.length ? html`<div class="ws-chips">${chips.map(s => html`<button type="button" @click=${()=>pick(s)}>${s ? tex(s+(panel==="labels"?"=":"")) : L("Kosong", "None")}</button>`)}</div>` : nothing}`,slot("ws-feedback"));
   }
   function paint() {
     lines.forEach((_,i) => paintLine(i));
@@ -139,7 +139,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     render(html`${tool(undo,L("Urungkan","Undo"),()=>history(false),!past.length)}
       ${tool(redo,L("Ulangi","Redo"),()=>history(true),!future.length)}
       ${tool(copy,lines[at].x ? L("Salin baris ini","Copy this line") : L("Salin baris di atas","Copy line above"),duplicate,at === 0 && !lines[0].x)}
-      ${tool(reuse,L("Pakai lagi","Reuse"),()=>{ panel = panel === "reuse" ? "" : "reuse"; focus(); },!pieces(v,lines.slice(0,at)).length)}
+      ${tool(reuse,L("Pakai bagian sebelumnya", "Reuse an earlier part"),()=>{ panel = panel === "reuse" ? "" : "reuse"; focus(); },!pieces(v,lines.slice(0,at)).length)}
       ${tool(remove,L("Hapus baris","Delete line"),erase,lines.length === 1 && !lines[0].x)}`,toolbar);
   }
 

@@ -82,6 +82,8 @@ html:has(.play) .mi-board { padding-top: 6px; }
 /* lessons */
 .teach { display: grid; gap: 20px; padding: 16px 0; }
 .idea { font-size: 20px; line-height: 30px; letter-spacing: 0; text-wrap: pretty; }
+/* on the card's own colour a tonal button would vanish */
+.card md-filled-tonal-button { --md-filled-tonal-button-container-color: var(--md-sys-color-secondary); --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-focus-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-state-layer-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-state-layer-color: var(--md-sys-color-on-secondary); }
 .rule { display: grid; justify-items: center; padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-size: 20px; }
 .trap { display: flex; gap: 12px; align-items: flex-start; }
 .trap md-icon { color: var(--md-sys-color-tertiary); flex: none; }
@@ -123,9 +125,9 @@ html:has(.play) .mi-board { padding-top: 6px; }
   .pv-body { padding-inline: 24px; } .prompt.pinned { padding-inline: 24px; } .pv-dock { padding-inline: 24px; } .pv-tools { padding-inline: 12px; }
 }
 /* a detour lies over the problem it came from */
-.strip { position: relative; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 0; background: none; color: var(--md-sys-color-on-surface-variant); font: 400 15px/24px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; overflow: hidden; animation: pv-fade .4s; }
-.strip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.strip md-icon { flex: none; }
+.strips .strip { position: relative; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 0; background: none; color: var(--md-sys-color-on-surface-variant); font: 400 15px/24px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; overflow: hidden; animation: pv-fade .4s; }
+.strips .strip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.strips .strip md-icon { flex: none; }
 .under { display: block; height: 10px; border-bottom: 2px solid var(--md-sys-color-outline-variant); }
 
 .pv-choose { width: 100%; max-width: 600px; margin: auto auto 0; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); animation: pv-up .35s var(--ease-in); }

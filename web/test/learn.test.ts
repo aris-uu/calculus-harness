@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { prepare, type Graph } from "../src/data.ts";
 import * as log from "../src/learn/log.ts";
 import { learner } from "../src/learn/model.ts";
-import { advance, back, detour, startSession, today } from "../src/learn/plan.ts";
+import { advance, back, detour, mocks, startSession, today } from "../src/learn/plan.ts";
+import { readDraft } from "../results-format.ts";
 import type { Activity, Attempt, Session } from "../src/learn/types.ts";
 
 const steps = (k: string) => [{ d: "one", x: "1", a: "1", k: "a" }, { d: "two", x: "2", a: "2", ...(k === "a" ? {} : { k: "b" }) }, { d: "three", x: "3", a: "3" }];
@@ -241,4 +242,21 @@ test("paper, topic and mock", async () => {
   assert.equal((await startSession(g, { t: "test", id: "t" })).queue?.length, 2);
   assert.equal((await startSession(g, { t: "mock", id: "k1" })).now, null);
   await assert.rejects(startSession(g, { t: "skill", id: "nothing" }));
+});
+
+test("an unfinished mock is put on hold and picked up where it was", async () => {
+  const g = await student(), draft = (x: string) => ({ lines: [{ l: "", x }], help: 0, tries: 0, steps: 0, at: 1, ms: 5 });
+  const mock: Session = { ...(await startSession(g, { t: "mock", id: "k1" })), ms: 90, mock: { items: [{ q: "x_1.0", v: 0, skills: ["c", "d"], pts: 10 }], drafts: [draft("7")] } } as Session;
+  log.setSession(mock);
+  const lesson = await startSession(g, { t: "topic", id: "t" });
+  log.setSession(await advance(g, lesson));
+  assert.equal(mocks().length, 1);
+  readDraft({ user: "u", at: Date.now(), session: log.session() }); // the server takes it
+  assert.throws(() => readDraft({ user: "u", at: Date.now(), session: { ...lesson, paused: [{ ...lesson, paused: undefined }] } }));
+  const again = await startSession(g, { t: "mock", id: "k1" });
+  assert.equal(again.id, mock.id); assert.equal(again.ms, 90); assert.equal(again.mock!.drafts[0]!.lines[0].x, "7"); assert.equal(again.paused, undefined);
+  log.setSession({ ...again, ended: true });
+  assert.equal(mocks().length, 0); // handed in: nothing left to resume
+  log.setSession({ ...mock, mock: { ...mock.mock!, drafts: [null] } });
+  assert.equal(mocks().length, 0); // nothing written: nothing to keep
 });

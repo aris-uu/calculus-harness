@@ -21,14 +21,10 @@
 .off { display: inline-flex; align-items: center; gap: 6px; color: var(--md-sys-color-on-surface-variant); }
 .off md-icon { --md-icon-size: 20px; }
 
-/* the first question */
-.first { gap: 24px; }
+/* the first test */
+.first { gap: 24px; padding-top: 24px; }
+.first header { display: grid; gap: 12px; }
 .first h1 { font-size: 34px; line-height: 40px; }
-.ways-in { display: grid; gap: 12px; }
-.probe-in { position: relative; display: grid; gap: 4px; min-height: 196px; align-content: end; padding: 20px; border-radius: 32px; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); text-decoration: none; outline: none; --md-ripple-hover-color: var(--md-sys-color-on-primary); --md-ripple-pressed-color: var(--md-sys-color-on-primary); }
-.probe-in .wide { font-size: 32px; line-height: 38px; padding-right: 64px; }
-.probe-in .tag { position: absolute; top: 20px; left: 20px; padding: 6px 12px; border-radius: 8px; background: color-mix(in srgb, currentColor 16%, transparent); }
-.probe-in .go { position: absolute; right: 20px; bottom: 20px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--md-sys-color-on-primary); color: var(--md-sys-color-primary); }
 .first .row { min-height: 68px; }
 
 /* dashboard */

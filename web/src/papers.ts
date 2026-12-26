@@ -12,6 +12,7 @@ import { loadGraph, loadQuestions, type Graph, type Paper, type Variant } from "
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Attempt, Learner, Profile } from "./learn/types.ts";
+import { mocks, written } from "./learn/plan.ts";
 import { able, course, date, DAY, iso, learn, paperSkills, replan, target } from "./learning.ts";
 import { day, go, left, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { svg, text } from "./tex.ts";
@@ -42,14 +43,14 @@ function list(root: HTMLElement, g: Graph, learner: Learner) {
   const own = target(g);
   const item = (href: string, name: string, sub: string, ids: string[], here: boolean) => {
     const n = ready(learner, ids);
-    return row({ href, cls: here ? "here" : "", head: name, sub: html`${sub ? html`<span>${sub}</span>` : nothing}${strip(learner, ids, 18)}`, end: n ? html`<span aria-label=${L("Siap", "Ready for") + " " + ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : undefined });
+    return row({ href, cls: here ? "here" : "", head: name, sub: html`${sub ? html`<span>${sub}</span>` : nothing}${strip(learner, ids, 18)}`, end: n ? html`<span aria-label=${L("Sudah bisa", "Can do") + " " + ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : undefined });
   };
   const GROUPS: [Paper["kind"], string][] = [["kuis", L("Kuis", "Quizzes")], ["uts", "UTS"], ["uas", "UAS"]];
   render(html`<div class="papers"><div class="bar w1"><h1 class="wide">${L("Kuis", "Quizzes")}</h1></div><div class="pg">
-    ${own ? html`<ul class="group">${item(own.href, own.title, own.date ? left(own.date) : about(own.paper!), paperSkills(g, own.paper ?? own), true)}</ul>` : nothing}
-    ${GROUPS.map(([k, name]) => { const ps = g.quizzes.filter((q) => q.kind === k && q !== own?.paper); return ps.length ? html`<section><h2 class="sec">${name}</h2><ul class="group">${ps.map((p) => item(`#/kuis/${p.id}`, title(p), about(p), paperSkills(g, p), false))}</ul></section>` : nothing; })}
+    ${own ? html`<ul class="group">${item(own.href, own.title, own.date ? left(own.date) : "", paperSkills(g, own.paper ?? own), true)}</ul>` : nothing}
+    ${GROUPS.map(([k, name]) => { const ps = g.quizzes.filter((q) => q.kind === k && q !== own?.paper); return ps.length ? html`<section><h2 class="sec">${name}</h2><ul class="group">${ps.map((p) => item(`#/kuis/${p.id}`, title(p), "", paperSkills(g, p), false))}</ul></section>` : nothing; })}
     <div class="new">${own ? html`<md-filled-tonal-button class="mid" href="#/kuis/atur/lain">${icon("add", "icon")}${L("Kuis lain", "Another quiz")}</md-filled-tonal-button>`
-      : html`<md-filled-button class="mid" href="#/kuis/atur">${icon("event", "icon")}${L("Pasang target", "Set a target")}</md-filled-button>`}</div>
+      : html`<md-filled-button class="mid" href="#/kuis/atur">${icon("event", "icon")}${L("Pilih kuis", "Choose a quiz")}</md-filled-button>`}</div>
   </div></div>`, root);
 }
 
@@ -57,22 +58,23 @@ function list(root: HTMLElement, g: Graph, learner: Learner) {
 
 function paper(root: HTMLElement, g: Graph, learner: Learner, p: Paper) {
   const own = target(g), mine = p.id === "lain" || (!!own?.paper && own.paper.id === p.id), ids = paperSkills(g, p), n = ready(learner, ids), mock = last(g, p), study = p.id === "lain" ? { t: "today" } as const : { t: "paper", id: p.id } as const;
+  const held = mocks().find((m) => m.goal.t === "mock" && m.goal.id === p.id);
   const yes = ids.filter((s) => able(learner.state(s))), no = ids.filter((s) => !able(learner.state(s)));
   render(html`<div class="papers">${top({ cls: "w2", back: "#/kuis" })}<div class="pg w2">
     <div class="col">
-      <header class="aim-at"><h1 class="wide">${title(p)}</h1>${about(p) ? html`<p class="title-m muted">${about(p)}</p>` : nothing}
+      <header class="aim-at"><h1 class="wide">${title(p)}</h1>
         ${mine ? html`<a class="when label-l" href="#/kuis/atur"><md-ripple></md-ripple><md-focus-ring></md-focus-ring>${icon("event")}${own!.date ? `${day(date(own!.date), { weekday: "long", day: "numeric", month: "short" })} · ${left(own!.date).toLowerCase()}` : L("Pilih tanggal", "Pick a date")}${icon("edit")}</a>`
-        : html`<a class="when label-l" href="#/kuis/atur/${p.id}"><md-ripple></md-ripple><md-focus-ring></md-focus-ring>${icon("flag")}${L("Jadikan target", "Make it my target")}</a>`}</header>
-      <section class="ready">${strip(learner, ids, 18)}<p class="title-m">${n ? `${L("Siap", "Ready for")} ${ofTotal(n, ids.length)}` : L(`${ids.length} materi`, `${ids.length} skills`)}</p></section>
+        : html`<a class="when label-l" href="#/kuis/atur/${p.id}"><md-ripple></md-ripple><md-focus-ring></md-focus-ring>${icon("flag")}${L("Aku ikut kuis ini", "I'm taking this one")}</a>`}</header>
+      <section class="ready">${strip(learner, ids, 18)}<p class="title-m">${n ? `${L("Sudah bisa", "Can do")} ${ofTotal(n, ids.length)}` : L(`${ids.length} materi`, `${ids.length} skills`)}</p></section>
       <md-filled-button class="big full" @click=${() => go(study)}>${icon("play", "icon")}${p.kind === "kuis" ? L("Belajar untuk kuis ini", "Study for this quiz") : L("Belajar untuk ujian ini", "Study for this exam")}</md-filled-button>
-      <section><h2 class="sec">${L("Waktunya mepet", "Short on time")}</h2><div class="split" role="group">${[20, 40, 90].map((m) => html`<button @click=${() => go({ t: "cram", id: p.id === "lain" ? p.topics.join(",") : p.id, minutes: m })}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring><b class="wide">${m}</b><span class="label-l">${L("menit", "minutes")}</span></button>`)}</div></section>
+      <section><h2 class="sec">${L("Punya waktu berapa?", "How much time do you have?")}</h2><div class="split" role="group">${[20, 40, 90].map((m) => html`<button @click=${() => go({ t: "cram", id: p.id === "lain" ? p.topics.join(",") : p.id, minutes: m })}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring><b class="wide">${m}</b><span class="label-l">${L("menit", "minutes")}</span></button>`)}</div></section>
       ${p.items.length ? html`<ul class="group">
-        ${row({ click: () => go({ t: "mock", id: p.id }), start: icon("timer"), head: L("Simulasi", "Mock"), end: about(p) })}
-        ${row({ href: `#/kuis/${p.id}/perbaiki`, start: icon("fix"), head: L("Perbaiki yang meleset", "Fix what went wrong"), end: icon("right") })}
+        ${row({ click: () => go({ t: "mock", id: p.id }), start: icon("timer"), head: held ? L("Lanjutkan simulasi", "Continue the practice test") : L("Simulasi", "Practice test"), end: held ? `${written(held)}/${p.items.length}` : about(p) })}
+        ${row({ href: `#/kuis/${p.id}/perbaiki`, start: icon("fix"), head: L("Perbaiki yang salah", "Fix the wrong ones"), end: icon("right") })}
         ${mock ? row({ href: `#/kuis/${p.id}/hasil`, start: icon("history"), head: L(`Hasil simulasi ${day([...mock.values()].at(-1)!.t)}`, `Mock of ${day([...mock.values()].at(-1)!.t)}`), end: `${[...mock.values()].filter((a) => a.first === "right").length}/${p.items.length}` }) : nothing}</ul>` : nothing}
     </div><div class="col">
-      ${no.length ? html`<section><h2 class="sec">${L("Belum siap", "Not ready yet")}<span class="aside">${no.length}</span></h2><ul class="group">${no.slice(0, 12).map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
-      ${yes.length ? html`<section><h2 class="sec">${L("Siap", "Ready")}<span class="aside">${yes.length}</span></h2><ul class="group">${yes.slice(0, 12).map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
+      ${no.length ? html`<section><h2 class="sec">${L("Belum bisa", "Can't do yet")}<span class="aside">${no.length}</span></h2><ul class="group">${no.slice(0, 12).map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
+      ${yes.length ? html`<section><h2 class="sec">${L("Sudah bisa", "Can do")}<span class="aside">${yes.length}</span></h2><ul class="group">${yes.slice(0, 12).map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
     </div></div></div>`, root);
 }
 
@@ -84,13 +86,13 @@ async function outcome(root: HTMLElement, g: Graph, learner: Learner, p: Paper) 
   const yes = [...new Set(items.filter((i) => !lost.includes(i)).flatMap((i) => g.exam.get(i)!.uses))].filter((s) => g.byId.has(s) && able(learner.state(s)));
   const answers = html`<ol class="marked">${items.map((i) => { const a = mock.get(i)!, ok = a.first === "right"; return html`<li class=${ok ? "right" : "wrong"}>
     <span class="no" role="img" aria-label="${p.items.indexOf(i) + 1}, ${ok ? L("benar", "right") : L("belum tepat", "not right")}">${ok ? icon("check") : icon("close")}</span>
-    <div><p class="ask">${text(a.item.p)}</p>${a.item.f ? svg(a.item.f) : nothing}${ok ? nothing : html`<div class="mine scroll"><span class="label-l">${L("Jawabanmu", "Your answer")}</span>${given(a)}</div>`}<div class="key scroll"><span class="label-l">${L("Kunci", "Key")}</span>${key(a.item)}</div></div></li>`; })}</ol>`;
-  render(html`<div class="papers">${top({ cls: "w2", back: `#/kuis/${p.id}` })}<div class="pg w2"><div class="col">
-    <header><p class="title-m muted">${L("Simulasi", "Mock")} ${title(p)}</p><h1 class="wide">${L(`${items.length - lost.length} dari ${items.length} soal benar`, `${items.length - lost.length} of ${items.length} right`)}</h1></header>
-    ${lost.length ? html`<md-filled-button class="big full" @click=${() => go({ t: "fix", paper: p.id, lost })}>${icon("fix", "icon")}${L("Perbaiki yang meleset", "Fix what went wrong")}</md-filled-button>` : nothing}
+    <div><p class="ask">${text(a.item.p)}</p>${a.item.f ? svg(a.item.f) : nothing}${ok ? nothing : html`<div class="mine scroll"><span class="label-l">${L("Jawabanmu", "Your answer")}</span>${given(a)}</div>`}<div class="key scroll"><span class="label-l">${L("Kunci", "Solution")}</span>${key(a.item)}</div></div></li>`; })}</ol>`;
+  render(html`<div class="papers">${top({ cls: "w2", back: `#/kuis/${p.id}`, title: `${L("Simulasi", "Practice test")} ${title(p)}` })}<div class="pg w2"><div class="col">
+    <header><h1 class="wide">${L(`${items.length - lost.length} dari ${items.length} soal benar`, `${items.length - lost.length} of ${items.length} right`)}</h1></header>
+    ${lost.length ? html`<md-filled-button class="big full" @click=${() => go({ t: "fix", paper: p.id, lost })}>${icon("fix", "icon")}${L("Perbaiki yang salah", "Fix the wrong ones")}</md-filled-button>` : nothing}
     ${answers}</div><div class="col">
-    ${seen.length ? html`<section><h2 class="sec">${L("Belum siap", "Not ready yet")}</h2><ul class="group">${seen.map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
-    ${yes.length ? html`<section><h2 class="sec">${L("Siap", "Ready")}</h2><ul class="group">${yes.map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
+    ${seen.length ? html`<section><h2 class="sec">${L("Belum bisa", "Can't do yet")}</h2><ul class="group">${seen.map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
+    ${yes.length ? html`<section><h2 class="sec">${L("Sudah bisa", "Can do")}</h2><ul class="group">${yes.map((s) => skillRow(g, learner, s))}</ul></section>` : nothing}
   </div></div></div>`, root);
 }
 
@@ -102,7 +104,7 @@ async function repair(root: HTMLElement, g: Graph, p: Paper) {
   const first = await Promise.all(p.items.map((i) => loadQuestions(i).then((qs) => qs[0]?.v[0] as Variant | undefined, () => undefined)));
   const start = async () => { learn.setProfile({ seen: true }); await go({ t: "fix", paper: p.id, lost: p.items.filter((i) => lost.has(i)) }); };
   const draw = () => render(html`<div class="papers focus">${top({ back: `#/kuis/${p.id}` })}<div class="pg">
-    <h1 class="wide">${L("Soal mana yang meleset?", "Which ones went wrong?")}</h1>
+    <h1 class="wide">${L("Soal mana yang salah?", "Which ones did you get wrong?")}</h1>
     ${others.length > 1 ? html`<div class="chips" role="group" aria-label=${L("Kuis", "Paper")}>${others.map((q) => html`<button class="chip label-l" aria-pressed=${q.id === p.id} @click=${() => location.replace(`#/kuis/${q.id}/perbaiki`)}>${title(q)}</button>`)}</div>` : nothing}
     <ul class="group pick">${p.items.map((i, k) => html`<li class=${lost.has(i) ? "on" : ""}><label class="row"><md-ripple></md-ripple>
       <span class="num wide" aria-hidden="true">${k + 1}</span><span class="txt">${first[k] ? html`<span class="ask">${text(first[k]!.p)}</span>${first[k]!.f ? svg(first[k]!.f!) : nothing}` : html`<span class="head">${L("Soal", "Problem")} ${k + 1}</span>`}</span>
@@ -124,16 +126,16 @@ function choose(root: HTMLElement, g: Graph, pre?: string) {
   const by = new Map<number, typeof g.gates>();
   for (const t of course(g)) if (t.skills.length) by.set(t.week, [...(by.get(t.week) ?? []), t]);
   const draw = () => render(html`<div class="papers focus">${top({ back: "#/kuis" })}<div class="pg">
-    <h1 class="wide">${known ? L("Kuis yang mana?", "Which quiz?") : L("Kuisnya tentang apa?", "What is it about?")}</h1>
-    ${known ? html`<ul class="group pick" role="radiogroup">${[...g.quizzes.map((q) => [q.id, title(q), about(q)]), ["lain", L("Tidak ada di sini", "Not listed here"), ""]].map(([id, n, sub]) => html`<li class=${pick === id ? "on" : ""}><label class="row"><md-ripple></md-ripple>
-      <md-radio touch-target="wrapper" name="paper" aria-label=${n} ?checked=${pick === id} @change=${() => { pick = id; draw(); }}></md-radio><span class="txt"><span class="head">${n}</span>${sub ? html`<span class="sub">${sub}</span>` : nothing}</span></label></li>`)}</ul>` : nothing}
+    <h1 class="wide">${known ? L("Kuis yang mana?", "Which quiz?") : L("Topik kuisnya apa saja?", "Which topics are on the quiz?")}</h1>
+    ${known ? html`<ul class="group pick" role="radiogroup">${[...g.quizzes.map((q) => [q.id, title(q)]), ["lain", L("Kuis lain", "Another quiz")]].map(([id, n]) => html`<li class=${pick === id ? "on" : ""}><label class="row"><md-ripple></md-ripple>
+      <md-radio touch-target="wrapper" name="paper" aria-label=${n} ?checked=${pick === id} @change=${() => { pick = id; draw(); }}></md-radio><span class="txt"><span class="head">${n}</span></span></label></li>`)}</ul>` : nothing}
     ${pick === "lain" ? html`<section class="lain"><md-outlined-text-field label=${L("Nama", "Name")} placeholder=${L("Kuis 3", "Quiz 3")} maxlength="60" .value=${name} @input=${(e: Event) => (name = (e.target as HTMLInputElement).value)}></md-outlined-text-field>
       <h2 class="sec">${L("Topik", "Topics")}${topics.size ? html`<span class="aside">${topics.size}</span>` : nothing}</h2>
       ${[...by].map(([w, ts]) => html`<div class="wk"><span class="title-m muted" aria-label=${L(`Minggu ${w}`, `Week ${w}`)}>${w}</span><div class="chips">${ts.map((t) => html`<button class="chip label-l" aria-pressed=${topics.has(t.id)} @click=${() => { topics.has(t.id) ? topics.delete(t.id) : topics.add(t.id); draw(); }}>${topics.has(t.id) ? icon("check") : nothing}${title(t)}</button>`)}</div></div>`)}</section>` : nothing}
     <section class="date"><h2 class="sec">${L("Kapan?", "When?")}</h2><div class="chips">
       ${([[1, L("Besok", "Tomorrow")], [2, L("Lusa", "In 2 days")], [7, L("Minggu depan", "Next week")]] as const).map(([n, l]) => html`<button class="chip label-l" aria-pressed=${when === soon(n)} @click=${() => { when = when === soon(n) ? "" : soon(n); draw(); }}>${l}</button>`)}</div>
       <md-outlined-text-field type="date" label=${L("Tanggal", "Date")} min=${soon(0)} .value=${when} @input=${(e: Event) => { when = (e.target as MdOutlinedTextField).value; draw(); }}></md-outlined-text-field></section>
-    ${now ? html`<md-text-button class="drop" @click=${() => { learn.setProfile({ target: undefined }); replan(); location.hash = "#/kuis"; }}>${L("Hapus target", "Remove the target")}</md-text-button>` : nothing}</div>
+    ${now ? html`<md-text-button class="drop" @click=${() => { learn.setProfile({ target: undefined }); replan(); location.hash = "#/kuis"; }}>${L("Hapus dari rencana", "Remove from my plan")}</md-text-button>` : nothing}</div>
     <div class="dock"><md-text-button class="mid" ?disabled=${!ok()} @click=${() => { save(); location.hash = "#/"; }}>${L("Simpan", "Save")}</md-text-button>
       <md-filled-button class="mid" ?disabled=${!ok()} @click=${() => { save(); go(pick === "lain" ? { t: "today" } : { t: "paper", id: pick }); }}>${icon("play", "icon")}${L("Mulai belajar", "Start studying")}</md-filled-button></div></div>`, root);
   draw();

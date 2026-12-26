@@ -7,6 +7,7 @@ import fwd from "@material-symbols/svg-400/rounded/arrow_forward.svg?raw";
 import close from "@material-symbols/svg-400/rounded/close.svg?raw";
 import check from "@material-symbols/svg-400/rounded/check.svg?raw";
 import graph from "@material-symbols/svg-400/rounded/account_tree.svg?raw";
+import pause from "@material-symbols/svg-400/rounded/pause.svg?raw";
 import play from "@material-symbols/svg-400/rounded/play_arrow-fill.svg?raw";
 import restart from "@material-symbols/svg-400/rounded/restart_alt.svg?raw";
 import search from "@material-symbols/svg-400/rounded/search.svg?raw";
@@ -56,7 +57,7 @@ import eye from "@material-symbols/svg-400/rounded/visibility.svg?raw";
 import eyeOff from "@material-symbols/svg-400/rounded/visibility_off.svg?raw";
 import skip from "@material-symbols/svg-400/rounded/skip_next.svg?raw";
 
-const all = { person, back, fwd, close, check, graph, play, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
+const all = { person, back, fwd, close, check, graph, play, pause, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
 export type IconName = keyof typeof all;
 const inner = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")]));
 /** Use inside md-* components with slot="icon", or alone. */

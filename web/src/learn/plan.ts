@@ -332,6 +332,15 @@ async function onward(g: Graph, l: Learner, s: Session): Promise<Session> {
 // ---- what the player calls ----
 
 const copy = (s: Session): Session => structuredClone(s);
+const answered = (d: Draft | null) => !!d && (d.value !== undefined || d.part !== undefined || d.lines.some((l) => l.x));
+/** How many problems of a mock have something written. */
+export const written = (s: Session) => s.mock?.drafts.filter(answered).length ?? 0;
+/** Mocks with answers that were not handed in: the running one and those put on hold. */
+export const mocks = (s: Session | null = log.session()): Session[] => {
+  if (!s) return [];
+  const { paused = [], ...own } = s;
+  return [...(own.mock && !own.ended && written(own) ? [own] : []), ...paused];
+};
 export async function startSession(g: Graph, goal: Goal): Promise<Session> {
   const l = await learner(g), old = log.session();
   // "I can do this" on a lesson: only that task changes, the rest of the session stays
@@ -340,7 +349,10 @@ export async function startSession(g: Graph, goal: Goal): Promise<Session> {
     return onward(g, l, { ...s, run: { ...begin(l, s.queue![0], true), known: false } });
   }
   const wish = goal.t === "cram" ? goal.minutes : goal.t === "test" ? 5 : goal.t === "fix" ? 8 * goal.lost.length : goal.t === "topic" || goal.t === "paper" ? log.profile().minutes ?? 25 : 10;
-  const base: Session = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), goal, minutes: wish, started: Date.now(), ms: 0, done: [], now: null, open: [] };
+  // an unfinished mock is put on hold, and picked up again when its paper is chosen
+  const kept = copy({ paused: mocks(old) } as Session).paused!, mine = goal.t === "mock" ? kept.find((m) => m.goal.t === "mock" && m.goal.id === goal.id) : undefined, rest = kept.filter((m) => m !== mine), hold = rest.length ? { paused: rest } : {};
+  if (mine) return { ...mine, ...hold };
+  const base: Session = { ...hold, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), goal, minutes: wish, started: Date.now(), ms: 0, done: [], now: null, open: [] };
   if (goal.t === "mock") return base; // the player lays out the paper
   const queue = await tasksFor(g, goal, l, wish);
   const s = await onward(g, l, { ...base, queue, minutes: Math.max(1, Math.round(sum(queue))), taskStart: 0, taskMs: 0 });

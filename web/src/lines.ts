@@ -273,7 +273,7 @@ function limit(v: InputVariant, [f,name,target,dir]: Rule<"lim">, l: string, a: 
   const body = lim?.a ?? a, variable = lim?.v ?? name;
   const to = lim ? evaluate(lim.to,{}) : value(target);
   if (Number.isNaN(to)) return unsure;
-  const dropped = side(L("Ekspresinya masih memuat variabel. Tetap tulis lim.", "The expression still has a variable. Keep the limit sign."));
+  const dropped = side(L("Masih ada variabelnya, jadi lim tetap ditulis.", "There is still a variable, so keep writing lim."));
   if (name === variable && to === value(target) && dir === lim?.side && compare(parse(f),body) === "same") return lim ? ok : dropped;
   const directions = lim?.side ? [lim.side === "+" ? 1 : -1] : [-1,1];
   const values = directions.map(d => approach(body,variable,to,d));
@@ -308,7 +308,7 @@ function checkAt(v: InputVariant, lines: Line[], i: number): LineVerdict {
     return checkAt(v,[...lines.slice(0,i),{l:chain[0],x:last}],i);
   }
   const options = ambiguity(raw);
-  if (options) return {kind:"ask",text:L("Yang kamu maksud?", "Which did you mean?"),options};
+  if (options) return {kind:"ask",text:L("Maksudmu yang mana?", "Which did you mean?"),options};
   const {l,x} = split(lines[i]), w = v.w;
   let a: Ast;
   try {

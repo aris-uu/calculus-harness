@@ -5,7 +5,7 @@ const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf(`--${k}`)
 const [url, out, name] = a, w = +opt("w", 390), h = +opt("h", 844);
 const browser = await chromium.launch({ channel: "chrome" });
 const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 700 ? 2 : 1, hasTouch: w < 700, isMobile: w < 700, colorScheme: has("dark") ? "dark" : "light", locale: "id-ID", serviceWorkers: "block" });
-await ctx.addInitScript((en) => { try { localStorage.setItem("calc-trainer.users.v1", JSON.stringify({ on: true, names: ["Tes"] })); if (en) localStorage.setItem("calc-trainer.lang", "en"); } catch {} }, has("en"));
+await ctx.addInitScript((en) => { try { localStorage.setItem("calc-trainer.users.v1", JSON.stringify({ on: true, names: ["Tes"] })); localStorage.setItem("calc-trainer.probe.v1:tes", JSON.stringify({ seed: 1, started: 1, events: [], done: true })); if (en) localStorage.setItem("calc-trainer.lang", "en"); } catch {} }, has("en"));
 const page = await ctx.newPage(), errs = [];
 page.setDefaultTimeout(8000);
 page.on("pageerror", (e) => errs.push(`page: ${e.message}`));

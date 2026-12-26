@@ -18,7 +18,7 @@ const COOKIE = cookie(8, 10.7, 0.075), CHECK = "M7.6 12.4l3 3 5.9-6.3";
 /** The bare shape, for large celebrations. */
 export const cookieShape = html`<svg class="cookie" viewBox="0 0 24 24" aria-hidden="true"><path d=${COOKIE}/></svg>`;
 const arc = (i: number, n: number) => { const g = 0.42, a = (i / n) * 2 * Math.PI + g / 2, b = ((i + 1) / n) * 2 * Math.PI - g / 2, p = (t: number) => `${(12 + 9 * Math.sin(t)).toFixed(2)} ${(12 - 9 * Math.cos(t)).toFixed(2)}`; return `M${p(a)}A9 9 0 ${b - a > Math.PI ? 1 : 0} 1 ${p(b)}`; };
-export const stateName = (s: SkillState) => ({ new: L("Belum dicoba", "Not tried"), learning: L("Sedang dipelajari", "Learning"), can: L("Bisa", "Can do"), held: L("Bisa, sudah melekat", "Can do, it stuck"), refresh: L("Waktunya diulang", "Due again") })[s];
+export const stateName = (s: SkillState) => ({ new: L("Belum dicoba", "Not started"), learning: L("Sedang dipelajari", "Learning"), can: L("Bisa", "Can do"), held: L("Dikuasai", "Mastered"), refresh: L("Perlu diulang", "Due for review") })[s];
 /** ring: not tried. Ring in parts: successes so far. Disc: can do. Cookie: still could after some days. Cookie with an arrow: due again. */
 export const mark = (s: SkillState, m?: { wins: number; need: number }, cls = "") => {
   const need = Math.min(5, m?.need ?? 3), wins = Math.min(need, m?.wins ?? 1);
@@ -62,7 +62,7 @@ export const top = (o: { cls?: string; back?: string; title?: unknown; end?: unk
   ${o.back ? html`<md-icon-button aria-label=${L("Kembali", "Back")} title=${L("Kembali", "Back")} @click=${() => goBack(o.back!)}>${icon("back")}</md-icon-button>` : nothing}
   ${o.title ? html`<div class="bar-title title-l">${o.title}</div>` : nothing}<span class="sp"></span>${o.end ?? nothing}</div>`;
 /** Instead of a screen or a question that couldn't be fetched. */
-export const noLoad = (retry: () => void) => html`<div class="pg trouble" role="alert"><p class="title-m">${navigator.onLine ? L("Halaman ini gagal dimuat.", "This page didn't load.") : L("Halaman ini belum tersimpan di sini. Sambungkan internet.", "This page isn't saved here yet. Connect to the internet.")}</p>
+export const noLoad = (retry: () => void) => html`<div class="pg trouble" role="alert"><p class="title-m">${navigator.onLine ? L("Halaman ini gagal dimuat.", "This page didn't load.") : L("Kamu sedang offline. Sambungkan internet untuk membuka halaman ini.", "You're offline. Connect to the internet to open this page.")}</p>
   <md-filled-tonal-button @click=${retry}>${icon("refresh", "icon")}${L("Coba lagi", "Try again")}</md-filled-tonal-button></div>`;
 let snack = 0;
 export function say(text: string) {
@@ -78,7 +78,7 @@ export async function go(goal: Goal) {
   if (starting) return;
   starting = true;
   try { await begin(goal); }
-  catch (e) { console.warn(e); say(navigator.onLine ? L("Belum bisa dimulai. Coba lagi.", "Couldn't start. Try again.") : L("Soal ini belum tersimpan di sini. Sambungkan internet, lalu coba lagi.", "These questions aren't saved here yet. Connect to the internet and try again.")); }
+  catch (e) { console.warn(e); say(navigator.onLine ? L("Gagal memulai. Coba lagi.", "Couldn't start. Try again.") : L("Kamu sedang offline. Sambungkan internet, lalu coba lagi.", "You're offline. Connect to the internet and try again.")); }
   finally { starting = false; }
 }
 

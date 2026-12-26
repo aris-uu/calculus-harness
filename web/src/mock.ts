@@ -57,7 +57,7 @@ export async function mountMock(page: HTMLElement, s: Session, g: Graph, o: { sa
   }
   const on = () => (at < m.items.length - 1 ? void open(at + 1) : hand());
   const hand = () => { store(); const left = m.items.filter((_, i) => !filled(i)).length;
-    confirm(left ? L(`${left} soal belum dijawab.`, `${left} unanswered.`) : L("Kumpulkan semua jawaban?", "Hand in all answers?"), L("Kumpulkan", "Hand in"), () => void mark()); };
+    confirm(left ? L(`${left} soal belum dijawab. Tetap kumpulkan?`, `${left} ${left === 1 ? "problem is" : "problems are"} unanswered. Hand in anyway?`) : L("Kumpulkan semua jawaban?", "Hand in all answers?"), L("Kumpulkan", "Hand in"), () => void mark()); };
   async function mark() {
     store(); all.stop(); one.stop(); clearInterval(tick);
     m.items.forEach((x, i) => {
@@ -82,7 +82,7 @@ export async function mountMock(page: HTMLElement, s: Session, g: Graph, o: { sa
       <div class="pv-body end"><p class="score"><b>${got()}</b><span>/ ${total()}</span></p>
         <ul class="marks">${m.items.map((x, i) => { const { v } = item(i), ok = m.drafts[i]?.first === "right"; return html`<li><button ?disabled=${!solution(v)} @click=${() => { const d = structuredClone(draft(i)); d.steps = 0; over = openKey({ g, v, own: x.skills[0], d, save: () => {}, closed: () => {} }); }}><md-ripple></md-ripple>
           <span class="n">${i + 1}</span><span class="p">${text(v.p)}</span><span class="pts ${ok ? "ok" : ""}">${icon(ok ? "check" : filled(i) ? "close" : "remove")}${ok ? x.pts : 0}</span></button></li>`; })}</ul></div>
-      ${dock(lost.length ? { label: L("Perbaiki", "Correct them"), run: () => o.again(lost) } : { label: L("Selesai", "Done"), run: o.leave }, lost.length ? { label: L("Selesai", "Done"), run: o.leave } : null)}`, page);
+      ${dock(lost.length ? { label: L("Perbaiki", "Fix"), run: () => o.again(lost) } : { label: L("Selesai", "Done"), run: o.leave }, lost.length ? { label: L("Selesai", "Done"), run: o.leave } : null)}`, page);
     fit(page);
   }
   const time = () => (m.hide ? "" : clock(limit - all.ms()));

@@ -16,7 +16,7 @@ const teach = (l: Lesson, plot: HTMLElement | null) => html`
   <p class="idea">${text(l.idea)}</p>
   ${l.rule ? html`<div class="rule">${mline(l.rule)}</div>` : nothing}
   ${plot ? plot : l.f ? html`<div class="figure">${svg(l.f)}</div>` : nothing}
-  ${l.trap ? html`<div class="trap">${icon("warn")}<p class="body-l"><span class="sr">${L("Sering keliru: ", "Common mistake: ")}</span>${text(l.trap)}</p></div>` : nothing}`;
+  ${l.trap ? html`<div class="trap">${icon("warn")}<p class="body-l"><span class="sr">${L("Sering salah: ", "Common mistake: ")}</span>${text(l.trap)}</p></div>` : nothing}`;
 async function plotFor(l: Lesson): Promise<{ el: HTMLElement; view: PlotView } | null> {
   if (!l.g) return null;
   const el = document.createElement("div"); el.className = "figure plot";
@@ -86,7 +86,7 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
     d.first = "wrong"; (d.failed ??= []).push(skillAt(st, i, a.skill));
     const more = (d.more ??= {}), miss = (more.missed ??= {}); miss[i] = (miss[i] ?? 0) + 1;
     if (miss[i] >= 2) return give();
-    said = sq.bad?.find(([w]) => checkStep({ ...sq, a: [w], bad: [], form: "any" }, typed).kind === "right")?.[2] ?? (st[i].w ? `${L("Belum tepat.", "Not yet right.")} ${st[i].w}` : L("Belum tepat.", "Not yet right."));
+    said = sq.bad?.find(([w]) => checkStep({ ...sq, a: [w], bad: [], form: "any" }, typed).kind === "right")?.[2] ?? (st[i].w ? `${L("Belum tepat.", "Not quite.")} ${st[i].w}` : L("Belum tepat.", "Not quite."));
     store(); draw();
   };
   /** Shows this step and goes on. */

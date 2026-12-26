@@ -35,7 +35,7 @@ export function stepList(st: Step[], o: ListOptions): TemplateResult {
       ${why ? html`<div class="reason ${open ? "open" : ""}" ?inert=${!open}><div><p class="body-m">${text(s.w!)}</p>
         ${(o.learn && k !== o.own && teachable(o.g, k)) || o.mark ? html`<div class="links">
           ${o.learn && k !== o.own && teachable(o.g, k) ? html`<md-text-button @click=${() => o.learn!(k)}>${L("Pelajari", "Learn")} ${lower(nameOf(o.g, k))}</md-text-button>` : nothing}
-          ${o.mark ? html`<md-text-button @click=${() => o.mark!(i)}>${L("Punyaku berbeda di sini", "Mine differs here")}</md-text-button>` : nothing}</div>` : nothing}</div></div>` : nothing}
+          ${o.mark ? html`<md-text-button @click=${() => o.mark!(i)}>${L("Punyaku beda di sini", "Mine differs here")}</md-text-button>` : nothing}</div>` : nothing}</div></div>` : nothing}
       ${o.under?.(i) ?? nothing}</li>`;
   })}</ol>`;
 }
@@ -68,8 +68,8 @@ export function openKey(p: { g: Graph; v: Variant; own: string; d: Draft; save()
       ${stepList(st, { upto: d.steps, open, g: p.g, own: p.own, toggle: (i) => { open.has(i) ? open.delete(i) : open.add(i); s.update(); },
         learn: p.learn && ((k) => { void s.close(true); p.learn!(k); }),
         mark: known === null && st.length > 1 && d.more?.marked === undefined ? (i) => { (d.more ??= {}).marked = i; (d.failed ??= []).push(skillAt(st, i, p.own)); p.save(); s.update(); } : undefined,
-        under: (i) => (i === at() && my ? html`<div class="mine"><span class="label-l">${known !== null || d.more?.marked !== undefined ? L("Punyamu, berbeda mulai di sini", "Yours, different from here") : L("Punyamu", "Yours")}</span>${my}</div>`
-          : i === d.more?.marked ? html`<div class="mine"><span class="label-l">${L("Punyamu berbeda mulai di sini", "Yours differs from here")}</span></div>` : nothing) })}
+        under: (i) => (i === at() && my ? html`<div class="mine"><span class="label-l">${known !== null || d.more?.marked !== undefined ? L("Punyamu, beda mulai dari sini", "Yours, different from here") : L("Punyamu", "Yours")}</span>${my}</div>`
+          : i === d.more?.marked ? html`<div class="mine"><span class="label-l">${L("Punyamu beda mulai dari sini", "Yours differs from here")}</span></div>` : nothing) })}
       ${all() && p.v.msg ? html`<p class="body-l msg">${text(p.v.msg)}</p>` : nothing}`,
     foot: dock(all() ? (p.fresh ? { label: p.fresh.label, run: go } : { label: L("Tutup", "Close"), run: go }) : { label: L("Langkah berikutnya", "Next step"), run: go }, all() ? null : { label: L("Semua", "All"), run: () => show(st.length) }),
   }), { enter: go, closed: p.closed });

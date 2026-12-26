@@ -75,7 +75,7 @@ export function mountNumline(host: HTMLElement, v: LineVariant, o: KindOpts): Ki
       ${repeat(shade, (_, i) => key(i), (s, i) => html`<i class="seg own ${s ? "" : "no"} ${shown && !same ? "bad" : ""} ${i ? "" : "la"} ${i < dots.length ? "" : "ra"}" style="left:${X(from(i))}px;width:${X(to(i), 1) - X(from(i))}px"></i>`)}
       <button class="cur" aria-label=${L(`Taruh ujung di ${num(cursor)}`, `Put an end at ${num(cursor)}`)} ?disabled=${off} style="left:${X(cursor)}px" @click=${(e: MouseEvent) => { if (!e.detail) { sel = put(cursor).id; changed(); } }}></button>
       ${repeat(dots, (d) => d.id, (d) => html`<button class="dot ${d.on ? "in" : ""} ${sel === d.id ? "sel" : ""} ${held === d.id ? "held" : ""} ${shown && !same ? "bad" : ""}" role="slider" ?disabled=${off} style="left:${X(d.k)}px"
-        aria-label=${L("Ujung", "End")} aria-valuemin=${v.lo + 1} aria-valuemax=${v.hi - 1} aria-valuenow=${d.k} aria-valuetext=${`${num(d.k)}, ${d.on ? L("ikut", "included") : L("tidak ikut", "not included")}`}
+        aria-label=${L("Ujung", "End")} aria-valuemin=${v.lo + 1} aria-valuemax=${v.hi - 1} aria-valuenow=${d.k} aria-valuetext=${`${num(d.k)}, ${d.on ? L("termasuk", "included") : L("tidak termasuk", "not included")}`}
         @click=${(e: MouseEvent) => { if (!e.detail) { d.on = !d.on; changed(); } }} @focus=${() => { if (sel !== d.id) { sel = d.id; draw(); } }}><i></i><b>${num(d.k)}</b></button>`)}
       ${shown && !same ? html`<div class="key" role="img" aria-label=${L("Jawaban benar", "Right answer")}>${right.map((s) => html`${s[0] !== null && s[0] === s[1] ? nothing : seg(s, "ans", 32)}
         ${s[0] === null ? nothing : html`<i class="end ${s[2] ? "in" : ""}" style="left:${X(s[0])}px"></i>`}${s[1] === null || s[1] === s[0] ? nothing : html`<i class="end ${s[3] ? "in" : ""}" style="left:${X(s[1])}px"></i>`}`)}</div>` : nothing}`, on);
@@ -114,7 +114,7 @@ export function mountNumline(host: HTMLElement, v: LineVariant, o: KindOpts): Ki
       if (m.pointerId !== e.pointerId) return;
       stop!();
       if (m.type === "pointerup" && !moved) {
-        if (d) { d.on = !d.on; tell(`${num(d.k)}, ${d.on ? L("ikut", "included") : L("tidak ikut", "not included")}`); } else { cursor = start; sel = put(start).id; }
+        if (d) { d.on = !d.on; tell(`${num(d.k)}, ${d.on ? L("termasuk", "included") : L("tidak termasuk", "not included")}`); } else { cursor = start; sel = put(start).id; }
         changed();
         on.querySelector<HTMLElement>(".dot.sel")?.focus({ preventScroll: true });
       } else draw();

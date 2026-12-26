@@ -33,23 +33,23 @@ MathfieldElement.keypressVibration = false;
 MathfieldElement.decimalSeparator = ",";
 
 export const NUDGE: Record<string, string> = {
-  constant: L("Tambahkan konstanta integrasi (+ C)", "Include the constant of integration (+ C)"),
-  dx: L("Lengkapi integral dengan dx atau du", "Include dx or du"),
-  bounds: L("Lengkapi batas integral", "Include the integration bounds"),
+  constant: L("Tambahkan + C", "Add + C"),
+  dx: L("Tambahkan dx atau du", "Add dx or du"),
+  bounds: L("Isi batas integralnya", "Fill in the bounds"),
   substitution: L("Tulis substitusinya dulu", "Write the substitution first"),
-  ask: L("Tambahkan kurung agar jelas", "Add parentheses to clarify"),
-  unsure: L("Belum bisa diperiksa", "Unable to check this expression"),
-  noarg: L("Fungsi ini butuh masukan", "The function needs an argument"),
-  empty: L("Belum lengkap", "Incomplete expression"),
-  bracket: L("Kurung belum lengkap", "Check the brackets"),
-  syntax: L("Belum lengkap", "Incomplete expression"),
+  ask: L("Tambahkan kurung supaya jelas", "Add brackets to make it clear"),
+  unsure: L("Belum bisa diperiksa", "Can't check this yet"),
+  noarg: L("Isi dulu fungsinya", "Fill in the function"),
+  empty: L("Belum lengkap", "Not finished yet"),
+  bracket: L("Lengkapi kurungnya", "Complete the brackets"),
+  syntax: L("Belum lengkap", "Not finished yet"),
   letter: L("Huruf ini tidak ada di soal", "This letter is not in the question"),
-  finish: L("Belum selesai", "Finish the calculation"),
-  factor: L("Belum difaktorkan", "Factor the expression"),
-  fraction: L("Tulis sebagai pecahan", "Write a fraction"),
-  decimal: L("Tulis sebagai desimal", "Write a decimal"),
+  finish: L("Hitung sampai selesai", "Finish the calculation"),
+  factor: L("Faktorkan dulu", "Factor it first"),
+  fraction: L("Tulis sebagai pecahan", "Write it as a fraction"),
+  decimal: L("Tulis sebagai desimal", "Write it as a decimal"),
   single: L("Jadikan satu pecahan", "Combine into one fraction"),
-  ratden: L("Penyebut masih memuat akar", "Remove the root from the denominator"),
+  ratden: L("Hilangkan akar di penyebut", "Remove the root from the denominator"),
 };
 const ARIA: Record<KeyId, string> = {
   more: L("Simbol lainnya","More symbols"), back: L("Angka","Numbers"), next: L("Baris berikutnya","Next line"),
@@ -434,7 +434,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     },
     nudge(i, code) {
       const s = fields[i].getValue("latex"), fn = s.match(FN_EMPTY)?.[1] ?? (code === "noarg" ? s.match(new RegExp(`\\\\(${FN.join("|")})`))?.[1] ?? L("Fungsi","Function") : "");
-      items[i].querySelector(".mi-nudge")!.textContent = fn && (code === "empty" || code === "noarg") ? L(`${fn} butuh masukan`,`${fn} needs an argument`) : !s.trim() ? L("Belum diisi","Empty field") : NUDGE[code] ?? NUDGE.finish;
+      items[i].querySelector(".mi-nudge")!.textContent = fn && (code === "empty" || code === "noarg") ? L(`Isi dulu ${fn}`, `Fill in ${fn}`) : !s.trim() ? L("Belum diisi", "Still empty") : NUDGE[code] ?? NUDGE.finish;
       items[i].classList.remove("nudged");
       void items[i].offsetWidth; // restart the motion
       items[i].classList.add("nudged");

@@ -24,8 +24,8 @@ function all(root: HTMLElement, g: Graph, learner: Learner) {
   const norm = (s: string) => s.toLowerCase(), hit = (x: { title: string; en: string }) => norm(query).split(/\s+/).every((w) => norm(`${x.title} ${x.en}`).includes(w));
   const topic = (t: Gate) => {
     const n = t.skills.filter((s) => able(learner.state(s))).length, away = learn.profile().hide?.includes(t.id);
-    return row({ href: `#/topik/${t.id}`, cls: `${t.id === now.id ? "here" : ""} ${away ? "away" : ""}`, head: html`${title(t)}${aim.has(t.id) ? html`<span class="aim" role="img" aria-label=${L("Untuk target", "For your target")} title=${L("Untuk target", "For your target")}>${icon("flag")}</span>` : nothing}`,
-      sub: away ? L("Disisihkan", "Put aside") : t.skills.length ? strip(learner, t.skills, 14) : undefined, end: n ? html`<span class=${n === t.skills.length ? "all" : ""} aria-label=${ofTotal(n, t.skills.length)}>${n}/${t.skills.length}</span>` : undefined });
+    return row({ href: `#/topik/${t.id}`, cls: `${t.id === now.id ? "here" : ""} ${away ? "away" : ""}`, head: html`${title(t)}${aim.has(t.id) ? html`<span class="aim" role="img" aria-label=${L("Untuk kuis atau ujianmu", "For your quiz or exam")} title=${L("Untuk kuis atau ujianmu", "For your quiz or exam")}>${icon("flag")}</span>` : nothing}`,
+      sub: !away && t.skills.length ? strip(learner, t.skills, 14) : undefined, end: away ? L("Di luar rencana", "Not in plan") : n ? html`<span class=${n === t.skills.length ? "all" : ""} aria-label=${ofTotal(n, t.skills.length)}>${n}/${t.skills.length}</span>` : undefined });
   };
   const weeks = () => {
     const by = new Map<number, Gate[]>();
@@ -59,24 +59,24 @@ function one(root: HTMLElement, g: Graph, learner: Learner, t: Gate) {
   const path = t.skills.map((s) => ({ s, under: able(learner.state(s)) ? [] : learner.gaps(s).filter((x) => !seen.has(x) && seen.add(x)) }));
   const next = path.flatMap((p) => [...p.under, p.s]).find((s) => !able(learner.state(s)));
   const node = (s: string, foot: boolean) => {
-    const st = learner.state(s), m = learner.mastery(s);
+    const st = learner.state(s);
     return html`<li class="${foot ? "foot" : ""} ${able(st) ? "ok" : ""} ${s === next ? "next" : ""}"><a href="#/materi/${s}" aria-current=${s === next ? "step" : "false"}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
-      <span class="dot">${markOf(learner, s)}</span><span class="txt"><span class="head">${title(g.byId.get(s)!)}</span>${st === "learning" ? html`<span class="sub">${ofTotal(m.wins, m.need)}</span>` : st === "refresh" ? html`<span class="sub">${L("Waktunya diulang", "Due again")}</span>` : nothing}</span></a></li>`;
+      <span class="dot">${markOf(learner, s)}</span><span class="txt"><span class="head">${title(g.byId.get(s)!)}</span>${st === "refresh" ? html`<span class="sub">${L("Perlu diulang", "Due for review")}</span>` : nothing}</span></a></li>`;
   };
   const MANY = 3;
   const draw = () => render(html`${top({ cls: "w2", back: "#/topik" })}
     <div class="pg w2 topic"><header>
-      <div><p class="title-m muted">${L(`Minggu ${t.week}`, `Week ${t.week}`)}</p><h1 class="wide">${title(t)}</h1>
-        ${ready ? html`<p class="title-m count">${L("Bisa", "Can do")} ${ofTotal(ready, t.skills.length)}</p>` : nothing}</div>
+      <div><h1 class="wide">${title(t)}</h1>
+        ${ready ? html`<p class="title-m count">${L("Sudah bisa", "Can do")} ${ofTotal(ready, t.skills.length)}</p>` : nothing}</div>
       ${t.skills.length ? html`
       <div class="start">${done ? html`<md-filled-tonal-button class="mid" @click=${() => go({ t: "topic", id: t.id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise more")}</md-filled-tonal-button>`
         : html`<md-filled-button class="big" @click=${() => go({ t: "topic", id: t.id })}>${icon("play", "icon")}${begun ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button>
-          <md-text-button class="mid" @click=${() => go({ t: "test", id: t.id })}>${L("Aku sudah bisa", "I can already do this")}</md-text-button>`}</div>` : nothing}
+          <md-text-button class="mid" @click=${() => go({ t: "test", id: t.id })}>${L("Aku sudah bisa", "I can do this")}</md-text-button>`}</div>` : nothing}
     </header>
     <div><ol class="path">${path.map(({ s, under }) => {
       const few = open.has(s) || under.length <= MANY + 1 ? under : under.slice(0, MANY);
       return html`${few.map((x) => node(x, true))}${few.length < under.length ? html`<li class="foot rest"><button class="label-l" @click=${() => { open.add(s); draw(); }}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring><span class="dot">${icon("more")}</span>${L(`${under.length - MANY} lagi`, `${under.length - MANY} more`)}</button></li>` : nothing}${node(s, false)}`;
     })}</ol>
-    <md-text-button class="aside" @click=${() => { const h = learn.profile().hide ?? []; learn.setProfile({ hide: h.includes(t.id) ? h.filter((x) => x !== t.id) : [...h, t.id] }); draw(); }}>${learn.profile().hide?.includes(t.id) ? L("Pakai lagi topik ini", "Bring this topic back") : L("Sisihkan topik ini", "Put this topic aside")}</md-text-button></div></div>`, root);
+    <md-text-button class="aside" @click=${() => { const h = learn.profile().hide ?? []; learn.setProfile({ hide: h.includes(t.id) ? h.filter((x) => x !== t.id) : [...h, t.id] }); draw(); }}>${learn.profile().hide?.includes(t.id) ? L("Masukkan lagi ke rencana", "Put back in my plan") : L("Keluarkan dari rencana", "Leave out of my plan")}</md-text-button></div></div>`, root);
   draw();
 }

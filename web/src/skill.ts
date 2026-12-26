@@ -48,9 +48,9 @@ export async function show(root: HTMLElement, id: string) {
         ${lesson ? html`<section class="lesson"><p class="idea">${text(lesson.idea)}</p>
           ${lesson.rule ? html`<div class="rule scroll">${tex(lesson.rule, true)}</div>` : nothing}
           ${lesson.g ? html`<div class="plot"></div>` : lesson.f ? html`<div class="pic">${svg(lesson.f)}</div>` : nothing}
-          ${lesson.trap ? html`<p class="trap"><span role="img" aria-label=${L("Sering keliru", "Easy to get wrong")} title=${L("Sering keliru", "Easy to get wrong")}>${icon("warn")}</span><span>${text(lesson.trap)}</span></p>` : nothing}</section>` : nothing}
-        ${missing ? html`<p class="body-l muted">${L("Penjelasannya belum tersimpan di sini. Sambungkan internet.", "The explanation isn't saved here yet. Connect to the internet.")}</p>` : example()}
-      </div><div class="near"><div class="acts">${acts}</div>${links(L("Perlu bisa dulu", "Needs"), n.req)}${links(L("Membuka", "Opens"), opens.slice(0, 4))}</div></div>
+          ${lesson.trap ? html`<p class="trap"><span role="img" aria-label=${L("Sering salah", "Common mistake")} title=${L("Sering salah", "Common mistake")}>${icon("warn")}</span><span>${text(lesson.trap)}</span></p>` : nothing}</section>` : nothing}
+        ${missing ? html`<p class="body-l muted">${L("Penjelasan gagal dimuat. Periksa koneksimu.", "The explanation didn't load. Check your connection.")}</p>` : example()}
+      </div><div class="near"><div class="acts">${acts}</div>${links(L("Pelajari dulu", "Learn first"), n.req)}${links(L("Dipakai untuk", "Used for"), opens.slice(0, 4))}</div></div>
       <div class="dock">${acts}</div></div>`, root);
   };
   await Promise.all([

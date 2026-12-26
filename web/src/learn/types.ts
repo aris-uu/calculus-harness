@@ -62,6 +62,8 @@ export interface Session {
   queue?: Task[]; taskStart?: number; taskMs?: number; run?: Run;
   draft?: Draft; ended?: boolean;
   /** A whole paper, run by the player: all its problems, each with its unfinished work. */
+  /** Mocks left unfinished when something else was started, one per paper at most. */
+  paused?: Session[];
   mock?: { items: { q: string; v: number; skills: string[]; pts: number }[]; drafts: (Draft | null)[]; hide?: boolean };
 }
 /** One task under way. wins: versions solved alone; misses: in a row; guided of need: fill-in problems; known: could do it before; test: no help, to skip the lesson. stage, repair: the steps of a quiz correction, and the skill that failed. */

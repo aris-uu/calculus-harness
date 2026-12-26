@@ -1,6 +1,6 @@
 # Status, 2026-12-27
 
-Branch `course`. Not merged into `main`, not deployed.
+Branch `course`. Not merged into `main`. Deployed from here since 2026-12-27.
 
 ## Works
 Seen in a browser at 390 px: first visit, dashboard, topics, papers; a whole lesson (explanation, example, fill-ins, practice, end); hints, "Aku bingung", answer key; a detour and the way back, with reloads; a mock paper to its result. `node dev/play.mjs <url> <folder> lesson|help|detour|mock` plays these again.
@@ -14,7 +14,7 @@ Content: MA1101 complete as a first version, 419 lessons, 1050 question types, 5
 
 ## Not checked
 - The mathematics and Indonesian of the new content by a second reader. Do this before students use it.
-- In a browser: choosing a target, repairing a paper, the new first-test result, the map as a graph, English, most screens at 1280 px, dark mode in the player, keyboard and contrast.
+- In a browser: dark mode in lessons, keyboard and contrast.
 - Classes, sync between devices, offline and account deletion: tests only.
 - Real phones, and a screen reader.
 

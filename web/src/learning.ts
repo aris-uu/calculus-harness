@@ -76,10 +76,10 @@ export const goalName = (g: Graph, x: Goal): string => {
   const one = (id: string) => { const n = g.byId.get(id) ?? g.topic.get(id); return n ? title(n) : ""; };
   switch (x.t) {
     case "topic": case "skill": case "test": return one(x.id);
-    case "review": return L("Ulangan materi", "Review");
+    case "review": return L("Ulang materi", "Review");
     case "paper": return paper(x.id);
     case "cram": return paper(x.id);
-    case "mock": return `${L("Simulasi", "Mock")} ${paper(x.id)}`;
+    case "mock": return `${L("Simulasi", "Practice test")} ${paper(x.id)}`;
     case "fix": return `${L("Perbaiki", "Fix")} ${paper(x.paper)}`;
     default: return L("Rencana hari ini", "Today's plan");
   }

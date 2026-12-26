@@ -1,11 +1,11 @@
 // What a saved run looks like: shared by the PC server (results-server.ts), Cloudflare (worker.ts) and the download (results-download.ts).
-export interface Run { name: string; session: { seed: number; started: number; done: boolean; events: unknown[] } }
+export interface Run { name: string; session: { seed: number; started: number; done: boolean; calc?: 1; events: unknown[] } }
 export const MAX_BYTES = 1.5e6; // a full run is around 0.1 MB; a D1 row holds at most 2 MB
 const int = (x: unknown): x is number => Number.isSafeInteger(x);
 /** Returns only the known fields; throws on anything that is not a run. */
 export function readRun(x: any): Run {
   valid(fields(x,"user name session") && (x.user === undefined || key(x.user)) &&
-    fields(x.session,"seed started done events") && str(x.name,256));
+    fields(x.session,"seed started done calc events") && (x.session.calc === undefined || x.session.calc === 1) && str(x.name,256));
   const s = x?.session, name = typeof x?.name === "string" ? x.name.trim().slice(0, 40) : "";
   if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || !s.events.length || s.events.length > 500) throw new Error("bad result");
   valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag ms v item typed choice") &&
@@ -14,7 +14,7 @@ export function readRun(x: any): Run {
     (e.ms === undefined || Number.isFinite(e.ms) && e.ms >= 0) && (e.v === undefined || integer(e.v)) &&
     (e.tag === undefined || key(e.tag)) && (e.typed === undefined || list(e.typed,t => str(t,4096))) && (e.choice === undefined || integer(e.choice,255)) &&
     (e.item === undefined || variant(e.item) && ("a" in e.item || "o" in e.item))));
-  return { name, session: { seed: s.seed, started: s.started, done: !!s.done, events: s.events } };
+  return { name, session: { seed: s.seed, started: s.started, done: !!s.done, ...(s.calc ? { calc: 1 as const } : {}), events: s.events } };
 }
 export function fileName({ name, session: s }: Pick<Run, "name" | "session">) {
   const slug = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "tanpa-nama";
@@ -110,9 +110,13 @@ function draft(d: any) {
 }
 export function readDraft(x: any) {
   valid(fields(x,"user at session") && integer(x.at,Date.now()+86400000) && x.at > 0);
-  const s = x.session;
-  if (s === null) return;
-  valid(fields(s,"id goal minutes started ms done now open draft ended mock queue taskStart taskMs run") && safe(s) && key(s.id) &&
+  if (x.session !== null) practice(x.session);
+}
+/** paused: mocks on hold inside another session, never deeper than one level. */
+function practice(s: any, held = false) {
+  valid(s && typeof s === "object" && (!held || s.mock) && (s.paused === undefined || (!held && Array.isArray(s.paused) && s.paused.length <= 32)));
+  for (const p of s.paused ?? []) practice(p,true);
+  valid(fields(s,"id goal minutes started ms done now open draft ended mock paused queue taskStart taskMs run") && safe({ ...s, paused: null }) && key(s.id) &&
     integer(s.minutes,1440) && integer(s.started) && integer(s.ms) && (s.ended === undefined || typeof s.ended === "boolean") &&
     (s.now === null || activity(s.now)) && (s.draft === undefined || draft(s.draft)) &&
     list(s.done,d => fields(d,"a attempt") && activity(d.a) && (d.attempt === undefined || key(d.attempt)),256) &&

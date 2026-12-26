@@ -1,4 +1,4 @@
-// Beranda: signing in, the first question, and then the plan of the day.
+// Beranda: signing in, the first test, and then the plan of the day.
 import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/outlined-button.js";
@@ -12,8 +12,10 @@ import { L, title } from "./i18n.ts";
 import { googleLogo, icon, microsoftLogo, type IconName } from "./icon.ts";
 import type { Learner, Task, Why } from "./learn/types.ts";
 import { able, current, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target, thenNow } from "./learning.ts";
+import { minutes, most, questions } from "./length.ts";
 import { cookieShape, day, go, left, mark, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
-import { load, login, names, providers, signIn, user } from "./store.ts";
+import { mocks, written } from "./learn/plan.ts";
+import { load, login, names, needsTest, providers, signIn, user } from "./store.ts";
 import { svg, text } from "./tex.ts";
 import "./home.css";
 
@@ -23,7 +25,7 @@ let failed = (() => {
   if (!q.has("gagal") && !q.has("error")) return "";
   history.replaceState(history.state, "", location.pathname + location.hash);
   const e = q.get("error") ?? "";
-  return e === "access_denied" ? "" : e === "account_not_linked" ? L("Email ini sudah dipakai dengan cara masuk yang lain.", "This email is already used with another way of signing in.") : L("Gagal masuk. Coba lagi.", "Couldn't sign in. Try again.");
+  return e === "access_denied" ? "" : e === "account_not_linked" ? L("Email ini terdaftar lewat cara masuk yang satunya. Pakai yang itu.", "This email is registered with the other sign-in. Use that one.") : L("Gagal masuk. Coba lagi.", "Couldn't sign in. Try again.");
 })();
 const AFTER = "calc-trainer.after"; // the address someone opened before signing in elsewhere
 
@@ -32,8 +34,8 @@ export async function show(root: HTMLElement): Promise<(() => void) | void> {
   const after = sessionStorage.getItem(AFTER);
   sessionStorage.removeItem(AFTER);
   if (after && after !== location.hash) { location.replace(after); return; }
+  if (needsTest()) return first(root);
   const g = await loadGraph();
-  if (!learn.profile().seen && !learn.attempts().length && !load()?.done) return first(root, g);
   return dashboard(root, g);
 }
 
@@ -73,41 +75,25 @@ function signin(root: HTMLElement) {
 
 export const avatar = () => { const n = user() ?? "?"; return html`<a class="avatar" href="#/setelan" aria-label=${`${L("Setelan", "Settings")}, ${n}`} title=${L("Setelan", "Settings")}><md-ripple></md-ripple><md-focus-ring></md-focus-ring><span aria-hidden="true">${[...n][0].toLocaleUpperCase()}</span></a>`; };
 
-// ---- the first question ----
+// ---- the first test, before anything else ----
 
-function first(root: HTMLElement, g: Graph) {
+function first(root: HTMLElement) {
   dispatchEvent(new CustomEvent("frame", { detail: "none" }));
-  const n = load()?.events.length ?? 0, last = g.quizzes.find((q) => q.kind === "kuis");
-  render(html`${top({ cls: "w2", end: avatar() })}<div class="pg first">
-    <h1 class="wide">${L("Mau mulai dari mana?", "Where do you want to start?")}</h1>
-    <div class="ways-in">
-      <a class="probe-in" href="#/cek"><md-ripple></md-ripple><md-focus-ring></md-focus-ring>
-        <span class="tag label-l">${L("Disarankan", "Recommended")}</span>
-        <span class="wide">${n ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test")}</span>
-        <span class="meta body-l">${n ? L(`${n} soal terjawab`, `${n} answered`) : L("12–20 soal · 15 mnt", "12–20 questions · 15 min")}</span>
-        <span class="go">${icon("fwd")}</span></a>
-      <ul class="group">
-        ${g.quizzes.length || g.gates.length ? row({ href: "#/kuis/atur", start: icon("event"), head: L("Ada kuis", "I have a quiz"), end: icon("right") }) : nothing}
-        ${last ? row({ href: `#/kuis/${last.id}/perbaiki`, start: icon("fix"), head: L("Perbaiki kuis terakhir", "Fix my last quiz"), end: icon("right") }) : nothing}
-        ${row({ href: "#/topik", start: icon("play"), head: L("Langsung latihan", "Just practise"), end: icon("right") })}
-      </ul></div></div>`, root);
+  const n = load()?.events.length ?? 0, rest = most(n);
+  render(html`${top({ cls: "w1", end: avatar() })}<div class="pg first">
+    <header><h1 class="wide">${n ? L("Lanjutkan tes awal", "Continue the first test") : L("Cari tahu harus mulai dari mana", "Find out where to start")}</h1></header>
+    <ul class="group">
+      ${row({ start: icon("timer"), head: n ? L(`Paling lama ${rest.minutes} menit lagi`, `Up to ${rest.minutes} more minutes`) : L(`Sekitar ${minutes()}`, `About ${minutes()}`) })}
+      ${row({ start: icon("paper"), head: n ? L(`Paling banyak ${rest.questions} soal lagi`, `Up to ${rest.questions} more questions`) : L(`Sekitar ${questions()}`, `About ${questions()}`) })}
+      ${row({ start: icon("pause"), head: L("Bisa dilanjutkan nanti", "You can finish it later") })}
+    </ul>
+    <md-filled-button class="big full" href="#/cek">${icon("play", "icon")}${n ? L("Lanjutkan", "Continue") : L("Mulai tes", "Start the test")}</md-filled-button></div>`, root);
 }
 
 // ---- the plan ----
 
 const KIND: Record<Task["kind"], IconName> = { lesson: "book", repair: "repair", review: "refresh", mix: "shuffle", fix: "fix" };
 const name = (g: Graph, id: string) => { const n = g.byId.get(id) ?? g.topic.get(id); return n ? title(n) : ""; };
-export function why(g: Graph, w: Why | undefined, goal?: string) {
-  switch (w?.t) {
-    case "blocked": return L(`Untuk ${lower(name(g, w.skill))}`, `For ${lower(name(g, w.skill))}`);
-    case "due": return L("Waktunya diulang", "Due again");
-    case "next": return w.topic ? name(g, w.topic) : L("Materi berikutnya", "Next up");
-    case "goal": return goal ? L(`Untuk ${goal}`, `For ${goal}`) : L("Untuk kuismu", "For your quiz");
-    case "foundation": return L("Dasar", "Foundation");
-    case "mix": return L("Tanpa judul materi, seperti kuis", "Unlabelled, like a quiz");
-    case "gap": return L("Beberapa kali meleset", "Missed a few times");
-  }
-}
 /** Inside a sentence; words like "f(x)", "UTS" or "Rolle" stay as they are. */
 const lower = (s: string) => (/^[A-Z][a-z]+( |$)/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const label = (g: Graph, t: Task) => {
@@ -135,11 +121,11 @@ async function dashboard(root: HTMLElement, g: Graph) {
     return html`<section class="target ${soon ? "soon" : ""}">
       <a href=${t ? t.href : `#/topik/${top_!.id}`}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
         <span class="title-m what">${t ? t.title : L(`Minggu ${top_!.week}`, `Week ${top_!.week}`)}</span>
-        <span class="wide when">${t ? (t.date ? left(t.date) : L("Tanpa tanggal", "No date yet")) : title(top_!)}</span>
-        ${over ? nothing : html`${strip(learner, ids, 18, pop)}${ready ? html`<span class="title-m">${t ? L("Siap", "Ready for") : L("Bisa", "Can do")} ${ofTotal(ready, ids.length)}</span>` : nothing}`}
+        <span class="wide when">${t ? (t.date ? left(t.date) : L("Tanggal belum diisi", "No date yet")) : title(top_!)}</span>
+        ${over ? nothing : html`${strip(learner, ids, 18, pop)}${ready ? html`<span class="title-m">${L("Sudah bisa", "Can do")} ${ofTotal(ready, ids.length)}</span>` : nothing}`}
       </a>
-      ${over && t?.paper ? html`<div class="acts"><md-filled-tonal-button class="mid" href="${t.href}/perbaiki">${icon("fix", "icon")}${L("Perbaiki yang meleset", "Fix what went wrong")}</md-filled-tonal-button></div>`
-      : soon ? html`<div class="acts times" role="group" aria-labelledby="time"><span id="time" class="title-m">${L("Punya waktu berapa?", "How long have you got?")}</span>${[20, 40, 90].map((m) => html`<md-filled-tonal-button @click=${() => go({ t: "cram", id: t!.paper?.id ?? t!.topics.join(","), minutes: m })}>${mins(m)}</md-filled-tonal-button>`)}</div>`
+      ${over && t?.paper ? html`<div class="acts"><md-filled-tonal-button class="mid" href="${t.href}/perbaiki">${icon("fix", "icon")}${L("Perbaiki yang salah", "Fix the wrong ones")}</md-filled-tonal-button></div>`
+      : soon ? html`<div class="acts times" role="group" aria-labelledby="time"><span id="time" class="title-m">${L("Punya waktu berapa?", "How much time do you have?")}</span>${[20, 40, 90].map((m) => html`<md-filled-tonal-button @click=${() => go({ t: "cram", id: t!.paper?.id ?? t!.topics.join(","), minutes: m })}>${mins(m)}</md-filled-tonal-button>`)}</div>`
       : t ? nothing : html`<md-text-button class="set" href="#/kuis/atur">${icon("event", "icon")}${L("Ada kuis?", "Quiz coming up?")}</md-text-button>`}
     </section>`;
   };
@@ -149,12 +135,13 @@ async function dashboard(root: HTMLElement, g: Graph) {
     const open = s && !s.ended && s.now ? s : null, own = open && open.goal.t !== "today" && open.goal.t !== "task", rest = tasks.filter((t) => !t.done).reduce((n, t) => n + t.minutes, 0), t = target(g);
     const next = tasks.find((x) => !x.done), more = () => go(t?.paper ? { t: "paper", id: t.paper.id } : { t: "topic", id: t?.topics.find((x) => learner.topic(x).can < learner.topic(x).total) ?? current(g, learner, learn.profile().hide).id });
     const list = html`<ul class="group tasks">
-      ${own ? row({ cls: "now", href: "#/latihan", start: html`<span class="disc">${icon("play")}</span>`, head: goalName(g, open.goal), sub: L("Belum selesai", "Unfinished") }) : nothing}
+      ${mocks(s).map((m) => row({ click: () => go(m.goal), start: html`<span class="disc">${icon("timer")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, m.goal))}`, `Continue ${lower(goalName(g, m.goal))}`), end: `${written(m)}/${m.mock!.items.length}` }))}
+      ${own ? row({ cls: "now", href: "#/latihan", start: html`<span class="disc">${icon("play")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, open.goal))}`, `Continue ${lower(goalName(g, open.goal))}`) }) : nothing}
       ${tasks.map((x) => row({
         cls: `${x.done ? "done" : ""} ${fresh(x) ? "fresh" : ""} ${!own && x === next && open ? "now" : ""}`,
         ...(x.done ? { href: g.byId.has(x.skills[0]) ? `#/materi/${x.skills[0]}` : "#/topik" } : { click: () => go({ t: "task", id: x.id }) }),
         start: x.done ? html`<span class="disc">${mark("held")}</span>` : html`<span class="disc">${icon(KIND[x.kind])}</span>`,
-        head: label(g, x), sub: x.done ? undefined : why(g, x.why, t?.title), end: x.done ? undefined : mins(x.minutes),
+        head: label(g, x), end: x.done ? undefined : mins(x.minutes),
       }))}</ul>`;
     if (all && !own) return html`<section class="today over"><div class="finish"><span class="shape">${cookieShape}${icon("check")}</span><h1 class="wide">${L("Selesai untuk hari ini", "Done for today")}</h1></div>${list}
       <md-filled-tonal-button class="mid full" @click=${more}>${L("Lanjut lagi", "Keep going")}</md-filled-tonal-button></section>`;
@@ -167,7 +154,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
     return html`<section><h2 class="sec">${L("Minggu ini", "This week")}<span class="aside">${n && n < want ? L(`${n} dari ${want} sesi`, `${n} of ${want} sessions`) : n ? L(`${n} sesi`, `${n} sessions`) : L(`Target ${want} sesi`, `Aim for ${want} sessions`)}</span></h2>
       <ol class="days">${Array.from({ length: 7 }, (_, i) => { const d = midnight(from.getTime() + i * DAY + DAY / 2), did = on.has(d.getTime()); return html`<li class="${did ? "did" : ""} ${d.getTime() === now ? "is" : ""}"><span class="vh">${day(d, { weekday: "long" })}${did ? `, ${L("latihan", "practised")}` : ""}</span><span aria-hidden="true">${day(d, { weekday: "short" })}</span>${did ? mark("held") : html`<i></i>`}</li>`; })}</ol></section>`;
   };
-  const probe = () => { const p = load(); return p?.done ? nothing : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), sub: p?.events.length ? L(`${p.events.length} soal terjawab`, `${p.events.length} answered`) : L("12–20 soal · 15 mnt", "12–20 questions · 15 min"), end: icon("right") })}</ul>`; };
+  const probe = () => { const p = load(); return p?.done ? nothing : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`; };
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const past = () => {
     const [x] = thenNow(learner);
