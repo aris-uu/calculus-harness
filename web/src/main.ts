@@ -7,6 +7,7 @@ import "@material/web/button/filled-button.js";
 import "@material/web/button/text-button.js";
 import "./base.css";
 import { start } from "./store.ts";
+import { start as startPractice } from "./learn/log.ts";
 import { applyTheme } from "./theme.ts";
 
 applyTheme();
@@ -39,5 +40,6 @@ async function route() {
   leave = await show(root, decodeURIComponent(arg));
 }
 await start();
+await startPractice();
 addEventListener("hashchange", route);
 route();
