@@ -402,7 +402,7 @@ SG = {"cos": r"$\cos$ mengikuti tanda koordinat $x$.", "sin": r"$\sin$ mengikuti
 def refsteps(f):
     return dict(work=work(vals={r"\text{Sudut acuan}": "ref*pi", rf"\{f} #ref*pi#": f"{f}(ref*pi)", rf"\{f} #a*pi/b#": f"{f}(a*pi/b)"}),
                 steps=[S("Tentukan kuadran", r"#t*pi#\ \text{di kuadran #s:Q#}", "d_rad", ask=r"Di kuadran mana titiknya? Kalau sudutnya melebihi $2\pi$, kurangi satu putaran dulu.", why="Satu putaran penuh tidak mengubah posisi titik."),
-                       S("Cari sudut acuan", l=r"\text{Sudut acuan} =", a="ref*pi", skill="a_fr_sub", ask="Berapa jaraknya ke sumbu-$x$ terdekat?", why=r"Sumbu-$x$ ada di sudut $0$, $\pi$, dan $2\pi$."),
+                       S("Cari sudut acuan", l=r"\text{Sudut acuan} =", a="ref*pi", skill="a_fr_add", ask="Berapa jaraknya ke sumbu-$x$ terdekat?", why=r"Sumbu-$x$ ada di sudut $0$, $\pi$, dan $2\pi$."),
                        S("Hitung besarnya", l=rf"\{f} #ref*pi# =", a=f"{f}(ref*pi)", skill="d_special_r", ask=rf"Berapa $\{f}$ dari sudut acuannya?", why="Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama."),
                        S("Beri tanda", l=rf"\{f} #a*pi/b# =", a=f"{f}(a*pi/b)", skill="d_quad", ask=rf"Apa tanda $\{f}$ di kuadran #s:Q#?", why=SG[f])])
 
@@ -634,7 +634,7 @@ q(r"$\sin\theta = \dfrac{#a#}{#c#}$ dan $\theta$ di kuadran II. Berapa $\cos\the
   {"Rational(b,c)": ("d_quad", "Besarnya sudah benar. Di kuadran II, titiknya di kiri atau di kanan sumbu-$y$?"),
    "1-Rational(a,c)": ("b_rad_sum", r"Itu memakai $\sin\theta+\cos\theta=1$. Yang berjumlah $1$ adalah kuadratnya.")},
   work=work(vals={r"\cos^2\theta": "Rational(b,c)**2", r"\lvert\cos\theta\rvert": "Rational(b,c)", r"\cos\theta": "-Rational(b,c)"}),
-  steps=[S("Cari kuadratnya", r"\cos^2\theta=1-\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#", "a_fr_sub", l=r"\cos^2\theta =", a="Rational(b,c)**2", ask=r"Berapa $1-\sin^2\theta$?", why="Kuadratkan pembilang dan penyebut, lalu kurangkan dari $1$."),
+  steps=[S("Cari kuadratnya", r"\cos^2\theta=1-\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#", "a_fr_addint", l=r"\cos^2\theta =", a="Rational(b,c)**2", ask=r"Berapa $1-\sin^2\theta$?", why="Kuadratkan pembilang dan penyebut, lalu kurangkan dari $1$."),
          S("Ambil akar", l=r"\lvert\cos\theta\rvert =", a="Rational(b,c)", skill="a_sqrt", ask=r"Berapa besar $\cos\theta$?", why="Kuadrat menyembunyikan tanda, jadi akar baru memberi besarnya."),
          S("Beri tanda", l=r"\cos\theta =", a="-Rational(b,c)", skill="d_quad", ask=r"Apa tanda $\cos$ di kuadran II?", why="Di kuadran II, koordinat $x$ negatif.")],
   a=[3, 5, 8, 4, 12, 15, 7, 24], b=[3, 5, 8, 4, 12, 15, 7, 24], c=[5, 13, 17, 25], where="a*a+b*b==c*c")
@@ -741,7 +741,7 @@ q(r"Jika $\cos x = \dfrac{#a#}{#b#}$, berapa $\cos 2x$?", "2*Rational(a,b)**2-1"
   work=work(vals={r"\cos^2x": "Rational(a,b)**2", r"2\cos^2x": "2*Rational(a,b)**2", r"\cos2x": "2*Rational(a,b)**2-1"}),
   steps=[S("Pilih rumus", r"\cos2x=2\cos^2x-1", ask=r"Bentuk mana yang hanya memerlukan $\cos x$?", why=r"$\sin x$ tidak diketahui, jadi pakai bentuk tanpa $\sin$."),
          S("Kuadratkan", l=r"\cos^2x =", a="Rational(a,b)**2", skill="a_pow_frac", ask=r"Berapa kuadrat $\cos x$?", why="Pembilang dan penyebut sama-sama dikuadratkan."),
-         S("Selesaikan", r"\cos2x=2\cdot#Rational(a,b)**2#-1=#2*Rational(a,b)**2-1#", "a_fr_sub", l=r"\cos2x =", a="2*Rational(a,b)**2-1", ask="Berapa hasil setelah dikali $2$ dan dikurangi $1$?", why="Hasilnya boleh negatif, tetapi harus antara $-1$ dan $1$.")],
+         S("Selesaikan", r"\cos2x=2\cdot#Rational(a,b)**2#-1=#2*Rational(a,b)**2-1#", "a_fr_addint", l=r"\cos2x =", a="2*Rational(a,b)**2-1", ask="Berapa hasil setelah dikali $2$ dan dikurangi $1$?", why="Hasilnya boleh negatif, tetapi harus antara $-1$ dan $1$.")],
   a="1..6", b="2..7", where="gcd(a,b)==1 and a<b")
 
 node("d_half", "Rumus penurun pangkat", "Power-reducing formulas", "d_double b_formula", 4.7)
