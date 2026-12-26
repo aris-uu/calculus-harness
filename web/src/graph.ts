@@ -1,5 +1,6 @@
 // The skill graph: columns by prerequisite depth, bands by strand, MA1101 topics in the last column.
 // Lines are drawn for the selected skill's chain only. A list view shows the same content.
+import "@material/web/button/filled-tonal-button.js";
 import "@material/web/chips/assist-chip.js";
 import "@material/web/chips/chip-set.js";
 import "@material/web/chips/filter-chip.js";
@@ -13,9 +14,13 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/textfield/filled-text-field.js";
 import { html, nothing, render, svg as svgTpl } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import { isChoice, isInput, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
+import { isChoice, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
+import { key } from "./answers.ts";
+import { L, title as named } from "./i18n.ts";
 import { icon } from "./icon.ts";
-import { estimate, STATE, stateIcon, values, type Estimate, type State } from "./results.ts";
+import { able, learn } from "./learning.ts";
+import { goBack } from "./parts.ts";
+import { estimate, STATE, stateIcon, type Estimate, type State } from "./results.ts";
 import { load } from "./store.ts";
 import { rich, svg, text } from "./tex.ts";
 import "./graph.css";
@@ -82,8 +87,9 @@ const opened = new Set<string>();
 const K0 = 0.12, K1 = 1.8, LABELS = 0.5;
 
 export async function show(root: HTMLElement, arg: string) {
-  render(html`<div class="wait"><md-circular-progress indeterminate aria-label="Memuat"></md-circular-progress></div>`, root);
+  render(html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`, root);
   const [g, combos] = await Promise.all([loadGraph(), loadQuestions("_combo")]);
+  const learner = await learn.learner(g), begun = g.nodes.some((n) => learner.state(n.id) !== "new");
   if (!root.isConnected) return;
   render(nothing, root);
   view ??= wide.matches ? "map" : "list";
@@ -95,14 +101,21 @@ export async function show(root: HTMLElement, arg: string) {
   const full = layout(g, new Set(g.nodes.map((n) => n.id)), g.gates);
 
   let est: Estimate | undefined, lay = full, only = false, query = "", dead = false;
+  const known = () => begun || !!est;
   let sel: string | undefined;
   let chain = new Set<string>();
   let qs: Question[] | undefined;
   const filter = new Set<State | "start">();
   const pick = new Map<string, number>(); // question → version shown
   const has = (id: string) => g.byId.has(id) || gate.has(id) || combo.has(id);
-  const title = (id: string) => g.byId.get(id)?.title ?? gate.get(id)?.title ?? `Soal gabungan ${combo.get(id)!.i + 1}`;
-  const stateOf = (id: string): State | undefined => (gate.has(id) ? est?.gate(gate.get(id)!) : est?.state(id));
+  const title = (id: string) => { const n = g.byId.get(id) ?? gate.get(id); return n ? named(n) : `${L("Soal gabungan", "Combined problem")} ${combo.get(id)!.i + 1}`; };
+  /** What practice has shown goes first, then the first test. A topic: whether its foundations are there. */
+  const skillState = (id: string): State | undefined => { const s = learner.state(id); return able(s) ? "yes" : s === "learning" ? "unsure" : est?.state(id); };
+  const stateOf = (id: string): State | undefined => {
+    if (!gate.has(id)) return skillState(id);
+    const st = gate.get(id)!.req.map(skillState);
+    return st.includes("no") ? "no" : st.includes("unsure") ? "unsure" : st.length && st.every((s) => s === "yes") ? "yes" : undefined;
+  };
   const starts = (id: string) => !!est?.start.includes(id);
 
   // ---- selection ----
@@ -155,7 +168,7 @@ export async function show(root: HTMLElement, arg: string) {
       const x = Math.max(12, cam!.x + +n.dataset.x! * cam!.k + 12);
       const y = cam!.y + +n.dataset.y! * cam!.k + 6;
       n.style.transform = `translate(${x}px,${y}px)`;
-      n.style.visibility = est && y > h - 76 ? "hidden" : ""; // under the filter chips
+      n.style.visibility = known() && y > h - 76 ? "hidden" : ""; // under the filter chips
     });
   }
   function fly(to: Cam) {
@@ -179,7 +192,7 @@ export async function show(root: HTMLElement, arg: string) {
     fly({ k, x: w / 2 - (b.x + W / 2) * k, y: h / 2 - (b.y + HGT / 2) * k });
   }
   function fit() {
-    const { w, h: h0 } = free(), h = est && h0 === port()!.clientHeight ? h0 - 48 : h0, k = Math.max(K0, Math.min(1, (w - 32) / lay.w, (h - 32) / lay.h));
+    const { w, h: h0 } = free(), h = known() && h0 === port()!.clientHeight ? h0 - 48 : h0, k = Math.max(K0, Math.min(1, (w - 32) / lay.w, (h - 32) / lay.h));
     fly({ k, x: (w - lay.w * k) / 2, y: (h - lay.h * k) / 2 });
   }
   function zoom(f: number, cx?: number, cy?: number, smooth = false) {
@@ -282,15 +295,15 @@ export async function show(root: HTMLElement, arg: string) {
             ${starts(id) ? icon("flag") : s ? icon(gate.has(id) && s === "no" ? "lock" : STATE[s].icon) : nothing}<span>${title(id)}</span></button>`;
         })}
       </div>
-      ${lay.bands.map((b) => html`<div class="band-name title-s" data-x="0" data-y=${b.y}>${g.strands.find((s) => s.id === b.id)!.title}</div>`)}
-      ${lay.w > lay.gateX ? html`<div class="band-name title-s" data-x=${lay.gateX - 12} data-y="0">Topik MA1101</div>` : nothing}
+      ${lay.bands.map((b) => html`<div class="band-name title-s" data-x="0" data-y=${b.y}>${named(g.strands.find((s) => s.id === b.id)!)}</div>`)}
+      ${lay.w > lay.gateX ? html`<div class="band-name title-s" data-x=${lay.gateX - 12} data-y="0">${L("Topik", "Topics")}</div>` : nothing}
     </div>
     <div class="tools">
-      ${sel && !combo.has(sel) ? html`<md-filled-tonal-icon-button toggle ?selected=${only} aria-label="Hanya yang terkait" title="Hanya yang terkait"
+      ${sel && !combo.has(sel) ? html`<md-filled-tonal-icon-button toggle ?selected=${only} aria-label=${L("Hanya yang terkait", "Only what is related")} title=${L("Hanya yang terkait", "Only what is related")}
           @click=${() => { only = !only; relayout(); requestAnimationFrame(() => (only ? fit() : reveal(sel!))); }}>${icon("focus")}${icon("focus", "selected")}</md-filled-tonal-icon-button>` : nothing}
-      <md-filled-tonal-icon-button aria-label="Tampilkan semua" title="Tampilkan semua" @click=${fit}>${icon("fit")}</md-filled-tonal-icon-button>
-      <md-filled-tonal-icon-button aria-label="Perbesar" title="Perbesar" @click=${() => zoom(1.5, undefined, undefined, true)}>${icon("add")}</md-filled-tonal-icon-button>
-      <md-filled-tonal-icon-button aria-label="Perkecil" title="Perkecil" @click=${() => zoom(1 / 1.5, undefined, undefined, true)}>${icon("remove")}</md-filled-tonal-icon-button>
+      <md-filled-tonal-icon-button aria-label=${L("Tampilkan semua", "Show everything")} title=${L("Tampilkan semua", "Show everything")} @click=${fit}>${icon("fit")}</md-filled-tonal-icon-button>
+      <md-filled-tonal-icon-button aria-label=${L("Perbesar", "Zoom in")} title=${L("Perbesar", "Zoom in")} @click=${() => zoom(1.5, undefined, undefined, true)}>${icon("add")}</md-filled-tonal-icon-button>
+      <md-filled-tonal-icon-button aria-label=${L("Perkecil", "Zoom out")} title=${L("Perkecil", "Zoom out")} @click=${() => zoom(1 / 1.5, undefined, undefined, true)}>${icon("remove")}</md-filled-tonal-icon-button>
     </div>`;
   };
 
@@ -301,10 +314,10 @@ export async function show(root: HTMLElement, arg: string) {
   const passes = (id: string) => !filter.size || filter.has(stateOf(id)!) || (filter.has("start") && starts(id));
   const item = (id: string, move = true) => html`<md-list-item type="button" class=${id === sel ? "on" : ""} @click=${() => { if (view === "map") query = ""; select(id, move); }}>
     <div slot="headline">${title(id)}</div>
-    ${starts(id) ? html`<span slot="end" class="st start" role="img" aria-label="Mulai dari sini" title="Mulai dari sini">${icon("flag")}</span>` : nothing}
-    ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="st no" role="img" aria-label="Terhambat" title="Terhambat">${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
+    ${starts(id) ? html`<span slot="end" class="st start" role="img" aria-label=${L("Mulai dari sini", "Start here")} title=${L("Mulai dari sini", "Start here")}>${icon("flag")}</span>` : nothing}
+    ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="st no" role="img" aria-label=${L("Ada yang kurang", "Something missing")} title=${L("Ada yang kurang", "Something missing")}>${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
   </md-list-item>`;
-  const none = () => html`<p class="none muted">${icon("search")}<span>Tidak ada</span></p>`;
+  const none = () => html`<p class="none muted">${icon("search")}<span>${L("Tidak ada", "Nothing")}</span></p>`;
   const lists: Record<Tab, () => unknown> = {
     skills: () => {
       const all = !!query || !!filter.size;
@@ -313,7 +326,7 @@ export async function show(root: HTMLElement, arg: string) {
         const on = all || opened.has(s.id);
         return html`<section>
           <md-list><md-list-item class="head" type=${all ? "text" : "button"} aria-expanded=${on} @click=${() => { if (all) return; on ? opened.delete(s.id) : opened.add(s.id); update(); }}>
-            <div slot="headline">${s.title}</div><span slot="end" class="muted label-l">${ns.length}</span>
+            <div slot="headline">${named(s)}</div><span slot="end" class="muted label-l">${ns.length}</span>
             ${all ? nothing : html`<span slot="end" class="turn ${on ? "on" : ""}">${icon("more")}</span>`}
           </md-list-item></md-list>
           ${on ? html`<md-list class="group">${ns.map((n) => item(n.id))}</md-list>` : nothing}
@@ -327,17 +340,17 @@ export async function show(root: HTMLElement, arg: string) {
     },
     topics: () => { const ts = g.gates.filter((t) => match(t) && (!filter.size || filter.has(stateOf(t.id)!))); return ts.length ? html`<md-list class="group">${ts.map((t) => item(t.id))}</md-list>` : none(); },
   };
-  const TABS: [Tab, string][] = [["skills", "Keterampilan"], ["combos", "Gabungan"], ["topics", "Topik"]];
+  const TABS: [Tab, string][] = [["skills", L("Materi", "Skills")], ["combos", L("Gabungan", "Combined")], ["topics", L("Topik", "Topics")]];
   const listing = () => html`
-    <md-tabs aria-label="Isi" @change=${(e: Event) => { const t = TABS[(e.target as any).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; update(); root.querySelector(".rows")?.scrollTo(0, 0); } }}>
+    <md-tabs aria-label=${L("Isi", "Contents")} @change=${(e: Event) => { const t = TABS[(e.target as any).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; update(); root.querySelector(".rows")?.scrollTo(0, 0); } }}>
       ${TABS.map(([id, label]) => html`<md-primary-tab id="tab-${id}" aria-controls="rows" ?active=${tab === id}>${label}</md-primary-tab>`)}</md-tabs>
-    ${est && tab !== "combos" ? html`<div class="filters">${chips()}</div>` : nothing}
+    ${known() && tab !== "combos" ? html`<div class="filters">${chips()}</div>` : nothing}
     <div class="rows" id="rows" role="tabpanel" aria-labelledby="tab-${tab}">${lists[tab]()}</div>`;
-  const chips = () => html`<md-chip-set aria-label="Penguasaan">${(["start", "yes", "unsure", "no"] as const).map((k) => html`
-    <md-filter-chip class=${k} label=${k === "start" ? "Mulai dari sini" : STATE[k].label} ?selected=${filter.has(k)}
+  const chips = () => html`<md-chip-set aria-label=${L("Penguasaan", "State")}>${(["start", "yes", "unsure", "no"] as const).filter((k) => k !== "start" || est).map((k) => html`
+    <md-filter-chip class=${k} label=${k === "start" ? L("Mulai dari sini", "Start here") : STATE[k].label} ?selected=${filter.has(k)}
       @click=${(e: Event) => { const on = (e.currentTarget as any).selected; queueMicrotask(() => { on ? filter.add(k) : filter.delete(k); update(); }); }}>${icon(k === "start" ? "flag" : STATE[k].icon, "icon")}</md-filter-chip>`)}</md-chip-set>`;
   const results = () => {
-    const hits = [...g.nodes, ...g.gates].filter(match).sort((a, b) => +!norm(a.title).startsWith(norm(query)) - +!norm(b.title).startsWith(norm(query))).slice(0, 8);
+    const hits = [...g.nodes, ...g.gates].filter(match).sort((a, b) => +!norm(named(a)).startsWith(norm(query)) - +!norm(named(b)).startsWith(norm(query))).slice(0, 8);
     return html`<div class="hits">${hits.length ? html`<md-list>${hits.map((n) => item(n.id))}</md-list>` : none()}</div>`;
   };
 
@@ -351,29 +364,30 @@ export async function show(root: HTMLElement, arg: string) {
     const i = pick.get(q.id) ?? 0, v = q.v[i];
     const roll = () => { pick.set(q.id, (i + 1 + Math.floor(Math.random() * (q.v.length - 1))) % q.v.length); update(); };
     return html`<article>
-      <div class="qhead"><span class="label-l muted">${q.space} versi</span>
-        ${q.v.length > 1 ? html`<md-icon-button aria-label="Versi lain" title="Versi lain" @click=${roll}>${icon("shuffle")}</md-icon-button>` : nothing}</div>
+      <div class="qhead"><span class="label-l muted">${q.space} ${L("versi", "versions")}</span>
+        ${q.v.length > 1 ? html`<md-icon-button aria-label=${L("Versi lain", "Another version")} title=${L("Versi lain", "Another version")} @click=${roll}>${icon("shuffle")}</md-icon-button>` : nothing}</div>
       <p class="body-l prompt">${text(v.p)}</p>
       ${v.f ? svg(v.f) : nothing}
       ${isChoice(v)
-        ? html`<ul class="opts">${v.o.map((o, k) => html`<li class=${k ? "" : "ok"}><span class="scroll">${rich(o)}</span>${k ? nothing : html`<span role="img" aria-label="Jawaban yang benar" title="Jawaban yang benar">${icon("check")}</span>`}</li>`)}</ul>`
-        : html`<div class="key"><span role="img" aria-label="Jawaban" title="Jawaban">${icon("check")}</span><div class="scroll">${values(v, isInput(v) ? v.a : [])}</div></div>`}
+        ? html`<ul class="opts">${v.o.map((o, k) => html`<li class=${k ? "" : "ok"}><span class="scroll">${rich(o)}</span>${k ? nothing : html`<span role="img" aria-label=${L("Jawaban yang benar", "The right answer")} title=${L("Jawaban yang benar", "The right answer")}>${icon("check")}</span>`}</li>`)}</ul>`
+        : html`<div class="key"><span role="img" aria-label=${L("Jawaban", "Answer")} title=${L("Jawaban", "Answer")}>${icon("check")}</span><div class="scroll">${key(v)}</div></div>`}
     </article>`;
   };
   const sheet = () => {
     if (!sel) return nothing;
     const id = sel, n: Skill | undefined = g.byId.get(id), t = gate.get(id), c = combo.get(id), s = stateOf(id);
     return html`<aside class="sheet" aria-label=${title(id)}>
-      <button class="handle" aria-label="Ubah tinggi" @pointerdown=${grab} @click=${tall}></button>
-      <header><h2 class="title-l">${title(id)}</h2><md-icon-button aria-label="Tutup" title="Tutup" @click=${() => select(undefined)}>${icon("close")}</md-icon-button></header>
+      <button class="handle" aria-label=${L("Ubah tinggi", "Change the height")} @pointerdown=${grab} @click=${tall}></button>
+      <header><h2 class="title-l">${title(id)}</h2><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => select(undefined)}>${icon("close")}</md-icon-button></header>
       <div class="body">
-        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: "Siap", unsure: "Belum pasti", no: "Terhambat" }[s] : STATE[s].label}
-          ${starts(id) ? html`<span class="st start">${icon("flag")}</span>Mulai dari sini` : nothing}</div>` : nothing}
-        ${n ? html`${chipRow("Prasyarat", n.req)}${chipRow("Membuka", kids.get(id)!)}${chipRow("Topik MA1101", g.gates.filter((x) => x.req.includes(id)).map((x) => x.id))}` : nothing}
-        ${t ? chipRow("Prasyarat", t.req) : nothing}
-        ${c ? chipRow("Keterampilan", c.uses) : nothing}
-        ${t ? nothing : qs ? html`<div class="qs">${qs.map(question)}</div>` : html`<div class="wait"><md-circular-progress indeterminate aria-label="Memuat"></md-circular-progress></div>`}
-        ${n ? chipRow("Soal gabungan", g.combos.filter((x) => x.uses.includes(id)).map((x) => x.id)) : nothing}
+        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Ada yang kurang", "Something missing") }[s] : STATE[s].label}
+          ${starts(id) ? html`<span class="st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
+        ${c ? nothing : html`<md-filled-tonal-button href=${t ? `#/topik/${id}` : `#/materi/${id}`}>${t ? L("Buka topik", "Open the topic") : L("Buka materi", "Open the skill")}</md-filled-tonal-button>`}
+        ${n ? html`${chipRow(L("Perlu bisa dulu", "Needs"), n.req)}${chipRow(L("Membuka", "Opens"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.req.includes(id)).map((x) => x.id))}` : nothing}
+        ${t ? chipRow(L("Perlu bisa dulu", "Needs"), t.req) : nothing}
+        ${c ? chipRow(L("Materi", "Skills"), c.uses) : nothing}
+        ${t ? nothing : qs ? html`<div class="qs">${qs.map(question)}</div>` : html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`}
+        ${n ? chipRow(L("Soal gabungan", "Combined problems"), g.combos.filter((x) => x.uses.includes(id)).map((x) => x.id)) : nothing}
       </div>
     </aside>`;
   };
@@ -400,22 +414,22 @@ export async function show(root: HTMLElement, arg: string) {
 
   function update() {
     if (dead) return;
-    render(html`<div class="graf ${view} ${est ? "known" : ""}">
+    render(html`<div class="graf ${view} ${known() ? "known" : ""}">
       <div class="bar">
-        <md-icon-button aria-label="Kembali" title="Kembali" @click=${() => (history.length > 1 ? history.back() : (location.hash = "#/"))}>${icon("back")}</md-icon-button>
+        <md-icon-button aria-label=${L("Kembali", "Back")} title=${L("Kembali", "Back")} @click=${() => goBack("#/topik")}>${icon("back")}</md-icon-button>
         <div class="search">
-          <md-filled-text-field type="search" aria-label="Cari" placeholder="Cari" .value=${query} @input=${(e: Event) => { query = (e.target as HTMLInputElement).value.trimStart(); update(); }}
+          <md-filled-text-field type="search" aria-label=${L("Cari", "Search")} placeholder=${L("Cari", "Search")} .value=${query} @input=${(e: Event) => { query = (e.target as HTMLInputElement).value.trimStart(); update(); }}
             @keydown=${(e: KeyboardEvent) => { if (e.key === "Escape") { query = ""; update(); } }}>
             ${icon("search", "leading-icon")}
-            ${query ? html`<md-icon-button slot="trailing-icon" aria-label="Hapus" title="Hapus" @click=${() => { query = ""; update(); }}>${icon("close")}</md-icon-button>` : nothing}
+            ${query ? html`<md-icon-button slot="trailing-icon" aria-label=${L("Hapus", "Clear")} title=${L("Hapus", "Clear")} @click=${() => { query = ""; update(); }}>${icon("close")}</md-icon-button>` : nothing}
           </md-filled-text-field>
           ${view === "map" && query ? results() : nothing}
         </div>
-        <md-icon-button aria-label=${view === "map" ? "Daftar" : "Graf"} title=${view === "map" ? "Daftar" : "Graf"}
+        <md-icon-button aria-label=${view === "map" ? L("Daftar", "List") : L("Peta", "Map")} title=${view === "map" ? L("Daftar", "List") : L("Peta", "Map")}
           @click=${() => { view = view === "map" ? "list" : "map"; query = ""; update(); if (view === "map") { if (sel) requestAnimationFrame(() => reveal(sel!)); } }}>${icon(view === "map" ? "list" : "graph")}</md-icon-button>
       </div>
       <div class="main">
-        <div class="stage">${view === "map" ? html`${est ? html`<div class="filters over">${chips()}</div>` : nothing}${canvas()}` : listing()}</div>
+        <div class="stage">${view === "map" ? html`${known() ? html`<div class="filters over">${chips()}</div>` : nothing}${canvas()}` : listing()}</div>
         ${sheet()}
       </div>
     </div>`, root);
