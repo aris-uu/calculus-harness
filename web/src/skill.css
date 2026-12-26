@@ -1,0 +1,41 @@
+.skill { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.skill .read, .skill .near { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.skill .read > *, .skill .near > * { min-width: 0; }
+.skill header { display: grid; gap: 6px; }
+.skill header a { color: var(--md-sys-color-primary); text-decoration: none; width: fit-content; padding: 12px 0; margin: -12px 0; }
+.skill header a:hover { text-decoration: underline; }
+.skill .state { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.lesson { display: grid; gap: 16px; }
+.lesson > * { min-width: 0; }
+.lesson .idea { font-size: 18px; line-height: 28px; letter-spacing: .005em; max-width: 60ch; text-wrap: pretty; }
+.lesson .rule { padding: 20px 16px; border-radius: 24px; background: var(--md-sys-color-primary-container); color: var(--on-hero); text-align: center; }
+.lesson .rule .katex-display { margin: 0; }
+.lesson .plot { min-height: 240px; }
+.lesson .pic { display: grid; justify-items: center; }
+.lesson .trap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.lesson .trap > :first-child { display: grid; height: 24px; }
+.scroll { overflow: auto hidden; }
+.example .ask { font-size: 18px; line-height: 30px; padding: 0 4px; overflow-x: auto; }
+.example ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 2px; }
+.example ol:empty { display: none; }
+.example li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 8px 14px 14px; border-radius: 4px; background: var(--md-sys-color-surface-container); animation: page-in .3s var(--ease-in); }
+.example li:first-child { border-start-start-radius: 20px; border-start-end-radius: 20px; }
+.example li:last-child { border-end-start-radius: 20px; border-end-end-radius: 20px; }
+.example .no { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--md-sys-color-surface-container-highest); font: 600 13px/1 var(--md-ref-typeface-plain); }
+.example .do { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.example .do > * { min-width: 0; }
+.example .what { display: flex; justify-content: space-between; align-items: flex-start; }
+.example .do .title-s { line-height: 24px; color: var(--md-sys-color-on-surface-variant); }
+.example .do .scroll { padding: 2px 0 4px; }
+.example li md-text-button { margin: -8px 0; }
+.example .more { margin-top: 16px; }
+.example .key { margin-top: 16px; padding: 14px 16px; border-radius: 20px; background: var(--md-sys-color-primary-container); color: var(--on-hero); }
+.skill .near > .acts { display: none; }
+.skill .dock md-text-button { flex: none; }
+.skill .dock > .mid:only-child { flex: 1; }
+@media (min-width: 1000px) {
+  .skill .dock { display: none; }
+  .skill .near { position: sticky; top: 16px; }
+  .skill .near > .acts { display: grid; gap: 8px; }
+  .skill .near > .acts > md-filled-button { order: -1; }
+}
