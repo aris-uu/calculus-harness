@@ -1242,116 +1242,541 @@ q(r"Panjang sebuah persegi panjang $#d#$ m lebih dari lebarnya, dan luasnya $#w*
 
 # ---------- pecahan aljabar ----------
 node("b_rat_undef", "Kapan pecahan aljabar tidak terdefinisi", "When a rational expression is undefined", "a_zero b_zero", 3.2)
-q(r"Untuk $x$ berapa $\dfrac{x + #a#}{x - #b#}$ tidak terdefinisi?", "b", {"-a": "", "-b": "b_eq1", "0": ""}, labels=["$x =$"], a="2..7", b="1..8", where="a!=b")
+lesson("Pecahan tidak punya nilai saat penyebutnya nol. Jadi lihat penyebutnya saja, lalu cari $x$ yang membuatnya nol.",
+       r"\frac{x+2}{x-5}\ \text{tidak terdefinisi saat }x-5=0",
+       trap="Pembilang yang nol tidak masalah. Pecahannya hanya bernilai nol.")
+q(r"Untuk $x$ berapa $\dfrac{x + #a#}{x - #b#}$ tidak terdefinisi?", "b",
+  {"-a": ("", "Di sana pembilangnya nol, jadi pecahannya bernilai $0$. Bagian mana yang tidak boleh nol?"),
+   "-b": ("b_eq1", "Penyebutnya sudah kamu lihat. Masukkan $x=-#b#$: hasilnya $-#2*b#$, bukan nol."),
+   "0": ("", r"Coba masukkan $x=0$: pecahannya $\frac{#a#}{-#b#}$, dan itu ada nilainya.")},
+  labels=["$x =$"],
+  steps=[S("Nolkan penyebutnya", "x-#b#=0", skill="a_zero", ask="Bagian mana yang tidak boleh bernilai nol?", why="Tidak ada bilangan yang dikali $0$ menghasilkan pembilang yang bukan nol."),
+         S("Selesaikan", l="x =", a="b", skill="b_eq1", ask="Berapa $x$ yang membuat penyebutnya nol?", why="Pembilangnya di sana $#a+b#$, jadi pecahannya memang tidak punya nilai.")],
+  a="2..7", b="1..8", where="a!=b")
 
 node("b_rat_simp", "Menyederhanakan pecahan aljabar", "Simplifying rational expressions", "b_fac_tri b_fac_ds a_fr_simp b_rat_undef", 3.6)
-q(r"Sederhanakan $\dfrac{x^2 - #a*a#}{x - #a#}$", "x+a", {"x-a": "b_fac_ds"}, a="2..12")
-q(r"Sederhanakan $\dfrac{#expand((x-a)*(x+b))#}{#expand((x-a)*(x+c))#}$", "(x+b)/(x+c)", form="single", a="1..5", b="2..5", c="1..6", where="b!=c")
+lesson("Faktorkan dulu pembilang dan penyebutnya. Faktor yang sama di atas dan di bawah hasil baginya $1$, jadi boleh dicoret.",
+       r"\frac{(x-a)(x+b)}{(x-a)(x+c)}=\frac{x+b}{x+c}\quad(x\ne a)", ex=2,
+       trap="Yang dicoret harus faktor. Selama masih ada tanda tambah di luar kurung, belum boleh dicoret.")
+q(r"Sederhanakan $\dfrac{x^2 - #a*a#}{x - #a#}$", "x+a",
+  {"x-a": ("b_fac_ds", "Kurung $x-#a#$ sudah habis dicoret dengan penyebut. Kurung mana yang tersisa?"),
+   "x-a**2": ("b_rat_cancel", "Kamu mencoret $x$ dengan $x$ di antara suku. Faktorkan dulu pembilangnya.")},
+  steps=[S("Faktorkan pembilang", l="x^2-#a*a# =", a="(x-a)*(x+a)", skill="b_fac_ds", ask="Pola apa yang cocok untuk pembilangnya?", why="$#a*a#$ adalah kuadrat $#a#$."),
+         S("Coret faktor bersama", l=r"\frac{x^2-#a*a#}{x-#a#} =", a="x+a", skill="a_fr_simp", ask="Faktor mana yang ada di atas dan di bawah?", why=r"$x-#a#$ dibagi dirinya sendiri adalah $1$, asalkan $x\ne#a#$.")],
+  a="2..12")
+q(r"Sederhanakan $\dfrac{#expand((x-a)*(x+b))#}{#expand((x-a)*(x+c))#}$", "(x+b)/(x+c)",
+  {"Rational(b,c)": ("b_rat_cancel", r"Dari $\frac{x+#b#}{x+#c#}$ kamu mencoret $x$. Di sana $x$ hanya suku, bukan faktor."),
+   "(x+c)/(x+b)": ("", "Faktornya sudah benar, tetapi pembilang dan penyebutnya tertukar.")},
+  form="single",
+  steps=[S("Faktorkan pembilang", l="#expand((x-a)*(x+b))# =", a="(x-a)*(x+b)", skill="b_fac_tri", ask="Apa faktor pembilangnya?", why="Hasil kali kedua bilangannya $-#a*b#$, jumlahnya $#b-a#$."),
+         S("Faktorkan penyebut", l="#expand((x-a)*(x+c))# =", a="(x-a)*(x+c)", skill="b_fac_tri", ask="Apa faktor penyebutnya?", why="Hasil kali kedua bilangannya $-#a*c#$, jumlahnya $#c-a#$."),
+         S("Coret faktor bersama", a="(x+b)/(x+c)", skill="a_fr_simp", ask="Faktor mana yang ada di atas dan di bawah?", why=r"Setelah $x-#a#$ dicoret, tidak ada faktor bersama lagi. Syarat $x\ne#a#$ tetap berlaku.")],
+  a="1..5", b="2..5", c="1..6", where="b!=c")
 
 node("b_rat_cancel", "Mencoret faktor, bukan suku", "Cancel factors, not terms", "a_fr_simp b_unlike", 3.3)
-mc(r"$\dfrac{x + #a#}{#a#}$ sama dengan", r"$\dfrac{x}{#a#} + 1$", ["$x$", "$x + 1$", "$x + #a#$"], a="2..25")
-mc(r"Mana yang boleh disederhanakan dengan mencoret $x$?", r"$\dfrac{x(x + #a#)}{x}$", [r"$\dfrac{x + #a#}{x}$", r"$\dfrac{x}{x + #a#}$", r"$\dfrac{x + #a#}{x + #b#}$"], a="2..8", b="6..13")
+lesson("Mencoret berarti membagi pembilang dan penyebut dengan bilangan yang sama. Itu hanya bisa kalau bilangan tersebut mengalikan seluruh pembilang dan seluruh penyebut.",
+       r"\frac{3x}{3}=x,\qquad\frac{x+3}{3}=\frac x3+1",
+       trap=r"Kalau ragu, coba angka. $\frac{2+3}{3}=\frac53$, bukan $2$.")
+mc(r"$\dfrac{x + #a#}{#a#}$ sama dengan", r"$\dfrac{x}{#a#} + 1$",
+   [("$x$", "", "Coba $x=0$. Bentuk awal bernilai $1$, pilihan ini $0$."),
+    ("$x + 1$", "", r"$\frac{#a#}{#a#}=1$ sudah benar. $x$ juga harus dibagi $#a#$."),
+    ("$x + #a#$", "", "Coba $x=0$. Bentuk awal bernilai $1$, pilihan ini $#a#$.")],
+   msg=r"Seluruh pembilang dibagi $#a#$, jadi setiap suku ikut dibagi: $\frac{x}{#a#}+\frac{#a#}{#a#}$.",
+   a="2..25")
+mc(r"Mana yang boleh disederhanakan dengan mencoret $x$?", r"$\dfrac{x(x + #a#)}{x}$",
+   [(r"$\dfrac{x + #a#}{x}$", "", "Di pembilang, $x$ hanya mengalikan dirinya sendiri. Bisakah $#a#$ dibagi $x$ sampai habis?"),
+    (r"$\dfrac{x}{x + #a#}$", "", r"Coba $x=#a#$. Nilainya $\frac12$. Kalau $x$ dicoret, hasilnya $\frac{1}{1+#a#}$."),
+    (r"$\dfrac{x + #a#}{x + #b#}$", "", r"Coba $x=1$. Nilainya $\frac{#1+a#}{#1+b#}$, sedangkan setelah dicoret $\frac{#a#}{#b#}$. Apakah sama?")],
+   msg=r"Hanya di sini $x$ mengalikan seluruh pembilang dan juga seluruh penyebut. Hasilnya $x+#a#$ untuk $x\ne0$.",
+   a="2..8", b="6..13")
 
 node("b_rat_opp", "Faktor yang berlawanan tanda", "Opposite factors", "b_dist_neg a_neg_div b_fac_gcf", 3.6)
-q(r"Sederhanakan $\dfrac{#a# - x}{x - #a#}$", "-1", {"1": "", "0": ""}, a="2..25")
-q(r"Sederhanakan $\dfrac{x^2 - #a*a#}{#a# - x}$", "-x-a", {"x+a": ""}, a="2..12")
+lesson("$5-x$ dan $x-5$ selalu berlawanan. Saat $x=3$ nilainya $2$ dan $-2$. Keluarkan $-1$ dari salah satunya, maka kedua kurung menjadi sama.",
+       r"a-x=-(x-a),\qquad\frac{a-x}{x-a}=-1", ex=2,
+       trap="Hasil baginya $-1$. Jangan lupa membawa tanda minus itu ke hasil akhir.")
+q(r"Sederhanakan $\dfrac{#a# - x}{x - #a#}$", "-1",
+  {"1": ("", r"Coba $x=0$. Pecahannya $\frac{#a#}{-#a#}$. Berapa nilainya?"),
+   "0": ("", "Pembilang dan penyebutnya saling meniadakan dengan pembagian, bukan pengurangan. Coba $x=0$.")},
+  steps=[S("Keluarkan tanda minus", "#a#-x=-(x-#a#)", skill="b_dist_neg", ask="Bagaimana menulis pembilang supaya mirip penyebutnya?", why="Kalau kurungnya dibuka kembali, hasilnya $-x+#a#$."),
+         S("Coret", r"\frac{-(x-#a#)}{x-#a#}=-1", a="-1", skill="a_fr_simp", ask="Apa yang tersisa setelah kurung yang sama dicoret?", why=r"Pengali $-1$ tetap ada. Ini berlaku untuk $x\ne#a#$.")],
+  a="2..25")
+q(r"Sederhanakan $\dfrac{x^2 - #a*a#}{#a# - x}$", "-x-a",
+  {"x+a": ("", r"Kurungnya sudah benar. Coba $x=0$: $\frac{-#a*a#}{#a#}=-#a#$. Bagaimana tandanya?"),
+   "a-x": ("b_fac_ds", "Tanda minusnya sudah kamu perhatikan. Kurung mana yang tersisa setelah $x-#a#$ dicoret?")},
+  steps=[S("Faktorkan pembilang", l="x^2-#a*a# =", a="(x-a)*(x+a)", skill="b_fac_ds", ask="Apa faktor pembilangnya?", why="Ini selisih dua kuadrat."),
+         S("Samakan penyebutnya", "#a#-x=-(x-#a#)", ask="Bagaimana menulis penyebut supaya mirip salah satu kurung?", why="Kedua selisih itu berlawanan."),
+         S("Coret", r"\frac{(x-#a#)(x+#a#)}{-(x-#a#)}=-(x+#a#)", a="-x-a", skill="a_neg_div", ask="Apa yang tersisa, dan apa tandanya?", why="Membagi dengan $-1$ membalik tanda seluruh hasilnya.")],
+  a="2..12")
 
 node("b_rat_mul", "Mengalikan dan membagi pecahan aljabar", "Multiplying and dividing rational expressions", "b_rat_simp a_fr_div", 3.8)
-q(r"Sederhanakan $\dfrac{x^2 - #a*a#}{x} \div \dfrac{x + #a#}{x^2}$", "x*(x-a)", {"(x-a)*(x+a)**2/x**3": "a_fr_div"}, a="2..12")
+lesson("Membagi dengan pecahan sama dengan mengalikan dengan kebalikannya. Faktorkan dulu semuanya sebelum mengalikan, supaya faktor yang sama bisa dicoret.",
+       r"\frac AB\div\frac CD=\frac AB\cdot\frac DC",
+       trap="Yang dibalik hanya pecahan pembaginya.")
+q(r"Sederhanakan $\dfrac{x^2 - #a*a#}{x} \div \dfrac{x + #a#}{x^2}$", "x*(x-a)",
+  {"(x-a)*(x+a)**2/x**3": ("a_fr_div", "Kamu mengalikan langsung. Pecahan kedua harus dibalik dulu."),
+   "x*(x+a)": ("b_fac_ds", "Pangkat $x$ sudah benar. Kurung $x+#a#$ sudah habis dicoret. Kurung mana yang tersisa?"),
+   "(x-a)/x": ("b_exp_quot", r"Kurungnya sudah benar. Setelah dibalik, ada $\frac{x^2}{x}$. Di mana $x$ yang tersisa?")},
+  steps=[S("Balik pembaginya", r"\frac{x^2-#a*a#}{x}\cdot\frac{x^2}{x+#a#}", skill="a_fr_div", ask="Bagaimana pembagian ini ditulis sebagai perkalian?", why="Membagi dengan $C/D$ sama dengan mengalikan dengan $D/C$."),
+         S("Faktorkan", r"\frac{(x-#a#)(x+#a#)\cdot x^2}{x(x+#a#)}", skill="b_fac_ds", ask="Bagian mana yang masih bisa difaktorkan?", why="Setelah semuanya berupa faktor, yang sama langsung terlihat."),
+         S("Coret", "x(x-#a#)", a="x*(x-a)", skill="b_rat_simp", ask="Faktor apa saja yang habis?", why="$x+#a#$ habis, dan satu $x$ dari $x^2$ juga habis.")],
+  a="2..12")
 
 node("b_rat_add1", "Menjumlah pecahan aljabar berpenyebut sama", "Adding rational expressions, same denominator", "b_dist_sub a_fr_add1", 3.3)
-q(r"Sederhanakan $\dfrac{#a#x}{x + #c#} - \dfrac{x - #b#}{x + #c#}$", "((a-1)*x+b)/(x+c)", {"((a-1)*x-b)/(x+c)": "b_dist_neg"}, form="single", a="3..6", b="2..7", c="1..5", where="b!=(a-1)*c")
+lesson("Penyebutnya sudah sama, jadi cukup gabungkan pembilangnya. Beri kurung pada pembilang yang dikurangkan, karena tanda minus mengenai seluruhnya.",
+       r"\frac{A}{C}-\frac{B}{C}=\frac{A-(B)}{C}",
+       trap="Garis pecahan bekerja seperti kurung. Kurung itu harus muncul saat kedua pembilang digabung.")
+q(r"Sederhanakan $\dfrac{#a#x}{x + #c#} - \dfrac{x - #b#}{x + #c#}$", "((a-1)*x+b)/(x+c)",
+  {"((a-1)*x-b)/(x+c)": ("b_dist_neg", "Suku $x$ sudah benar. Tanda minus juga mengenai $-#b#$."),
+   "((a+1)*x-b)/(x+c)": ("", "Itu hasil menjumlahkan. Operasi di antara kedua pecahan adalah pengurangan."),
+   "((a-1)*x+b)/(2*x+2*c)": ("a_fr_add1", "Pembilangnya sudah benar. Apakah penyebut ikut dijumlahkan?")},
+  form="single",
+  steps=[S("Gabungkan pembilangnya", r"\frac{#a#x-(x-#b#)}{x+#c#}", skill="a_fr_add1", ask="Bagaimana kedua pembilang ditulis di atas satu garis?", why="Kurung menjaga supaya kedua suku dikurangkan."),
+         S("Buka kurung", l="#a#x-(x-#b#) =", a="(a-1)*x+b", skill="b_dist_sub", ask="Berapa pembilangnya setelah disederhanakan?", why="$-(x-#b#)=-x+#b#$."),
+         S("Tulis hasilnya", a="((a-1)*x+b)/(x+c)", ask="Seperti apa pecahan akhirnya?", why="Pembilang dan penyebut tidak punya faktor bersama.")],
+  a="3..6", b="2..7", c="1..5", where="b!=(a-1)*c")
 
 node("b_rat_add", "Menjumlah pecahan aljabar berbeda penyebut", "Adding rational expressions", "b_rat_add1 a_fr_add b_foil", 3.9)
-q(r"Jadikan satu pecahan: $\dfrac{1}{x} + \dfrac{#a#}{x + #b#}$", "((a+1)*x+b)/(x*(x+b))", {"(a+1)/(2*x+b)": "a_fr_add", "(1+a)/(x*(x+b))": "a_fr_add"}, form="single", a="1..5", b="2..7")
-q(r"Jadikan satu pecahan: $\dfrac{#p#}{x + h} - \dfrac{#p#}{x}$", "-p*h/(x*(x+h))", {"p*h/(x*(x+h))": "b_dist_sub", "0": "a_fr_add"}, form="single", p="1..9")
+lesson("Kalikan atas dan bawah setiap pecahan dengan faktor penyebut yang belum dimilikinya. Setelah penyebutnya sama, gabungkan pembilangnya.",
+       r"\frac1x+\frac{2}{x+3}=\frac{x+3}{x(x+3)}+\frac{2x}{x(x+3)}=\frac{3x+3}{x(x+3)}", ex=2,
+       trap=r"Penyebut tidak dijumlahkan. $\frac12+\frac12=1$, bukan $\frac24$.")
+q(r"Jadikan satu pecahan: $\dfrac{1}{x} + \dfrac{#a#}{x + #b#}$", "((a+1)*x+b)/(x*(x+b))",
+  {"(a+1)/(2*x+b)": ("a_fr_add", "Kamu menjumlahkan pembilang dan penyebutnya terpisah. Samakan dulu penyebutnya."),
+   "(1+a)/(x*(x+b))": ("a_fr_add", "Penyebutnya sudah benar. Saat penyebut dikalikan, pembilangnya harus ikut dikalikan."),
+   "Piecewise((((a+1)*x+a*b)/(x*(x+b)), Ne(a,1)),(nan,True))": ("", r"Penyebutnya sudah benar. Pembilangnya tertukar: $\frac1x$ kekurangan faktor $x+#b#$, bukan $x$.")},
+  form="single",
+  steps=[S("Samakan penyebut", r"\frac{x+#b#}{x(x+#b#)}+\frac{#a*x#}{x(x+#b#)}", skill="a_fr_equiv", ask="Faktor apa yang belum ada di setiap penyebut?", why="Pecahan pertama belum punya $x+#b#$, pecahan kedua belum punya $x$."),
+         S("Gabungkan pembilangnya", l="(x+#b#)+#a*x# =", a="(a+1)*x+b", skill="b_like", ask="Berapa jumlah kedua pembilang?", why="Suku $x$ digabung dengan suku $x$."),
+         S("Tulis hasilnya", a="((a+1)*x+b)/(x*(x+b))", skill="b_rat_add1", ask="Seperti apa pecahan akhirnya?", why="Penyebutnya boleh dibiarkan dalam bentuk faktor.")],
+  a="1..5", b="2..7")
+q(r"Jadikan satu pecahan: $\dfrac{#p#}{x + h} - \dfrac{#p#}{x}$", "-p*h/(x*(x+h))",
+  {"p*h/(x*(x+h))": ("b_dist_sub", "Besarnya sudah benar. Pembilangnya $#p*x#-(#p*x#+#p*h#)$. Apa tanda yang tersisa?"),
+   "0": ("a_fr_add", "Pembilangnya memang sama, tetapi penyebutnya berbeda. Coba $x=1$ dan $h=1$.")},
+  form="single",
+  steps=[S("Samakan penyebut", r"\frac{#p*x#}{x(x+h)}-\frac{#p#(x+h)}{x(x+h)}", skill="a_fr_equiv", ask="Faktor apa yang belum ada di setiap penyebut?", why="Pecahan pertama belum punya $x$, pecahan kedua belum punya $x+h$."),
+         S("Kurangkan pembilangnya", l="#p*x#-#p#(x+h) =", a="-p*h", skill="b_dist_sub", ask="Berapa selisih kedua pembilang?", why="Suku $x$ habis. Tanda minus tetap menempel pada $h$."),
+         S("Tulis hasilnya", a="-p*h/(x*(x+h))", skill="b_rat_add1", ask="Seperti apa pecahan akhirnya?", why="Hasilnya negatif untuk $x$ dan $h$ positif, karena penyebut yang lebih besar membuat pecahannya lebih kecil.")],
+  p="1..9")
 
 node("b_rat_complex", "Pecahan aljabar bertingkat", "Complex rational expressions", "b_rat_add b_rat_mul a_fr_complex", 4.3)
-q(r"Sederhanakan $\dfrac{\frac{1}{x} - \frac{1}{#a#}}{x - #a#}$", "-1/(a*x)", {"1/(a*x)": "b_rat_opp", "-1": ""}, form="single", a="2..25")
-q(r"Sederhanakan $\dfrac{\frac{#p#}{x+h} - \frac{#p#}{x}}{h}$", "-p/(x*(x+h))", {"p/(x*(x+h))": "b_dist_sub", "-p*h**2/(x*(x+h))": "a_fr_complex"}, form="single", p="1..9")
+lesson("Kerjakan bagian atas dulu sampai menjadi satu pecahan. Lalu bagi dengan bagian bawah, yang sama saja dengan mengalikan dengan kebalikannya. Bentuk ini muncul saat menurunkan $\\frac1x$ dari definisi.",
+       r"\frac{\;\frac{A}{B}\;}{h}=\frac AB\cdot\frac1h=\frac{A}{Bh}", ex=2,
+       trap="Jangan mencoret $h$ sebelum bagian atas menjadi satu pecahan.")
+q(r"Sederhanakan $\dfrac{\frac{1}{x} - \frac{1}{#a#}}{x - #a#}$", "-1/(a*x)",
+  {"1/(a*x)": ("b_rat_opp", "Tinggal tandanya. Pembilangnya $#a#-x$, penyebutnya $x-#a#$. Berapa hasil baginya?"),
+   "-1": ("b_rat_add", r"$#a#-x$ dan $x-#a#$ memang memberi $-1$. Penyebut $#a*x#$ dari bagian atas masih ada."),
+   "-(x-a)**2/(a*x)": ("a_fr_complex", "Bagian atasnya sudah benar. Kamu mengalikan dengan $x-#a#$, padahal seharusnya membagi.")},
+  form="single",
+  steps=[S("Gabungkan bagian atas", l=r"\frac1x-\frac{1}{#a#} =", a="(a-x)/(a*x)", skill="b_rat_add", ask="Berapa bagian atasnya sebagai satu pecahan?", why="Penyebut bersamanya $#a*x#$."),
+         S("Bagi dengan bagian bawah", r"\frac{#a#-x}{#a*x#}\cdot\frac{1}{x-#a#}", skill="a_fr_complex", ask="Bagaimana pembagian ini ditulis sebagai perkalian?", why="Bagian bawahnya masuk ke penyebut."),
+         S("Coret", l="", a="-1/(a*x)", skill="b_rat_opp", ask="Apa hasil bagi $#a#-x$ dengan $x-#a#$?", why="Keduanya berlawanan, jadi menyisakan $-1$.")],
+  a="2..25")
+q(r"Sederhanakan $\dfrac{\frac{#p#}{x+h} - \frac{#p#}{x}}{h}$", "-p/(x*(x+h))",
+  {"p/(x*(x+h))": ("b_dist_sub", "Tinggal tandanya. Berapa $#p*x#-#p#(x+h)$?"),
+   "-p*h**2/(x*(x+h))": ("a_fr_complex", "Bagian atasnya sudah benar. Kamu mengalikan dengan $h$, padahal seharusnya membagi."),
+   "-p*h/(x*(x+h))": ("a_fr_complex", "Itu baru bagian atasnya. Pembagian dengan $h$ belum dikerjakan.")},
+  form="single", work=work(vals={r"\frac{#p#}{x+h}-\frac{#p#}{x}": "-p*h/(x*(x+h))"}),
+  steps=[S("Gabungkan bagian atas", l=r"\frac{#p#}{x+h}-\frac{#p#}{x} =", a="-p*h/(x*(x+h))", skill="b_rat_add", ask="Berapa bagian atasnya sebagai satu pecahan?", why="$#p*x#-#p#(x+h)=#-p*h#$."),
+         S("Bagi dengan h", r"\frac{#-p*h#}{x(x+h)}\cdot\frac1h", skill="a_fr_complex", ask="Bagaimana membagi pecahan dengan $h$?", why=r"Membagi dengan $h$ sama dengan mengalikan dengan $\frac1h$."),
+         S("Coret h", l="", a="-p/(x*(x+h))", skill="b_rat_cancel", ask="Faktor apa yang habis?", why="$h$ sekarang mengalikan seluruh pembilang dan seluruh penyebut. Setelah ini $h$ boleh menuju nol.")],
+  p="1..9")
 
 node("b_rat_split", "Memecah pembilang", "Splitting the numerator", "b_rat_cancel b_exp_quot", 3.5)
-mc(r"$\dfrac{x^2 + #a#}{x}$ sama dengan", r"$x + \dfrac{#a#}{x}$", ["$x + #a#$", "$x^2 + #a#$", r"$1 + \dfrac{#a#}{x}$"], a="2..25")
-mc(r"Mana yang BENAR?", r"$\dfrac{x + #a#}{x} = 1 + \dfrac{#a#}{x}$", [r"$\dfrac{x}{x + #a#} = 1 + \dfrac{x}{#a#}$", r"$\dfrac{#a#}{x + #a#} = \dfrac{#a#}{x} + 1$", r"$\dfrac{x + #a#}{x} = #a#$"], a="2..25")
+lesson("Penyebut membagi seluruh pembilang, jadi setiap suku di atas boleh dibagi sendiri-sendiri. Dengan begitu satu pecahan yang rumit menjadi beberapa suku sederhana.",
+       r"\frac{A+B}{C}=\frac AC+\frac BC",
+       trap=r"Penyebut tidak bisa dipecah. $\frac{6}{1+2}=2$, tetapi $\frac61+\frac62=9$.")
+mc(r"$\dfrac{x^2 + #a#}{x}$ sama dengan", r"$x + \dfrac{#a#}{x}$",
+   [("$x + #a#$", "", r"$\frac{x^2}{x}=x$ sudah benar. $#a#$ juga harus dibagi $x$."),
+    ("$x^2 + #a#$", "", "Itu pembilangnya saja. Coba $x=2$. Apakah nilainya sama?"),
+    (r"$1 + \dfrac{#a#}{x}$", "b_exp_quot", r"Suku kedua sudah benar. Berapa $\frac{x^2}{x}$?")],
+   steps=[S("Pecah pembilangnya", r"\frac{x^2}{x}+\frac{#a#}{x}", ask="Bagaimana setiap suku di atas dibagi?", why="Kedua suku memakai penyebut yang sama."),
+          S("Sederhanakan", r"x+\frac{#a#}{x}", skill="b_exp_quot", ask="Suku mana yang masih bisa disederhanakan?", why="Hanya suku pertama yang punya faktor $x$.")],
+   a="2..25")
+mc(r"Mana yang BENAR?", r"$\dfrac{x + #a#}{x} = 1 + \dfrac{#a#}{x}$",
+   [(r"$\dfrac{x}{x + #a#} = 1 + \dfrac{x}{#a#}$", "", r"Coba $x=#a#$. Ruas kiri $\frac12$, ruas kanan $2$. Yang dipecah di sini penyebutnya."),
+    (r"$\dfrac{#a#}{x + #a#} = \dfrac{#a#}{x} + 1$", "", r"Coba $x=#a#$. Ruas kiri $\frac12$, ruas kanan $2$. Yang dipecah di sini penyebutnya."),
+    (r"$\dfrac{x + #a#}{x} = #a#$", "b_rat_cancel", "Coba $x=1$. Ruas kiri $#1+a#$, ruas kanan $#a#$.")],
+   msg=r"Pembilangnya yang dipecah: $\frac xx+\frac{#a#}{x}$, dan $\frac xx=1$.",
+   a="2..25")
 
 node("b_rat_eq", "Persamaan pecahan aljabar", "Rational equations", "b_rat_add b_eq_frac b_q_fac", 4.1)
-q(r"Selesaikan $\dfrac{#a#}{x} = \dfrac{#b#}{x + #c#}$", "Rational(a*c,b-a)", {"-Rational(a*c,b-a)": "b_eq_both", "Rational(c,b-a)": "b_dist"}, labels=["$x =$"], a="2..6", b="1..9", c="1..8", where="a!=b and a*c%(b-a)==0")
-mc(r"Penyelesaian $\dfrac{x}{x - #a#} = \dfrac{#a#}{x - #a#}$ adalah", "Tidak ada", ["$x = #a#$", "$x = 0$", "Semua bilangan real"], a="2..25")
+lesson("Kalikan kedua ruas dengan semua penyebutnya supaya pecahannya hilang. Setelah selesai, periksa jawabannya: yang membuat penyebut nol harus dibuang.",
+       r"\frac Ax=\frac{B}{x+c}\ \Rightarrow\ A(x+c)=Bx",
+       trap="Jawaban yang membuat penyebut nol bukan penyelesaian, walaupun hitungannya benar.")
+q(r"Selesaikan $\dfrac{#a#}{x} = \dfrac{#b#}{x + #c#}$", "Rational(a*c,b-a)",
+  {"-Rational(a*c,b-a)": ("b_eq_both", "Besarnya sudah benar. Setelah suku $x$ dikumpulkan di satu ruas, periksa lagi tandanya."),
+   "Rational(c,b-a)": ("b_dist", "Saat mengalikan silang, $#a#$ mengalikan seluruh $x+#c#$, termasuk $#c#$."),
+   "Piecewise((a*c, Abs(b-a)>1),(nan,True))": ("b_eq1", "Itu nilai $#b-a#x$. Masih perlu dibagi.")},
+  labels=["$x =$"], work=work(solve=("x", ["Rational(a*c,b-a)"])),
+  steps=[S("Kalikan silang", "#a#(x+#c#)=#b*x#", skill="b_eq_frac", ask="Apa yang tersisa kalau kedua ruas dikali $x(x+#c#)$?", why="Di setiap ruas, satu penyebut habis dan yang lain menjadi pengali."),
+         S("Buka kurung", "#a*x#+#a*c#=#b*x#", skill="b_dist", ask="Berapa $#a#$ kali isi kurung?", why="$#a#$ mengenai kedua suku."),
+         S("Kumpulkan suku x", "#a*c#=#(b-a)*x#", skill="b_eq_both", ask="Suku $x$ mana yang dikurangkan dari kedua ruas?", why="Dengan mengurangi $#a*x#$, suku $x$ hanya ada di kanan."),
+         S("Selesaikan dan periksa", l="x =", a="Rational(a*c,b-a)", skill="b_rat_undef", ask="Berapa $x$, dan apakah kedua penyebut tidak nol?", why="Di sini $x$ dan $x+#c#$ keduanya tidak nol, jadi jawabannya sah.")],
+  a="2..6", b="1..9", c="1..8", where="a!=b and a*c%(b-a)==0")
+mc(r"Penyelesaian $\dfrac{x}{x - #a#} = \dfrac{#a#}{x - #a#}$ adalah", "Tidak ada",
+   [("$x = #a#$", "b_rat_undef", "Hitungannya memang memberi $#a#$. Masukkan ke penyebutnya. Berapa nilainya?"),
+    ("$x = 0$", "", "Masukkan $x=0$. Ruas kiri $0$, ruas kanan $-1$."),
+    ("Semua bilangan real", "", "Coba $x=0$. Ruas kiri $0$, ruas kanan $-1$.")],
+   steps=[S("Hilangkan penyebut", "x=#a#", skill="b_eq_frac", ask="Apa yang tersisa kalau kedua ruas dikali $x-#a#$?", why="Perkalian ini hanya sah kalau $x-#a#$ tidak nol."),
+          S("Periksa penyebutnya", "x-#a#=#a#-#a#=0", skill="b_rat_undef", ask="Berapa penyebutnya untuk nilai $x$ itu?", why="Satu-satunya calon jawaban membuat pecahannya tidak terdefinisi, jadi tidak ada penyelesaian.")],
+   a="2..25")
 
 node("b_rad_eq", "Persamaan bentuk akar", "Radical equations", "b_sq b_q_fac b_eq_sol", 4.1)
-q(r"Selesaikan $\sqrt{x + #a#} = #b#$", "b*b-a", {"b-a": "", "b*b+a": "b_eq1"}, labels=["$x =$"], a="2..9", b="4..7")
-q(r"Selesaikan $\sqrt{x + #a#} = x$. Berapa $x$ yang benar-benar memenuhi?", "s", {"1-s": ""}, labels=["$x =$"], s="2..9", let={"a": "s*s-s"})
+lesson("Sendirikan akarnya, lalu kuadratkan kedua ruas. Karena $3^2$ dan $(-3)^2$ sama, pengkuadratan bisa menambah jawaban palsu. Jadi periksa setiap jawaban di persamaan awal.",
+       r"\sqrt A=B\ \Rightarrow\ A=B^2,\ \text{lalu periksa }B\ge0", ex=2,
+       trap="Yang dikuadratkan adalah seluruh ruas, bukan suku demi suku.")
+q(r"Selesaikan $\sqrt{x + #a#} = #b#$", "b*b-a",
+  {"b-a": ("", "Akarnya kamu hapus, tetapi ruas kanan belum dikuadratkan."),
+   "b*b+a": ("b_eq1", "Kuadratnya sudah benar: $x+#a#=#b*b#$. Apa yang membatalkan $+#a#$?"),
+   "b*b": ("b_eq1", "Itu nilai $x+#a#$. Yang ditanya $x$.")},
+  labels=["$x =$"],
+  steps=[S("Kuadratkan kedua ruas", l="x+#a# =", a="b*b", ask="Operasi apa yang membatalkan akar?", why="Kedua ruas positif, jadi pengkuadratan tidak menambah jawaban."),
+         S("Selesaikan", l="x =", a="b*b-a", skill="b_eq1", ask="Berapa $x$?", why=r"Cek: $\sqrt{#b*b-a#+#a#}=\sqrt{#b*b#}=#b#$.")],
+  a="2..9", b="4..7")
+q(r"Selesaikan $\sqrt{x + #a#} = x$. Berapa $x$ yang benar-benar memenuhi?", "s",
+  {"1-s": ("b_eq_sol", "Itu memang akar persamaan kuadratnya. Masukkan ke persamaan awal: ruas kiri $#s-1#$, ruas kanan $#1-s#$."),
+   "Piecewise((a, Ne(a,s)),(nan,True))": ("", r"Coba masukkan. $\sqrt{#a#+#a#}$ tidak sama dengan $#a#$. Kuadratkan dulu kedua ruas.")},
+  labels=["$x =$"],
+  steps=[S("Kuadratkan kedua ruas", "x+#a#=x^2", ask="Seperti apa persamaannya tanpa akar?", why="Ruas kanan bisa negatif, jadi jawaban palsu mungkin muncul."),
+         S("Faktorkan", "x^2-x-#a#=(x-#s#)(x+#s-1#)=0", skill="b_q_fac", ask="Dua bilangan mana yang hasil kalinya $-#a#$ dan jumlahnya $-1$?", why="Semua suku dikumpulkan di satu ruas dulu."),
+         S("Periksa di persamaan awal", l="x =", a="s", skill="b_eq_sol", ask="Akar mana yang membuat ruas kanan tidak negatif?", why=r"Untuk $x=#s#$: $\sqrt{#s*s#}=#s#$. Untuk $x=#1-s#$, akar tidak mungkin negatif.")],
+  s="2..9", let={"a": "s*s-s"})
 
 # ---------- pembagian polinom ----------
 node("b_pdiv", "Pembagian polinom bersusun", "Polynomial long division", "b_polymul a_divlong b_exp_quot", 4.0)
-q(r"Berapa hasil bagi $#expand((x-a)*(x**2+b*x+c))#$ oleh $x - #a#$?", "x**2+b*x+c", a="1..3", b="2..4", c="1..5")
+lesson("Caranya sama dengan pembagian bersusun biasa. Bagi suku tertinggi, kalikan kembali dengan pembagi, kurangkan, lalu ulangi dengan sisanya.",
+       r"p(x)=(x-a)\,q(x)+\text{sisa}",
+       trap="Saat mengurangkan, semua tanda suku yang dikurangkan berbalik.")
+q(r"Berapa hasil bagi $#expand((x-a)*(x**2+b*x+c))#$ oleh $x - #a#$?", "x**2+b*x+c",
+  {"x**2+(b-2*a)*x+c-2*a*b+2*a*a": ("b_poly_add", "Suku pertama sudah benar. Pada pengurangan pertama ada $#b-a#x^2-(-#a#x^2)$. Apa tanda yang kedua?"),
+   "x**2+b*x": ("", "Sejauh ini sudah benar. Sisanya masih $#c*x-a*c#$, dan itu masih bisa dibagi.")},
+  work=work(vals={r"x^2(x-#a#)": "x**3-a*x**2", r"#b#x(x-#a#)": "b*x**2-a*b*x"}),
+  steps=[S("Bagi suku tertinggi", l=r"x^3\div x =", a="x**2", skill="b_exp_quot", ask="Berapa kali $x$ masuk ke suku tertinggi?", why="Suku lain di pembagi diurus saat mengalikan kembali."),
+         S("Kalikan dan kurangkan", l=r"\text{sisa}_1 =", a="b*x**2+(c-a*b)*x-a*c", skill="b_poly_add", ask="Apa yang tersisa setelah $x^2(x-#a#)$ dikurangkan?", why="$x^2(x-#a#)=x^3-#a#x^2$. Suku $x^3$ habis."),
+         S("Ulangi", r"#b#x^2\div x=#b#x,\quad\text{sisa}_2=#c*x-a*c#", ask="Berapa suku berikutnya, dan apa sisanya?", why="Kurangkan $#b#x(x-#a#)=#b#x^2-#a*b#x$."),
+         S("Ulangi sekali lagi", r"#c*x#\div x=#c#,\quad\text{sisa}_3=0", ask="Berapa suku terakhirnya?", why="$#c#(x-#a#)$ tepat menghabiskan sisanya."),
+         S("Kumpulkan hasil baginya", a="x**2+b*x+c", ask="Suku apa saja yang sudah didapat?", why="Cek dengan mengalikannya kembali dengan $x-#a#$.")],
+  a="1..3", b="2..4", c="1..5")
 
 node("b_remainder", "Teorema sisa dan teorema faktor", "Remainder and factor theorems", "b_pdiv b_eval_neg b_zero", 4.2)
-q(r"Berapa sisa pembagian $x^3 - #a#x + #b#$ oleh $x + #c#$?", "-c**3+a*c+b", {"c**3-a*c+b": ""}, a="2..5", b="1..9", c="1..3")
-mc(r"Jika $p(#a#) = 0$ untuk polinom $p$, maka faktor dari $p(x)$ adalah", "$x - #a#$", ["$x + #a#$", "$#a#x$", "$x^{#a#}$"], a="2..25")
+lesson("Tulis $p(x)=(x-a)q(x)+r$, lalu masukkan $x=a$. Kurungnya nol, jadi yang tersisa hanya $r$. Sisa pembagian bisa dihitung tanpa membagi.",
+       r"p(a)=r,\qquad p(a)=0\ \Longleftrightarrow\ x-a\text{ faktor dari }p(x)",
+       trap="Untuk pembagi $x+3$, nilai yang dimasukkan adalah $-3$.")
+q(r"Berapa sisa pembagian $x^3 - #a#x + #b#$ oleh $x + #c#$?", "-c**3+a*c+b",
+  {"c**3-a*c+b": ("", "Kamu memasukkan $x=#c#$. Nilai mana yang membuat $x+#c#$ nol?"),
+   "c**3+a*c+b": ("a_pow_neg", "Dua suku terakhir sudah benar. Apa tanda $(-#c#)^3$?"),
+   "-c**3-a*c+b": ("a_neg_mul", "Pangkat tiganya sudah benar. Apa tanda $-#a#$ kali $-#c#$?")},
+  steps=[S("Nolkan pembaginya", l="x =", a="-c", skill="b_zero", ask="Nilai $x$ mana yang membuat pembaginya nol?", why="Di sana bagian yang memuat hasil bagi hilang."),
+         S("Masukkan ke polinomnya", "p(-#c#)=(-#c#)^3-#a#(-#c#)+#b#", skill="b_eval_neg", ask="Bagaimana polinomnya setelah $x$ diganti?", why="Pakai kurung untuk bilangan negatif."),
+         S("Hitung", l="p(-#c#) =", a="-c**3+a*c+b", skill="a_order_neg", ask="Berapa nilainya?", why="$-#c**3#+#a*c#+#b#$.")],
+  a="2..5", b="1..9", c="1..3")
+mc(r"Jika $p(#a#) = 0$ untuk polinom $p$, maka faktor dari $p(x)$ adalah", "$x - #a#$",
+   [("$x + #a#$", "b_zero", "Faktornya harus nol saat $x=#a#$. Berapa $x+#a#$ di sana?"),
+    ("$#a#x$", "", "Faktornya harus nol saat $x=#a#$. Berapa $#a#x$ di sana?"),
+    ("$x^{#a#}$", "", "$x^{#a#}$ hanya nol di $x=0$. Di mana faktor yang dicari harus nol?")],
+   msg="Sisa pembagian oleh $x-#a#$ adalah $p(#a#)=0$, jadi pembagiannya habis.",
+   a="2..25")
 
 node("b_poly_roots", "Mencari akar polinom derajat tiga", "Solving cubics with rational roots", "b_remainder b_q_fac", 4.5)
-q(r"Selesaikan $#expand((x-a)*(x-b)*(x+c))# = 0$", ["a", "b", "-c"], labels=["$x_1 =$", "$x_2 =$", "$x_3 =$"], un=True, a="1..2", b="2..5", c="1..4")
+lesson("Kalau koefisiennya bulat dan koefisien depannya $1$, setiap akar bulat pasti membagi konstantanya. Coba pembagi itu satu per satu sampai ketemu satu akar. Setelah dibagi dengan faktornya, tinggal persamaan kuadrat.",
+       r"p(a)=0\ \Rightarrow\ p(x)=(x-a)(x^2+\cdots)",
+       trap="Coba juga pembagi yang negatif.")
+q(r"Selesaikan $#expand((x-a)*(x-b)*(x+c))# = 0$", ["a", "b", "-c"],
+  {"Piecewise((c, And(Ne(c,a),Ne(c,b))),(nan,True))": ("b_zero", "Faktornya $x+#c#$. Berapa $x$ yang membuatnya nol?"),
+   "Piecewise((-a, Ne(a,c)),(nan,True))": ("b_eval_neg", "Masukkan $x=-#a#$ ke polinomnya. Hasilnya bukan nol. Coba pembagi yang positif.")},
+  labels=["$x_1 =$", "$x_2 =$", "$x_3 =$"], un=True, work=work(solve=("x", ["a", "b", "-c"])),
+  steps=[S("Cari satu akar", "p(#a#)=0", skill="b_remainder", ask="Pembagi mana dari $#a*b*c#$ yang membuat polinomnya nol?", why=r"Mulai dari yang kecil: $\pm1$, $\pm2$, dan seterusnya."),
+         S("Bagi dengan faktornya", l=r"p(x)\div(x-#a#) =", a="expand((x-b)*(x+c))", skill="b_pdiv", ask="Berapa hasil bagi polinomnya oleh $x-#a#$?", why="Sisanya pasti nol karena $x-#a#$ sebuah faktor."),
+         S("Faktorkan kuadratnya", "(x-#a#)(x-#b#)(x+#c#)=0", skill="b_fac_tri", ask="Apa faktor dari hasil bagi itu?", why="Hasil kali kedua bilangannya $-#b*c#$, jumlahnya $#c-b#$."),
+         S("Baca ketiga akarnya", r"x=#a#,\quad x=#b#,\quad x=-#c#", a="-c", skill="b_zero", ask="Kapan setiap kurung bernilai nol?", why="Hasil kali nol kalau salah satu faktornya nol.")],
+  a="1..2", b="2..5", c="1..4")
 
 # ---------- pertidaksamaan ----------
 node("b_ineq_not", "Notasi selang dan garis bilangan", "Interval notation", "a_neg_order", 2.8)
-mc(r"Selang mana yang digambarkan?", "$(#a#, #b#]$", ["$[#a#, #b#)$", "$[#a#, #b#]$", "$(#a#, #b#)$"], fig=lambda p: numline([(p["a"], p["b"], False, True)]), a=[-4, -3, -2, -1], b="1..4")
-mc(r"$x \geq #a#$ dalam notasi selang adalah", r"$[#a#, \infty)$", [r"$(#a#, \infty)$", r"$(-\infty, #a#]$", r"$[#a#, \infty]$"], a="-9..9")
+lesson("Kurung siku berarti ujungnya ikut, kurung biasa berarti tidak. Pada garis bilangan, titik penuh ikut dan titik kosong tidak.",
+       r"[-2,3)\ =\ \text{semua }x\text{ dengan }-2\le x<3", fig=numline([(-2, 3, True, False)]),
+       trap=r"$\infty$ bukan bilangan, jadi di sisinya selalu kurung biasa.")
+mc(r"Selang mana yang digambarkan?", "$(#a#, #b#]$",
+   [("$[#a#, #b#)$", "", "Kedua kurungnya tertukar. Titik di $#a#$ kosong. Apakah $#a#$ ikut?"),
+    ("$[#a#, #b#]$", "", "Ujung kanannya sudah benar. Titik di $#a#$ kosong. Apakah $#a#$ ikut?"),
+    ("$(#a#, #b#)$", "", "Ujung kirinya sudah benar. Titik di $#b#$ penuh. Apakah $#b#$ ikut?")],
+   msg="Titik kosong di $#a#$ berarti kurung biasa, titik penuh di $#b#$ berarti kurung siku.",
+   fig=lambda p: numline([(p["a"], p["b"], False, True)]), a=[-4, -3, -2, -1], b="1..4")
+mc(r"$x \geq #a#$ dalam notasi selang adalah", r"$[#a#, \infty)$",
+   [(r"$(#a#, \infty)$", "", r"Arahnya sudah benar. Tanda $\ge$ berarti $x=#a#$ juga memenuhi. Kurung apa yang menyertakan ujungnya?"),
+    (r"$(-\infty, #a#]$", "", "Selang ini berisi bilangan yang lebih kecil dari $#a#$. Ke arah mana $x$ boleh bergerak?"),
+    (r"$[#a#, \infty]$", "", r"Ujung kirinya sudah benar. Bisakah $x$ bernilai tepat $\infty$?")],
+   msg=r"$#a#$ ikut, jadi kurung siku. Ke kanan tidak ada batasnya, jadi $\infty$ dengan kurung biasa.",
+   a="-9..9")
 
 node("b_ineq", "Pertidaksamaan linear", "Linear inequalities", "b_ineq_not b_eq_both", 3.0)
-mc(r"Penyelesaian $#a#x - #b# < #a*s-b#$ adalah", "$x < #s#$", ["$x > #s#$", r"$x \leq #s#$", "$x < #a*s-b#$"], a="2..5", b="1..7", s="2..7", where="a*s!=b")
+lesson("Selesaikan seperti persamaan. Menambah, mengurangi, atau membagi kedua ruas dengan bilangan positif tidak mengubah mana yang lebih besar. Bedanya, jawabannya bukan satu bilangan, tetapi sebuah selang.",
+       r"2x-3<7\ \Rightarrow\ 2x<10\ \Rightarrow\ x<5",
+       trap="Uji satu bilangan dari jawabanmu di pertidaksamaan awal, misalnya $x=0$.")
+mc(r"Penyelesaian $#a#x - #b# < #a*s-b#$ adalah", "$x < #s#$",
+   [("$x > #s#$", "", "Coba $x=0$. $-#b#<#a*s-b#$ benar. Apakah $0$ ada di pilihanmu?"),
+    (r"$x \leq #s#$", "b_ineq_not", "Coba $x=#s#$. Kedua ruas sama-sama $#a*s-b#$. Apakah yang satu lebih kecil?"),
+    ("$x < #a*s-b#$", "b_eq2", "Itu ruas kanan semula. $x$ masih dikali $#a#$ dan dikurangi $#b#$.")],
+   steps=[S("Hilangkan konstantanya", "#a#x<#a*s#", skill="b_eq2", ask="Bagaimana menghilangkan $-#b#$ dari ruas kiri?", why="Menambah bilangan yang sama menggeser kedua ruas sejauh yang sama."),
+          S("Bagi dengan koefisien", "x<#s#", skill="b_eq1", ask="Bagaimana dari $#a#x$ menjadi $x$?", why="$#a#$ positif, jadi arah tandanya tetap.")],
+   a="2..5", b="1..7", s="2..7", where="a*s!=b")
 
 node("b_ineq_flip", "Mengalikan pertidaksamaan dengan bilangan negatif", "Flipping an inequality", "b_ineq a_neg_div", 3.2)
-mc(r"Penyelesaian $-#a#x < #a*s#$ adalah", "$x > -#s#$", ["$x < -#s#$", "$x > #s#$", "$x < #s#$"], a="2..5", s="2..7")
-mc(r"Penyelesaian $#b# - #a#x \geq #b+a*s#$ adalah", r"$x \leq -#s#$", [r"$x \geq -#s#$", r"$x \leq #s#$", r"$x \geq #s#$"], a="2..5", b="1..6", s="2..6")
+lesson("Mengalikan dengan bilangan negatif mencerminkan garis bilangan terhadap nol. Yang tadinya di kanan menjadi di kiri: $2<5$, tetapi $-2>-5$. Karena itu tandanya berbalik.",
+       r"-ax<b\ \Rightarrow\ x>-\frac ba\quad(a>0)", fig=numline(pts=[(-5, "−5"), (-2, "−2"), (2, "2"), (5, "5")]), ex=2,
+       trap="Tandanya hanya berbalik saat mengalikan atau membagi, tidak saat menambah atau mengurangi.")
+mc(r"Penyelesaian $-#a#x < #a*s#$ adalah", "$x > -#s#$",
+   [("$x < -#s#$", "", "Bilangannya sudah benar. Coba $x=0$: $0<#a*s#$ benar. Apakah $0$ ada di pilihanmu?"),
+    ("$x > #s#$", "a_neg_div", "Arah tandanya sudah benar. Berapa $#a*s#$ dibagi $-#a#$?"),
+    ("$x < #s#$", "a_neg_div", "Coba $x=-#s+1#$. Ruas kiri $#a*(s+1)#$, tidak lebih kecil dari $#a*s#$. Padahal bilangan itu ada di pilihanmu.")],
+   steps=[S("Bagi dengan bilangan negatif", r"\frac{-#a#x}{-#a#}>\frac{#a*s#}{-#a#}", ask="Dibagi berapa supaya tersisa $x$, dan apa akibatnya pada tandanya?", why="Pembaginya negatif, jadi urutannya terbalik."),
+          S("Hitung", "x>-#s#", skill="a_neg_div", ask="Berapa ruas kanannya?", why="Cek dengan $x=0$, yang memenuhi pertidaksamaan awal.")],
+   a="2..5", s="2..7")
+mc(r"Penyelesaian $#b# - #a#x \geq #b+a*s#$ adalah", r"$x \leq -#s#$",
+   [(r"$x \geq -#s#$", "", r"Bilangannya sudah benar. Coba $x=0$: $#b#\ge#b+a*s#$ salah. Padahal $0$ ada di pilihanmu."),
+    (r"$x \leq #s#$", "a_neg_div", r"Arah tandanya sudah benar. Coba $x=0$: $#b#\ge#b+a*s#$ salah. Periksa tanda bilangannya."),
+    (r"$x \geq #s#$", "a_neg_div", r"Coba $x=#s#$. Ruas kiri $#b-a*s#$, lebih kecil dari $#b+a*s#$.")],
+   steps=[S("Hilangkan konstantanya", r"-#a#x\ge#a*s#", skill="b_ineq", ask="Bagaimana menghilangkan $#b#$ dari ruas kiri?", why="Mengurangi tidak mengubah arah tanda."),
+          S("Bagi dan balik tandanya", r"x\le-#s#", ask="Apa yang terjadi saat dibagi $-#a#$?", why="Ruas kanan menjadi $#a*s#$ dibagi $-#a#$, dan urutannya terbalik.")],
+   a="2..5", b="1..6", s="2..6")
 
 node("b_ineq_comp", "Pertidaksamaan ganda", "Compound inequalities", "b_ineq_flip b_set", 3.4)
-mc(r"Penyelesaian $#b-a*s# < #b# - #a#x < #b+a*t#$ adalah", "$-#t# < x < #s#$", ["$-#s# < x < #t#$", "$#s# < x < -#t#$", "$x < #s#$"], a="2..4", b="1..5", s="1..5", t="2..6", where="s!=t")
+lesson("Kerjakan ketiga bagiannya sekaligus: apa yang dilakukan di tengah dilakukan juga di kiri dan di kanan. Kalau dibagi bilangan negatif, kedua tandanya berbalik.",
+       r"-6<-2x<4\ \Rightarrow\ 3>x>-2\ \Rightarrow\ -2<x<3",
+       trap="Tulis hasil akhirnya dari yang kecil ke yang besar.")
+mc(r"Penyelesaian $#b-a*s# < #b# - #a#x < #b+a*t#$ adalah", "$-#t# < x < #s#$",
+   [("$-#s# < x < #t#$", "b_ineq_flip", "Coba $x=#s#$. Bagian tengahnya $#b-a*s#$, tepat di batas kiri. Apakah $#s#$ menjadi batas di pilihanmu?"),
+    ("$#s# < x < -#t#$", "", "Bilangannya sudah benar, urutannya belum. Adakah bilangan yang lebih besar dari $#s#$ dan lebih kecil dari $-#t#$?"),
+    ("$x < #s#$", "b_set", "Itu baru dari pertidaksamaan sebelah kiri. Yang sebelah kanan memberi batas satu lagi.")],
+   steps=[S("Kurangi ketiga bagian", "-#a*s#<-#a#x<#a*t#", skill="b_ineq", ask="Apa yang harus dikurangkan supaya di tengah tersisa suku $x$?", why="$#b#$ dikurangkan dari kiri, tengah, dan kanan."),
+          S("Bagi dan balik kedua tanda", "#s#>x>-#t#", skill="b_ineq_flip", ask="Apa yang terjadi saat ketiga bagian dibagi $-#a#$?", why="Pembaginya negatif, jadi kedua tanda berbalik."),
+          S("Urutkan", "-#t#<x<#s#", skill="a_neg_order", ask="Bagaimana menulisnya dari yang terkecil?", why="Artinya sama, hanya dibaca dari arah sebaliknya.")],
+   a="2..4", b="1..5", s="1..5", t="2..6", where="s!=t")
 
 node("b_set", "Gabungan dan irisan selang", "Unions and intersections", "b_ineq_not", 3.0)
-mc(r"$(-\infty, #b#] \cap (#a#, \infty)$ sama dengan", "$(#a#, #b#]$", [r"$(-\infty, \infty)$", "$[#a#, #b#)$", r"$\varnothing$"], a=[-3, -1, 0, 2], b="3..7")
-mc(r"$x < #a#$ atau $x > #b#$ dalam notasi selang adalah", r"$(-\infty, #a#) \cup (#b#, \infty)$", [r"$(-\infty, #a#) \cap (#b#, \infty)$", "$(#a#, #b#)$", r"$(-\infty, #a#] \cup [#b#, \infty)$"], a=[-3, -1, 0], b="2..6")
+lesson(r"Irisan $\cap$ berisi bilangan yang ada di kedua selang, jadi ambil bagian yang tumpang tindih. Gabungan $\cup$ berisi bilangan yang ada di paling tidak satu selang, jadi ambil semuanya.",
+       r"x\in A\cap B:\ A\textbf{ dan }B,\qquad x\in A\cup B:\ A\textbf{ atau }B",
+       trap="Gambar kedua selang di satu garis bilangan sebelum menjawab.")
+mc(r"$(-\infty, #b#] \cap (#a#, \infty)$ sama dengan", "$(#a#, #b#]$",
+   [(r"$(-\infty, \infty)$", "", r"Itu gabungannya. Coba $x=#b+1#$. Apakah ia ada di kedua selang?"),
+    ("$[#a#, #b#)$", "b_ineq_not", "Letaknya sudah benar. Periksa ujungnya: $#a#$ tidak ada di selang kedua, dan $#b#$ ada di keduanya."),
+    (r"$\varnothing$", "", "Coba $x=#a+1#$. Apakah ia ada di selang pertama dan juga di selang kedua?")],
+   steps=[S("Tulis kedua syarat", r"x\le#b#\quad\text{dan}\quad x>#a#", skill="b_ineq_not", ask="Apa syarat untuk berada di setiap selang?", why="Kurung siku menyertakan ujung, kurung biasa tidak."),
+          S("Ambil yang memenuhi keduanya", r"#a#<x\le#b#\ \Rightarrow\ (#a#,#b#]", ask="Bilangan mana yang memenuhi kedua syarat?", why="Setiap ujung membawa kurungnya sendiri.")],
+   a=[-3, -1, 0, 2], b="3..7")
+mc(r"$x < #a#$ atau $x > #b#$ dalam notasi selang adalah", r"$(-\infty, #a#) \cup (#b#, \infty)$",
+   [(r"$(-\infty, #a#) \cap (#b#, \infty)$", "", r"Kedua selangnya sudah benar. Adakah bilangan yang lebih kecil dari $#a#$ dan sekaligus lebih besar dari $#b#$?"),
+    ("$(#a#, #b#)$", "", "Itu bagian di antaranya. Coba $x=#b+1#$, yang memenuhi syarat. Apakah ia ada di pilihanmu?"),
+    (r"$(-\infty, #a#] \cup [#b#, \infty)$", "b_ineq_not", "Arahnya sudah benar. Tanda $<$ dan $>$ tidak menyertakan ujungnya.")],
+   msg="Kata “atau” berarti cukup salah satu syarat yang benar, jadi kedua selang digabung.",
+   a=[-3, -1, 0], b="2..6")
 
 node("b_sign", "Tabel tanda", "Sign charts", "b_zero a_neg_mul b_ineq_not", 3.5)
-mc(r"Pada selang $(-#a#, #b#)$, tanda dari $(x + #a#)(x - #b#)$ adalah", "Negatif", ["Positif", "Nol", "Berubah-ubah"], a="1..5", b="2..6")
-mc(r"Saat $x$ melewati $#a#$ dari kiri ke kanan, tanda dari $(x - #a#)^2(x + #b#)$", "Tetap positif", ["Berubah dari $-$ ke $+$", "Berubah dari $+$ ke $-$", "Tetap negatif"], a="1..5", b="1..5")
-mc(r"Pada selang $(-\infty, -#a#)$, tanda dari $(x + #a#)(x - #b#)$ adalah", "Positif", ["Negatif", "Nol", "Berubah-ubah"], a="1..5", b="1..6")
+lesson("Tanda sebuah hasil kali hanya bisa berubah di tempat salah satu faktornya nol. Tandai titik-titik nol itu. Di setiap selang di antaranya, uji satu bilangan saja.",
+       r"(+)(+)=+,\qquad(+)(-)=-,\qquad(-)(-)=+", viz=dict(fns=["(x+2)*(x-3)/2"], pts=[(-2, 0), (3, 0)]),
+       trap="Faktor berpangkat genap tidak mengubah tanda saat dilewati.")
+mc(r"Pada selang $(-#a#, #b#)$, tanda dari $(x + #a#)(x - #b#)$ adalah", "Negatif",
+   [("Positif", "a_neg_mul", "Coba $x=0$, yang ada di selang ini. Kurungnya bernilai $#a#$ dan $-#b#$."),
+    ("Nol", "b_zero", "Nilainya nol hanya di $x=-#a#$ dan $x=#b#$. Kedua ujung itu tidak ikut."),
+    ("Berubah-ubah", "", "Tanda hanya berubah saat melewati titik nol. Adakah titik nol di dalam selang ini?")],
+   steps=[S("Pilih bilangan uji", r"x=0", ask="Bilangan mudah mana yang ada di selang ini?", why="Tidak ada titik nol di dalamnya, jadi satu bilangan mewakili seluruh selang."),
+          S("Lihat tanda setiap faktor", r"(#a#)(-#b#)<0", skill="a_neg_mul", ask="Apa tanda setiap kurung di sana?", why="Satu faktor positif dan satu negatif.")],
+   a="1..5", b="2..6")
+mc(r"Saat $x$ melewati $#a#$ dari kiri ke kanan, tanda dari $(x - #a#)^2(x + #b#)$", "Tetap positif",
+   [("Berubah dari $-$ ke $+$", "a_pow_neg", "$x-#a#$ memang berubah tanda, tetapi ia dikuadratkan. Apa tanda kuadratnya di kiri $#a#$?"),
+    ("Berubah dari $+$ ke $-$", "", "Kuadratnya positif di kedua sisi, dan $x+#b#$ di dekat $#a#$ tidak berubah tanda."),
+    ("Tetap negatif", "", "Tandanya memang tidak berubah. Berapa kira-kira $x+#b#$ di dekat $x=#a#$?")],
+   steps=[S("Periksa faktor kuadrat", r"(x-#a#)^2>0\ \text{ di kiri dan kanan }#a#", skill="a_pow_neg", ask="Apa tanda kuadratnya di kedua sisi?", why="Kuadrat bilangan negatif juga positif."),
+          S("Periksa faktor lainnya", r"x+#b#\approx#a+b#>0", skill="b_eval", ask="Apa tanda $x+#b#$ di dekat $x=#a#$?", why="Titik nolnya jauh di $-#b#$. Jadi kedua faktor positif di kedua sisi.")],
+   a="1..5", b="1..5")
+mc(r"Pada selang $(-\infty, -#a#)$, tanda dari $(x + #a#)(x - #b#)$ adalah", "Positif",
+   [("Negatif", "a_neg_mul", "Coba $x=-#a+1#$. Kurungnya bernilai $-1$ dan $-#a+b+1#$. Apa tanda hasil kalinya?"),
+    ("Nol", "b_zero", "Nilainya nol hanya di $x=-#a#$ dan $x=#b#$. Keduanya tidak ada di selang ini."),
+    ("Berubah-ubah", "", "Tanda hanya berubah saat melewati titik nol. Adakah titik nol di sebelah kiri $-#a#$?")],
+   steps=[S("Pilih bilangan uji", "x=-#a+1#", ask="Bilangan mana yang ada di kiri $-#a#$?", why="Satu bilangan mewakili seluruh selang."),
+          S("Lihat tanda setiap faktor", r"(-1)(-#a+b+1#)>0", skill="a_neg_mul", ask="Apa tanda setiap kurung di sana?", why="Dua faktor negatif memberi hasil positif.")],
+   a="1..5", b="1..6")
 
 node("b_ineq_q", "Pertidaksamaan kuadrat", "Quadratic inequalities", "b_sign b_fac_tri b_set", 3.8)
-mc(r"Penyelesaian $#expand((x-a)*(x+b))# > 0$ adalah", "$x < -#b#$ atau $x > #a#$", ["$-#b# < x < #a#$", "$x > #a#$", "$x < -#a#$ atau $x > #b#$"], a="2..6", b="1..5", where="a!=b")
-mc(r"Penyelesaian $x^2 < #a*a#$ adalah", "$-#a# < x < #a#$", ["$x < #a#$", r"$x < \pm #a#$", "$x < -#a#$ atau $x > #a#$"], a="2..12")
+lesson("Kumpulkan semuanya di satu ruas dan faktorkan. Titik nolnya membagi garis bilangan menjadi beberapa selang, lalu pilih selang yang tandanya diminta.",
+       r"(x-p)(x-q)>0,\ p<q:\quad x<p\text{ atau }x>q", viz=dict(fns=["(x+2)*(x-3)/2"], pts=[(-2, 0), (3, 0)]),
+       trap=r"$x^2<9$ tidak cukup dijawab $x<3$. Coba $x=-5$.")
+mc(r"Penyelesaian $#expand((x-a)*(x+b))# > 0$ adalah", "$x < -#b#$ atau $x > #a#$",
+   [("$-#b# < x < #a#$", "b_sign", "Coba $x=0$, yang ada di pilihan ini. Ruas kiri bernilai $-#a*b#$. Apakah lebih dari nol?"),
+    ("$x > #a#$", "b_sign", "Bagian ini sudah benar. Coba juga $x=-#b+1#$. Kedua kurungnya negatif."),
+    ("$x < -#a#$ atau $x > #b#$", "b_zero", "Bentuknya sudah benar, titik nolnya belum. Berapa $x$ yang membuat $x-#a#$ dan $x+#b#$ nol?")],
+   steps=[S("Faktorkan", "(x-#a#)(x+#b#)>0", skill="b_fac_tri", ask="Apa faktor ruas kirinya?", why="Tanda hasil kali bisa dibaca dari tanda faktornya."),
+          S("Tandai titik nol", "x=-#b#,\\quad x=#a#", skill="b_zero", ask="Di mana ruas kirinya nol?", why="Hanya di sini tandanya bisa berubah."),
+          S("Uji setiap selang", r"+\quad(-#b#)\quad-\quad(#a#)\quad+", skill="b_sign", ask="Apa tanda ruas kiri di setiap selang?", why="Di $x=0$ nilainya $-#a*b#$, dan tandanya berganti di setiap titik nol. Yang diminta adalah bagian positif.")],
+   a="2..6", b="1..5", where="a!=b")
+mc(r"Penyelesaian $x^2 < #a*a#$ adalah", "$-#a# < x < #a#$",
+   [("$x < #a#$", "", "Coba $x=-#a+1#$, yang ada di pilihan ini. Kuadratnya $#(a+1)**2#$."),
+    (r"$x < \pm #a#$", "", r"Tulisan ini tidak menyatakan selang. Bilangan mana saja yang jaraknya ke nol kurang dari $#a#$?"),
+    ("$x < -#a#$ atau $x > #a#$", "b_sign", "Coba $x=0$, yang jelas memenuhi. Apakah ia ada di pilihan ini?")],
+   steps=[S("Nolkan ruas kanan", "(x-#a#)(x+#a#)<0", skill="b_fac_ds", ask="Seperti apa bentuk faktornya setelah semua dikumpulkan di kiri?", why="Mengakarkan kedua ruas langsung sering menghilangkan sisi negatifnya."),
+          S("Ambil bagian negatif", "-#a#<x<#a#", skill="b_sign", ask="Di selang mana hasil kalinya negatif?", why="Di $x=0$ hasil kalinya $-#a*a#$, jadi selang yang memuat nol.")],
+   a="2..12")
 
 node("b_ineq_poly", "Pertidaksamaan polinom", "Polynomial inequalities", "b_ineq_q b_fac_full", 4.2)
-mc(r"Penyelesaian $x(x - #a#)(x + #b#) \geq 0$ adalah", r"$[-#b#, 0] \cup [#a#, \infty)$", [r"$(-\infty, -#b#] \cup [0, #a#]$", r"$[#a#, \infty)$", r"$[-#b#, #a#]$"], a="1..6", b="1..6")
-mc(r"Penyelesaian $x^2(x - #a#) > 0$ adalah", "$x > #a#$", ["$x < 0$ atau $x > #a#$", "$0 < x < #a#$", "$x > 0$"], a="1..25")
+lesson("Caranya sama dengan kuadrat, hanya titik nolnya lebih banyak. Mulai dari selang paling kanan, tempat semua faktor $x-a$ positif. Lalu bergerak ke kiri dan balik tanda di setiap titik nol dengan pangkat ganjil.",
+       r"x(x-2)(x+1):\quad-\ (-1)\ +\ (0)\ -\ (2)\ +",
+       trap=r"Pada $\ge$ dan $\le$, titik nolnya ikut. Pada $>$ dan $<$, tidak ikut.")
+mc(r"Penyelesaian $x(x - #a#)(x + #b#) \geq 0$ adalah", r"$[-#b#, 0] \cup [#a#, \infty)$",
+   [(r"$(-\infty, -#b#] \cup [0, #a#]$", "b_sign", "Itu bagian yang negatif. Coba $x=#a+1#$. Ketiga faktornya positif. Apakah ia ada di pilihanmu?"),
+    (r"$[#a#, \infty)$", "", r"Bagian ini sudah benar. Coba juga $x=-\frac12$. Ada berapa faktor yang negatif di sana?"),
+    (r"$[-#b#, #a#]$", "", r"Coba $x=\frac12$. Faktor $x$ dan $x+#b#$ positif, $x-#a#$ negatif. Apa tanda hasil kalinya?")],
+   steps=[S("Tandai titik nol", "x=-#b#,\\quad x=0,\\quad x=#a#", skill="b_zero", ask="Kapan setiap faktor nol?", why="Faktor $x$ sendiri nol di $x=0$."),
+          S("Isi tandanya", r"-\ (-#b#)\ +\ (0)\ -\ (#a#)\ +", skill="b_sign", ask="Apa tanda di selang paling kanan, dan bagaimana seterusnya ke kiri?", why="Setiap faktor berpangkat satu, jadi tandanya berganti di setiap titik nol."),
+          S("Ambil yang positif atau nol", r"[-#b#,0]\cup[#a#,\infty)", skill="b_set", ask="Selang mana yang diminta, dan apakah ujungnya ikut?", why=r"Tanda $\ge$ menyertakan titik nolnya.")],
+   a="1..6", b="1..6")
+mc(r"Penyelesaian $x^2(x - #a#) > 0$ adalah", "$x > #a#$",
+   [("$x < 0$ atau $x > #a#$", "b_sign", "Coba $x=-1$. $x^2$ positif, tetapi $x-#a#$ negatif. Tanda tidak berganti di titik nol berpangkat genap."),
+    ("$0 < x < #a#$", "b_sign", "Di selang ini $x^2$ positif dan $x-#a#$ negatif. Apa tanda hasil kalinya?"),
+    ("$x > 0$", "", "Sebagian sudah benar. Untuk $x$ di antara $0$ dan $#a#$, apa tanda $x-#a#$?")],
+   steps=[S("Periksa faktor kuadrat", r"x^2>0\ \text{ untuk }x\ne0", skill="a_pow_neg", ask="Apa tanda $x^2$?", why="Faktor ini tidak pernah negatif, jadi tidak menentukan tandanya."),
+          S("Periksa faktor sisanya", r"x-#a#>0\ \Rightarrow\ x>#a#", skill="b_ineq", ask="Kapan faktor yang satunya positif?", why="Di $x=0$ hasil kalinya nol, dan nol tidak diminta.")],
+   a="1..25")
 
 node("b_ineq_rat", "Pertidaksamaan pecahan", "Rational inequalities", "b_ineq_q b_rat_add", 4.4)
-mc(r"Penyelesaian $\dfrac{x - #a#}{x + #b#} \leq 0$ adalah", "$(-#b#, #a#]$", ["$[-#b#, #a#]$", r"$(-\infty, -#b#) \cup [#a#, \infty)$", r"$(-\infty, #a#]$"], a="1..6", b="1..6")
-mc(r"Penyelesaian $\dfrac{1}{x} < \dfrac{1}{#a#}$ adalah", "$x < 0$ atau $x > #a#$", ["$x > #a#$", "$x < #a#$", "$0 < x < #a#$"], a="2..25")
+lesson("Jangan mengalikan silang dengan penyebut yang memuat $x$, karena tandanya belum diketahui. Kumpulkan semuanya di satu ruas, jadikan satu pecahan, lalu baca tandanya dari pembilang dan penyebut.",
+       r"\frac{A}{B}<0\ \Longleftrightarrow\ A\text{ dan }B\text{ berlawanan tanda}", ex=2,
+       trap=r"Nilai yang membuat penyebut nol tidak pernah ikut, walaupun tandanya $\le$.")
+mc(r"Penyelesaian $\dfrac{x - #a#}{x + #b#} \leq 0$ adalah", "$(-#b#, #a#]$",
+   [("$[-#b#, #a#]$", "b_rat_undef", "Selangnya sudah benar. Masukkan $x=-#b#$. Berapa penyebutnya?"),
+    (r"$(-\infty, -#b#) \cup [#a#, \infty)$", "b_sign", r"Coba $x=0$. Nilainya $-\frac{#a#}{#b#}$, jadi memenuhi. Apakah $0$ ada di pilihanmu?"),
+    (r"$(-\infty, #a#]$", "b_ineq_flip", "Kamu mengalikan dengan penyebutnya seolah selalu positif. Coba $x=-#b+1#$. Pembilang dan penyebutnya negatif.")],
+   steps=[S("Tandai titik penting", r"x=#a#\ (\text{pembilang}),\quad x=-#b#\ (\text{penyebut})", skill="b_zero", ask="Kapan pembilang atau penyebutnya nol?", why="Tanda pecahan bisa berubah di kedua tempat itu."),
+          S("Isi tandanya", r"+\ (-#b#)\ -\ (#a#)\ +", skill="b_sign", ask="Apa tanda pecahannya di setiap selang?", why="Pembagian mengikuti aturan tanda yang sama dengan perkalian."),
+          S("Periksa ujungnya", r"(-#b#,#a#]", skill="b_rat_undef", ask="Ujung mana yang boleh ikut?", why="Di $#a#$ nilainya nol dan itu diminta. Di $-#b#$ pecahannya tidak terdefinisi.")],
+   a="1..6", b="1..6")
+mc(r"Penyelesaian $\dfrac{1}{x} < \dfrac{1}{#a#}$ adalah", "$x < 0$ atau $x > #a#$",
+   [("$x > #a#$", "b_ineq_flip", r"Bagian ini sudah benar. Coba juga $x=-1$. Apakah $-1<\frac{1}{#a#}$?"),
+    ("$x < #a#$", "", r"Coba $x=\frac12$. Nilai $\frac1x=2$. Apakah lebih kecil dari $\frac{1}{#a#}$?"),
+    ("$0 < x < #a#$", "b_sign", r"Coba $x=\frac12$. Nilai $\frac1x=2$. Apakah lebih kecil dari $\frac{1}{#a#}$?")],
+   steps=[S("Kumpulkan di satu ruas", r"\frac1x-\frac{1}{#a#}<0", skill="b_eq_both", ask="Bagaimana supaya ruas kanannya nol?", why="Tanda $x$ belum diketahui, jadi mengalikan silang berbahaya."),
+          S("Jadikan satu pecahan", r"\frac{#a#-x}{#a*x#}<0", skill="b_rat_add", ask="Berapa selisihnya sebagai satu pecahan?", why="Penyebut bersamanya $#a*x#$."),
+          S("Baca tandanya", r"-\ (0)\ +\ (#a#)\ -\quad\Rightarrow\quad x<0\text{ atau }x>#a#", skill="b_sign", ask="Di selang mana pembilang dan penyebutnya berlawanan tanda?", why="Pembilangnya positif di kiri $#a#$, penyebutnya positif di kanan $0$.")],
+   a="2..25")
 
 # ---------- nilai mutlak ----------
 node("b_abs_def", "Definisi nilai mutlak sebagai dua kasus", "Absolute value as two cases", "a_abs b_dist_neg b_ineq_not", 3.2)
-mc(r"Jika $x < #a#$, maka $|x - #a#|$ sama dengan", "$#a# - x$", ["$x - #a#$", "$x + #a#$", "$-x - #a#$"], a="1..15")
+lesson("Nilai mutlak menyatakan jarak, jadi tidak pernah negatif. Kalau isinya positif atau nol, biarkan. Kalau isinya negatif, balik tandanya.",
+       r"|A|=\begin{cases}A,&A\ge0\\-A,&A<0\end{cases}", viz=dict(fns=["abs(x-2)"], pts=[(2, 0)]),
+       trap="$-A$ di sini bernilai positif, karena $A$-nya sendiri negatif.")
+mc(r"Jika $x < #a#$, maka $|x - #a#|$ sama dengan", "$#a# - x$",
+   [("$x - #a#$", "", "Coba $x=#a-1#$, yang memenuhi syarat. Pilihan ini bernilai $-1$. Bisakah jarak negatif?"),
+    ("$x + #a#$", "", "Coba $x=-20$. Jaraknya ke $#a#$ adalah $#20+a#$. Berapa nilai pilihan ini?"),
+    ("$-x - #a#$", "b_dist_neg", "Tanda $x$ sudah berbalik. Tanda $-#a#$ juga harus berbalik.")],
+   steps=[S("Periksa tanda isinya", "x-#a#<0", skill="b_ineq", ask="Positif atau negatifkah isinya kalau $x<#a#$?", why="Kurangi kedua ruas dari $x<#a#$ dengan $#a#$."),
+          S("Balik tandanya", "-(x-#a#)=#a#-x", skill="b_dist_neg", ask="Bagaimana membuatnya positif?", why="Lawan dari bilangan negatif adalah positif. Kedua suku berganti tanda.")],
+   a="1..15")
 
 node("b_abs_eq", "Persamaan nilai mutlak", "Absolute value equations", "b_abs_def b_eq2", 3.4)
-q(r"Selesaikan $|#p#x - #a#| = #b#$", ["Rational(a+b,p)", "Rational(a-b,p)"], labels=["$x_1 =$", "$x_2 =$"], un=True, p="2..3", a="1..7", b="2..9", where="a!=b")
-mc(r"Penyelesaian $|x + #a#| = -#b#$ adalah", "Tidak ada", ["$x = -#a+b#$", "$x = #b-a#$", "Semua bilangan real"], a="1..5", b="6..9")
+lesson("Dua bilangan punya jarak yang sama dari nol: $5$ dan $-5$. Jadi isi nilai mutlaknya bisa bernilai $b$ atau $-b$, dan keduanya menjadi persamaan sendiri.",
+       r"|A|=b\ \Rightarrow\ A=b\ \text{ atau }\ A=-b\qquad(b\ge0)",
+       trap="Kalau ruas kanannya negatif, tidak ada penyelesaian.")
+q(r"Selesaikan $|#p#x - #a#| = #b#$", ["Rational(a+b,p)", "Rational(a-b,p)"],
+  {"-Rational(a+b,p)": ("", "Kamu membalik tanda jawaban pertama. Yang bisa bernilai $#b#$ atau $-#b#$ adalah isinya, $#p#x-#a#$."),
+   "Rational(b-a,p)": ("b_eq1", "Dari $#p#x-#a#=#b#$, apa yang membatalkan $-#a#$?"),
+   "a+b": ("b_eq2", "Itu nilai $#p#x$. Masih perlu dibagi $#p#$.")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["Rational(a+b,p)", "Rational(a-b,p)"])),
+  steps=[S("Pecah menjadi dua", r"#p#x-#a#=#b#\quad\text{atau}\quad#p#x-#a#=-#b#", ask="Berapa saja nilai isinya supaya jaraknya ke nol $#b#$?", why="$#b#$ dan $-#b#$ sama jauhnya dari nol."),
+         S("Selesaikan yang pertama", l="x_1 =", a="Rational(a+b,p)", skill="b_eq2", ask="Berapa $x$ dari persamaan pertama?", why="$#p#x=#a+b#$, lalu dibagi $#p#$."),
+         S("Selesaikan yang kedua", l="x_2 =", a="Rational(a-b,p)", skill="b_eq2", ask="Berapa $x$ dari persamaan kedua?", why="$#p#x=#a-b#$, lalu dibagi $#p#$.")],
+  p="2..3", a="1..7", b="2..9", where="a!=b")
+mc(r"Penyelesaian $|x + #a#| = -#b#$ adalah", "Tidak ada",
+   [("$x = -#a+b#$", "", "Coba masukkan. $|-#b#|=#b#$, bukan $-#b#$."),
+    ("$x = #b-a#$", "", "Coba masukkan. $|#b#|=#b#$, bukan $-#b#$."),
+    ("Semua bilangan real", "", "Coba $x=0$. $|#a#|=#a#$. Apakah sama dengan $-#b#$?")],
+   msg="Ruas kiri sebuah jarak, jadi paling kecil nol. Ia tidak pernah mencapai $-#b#$.",
+   a="1..5", b="6..9")
 
 node("b_abs_ineq", "Pertidaksamaan nilai mutlak", "Absolute value inequalities", "b_abs_eq b_ineq_comp", 3.7)
-mc(r"Penyelesaian $|x - #a#| < #b#$ adalah", "$#a-b# < x < #a+b#$", ["$x < #a+b#$", "$x < #a-b#$ atau $x > #a+b#$", "$-#b# < x < #b#$"], a="1..5", b="2..6")
-mc(r"Penyelesaian $|x - #a#| > #b#$ adalah", "$x < #a-b#$ atau $x > #a+b#$", ["$x > #a+b#$", "$#a-b# < x < #a+b#$", r"$x > \pm #a+b#$"], a="1..5", b="2..6")
-mc(r"“Jarak $x$ ke $#a#$ kurang dari $#d:b/10#$” ditulis", "$|x - #a#| < #d:b/10#$", ["$|x + #a#| < #d:b/10#$", "$|x| - #a# < #d:b/10#$", "$|x - #d:b/10#| < #a#$"], a="2..6", b=[1, 2, 5])
+lesson("Baca $|x-a|$ sebagai jarak $x$ ke $a$. Jarak kurang dari $b$ berarti $x$ berada di sekitar $a$. Jarak lebih dari $b$ berarti $x$ berada di luar, di kiri atau di kanan.",
+       r"|x-a|<b\ \Longleftrightarrow\ a-b<x<a+b", fig=numline([(-1, 5, False, False)], pts=[(2, "a")]),
+       trap="$|x+3|$ adalah jarak $x$ ke $-3$.")
+mc(r"Penyelesaian $|x - #a#| < #b#$ adalah", "$#a-b# < x < #a+b#$",
+   [("$x < #a+b#$", "", "Coba $x=#a-b-1#$, yang ada di pilihan ini. Berapa jaraknya ke $#a#$?"),
+    ("$x < #a-b#$ atau $x > #a+b#$", "", "Itu bilangan yang jaraknya lebih dari $#b#$. Coba $x=#a#$, yang jaraknya nol."),
+    ("$-#b# < x < #b#$", "", "Itu jarak ke nol. Di soal, jarak diukur dari bilangan berapa?")],
+   steps=[S("Tulis sebagai pertidaksamaan ganda", "-#b#<x-#a#<#b#", ask="Di antara nilai berapa saja isinya boleh berada?", why="Jaraknya ke nol harus kurang dari $#b#$ di kedua sisi."),
+          S("Tambahkan ke ketiga bagian", "#a-b#<x<#a+b#", skill="b_ineq_comp", ask="Bagaimana supaya di tengah tersisa $x$?", why="$#a#$ ditambahkan di kiri, tengah, dan kanan.")],
+   a="1..5", b="2..6")
+mc(r"Penyelesaian $|x - #a#| > #b#$ adalah", "$x < #a-b#$ atau $x > #a+b#$",
+   [("$x > #a+b#$", "", "Bagian kanan sudah benar. Bilangan di kiri $#a#$ juga bisa berjarak lebih dari $#b#$. Coba $x=#a-b-1#$."),
+    ("$#a-b# < x < #a+b#$", "", "Itu bilangan yang jaraknya kurang dari $#b#$. Coba $x=#a#$, yang jaraknya nol."),
+    (r"$x > \pm #a+b#$", "", "Tulisan ini tidak menyatakan selang. Tulis batas kiri dan batas kanannya terpisah.")],
+   steps=[S("Pecah menjadi dua", r"x-#a#>#b#\quad\text{atau}\quad x-#a#<-#b#", skill="b_abs_def", ask="Isinya harus berada di mana supaya jaraknya ke nol lebih dari $#b#$?", why="Bisa jauh ke kanan atau jauh ke kiri."),
+          S("Selesaikan keduanya", r"x>#a+b#\quad\text{atau}\quad x<#a-b#", skill="b_ineq", ask="Berapa batas untuk $x$?", why="Tambahkan $#a#$ ke kedua ruas di setiap pertidaksamaan.")],
+   a="1..5", b="2..6")
+mc(r"“Jarak $x$ ke $#a#$ kurang dari $#d:b/10#$” ditulis", "$|x - #a#| < #d:b/10#$",
+   [("$|x + #a#| < #d:b/10#$", "", "Coba $x=#a#$, yang jaraknya nol. Pilihan ini memberi $|#2*a#|$."),
+    ("$|x| - #a# < #d:b/10#$", "", "Coba $x=0$. Jaraknya ke $#a#$ adalah $#a#$, tetapi pilihan ini memberi $-#a#$, yang lolos."),
+    ("$|x - #d:b/10#| < #a#$", "", "Kedua bilangannya tertukar. Dari titik mana jaraknya diukur?")],
+   msg="Selisih $x-#a#$ memberi jarak bertanda, dan nilai mutlak membuang tandanya. Kalimat seperti ini dipakai di definisi limit.",
+   a="2..6", b=[1, 2, 5])
 
 # ---------- sistem persamaan ----------
 node("b_sys", "Sistem persamaan linear dua variabel", "Linear systems in two variables", "b_formula b_eq_paren", 3.4)
-q(r"Selesaikan $y = #a#x - #b#$ dan $#c#x + y = #(a+c)*s-b#$.", ["s", "a*s-b"], labels=["$x =$", "$y =$"], a="2..4", b="1..5", c="2..5", s="2..4")
-q(r"Selesaikan $#a#x + #b#y = #a*s+b*t#$ dan $#c#x - #b#y = #c*s-b*t#$.", ["s", "t"], labels=["$x =$", "$y =$"], a="2..4", b="2..5", c="1..3", s="2..5", t=[-2, -1, 1, 2, 3], where="c>1")
+lesson("Ubah dua persamaan dengan dua huruf menjadi satu persamaan dengan satu huruf. Caranya mengganti satu huruf dengan bentuk yang nilainya sama, atau menjumlahkan kedua persamaan kalau satu huruf saling menghapus.",
+       r"y=2x-1,\ 3x+y=9\ \Rightarrow\ 3x+(2x-1)=9\ \Rightarrow\ x=2,\ y=3",
+       viz=dict(fns=["2*x-1", "9-3*x"], pts=[(2, 3)], x=(-3, 7), y=(-4, 6)),
+       trap="Setelah $x$ ketemu, jangan lupa menghitung $y$. Jawabannya titik potong kedua garis.")
+q(r"Selesaikan $y = #a#x - #b#$ dan $#c#x + y = #(a+c)*s-b#$.", ["s", "a*s-b"],
+  {"s-Rational(2*b,a+c)": ("b_eq2", "Penggantian $y$ sudah benar. Apa yang membatalkan $-#b#$ di ruas kiri?"),
+   "(a+c)*s": ("b_eq1", "Itu nilai $#a+c#x$. Masih perlu dibagi.")},
+  labels=["$x =$", "$y =$"], work=work(vals={"#a+c#x": "(a+c)*s"}),
+  steps=[S("Ganti y", "#c#x+(#a#x-#b#)=#(a+c)*s-b#", skill="b_formula", ask="Apa yang bisa menggantikan $y$ di persamaan kedua?", why="Persamaan pertama menyatakan $y$ sama dengan bentuk itu."),
+         S("Gabungkan suku x", l="#a+c#x =", a="(a+c)*s", skill="b_eq2", ask="Seperti apa persamaannya setelah suku sejenis digabung?", why="Tambahkan $#b#$ ke kedua ruas."),
+         S("Hitung x", l="x =", a="s", skill="b_eq1", ask="Berapa $x$?", why="Sekarang satu huruf sudah diketahui."),
+         S("Hitung y", l="y =", a="a*s-b", skill="b_eval", ask="Berapa $y$ untuk $x$ itu?", why="Masukkan ke persamaan pertama, yang paling mudah.")],
+  a="2..4", b="1..5", c="2..5", s="2..4")
+q(r"Selesaikan $#a#x + #b#y = #a*s+b*t#$ dan $#c#x - #b#y = #c*s-b*t#$.", ["s", "t"],
+  {"(a+c)*s": ("b_eq1", "Itu nilai $#a+c#x$ setelah kedua persamaan dijumlahkan. Masih perlu dibagi."),
+   "Piecewise((-t, Ne(-t,s)),(nan,True))": ("a_neg_sub", "Besarnya sudah benar. Masukkan ke persamaan pertama dan periksa tanda $y$.")},
+  labels=["$x =$", "$y =$"], work=work(vals={"#a+c#x": "(a+c)*s", "#b#y": "b*t"}),
+  steps=[S("Jumlahkan kedua persamaan", l="#a+c#x =", a="(a+c)*s", skill="b_like", ask="Huruf mana yang hilang kalau kedua persamaan dijumlahkan?", why="$+#b#y$ dan $-#b#y$ saling menghapus."),
+         S("Hitung x", l="x =", a="s", skill="b_eq1", ask="Berapa $x$?", why="Bagi kedua ruas dengan $#a+c#$."),
+         S("Masukkan ke persamaan pertama", l="#b#y =", a="b*t", skill="b_eval", ask="Apa yang tersisa untuk $y$ setelah $x$ diganti?", why="$#a*s+b*t#-#a*s#=#b*t#$."),
+         S("Hitung y", l="y =", a="t", skill="b_eq1", ask="Berapa $y$?", why=r"Cek di persamaan kedua: $#c#\cdot#s#-#b#\cdot(#t#)=#c*s-b*t#$.")],
+  a="2..4", b="2..5", c="1..3", s="2..5", t=[-2, -1, 1, 2, 3], where="c>1")
 
 node("b_sys_words", "Soal cerita sistem persamaan", "Word problems with systems", "b_sys b_words_eq", 3.7)
-q(r"Tiket dewasa $#p#$ ribu dan tiket anak $#r#$ ribu rupiah. Terjual $#m+n#$ tiket seharga $#p*m+r*n#$ ribu rupiah. Berapa tiket dewasa yang terjual?", "m", {"n": ""}, p=[20, 30, 40, 50], r=[10, 15], m=[5, 8, 12, 15, 20], n=[6, 10, 16, 25, 30])
+lesson("Beri satu huruf untuk setiap hal yang belum diketahui. Setiap keterangan di soal menjadi satu persamaan. Biasanya satu untuk banyaknya dan satu untuk nilainya.",
+       r"\text{banyaknya: }x+y=\ldots,\qquad\text{harganya: }px+ry=\ldots",
+       trap="Jangan mencampur satuan. Banyak tiket dan harga masuk ke persamaan yang berbeda.")
+q(r"Tiket dewasa $#p#$ ribu dan tiket anak $#r#$ ribu rupiah. Terjual $#m+n#$ tiket seharga $#p*m+r*n#$ ribu rupiah. Berapa tiket dewasa yang terjual?", "m",
+  {"n": ("", "Itu banyaknya tiket anak. Yang ditanya tiket dewasa."),
+   "Rational(p*m+r*n,p+r)": ("", "Itu kalau kedua jenis tiket terjual sama banyak. Soal hanya memberi jumlah keduanya, $#m+n#$.")},
+  steps=[S("Tulis kedua persamaan", "x+y=#m+n#,\\quad #p#x+#r#y=#p*m+r*n#", skill="b_words_eq", ask="Kalau ada $x$ tiket dewasa dan $y$ tiket anak, apa dua persamaannya?", why="Satu untuk banyaknya tiket, satu untuk uangnya."),
+         S("Ganti y", "#p#x+#r#(#m+n#-x)=#p*m+r*n#", skill="b_sys", ask="Bagaimana menyatakan $y$ dengan $x$?", why="Tiket anak adalah semua tiket yang bukan tiket dewasa."),
+         S("Gabungkan suku x", "#p-r#x=#p*m+r*n#-#r*(m+n)#=#(p-r)*m#", skill="b_eq_paren", ask="Seperti apa persamaannya setelah kurung dibuka?", why="$#r#$ kali seluruh tiket pindah ke kanan. Sisanya selisih harga yang dibayar tiket dewasa."),
+         S("Hitung x", "x=#m#", a="m", skill="b_eq1", ask="Berapa tiket dewasa?", why=r"Cek: $#p#\cdot#m#+#r#\cdot#n#=#p*m+r*n#$.")],
+  p=[20, 30, 40, 50], r=[10, 15], m=[5, 8, 12, 15, 20], n=[6, 10, 16, 25, 30])
 
 node("b_sys_non", "Sistem dengan persamaan kuadrat", "Nonlinear systems", "b_sys b_q_fac", 4.0)
-q(r"Kurva $y = x^2$ dan garis $y = #a-b#x + #a*b#$ berpotongan di $x$ berapa saja?", ["a", "-b"], labels=["$x_1 =$", "$x_2 =$"], un=True, a="2..7", b="1..5", where="a-b>1")
+lesson("Di titik potong, kedua kurva punya $x$ dan $y$ yang sama. Samakan kedua rumus $y$, lalu selesaikan persamaan kuadrat yang muncul. Langkah ini juga membuka soal luas daerah di antara dua kurva.",
+       r"x^2=x+2\ \Rightarrow\ (x-2)(x+1)=0\ \Rightarrow\ x=2\text{ atau }x=-1",
+       viz=dict(fns=["x**2", "x+2"], pts=[(-1, 1), (2, 4)], x=(-4, 4), y=(-1, 7)),
+       trap="Parabola dan garis bisa berpotongan di dua titik. Cari keduanya.")
+q(r"Kurva $y = x^2$ dan garis $y = #a-b#x + #a*b#$ berpotongan di $x$ berapa saja?", ["a", "-b"],
+  {"-a": ("b_zero", "Faktornya $x-#a#$. Berapa $x$ yang membuatnya nol?"),
+   "b": ("b_zero", "Faktornya $x+#b#$. Berapa $x$ yang membuatnya nol?")},
+  labels=["$x_1 =$", "$x_2 =$"], un=True, work=work(solve=("x", ["a", "-b"])),
+  steps=[S("Samakan kedua y", "x^2=#a-b#x+#a*b#", skill="b_sys", ask="Apa yang sama di titik potong?", why="Titik potong ada di kedua grafik, jadi kedua rumus memberi $y$ yang sama."),
+         S("Nolkan dan faktorkan", "x^2-#a-b#x-#a*b#=(x-#a#)(x+#b#)=0", skill="b_q_fac", ask="Seperti apa faktornya setelah semua dikumpulkan di kiri?", why="Hasil kali kedua bilangannya $-#a*b#$, jumlahnya $-#a-b#$."),
+         S("Baca akar pertama", l="x_1 =", a="a", skill="b_zero", ask="Kapan kurung pertama nol?", why="Di sini $y=#a*a#$ pada kedua grafik."),
+         S("Baca akar kedua", l="x_2 =", a="-b", skill="b_zero", ask="Kapan kurung kedua nol?", why="Di sini $y=#b*b#$ pada kedua grafik.")],
+  a="2..7", b="1..5", where="a-b>1")
 
 node("b_sys3", "Sistem tiga variabel", "Systems in three variables", "b_sys", 4.2)
-q(r"Selesaikan $x + y + z = #a+b+c#$, $x - y = #a-b#$, dan $y + z = #b+c#$.", ["a", "b", "c"], labels=["$x =$", "$y =$", "$z =$"], a="3..6", b="1..2", c="2..5")
+lesson("Kurangkan atau jumlahkan persamaan sampai hurufnya tinggal sedikit. Begitu satu nilai ketemu, masukkan ke persamaan lain, satu per satu. Lihat dulu apakah ada kelompok huruf yang muncul di dua persamaan.",
+       r"x+(y+z)=9,\ \ y+z=5\ \Rightarrow\ x=4",
+       trap="Periksa hasilnya di ketiga persamaan.")
+q(r"Selesaikan $x + y + z = #a+b+c#$, $x - y = #a-b#$, dan $y + z = #b+c#$.", ["a", "b", "c"],
+  {"-b": ("b_eq1", "Dari $x-y=#a-b#$, coba masukkan $x=#a#$. Bilangan apa yang dikurangkan dari $#a#$ supaya tersisa $#a-b#$?"),
+   "a+b+c": ("", "Itu jumlah ketiganya. Persamaan mana yang bisa dikurangkan supaya hanya $x$ yang tersisa?")},
+  labels=["$x =$", "$y =$", "$z =$"],
+  steps=[S("Kurangkan persamaan ketiga", "x=#a+b+c#-#b+c#=#a#", skill="b_sys", ask="Kelompok huruf mana yang muncul di persamaan pertama dan ketiga?", why="$y+z$ habis sekaligus, jadi tersisa $x$."),
+         S("Hitung y", "y=#a#-#a-b#=#b#", skill="b_eq1", ask="Berapa $y$ dari $x-y=#a-b#$?", why="$y$ adalah selisih antara $x$ dan $#a-b#$."),
+         S("Hitung z", l="z =", a="c", skill="b_eq1", ask="Berapa $z$ dari $y+z=#b+c#$?", why="Cek: $#a#+#b#+#c#=#a+b+c#$.")],
+  a="3..6", b="1..2", c="2..5")
