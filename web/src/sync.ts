@@ -8,7 +8,7 @@ const waiting = new Map<string, Item>();
 let timer = 0, busy = false, off = false, wait = 15e3;
 export function push(name: string, session: Session, user?: string, delay = 400) {
   if (off || deleting || !session.events.length) return;
-  waiting.set(`${user ?? name}/${session.started}`, { name, session, user });
+  waiting.set(`${user ?? name}/${session.started}/${session.seed}`, { name, session, user });
   clearTimeout(timer); timer = window.setTimeout(send, delay);
 }
 /** Sends one run now. True once the server has it. */
@@ -34,28 +34,9 @@ addEventListener("online", () => void send());
 import { account, user } from "./store.ts";
 import { drain } from "../server/queue.ts";
 import { L } from "./i18n.ts";
-import type { Attempt, Learner, Profile, Session as Practice } from "./learn/types.ts";
-import { loadGraph, type Graph } from "./data.ts";
+import * as log from "./learn/log.ts";
+import { loadGraph } from "./data.ts";
 import { summarize, type Room } from "./class-data.ts";
-
-interface Log {
-  sessionAt(): number;
-  session(): Practice | null;
-  mergeSession(s: Practice | null, at: number): void;
-  clearLocal(): Promise<boolean>;
-  flush(): void;
-  attempts(): Attempt[];
-  pending(): Attempt[];
-  profile(): Profile;
-  profileAt(): number;
-  markSent(ids: string[], at?: number): void;
-  merge(rows: Attempt[], profile?: Profile | null, at?: number): void;
-  changed(fn: () => void): () => void;
-  installSync(fn: () => Promise<unknown>): void;
-}
-// Optional in probe-only builds. Bind after the store/log module cycle has initialized.
-const log = Object.values(import.meta.glob<Log>("./learn/log.ts", { eager: true }))[0];
-const model = Object.values(import.meta.glob<{ learner(g: Graph): Promise<Pick<Learner,"state"|"topic">> }>("./learn/model.ts"))[0];
 
 export async function classRequest<T>(action?: string, data: object = {}, id = account()?.id): Promise<T> {
   if (!id || id !== account()?.id) throw new Error("401");
@@ -69,9 +50,9 @@ export async function classRequest<T>(action?: string, data: object = {}, id = a
   return result as T;
 }
 export async function mySummary() {
-  if (!log || !model) return;
   const g = await loadGraph();
-  return summarize(g, await (await model()).learner(g), log.attempts());
+  const { learner } = await import("./learn/model.ts");
+  return summarize(g, await learner(g), log.attempts());
 }
 
 let retry = 0, pause = 5000, running: Promise<void> | undefined, dirty = false;
@@ -79,7 +60,6 @@ let deleting = false, draftAt = 0;
 let current = "", cursor = 0, sentAt = 0, joined: boolean | undefined, previous = "";
 export function membershipChanged() { joined = undefined; previous = ""; schedule(); }
 function schedule(delay = 1200) {
-  if (!log) return;
   clearTimeout(retry);
   retry = window.setTimeout(() => void sync(false), delay);
 }
@@ -124,6 +104,7 @@ async function transfer(pull: boolean) {
       if (!page.more) break;
     }
   }
+  check();
   const at = log.profileAt();
   if (at > sentAt) {
     await request("profile", { profile: log.profile(), profileAt: at });
@@ -131,7 +112,8 @@ async function transfer(pull: boolean) {
   }
   await drain(log.pending(), async attempts => { await request("attempts", { attempts }); },
     ids => { check(); log.markSent(ids); });
-  if (!id || !model) return;
+  if (!id) return;
+  check();
   const stamp = log.sessionAt();
   if (stamp > draftAt) {
     await request("draft", { at: stamp, session: log.session() });
@@ -141,6 +123,7 @@ async function transfer(pull: boolean) {
     const { rooms } = await classRequest<{ rooms: Room[] }>(undefined, {}, id);
     joined = rooms.some(r => !r.owner);
   }
+  check();
   if (joined) {
     const summary = await mySummary(), snapshot = JSON.stringify(summary);
     if (snapshot !== previous) {
@@ -168,7 +151,7 @@ async function sync(pull = true): Promise<void> {
   }).finally(() => { running = undefined; dirty = false; });
   return running;
 }
-if (log) queueMicrotask(() => {
+queueMicrotask(() => {
   log.installSync(sync);
   addEventListener("focus", () => { if (account()) void sync(); });
   log.changed(() => { if (running) dirty = true; else schedule(); });
