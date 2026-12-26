@@ -13,6 +13,12 @@ export type Ast =
   | { t: "log"; b: Ast; a: Ast }
   | { t: "abs"; a: Ast }
   | { t: "fact"; a: Ast }
+  | { t: "special"; n: "DNE" | "infty" }
+  | { t: "rel"; op: string; a: Ast; b: Ast }
+  | { t: "derivative"; v: string; a: Ast }
+  | { t: "int"; v: string; a: Ast; lo?: Ast; hi?: Ast }
+  | { t: "lim"; v: string; a: Ast; to: Ast; side?: "+" | "-" }
+  | { t: "bounds"; a: Ast; lo: Ast; hi: Ast }
   | { t: "mixed"; w: number; a: Ast };
 
 export class ParseError extends Error {
@@ -24,12 +30,35 @@ const FN: Record<string, string> = {
   sin: "sin", cos: "cos", tan: "tan", tg: "tan", sec: "sec", csc: "csc", cosec: "csc", cot: "cot", ctg: "cot",
   arcsin: "asin", arccos: "acos", arctan: "atan", arctg: "atan", ln: "ln", exp: "exp",
 };
-const INV: Record<string, string> = { sin: "asin", cos: "acos", tan: "atan" };
+for (const f of ["sinh", "cosh", "tanh"]) {
+  FN[f] = f;
+  for (const prefix of ["a", "ar", "arc"]) FN[prefix + f] = "a" + f;
+}
+const WORDS = [...Object.keys(FN), "log", "lim", "DNE", "infty", "sqrt"].sort((a, b) => b.length - a.length);
+const INV: Record<string, string> = { sin: "asin", cos: "acos", tan: "atan", sinh: "asinh", cosh: "acosh", tanh: "atanh" };
 const SKIP = new Set(["left", "right", "displaystyle", "mleft", "mright", "big", "Big", "bigl", "bigr", "limits", "quad", ",", ";", ":", "!", " ", "mathrm", "text"]);
 
 type Tok = { k: "num" | "id" | "cmd" | "sym"; v: string };
 
 function lex(s: string): Tok[] {
+  if (s.length > 3000) throw new ParseError("unsure");
+  s = s.replace(/\\(?:mathrm|text|operatorname)\{(d[xyut]?|DNE)\}/g, "$1")
+    .replace(/\\(?:left|right|mleft|mright)(?![a-z])|\\[,;! ]/g, "")
+    .replace(/\\(?:lvert|rvert|vert|mid)\b/g, "|")
+    .replace(/\\(?:d|t)?frac\s*\{\s*d\s*([yuf]?)\s*\}\s*\{\s*d\s*([xut])\s*\}/g, "d$1/d$2")
+    .replace(/\\(?:d|t)?frac\{d\^\{?2\}?y\}\{dx\^\{?2\}?\}/g, "y''")
+    .replace(/d\s*([yuf])\s*\/\s*d\s*x/g, "$1'")
+    .replace(/d\s*\/\s*d\s*([xut])/g, "\\diff$1 ")
+    .replace(/\^\{((?:\\prime\s*)+)\}/g, "$1").replace(/\\prime|′/g, "'").replace(/″/g, "''")
+    .replace(/([fg]'*)\s*\(\s*x\s*\)/g, "$1")
+    .replace(/\\(?:to|rightarrow)(?![a-z])|->/g, "→").replace(/∞/g, "\\infty ").replace(/∫/g, "\\int ")
+    .replace(/⁻¹/g, "^{-1}").replace(/²/g, "^{2}").replace(/³/g, "^{3}")
+    .replace(/\\(?:geq?|leq?|neq?)\b|[<>!]=/g, m => m.includes("g") || m[0] === ">" ? "≥" : m.includes("l") || m[0] === "<" ? "≤" : "≠")
+    .replace(/\\arc\s+\\?/g, "\\arc").replace(/arc\s+\\/g, "\\arc")
+    .replace(/\\(lim|int)\b\s*\\limits/g, "\\$1")
+    .replace(/(\\lim|lim)\s*[_]?\s*\{?\s*([a-z])\s*→\s*(-?(?:\\infty|\d+(?:[.,]\d+)?|[a-z]))\s*(?:\^?\{?([+-])\}?)?\s*\}?/g,
+      (_, f, v, n, side) => f + "_{" + v + "→" + n + (side ?? "") + "} ")
+    .replace(/\\big(?:g)?[lr]?\s*\./gi, "").replace(/^\s*\./, m => s.includes("|_") ? "" : m);
   const out: Tok[] = [];
   let i = 0;
   while (i < s.length) {
@@ -63,13 +92,22 @@ function lex(s: string): Tok[] {
   // letters typed one by one: s i n → sin
   for (let j = 0; j < out.length; j++) {
     if (out[j].k !== "id") continue;
-    for (const n of ["arcsin", "arccos", "arctan", "cosec", "sin", "cos", "tan", "sec", "csc", "cot", "exp", "tg", "ln"]) {
+    for (const n of WORDS) {
       if (out.slice(j, j + n.length).every((t) => t.k === "id") && out.slice(j, j + n.length).map((t) => t.v).join("") === n) {
         out.splice(j, n.length, { k: "cmd", v: n });
         break;
       }
     }
   }
+  let integral = false;
+  for (let j = 0; j < out.length; j++) {
+    if (out[j].v === "int") integral = true;
+    if (integral && out[j].v === "d" && /^[xut]$/.test(out[j+1]?.v)) {
+      out.splice(j, 2, { k: "sym", v: "d" + out[j+1].v });
+      integral = false;
+    }
+  }
+  if (out.length > 512) throw new ParseError("unsure");
   return out;
 }
 
@@ -98,7 +136,7 @@ export function parse(src: string): Ast {
     const t = T[p];
     if (!t) return false;
     if (t.k !== "sym") return true;
-    if (t.v === "|") return bars === 0;
+    if (t.v === "|") return bars === 0 && T[p+1]?.v !== "_";
     return t.v === "(" || t.v === "{" || t.v === "[";
   }
   function term(): Ast {
@@ -136,15 +174,30 @@ export function parse(src: string): Ast {
     if (t.k === "num" && t.v.length > 1 && !t.v.includes(".")) { T.splice(p, 1, { k: "num", v: t.v[0] }, { k: "num", v: t.v.slice(1) }); }
     return primary();
   }
+  function bounds() {
+    let lo: Ast | undefined, hi: Ast | undefined;
+    for (let i = 0; i < 2 && (peek("_") || peek("^")); i++) {
+      const lower = T[p++].v === "_";
+      const n = peek("-") ? signed() : group();
+      if (lower) lo = n; else hi = n;
+    }
+    return { lo, hi };
+  }
   function power(): Ast {
+    const square = peek("[");
     let a = primary();
+    if (square && peek("_")) {
+      const {lo, hi} = bounds();
+      if (!lo || !hi) throw new ParseError("bounds");
+      return { t: "bounds", a, lo, hi };
+    }
     for (;;) {
       if (peek("!")) { p++; a = { t: "fact", a }; }
       else if (peek("^")) {
         p++;
         if (peek("{") && T[p + 1]?.v === "circ") { p += 2; eat("}"); a = { t: "mul", s: [a, { t: "div", a: { t: "var", n: "pi" }, b: { t: "num", v: 180 } }] }; }
         else if (T[p]?.v === "circ") { p++; a = { t: "mul", s: [a, { t: "div", a: { t: "var", n: "pi" }, b: { t: "num", v: 180 } }] }; }
-        else a = { t: "pow", a, b: group() };
+        else a = { t: "pow", a, b: peek("-") ? signed() : primary() };
       } else return a;
     }
   }
@@ -163,7 +216,11 @@ export function parse(src: string): Ast {
     const t = T[p++];
     if (!t) throw new ParseError("empty");
     if (t.k === "num") return { t: "num", v: Number(t.v), ...(t.v.includes(".") ? { dec: true } : {}) };
-    if (t.k === "id") return { t: "var", n: t.v };
+    if (t.k === "id") {
+      let n = t.v;
+      while (peek("'")) { n += "'"; p++; }
+      return { t: "var", n };
+    }
     if (t.k === "sym") {
       if (t.v === "(" || t.v === "[" || t.v === "{") {
         const close = t.v === "(" ? ")" : t.v === "[" ? "]" : "}";
@@ -178,6 +235,26 @@ export function parse(src: string): Ast {
       throw new ParseError(t.v === ")" ? "bracket" : "syntax");
     }
     const c = t.v;
+    if (c === "infty" || c === "DNE") return { t: "special", n: c };
+    if (c.startsWith("diff")) return { t: "derivative", v: c.slice(4), a: term() };
+    if (c === "int") {
+      const {lo, hi} = bounds();
+      if (!!lo !== !!hi) throw new ParseError("bounds");
+      const a: Ast = /^d[xut]$/.test(T[p]?.v) ? { t: "num", v: 1 } : expr();
+      if (!/^d[xut]$/.test(T[p]?.v)) throw new ParseError("dx");
+      return { t: "int", v: T[p++].v[1], a, lo, hi };
+    }
+    if (c === "lim") {
+      eat("_"); eat("{");
+      const v = T[p++]?.v;
+      eat("→");
+      let side: "+" | "-" | undefined;
+      const end = T.findIndex((t, i) => i >= p && t.v === "}");
+      if (["+", "-"].includes(T[end-1]?.v)) side = T.splice(end-1, 1)[0].v as "+" | "-";
+      const to = expr();
+      eat("}");
+      return { t: "lim", v, to, side, a: expr() };
+    }
     if (c === "pi") return { t: "var", n: "pi" };
     if (c === "theta") return { t: "var", n: "th" };
     if (c === "placeholder") throw new ParseError("empty");
@@ -197,7 +274,7 @@ export function parse(src: string): Ast {
       let n = FN[c], e: Ast | null = null;
       if (peek("^")) {
         p++;
-        e = group();
+        e = peek("-") ? signed() : group();
         if (e.t === "neg" && e.a.t === "num" && e.a.v === 1 && INV[n]) { n = INV[n]; e = null; }
       }
       const f: Ast = { t: "fn", n, a: arg() };
@@ -207,7 +284,14 @@ export function parse(src: string): Ast {
   }
 
   if (!T.length) throw new ParseError("empty");
-  const a = expr();
+  let a = expr();
+  if (peek("|") && T[p+1]?.v === "_") {
+    p++;
+    const {lo, hi} = bounds();
+    if (!lo || !hi) throw new ParseError("bounds");
+    a = { t: "bounds", a, lo, hi };
+  }
+  if (T[p] && ["=", "≥", "≤", "<", ">", "≠"].includes(T[p].v)) a = { t: "rel", op: T[p++].v, a, b: expr() };
   if (p < T.length) throw new ParseError(peek(")") || peek("|") ? "bracket" : "syntax");
   return a;
 }
@@ -217,6 +301,14 @@ const near = (x: number) => (Math.abs(x) < 1e-13 ? 0 : x);
 export function evaluate(a: Ast, env: Record<string, number>): number {
   const E = (b: Ast) => evaluate(b, env);
   switch (a.t) {
+    case "special": return a.n === "infty" ? Infinity : NaN;
+    case "rel": {
+      const x = E(a.a), y = E(a.b);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return NaN;
+      const same = close(x, y);
+      return Number(a.op === "=" ? same : a.op === "≠" ? !same : a.op === "<" ? x < y && !same :
+        a.op === ">" ? x > y && !same : a.op === "≤" ? x < y || same : x > y || same);
+    }
     case "num": return a.v;
     case "var": return a.n === "pi" ? Math.PI : a.n in env ? env[a.n] : a.n === "e" ? Math.E : NaN;
     case "neg": return -E(a.a);
@@ -235,11 +327,13 @@ export function evaluate(a: Ast, env: Record<string, number>): number {
       return Math.pow(x, n);
     }
     case "abs": return Math.abs(E(a.a));
-    case "fact": { const n = E(a.a); let r = 1; if (!Number.isInteger(n) || n < 0) return NaN; for (let i = 2; i <= n; i++) r *= i; return r; }
+    case "fact": { const n = E(a.a); let r = 1; if (!Number.isInteger(n) || n < 0 || n > 170) return NaN; for (let i = 2; i <= n; i++) r *= i; return r; }
     case "log": return Math.log(E(a.a)) / Math.log(E(a.b));
     case "fn": {
       const x = E(a.a);
       switch (a.n) {
+        case "sinh": case "cosh": case "tanh":
+        case "asinh": case "acosh": case "atanh": return Math[a.n](x);
         case "sin": return near(Math.sin(x));
         case "cos": return near(Math.cos(x));
         case "tan": { const c = near(Math.cos(x)); return c === 0 ? NaN : Math.sin(x) / c; }
@@ -258,9 +352,12 @@ export function evaluate(a: Ast, env: Record<string, number>): number {
   return NaN;
 }
 
-const kids = (a: Ast): Ast[] => {
+export const kids = (a: Ast): Ast[] => {
   switch (a.t) {
-    case "num": case "var": return [];
+    case "num": case "var": case "special": return [];
+    case "lim": return [a.to, a.a];
+    case "bounds": case "int": return [a.a, ...(a.lo && a.hi ? [a.lo, a.hi] : [])];
+    case "rel": return [a.a, a.b];
     case "add": case "mul": return a.s;
     case "div": case "pow": return [a.a, a.b];
     case "root": return a.n.t === "num" && a.n.v === 2 ? [a.a] : [a.a, a.n];
@@ -269,29 +366,83 @@ const kids = (a: Ast): Ast[] => {
   }
 };
 export const size = (a: Ast): number => 1 + kids(a).reduce((s, k) => s + size(k), 0);
-const some = (a: Ast, f: (b: Ast) => boolean): boolean => f(a) || kids(a).some((k) => some(k, f));
+export const some = (a: Ast, f: (b: Ast) => boolean): boolean => f(a) || kids(a).some((k) => some(k, f));
 export function vars(a: Ast, out = new Set<string>()): Set<string> {
   if (a.t === "var" && a.n !== "pi" && a.n !== "e") out.add(a.n);
   kids(a).forEach((k) => vars(k, out));
   return out;
 }
 
-const SAMPLES = [0.37, 1.63, 2.71, -0.58, -1.29, -2.43, 0.83, 3.19, -0.21, 5.47, 7.13, -4.61, 0.11, 12.7, -0.93, 23.9];
-export function equal(a: Ast, b: Ast, pos = false): boolean {
-  const vs = [...new Set([...vars(a), ...vars(b)])];
-  const close = (x: number, y: number) => Math.abs(x - y) <= 1e-8 * Math.max(1, Math.abs(x), Math.abs(y));
-  if (!vs.length) { const x = evaluate(a, {}), y = evaluate(b, {}); return isFinite(x) && isFinite(y) && close(x, y); }
-  let both = 0;
-  for (let i = 0; i < SAMPLES.length * 2; i++) {
+export const close = (x: number, y: number, tol = 1e-8) =>
+  Math.abs(x - y) <= tol * Math.max(1, Math.abs(x), Math.abs(y));
+
+// Fixed seed, independent coordinates, both signs, including points close to
+// zero. Rational grids can make a nonzero periodic function look identically 0.
+export function* samples(names: string[], pos = false) {
+  let state = 987654321;
+  const random = () => ((state = Math.imul(state, 1664525) + 1013904223 | 0) >>> 0) / 2 ** 32;
+  for (let i = 0; i < 80; i++) {
     const env: Record<string, number> = {};
-    vs.forEach((v, j) => { let x = SAMPLES[(i * (j + 1) + j * 5) % SAMPLES.length] + (i >= SAMPLES.length ? 0.077 : 0); if (pos) x = Math.abs(x); env[v] = x; });
-    const x = evaluate(a, env), y = evaluate(b, env);
-    if (!isFinite(x) || !isFinite(y)) continue;
-    if (Math.abs(x) > 1e12) continue;
-    if (!close(x, y)) return false;
-    both++;
+    for (const name of names) {
+      const scale = [1, 3, 10, 1, .1, 3, 30, 100][i % 8];
+      env[name] = scale * (.04 + random()) * (pos || random() < .5 ? 1 : -1);
+    }
+    yield env;
   }
-  return both >= 5;
+}
+
+export type Comparison = "same" | "different" | "unsure";
+export function unfinished(a: Ast) {
+  return some(a, b => ["derivative", "int", "lim", "bounds"].includes(b.t) || b.t === "var" && b.n.includes("'"));
+}
+const special = (a: Ast) => a.t === "special" ? a.n : a.t === "neg" && a.a.t === "special" && a.a.n === "infty" ? "-infty" : null;
+
+/** Compare on the key's domain. Ignore isolated holes, but not a missing interval.
+ * Null evidence (including overflow) cannot establish a counterexample. */
+export function compare(key: Ast, input: Ast, pos = false, upToConstant = false): Comparison {
+  if (special(key) || special(input)) return special(key) === special(input) ? "same" : "different";
+  if (some(key, b => b.t === "rel") || some(input, b => b.t === "rel")) return "unsure";
+  const names = [...new Set([...vars(key), ...vars(input)])];
+  if (!names.length) {
+    const x = evaluate(key, {}), y = evaluate(input, {});
+    return !isFinite(x) || !isFinite(y) ? "unsure" : upToConstant || close(x, y) ? "same" : "different";
+  }
+  const constants = new Set(["C", "K", "c"]);
+  const points = samples(upToConstant ? names.filter(n => !constants.has(n)) : names, pos);
+  let both = 0, missing = 0, mismatches = 0;
+  const offsets: number[] = [];
+  for (const env of points) {
+    for (let j = 0; j < (upToConstant ? 2 : 1); j++) {
+      if (upToConstant) Object.assign(env, j ? { C: 3.17, K: -1.27, c: .71 } : { C: 0, K: 0, c: 0 });
+      const x = evaluate(key, env), y = evaluate(input, env);
+      if (!isFinite(x) || Math.abs(x) > 1e12) continue;
+      if (!isFinite(y)) {
+        if (Number.isNaN(y) && !j) missing++;
+        continue;
+      }
+      if (Math.abs(y) > 1e12) continue;
+      const shift = upToConstant ? offsets[j] ??= y - x : 0;
+      if (!close(x + shift, y)) {
+        if (++mismatches >= 2) return "different";
+      } else if (!j) both++;
+    }
+  }
+  if (missing >= 3 && both >= 3) return "different";
+  if (both < 5 || mismatches || missing > 1) return "unsure";
+  return "same";
+}
+export function equal(a: Ast, b: Ast, pos = false): boolean {
+  return compare(a, b, pos) === "same";
+}
+
+/** The two replacements are whole lines, so choosing one preserves the rest of the work. */
+export function ambiguity(s: string): [string, string][] | null {
+  const slash = /(\d+|[a-z])\s*\/\s*(\d+)\s*([a-z](?:\^(?:\{[^{}]+\}|\d+))?|\([^()]+\))/i;
+  const trig = /\\?(sin|cos|tan|tg|ctg|cot|cosec|csc|sec|sinh|cosh|tanh)\s*([a-z])\s*(\^(?:\{[0-9]+\}|\d+)|²|³)/i;
+  const options = (re: RegExp, a: string, b: string): [string, string][] => [a, b].map(t => [s.match(re)![0].replace(re, t), s.replace(re, t)]);
+  if (slash.test(s)) return options(slash, "\\frac{$1}{$2}$3", "\\frac{$1}{$2$3}");
+  if (trig.test(s)) return options(trig, "\\operatorname{$1}($2$3)", "(\\operatorname{$1}($2))$3");
+  return null;
 }
 
 // ---- form of the answer ----
@@ -323,12 +474,12 @@ function poly(a: Ast): Poly | null {
 function factors(a: Ast): Ast[] {
   if (a.t === "neg") return factors(a.a);
   if (a.t === "mul") return a.s.flatMap(factors);
-  if (a.t === "pow" && a.b.t === "num" && Number.isInteger(a.b.v)) { const f = factors(a.a); return Array.from({ length: a.b.v }, () => f).flat(); }
+  if (a.t === "pow" && a.b.t === "num" && Number.isInteger(a.b.v) && a.b.v <= 32) { const f = factors(a.a); return Array.from({ length: a.b.v }, () => f).flat(); }
   return vars(a).size ? [a] : [];
 }
 const content = (a: Ast): number => { const p = poly(a); if (!p) return 1; const c = [...p.values()].filter((v) => Math.abs(v) > 1e-9); return c.every(Number.isInteger) ? c.reduce((g, v) => gcd(g, v), 0) : 1; };
 const sharedVar = (a: Ast): boolean => { const p = poly(a); if (!p || a.t !== "add") return false; const ks = [...p].filter(([, v]) => v).map(([k]) => k); return !!ks.length && [...ks[0]].some((c) => ks.every((k) => k.includes(c))); };
-const squarefree = (n: number) => { for (let i = 2; i * i <= n; i++) if (n % (i * i) === 0) return false; return true; };
+const squarefree = (n: number) => { if (n > 1e10) return false; for (let i = 2; i * i <= n; i++) if (n % (i * i) === 0) return false; return true; };
 
 /** null: fine. "wrong": right value, but the form is what was being tested. Otherwise the code of a nudge; not an attempt. */
 export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string | null {
@@ -363,7 +514,7 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
 export interface InputVariant { p: string; a: string[]; l?: string[]; un?: 1; form?: string; pos?: 1; f?: string;
   /** Known mistakes: value, the skill it reveals ("" if none), response. */
   bad?: [string, string, string?][]; }
-export type Verdict = { kind: "nudge"; code: string; field: number } | { kind: "right" } | { kind: "wrong"; tag: string };
+export type Verdict = { kind: "nudge"; code: string; field: number } | { kind: "right" } | { kind: "wrong"; tag: string; msg?: string };
 
 function prompts(p: string): string[] {
   const out: string[] = [];
@@ -371,34 +522,56 @@ function prompts(p: string): string[] {
   return out;
 }
 
-/** Drops a leading "x =" that repeats the label. */
-const strip = (s: string) => s.replace(/^\s*[a-zA-Z](_\{?\d\}?)?\s*=\s*/, "");
+/** A repeated label is fine, an unevaluated operator is not. */
+export const strip = (s: string) => s.replace(/^\s*(?:[a-zA-Z](?:_\{?\d\}?)?'*(?:\(x\))?|dy\/dx|\\(?:d)?frac\{dy\}\{dx\})\s*=\s*/, "");
+
+export function knownMistake(v: InputVariant, inp: Ast[]) {
+  for (const [w, tag, msg] of v.bad ?? []) {
+    try {
+      const mistake = parse(w);
+      if (inp.some(b => equal(mistake, b, !!v.pos))) return { tag, ...(msg ? { msg } : {}) };
+    } catch { /* a response we can't read is not evidence */ }
+  }
+}
 
 export function check(v: InputVariant, typed: string[]): Verdict {
+  let ans: Ast[];
+  try { ans = v.a.map(parse); } catch { return { kind: "nudge", code: "unsure", field: 0 }; }
   const inp: Ast[] = [];
   const echo = prompts(v.p);
-  for (let i = 0; i < v.a.length; i++) {
-    try { inp.push(parse(strip(typed[i] ?? ""))); } catch (e) { return { kind: "nudge", code: e instanceof ParseError ? e.code : "syntax", field: i }; }
-    const vs = vars(inp[i]);
-    if ([...vs].some((n) => !isKnown(n, v))) return { kind: "nudge", code: "letter", field: i };
+  const nudge = (code: string, field: number): Verdict => ({ kind: "nudge", code, field });
+  const integral = (v as import("./data.ts").InputVariant).w?.int;
+  const anti = (a: Ast) => vars(a).has("C") || !!integral && integral.length === 2;
+  for (let i = 0; i < ans.length; i++) {
+    const s = strip(typed[i] ?? "");
+    if (ambiguity(s)) return nudge("ask", i);
+    try { inp.push(parse(s)); } catch (e) { return nudge(e instanceof ParseError ? e.code : "syntax", i); }
+    if (unfinished(inp[i])) return nudge("finish", i);
+    if (inp[i].t === "rel") return nudge("unsure", i);
+    if ([...vars(inp[i])].some(n => !isKnown(n, v) && !(anti(ans[i]) && ["C", "K", "c"].includes(n)))) return nudge("letter", i);
   }
-  const ans = v.a.map(parse);
-  const pos = !!v.pos;
-  const right = v.un
-    ? ans.every((a) => inp.some((b) => equal(a, b, pos))) && inp.every((b) => ans.some((a) => equal(a, b, pos)))
-    : ans.every((a, i) => equal(a, inp[i], pos));
-  if (right) {
-    for (let i = 0; i < inp.length; i++) {
-      const target = v.un ? ans.find((a) => equal(a, inp[i], pos))! : ans[i];
-      if (v.form !== "any" && inp[i].t !== "num" && echo.includes(JSON.stringify(inp[i])) && JSON.stringify(target) !== JSON.stringify(inp[i])) return { kind: "nudge", code: "finish", field: i };
-      const f = checkForm(v.form, inp[i], target);
-      if (f === "wrong") return { kind: "wrong", tag: "" };
-      if (f) return { kind: "nudge", code: f, field: i };
+  const remaining = [...ans];
+  for (const [i, a] of inp.entries()) {
+    const pool = v.un ? remaining : [ans[i]];
+    const matches = pool.map(b => compare(b, a, !!v.pos, anti(b)));
+    const at = matches.indexOf("same");
+    if (at < 0) {
+      const bad = knownMistake(v, inp);
+      if (!bad && matches.includes("unsure")) return nudge("unsure", i);
+      return { kind: "wrong", tag: "", ...bad };
     }
-    return { kind: "right" };
+    const target = v.un ? remaining.splice(at, 1)[0] : ans[i];
+    if (anti(target)) {
+      const constant = (b: Ast) => ![...vars(b)].some(n => !["C", "K", "c"].includes(n));
+      if (!(a.t === "add" && a.s.some(constant)) && ![...vars(a)].some(n => ["C", "K", "c"].includes(n))) return nudge("constant", i);
+      continue;
+    }
+    if (v.form !== "any" && a.t !== "num" && echo.includes(JSON.stringify(a)) && JSON.stringify(target) !== JSON.stringify(a)) return nudge("finish", i);
+    const f = checkForm(v.form, a, target);
+    if (f === "wrong") return { kind: "wrong", tag: "" };
+    if (f) return nudge(f, i);
   }
-  for (const [w, tag] of v.bad ?? []) if (inp.some((b) => equal(parse(w), b, pos))) return { kind: "wrong", tag };
-  return { kind: "wrong", tag: "" };
+  return { kind: "right" };
 }
 function isKnown(n: string, v: InputVariant): boolean {
   const s = v.p + v.a.join(" ") + (v.l ?? []).join(" ");

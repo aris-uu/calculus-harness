@@ -5,7 +5,14 @@ import type { InputVariant } from "./math.ts";
 export type KeyId = string;
 export interface Pad { simple: boolean; context: KeyId[]; main: KeyId[] }
 
-export const FUNCTIONS = ["sin", "cos", "tan", "ln"];
+export const FUNCTIONS = ["sin", "cos", "tan", "ln", "sinh", "cosh", "tanh", "arcsin", "arccos", "arctan"];
+export const MORE = [
+  ["x", "y", "u", "t", "e", "pi", "sin", "cos", "tan", "sec", "csc", "cot",
+   "arcsin", "arccos", "arctan", "ln", "log", "exp", "sinh", "cosh", "tanh", "asinh", "acosh", "atanh"],
+  ["lim", "infty", "-infty", "plusSide", "minusSide", "DNE", "diff", "prime", "doublePrime", "fprime", "dy", "theta",
+   "int", "defint", "dx", "du", "constant", "bounds", "=", "<", ">", "le", "ge", "ne"],
+  [..."abcdfghijklmnpqrsvwzCFKL"],
+];
 
 const SIMPLE = ["7", "8", "9", "backspace", "4", "5", "6", "-", "frac", "1", "2", "3", "left", "right", ",", "0", "submit"];
 const FULL = [
@@ -34,7 +41,7 @@ function letters(parts: string[]): string[] {
 }
 
 /** Uses only what the student can see (prompt and labels), never the answer. */
-export function padFor(v: InputVariant): Pad {
+export function padFor(v: InputVariant, topic = "", worksheet = false): Pad {
   const shown = [...math(v.p), ...(v.l ?? []).flatMap(math)], all = shown.join(" ");
   // "x =" asks for x, so x itself is no part of the answer
   const asked = new Set((v.l ?? []).flatMap(math).map((l) => l.match(/^\s*([a-zA-Z])(_\{?\w\}?)?\s*=\s*$/)?.[1]).filter(Boolean));
@@ -51,7 +58,19 @@ export function padFor(v: InputVariant): Pad {
   ];
   const lengths = /jarak|\bsisi|panjang|segitiga|Cartesius/i.test(v.p); // may need a root
   const simple = !context.length && !lengths && !/\\sqrt|\|/.test(all) && !/[a-zA-Z)]\^/.test(all.replace(/\\[a-zA-Z]+/g, " ")) && !["surd", "ratden", "factored"].includes(v.form ?? "");
-  return { simple, context, main: simple ? SIMPLE : FULL };
+  const mixed = /mixed|mock|campur/i.test(topic);
+  const row = mixed ? ["x","y","=","sin","ln"]
+    : /limit|^lim/i.test(topic) || /\\lim|limit/i.test(v.p) ? ["x","lim","infty","DNE","sin"]
+    : /integr|^int|^i_/i.test(topic) || /\\int|integral/i.test(v.p) ? ["x","int","defint","dx","constant"]
+    : /hyper|log|exp/i.test(topic) || /\\(?:sinh|cosh|tanh)/.test(all) ? ["x","ln","exp","sinh","cosh"]
+    : /deriv|chain|turun|^t_/i.test(topic) || /turun|derivative|differentiat|[fy]'|\\frac\{d/.test(v.p)
+      ? ["x", ...(/y/.test(all) ? ["y","prime"] : ["diff","fprime"]), "sin","cos"] : [];
+  if (!worksheet && !row.length && simple) return { simple, context, main: SIMPLE };
+  const extra = worksheet ? ["x","=","sin","cos","ln"] : [];
+  const top = [...new Set([...row,...context,...extra])];
+  const main = FULL.map(k => worksheet && k === "submit" ? "next" : k);
+  return { simple:false, context:[...top.slice(0,5),"more"], main };
+
 }
 
 /** Keys that are needed to type an answer written in LaTeX. */

@@ -7,13 +7,17 @@ import checkSvg from "@material-symbols/svg-400/rounded/check.svg?raw";
 import leftSvg from "@material-symbols/svg-400/rounded/chevron_left.svg?raw";
 import rightSvg from "@material-symbols/svg-400/rounded/chevron_right.svg?raw";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
-import { FUNCTIONS, padFor, type KeyId } from "./keys.ts";
+import { L } from "./i18n.ts";
+import { MORE, FUNCTIONS, padFor, type KeyId } from "./keys.ts";
 import type { InputVariant } from "./math.ts";
 import { tex, text } from "./tex.ts";
 import "./mathinput.css";
 
 export interface MathInput {
   values(): string[];
+  field(i: number): MathfieldElement;
+  resize(count: number): void;
+  insert(s: string): void;
   focus(i?: number): void;
   nudge(field: number, code: string): void;
   setDisabled(b: boolean): void;
@@ -28,33 +32,55 @@ MathfieldElement.plonkSound = null;
 MathfieldElement.keypressVibration = false;
 MathfieldElement.decimalSeparator = ",";
 
-const NUDGE: Record<string, string> = {
-  empty: "Belum lengkap",
-  bracket: "Kurung belum lengkap",
-  syntax: "Belum lengkap",
-  letter: "Huruf ini tidak ada di soal",
-  finish: "Belum selesai",
-  factor: "Belum difaktorkan",
-  fraction: "Tulis sebagai pecahan",
-  decimal: "Tulis sebagai desimal",
-  single: "Jadikan satu pecahan",
-  ratden: "Penyebut masih memuat akar",
+export const NUDGE: Record<string, string> = {
+  constant: L("Tambahkan konstanta integrasi (+ C)", "Include the constant of integration (+ C)"),
+  dx: L("Lengkapi integral dengan dx atau du", "Include dx or du"),
+  bounds: L("Lengkapi batas integral", "Include the integration bounds"),
+  substitution: L("Tulis substitusinya dulu", "Write the substitution first"),
+  ask: L("Tambahkan kurung agar jelas", "Add parentheses to clarify"),
+  unsure: L("Belum bisa diperiksa", "Unable to check this expression"),
+  noarg: L("Fungsi ini butuh masukan", "The function needs an argument"),
+  empty: L("Belum lengkap", "Incomplete expression"),
+  bracket: L("Kurung belum lengkap", "Check the brackets"),
+  syntax: L("Belum lengkap", "Incomplete expression"),
+  letter: L("Huruf ini tidak ada di soal", "This letter is not in the question"),
+  finish: L("Belum selesai", "Finish the calculation"),
+  factor: L("Belum difaktorkan", "Factor the expression"),
+  fraction: L("Tulis sebagai pecahan", "Write a fraction"),
+  decimal: L("Tulis sebagai desimal", "Write a decimal"),
+  single: L("Jadikan satu pecahan", "Combine into one fraction"),
+  ratden: L("Penyebut masih memuat akar", "Remove the root from the denominator"),
 };
 const ARIA: Record<KeyId, string> = {
-  "+": "tambah", "-": "minus", "*": "kali", ",": "koma", "(": "buka kurung", ")": "tutup kurung",
-  frac: "pecahan", pow: "pangkat", root: "akar", abs: "nilai mutlak", backspace: "hapus", left: "kiri", right: "kanan", submit: "periksa",
-  pi: "pi", theta: "theta", sin: "sinus", cos: "cosinus", tan: "tangen", ln: "logaritma natural",
+  more: L("Simbol lainnya","More symbols"), back: L("Angka","Numbers"), next: L("Baris berikutnya","Next line"),
+  functions: L("Fungsi","Functions"), calculus: L("Kalkulus","Calculus"), letters: L("Huruf","Letters"),
+  int: L("Integral","Integral"), defint: L("Integral tentu","Definite integral"), bounds: L("Evaluasi di batas","Evaluate at bounds"),
+  constant: L("Tambah konstanta","Add constant"), diff: "d/dx", dy: "dy/dx", prime: "y′", doublePrime: "y″", fprime: "f′(x)",
+  infty: L("Tak hingga","Infinity"), "-infty": L("Negatif tak hingga","Negative infinity"), plusSide: "⁺", minusSide: "⁻",
+  "+": L("tambah", "plus"), "-": L("minus", "minus"), "*": L("kali", "times"), ",": L("koma", "decimal point"), "(": L("buka kurung", "open parenthesis"), ")": L("tutup kurung", "close parenthesis"),
+  frac: L("pecahan", "fraction"), pow: L("pangkat", "power"), root: L("akar", "root"), abs: L("nilai mutlak", "absolute value"), backspace: L("hapus", "delete"), left: L("kiri", "left"), right: L("kanan", "right"), submit: L("periksa", "check"),
+  pi: L("pi", "pi"), theta: L("theta", "theta"), sin: L("sinus", "sine"), cos: L("cosinus", "cosine"), tan: L("tangen", "tangent"), ln: L("logaritma natural", "natural logarithm"),
+};
+const TEMPLATES: Record<string,string> = {
+  lim: "\\lim_{x\\to #?}", infty:"\\infty", "-infty":"-\\infty", plusSide:"^{+}", minusSide:"^{-}", DNE:"\\mathrm{DNE}",
+  diff:"\\frac{d}{dx}", dy:"\\frac{dy}{dx}", prime:"y'", doublePrime:"y''", fprime:"f'(x)",
+  int:"\\int ", defint:"\\int_{#?}^{#?}", bounds:"\\left[#?\\right]_{#?}^{#?}", dx:"\\,dx",du:"\\,du",constant:"+C",
+  exp:"e^{#?}", le:"\\le",ge:"\\ge",ne:"\\ne",
 };
 const FN = [...FUNCTIONS, "sec", "csc", "cot", "log"];
 const FN_EMPTY = new RegExp(`\\\\(${FN.join("|")})(\\^(\\{[^}]*\\}|.))?\\s*\\\\left\\(\\s*(\\\\placeholder\\{\\})?\\s*\\\\right[)?]`);
 const SHORTCUTS = Object.fromEntries([
   ...FN.map((f) => [f, `\\${f}\\left(#?\\right)`]),
+  ["int","\\int "], ["lim",TEMPLATES.lim], ["infty","\\infty"], ["ctg","\\cot\\left(#?\\right)"], ["cosec","\\csc\\left(#?\\right)"],
   ["tg", "\\tan\\left(#?\\right)"], ["sqrt", "\\sqrt{#?}"], ["akar", "\\sqrt{#?}"], ["abs", "\\left|#?\\right|"], ["pi", "\\pi"], ["theta", "\\theta"],
 ]);
 
 const glyph = (d: TemplateResult) => html`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const symbol = (s: string) => html`<span class="symbol" aria-hidden="true">${unsafeHTML(s)}</span>`;
 const FACE: Record<KeyId, () => unknown> = {
+  more: () => "•••", back: () => "123", functions: () => tex("f(x)"), calculus: () => tex("\\int"), letters: () => "abc",
+  next: () => glyph(svg`<path d="M20 5v10H4m6-6-6 6 6 6"/>`), defint: () => tex("\\int_{\\square}^{\\square}"),
+  bounds: () => tex("[\\,]_{\\square}^{\\square}"), lim: () => tex("\\lim"), exp: () => tex("e^x"),
   "-": () => "−", "*": () => "×",
   frac: () => glyph(svg`<rect x="8.5" y="2" width="7" height="7" rx="1.5"/><path d="M5 12h14"/><rect x="8.5" y="15" width="7" height="7" rx="1.5"/>`),
   pow: () => glyph(svg`<rect x="4" y="10" width="10" height="10" rx="2"/><rect x="16" y="4" width="5.5" height="5.5" rx="1.25"/>`),
@@ -64,7 +90,7 @@ const FACE: Record<KeyId, () => unknown> = {
   pi: () => tex("\\pi"), theta: () => tex("\\theta"),
 };
 const kind = (k: KeyId) =>
-  k === "submit" ? "submit" : /^[\d,]$/.test(k) ? "digit" : ["backspace", "left", "right"].includes(k) ? "edit" : "tool";
+  k === "submit" || k === "next" ? "submit" : /^[\d,]$/.test(k) ? "digit" : ["backspace", "left", "right"].includes(k) ? "edit" : "tool";
 /** Typed characters that do the same as one of our keys. */
 const CHAR: Record<string, KeyId> = { "/": "frac", ":": "frac", "^": "pow", "|": "abs", "(": "(", ")": ")", ",": ",", ".": ",", "*": "*" };
 const REPEAT = new Set(["backspace", "left", "right"]);
@@ -72,48 +98,54 @@ const REPEAT = new Set(["backspace", "left", "right"]);
 let lastDestroyed = -Infinity;
 let ids = 0;
 
-export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(): void }): MathInput {
-  const pad = padFor(variant), uid = `mi${ids++}`;
+export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean }): MathInput {
+  const pad = padFor(variant,opts.topic,opts.worksheet), uid = `mi${ids++}`;
   const root = document.createElement("div"), board = document.createElement("div");
   root.className = "mi";
   board.className = `mi-board${pad.simple ? " simple" : ""}${performance.now() - lastDestroyed < 1000 ? "" : " enter"}`;
   board.setAttribute("role", "group");
-  board.setAttribute("aria-label", "Papan tik matematika");
+  board.setAttribute("aria-label", L("Papan tik matematika","Math keyboard"));
   let active = 0, disabled = false;
 
   // ---- fields ----
-  const fields = variant.a.map((_, i) => {
-    const mf = new MathfieldElement(), label = variant.l?.[i];
+  const fields: MathfieldElement[] = [], items: HTMLElement[] = [];
+  const nudgedAt: string[] = [];
+  function addField(i: number) {
+    const mf = new MathfieldElement(), label = opts.worksheet ? undefined : variant.l?.[i];
     mf.mathVirtualKeyboardPolicy = "manual";
     mf.smartMode = false;
     mf.smartFence = true;
     mf.smartSuperscript = false; // see leaveExponent
     mf.popoverPolicy = "off";
     mf.environmentPopoverPolicy = "off";
-    mf.setAttribute("aria-label", label ? label.replace(/[$\\{}=_]/g, "").trim() : variant.a.length > 1 ? `Jawaban ${i + 1}` : "Jawaban");
+    mf.setAttribute("aria-label", label ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
     mf.setAttribute("aria-describedby", `${uid}-${i}`);
     mf.addEventListener("keydown", (e) => onKeydown(e, mf), { capture: true });
     mf.addEventListener("beforeinput", (e) => onText(e as InputEvent, mf), { capture: true });
-    mf.addEventListener("focusin", () => { active = i; });
-    mf.addEventListener("input", () => { clear(i); opts.onChange?.(); });
+    mf.addEventListener("focusin", () => { active = i; opts.onFocus?.(i); });
+    mf.addEventListener("input", () => { if (fields[i] === mf) { clear(i); opts.onChange?.(i); } });
     mf.addEventListener("contextmenu", (e) => e.preventDefault(), { capture: true });
-    return mf;
-  });
-  render(fields.map((mf, i) => html`
-    <div class="mi-item">
+    fields.push(mf);
+    const item = document.createElement("div");
+    item.className = "mi-item";
+    items.push(item);
+    render(html`
       <div class="mi-field" @pointerdown=${(e: PointerEvent) => { if (!e.composedPath().includes(mf)) { e.preventDefault(); if (!disabled) mf.focus(); } }}>
-        ${variant.l?.[i] ? html`<span class="mi-label" aria-hidden="true">${text(variant.l[i])}</span>` : nothing}${mf}
+        ${label ? html`<span class="mi-label" aria-hidden="true">${text(label)}</span>` : nothing}${mf}
       </div>
       <div class="mi-nudge" id="${uid}-${i}" role="status"></div>
-    </div>`), root);
-  host.append(root);
-  for (const mf of fields) {
+    `, item);
+    root.append(item);
+    track(mf,mf);
     mf.menuItems = [];
     mf.inlineShortcuts = SHORTCUTS;
     mf.keybindings = mf.keybindings.filter((k) => k.ifMode !== "latex" && !JSON.stringify(k.command).includes("latex"));
   }
-  const items = [...root.querySelectorAll<HTMLElement>(".mi-item")];
-  const nudgedAt: string[] = [];
+  function resize(count: number) {
+    while (fields.length > count) { fields.pop(); items.pop()?.remove(); nudgedAt.pop(); }
+    while (fields.length < count) addField(fields.length);
+    active = Math.min(count-1,active);
+  }
   const clear = (i: number) => { if (fields[i].getValue("latex") !== nudgedAt[i]) items[i].classList.remove("nudged"); }; // MathLive's input event comes late
 
   // ---- editing ----
@@ -183,7 +215,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
         return;
       }
       case "frac": ins("\\frac{#@}{#?}"); return;
-      case "root": ins("\\sqrt{#?}"); return;
+      case "root": ins(mf.selectionIsCollapsed ? "\\sqrt{#?}" : "\\sqrt{#0}"); return;
       case "pow": {
         const e = emptyArg(mf);
         if (e) { mf.selection = { ranges: [[e.from, e.to]] }; ins(`\\${e.fn}^{#?}\\left(#?\\right)`); }
@@ -198,6 +230,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
         return;
       }
       case "(":
+        if (!mf.selectionIsCollapsed && !emptyArg(mf) && !mf.getValue(mf.selection,"latex").includes("\\placeholder")) { ins("\\left(#0\\right)"); return; }
         if (!emptyArg(mf)) mf.executeCommand(["typedText", "(", { simulateKeystroke: true }] as any);
         return;
       case ")": {
@@ -210,7 +243,9 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
       case "*": ins("\\times"); return;
       case "pi": case "theta": ins(`\\${k}`); return;
     }
-    if (FN.includes(k)) ins(`\\${k}\\left(#?\\right)`);
+    if (TEMPLATES[k]) ins(TEMPLATES[k]);
+    else if (["asinh","acosh","atanh"].includes(k)) ins(`\\operatorname{${k}}\\left(#?\\right)`);
+    else if (FN.includes(k)) ins(`\\${k}\\left(#?\\right)`);
     else mf.executeCommand(["typedText", k] as any);
   }
 
@@ -243,25 +278,93 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     }
   }
 
+  // A tap directly on ink selects that atom. Empty space stays available for
+  // caret placement. Dragging moves by model positions, including inside slots.
+  function track(el: HTMLElement, field?: MathfieldElement) {
+    let last = 0, lastX = 0;
+    el.addEventListener("pointerdown", e => {
+      if (disabled || e.button || !e.isPrimary) return;
+      const mf = field ?? fields[active];
+      const m = model(mf);
+      if (!m) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      mf.focus();
+      const hit = field ? mf.getOffsetFromPoint(e.clientX,e.clientY) : mf.position;
+      const origin = Math.max(0,hit);
+      let dragged = false;
+      el.setPointerCapture(e.pointerId);
+      const move = (ev: PointerEvent) => {
+        const dx = ev.clientX-e.clientX;
+        if (Math.abs(dx) < 6 && !dragged) return;
+        dragged = true;
+        mf.position = Math.max(0,Math.min(mf.lastOffset,origin+Math.round(dx/13)));
+      };
+      const finish = (ev: PointerEvent) => {
+        el.removeEventListener("pointermove",move);
+        el.removeEventListener("pointerup",finish);
+        el.removeEventListener("pointercancel",finish);
+        if (dragged || ev.type === "pointercancel" || !field) return;
+        const double = performance.now()-last < 400 && Math.abs(lastX-e.clientX)<24;
+        last = performance.now(); lastX = e.clientX;
+        mf.position = origin;
+        const index = [origin,origin+1].find(i => {
+          if (!i || i>mf.lastOffset) return false;
+          const r = mf.getElementInfo(i)?.bounds;
+          return r && e.clientX>=r.left-1 && e.clientX<=r.right+1 && e.clientY>=r.top-3 && e.clientY<=r.bottom+3;
+        });
+        if (index == null) return;
+        let a = m.at(index);
+        if (double && a.parent?.type !== "root") a = a.parent;
+        if (!a || a.type === "first" || !a.leftSibling) return;
+        const box = boxAt(mf,a);
+        mf.selection = {ranges:[[box?.from ?? m.offsetOf(a.leftSibling),m.offsetOf(a)]]};
+      };
+      el.addEventListener("pointermove",move);
+      el.addEventListener("pointerup",finish);
+      el.addEventListener("pointercancel",finish);
+    },true);
+  }
+  host.append(root);
+  resize(opts.worksheet ? 1 : variant.a.length);
   function press(k: KeyId, refocus = true) {
     if (disabled) return;
-    if (k === "submit") { opts.onSubmit(); return; }
+    if (k === "submit" || k === "next") { opts.onSubmit(); return; }
+    if (["more","back",...tabs].includes(k)) {
+      show(k === "more" ? 0 : tabs.indexOf(k));
+      if (!refocus) keys[0].focus();
+      return;
+    }
     const mf = fields[active];
     if (refocus && !mf.hasFocus()) mf.focus();
     edit(mf, k);
+    if (page >= 0 && !REPEAT.has(k)) { show(-1); if (!refocus) keys[0].focus(); }
   }
 
   // ---- keyboard ----
   const key = (k: KeyId) => html`
-    <button type="button" class="mi-key ${kind(k)}" data-k=${k} tabindex="-1" aria-label=${ARIA[k] ?? k}>
-      <md-ripple aria-hidden="true"></md-ripple><span class="mi-face">${FACE[k]?.() ?? (/^[a-zA-Z]$/.test(k) ? tex(k) : k)}</span>
+    <button type="button" class="mi-key ${kind(k)}" data-k=${k} tabindex="-1" aria-label=${ARIA[k] ?? k} title=${ARIA[k] ?? k}>
+      <md-ripple aria-hidden="true"></md-ripple><span class="mi-face">${FACE[k]?.() ?? (TEMPLATES[k] ? tex(TEMPLATES[k]) : /^[a-zA-Z]$/.test(k) ? tex(k) : k)}</span>
     </button>`;
-  render(html`
-    ${pad.context.length ? html`<div class="mi-context">${pad.context.map(key)}</div>` : nothing}
-    <div class="mi-main">${pad.main.map(key)}</div>`, board);
+  const tabs = ["functions","calculus","letters"];
+  let keys: HTMLButtonElement[] = [], page = -1;
+  const grip = document.createElement("div");
+  grip.className = "mi-grip";
+  track(grip);
+  function show(index: number) {
+    page = index;
+    const row = page < 0 ? pad.context : ["back",...tabs,"left","right"];
+    render(html`${grip}
+      ${row.length ? html`<div class="mi-context">${row.map(key)}</div>` : nothing}
+      <div class="mi-main">${(MORE[page] ?? pad.main).map(key)}</div>`,board);
+    board.classList.toggle("mi-more",page>=0);
+    keys = [...board.querySelectorAll<HTMLButtonElement>(".mi-key")];
+    keys.forEach(b => b.tabIndex = -1);
+    if (page>=0) keys[page+1].classList.add("current");
+    keys[0].tabIndex = 0;
+  }
+  show(-1);
   document.body.append(board);
-  const keys = [...board.querySelectorAll<HTMLButtonElement>(".mi-key")];
-  keys[0].tabIndex = 0;
 
   let timer = 0, held: HTMLElement | null = null, byPointer = false;
   const release = () => { clearTimeout(timer); held?.classList.remove("down"); held = null; };
@@ -274,7 +377,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     held = b; byPointer = true;
     b.classList.add("down");
     const k = b.dataset.k!;
-    if (k === "submit") return; // on release, so that a slip can be taken back
+    if (k === "submit" || k === "next") return; // on release, so that a slip can be taken back
     press(k);
     if (REPEAT.has(k)) {
       const again = () => { press(k); timer = window.setTimeout(again, 55); };
@@ -287,7 +390,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   const onUp = (e: PointerEvent) => {
     const b = held;
     release();
-    if (b?.dataset.k === "submit" && e.type === "pointerup" && b.contains(document.elementFromPoint(e.clientX, e.clientY))) press("submit");
+    if (b && ["submit","next"].includes(b.dataset.k!) && e.type === "pointerup" && b.contains(document.elementFromPoint(e.clientX, e.clientY))) press(b.dataset.k!);
     setTimeout(() => { byPointer = false; });
   };
   addEventListener("pointerup", onUp);
@@ -316,11 +419,18 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
 
   return {
     // an unfinished bracket "(x+1" is read as closed: the field already shows its other half
+    field: i => fields[i], resize,
+    insert(s) {
+      if (disabled) return;
+      const mf = fields[active];
+      mf.focus();
+      mf.insert(s,{format:"latex",selectionMode:"after"});
+    },
     values: () => fields.map((mf) => mf.getValue("latex").replace(/\\right\?/g, "\\right)").replace(/\\left\?/g, "\\left(")),
     focus(i = active) { active = i; fields[i]?.focus(); },
     nudge(i, code) {
-      const s = fields[i].getValue("latex"), fn = s.match(FN_EMPTY)?.[1] ?? (code === "noarg" ? s.match(new RegExp(`\\\\(${FN.join("|")})`))?.[1] ?? "Fungsi" : "");
-      items[i].querySelector(".mi-nudge")!.textContent = fn && (code === "empty" || code === "noarg") ? `${fn} butuh masukan` : !s.trim() ? "Belum diisi" : NUDGE[code] ?? "Belum selesai";
+      const s = fields[i].getValue("latex"), fn = s.match(FN_EMPTY)?.[1] ?? (code === "noarg" ? s.match(new RegExp(`\\\\(${FN.join("|")})`))?.[1] ?? L("Fungsi","Function") : "");
+      items[i].querySelector(".mi-nudge")!.textContent = fn && (code === "empty" || code === "noarg") ? L(`${fn} butuh masukan`,`${fn} needs an argument`) : !s.trim() ? L("Belum diisi","Empty field") : NUDGE[code] ?? NUDGE.finish;
       items[i].classList.remove("nudged");
       void items[i].offsetWidth; // restart the motion
       items[i].classList.add("nudged");

@@ -72,3 +72,17 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .mi-board[inert] .mi-key { opacity: .38; transition-delay: 0s, .5s; } /* no flicker between quick questions */
 .mi-face .symbol { display: grid; }
 .mi-face .symbol svg { width: 26px; height: 26px; fill: currentColor; }
+.mi math-field { touch-action: none; }
+.mi-board { padding-top: 22px; }
+.mi-grip { position: absolute; inset: 0 0 auto; height: 22px; cursor: ew-resize; display:grid; place-items:center; }
+.mi-grip::before { content:""; width:44px; height:4px; border-radius:4px; background: var(--md-sys-color-outline-variant); }
+.mi-key.current { background: var(--md-sys-color-tertiary-container); color:var(--md-sys-color-on-tertiary-container); box-shadow: inset 0 -3px var(--md-sys-color-tertiary); }
+.mi-more .mi-key, .mi-context .mi-key { font-size: 16px; }
+.mi-more .mi-face .katex, .mi-context .mi-face .katex { font-size: 20px; }
+.mi-more [data-k="diff"] .katex, .mi-more [data-k="dy"] .katex { font-size: 17px; }
+@media (max-width: 390px), (max-height: 740px) {
+  .mi-board { gap:4px; padding-bottom:calc(6px + env(safe-area-inset-bottom)); }
+  .mi-main,.mi-context { gap:4px; }
+  .mi-key { height:48px; }
+}
+
