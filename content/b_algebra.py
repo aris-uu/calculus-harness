@@ -1447,11 +1447,11 @@ lesson("Caranya sama dengan pembagian bersusun biasa. Bagi suku tertinggi, kalik
        r"p(x)=(x-a)\,q(x)+\text{sisa}",
        trap="Saat mengurangkan, semua tanda suku yang dikurangkan berbalik.")
 q(r"Berapa hasil bagi $#expand((x-a)*(x**2+b*x+c))#$ oleh $x - #a#$?", "x**2+b*x+c",
-  {"x**2+(b-2*a)*x+c-2*a*b+2*a*a": ("b_poly_add", "Suku pertama sudah benar. Pada pengurangan pertama ada $#b-a#x^2-(-#a#x^2)$. Apa tanda yang kedua?"),
+  {"x**2+(b-2*a)*x+c-2*a*b+2*a*a": ("b_poly_add", "Suku pertama sudah benar. Pada pengurangan pertama ada $#(b-a)*x**2#-(#-a*x**2#)$. Apa tanda yang kedua?"),
    "x**2+b*x": ("", "Sejauh ini sudah benar. Sisanya masih $#c*x-a*c#$, dan itu masih bisa dibagi.")},
   work=work(vals={r"x^2(x-#a#)": "x**3-a*x**2", r"#b#x(x-#a#)": "b*x**2-a*b*x"}),
   steps=[S("Bagi suku tertinggi", l=r"x^3\div x =", a="x**2", skill="b_exp_quot", ask="Berapa kali $x$ masuk ke suku tertinggi?", why="Suku lain di pembagi diurus saat mengalikan kembali."),
-         S("Kalikan dan kurangkan", l=r"\text{sisa}_1 =", a="b*x**2+(c-a*b)*x-a*c", skill="b_poly_add", ask="Apa yang tersisa setelah $x^2(x-#a#)$ dikurangkan?", why="$x^2(x-#a#)=x^3-#a#x^2$. Suku $x^3$ habis."),
+         S("Kalikan dan kurangkan", l=r"\text{sisa}_1 =", a="b*x**2+(c-a*b)*x-a*c", skill="b_poly_add", ask="Apa yang tersisa setelah $x^2(x-#a#)$ dikurangkan?", why="$x^2(x-#a#)=#x**3-a*x**2#$. Suku $x^3$ habis."),
          S("Ulangi", r"#b#x^2\div x=#b#x,\quad\text{sisa}_2=#c*x-a*c#", ask="Berapa suku berikutnya, dan apa sisanya?", why="Kurangkan $#b#x(x-#a#)=#b#x^2-#a*b#x$."),
          S("Ulangi sekali lagi", r"#c*x#\div x=#c#,\quad\text{sisa}_3=0", ask="Berapa suku terakhirnya?", why="$#c#(x-#a#)$ tepat menghabiskan sisanya."),
          S("Kumpulkan hasil baginya", a="x**2+b*x+c", ask="Suku apa saja yang sudah didapat?", why="Cek dengan mengalikannya kembali dengan $x-#a#$.")],
