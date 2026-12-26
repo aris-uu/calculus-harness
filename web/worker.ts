@@ -1,7 +1,8 @@
 // Cloudflare: serves the site (static files, see wrangler.jsonc), signs people in (auth.ts) and stores runs in a D1 database (migrations/).
 // People can read back only their own latest run. Everyone's results are read with `npm run results`, using your own Cloudflare login.
 import { authFor, isOpen, providers, type Env } from "./auth.ts";
-import { MAX_BYTES, readRun } from "./results-format.ts";
+import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, valid } from "./results-format.ts";
+import { classes } from "./server/classes.ts";
 
 // both never replace a run with a shorter copy of it, and do nothing when nothing changed
 const UPDATE = (t: string) => `DO UPDATE SET n = excluded.n, done = excluded.done, saved = excluded.saved, session = excluded.session
@@ -12,10 +13,10 @@ const SAVE_USER = `INSERT INTO run (user_id, started, seed, n, done, saved, sess
   WHERE (SELECT count(*) FROM run WHERE user_id = ?1) < 200 OR EXISTS (SELECT 1 FROM run WHERE user_id = ?1 AND started = ?2 AND seed = ?3)
   ON CONFLICT (user_id, started, seed) ${UPDATE("run")}`;
 
-async function text(req: Request) {
+async function text(req: Request, limit = MAX_BYTES) {
   const parts: Uint8Array[] = []; let n = 0;
   const from = req.body?.getReader();
-  for (let r; from && !(r = await from.read()).done; ) { n += r.value.length; if (n > MAX_BYTES) { await from.cancel(); throw new Error("too large"); } parts.push(r.value); }
+  for (let r; from && !(r = await from.read()).done; ) { n += r.value.length; if (n > limit) { await from.cancel(); throw new Error("too large"); } parts.push(r.value); }
   return new Blob(parts as BlobPart[]).text();
 }
 const end = (status: number) => new Response(null, { status, headers: { "cache-control": "no-store" } });
@@ -34,7 +35,7 @@ async function me(req: Request, env: Env) {
     const { id, name, email } = response.user;
     const row = await env.DB.prepare("SELECT session FROM run WHERE user_id = ? ORDER BY started DESC LIMIT 1").bind(id).first();
     return reply({ user: { id, name, email }, run: row ? JSON.parse(row.session) : null });
-  } catch (e) { console.error(String(e)); return reply({}, 503); }
+  } catch { return reply({}, 503); }
 }
 
 async function save(req: Request, env: Env) {
@@ -52,13 +53,71 @@ async function save(req: Request, env: Env) {
       who = now.user.id;
     }
     await env.DB.prepare(auth ? SAVE_USER : SAVE_NAME).bind(who, s.started, s.seed, s.events.length, +s.done, Date.now(), JSON.stringify(s)).run();
-  } catch (e) { console.error(String(e)); return end(503); } // the phone keeps it and tries again
+  } catch { return end(503); } // the phone keeps it and tries again
+  return end(204);
+}
+
+const json = (x: unknown) => Response.json(x, { headers: { "cache-control": "no-store" } });
+async function practice(req: Request, env: Env, path: string) {
+  const url = new URL(req.url), method = req.method, get = method === "GET";
+  if (!get && method !== (path === "/api/profile" ? "PUT" : "POST")) return end(405);
+  const origin = req.headers.get("origin");
+  if ((!get || origin) && origin !== url.origin) return end(403);
+  if (!get && req.headers.get("content-type")?.split(";")[0].trim() !== "application/json") return end(403);
+  const auth = authFor(env), db = env.DB;
+  if (!auth && path === "/api/classes") return end(404);
+  const id = auth ? (await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true } }))?.user.id : null;
+  if (auth && !id) return end(401);
+  // A cookie can change while a tab still holds another person's unsent log.
+  const x = get ? null : JSON.parse(await text(req, path === "/api/attempts" ? BATCH_BYTES : 16384));
+  if (id && (get ? req.headers.get("x-account") && req.headers.get("x-account") !== id : x?.user !== id)) return end(403);
+  if (path === "/api/classes") {
+    const out = await classes(db, id!, method, x);
+    return typeof out === "number" ? end(out) : json(out);
+  }
+  if (get && !id) return json(path === "/api/profile" ? { profile: null, profileAt: 0 } : { attempts: [], since: 0, more: false });
+  if (!id && x?.user != null) return end(403);
+  const name = id ? null : displayName(x.name);
+  const owner = id ? "u:" + id : "n:" + name!.normalize("NFC").toLowerCase();
+  if (path === "/api/profile") {
+    if (get) {
+      const row = await db.prepare("SELECT profile,profile_at FROM practice WHERE owner=?").bind(owner).first();
+      return json({ profile: row?.profile ? JSON.parse(row.profile) : null, profileAt: row?.profile_at ?? 0 });
+    }
+    const { profile, profileAt } = readProfile(x);
+    await db.prepare(`INSERT INTO practice(owner,account,name,profile,profile_at) VALUES (?,?,?,?,?)
+      ON CONFLICT(owner) DO UPDATE SET profile=excluded.profile,profile_at=excluded.profile_at WHERE excluded.profile_at>practice.profile_at`)
+      .bind(owner, id, name, JSON.stringify(profile), profileAt).run();
+    return end(204);
+  }
+  if (get) {
+    const raw = url.searchParams.get("since") ?? "0", since = Number(raw);
+    valid(/^\d+$/.test(raw) && integer(since, Number.MAX_SAFE_INTEGER));
+    const { results } = await db.prepare("SELECT seq,body FROM attempt WHERE owner=? AND seq>? ORDER BY seq LIMIT 40").bind(owner, since).all();
+    // Already validated and encoded. Avoid parsing and re-encoding an entire page on the Worker.
+    return new Response(`{"attempts":[${results.map((r: any) => r.body).join(",")}],"since":${results.at(-1)?.seq ?? since},"more":${results.length === 40}}`,
+      { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  }
+  const attempts = readAttempts(x);
+  await db.batch([
+    db.prepare("INSERT OR IGNORE INTO practice(owner,account,name) VALUES (?,?,?)").bind(owner, id, name),
+    db.prepare(`INSERT INTO attempt(owner,id,body) SELECT ?,value->>'id',value FROM json_each(?) WHERE true
+       ON CONFLICT(owner,id) DO NOTHING`).bind(owner, JSON.stringify(attempts)),
+  ]);
   return end(204);
 }
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(req.url);
+    if (["/api/attempts","/api/profile","/api/classes"].includes(pathname)) {
+      try { return await practice(req, env, pathname); }
+      catch (e) {
+        if (/CHECK constraint failed/.test(String(e))) return end(409);
+        if (e instanceof SyntaxError || (e instanceof Error && ["invalid","too large"].includes(e.message))) return end(400);
+        return end(503);
+      }
+    }
     if (pathname === "/api/results") return save(req, env);
     if (pathname === "/api/me") return req.method === "GET" ? me(req, env) : end(405);
     if (isOpen(req.method, pathname)) return (await authFor(env)?.handler(req)) ?? end(404);
