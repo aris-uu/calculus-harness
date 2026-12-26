@@ -48,7 +48,7 @@ mc(r"Untuk $x > 0$, bandingkan turunan $\ln(#a#x)$ dengan turunan $\ln x$.", r"S
           S("Coret", r"\frac{#a#}{#a#x} = \frac{1}{x}", "a_fr_simp", ask="Bisakah pecahannya disederhanakan?", why=r"Hasilnya sama untuk setiap konstanta positif: $\ln #a#$ hanya menggeser grafik ke atas.")],
    a="2..12")
 
-node("x_ln_int", "Integral yang menghasilkan ln", "Integrals that give ln", "x_ln_d i_sub_def", 6.9, topic="lnexp")
+node("x_ln_int", "Integral yang menghasilkan ln", "Integrals that give ln", "x_ln_d i_sub_def", 7.0, topic="lnexp")
 lesson(r"Kalau pembilang adalah turunan penyebut, mungkin dikali konstanta, integralnya $\ln$ dari penyebut. Nilai mutlak ditulis karena penyebut boleh negatif, sedangkan $\ln$ hanya menerima bilangan positif.",
        r"\int \frac{u'}{u}\,dx = \ln|u| + C", ex=1,
        trap=r"Memakai $\ln$ untuk semua pecahan. $\int \frac{1}{x^2}\,dx$ bukan $\ln(x^2)$: turunan $x^2$ tidak ada di pembilang.")
@@ -153,7 +153,7 @@ mc(r"Untuk fungsi mana mengambil $\ln$ kedua ruas membuat turunannya lebih mudah
 
 # ==================== invers ====================
 node("x_inv", "Kapan fungsi punya invers", "When a function has an inverse", "p_mono c_inv_f e_inv", 6.6, topic="lnexp")
-lesson(r"Kalau $f$ selalu naik atau selalu turun, setiap nilai dicapai tepat satu kali, jadi $f$ punya invers. Tanda $f'$ menunjukkannya. Mencari $f^{-1}(b)$ berarti mencari $x$ yang memberi $f(x) = b$.",
+lesson(r"Kalau $f$ naik tegas atau turun tegas, setiap nilai dalam daerah hasil dicapai tepat satu kali, jadi $f$ punya invers. Tanda $f'$ menunjukkannya. Mencari $f^{-1}(b)$ berarti mencari $x$ yang memberi $f(x) = b$.",
        r"y = f(x) \iff x = f^{-1}(y)", ex=2,
        trap=r"$f^{-1}(x)$ bukan $\frac{1}{f(x)}$.")
 mc(r"Fungsi mana yang punya invers pada seluruh $\mathbb{R}$?", "$f(x) = x^3 + #a#x$",
@@ -169,7 +169,7 @@ q(r"Fungsi $f(x) = x^3 + #a#x + #b#$ selalu naik. Berapa $f^{-1}(#p**3+a*p+b#)$?
   steps=[S("Tulis artinya", r"x^3 + #a#x + #b# = #p**3+a*p+b#", "c_inv", ask=r"$f^{-1}(#p**3+a*p+b#)$ adalah $x$ yang memenuhi persamaan apa?", why="Keluaran $f$ menjadi masukan inversnya."),
          S("Coba bilangan kecil", l="x =", a="p", skill="b_eq_sol", ask=r"Bilangan bulat kecil mana yang memenuhi?", why=r"$#p**3# + #a*p# + #b# = #p**3+a*p+b#$. Karena $f$ selalu naik, tidak ada $x$ lain.")],
   a="2..6", b="1..5", p="1..3")
-q(r"Tentukan rumus invers dari $f(x) = e^{#a#x} + #b#$.", "log(x-b)/a",
+q(r"Tentukan rumus invers dari $f(x) = e^{#a#x} + #b#$ untuk masukan invers $x>#b#$.", "log(x-b)/a",
   {"(log(x)-b)/a": ("b_formula", r"Yang terakhir dilakukan $f$ adalah menambah $#b#$. Batalkan itu dulu, sebelum memakai $\ln$."),
    "log(x)/a-b": ("b_formula", r"Yang terakhir dilakukan $f$ adalah menambah $#b#$. Batalkan itu dulu, sebelum memakai $\ln$."),
    "log(x-b)-log(a)": ("e_inv", r"Setelah $\ln$ diambil, $#a#x$ tinggal dibagi $#a#$. Tidak ada $\ln #a#$ di sana."),
@@ -185,6 +185,7 @@ q(r"Fungsi $f(x) = x^2 - #2*a#x + #b#$ punya invers kalau daerah asalnya dibatas
    "2*a": ("p_mono", r"$x \geq #2*a#$ memang cukup, tetapi $k$ masih bisa lebih kecil. Di mana grafiknya berbalik?"),
    "-a": ("b_eq2", r"$f'(x) = 2x - #2*a#$. Periksa tanda saat menyelesaikan $f'(x) = 0$.")},
   labels=["$k =$"],
+  work=work({"f'(x)": '2*x-2*a', 'k': 'a'}),
   steps=[S("Turunkan", l="f'(x) =", a="2*x-2*a", skill="t_lin", ask="Bagaimana mengetahui di mana $f$ naik?", why="Fungsi yang hanya naik pasti punya invers."),
          S("Cari titik baliknya", l="x =", a="a", skill="p_mono", ask="Di mana tanda $f'$ berganti?", why=r"Untuk $x > #a#$, $f' > 0$. Kalau $k$ lebih kecil, sebagian grafik turun ikut masuk dan ada nilai yang dicapai dua kali.")],
   a="1..7", b="1..9")
@@ -209,6 +210,7 @@ q(r"Fungsi $f$ selalu naik, dengan $f(#p#) = #r#$, $f(#r#) = #s#$, $f'(#p#) = #m
    "m": ("x_inv_d", r"Titiknya benar. Pada cermin terhadap $y = x$, kemiringannya bukan $#m#$ lagi, tetapi kebalikannya."),
    "Rational(-1,m)": ("c_par", r"Itu kemiringan garis yang tegak lurus. Pencerminan terhadap $y = x$ tidak mengubah tanda: fungsi naik tetap naik.")},
   labels=["$(f^{-1})'(#r#) =$"],
+  work=work({'x': 'p', "f'(#p#)": 'm', "(f^{-1})'(#r#)": 'Rational(1,m)'}),
   steps=[S("Baca titiknya", r"f(#p#) = #r# \;\Rightarrow\; f^{-1}(#r#) = #p#", "x_inv", l="x =", a="p", ask=r"Di $x$ berapa $f$ bernilai $#r#$?", why=r"Nilai $f(#r#)$ hanya pengecoh di sini."),
          S("Ambil kemiringan $f$ di sana", l="f'(#p#) =", a="m", skill="t_at", ask="Turunan mana yang dipakai?", why=r"Titik $(#p#, #r#)$ pada $f$ menjadi titik $(#r#, #p#)$ pada $f^{-1}$."),
          S("Balikkan", l="(f^{-1})'(#r#) =", a="Rational(1,m)", ask="Bagaimana kemiringannya berubah?", why=r"$\Delta x$ dan $\Delta y$ bertukar tempat.")],
@@ -249,6 +251,7 @@ q(r"Pada grafik $y = e^x$, berapa kemiringan garis singgung di titik yang tinggi
    "exp(a)": ("c_read", r"Itu kemiringan di $x = #a#$. Di soal, $#a#$ adalah nilai $y$."),
    "1/a": ("x_exp_d", r"$\frac{1}{x}$ adalah turunan $\ln x$. Fungsi di sini $e^x$.")},
   labels=["$m =$"],
+  work=work({'y': 'exp(x)', "y'": 'exp(x)', 'm': 'a'}),
   steps=[S("Turunkan", r"y' = e^x", ask=r"Berapa turunan $e^x$?", why=r"$e^x$ adalah turunannya sendiri."),
          S("Bandingkan dengan $y$", r"y' = y", ask="Apa hubungan $y'$ dan $y$?", why="Di setiap titik, kemiringan sama dengan tinggi. Nilai $x$ tidak perlu dicari."),
          S("Baca nilainya", l="m =", a="a", skill="t_tangent", ask="Berapa tinggi titiknya?", why=r"Titiknya $(\ln #a#, #a#)$.")],
@@ -290,7 +293,7 @@ q(r"Fungsi $f(x) = #c#x^{#n#}\ln x$ dengan $x > 0$ punya satu titik minimum. Ten
          S("Hitung nilainya", r"f_{\min} = #c#\left(e^{-1/#n#}\right)^{#n#}\cdot\left(-\frac{1}{#n#}\right) = -\frac{#c#}{#n#e}", "b_exp_pow", a="-c/(n*E)", ask=r"Berapa $x^{#n#}$ dan $\ln x$ di titik itu?", why=r"$\left(e^{-1/#n#}\right)^{#n#} = e^{-1}$.")],
   c="2..7", n="2..4", where="gcd(c,n)==1", **ANY)
 signs(r"Turunan $f(x) = x^2e^{-x/#m#}$ adalah $f'(x) = \dfrac{x(#2*m# - x)}{#m#}e^{-x/#m#}$. Lengkapi tabel tandanya.", ["0", "2*m"],
-      [("x", "-++", "0+"), ("#2*m# - x", "++-", "+0"), ("e^{-x/#m#}", "+++", "++"), ("f'(x)", "-+-", "00")],
+      [("x", "-++", "0+"), ("#2*m# - x", "++-", "+0"), ("$e^{-x/#m#}$", "+++", "++"), ("f'(x)", "-+-", "00")],
       steps=[S("Cari titik batas", r"x = 0, \quad x = #2*m#", "p_crit", ask="Di mana $f'$ nol?", why=r"$e^{-x/#m#}$ tidak pernah nol, jadi hanya kedua faktor lain yang menentukan."),
              S("Tanda tiap faktor", r"x > 0 \text{ dan } #2*m# - x > 0 \iff 0 < x < #2*m#", "b_sign", ask="Di selang mana tiap faktor positif?", why=r"Ambil satu titik uji di tiap selang, misalnya $x = -1$, $x = 1$, dan $x = #2*m+1#$."),
              S("Kalikan tandanya", r"f': \; -,\; +,\; -", "p_first", ask="Apa tanda hasil kalinya di tiap selang?", why=r"$f$ turun, naik, lalu turun: minimum di $0$, maksimum di $#2*m#$.")],
@@ -332,7 +335,7 @@ q(r"Tentukan $\displaystyle\int \frac{#c#e^x}{e^x + #a#}\,dx$. Tulis konstantany
          S("Ganti", r"du = e^x\,dx \;\Rightarrow\; #c#\int \frac{1}{u}\,du", "i_sub", ask="Apa yang tersisa setelah $e^x\,dx$ diganti?", why="Seluruh pembilang kecuali konstantanya menjadi $du$."),
          S("Integralkan", r"#c#\ln(e^x + #a#) + C", "x_ln_int", a="c*log(exp(x)+a)+C", ask=r"Berapa $\int \frac{1}{u}\,du$?", why=r"$e^x + #a#$ selalu positif, jadi nilai mutlak tidak diperlukan.")],
   a="1..7", c="2..5", **ANY)
-mc(r"Integral mana yang bisa diselesaikan dengan $u = #a#x^2$?", r"$\displaystyle\int xe^{#a#x^2}\,dx$",
+mc(r"Integral mana yang langsung menjadi kelipatan $\int e^u\,du$ dengan $u = #a#x^2$?", r"$\displaystyle\int xe^{#a#x^2}\,dx$",
    [(r"$\displaystyle\int e^{#a#x^2}\,dx$", "i_sub", r"$du = #2*a#x\,dx$, tetapi di integran tidak ada $x$ untuk membentuknya."),
     (r"$\displaystyle\int x^2e^{#a#x^2}\,dx$", "i_sub", r"Setelah $x\,dx$ dipakai untuk $du$, masih tersisa satu $x$ yang tidak bisa ditulis dengan rapi dalam $u$."),
     (r"$\displaystyle\int xe^{#a#x}\,dx$", "i_sub", r"Pangkatnya $#a#x$, bukan $#a#x^2$.")],
@@ -444,6 +447,7 @@ q(r"Tentukan $\displaystyle\lim_{n \to \infty}\left(1 + \frac{#a#}{n}\right)^{#b
    "exp(a)": ("b_exp_pow", r"Itu limitnya kalau pangkatnya $n$. Di sini pangkatnya $#b#n$."),
    "exp(b)": ("x_e_lim", r"$#a#$ di dalam kurung juga berpengaruh. Tulis $h = \frac{#a#}{n}$."),
    "exp(a+b)": ("b_exp_pow", r"Pangkat dari pangkat: $\left(e^{#a#}\right)^{#b#}$ bukan $e^{#a# + #b#}$.")},
+  work=work({'L': 'exp(a*b)'}),
   steps=[S("Samakan polanya", r"h = \frac{#a#}{n} \to 0, \qquad n = \frac{#a#}{h}", "x_e_lim", ask="Apa yang ditambahkan ke $1$?", why=r"Bagian itu yang berperan sebagai $h$."),
          S("Tulis ulang", r"(1 + h)^{#a*b#/h} = \left[(1 + h)^{1/h}\right]^{#a*b#}", "b_exp_pow", ask=r"Berapa pangkatnya, ditulis dengan $\frac{1}{h}$?", why=r"$#b#n = \frac{#a*b#}{h}$."),
          S("Ambil limitnya", l="", a="exp(a*b)", ask="Kurung sikunya mendekati berapa?", why=r"Bagian dalam menuju $e$, dan pangkat $#a*b#$ tetap.")],
@@ -453,6 +457,7 @@ q(r"Tentukan $\displaystyle\lim_{x \to 0}(1 - #a#x)^{#b#/x}$.", "exp(-a*b)",
    "exp(a*b)": ("x_e_lim", r"Di sini $h = -#a#x$. Tandanya ikut masuk ke pangkat."),
    "exp(-a)": ("b_exp_pow", r"Itu limitnya kalau pangkatnya $\frac{1}{x}$. Di sini $\frac{#b#}{x}$."),
    "exp(-Rational(b,a))": ("b_formula", r"Kalau $h = -#a#x$, maka $\frac{1}{x} = -\frac{#a#}{h}$. Jadi $#a#$ mengalikan.")},
+  work=work({'L': 'exp(-a*b)'}),
   steps=[S("Samakan polanya", r"h = -#a#x \;\Rightarrow\; \frac{1}{x} = -\frac{#a#}{h}", "b_formula", ask="Apa yang ditambahkan ke $1$?", why="Tanda minusnya termasuk."),
          S("Tulis ulang", r"(1 + h)^{-#a*b#/h} = \left[(1 + h)^{1/h}\right]^{-#a*b#}", "b_exp_pow", ask=r"Berapa pangkatnya, ditulis dengan $\frac{1}{h}$?", why=r"$\frac{#b#}{x} = -\frac{#a*b#}{h}$."),
          S("Ambil limitnya", l="", a="exp(-a*b)", ask="Kurung sikunya mendekati berapa?", why=r"Saat $x \to 0$, $h \to 0$ juga.")],
@@ -462,6 +467,7 @@ q(r"Tabungan $#P#$ juta rupiah berbunga $#r#\%$ per tahun, dimajemukkan secara k
    "P*(1+Rational(r,100))**t": ("x_e_lim", r"Itu bunga yang dimajemukkan sekali setahun. Kontinu berarti banyaknya kali per tahun menuju $\infty$."),
    "P*exp(r*t)": ("a_pct", r"Rumusnya benar. $#r#\%$ sama dengan berapa?")},
   labels=["$A =$"],
+  work=work({'A': 'P*exp(Rational(r*t,100))'}),
   steps=[S("Dimajemukkan $n$ kali setahun", r"A_n = #P#\left(1 + \frac{#d:r/100#}{n}\right)^{#t#n}", "e_comp", ask=r"Berapa saldonya kalau bunga dihitung $n$ kali setahun?", why=r"Tiap kali bunganya $\frac{#d:r/100#}{n}$, sebanyak $#t#n$ kali."),
          S("Ambil $n \\to \\infty$", l="A =", a="P*exp(Rational(r*t,100))", ask=r"Ke mana $A_n$ kalau $n \to \infty$?", why=r"$\left(1 + \frac{r}{n}\right)^n \to e^r$, lalu dipangkatkan $#t#$: $#d:r/100#\cdot #t# = #d:r*t/100#$.")],
   P=[10, 20, 50], r=[4, 5, 8, 10], t="2..5")
@@ -542,7 +548,7 @@ node("x_ode1_mu", "Faktor integrasi", "Integrating factor", "t_prod x_ln_int x_e
 lesson(r"Tulis persamaannya sebagai $y' + P(x)y = Q(x)$, dengan koefisien $y'$ sama dengan $1$. Kalikan dengan $\mu = e^{\int P\,dx}$, supaya ruas kiri menjadi turunan dari satu hasil kali.",
        r"\mu = e^{\int P(x)\,dx} \quad\Rightarrow\quad \mu y' + \mu Py = (\mu y)'", ex=1,
        trap=r"Membaca $P$ sebelum membagi dengan koefisien $y'$.")
-q(r"Tentukan faktor integrasi $\mu$ untuk $xy' + #n#y = #c*x**m#$ dengan $x > 0$. Ambil konstanta integrasinya $0$.", "x**n",
+q(r"Tentukan faktor integrasi $\mu$ untuk $xy' + #n#y = #c*x**m#$ dengan $x > 0$. Dalam bentuk baku dengan koefisien $y'$ satu, ambil konstanta integrasinya $0$.", "x**n",
   {"exp(n*x)": ("x_ode1_mu", r"Koefisien $y'$ masih $x$. Bagi dulu, baru baca $P(x)$."),
    "n*x": ("e_log_pow", r"$e^{#n#\ln x}$ sama dengan $e^{\ln x^{#n#}}$. Di mana $#n#$ seharusnya?"),
    "exp(n/x)": ("x_ode1_mu", r"$P(x) = \frac{#n#}{x}$ sudah benar. $P$ harus diintegralkan dulu."),
@@ -553,7 +559,7 @@ q(r"Tentukan faktor integrasi $\mu$ untuk $xy' + #n#y = #c*x**m#$ dengan $x > 0$
          S("Integralkan $P$", l=r"\int P\,dx =", a="n*log(x)", skill="x_ln_int", ask=r"Berapa $\int \frac{#n#}{x}\,dx$?", why=r"$x > 0$, jadi nilai mutlak tidak diperlukan."),
          S("Pangkatkan", r"\mu = e^{#n#\ln x} = x^{#n#}", "e_inv", l=r"\mu =", a="x**n", ask=r"Sederhanakan $e^{#n#\ln x}$.", why=r"$#n#\ln x = \ln x^{#n#}$, lalu $e$ dan $\ln$ saling membatalkan.")],
   n="2..6", m="2..4", c="2..5", **ANY)
-q(r"Tentukan faktor integrasi $\mu$ untuk $y' = #2*a#xy + #b*x**n#$. Ambil konstanta integrasinya $0$.", "exp(-a*x**2)",
+q(r"Tentukan faktor integrasi $\mu$ untuk $y' = #2*a#xy + #b*x**n#$. Dalam bentuk baku dengan koefisien $y'$ satu, ambil konstanta integrasinya $0$.", "exp(-a*x**2)",
   {"exp(a*x**2)": ("b_formula", r"Pindahkan dulu suku $y$ ke ruas kiri. Apa tanda $P(x)$?"),
    "exp(-2*a*x)": ("x_ode1_mu", r"$P(x)$ sudah benar, tetapi pangkatnya harus $\int P\,dx$, bukan $P$."),
    "exp(-2*a)": ("x_ode1_mu", r"Itu memakai turunan $P$. Yang dibutuhkan integralnya.")},
@@ -623,6 +629,7 @@ q(r"Tangki berisi $#V#$ liter larutan garam. Larutan dengan $#c#$ gram garam per
    "c-Rational(1,V)*y": ("a_rate", r"Itu selisih konsentrasi. Kalikan dengan debit supaya menjadi gram per menit."),
    "r*c+Rational(r,V)*y": ("b_words", r"Besarnya benar. Garam yang keluar mengurangi $y$.")},
   labels=[r"$\dfrac{dy}{dt} =$"],
+  work=work({'r_{\\mathrm{masuk}}': 'r*c', 'r_{\\mathrm{keluar}}': 'r*y/V', '\\frac{dy}{dt}': 'r*c-Rational(r,V)*y'}),
   steps=[S("Garam masuk", r"#r#\cdot #c# = #r*c#", "a_rate", ask="Berapa gram garam masuk tiap menit?", why=r"$\frac{\text{liter}}{\text{menit}}\times\frac{\text{gram}}{\text{liter}} = \frac{\text{gram}}{\text{menit}}$."),
          S("Konsentrasi di tangki", r"\frac{y}{#V#}", "a_rate", ask="Berapa gram garam di tiap liter larutan di tangki?", why="Volumenya tetap, karena debit masuk dan keluar sama."),
          S("Garam keluar", r"#r#\cdot\frac{y}{#V#} = #y*r/V#", "a_fr_mul", ask="Berapa gram garam keluar tiap menit?", why="Debit keluar kali konsentrasi di tangki."),
@@ -643,6 +650,7 @@ q(r"Tangki berisi $#V#$ liter air murni. Larutan dengan $#c#$ gram garam per lit
   {"c*1": ("a_rate", r"Itu konsentrasinya, gram per liter. Berapa gram di seluruh tangki?"),
    "0": ("x_ode1_mix", r"Air murninya perlahan digantikan larutan yang masuk. Garam terus datang.")},
   labels=[r"$\displaystyle\lim_{t \to \infty} y =$"],
+  work=work({'y_{\\infty}': 'c*V'}),
   steps=[S("Kapan berhenti berubah", r"\frac{dy}{dt} = 0", "p_mono", ask="Apa yang benar tentang laju saat banyak garam hampir tetap?", why="Garam masuk dan garam keluar menjadi seimbang."),
          S("Samakan konsentrasi", r"\frac{y}{#V#} = #c#", "x_ode1_mix", ask="Konsentrasi di tangki harus sama dengan apa?", why="Debitnya sama, jadi yang masuk dan yang keluar seimbang tepat saat konsentrasinya sama."),
          S("Hitung", l="y =", a="c*V", skill="b_eq1", ask="Berapa gram di seluruh tangki?", why=r"Debitnya tidak berpengaruh pada nilai akhir, hanya pada cepatnya.")],
@@ -685,13 +693,14 @@ q(r"Tulis $#s:f[0]#(\tan^{-1} #a#x)$ sebagai ekspresi aljabar dalam $x$.", "(a*x
   {"(a*x)**(1-f[1])/sqrt(1+a**2*x**2)": ("d_ratio", r"Sisi miringnya benar. Di segitiga itu sisi depannya $#a#x$ dan sisi sampingnya $1$."),
    "(a*x)**f[1]/sqrt(1-a**2*x**2)": ("d_pyth", r"$#a#x$ dan $1$ adalah kedua sisi tegak, jadi kuadratnya dijumlahkan."),
    "(a*x)**f[1]/sqrt(1+a*x**2)": ("b_coef_pow", r"Kuadrat dari $#a#x$ juga mengkuadratkan $#a#$.")},
+  work=work({'\\tan\\theta': 'a*x', '#s:f[0]#\\theta': '(a*x)**f[1]/sqrt(1+a**2*x**2)'}),
   steps=[S("Beri nama sudutnya", r"\theta = \tan^{-1} #a#x \;\Rightarrow\; \tan\theta = \frac{#a#x}{1}", "d_inv", ask=r"Berapa $\tan\theta$?", why=r"Gambar segitiga siku-siku dengan sisi depan $#a#x$ dan sisi samping $1$."),
          S("Sisi miring", r"\sqrt{(#a#x)^2 + 1^2} = \sqrt{1 + #a**2#x^2}", "d_pyth", ask="Berapa sisi miringnya?", why="Teorema Pythagoras."),
          S("Baca perbandingannya", l=r"#s:f[0]#\theta =", a="(a*x)**f[1]/sqrt(1+a**2*x**2)", skill="d_ratio", ask=r"Berapa $#s:f[0]#\theta$ di segitiga itu?", why=r"Tandanya cocok juga untuk $x < 0$, karena $\theta$ berada di $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ dan di sana $\cos\theta > 0$.")],
   a="2..9", f=[(r"\sin", 1), (r"\cos", 0)], **ANY)
 
 node("x_invtrig_d", "Turunan invers trigonometri", "Derivatives of inverse trig functions", "x_invtrig x_inv_d t_chain", 6.9, topic="invtrig")
-lesson(r"Turunan invers trigonometri adalah fungsi aljabar, tanpa sin atau cos. Hafalkan ketiganya untuk $u = x$. Untuk isi yang lain, ganti setiap $x$ dengan $u$ dan kalikan dengan $u'$.",
+lesson(r"Turunan invers sinus dan kosinus berlaku untuk $|u|<1$. Invers tangen dapat diturunkan untuk semua $u$ real. Untuk isi yang lain, ganti setiap $x$ dengan $u$ dan kalikan dengan $u'$.",
        r"\frac{d}{dx}\sin^{-1}u = \frac{u'}{\sqrt{1 - u^2}}, \quad \frac{d}{dx}\cos^{-1}u = -\frac{u'}{\sqrt{1 - u^2}}, \quad \frac{d}{dx}\tan^{-1}u = \frac{u'}{1 + u^2}", ex=1,
        trap=r"Lupa mengkuadratkan seluruh isinya. Untuk $\tan^{-1}(3x)$ penyebutnya $1 + 9x^2$, bukan $1 + 3x^2$.")
 q(r"Turunkan $y = \tan^{-1}(#a*x**n#)$.", "a*n*x**(n-1)/(1+a**2*x**(2*n))",
@@ -705,7 +714,7 @@ q(r"Turunkan $y = \tan^{-1}(#a*x**n#)$.", "a*n*x**(n-1)/(1+a**2*x**(2*n))",
          S("Turunan luar", r"\frac{1}{1 + u^2} = \frac{1}{1 + #a**2*x**(2*n)#}", ask=r"Berapa turunan $\tan^{-1}u$ terhadap $u$?", why=r"$u^2 = (#a*x**n#)^2 = #a**2*x**(2*n)#$."),
          S("Kalikan", l="y' =", a="a*n*x**(n-1)/(1+a**2*x**(2*n))", skill="t_chain", ask="Bagaimana kedua turunan digabung?", why="Aturan rantai.")],
   a="2..6", n="1..3", **ANY)
-q(r"Turunkan $y = #x**n#\sin^{-1}\left(\frac{x}{#a#}\right)$.", "n*x**(n-1)*asin(x/a)+x**n/sqrt(a**2-x**2)",
+q(r"Untuk $|x|<#a#$, turunkan $y = #x**n#\sin^{-1}\left(\frac{x}{#a#}\right)$.", "n*x**(n-1)*asin(x/a)+x**n/sqrt(a**2-x**2)",
   {"n*x**(n-1)/sqrt(a**2-x**2)": ("t_prod", r"Kamu mengalikan kedua turunan. Coba cara itu pada $x\cdot x$: apakah hasilnya $2x$?"),
    "n*x**(n-1)*asin(x/a)+x**n/sqrt(1-x**2/a**2)": ("t_chain", r"Hampir. Turunan isinya, $\frac{1}{#a#}$, belum dikalikan."),
    "n*x**(n-1)*asin(x/a)+x**n/sqrt(1-x**2)": ("t_chain", r"Di bawah akar harus ada kuadrat isinya, yaitu $\left(\frac{x}{#a#}\right)^2$.")},
@@ -715,24 +724,24 @@ q(r"Turunkan $y = #x**n#\sin^{-1}\left(\frac{x}{#a#}\right)$.", "n*x**(n-1)*asin
          S("Sederhanakan", r"\frac{1}{#a#\sqrt{1 - \frac{x^2}{#a**2#}}} = \frac{1}{\sqrt{#a**2# - x^2}}", "b_rad_mul", ask=r"Bagaimana $#a#$ masuk ke dalam akar?", why=r"$#a# = \sqrt{#a**2#}$."),
          S("Susun", l="y' =", a="n*x**(n-1)*asin(x/a)+x**n/sqrt(a**2-x**2)", skill="t_prod", ask="Bagaimana hasil akhirnya?", why=r"Dua suku, dan suku pertama masih memuat $\sin^{-1}$.")],
   n="1..3", a="2..6", **ANY)
-q(r"Untuk $x > 0$, turunkan $y = \sec^{-1}(#a#x)$.", "1/(x*sqrt(a**2*x**2-1))",
+q(r"Untuk $x > \frac{1}{#a#}$, turunkan $y = \sec^{-1}(#a#x)$.", "1/(x*sqrt(a**2*x**2-1))",
   {"a/(x*sqrt(a**2*x**2-1))": ("b_rat_cancel", r"$u'$ memberi faktor $#a#$ di atas, tetapi $u = #a#x$ di penyebut juga memberi $#a#$."),
    "1/(x*sqrt(x**2-1))": ("t_chain", r"Di bawah akar harus ada kuadrat isinya, yaitu $(#a#x)^2$."),
    "-a*sin(a*x)": ("x_invtrig", r"$\sec^{-1}$ adalah invers, bukan $\frac{1}{\sec} = \cos$."),
    "a/sqrt(1-a**2*x**2)": ("x_invtrig_d", r"Itu turunan $\sin^{-1}(#a#x)$.")},
   labels=["$y' =$"], pos=True, work=work(vals={"y'": "1/(x*sqrt(a**2*x**2-1))"}),
-  steps=[S("Aturan dasarnya", r"\frac{d}{dx}\sec^{-1}u = \frac{u'}{|u|\sqrt{u^2 - 1}}", ask=r"Berapa turunan $\sec^{-1}u$?", why=r"Dari $\sec^{-1}u = \cos^{-1}\frac{1}{u}$ dan aturan rantai. Nilai mutlaknya membuat turunannya positif juga untuk $u < 0$."),
+  steps=[S("Aturan dasarnya", r"\frac{d}{dx}\sec^{-1}u = \frac{u'}{|u|\sqrt{u^2 - 1}}", ask=r"Berapa turunan $\sec^{-1}u$?", why=r"Dari $\sec^{-1}u = \cos^{-1}\frac{1}{u}$ dan aturan rantai. Turunan terhadap $u$ positif pada kedua cabang $|u|>1$."),
          S("Isi $u = #a#x$", r"y' = \frac{#a#}{#a#x\sqrt{#a**2#x^2 - 1}}", "t_chain", l="y' =", a="1/(x*sqrt(a**2*x**2-1))", ask=r"Berapa $u'$, $|u|$, dan $u^2$?", why=r"$u' = #a#$, $u^2 = #a**2#x^2$, dan $|u| = #a#x$ karena $x > 0$."),
          S("Sederhanakan", l="y' =", a="1/(x*sqrt(a**2*x**2-1))", skill="a_fr_simp", ask="Apa yang bisa dicoret?", why=r"Faktor $#a#$ ada di atas dan di bawah.")],
   a="2..13", **ANY)
 mc(r"Turunan $\sin^{-1}x$ dan $\cos^{-1}x$ hanya berbeda tanda. Apa artinya untuk $f(x) = \sin^{-1}x + \cos^{-1}x$ pada $(-1, 1)$?", r"$f$ konstan, dan nilainya $\frac{\pi}{2}$",
    [(r"$f(x) = 0$ untuk semua $x$", "p_mvt", r"Turunan yang nol berarti fungsinya konstan, belum tentu nol. Hitung $f(0)$."),
-    (r"$f$ selalu naik", "p_mono", r"Naik memerlukan $f' > 0$. Jumlahkan kedua turunannya."),
+    (r"$f$ selalu naik", "p_mono", r"Jumlahkan kedua turunannya. Apa yang terjadi jika hasilnya nol di seluruh selang?"),
     (r"$f(x) = 1$, seperti $\sin^2x + \cos^2x$", "x_invtrig", r"Identitas itu untuk kuadrat sin dan cos. Hitung $f(0) = \sin^{-1}0 + \cos^{-1}0$.")],
    msg=r"$f' = 0$, jadi $f$ konstan, dan $f(0) = 0 + \frac{\pi}{2}$.")
 
 node("x_invtrig_int", "Integral yang menghasilkan invers trigonometri", "Integrals that give inverse trig functions", "x_invtrig_d i_sub_def b_q_csq", 7.2, topic="invtrig", conf="x_ln_int")
-lesson(r"Lihat penyebutnya. Konstanta ditambah kuadrat memberi $\tan^{-1}$. Akar dari konstanta dikurangi kuadrat memberi $\sin^{-1}$. Kalau ada suku $x$, lengkapkan kuadratnya dulu.",
+lesson(r"Ambil $a>0$. Untuk pembilang konstan, bentuk $a^2+x^2$ di penyebut memberi invers tangen. Bentuk $\sqrt{a^2-x^2}$ memberi invers sinus pada $|x|<a$.",
        r"\int \frac{dx}{a^2 + x^2} = \frac{1}{a}\tan^{-1}\frac{x}{a} + C, \qquad \int \frac{dx}{\sqrt{a^2 - x^2}} = \sin^{-1}\frac{x}{a} + C", ex=1,
        trap=r"Faktor $\frac{1}{a}$ hanya ada pada $\tan^{-1}$, tidak pada $\sin^{-1}$.")
 q(r"Tentukan $\displaystyle\int \frac{#c#}{x^2 + #a**2#}\,dx$. Tulis konstantanya $C$.", "c*atan(x/a)/a+C",
@@ -782,6 +791,7 @@ q(r"Berapa nilai $#s:f[0]#(\ln #a#)$?", "Rational(a*a+f[1],2*a)",
   {"Rational(a*a-f[1],2*a)": ("x_hyp", r"Tanda di antara $e^x$ dan $e^{-x}$ terbalik. $\cosh$ memakai plus, $\sinh$ memakai minus."),
    "Rational(a*a+f[1],a)": ("x_hyp", r"Pembilangnya benar. Definisinya masih dibagi $2$."),
    "Rational(a-f[1]*a,2)": ("b_exp_neg", r"$e^{-\ln #a#}$ sama dengan $\frac{1}{#a#}$, bukan $-#a#$.")},
+  work=work({'e^x': 'a', 'e^{-x}': '1/a', '#s:f[0]# x': 'Rational(a*a+f[1],2*a)'}),
   steps=[S("Tulis definisinya", r"#s:f[0]#(\ln #a#) = \frac{e^{\ln #a#} #s:f[2]# e^{-\ln #a#}}{2}", ask="Apa definisinya?", why=r"Ganti $x$ dengan $\ln #a#$ di kedua pangkat."),
          S("Sederhanakan", r"e^{\ln #a#} = #a#, \qquad e^{-\ln #a#} = \frac{1}{#a#}", "e_inv", ask=r"Berapa $e^{-\ln #a#}$?", why=r"$-\ln #a# = \ln\frac{1}{#a#}$."),
          S("Hitung", l="", a="Rational(a*a+f[1],2*a)", skill="a_fr_complex", ask="Berapa hasil akhirnya?", why=r"$\frac{1}{2}\left(#a# #s:f[2]# \frac{1}{#a#}\right)$.")],
@@ -830,6 +840,7 @@ q(r"Fungsi $y = #p#\cosh(#k#x) + #r#\sinh(#k#x)$ memenuhi $y'' = my$. Berapa $m$
   {"-k*k": ("x_hyp_d", r"Itu berlaku untuk $\cos$ dan $\sin$. Turunan $\cosh$ dan $\sinh$ tidak membawa minus."),
    "k": ("t_high", r"Faktor $#k#$ muncul setiap kali diturunkan. Di sini diturunkan dua kali.")},
   labels=["$m =$"],
+  work=work({'y': 'p*cosh(k*x)+r*sinh(k*x)', "y'": 'p*k*sinh(k*x)+r*k*cosh(k*x)', "y''": 'p*k*k*cosh(k*x)+r*k*k*sinh(k*x)', 'm': 'k*k'}),
   steps=[S("Turunkan sekali", r"y' = #p*k#\sinh(#k#x) + #r*k#\cosh(#k#x)", l="y' =", a="p*k*sinh(k*x)+r*k*cosh(k*x)", ask=r"Berapa $y'$?", why=r"Setiap suku mendapat faktor $#k#$."),
          S("Turunkan lagi", r"y'' = #p*k*k#\cosh(#k#x) + #r*k*k#\sinh(#k#x)", "t_high", l="y'' =", a="p*k*k*cosh(k*x)+r*k*k*sinh(k*x)", ask=r"Berapa $y''$?", why=r"$\sinh$ kembali menjadi $\cosh$, dan sebaliknya."),
          S("Bandingkan", l="m =", a="k*k", skill="b_fac_gcf", ask=r"$y''$ adalah berapa kali $y$?", why=r"Faktorkan $#k*k#$ dari kedua suku.")],
@@ -886,6 +897,7 @@ q(r"Tulis $#s:f[0]#\left(#Rational(f[1],f[2])#\right)$ sebagai $\ln$ dari satu b
   {"Rational(f[1]+f[3],f[2])": ("e_ln", r"Itu $e^y$. Nilai $y$ sendiri masih perlu $\ln$."),
    "log(Rational(f[3],f[2]))": ("x_hyp_inv", r"Itu $\ln$ dari akarnya saja. Di dalam $\ln$ masih ada $x +$."),
    "log(Rational(f[1],f[2])+sqrt(Abs(Rational(f[1],f[2])**2-f[4])))": ("x_hyp_inv", r"Periksa tanda di bawah akar. $\sinh^{-1}$ memakai $+1$, $\cosh^{-1}$ memakai $-1$.")},
+  work=work({'u': 'Rational(f[1],f[2])', 'y': 'log(Rational(f[1]+f[3],f[2]))'}),
   steps=[S("Pilih rumusnya", r"\ln\left(x + \sqrt{x^2 #s:f[5]# 1}\right)", ask="Plus atau minus di bawah akar?", why=r"Tandanya berasal dari $\cosh^2 - \sinh^2 = 1$."),
          S("Hitung akarnya", r"\sqrt{#Rational(f[1],f[2])**2# #s:f[5]# 1} = \sqrt{#Rational(f[3],f[2])**2#} = #Rational(f[3],f[2])#", "a_sqrt", ask="Berapa akarnya?", why=r"$1 = \frac{#f[2]**2#}{#f[2]**2#}$. Pembilangnya menjadi kuadrat sempurna."),
          S("Jumlahkan", r"\ln\left(#Rational(f[1],f[2])# + #Rational(f[3],f[2])#\right) = \ln #Rational(f[1]+f[3],f[2])#", "a_fr_add1", a="log(Rational(f[1]+f[3],f[2]))", ask=r"Berapa isi $\ln$?", why="Penyebutnya sudah sama.")],
@@ -916,3 +928,14 @@ order(r"Urutkan langkah untuk menurunkan rumus $y = \sinh^{-1}x$.",
       [r"$x = \dfrac{e^y - e^{-y}}{2}$", r"$e^{2y} - 2xe^y - 1 = 0$", r"$e^y = x \pm \sqrt{x^2 + 1}$", r"$e^y = x + \sqrt{x^2 + 1}$, karena $e^y > 0$", r"$y = \ln\left(x + \sqrt{x^2 + 1}\right)$"],
       extra=[r"$e^y - e^{-y} = 1$"],
       msg=r"Setelah dikalikan $e^y$, persamaannya kuadrat dalam $e^y$. Akar yang bertanda minus dibuang karena $\sqrt{x^2 + 1} > x$ membuatnya negatif.")
+
+
+q(r"Untuk $x>1$, turunkan $y=\cosh^{-1}(#a#x-#a-1#)$.", "a/sqrt((a*x-a+1)**2-1)",
+  {"1/sqrt((a*x-a+1)**2-1)": ("t_chain", "Sudah memakai turunan luar. Berapa laju perubahan isinya?"),
+   "a/sqrt((a*x-a+1)**2+1)": ("", r"Gunakan $\sinh^2 y=\cosh^2 y-1$. Apa tanda di depan satu?")},
+  labels=["$y' =$"], work=work(vals={"u": "a*x-a+1", "u'": "a", "y'": "a/sqrt((a*x-a+1)**2-1)"}),
+  steps=[S("Balik hubungan", r"\cosh y=u=#a#x-#a-1#>1", ask="Fungsi apa yang membatalkan inversnya?", why=r"Untuk $u>1$, nilai utama $y$ positif."),
+         S("Turunkan kedua ruas", r"\sinh y\cdot y'=#a#", "t_implicit", ask="Apa turunan kedua ruas terhadap $x$?", why=r"Karena $y$ bergantung pada $x$, turunan $\cosh y$ memuat faktor $y'$."),
+         S("Pilih akar positif", r"\sinh y=\sqrt{u^2-1}", "x_hyp", ask="Bagaimana menyatakan sinus hiperbolik dalam $u$?", why=r"Identitas $\cosh^2y-\sinh^2y=1$ menentukan kuadratnya. Untuk $y>0$, $\sinh y>0$."),
+         S("Bagi kedua ruas", l="y'=", a="a/sqrt((a*x-a+1)**2-1)", ask="Berapa hasil bagi setelah memasukkan kembali $u$?", why=r"Karena $u>1$, penyebutnya positif.")],
+  a="2..9", **ANY)

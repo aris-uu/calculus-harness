@@ -39,7 +39,7 @@ test("re-solving the printed question gives the key", (t) => {
     const math = [...v.p.matchAll(/\$([^$]+)\$/g)].map((m) => m[1]);
     let m: RegExpMatchArray | null;
     try {
-      if (/^(Hitung|Sederhanakan|Jabarkan|Faktorkan|Jadikan satu|Rasionalkan|Hilangkan|Ubah|Berapa) /.test(v.p) && math.length === 1 && !v.l && !math[0].includes("=") && !math[0].includes("ldots") && !math[0].includes("cdots") && !/persen|sisa|koefisien|faktor|jam|derajat|liter|cm|sum|matrix|angle/.test(v.p)) {
+      if (/^(Hitung|Sederhanakan|Jabarkan|Faktorkan|Jadikan satu|Rasionalkan|Hilangkan|Ubah|Berapa) /.test(v.p) && math.length === 1 && !v.l && !/\\(int|lim)/.test(math[0]) /* shapes.test.ts checks those numerically */ && !math[0].includes("=") && !math[0].includes("ldots") && !math[0].includes("cdots") && !/persen|sisa|koefisien|faktor|jam|derajat|liter|cm|sum|matrix|angle/.test(v.p)) {
         const a = parse(math[0]);
         n++; ids.add(q.id);
         if (!equal(a, parse(v.a[0]))) bad.push(`${q.id}: ${v.p} key ${v.a[0]}`);

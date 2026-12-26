@@ -24,6 +24,12 @@ q(r"Dua sudut segitiga besarnya $#a#^\circ$ dan $#b#^\circ$. Berapa derajat sudu
   steps=[S("Jumlahkan yang diketahui", l="#a#+#b# =", a="a+b", skill="a_add", ask="Berapa derajat yang sudah terpakai?", why="Sudut ketiga adalah sisa setelah dua sudut ini diambil."),
          S("Kurangkan dari 180", l="180-#a+b# =", a="180-a-b", skill="a_sub", ask=r"Berapa derajat lagi sampai $180^\circ$?", why="Ketiga sudut segitiga selalu membentuk setengah putaran.")],
   a=[30, 35, 40, 48, 55, 62, 70, 90, 100], b=[20, 25, 35, 41, 50, 57, 65])
+q(r"Dua sudut berpelurus. Jika salah satunya $#a#^\circ$, berapa derajat sudut yang lain?", "180-a",
+  {"90-a": ("", "Jumlah itu berlaku untuk dua sudut yang membentuk siku-siku."),
+   "360-a": ("", "Keduanya membentuk setengah putaran.")},
+  steps=[S("Lengkapi sudut lurus", r"\theta=180^\circ-#a#^\circ=#180-a#^\circ", l=r"\theta=", a="180-a", ask="Berapa besar sudut lurus?", why="Dua sudut berpelurus berjumlah 180 derajat.")],
+  a=list(range(15, 90, 5)))
+
 
 node("d_perim", "Keliling bangun datar", "Perimeter", "a_add a_mulfact", 1.4)
 lesson("Keliling adalah panjang jalan menyusuri seluruh tepi. Pada persegi panjang, tiap ukuran muncul dua kali.",
@@ -35,6 +41,12 @@ q(r"Berapa keliling persegi panjang berukuran $#a#$ cm kali $#b#$ cm (dalam cm)?
   steps=[S("Jumlahkan dua sisi", l="#a#+#b# =", a="a+b", skill="a_add", ask="Berapa panjang satu sisi mendatar ditambah satu sisi tegak?", why="Itu tepat separuh jalan mengelilingi persegi panjang."),
          S("Kalikan dua", l=r"2\times#a+b# =", a="2*a+2*b", skill="a_mulfact", ask="Berapa kali pasangan sisi itu dilalui?", why="Sisi yang berhadapan sama panjang.")],
   a="5..12", b="3..8", where="a!=b")
+q(r"Keliling persegi panjang $#2*(a+b)#$ cm. Jika panjangnya $#a#$ cm, berapa sentimeter lebarnya?", "b",
+  {"a+2*b": ("", "Ada dua sisi sepanjang $#a#$ cm. Sudahkah keduanya dikurangkan?"),
+   "2*b": ("", "Ini jumlah panjang kedua sisi pendek.")},
+  steps=[S("Bagi dua", l="p+l=", a="a+b", ask="Berapa setengah kelilingnya?", why="Satu pasang sisi panjang dan pendek membentuk setengah keliling."),
+         S("Kurangi panjang", l="l=", a="b", ask="Berapa lebar yang tersisa?", why="Kurangi setengah keliling dengan panjang satu sisi.")],
+  a="6..12", b="2..5")
 
 node("d_area", "Luas persegi panjang dan segitiga", "Area of rectangles and triangles", "a_mulmulti a_fr_mul", 1.9)
 lesson("Luas menghitung banyaknya persegi satuan di dalam bangun. Segitiga mengisi separuh persegi panjang dengan alas dan tinggi yang sama.",
@@ -46,6 +58,11 @@ q(r"Berapa luas segitiga dengan alas $#a#$ dan tinggi $#b#$?", "Rational(a*b,2)"
   steps=[S("Hitung persegi panjangnya", l=r"#a#\times#b# =", a="a*b", skill="a_mulfact", ask="Berapa luas persegi panjang dengan alas dan tinggi itu?", why="Ada $#b#$ baris yang masing-masing berisi $#a#$ persegi satuan."),
          S("Ambil separuhnya", l=r"\frac12\times#a*b# =", a="Rational(a*b,2)", skill="a_fr_mul", ask="Berapa bagian yang ditempati segitiga?", why="Dua segitiga yang sama besar tepat menyusun bangun dengan luas alas kali tinggi.")],
   a="4..12", b="3..9")
+q(r"Persegi panjang dengan luas $#a*b#$ m² memiliki lebar $#a#$ m. Berapa meter panjangnya?", "b",
+  {"a*a*b": ("", "Jika hasilmu dikalikan lagi dengan lebar, apakah kembali ke luas semula?"),
+   "a*b-a": ("", "Luas adalah hasil kali panjang dan lebar.")},
+  steps=[S("Bagi dengan lebar", r"p=\frac{#a*b#}{#a#}=#b#", l="p=", a="b", ask="Operasi apa yang membalik perkalian?", why="Lebar kali panjang sama dengan luas.")],
+  a="2..5", b="6..10")
 
 node("d_area_comp", "Luas gabungan", "Composite area", "d_area", 2.1)
 lesson("Lengkapi bangunnya menjadi persegi panjang utuh, lalu kurangi dengan potongan yang tidak ada. Memecahnya menjadi dua persegi panjang memberi hasil yang sama.",
@@ -60,6 +77,12 @@ q(r"Berapa luas bangun ini?", "a*b-c*d",
          S("Hitung potongan", l=r"#c#\times#d# =", a="c*d", ask="Berapa luas sudut yang hilang?", why="Potongannya juga persegi panjang."),
          S("Kurangkan", "L=#a*b#-#c*d#=#a*b-c*d#", "a_sub", l="L =", a="a*b-c*d", ask="Berapa yang tersisa?", why="Cek dengan memotong bentuk L menjadi dua persegi panjang. Jumlah luasnya harus sama.")],
   a=[8, 9, 10, 12], b=[6, 7, 8, 9], c=[3, 4, 5], d=[2, 3])
+q(r"Dari karton persegi bersisi $#a#$ cm dipotong satu persegi bersisi $#b#$ cm di sudutnya. Berapa luas sisanya dalam cm²?", "a*a-b*b",
+  {"(a-b)**2": ("", "Dua sisi karton yang berseberangan dengan sudut potongan masih utuh."),
+   "a*a+b*b": ("", "Setelah dipotong, luas harus lebih kecil daripada luas semula.")},
+  steps=[S("Hitung kedua luas", r"L_1=#a*a#,\quad L_2=#b*b#", "d_area", ask="Berapa luas setiap persegi?", why="Luas persegi sama dengan kuadrat sisi."),
+         S("Buang potongan", l="L=", a="a*a-b*b", ask="Berapa luas yang tersisa?", why="Kurangkan luas potongan satu kali.")],
+  a="6..11", b="2..5")
 
 node("d_circ", "Keliling dan luas lingkaran", "Circumference and area of a circle", "a_pow d_area", 2.2)
 lesson(r"Keliling dibagi diameter menghasilkan bilangan yang sama untuk semua lingkaran, yaitu $\pi$. Luasnya sebanding dengan kuadrat jari-jari.",
@@ -108,6 +131,10 @@ q(r"Kedua segitiga sebangun. Berapa panjang $y$?", "Rational(b*c,a)",
   steps=[S("Cari faktor skala", l=r"\frac{#c#}{#a#} =", a="Rational(c,a)", skill="a_ratio", ask="Alasnya menjadi berapa kali lipat?", why="Kedua alas diketahui, jadi faktornya bisa dihitung dari sana."),
          S("Kalikan tinggi", r"y=#b#\times#Rational(c,a)#=#b*c/a#", "a_proportion", l="y =", a="Rational(b*c,a)", ask="Berapa tinggi setelah diperbesar dengan faktor yang sama?", why="Tinggi berubah dengan faktor yang sama seperti alas.")],
   a=[2, 3, 4, 6], b=[3, 5, 7], c=[8, 9, 12, 18], where="a!=b and (b*c)%a==0")
+mc(r"Setiap sisi sebuah segitiga diperbesar menjadi $#k#$ kali semula. Luas segitiga yang baru menjadi berapa kali luas semula?",
+   r"$#k*k#$ kali", [(r"$#k#$ kali", "", "Selain alas, tingginya juga berubah."),
+                     (r"$#k**3#$ kali", "", "Ada berapa ukuran panjang yang dikalikan untuk menghitung luas?")],
+   msg=r"Alas dan tinggi masing-masing menjadi $#k#$ kali semula, sehingga luas dikalikan $#k#^2$.", k="2..9")
 
 node("d_sim_var", "Kesebangunan dengan variabel", "Similar triangles with variables", "d_sim b_formula", 3.6)
 lesson("Air di dalam kerucut membentuk kerucut kecil yang sebangun dengan wadahnya. Jadi perbandingan jari-jari dan tinggi sama di setiap ketinggian air.",
@@ -120,6 +147,12 @@ q(r"Kerucut terbalik bertinggi $#H#$ dan berjari-jari $#R#$ berisi air setinggi 
   steps=[S("Bandingkan jari-jari dan tinggi", r"\frac{r}{h}=\frac{#R#}{#H#}=#Rational(R,H)#", "d_sim", l=r"\frac{r}{h} =", a="Rational(R,H)", ask="Berapa jari-jari dibagi tinggi untuk wadahnya?", why="Kerucut air dan wadahnya sebangun, jadi hasil baginya sama."),
          S("Bebaskan r", l="r =", a="Rational(R,H)*h", skill="b_formula", ask="Dengan apa kedua ruas dikalikan?", why="Mengalikan dengan $h$ menyisakan $r$ di kiri. Cek: saat $h=#H#$ hasilnya $#R#$.")],
   H=[6, 8, 10, 12], R=[2, 3, 4, 5], where="R*2<=H")
+q(r"Tiang tegak setinggi $#a#$ m memiliki bayangan sepanjang $#b#$ m. Pada saat yang sama di tanah datar, pohon tegak memiliki bayangan sepanjang $x$ m. Nyatakan tinggi pohon $h$ dalam meter sebagai fungsi $x$.", "a*x/b",
+  {"b*x/a": ("", r"Coba $x=#b#$. Tinggi pohon seharusnya sama dengan tinggi tiang."),
+   "a*x": ("", "Perbandingannya memakai tinggi dan panjang bayangan tiang.")},
+  steps=[S("Samakan rasio", r"\frac{h}{x}=\frac{#a#}{#b#}", "d_sim", ask="Sisi mana yang bersesuaian?", why="Sinar matahari membentuk sudut yang sama dengan tanah."),
+         S("Isolasi tinggi", l="h=", a="a*x/b", ask="Apa yang menghilangkan penyebut di kiri?", why="Kalikan kedua ruas dengan panjang bayangan pohon.")],
+  labels=["$h=$"], a="2..7", b="2..6", where="a!=b")
 
 node("d_vol", "Volume balok dan prisma", "Volume of boxes and prisms", "d_area a_pow", 2.0)
 lesson("Luas alas menyatakan isi satu lapisan setinggi satu satuan. Tingginya menyatakan banyaknya lapisan.",
@@ -131,6 +164,12 @@ q(r"Sebuah kotak beralas persegi bersisi $#a#$ dan bertinggi $#h#$. Berapa volum
   steps=[S("Hitung luas alas", l="#a#^2 =", a="a*a", skill="d_area", ask="Berapa luas persegi bersisi $#a#$?", why="Itu juga banyaknya kubus satuan di lapisan paling bawah."),
          S("Kalikan tinggi", l=r"#a*a#\times#h# =", a="a*a*h", skill="a_mulmulti", ask="Berapa isi semua lapisan?", why="Ada $#h#$ lapisan yang sama.")],
   a="3..6", h="4..9", where="a!=4")
+q(r"Prisma tegak setinggi $#h#$ cm memiliki alas segitiga dengan panjang alas $#a#$ cm dan tinggi $#2*b#$ cm. Berapa volumenya dalam cm³?", "a*b*h",
+  {"2*a*b*h": ("d_area", "Penampang alasnya segitiga. Periksa faktor setengah."),
+   "a*b": ("", "Ini luas satu penampang. Berapa tinggi prismanya?")},
+  steps=[S("Hitung luas alas", r"A=\tfrac12\cdot #a#\cdot #2*b#=#a*b#", "d_area", l="A=", a="a*b", ask="Tinggi mana yang diukur dalam bidang alas?", why="Panjang alas dan tinggi segitiga menentukan luas penampang."),
+         S("Kalikan tinggi prisma", l="V=", a="a*b*h", ask="Seberapa jauh alas diperpanjang?", why="Penampang yang sejajar alas sama luasnya di setiap ketinggian.")],
+  a="3..8", b="2..5", h="3..8", where="h!=2*b")
 
 node("d_vol_cyl", "Volume tabung, kerucut, dan bola", "Volume of cylinders, cones, spheres", "d_vol d_circ a_fr_mul", 2.8)
 lesson("Volume tabung adalah luas alas lingkaran dikali tinggi. Kerucut dengan alas dan tinggi yang sama mengisi sepertiganya. Bola memakai pangkat tiga jari-jari.",
@@ -155,7 +194,7 @@ mc(r"Rumus volume bola berjari-jari $r$ adalah", r"$\frac{4}{3}\pi r^3$",
     (r"$\frac{1}{3}\pi r^3$", "", "Itu volume kerucut berjari-jari $r$ dan bertinggi $r$. Bola jauh lebih besar."),
     (r"$\frac{4}{3}\pi r^2$", "", "Faktor $\\frac43$ sudah sesuai. Satuan apa yang dihasilkan $r^2$?")],
    msg=r"Bola mengisi dua pertiga tabung terkecil yang memuatnya: $\frac23\cdot\pi r^2\cdot2r=\frac43\pi r^3$.")
-q(r"Berapa volume bola berjari-jari $#r#$? Tulis dalam $\pi$. (Rumusnya $V = \frac{4}{3}\pi r^3$.)", "Rational(4*r**3,3)*pi",
+q(r"Berapa volume bola berjari-jari $#r#$? Tulis dalam $\pi$.", "Rational(4*r**3,3)*pi",
   {"4*r**3*pi": ("a_fr_mul", "Pangkat tiganya sudah benar. Masih ada pembagian dengan $3$."),
    "Rational(4*r**2,3)*pi": ("a_pow", "Itu memakai $#r#^2$. Rumusnya meminta tiga faktor $#r#$."),
    "4*r*pi": ("a_pow", r"Cek arti $#r#^3$. Apakah sama dengan $#r#\times3$?")},
@@ -167,7 +206,7 @@ node("d_surf", "Luas permukaan kotak dan tabung", "Surface area", "d_vol d_circ 
 lesson("Buka bangunnya menjadi bidang datar, lalu jumlahkan luas setiap bagian. Selimut tabung terbuka menjadi persegi panjang yang lebarnya keliling alas.",
        r"L_{\text{tanpa tutup}}=a^2+4ah,\qquad L_{\text{selimut}}=2\pi rh",
        trap="Baca soalnya dulu: dengan tutup, tanpa tutup, atau hanya selimutnya?")
-q(r"Kotak TANPA TUTUP beralas persegi bersisi $#a#$ dan bertinggi $#h#$. Berapa luas permukaannya?", "a*a+4*a*h",
+q(r"Kotak tanpa tutup beralas persegi bersisi $#a#$ dan bertinggi $#h#$. Berapa luas permukaannya?", "a*a+4*a*h",
   {"2*a*a+4*a*h": ("", "Itu kotak yang punya tutup. Berapa persegi yang tersisa kalau tutupnya dilepas?"),
    "a*a*h": ("d_vol", "Itu volumenya. Luas permukaan menghitung bahan untuk dinding dan alasnya.")},
   work=work(vals={r"L_{\text{alas}}": "a*a", r"L_{\text{dinding}}": "4*a*h", "L": "a*a+4*a*h"}),
@@ -347,7 +386,7 @@ q(r"Hitung $\sin\left(#t#\right)$", "sin(t)",
          S("Ambil koordinat y", l=r"\sin\left(#t#\right) =", a="sin(t)", ask=r"Koordinat mana yang dibaca $\sin$?", why="Tinggi titik itu dari sumbu-$x$.")],
   k="-4..6", let={"t": "k*pi/2", "w": "Piecewise((-cos(t),k%2<1),(-sin(t),True))"})
 q(r"Titik pada lingkaran satuan dengan sudut $#k*pi/2#$ punya koordinat berapa?", ["cos(k*pi/2)", "sin(k*pi/2)"],
-  {"sin(k*pi/2)": ("", r"Urutannya tertukar. Koordinat pertama adalah $\cos$, posisi mendatarnya.")},
+  {"-cos(k*pi/2)-sin(k*pi/2)": ("d_quad", r"Periksa arah putaran dan tanda koordinat yang tidak nol. Mulai dari $(1,0)$ lalu putar berlawanan arah jarum jam.")},
   steps=[S("Hitung seperempat putaran", r"#k*pi/2#=#k#\cdot\frac{\pi}{2}", "d_rad", l=r"\text{Seperempat putaran} =", a="k", ask=r"Ada berapa kali $\frac\pi2$ dalam sudut ini?", why="Mulai dari $(1,0)$, berlawanan arah jarum jam."),
          S("Baca x", l="x =", a="cos(k*pi/2)", skill="d_uc", ask="Seberapa jauh titik ke kanan atau ke kiri?", why=r"Koordinat mendatar adalah $\cos$."),
          S("Baca y", l="y =", a="sin(k*pi/2)", skill="d_uc", ask="Seberapa tinggi titiknya?", why=r"Koordinat tegak adalah $\sin$.")],
@@ -402,7 +441,7 @@ SG = {"cos": r"$\cos$ mengikuti tanda koordinat $x$.", "sin": r"$\sin$ mengikuti
 def refsteps(f):
     return dict(work=work(vals={r"\text{Sudut acuan}": "ref*pi", rf"\{f} #ref*pi#": f"{f}(ref*pi)", rf"\{f} #a*pi/b#": f"{f}(a*pi/b)"}),
                 steps=[S("Tentukan kuadran", r"#t*pi#\ \text{di kuadran #s:Q#}", "d_rad", ask=r"Di kuadran mana titiknya? Kalau sudutnya melebihi $2\pi$, kurangi satu putaran dulu.", why="Satu putaran penuh tidak mengubah posisi titik."),
-                       S("Cari sudut acuan", l=r"\text{Sudut acuan} =", a="ref*pi", skill="a_fr_sub", ask="Berapa jaraknya ke sumbu-$x$ terdekat?", why=r"Sumbu-$x$ ada di sudut $0$, $\pi$, dan $2\pi$."),
+                       S("Cari sudut acuan", l=r"\text{Sudut acuan} =", a="ref*pi", skill="a_fr_add", ask="Berapa jaraknya ke sumbu-$x$ terdekat?", why=r"Sumbu-$x$ ada di sudut $0$, $\pi$, dan $2\pi$."),
                        S("Hitung besarnya", l=rf"\{f} #ref*pi# =", a=f"{f}(ref*pi)", skill="d_special_r", ask=rf"Berapa $\{f}$ dari sudut acuannya?", why="Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama."),
                        S("Beri tanda", l=rf"\{f} #a*pi/b# =", a=f"{f}(a*pi/b)", skill="d_quad", ask=rf"Apa tanda $\{f}$ di kuadran #s:Q#?", why=SG[f])])
 
@@ -602,6 +641,13 @@ mc(r"Grafik $y = \sin(#b#x - #a*pi#)$ adalah grafik $y = \sin #b#x$ yang digeser
    steps=[S("Keluarkan faktor", r"\sin(#b#x-#a*pi#)=\sin\left(#b#\left(x-#a*pi/b#\right)\right)", "b_fac_gcf", ask=r"Bagaimana $#b#x-#a*pi#$ ditulis dengan $#b#$ di depan kurung?", why="Kedua suku dibagi $#b#$."),
           S("Baca pergeserannya", r"c=#a*pi/b#", "c_sh_h", ask="Berapa $x$ yang membuat isi kurung nol?", why=r"Karena gelombang berulang, menambah satu periode, $#2*pi/b#$, memberi gambar yang sama. Rumus di soal menunjuk pergeseran yang ini.")],
    a=[1, 2, 3, 5, 7], b="2..5", where="gcd(a,b)==1")
+q(r"Tulis $\cos(#a#x+#b#\pi)$ sebagai $\cos(#a#(x+c))$ dengan menyamakan argumennya. Berapa $c$?", "b*pi/a",
+  {"b*pi": ("", "Keluarkan faktor di depan $x$ dari kedua suku."),
+   "-b*pi/a": ("", "Periksa tanda setelah kurung dikalikan kembali.")},
+  steps=[S("Samakan konstanta", r"#a#c=#b#\pi", ask="Apa hasil perkalian faktor luar dengan $c$?", why="Koefisien $x$ sudah sama."),
+         S("Bagi koefisien", l="c=", a="b*pi/a", ask="Berapa nilai $c$?", why="Pergeseran ke kiri menghasilkan tanda tambah pada argumen.")],
+  a="3..8", b="2..5", where="a>b", form="any")
+
 
 node("d_g_tan", "Grafik tan dan sec", "Graphs of tan and sec", "d_tan_val c_va d_g_sin", 4.4)
 lesson(r"$\tan$ dan $\sec$ sama-sama punya $\cos$ di penyebut. Setiap kali $\cos$ bernilai nol, muncul asimtot tegak. Geser $b$ dan lihat asimtot $\tan(bx)$ merapat.",
@@ -616,6 +662,13 @@ mc(r"Asimtot tegak $y = #s:f# #b*x#$ yang terdekat dari $x = 0$ adalah", r"$x = 
           S("Cari sudutnya", r"#b*x#=\pm\frac{\pi}{2}", "d_axis", ask=r"Di sudut terdekat mana $\cos$ bernilai nol?", why="Titik paling atas dan paling bawah lingkaran satuan punya $x=0$."),
           S("Selesaikan x", r"x=\pm #pi/(2*b)#", "b_eq1", ask="Berapa $x$?", why="Bagi kedua ruas dengan pengali $x$, yaitu $#b#$.")],
    f=["\\tan", "\\sec"], b="1..3")
+
+q(r"Berapa absis asimtot tegak pertama di kanan nol untuk $y=\tan(#a#x)$?", "pi/(2*a)",
+  {"pi/2": ("", r"Yang mencapai $\pi/2$ adalah seluruh sudut."),
+   "pi/a": ("", "Itu periode tangen. Pada absis itu grafik memotong sumbu mendatar.")},
+  steps=[S("Cari nol penyebut", r"#a#x=\pi/2", ask="Kapan cosinus pertama kali nol untuk sudut positif?", why="Di sana sinus tidak nol."),
+         S("Cari absis", l="x=", a="pi/(2*a)", ask="Berapa absisnya?", why="Bagi sudut dengan koefisien $x$.")],
+  a="2..10", form="any")
 
 # ---------- identitas ----------
 node("d_pyid", "Identitas sin²x + cos²x = 1", "Pythagorean identity", "d_trig_pow d_pyth b_formula", 3.9)
@@ -634,7 +687,7 @@ q(r"$\sin\theta = \dfrac{#a#}{#c#}$ dan $\theta$ di kuadran II. Berapa $\cos\the
   {"Rational(b,c)": ("d_quad", "Besarnya sudah benar. Di kuadran II, titiknya di kiri atau di kanan sumbu-$y$?"),
    "1-Rational(a,c)": ("b_rad_sum", r"Itu memakai $\sin\theta+\cos\theta=1$. Yang berjumlah $1$ adalah kuadratnya.")},
   work=work(vals={r"\cos^2\theta": "Rational(b,c)**2", r"\lvert\cos\theta\rvert": "Rational(b,c)", r"\cos\theta": "-Rational(b,c)"}),
-  steps=[S("Cari kuadratnya", r"\cos^2\theta=1-\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#", "a_fr_sub", l=r"\cos^2\theta =", a="Rational(b,c)**2", ask=r"Berapa $1-\sin^2\theta$?", why="Kuadratkan pembilang dan penyebut, lalu kurangkan dari $1$."),
+  steps=[S("Cari kuadratnya", r"\cos^2\theta=1-\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#", "a_fr_addint", l=r"\cos^2\theta =", a="Rational(b,c)**2", ask=r"Berapa $1-\sin^2\theta$?", why="Kuadratkan pembilang dan penyebut, lalu kurangkan dari $1$."),
          S("Ambil akar", l=r"\lvert\cos\theta\rvert =", a="Rational(b,c)", skill="a_sqrt", ask=r"Berapa besar $\cos\theta$?", why="Kuadrat menyembunyikan tanda, jadi akar baru memberi besarnya."),
          S("Beri tanda", l=r"\cos\theta =", a="-Rational(b,c)", skill="d_quad", ask=r"Apa tanda $\cos$ di kuadran II?", why="Di kuadran II, koordinat $x$ negatif.")],
   a=[3, 5, 8, 4, 12, 15, 7, 24], b=[3, 5, 8, 4, 12, 15, 7, 24], c=[5, 13, 17, 25], where="a*a+b*b==c*c")
@@ -692,6 +745,11 @@ mc(r"$#s:f[0]#\left(\dfrac{\pi}{2} - #v#\right)$ sama dengan", r"$#s:f[1]# #v#$"
    steps=[S("Gambar segitiganya", r"\alpha=\frac{\pi}{2}-#v#", "d_angles", ask=r"Di segitiga siku-siku bersudut $#v#$, berapa sudut lancip satunya?", why=r"Ketiga sudutnya berjumlah $\pi$, dan satu di antaranya $\frac\pi2$."),
           S("Bandingkan sisinya", r"#s:f[0]#\alpha=\frac{\text{#s:f[2]#}}{\text{miring}}=#s:f[1]# #v#", "d_ratio", ask=r"Sisi yang dipakai $#s:f[0]#\alpha$ terletak di mana kalau dilihat dari $#v#$?", why=r"Nama sisinya dilihat dari $#v#$. Untuk sudut yang tidak lancip, rumusnya tetap berlaku.")],
    f=[("\\cos", "\\sin", "depan"), ("\\sin", "\\cos", "samping")], v=[SYM["x"], SYM["t"], SYM["th"]])
+q(r"Jika $\sin x=\dfrac{#a#}{#b#}$, hitung $\cos(\pi/2-x)$.", "a/b",
+  {"-a/b": ("", "Periksa tanda dengan memilih sudut lancip."), "sqrt(b**2-a**2)/b": ("", r"Ini nilai $|\cos x|$. Sudut yang ditanyakan adalah komplemen $x$.")},
+  steps=[S("Gunakan komplemen", r"\cos(\pi/2-x)=\sin x=#a/b#", l=r"\cos(\pi/2-x)=", a="a/b", ask="Fungsi apa yang berubah menjadi cosinus sudut komplemen?", why="Pada lingkaran satuan, pencerminan terhadap garis $y=x$ menukar kedua koordinat.")],
+  a="2..6", b="3..10", where="a<b and gcd(a,b)==1")
+
 
 node("d_sum", "Rumus jumlah dan selisih sudut", "Sum and difference formulas", "d_trig_fn d_ref b_rad_mul", 4.3)
 lesson(r"$\sin$ dari jumlah bukan jumlah $\sin$. Rumus $\sin$ mencampur $\sin$ dan $\cos$ di tiap suku, dan tandanya mengikuti soal. Rumus $\cos$ mengelompokkan yang sejenis, dan tandanya berbalik.",
@@ -741,7 +799,7 @@ q(r"Jika $\cos x = \dfrac{#a#}{#b#}$, berapa $\cos 2x$?", "2*Rational(a,b)**2-1"
   work=work(vals={r"\cos^2x": "Rational(a,b)**2", r"2\cos^2x": "2*Rational(a,b)**2", r"\cos2x": "2*Rational(a,b)**2-1"}),
   steps=[S("Pilih rumus", r"\cos2x=2\cos^2x-1", ask=r"Bentuk mana yang hanya memerlukan $\cos x$?", why=r"$\sin x$ tidak diketahui, jadi pakai bentuk tanpa $\sin$."),
          S("Kuadratkan", l=r"\cos^2x =", a="Rational(a,b)**2", skill="a_pow_frac", ask=r"Berapa kuadrat $\cos x$?", why="Pembilang dan penyebut sama-sama dikuadratkan."),
-         S("Selesaikan", r"\cos2x=2\cdot#Rational(a,b)**2#-1=#2*Rational(a,b)**2-1#", "a_fr_sub", l=r"\cos2x =", a="2*Rational(a,b)**2-1", ask="Berapa hasil setelah dikali $2$ dan dikurangi $1$?", why="Hasilnya boleh negatif, tetapi harus antara $-1$ dan $1$.")],
+         S("Selesaikan", r"\cos2x=2\cdot#Rational(a,b)**2#-1=#2*Rational(a,b)**2-1#", "a_fr_addint", l=r"\cos2x =", a="2*Rational(a,b)**2-1", ask="Berapa hasil setelah dikali $2$ dan dikurangi $1$?", why="Hasilnya boleh negatif, tetapi harus antara $-1$ dan $1$.")],
   a="1..6", b="2..7", where="gcd(a,b)==1 and a<b")
 
 node("d_half", "Rumus penurun pangkat", "Power-reducing formulas", "d_double b_formula", 4.7)
@@ -752,10 +810,16 @@ mc(r"$#s:f[0]#^2 #v#$ sama dengan", r"$\dfrac{1 #s:f[1]# \cos 2#v#}{2}$",
    [(r"$\dfrac{1 #s:f[2]# \cos 2#v#}{2}$", "", r"Coba $#v#=0$. $#s:f[0]#^20=#f[5]#$. Berapa nilai pilihan ini?"),
     (r"$\dfrac{1 #s:f[1]# \sin 2#v#}{2}$", "d_double", r"Coba $#v#=0$. $#s:f[0]#^20=#f[5]#$. Berapa nilai pilihan ini?"),
     (r"$1 #s:f[1]# \cos 2#v#$", "b_formula", r"Nilai terbesar $#s:f[0]#^2 #v#$ adalah $1$. Berapa nilai terbesar pilihan ini?")],
-   steps=[S("Pilih bentuk cos 2x", r"\cos2#v#=#s:f[3]#", "d_double", ask=r"Bentuk $\cos2#v#$ mana yang hanya memuat $#s:f[0]#^2 #v#$?", why="Dengan satu fungsi saja, kuadratnya bisa dibebaskan."),
+   steps=[S("Pilih bentuk cos 2x", r"\cos2#v#=#s:f[3]# #v##s:f[4]#", "d_double", ask=r"Bentuk $\cos2#v#$ mana yang hanya memuat $#s:f[0]#^2 #v#$?", why="Dengan satu fungsi saja, kuadratnya bisa dibebaskan."),
           S("Pisahkan kuadratnya", r"2#s:f[0]#^2 #v#=1#s:f[1]#\cos2#v#", "b_formula", ask="Bagaimana memindahkan suku lainnya?", why="Pindahkan suku satu per satu sambil menjaga tandanya."),
           S("Bagi dua", r"#s:f[0]#^2 #v#=\frac{1#s:f[1]#\cos2#v#}{2}", "b_formula", ask="Bagaimana menghilangkan faktor $2$?", why="Seluruh ruas kanan dibagi, bukan hanya satu suku.")],
-   f=[("\\sin", "-", "+", "1-2\\sin^2 #v#", 0, 0), ("\\cos", "+", "-", "2\\cos^2 #v#-1", 0, 1)], v=[SYM["x"], SYM["t"], SYM["th"]])
+   f=[("\\sin", "-", "+", "1-2\\sin^2", "", 0), ("\\cos", "+", "-", "2\\cos^2", "-1", 1)], v=[SYM["x"], SYM["t"], SYM["th"]])
+q(r"Jika $\cos(2x)=\dfrac{1}{#a#}$, berapa $\sin^2 x$?", "(a-1)/(2*a)",
+  {"(a+1)/(2*a)": ("", "Tanda tambah memberi kuadrat cosinus."), "(a-1)/a": ("", "Periksa koefisien kuadrat sinus dalam rumus sudut ganda.")},
+  steps=[S("Gunakan sudut ganda", r"1-2\sin^2 x=\frac1{#a#}", "d_double", ask="Rumus mana yang hanya memuat sinus di ruas kiri?", why="Rumus ini langsung memuat kuadrat yang dicari."),
+         S("Isolasi kuadrat sinus", l=r"\sin^2 x=", a="(a-1)/(2*a)", ask="Bagaimana menghilangkan faktor dua?", why="Kurangkan nilai cosinus dari satu, lalu bagi dua.")],
+  a="2..13")
+
 
 node("d_prod", "Mengubah perkalian menjadi penjumlahan", "Product-to-sum formulas", "d_sum b_sys", 4.9)
 lesson("Tulis rumus $\\sin(A+B)$ dan $\\sin(A-B)$, lalu jumlahkan. Satu suku habis dan yang lain muncul dua kali. Cara yang sama pada rumus $\\cos$ memberi dua rumus lainnya.",
@@ -767,6 +831,14 @@ mc(r"$2\sin A\cos B$ sama dengan", r"$\sin(A + B) + \sin(A - B)$",
     (r"$\sin 2A + \cos 2B$", "d_trig_fn", r"Coba $A=90^\circ$ dan $B=0$. Ruas kiri menjadi $2$. Berapa pilihan ini?")],
    steps=[S("Tulis kedua rumus", r"\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B", "d_sum", ask=r"Rumus mana yang memuat $\sin A\cos B$?", why=r"Kedua rumus memuat suku $\sin A\cos B$ dengan tanda yang sama."),
           S("Jumlahkan", r"\sin(A+B)+\sin(A-B)=2\sin A\cos B", "b_like", ask="Suku mana yang habis kalau keduanya dijumlahkan?", why=r"Suku $\cos A\sin B$ muncul sekali positif dan sekali negatif.")])
+mc(r"Ubah $\sin(#a#x)\sin(#b#x)$ menjadi selisih dua cosinus.",
+   r"$\tfrac12[\cos(#a-b#x)-\cos(#a+b#x)]$",
+   [(r"$\cos(#a-b#x)-\cos(#a+b#x)$", "", r"Rumus selisih cosinus itu menghasilkan dua kali perkalian semula."),
+    (r"$\tfrac12[\cos(#a+b#x)-\cos(#a-b#x)]$", "d_sum", "Periksa tanda suku sinus pada cosinus jumlah dua sudut.")],
+   steps=[S("Kurangkan rumus", r"\cos(A-B)-\cos(A+B)=2\sin A\sin B", "d_sum", ask="Bagaimana menghilangkan hasil kali cosinus?", why="Kedua rumus memuat hasil kali cosinus dengan tanda yang sama."),
+          S("Bagi dua", r"\tfrac12[\cos(#a-b#x)-\cos(#a+b#x)]", ask="Berapa selisih dan jumlah kedua sudut?", why=r"Gunakan $A=#a#x$ dan $B=#b#x$. Faktor dua di ruas kanan harus dibagi.")],
+   a="4..9", b="2..6", where="a>b+1")
+
 
 node("d_verify", "Memeriksa kebenaran identitas", "Verifying identities", "d_simp b_eq_types", 4.6)
 lesson("Untuk membantah, cukup satu $x$ yang membuat kedua ruas berbeda. Untuk membuktikan, ubah satu ruas sampai menjadi ruas lainnya.",
@@ -783,6 +855,10 @@ mc(r"Mana yang merupakan identitas (benar untuk semua $x$ yang terdefinisi)?", r
       (r"\sec x \cos x = 1", r"\sec x\cos x=\frac{1}{\cos x}\cdot\cos x=1"),
       (r"(\sin x + \cos x)^2 = 1 + \sin 2x", r"\sin^2x+2\sin x\cos x+\cos^2x=1+\sin2x"),
       (r"\cos^2 x - \sin^2 x = 1 - 2\sin^2 x", r"\cos^2x-\sin^2x=(1-\sin^2x)-\sin^2x=1-2\sin^2x")])
+
+mc(r"Mana nilai $x$ yang membantah dugaan $\sin(#a#x)=#a#\sin x$ untuk semua $x$?",
+   r"$\pi/2$", [(r"$0$", "", "Kedua ruas nol di sini."), (r"$\pi$", "", "Sinus setiap kelipatan bulat dari pi bernilai nol.")],
+   msg=r"Untuk $x=\pi/2$, ruas kanan bernilai $#a#$, sementara nilai ruas kiri paling besar satu.", a="2..10")
 
 # ---------- persamaan dan invers ----------
 node("d_eq", "Persamaan trigonometri dasar", "Basic trig equations", "d_ref d_g_sin b_eq2", 4.2)
@@ -857,6 +933,12 @@ q(r"Berapa banyak penyelesaian $#s:f# #n#x = #a#$ untuk $0 \leq x < 2\pi$?", "n"
          S("Hitung putarannya", l=r"#2*n#\pi\div2\pi =", a="n", skill="d_period", ask="Berapa putaran penuh itu?", why=r"Satu putaran adalah $2\pi$."),
          S("Hitung penyelesaiannya", r"#n#\times1=#n#", "d_axis", l=r"\text{Banyak penyelesaian} =", a="n", ask=r"Berapa kali $#s:f#$ mencapai $#a#$ tiap putaran?", why="Tiap putaran memberi satu sudut, dan setiap sudut memberi $x$ yang berbeda.")],
   n="2..9", a=[-1, 1], f=["\\sin", "\\cos"])
+q(r"Berapa banyak penyelesaian $\cos(#a#x)=0$ pada $0\le x<2\pi$?", "2*a",
+  {"a": ("", "Ada lebih dari satu nol cosinus tiap putaran."), "2": ("", "Itu hitungan untuk satu putaran saja.")},
+  steps=[S("Hitung putaran", r"0\le #a#x<#2*a#\pi", ask="Berapa putaran yang ditempuh argumen?", why=r"Kalikan kedua batas dengan $#a#$ yang positif."),
+         S("Hitung nol", r"N=2\cdot #a#=#2*a#", l="N=", a="2*a", ask="Berapa kali grafik memotong sumbu mendatar?", why=r"Dalam satu putaran cosinus nol di $\pi/2$ dan $3\pi/2$.")],
+  a="2..12")
+
 
 node("d_inv", "Fungsi invers trigonometri", "Inverse trig functions", "d_special_r c_inv", 4.3)
 lesson(r"$\arcsin x$ menjawab pertanyaan: sudut mana yang sinusnya $x$? Masukannya nilai, keluarannya sudut.",
@@ -967,3 +1049,9 @@ q(r"Dua sisi segitiga $#a#$ dan $#b#$ mengapit sudut $#t#^\circ$. Berapa kuadrat
          S("Hitung koreksinya", l=r"-2\cdot#a#\cdot#b#\cos #t#^\circ =", a="s*a*b", skill="a_neg_mul", ask="Berapa suku yang ditambahkan ke Pythagoras?", why=r"Faktor $2$ habis dengan penyebut $\cos #t#^\circ$."),
          S("Gabungkan", l="c^2 =", a="a*a+b*b+s*a*b", skill="a_neg_add", ask="Berapa kuadrat sisi ketiganya?", why="Yang ditanya kuadratnya, jadi tidak perlu diakarkan.")],
   a="3..6", b="5..9", t=[60, 120], where="a<b", let={"s": "(t-90)/30"})
+q(r"Dua sisi segitiga panjangnya $#a#$ dan $#b#$. Kuadrat panjang sisi ketiga $#a*a+b*b+a*b#$. Berapa derajat sudut apit kedua sisi pertama?", "120",
+  {"60": ("", "Sisi ketiga lebih panjang daripada sisi miring untuk sudut siku-siku. Sudut apitnya tumpul."),
+   "90": ("", "Bandingkan kuadrat sisi ketiga dengan jumlah kedua kuadrat lainnya.")},
+  steps=[S("Cari cosinus", r"\cos C=\frac{#a*a#+#b*b#-#a*a+b*b+a*b#}{#2*a*b#}=-\frac12", l=r"\cos C=", a="-1/2", ask="Bagaimana mengisolasi cosinus dalam aturan cosinus?", why="Pindahkan kuadrat sisi ketiga ke ruas lain lalu bagi dengan dua kali hasil kali kedua sisi."),
+         S("Pilih sudut", r"C=120^\circ", l="C=", a="120", ask="Sudut segitiga mana yang cosinusnya negatif setengah?", why="Sudutnya di kuadran II dengan sudut acuan 60 derajat.")],
+  a="2..6", b="4..9", where="a<b")

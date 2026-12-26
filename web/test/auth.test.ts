@@ -12,6 +12,7 @@ const URL0 = "https://calc.test", ITB = "db6e1183-4c65-405c-82ce-7cd53fa6e9dc";
 function d1() {
   const db = new DatabaseSync(":memory:"); db.exec("PRAGMA foreign_keys = ON"); db.exec(readFileSync(new URL("../migrations/0001_accounts.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0002_practice.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0003_draft.sql", import.meta.url), "utf8"));
   const st = (sql: string, args: any[] = []): any => {
     const go = () => { const s = db.prepare(sql), a = /\?\d/.test(sql) ? [Object.fromEntries(args.map((v, i) => [`?${i + 1}`, v]))] : args; if (s.columns().length) return { results: s.all(...a), meta: { changes: 0 } }; const r = s.run(...a); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
     return { bind: (...x: any[]) => st(sql, x), run: async () => go(), all: async () => go(), first: async () => go().results[0] ?? null };
@@ -207,4 +208,49 @@ test("classes require accounts and consent, suppress small cells and revoke on l
   assert.equal(env.DB.raw.prepare("SELECT count(*) n FROM summary").get().n, 4);
   for (let i=0; i<24; i++) await students[1].send("lookup", { code: "AAAAAAAAAA" });
   assert.equal((await students[1].send("lookup", { code })).status, 429);
+});
+
+test("two devices resume the newest draft, including an explicit end", async () => {
+  const env = site(), a = await student(env,1), phone = await student(env,1), b = await student(env,2);
+  const session = { id: "s", goal: { t: "today" }, started: 1, minutes: 20, ms: 100, done: [], open: [],
+    queue: [{ id: "lesson/a_fr_add", kind: "lesson", skills: ["a_fr_add"], minutes: 10, done: false }],
+    run: { wins: [], fast: 0, misses: 0, count: 0, guided: 0, need: 1 },
+    now: { t: "learn", skill: "a_fr_add" } };
+  const put = (data = {}) => a.write("draft",{ at: 10, session, ...data });
+  assert.equal((await put({ user: b.user })).status,403);
+  for (const change of [{ now: {} }, { run: {} }, { queue: [null] }, { done: [null] }, { open: [{}] }, { goal: { t: "skill", id: "../../x" } }, { draft: { lines: [] } }])
+    assert.equal((await put({ session: { ...session,...change } })).status,400);
+  assert.equal((await put()).status,204);
+  assert.deepEqual(await (await phone.b.go("/api/draft")).json(),{ at: 10, session });
+  assert.deepEqual(await (await b.b.go("/api/draft")).json(),{ at: 0, session: null });
+  assert.equal((await phone.write("draft",{ at: 11, session: null })).status,204);
+  await put();
+  assert.deepEqual(await (await a.b.go("/api/draft")).json(),{ at: 11, session: null });
+});
+
+test("wipe verifies identity, protects occupied classes and cascades only the caller's data", async () => {
+  const env = site(), a = await student(env,1), b = await student(env,2);
+  const { code } = await (await a.send("create",{ title: "A" })).json() as any;
+  const room = await (await b.send("create",{ title: "B" })).json() as any;
+  for (const s of [a,b]) {
+    await s.b.save(s.user,1);
+    await s.write("attempts",{ attempts: [sample] });
+    await s.write("draft",{ at: 1, session: null });
+    await s.send("join",{ code: s === a ? room.code : code, alias: null });
+    await s.send("summary",{ summary: { week: weekStart(), gaps: [], ready: [] } });
+  }
+  assert.equal((await a.write("wipe",{ user: b.user })).status,403);
+  assert.equal((await a.write("wipe",{},{ origin: "https://other.test" })).status,403);
+  assert.equal((await a.write("wipe",{})).status,409);
+  assert.equal((await b.send("delete",{ code })).status,404);
+  assert.equal((await a.send("delete",{ code })).status,204);
+  assert.equal((await a.write("wipe",{})).status,204);
+  assert.equal((await a.b.me()).user,null);
+  assert.equal((await a.write("attempts",{ attempts: [sample] })).status,401);
+  for (const [table,col] of Object.entries({ user:"id", session:"userId", account:"userId", run:"user_id", practice:"account",
+    attempt:"owner", draft:"account", classroom:"teacher", member:"student", summary:"student", join_limit:"student" })) {
+    const count = (id: string) => env.DB.raw.prepare("SELECT count(*) AS n FROM "+table+" WHERE "+col+"=?").get(table==="attempt" ? "u:"+id : id).n;
+    assert.equal(count(a.user),0,table);
+    assert.equal(count(b.user),["member","summary"].includes(table) ? 0 : 1,table);
+  }
 });

@@ -48,6 +48,7 @@ function lex(s: string): Tok[] {
     .replace(/\\(?:d|t)?frac\s*\{\s*d\s*([yuf]?)\s*\}\s*\{\s*d\s*([xut])\s*\}/g, "d$1/d$2")
     .replace(/\\(?:d|t)?frac\{d\^\{?2\}?y\}\{dx\^\{?2\}?\}/g, "y''")
     .replace(/d\s*([yuf])\s*\/\s*d\s*x/g, "$1'")
+    .replace(/\\(?:d|t)?frac\{\s*d\s*([a-zA-Z])\s*\}\{\s*d\s*([a-zA-Z])\s*\}|d([a-zA-Z])\/d([a-zA-Z])/g, "{\\diff$2$4 $1$3}")
     .replace(/d\s*\/\s*d\s*([xut])/g, "\\diff$1 ")
     .replace(/\^\{((?:\\prime\s*)+)\}/g, "$1").replace(/\\prime|′/g, "'").replace(/″/g, "''")
     .replace(/([fg]'*)\s*\(\s*x\s*\)/g, "$1")
@@ -438,7 +439,7 @@ export function equal(a: Ast, b: Ast, pos = false): boolean {
 /** The two replacements are whole lines, so choosing one preserves the rest of the work. */
 export function ambiguity(s: string): [string, string][] | null {
   const slash = /(\d+|[a-z])\s*\/\s*(\d+)\s*([a-z](?:\^(?:\{[^{}]+\}|\d+))?|\([^()]+\))/i;
-  const trig = /\\?(sin|cos|tan|tg|ctg|cot|cosec|csc|sec|sinh|cosh|tanh)\s*([a-z])\s*(\^(?:\{[0-9]+\}|\d+)|²|³)/i;
+  const trig = /\\?(sinh|cosh|tanh|sin(?!h)|cos(?!h)|tan(?!h)|tg|ctg|cot|cosec|csc|sec)\s*([a-z])\s*(\^(?:\{[0-9]+\}|\d+)|²|³)/i;
   const options = (re: RegExp, a: string, b: string): [string, string][] => [a, b].map(t => [s.match(re)![0].replace(re, t), s.replace(re, t)]);
   if (slash.test(s)) return options(slash, "\\frac{$1}{$2}$3", "\\frac{$1}{$2$3}");
   if (trig.test(s)) return options(trig, "\\operatorname{$1}($2$3)", "(\\operatorname{$1}($2))$3");
@@ -540,8 +541,8 @@ export function check(v: InputVariant, typed: string[]): Verdict {
   const inp: Ast[] = [];
   const echo = prompts(v.p);
   const nudge = (code: string, field: number): Verdict => ({ kind: "nudge", code, field });
-  const integral = (v as import("./data.ts").InputVariant).w?.int;
-  const anti = (a: Ast) => vars(a).has("C") || !!integral && integral.length === 2;
+  // An initial-value problem can have integral working but a fixed constant.
+  const anti = (a: Ast) => vars(a).has("C");
   for (let i = 0; i < ans.length; i++) {
     const s = strip(typed[i] ?? "");
     if (ambiguity(s)) return nudge("ask", i);
@@ -562,8 +563,10 @@ export function check(v: InputVariant, typed: string[]): Verdict {
     }
     const target = v.un ? remaining.splice(at, 1)[0] : ans[i];
     if (anti(target)) {
-      const constant = (b: Ast) => ![...vars(b)].some(n => !["C", "K", "c"].includes(n));
-      if (!(a.t === "add" && a.s.some(constant)) && ![...vars(a)].some(n => ["C", "K", "c"].includes(n))) return nudge("constant", i);
+      if (![...vars(a)].some(n => ["C", "K", "c"].includes(n))) {
+        const bad = knownMistake(v,[a]);
+        return bad ? {kind:"wrong", ...bad} : nudge("constant", i);
+      }
       continue;
     }
     if (v.form !== "any" && a.t !== "num" && echo.includes(JSON.stringify(a)) && JSON.stringify(target) !== JSON.stringify(a)) return nudge("finish", i);

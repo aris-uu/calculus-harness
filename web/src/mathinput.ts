@@ -427,7 +427,11 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
       mf.insert(s,{format:"latex",selectionMode:"after"});
     },
     values: () => fields.map((mf) => mf.getValue("latex").replace(/\\right\?/g, "\\right)").replace(/\\left\?/g, "\\left(")),
-    focus(i = active) { active = i; fields[i]?.focus(); },
+    focus(i = active) {
+      if (active !== i) fields[active]?.blur();
+      active = i;
+      fields[i]?.focus();
+    },
     nudge(i, code) {
       const s = fields[i].getValue("latex"), fn = s.match(FN_EMPTY)?.[1] ?? (code === "noarg" ? s.match(new RegExp(`\\\\(${FN.join("|")})`))?.[1] ?? L("Fungsi","Function") : "");
       items[i].querySelector(".mi-nudge")!.textContent = fn && (code === "empty" || code === "noarg") ? L(`${fn} butuh masukan`,`${fn} needs an argument`) : !s.trim() ? L("Belum diisi","Empty field") : NUDGE[code] ?? NUDGE.finish;

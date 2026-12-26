@@ -121,7 +121,7 @@ def _params(params, let, where, seed, first=None):
         pools.append(list(v))
     rnd = random.Random(seed)
     combos = [c for c in itertools.product(*pools)
-              if not where or eval(where, {"gcd": math.gcd, "len": len}, dict(zip(names, c)))]
+              if not where or eval(where, {"gcd": math.gcd, "len": len, "Rational": sp.Rational}, dict(zip(names, c)))]
     rnd.shuffle(combos)
     if first:
         f = tuple(first[k] for k in names)
@@ -137,7 +137,8 @@ def _params(params, let, where, seed, first=None):
 def ev(e, env):
     if not isinstance(e, str):
         return sp.sympify(e)
-    return parse_expr(e, local_dict={**SYM, **env}, transformations=standard_transformations)
+    v = parse_expr(e, local_dict={**SYM, **env}, transformations=standard_transformations)
+    return sp.Integer(v) if type(v) is int else v   # "r[1]" of a list parameter
 
 
 def same(a, b):
@@ -221,7 +222,7 @@ def _steps(steps, env, answers, labels, un):
             last = v
         r["x"] = fill(s["line"], env) if s["line"] else (l + " " + r["a"]).strip()
         out.append(r)
-    if last is not None and steps[-1]["a"] is not None and not any(same(last, a) for a in answers):
+    if answers and last is not None and steps[-1]["a"] is not None and not any(same(last, a) for a in answers):
         raise Content(f"{_cur['id']}: the last step gives {last}, the answer is {answers}")
     return out
 
