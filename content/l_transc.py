@@ -48,7 +48,7 @@ mc(r"Untuk $x > 0$, bandingkan turunan $\ln(#a#x)$ dengan turunan $\ln x$.", r"S
           S("Coret", r"\frac{#a#}{#a#x} = \frac{1}{x}", "a_fr_simp", ask="Bisakah pecahannya disederhanakan?", why=r"Hasilnya sama untuk setiap konstanta positif: $\ln #a#$ hanya menggeser grafik ke atas.")],
    a="2..12")
 
-node("x_ln_int", "Integral yang menghasilkan ln", "Integrals that give ln", "x_ln_d i_sub_def", 6.9, topic="lnexp")
+node("x_ln_int", "Integral yang menghasilkan ln", "Integrals that give ln", "x_ln_d i_sub_def", 7.1, topic="lnexp")
 lesson(r"Kalau pembilang adalah turunan penyebut, mungkin dikali konstanta, integralnya $\ln$ dari penyebut. Nilai mutlak ditulis karena penyebut boleh negatif, sedangkan $\ln$ hanya menerima bilangan positif.",
        r"\int \frac{u'}{u}\,dx = \ln|u| + C", ex=1,
        trap=r"Memakai $\ln$ untuk semua pecahan. $\int \frac{1}{x^2}\,dx$ bukan $\ln(x^2)$: turunan $x^2$ tidak ada di pembilang.")
