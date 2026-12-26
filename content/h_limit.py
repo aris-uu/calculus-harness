@@ -30,7 +30,7 @@ q(r"Berdasarkan grafik $y = f(x)$, berapa $" + lim("#c#", "f(x)") + "$?", "L",
          S("Dekati dari kanan", r"f(x) \to #L#", "c_read", ask=r"Sekarang dari kanan. Tingginya menuju berapa?", why="Kurva dari kanan berujung di titik kosong yang sama."),
          S("Simpulkan", l=lim("#c#", "f(x) ="), a="L", ask="Apakah titik penuh ikut menentukan limit?", why=r"Titik penuh hanya memberi tahu $f(#c#) = #V#$. Limit melihat $x$ di sekitar $#c#$, bukan tepat di $#c#$.")],
   c=[-2, -1, 1, 2], L=[-2, -1, 1, 2, 3], V=[-3, -1, 1, 2, 4], m=[-1, 1], where="L!=V and c!=L and c!=V and abs(L-V)>1")
-q(r"Tabel ini memuat nilai $f(x)$ di sekitar $x = #c#$. $$\begin{array}{c|ccccc} x & #d:c-Rational(1,10)# & #d:c-Rational(1,100)# & #c# & #d:c+Rational(1,100)# & #d:c+Rational(1,10)# \\ \hline f(x) & #d:L-Rational(m,10)# & #d:L-Rational(m,100)# & #V# & #d:L+Rational(m,100)# & #d:L+Rational(m,10)# \end{array}$$ Menuju berapa $f(x)$ jika $x \to #c#$?", "L",
+q(r"Tabel ini memuat nilai $f(x)$ di sekitar $x = #c#$. $\begin{array}{c|ccccc} x & #d:c-Rational(1,10)# & #d:c-Rational(1,100)# & #c# & #d:c+Rational(1,100)# & #d:c+Rational(1,10)# \\ \hline f(x) & #d:L-Rational(m,10)# & #d:L-Rational(m,100)# & #V# & #d:L+Rational(m,100)# & #d:L+Rational(m,10)# \end{array}$ Menuju berapa $f(x)$ jika $x \to #c#$?", "L",
   {"V": ("l_idea", r"Itu $f(#c#)$, nilai tepat di $x = #c#$. Lihat kolom di kiri dan kanannya: nilainya makin dekat ke berapa?"),
    "L-Rational(m,100)": ("l_idea", r"Itu nilai di $x = #d:c-Rational(1,100)#$. Kalau $x$ lebih dekat lagi ke $#c#$, nilainya masih berubah. Menuju berapa?"),
    "L+Rational(m,100)": ("l_idea", r"Itu nilai di $x = #d:c+Rational(1,100)#$. Kalau $x$ lebih dekat lagi ke $#c#$, nilainya masih berubah. Menuju berapa?")},

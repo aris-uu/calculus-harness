@@ -293,7 +293,7 @@ q(r"Fungsi $f(x) = #c#x^{#n#}\ln x$ dengan $x > 0$ punya satu titik minimum. Ten
          S("Hitung nilainya", r"f_{\min} = #c#\left(e^{-1/#n#}\right)^{#n#}\cdot\left(-\frac{1}{#n#}\right) = -\frac{#c#}{#n#e}", "b_exp_pow", a="-c/(n*E)", ask=r"Berapa $x^{#n#}$ dan $\ln x$ di titik itu?", why=r"$\left(e^{-1/#n#}\right)^{#n#} = e^{-1}$.")],
   c="2..7", n="2..4", where="gcd(c,n)==1", **ANY)
 signs(r"Turunan $f(x) = x^2e^{-x/#m#}$ adalah $f'(x) = \dfrac{x(#2*m# - x)}{#m#}e^{-x/#m#}$. Lengkapi tabel tandanya.", ["0", "2*m"],
-      [("x", "-++", "0+"), ("#2*m# - x", "++-", "+0"), ("e^{-x/#m#}", "+++", "++"), ("f'(x)", "-+-", "00")],
+      [("x", "-++", "0+"), ("#2*m# - x", "++-", "+0"), ("$e^{-x/#m#}$", "+++", "++"), ("f'(x)", "-+-", "00")],
       steps=[S("Cari titik batas", r"x = 0, \quad x = #2*m#", "p_crit", ask="Di mana $f'$ nol?", why=r"$e^{-x/#m#}$ tidak pernah nol, jadi hanya kedua faktor lain yang menentukan."),
              S("Tanda tiap faktor", r"x > 0 \text{ dan } #2*m# - x > 0 \iff 0 < x < #2*m#", "b_sign", ask="Di selang mana tiap faktor positif?", why=r"Ambil satu titik uji di tiap selang, misalnya $x = -1$, $x = 1$, dan $x = #2*m+1#$."),
              S("Kalikan tandanya", r"f': \; -,\; +,\; -", "p_first", ask="Apa tanda hasil kalinya di tiap selang?", why=r"$f$ turun, naik, lalu turun: minimum di $0$, maksimum di $#2*m#$.")],

@@ -336,15 +336,15 @@ q(r"Fungsi $f(x) = \begin{cases} #x**2+p*x#, & x \leq #c# \\ ax + b, & x > #c# \
   c="1..5", p=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5], where="not {2*c, c*c+p*c, c*c, 0} & {2*c+p, -c*c} and len({2*c, c*c+p*c, c*c, 0})==4")
 
 exam("uts1_5", "related", "d_pyth t_rel_setup t_related t_chain b_eq2", 5)
-q(r"Tangga sepanjang $#r[2]*1# \text{ m}$ bersandar pada dinding tegak. Ujung bawahnya ditarik menjauhi dinding dengan laju $#Rational(v,10)# \text{ m/s}$. Misalkan $y$ tinggi ujung atasnya. Tentukan $y$ dan $\dfrac{dy}{dt}$ ketika ujung bawah berjarak $#r[0]*1# \text{ m}$ dari dinding.", ["Integer(r[1])", "-Rational(r[0]*v,10*r[1])"],
+q(r"Tangga sepanjang $#r[2]*1# \text{ m}$ bersandar pada dinding tegak. Ujung bawahnya ditarik menjauhi dinding dengan laju $#Rational(v,10)# \text{ m/s}$. Misalkan $y$ tinggi ujung atasnya. Tentukan $y$ dan $\dfrac{dy}{dt}$ ketika ujung bawah berjarak $#r[0]*1# \text{ m}$ dari dinding.", ["r[1]", "-Rational(r[0]*v,10*r[1])"],
   {"Rational(r[0]*v,10*r[1])": ("t_related", r"Besarnya benar. Ujung atas bergerak turun, jadi apa tanda $\frac{dy}{dt}$?"),
    "-Rational(r[1]*v,10*r[0])": ("b_formula", r"Dari $2xx' + 2yy' = 0$, siapa yang menjadi penyebut $y'$?"),
    "-Rational(v,10)": ("t_related", r"Kedua ujung tidak bergerak sama cepat. Turunkan $x^2 + y^2 = #r[2]**2#$ terhadap $t$."),
-   "Integer(r[2]-r[0])": ("d_pyth", r"Tangga, dinding, dan lantai membentuk segitiga siku-siku. Sisinya tidak bisa langsung dikurangkan.")},
+   "r[2]-r[0]": ("d_pyth", r"Tangga, dinding, dan lantai membentuk segitiga siku-siku. Sisinya tidak bisa langsung dikurangkan.")},
   labels=["$y =$", r"$\dfrac{dy}{dt} =$"], work=work(vals={"y'": "-Rational(r[0]*v,10*r[1])"}),
   steps=[S("Hubungkan $x$ dan $y$", r"x^2 + y^2 = #r[2]**2#", "t_rel_setup", ask=r"Persamaan apa yang berlaku setiap saat?", why=r"Panjang tangga tetap $#r[2]*1#$ m, sedangkan $x$ dan $y$ berubah."),
          S("Turunkan terhadap $t$", r"2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0", "t_related", ask="Bagaimana laju kedua ujung berhubungan?", why=r"$x$ dan $y$ bergantung pada $t$, jadi keduanya memakai aturan rantai."),
-         S("Cari $y$ saat itu", r"y = \sqrt{#r[2]**2# - #r[0]**2#} = #r[1]*1#", "d_pyth", l="y =", a="Integer(r[1])", ask=r"Seberapa tinggi ujung atas saat $x = #r[0]*1#$?", why="Teorema Pythagoras."),
+         S("Cari $y$ saat itu", r"y = \sqrt{#r[2]**2# - #r[0]**2#} = #r[1]*1#", "d_pyth", l="y =", a="r[1]", ask=r"Seberapa tinggi ujung atas saat $x = #r[0]*1#$?", why="Teorema Pythagoras."),
          S("Isi dan selesaikan", r"#2*r[0]#\cdot #Rational(v,10)# + #2*r[1]#\cdot\frac{dy}{dt} = 0 \Rightarrow \frac{dy}{dt}=#-Rational(r[0]*v,10*r[1])#", "b_eq2", l=r"\frac{dy}{dt} =", a="-Rational(r[0]*v,10*r[1])", ask=r"Berapa $\frac{dy}{dt}$?", why="Hasilnya negatif karena ujung atas bergerak turun.")],
   r=[(3, 4, 5), (4, 3, 5), (6, 8, 10), (8, 6, 10), (5, 12, 13), (12, 5, 13)], v=[2, 3, 4, 5, 6], where="(r[2]-r[0])!=r[1]")
 

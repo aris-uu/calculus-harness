@@ -810,10 +810,10 @@ mc(r"$#s:f[0]#^2 #v#$ sama dengan", r"$\dfrac{1 #s:f[1]# \cos 2#v#}{2}$",
    [(r"$\dfrac{1 #s:f[2]# \cos 2#v#}{2}$", "", r"Coba $#v#=0$. $#s:f[0]#^20=#f[5]#$. Berapa nilai pilihan ini?"),
     (r"$\dfrac{1 #s:f[1]# \sin 2#v#}{2}$", "d_double", r"Coba $#v#=0$. $#s:f[0]#^20=#f[5]#$. Berapa nilai pilihan ini?"),
     (r"$1 #s:f[1]# \cos 2#v#$", "b_formula", r"Nilai terbesar $#s:f[0]#^2 #v#$ adalah $1$. Berapa nilai terbesar pilihan ini?")],
-   steps=[S("Pilih bentuk cos 2x", r"\cos2#v#=#s:f[3]#", "d_double", ask=r"Bentuk $\cos2#v#$ mana yang hanya memuat $#s:f[0]#^2 #v#$?", why="Dengan satu fungsi saja, kuadratnya bisa dibebaskan."),
+   steps=[S("Pilih bentuk cos 2x", r"\cos2#v#=#s:f[3]# #v##s:f[4]#", "d_double", ask=r"Bentuk $\cos2#v#$ mana yang hanya memuat $#s:f[0]#^2 #v#$?", why="Dengan satu fungsi saja, kuadratnya bisa dibebaskan."),
           S("Pisahkan kuadratnya", r"2#s:f[0]#^2 #v#=1#s:f[1]#\cos2#v#", "b_formula", ask="Bagaimana memindahkan suku lainnya?", why="Pindahkan suku satu per satu sambil menjaga tandanya."),
           S("Bagi dua", r"#s:f[0]#^2 #v#=\frac{1#s:f[1]#\cos2#v#}{2}", "b_formula", ask="Bagaimana menghilangkan faktor $2$?", why="Seluruh ruas kanan dibagi, bukan hanya satu suku.")],
-   f=[("\\sin", "-", "+", "1-2\\sin^2 #v#", 0, 0), ("\\cos", "+", "-", "2\\cos^2 #v#-1", 0, 1)], v=[SYM["x"], SYM["t"], SYM["th"]])
+   f=[("\\sin", "-", "+", "1-2\\sin^2", "", 0), ("\\cos", "+", "-", "2\\cos^2", "-1", 1)], v=[SYM["x"], SYM["t"], SYM["th"]])
 q(r"Jika $\cos(2x)=\dfrac{1}{#a#}$, berapa $\sin^2 x$?", "(a-1)/(2*a)",
   {"(a+1)/(2*a)": ("", "Tanda tambah memberi kuadrat cosinus."), "(a-1)/a": ("", "Periksa koefisien kuadrat sinus dalam rumus sudut ganda.")},
   steps=[S("Gunakan sudut ganda", r"1-2\sin^2 x=\frac1{#a#}", "d_double", ask="Rumus mana yang hanya memuat sinus di ruas kiri?", why="Rumus ini langsung memuat kuadrat yang dicari."),
