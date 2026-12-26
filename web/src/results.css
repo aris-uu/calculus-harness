@@ -21,6 +21,7 @@
 .res md-list { padding: 0; background: none; --md-list-container-color: transparent; }
 /* where to start: one connected group */
 .res .start { display: grid; gap: 2px; }
+.res .start + .big, .res .done + .big { margin-top: 16px; }
 .res .start md-list-item {
   background: var(--md-sys-color-primary-container); border-radius: 4px; overflow: hidden;
   --md-list-item-label-text-color: var(--md-sys-color-on-primary-container);
@@ -36,9 +37,19 @@
 .res .tag md-icon, .res .counts md-icon { --md-icon-size: 18px; width: 18px; height: 18px; }
 .res .done { display: flex; gap: 12px; align-items: center; padding: 18px 16px; border-radius: 20px; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
 
-.res .strands { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
-.res .strands li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
-.res .track { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 3px; height: 12px; }
+.res .strands { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.res .strands h3 { margin: 0; font: inherit; }
+.res .area {
+  position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; padding: 12px 16px; border: 0; border-radius: 20px;
+  background: var(--md-sys-color-surface-container); color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.res .area:hover { background: var(--md-sys-color-surface-container-high); }
+.res .area:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.res .area .counts { grid-column: 1 / -1; }
+.res .detail { padding: 16px 0; }
+.res .detail .sec { margin: 0 0 8px; }
+.res .detail .group { margin: 0 0 20px; }
+.res .track { grid-column: 1 / -1; display: flex; gap: 3px; height: 12px; }
 .res .track i { border-radius: 3px; flex-basis: 0; min-width: 4px; }
 .res .track i:first-child { border-start-start-radius: 6px; border-end-start-radius: 6px; }
 .res .track i:last-child { border-start-end-radius: 6px; border-end-end-radius: 6px; }

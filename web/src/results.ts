@@ -81,7 +81,8 @@ export const stateIcon = (s: State, slot?: string) => html`<span class="st ${s}"
 // ---- the screen ----
 
 type Tab = "sum" | "topics" | "answers";
-let tab: Tab = "sum"; // survives a visit to the graph
+let tab: Tab = "sum"; // these two survive a visit to a skill or the graph
+const open = new Set<string>(); // areas and topics
 
 export async function show(root: HTMLElement) {
   const s = load();
@@ -94,10 +95,9 @@ export async function show(root: HTMLElement) {
   ]);
   if (!root.isConnected) return;
 
-  const open = new Set<string>();
   const dialog = () => root.querySelector("md-dialog")!;
   const resume = () => { location.hash = s.done ? "#/cek/lagi" : "#/cek"; };
-  const restart = () => { save(null); tab = "sum"; location.hash = "#/cek"; };
+  const restart = () => { save(null); tab = "sum"; open.clear(); location.hash = "#/cek"; };
   const download = () => {
     const { engine } = est;
     const out = {
@@ -112,6 +112,7 @@ export async function show(root: HTMLElement) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
+  const toggle = (id: string) => { open.has(id) ? open.delete(id) : open.add(id); update(); };
   const summary = () => html`
     <div class="cols">
       <section>
@@ -124,13 +125,19 @@ export async function show(root: HTMLElement) {
       <section>
         <h2 class="sec">${L("Per bidang", "By area")}</h2>
         <ul class="strands">${g.strands.map((d) => {
-          const n = { yes: 0, unsure: 0, no: 0 };
-          for (const k of g.nodes) if (k.strand === d.id) { const t = est.state(k.id); if (t) n[t]++; }
-          if (!n.yes && !n.unsure && !n.no) return nothing;
+          const of: Record<State, string[]> = { yes: [], unsure: [], no: [] }, on = open.has(d.id);
+          for (const k of g.nodes) if (k.strand === d.id) { const t = est.state(k.id); if (t) of[t].push(k.id); }
+          if (!of.yes.length && !of.unsure.length && !of.no.length) return nothing;
           return html`<li>
-            <h3 class="title-s">${title(d)}</h3>
-            <div class="track" aria-hidden="true">${(["yes", "unsure", "no"] as const).map((k) => n[k] ? html`<i class=${k} style="flex-grow:${n[k]}"></i>` : nothing)}</div>
-            <div class="counts label-l">${(["yes", "unsure", "no"] as const).map((k) => html`<span>${stateIcon(k)}${n[k]}</span>`)}</div>
+            <h3><button class="area" aria-expanded=${on} @click=${() => toggle(d.id)}>
+              <span class="title-s">${title(d)}</span>
+              <span class="turn ${on ? "on" : ""}">${icon("more")}</span>
+              <span class="track" aria-hidden="true">${(["yes", "unsure", "no"] as const).map((k) => of[k].length ? html`<i class=${k} style="flex-grow:${of[k].length}"></i>` : nothing)}</span>
+              <span class="counts label-l">${(["yes", "unsure", "no"] as const).map((k) => html`<span>${stateIcon(k)}${of[k].length}</span>`)}</span>
+            </button></h3>
+            ${on ? html`<div class="detail">${(["no", "unsure", "yes"] as const).map((k) => of[k].length ? html`
+              <h4 class="sec">${STATE[k].label}<span class="aside">${of[k].length}</span></h4>
+              <ul class="group">${of[k].map((id) => line({ href: `#/materi/${id}`, start: stateIcon(k), head: title(g.byId.get(id)!), end: icon("right") }))}</ul>` : nothing)}</div>` : nothing}
           </li>`;
         })}</ul>
       </section>
@@ -147,8 +154,8 @@ export async function show(root: HTMLElement) {
         const on = open.has(t.id);
         const ic = html`<md-icon slot="start" class="st ${k === "can" ? "yes" : k}" aria-hidden="true">${icon(k === "no" ? "lock" : k === "can" ? "check" : k === "yes" ? "play" : STATE[k].icon)}</md-icon>`;
         return known
-          ? html`<div><md-list-item>${ic}<div slot="headline">${title(t)}</div></md-list-item></div>`
-          : html`<div><md-list-item type="button" aria-expanded=${on} @click=${() => { on ? open.delete(t.id) : open.add(t.id); update(); }}>
+          ? html`<div><md-list-item type="link" href="#/topik/${t.id}">${ic}<div slot="headline">${title(t)}</div><span slot="end">${icon("right")}</span></md-list-item></div>`
+          : html`<div><md-list-item type="button" aria-expanded=${on} @click=${() => toggle(t.id)}>
               ${ic}<div slot="headline">${title(t)}</div><span slot="end" class="turn ${on ? "on" : ""}">${icon("more")}</span></md-list-item>
             ${on ? html`<div class="gaps"><md-chip-set aria-label=${title(t)}>${est.gaps(t).map((id) => html`<md-assist-chip href="#/materi/${id}" label=${title(g.byId.get(id)!)} title=${title(g.byId.get(id)!)}>
                 ${icon(STATE[est.state(id)!].icon, "icon")}</md-assist-chip>`)}</md-chip-set></div>` : nothing}</div>`;
