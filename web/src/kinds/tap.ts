@@ -21,7 +21,8 @@ export function mountTap(host: HTMLElement, v: TapVariant, o: KindOpts): KindVie
 
   render(html`<div class="tap" role=${many ? "group" : "radiogroup"} aria-label=${L("Bagian rumus", "Parts of the formula")}><div class="tap-in"><div class="marks"></div><span class="fit f">${tex(`\\displaystyle ${v.e}`)}</span><div class="btns"></div></div></div>`, host);
   const area = host.querySelector<HTMLElement>(".tap")!, inside = host.querySelector<HTMLElement>(".tap-in")!, f = host.querySelector<HTMLElement>(".f")!;
-  const els = [...f.querySelectorAll<HTMLElement>(".katex-html [data-tap]")];
+  const found = [...f.querySelectorAll<HTMLElement>(".katex-html [data-tap]")]; // not in reading order: KaTeX puts denominators first
+  const els = P.map((p) => found.splice(found.findIndex((e) => e.dataset.tap === p.name), 1)[0]);
   els.forEach((e, i) => { P[i].up = els.indexOf(e.parentElement!.closest<HTMLElement>("[data-tap]")!); P[i].deep = P[i].up < 0 ? 0 : P[P[i].up].deep + 1; });
   const around = (i: number) => { const c: number[] = []; for (; i >= 0; i = P[i].up) c.push(i); return c; };
   const most = Math.max(0, ...P.map((p) => p.deep));
@@ -87,7 +88,7 @@ export function mountTap(host: HTMLElement, v: TapVariant, o: KindOpts): KindVie
   const at = (b: Box) => `left:${b.x}px;top:${b.y}px;width:${b.r - b.x}px;height:${b.b - b.y}px`;
 
   function draw() {
-    const marks: [number, Mark][] = P.flatMap((p, i) => { const m: Mark = !shown ? "" : v.ok.includes(p.name) ? "ok" : "no"; return m === "ok" || sel.has(p.name) ? [[i, m]] : []; });
+    const marks: [number, Mark][] = P.flatMap((p, i): [number, Mark][] => { const m: Mark = !shown ? "" : v.ok.includes(p.name) ? "ok" : "no"; return m === "ok" || sel.has(p.name) ? [[i, m]] : []; }).sort((a, b) => Number(a[1] === "no") - Number(b[1] === "no")); // the dashed ring stays on top
     const next = !shown && !many && sel.size ? P[focus].up : -1;
     render(html`${hover >= 0 && !sel.has(P[hover].name) && !off ? html`<i class="over" style=${at(P[hover].box)}></i>` : nothing}
       ${next >= 0 ? html`<i class="next" style=${at(P[next].box)}></i>` : nothing}
@@ -118,7 +119,7 @@ export function mountTap(host: HTMLElement, v: TapVariant, o: KindOpts): KindVie
     value: () => (sel.size ? names() : null), draft: names,
     set(x) { sel = new Set((Array.isArray(x) ? x : []).filter((n) => P.some((p) => p.name === n))); focus = Math.max(0, P.findIndex((p) => sel.has(p.name))); draw(); },
     setDisabled(b) { off = b; hover = -1; area.classList.toggle("off", b); draw(); },
-    reveal() { shown = off = true; hover = -1; area.classList.add("off"); draw(); },
+    reveal() { shown = off = true; hover = -1; area.classList.add("off"); draw(); const b = P.find((p) => v.ok.includes(p.name))!.box; if (b.r > area.scrollLeft + area.clientWidth) area.scrollLeft = b.x - 20; },
     destroy() { removeEventListener("keydown", key); fit.stop(); },
   };
 }

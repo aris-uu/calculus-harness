@@ -49,6 +49,8 @@ export function mountNumline(host: HTMLElement, v: LineVariant, o: KindOpts): Ki
     if (t === d.k) return false;
     d.k = t; return true;
   }
+  /** Where a part's button goes; a narrow one reaches over its neighbours, so that a finger can hit it. */
+  const strip = (i: number) => { const l = X(from(i)) + (i ? 2 : 0), w = X(to(i), 1) - (i < dots.length ? 2 : 0) - l, more = Math.max(0, 44 - w) / 2; return `left:${l - more}px;width:${w + 2 * more}px;padding-inline:${more}px;z-index:${more ? 1 : 0}`; };
   const part = (i: number) => { const a = from(i), b = to(i); return a === null && b === null ? L("semua bilangan", "all numbers") : a === null ? L(`kurang dari ${num(b!)}`, `less than ${num(b!)}`) : b === null ? L(`lebih dari ${num(a)}`, `more than ${num(a)}`) : L(`antara ${num(a)} dan ${num(b)}`, `between ${num(a)} and ${num(b)}`); };
 
   host.innerHTML = `<div class="nl"><svg aria-hidden="true"></svg><div class="nl-on" role="group"></div></div><div class="nl-foot"><span class="nl-set"></span><span class="nl-del"></span></div>`;
@@ -68,16 +70,16 @@ export function mountNumline(host: HTMLElement, v: LineVariant, o: KindOpts): Ki
     if (!W) return;
     const key = (i: number) => (i ? dots[i - 1].id : -1), now = read(), right = joined(v.ok as Interval[]), same = shown && notation(now) === notation(right);
     render(html`
-      ${shown ? nothing : repeat(shade, (_, i) => key(i), (s, i) => html`<button class="part" role="checkbox" aria-checked=${s} aria-label=${part(i)} ?disabled=${off} style="left:${X(from(i)) + (i ? 2 : 0)}px;width:${X(to(i), 1) - X(from(i)) - (i ? 2 : 0) - (i < dots.length ? 2 : 0)}px"
+      ${shown ? nothing : repeat(shade, (_, i) => key(i), (s, i) => html`<button class="part" role="checkbox" aria-checked=${s} aria-label=${part(i)} ?disabled=${off} style=${strip(i)}
         @click=${() => { if (off) return; shade[i] = !shade[i]; changed(); }}><span><md-ripple ?disabled=${off}></md-ripple>${ic(s ? "check" : "add")}</span></button>`)}
       ${repeat(shade, (_, i) => key(i), (s, i) => html`<i class="seg own ${s ? "" : "no"} ${shown && !same ? "bad" : ""} ${i ? "" : "la"} ${i < dots.length ? "" : "ra"}" style="left:${X(from(i))}px;width:${X(to(i), 1) - X(from(i))}px"></i>`)}
       <button class="cur" aria-label=${L(`Taruh ujung di ${num(cursor)}`, `Put an end at ${num(cursor)}`)} ?disabled=${off} style="left:${X(cursor)}px" @click=${(e: MouseEvent) => { if (!e.detail) { sel = put(cursor).id; changed(); } }}></button>
       ${repeat(dots, (d) => d.id, (d) => html`<button class="dot ${d.on ? "in" : ""} ${sel === d.id ? "sel" : ""} ${held === d.id ? "held" : ""} ${shown && !same ? "bad" : ""}" role="slider" ?disabled=${off} style="left:${X(d.k)}px"
         aria-label=${L("Ujung", "End")} aria-valuemin=${v.lo + 1} aria-valuemax=${v.hi - 1} aria-valuenow=${d.k} aria-valuetext=${`${num(d.k)}, ${d.on ? L("ikut", "included") : L("tidak ikut", "not included")}`}
         @click=${(e: MouseEvent) => { if (!e.detail) { d.on = !d.on; changed(); } }} @focus=${() => { if (sel !== d.id) { sel = d.id; draw(); } }}><i></i><b>${num(d.k)}</b></button>`)}
-      ${shown ? html`<div class="key" role="img" aria-label=${L("Jawaban benar", "Right answer")}>${right.map((s) => html`${s[0] !== null && s[0] === s[1] ? nothing : seg(s, "ans", 32)}
+      ${shown && !same ? html`<div class="key" role="img" aria-label=${L("Jawaban benar", "Right answer")}>${right.map((s) => html`${s[0] !== null && s[0] === s[1] ? nothing : seg(s, "ans", 32)}
         ${s[0] === null ? nothing : html`<i class="end ${s[2] ? "in" : ""}" style="left:${X(s[0])}px"></i>`}${s[1] === null || s[1] === s[0] ? nothing : html`<i class="end ${s[3] ? "in" : ""}" style="left:${X(s[1])}px"></i>`}`)}</div>` : nothing}`, on);
-    render(shown ? html`${badge("ok")}${tex(notation(right) || "\\varnothing")}${same ? nothing : html`<span class="own">${badge("no")}${tex(notation(now) || "\\varnothing")}</span>`}` : now.length ? tex(notation(now)) : nothing, foot);
+    render(shown ? html`${badge("ok")}${tex(notation(right) || "\\varnothing")}${same ? nothing : html`<span class="own">${badge("no")}${tex(notation(now) || "\\varnothing")}</span>`}` : now.length ? tex(notation(now)) : dots.length || off ? nothing : html`<small>${L("Ketuk garis untuk menaruh ujung", "Tap the line to put an end")}</small>`, foot);
     render(sel >= 0 && !off ? html`<md-icon-button aria-label=${L("Hapus ujung ini", "Remove this end")} title=${L("Hapus ujung ini", "Remove this end")} @click=${() => drop(sel)}>${ic("del")}</md-icon-button>` : nothing, del);
   }
   const ro = new ResizeObserver(() => { const w = area.clientWidth; if (w && w !== W) { W = w; area.classList.add("jump"); drawAxis(); draw(); requestAnimationFrame(() => area.classList.remove("jump")); } });

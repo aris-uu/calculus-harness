@@ -425,7 +425,7 @@ export function mountPlot(host: HTMLElement, g: PlotSpec, o: { task?: GraphTask;
         ends.forEach((el, i) => { at(el, ...hold(m, i ? 1 : -1)); el.disabled = this.off; el.hidden = shown && (i === 0 || !done); el.setAttribute("aria-label", L(`Kemiringan ${num(m)}`, `Slope ${num(m)}`)); el.tabIndex = i ? 0 : -1; });
         badged(ends[1], !shown ? "" : ok ? "ok" : "no");
         key.hidden = !both; if (both) { at(key, ...hold(t.ok, -1)); badged(key, "ok"); }
-        render(badge(!shown ? "" : ok && done ? "ok" : "no"), rb); r.hidden = shown && !done;
+        rb.dataset.m = !shown ? "" : ok ? "ok" : "no"; render(badge(rb.dataset.m as Mark), rb); r.hidden = shown && !done;
         reads.forEach((f) => f());
         if (both && rk.hidden) { rk.hidden = false; const b = h("b", "", rk); render(badge("ok"), b); render(tex("m ="), h("span", "", rk)); h("span", "plot-n", rk).textContent = num(t.ok, 2); }
       },

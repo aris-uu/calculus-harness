@@ -57,14 +57,15 @@ export function frame(f: () => void) {
   return g;
 }
 
-/** Formulas too wide for their .fit box get smaller, and below 72 % can be moved sideways. */
+/** Formulas too wide for their .fit box get smaller, and below 72 % (a large formula, .f: 55 %) can be moved sideways. A formula in .one stays on one line if that is enough for it. */
 export function fitter(root: HTMLElement, after?: () => void) {
   const run = () => {
     for (const el of root.querySelectorAll<HTMLElement>(".fit")) {
       el.style.fontSize = ""; el.classList.remove("wide");
+      if (el.matches(".one")) { el.style.whiteSpace = "nowrap"; if (el.clientWidth < 0.72 * el.scrollWidth) el.style.whiteSpace = ""; }
       const w = el.clientWidth, s = el.scrollWidth;
       if (!w || s <= w + 1) continue;
-      const k = Math.max(0.72, (w / s) * 0.985);
+      const k = Math.max(el.matches(".f") ? 0.55 : 0.72, (w / s) * 0.985);
       el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * k}px`;
       if (el.scrollWidth > el.clientWidth + 1) el.classList.add("wide");
     }

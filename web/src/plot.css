@@ -1,4 +1,5 @@
 .plot { --p-c1: var(--md-sys-color-primary); --p-c2: var(--md-sys-color-tertiary); --p-c3: var(--md-sys-color-error); display: grid; gap: 4px; width: 100%; min-width: 0; -webkit-user-select: none; user-select: none; }
+.plot [hidden] { display: none; }
 .plot-box { position: relative; width: 100%; margin: 0 auto; border-radius: 20px; overflow: hidden; background: var(--md-sys-color-surface-container-low); }
 .plot-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .plot-over { position: absolute; inset: 0; pointer-events: none; }
@@ -67,6 +68,7 @@
 .plot-h.held > i { transform: scale(1.15); }
 .plot-h:focus-visible > i { box-shadow: 0 0 0 2px var(--md-sys-color-tertiary), 0 0 0 5px var(--md-sys-color-surface-container-low), 0 0 0 8px var(--md-sys-color-secondary); }
 .plot-h.new > i { background: var(--md-sys-color-surface-container-low); }
+.plot .plot-h[data-m], .plot .plot-m[data-m], .plot .plot-r > b { outline: 0; }
 .plot-h:disabled { cursor: default; } .plot-h:disabled::before { opacity: 0; }
 .plot-h[data-m="ok"] > i, .plot-m.key > i { background: var(--md-sys-color-primary); box-shadow: 0 0 0 2.5px var(--md-sys-color-primary); }
 .plot-h[data-m="no"] > i { background: var(--md-sys-color-surface-container-low); border: 0; box-shadow: none; outline: 2.5px dashed var(--md-sys-color-error); outline-offset: -1px; }

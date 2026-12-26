@@ -26,7 +26,7 @@ export function mountSigns(host: HTMLElement, v: SignsVariant, o: KindOpts): Kin
         ${g[r].map((s, c) => { const ok = right[r][c], bad = shown && s !== ok; return html`<button class="cell ${c % 2 ? "pt" : "iv"} ${s ? "" : "none"}" role="gridcell" data-m=${bad ? "ok" : ""} ?disabled=${off} tabindex=${at[0] === r && at[1] === c ? 0 : -1}
           aria-label=${`${said[r]}, ${where(c)}: ${NAME[bad ? ok : s]}${bad ? L(". Jawabanmu: ", ". Your answer: ") + NAME[s] : ""}`}
           @focus=${() => { at = [r, c]; }} @click=${() => turn(r, c)}>
-          <md-ripple ?disabled=${off}></md-ripple>${bad ? html`<span class="v">${show(ok)}</span>${badge("ok")}${s ? html`<span class="mine">${show(s)}${ic("close")}</span>` : nothing}` : html`<span class="v" data-s=${s}>${show(s)}</span>`}</button>`; })}</div></div>`)}</div>`, host);
+          <md-ripple ?disabled=${off}></md-ripple>${bad ? html`<span class="v" data-s=${ok}>${show(ok)}</span>${badge("ok")}${s ? html`<span class="mine">${show(s)}${ic("close")}</span>` : nothing}` : html`<span class="v" data-s=${s}>${show(s)}</span>`}</button>`; })}</div></div>`)}</div>`, host);
   }
   draw();
   const root = host.firstElementChild as HTMLElement;
@@ -36,6 +36,9 @@ export function mountSigns(host: HTMLElement, v: SignsVariant, o: KindOpts): Kin
     root.style.removeProperty("--l");
     const w = Math.max(28, ...[...root.querySelectorAll<HTMLElement>(".sg-l")].map((l) => l.scrollWidth)) + 16;
     if (w + cols * 48 <= host.clientWidth) { root.classList.add("side"); root.style.setProperty("--l", `${w}px`); }
+    // too many columns: half of one shows at the edge, so that it is clear there is more
+    const W = root.clientWidth - 2;
+    root.style.setProperty("--c", cols * 44 > W ? `${W / (Math.floor(W / 44 - 0.5) + 0.5)}px` : "44px");
   });
   const full = () => g.every((r) => r.every(Boolean)), any = () => g.some((r) => r.some(Boolean));
   const out = () => g.map((r) => ({ s: r.filter((_, c) => !(c % 2)).map((x) => x || " ").join(""), z: r.filter((_, c) => c % 2).map((x) => x || " ").join("") }));
