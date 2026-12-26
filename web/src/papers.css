@@ -2,7 +2,7 @@
 .papers .bar h1 { padding-left: 12px; }
 .papers .col { display: grid; gap: 28px; align-content: start; min-width: 0; }
 .papers header { display: grid; gap: 4px; }
-.papers .here { background: var(--md-sys-color-primary-container); color: var(--on-hero); --mark-on: var(--md-sys-color-on-primary-container); --mark-tick: var(--md-sys-color-primary-container); --mark-off: var(--md-sys-color-on-primary-container); --mark-rest: color-mix(in srgb, var(--md-sys-color-on-primary-container) 26%, transparent); }
+.papers .here { background: var(--md-sys-color-primary-container); color: var(--on-hero); --mark-on: var(--md-sys-color-on-primary-container); --mark-tick: var(--md-sys-color-primary-container); --mark-due: var(--mark-on); --mark-due-tick: var(--mark-tick); --mark-off: var(--md-sys-color-on-primary-container); --mark-rest: color-mix(in srgb, var(--md-sys-color-on-primary-container) 26%, transparent); }
 .papers .group > .here { border-radius: 28px; }
 .papers .here .row { padding: 16px 20px; }
 .papers .here .head { font: 720 24px/32px var(--md-ref-typeface-brand); font-stretch: 132%; letter-spacing: -.01em; }

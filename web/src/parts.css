@@ -31,8 +31,8 @@ h1.wide { font-size: 30px; line-height: 36px; }
 .mark .on { stroke: var(--mark-on, var(--md-sys-color-primary)); stroke-width: 3; }
 .mark .fill { fill: var(--mark-on, var(--md-sys-color-primary)); }
 .mark .tick { stroke: var(--mark-tick, var(--md-sys-color-on-primary)); stroke-width: 2.4; }
-.mark.refresh .fill { fill: var(--md-sys-color-tertiary-container); }
-.mark.refresh .tick { stroke: var(--md-sys-color-on-tertiary-container); stroke-width: 1.9; }
+.mark.refresh .fill { fill: var(--mark-due, var(--md-sys-color-tertiary-container)); }
+.mark.refresh .tick { stroke: var(--mark-due-tick, var(--md-sys-color-on-tertiary-container)); stroke-width: 1.9; }
 .mark.pop { animation: pop .7s .35s var(--spring) backwards; }
 @keyframes pop { from { transform: scale(0) rotate(-90deg); } }
 .strip { display: flex; gap: clamp(3px, 1.4%, 8px); }

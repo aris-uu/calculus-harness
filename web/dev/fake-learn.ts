@@ -10,9 +10,9 @@ const CASES: Record<string, Case> = {
   first: { reach: 0, base: 0, profile: {}, days: [], tasks: "none" },
   empty: { reach: 0, base: 0, profile: { seen: true, week: 3 }, days: [], tasks: "none" }, // skipped the probe
   day1: { reach: 0, base: 0.25, profile: { seen: true, week: 3 }, days: [0], tasks: "some" },
-  typical: { reach: 0.45, base: 0.72, profile: { seen: true, week: 3, minutes: 20, target: { paper: "kuis-19-okt", topics: [], date: on(6) } }, days: [1, 2, 4, 5, 8, 9, 11, 15, 16, 19, 22, 24, 27, 30, 33, 34, 40], tasks: "none", due: 4 },
-  going: { reach: 0.45, base: 0.72, profile: { seen: true, week: 3, minutes: 20, target: { paper: "kuis-19-okt", topics: [], date: on(6) } }, days: [0, 1, 2, 4, 5, 8, 9, 11, 15, 16, 19, 22, 24, 27, 30, 33, 34, 40], tasks: "some", open: { t: "today" }, due: 4 },
-  done: { reach: 0.46, base: 0.74, profile: { seen: true, week: 3, minutes: 20, target: { paper: "kuis-19-okt", topics: [], date: on(6) } }, days: [0, 1, 2, 5, 8, 9, 11, 15, 16, 19, 22, 24, 27, 30, 33, 34], tasks: "all", due: 1 },
+  typical: { reach: 0.45, base: 0.72, profile: { seen: true, week: 3, minutes: 25, target: { paper: "kuis-19-okt", topics: [], date: on(6) } }, days: [1, 2, 4, 5, 8, 9, 11, 15, 16, 19, 22, 24, 27, 30, 33, 34, 40], tasks: "none", due: 4 },
+  going: { reach: 0.45, base: 0.72, profile: { seen: true, week: 3, minutes: 25, target: { paper: "kuis-19-okt", topics: [], date: on(6) } }, days: [0, 1, 2, 4, 5, 8, 9, 11, 15, 16, 19, 22, 24, 27, 30, 33, 34, 40], tasks: "some", open: { t: "today" }, due: 4 },
+  done: { reach: 0.46, base: 0.74, profile: { seen: true, week: 3, minutes: 25, target: { paper: "kuis-19-okt", topics: [], date: on(6) } }, days: [0, 1, 2, 5, 8, 9, 11, 15, 16, 19, 22, 24, 27, 30, 33, 34], tasks: "all", due: 1 },
   cram: { reach: 0.43, base: 0.5, profile: { seen: true, week: 3, target: { paper: "kuis-19-okt", topics: [], date: on(1) } }, days: [9, 11, 15], tasks: "none", due: 9 },
   after: { reach: 0.46, base: 0.7, profile: { seen: true, week: 3, target: { paper: "kuis-19-okt", topics: [], date: on(-1) } }, days: [1, 2, 3, 5], tasks: "none", due: 2 },
   back: { reach: 0.43, base: 0.66, profile: { seen: true, week: 3 }, days: [15, 16, 18, 22, 25, 29], tasks: "none", open: { t: "topic", id: "related" }, due: 23 },
@@ -39,7 +39,7 @@ async function build(g: Graph): Promise<Learner> {
     const from = Math.floor((k / days.length) * mine.length), to = Math.max(from + 1, Math.floor(((k + 1) / days.length) * mine.length));
     const now = [...mine.slice(from, to), ...(d < 7 ? recent.filter((_, i) => i % 3 === k % 3) : [])];
     now.forEach((s, j) => { for (let n = 0; n < 3; n++) {
-      const q = items.get(s); if (!q) return; const it = q.v[n % 2 ? q.v.length - 1 : 0], bad = n === 0 && hash(s + "w") < 0.4, t = midnight().getTime() - d * 864e5 + 19 * 36e5 + (j * 3 + n) * 9e4;
+      const q = items.get(s); if (!q) return; const it = q.v[n % 2 ? q.v.length - 1 : 0], bad = n === 0 && hash(s + "w") < 0.4, t = midnight().getTime() - d * 864e5 + 19 * 36e5 + (j * 3 + n) * 9e4 - (bad ? 9 * 864e5 : 0);
       log.push({ id: `${s}-${n}-${d}`, t: Math.min(t, Date.now() - 6e4), q: q.id, v: n % 2, item: it, skills: [s], out: bad ? "wrong" : "right", first: bad ? "wrong" : "right", help: 0, tries: 1, ms: 48e3, mode: "practice" as Mode, labelled: n < 2, ...(isInput(it) ? { typed: bad ? it.a.map(() => "0") : it.a } : { pick: bad ? 1 : 0 }), ctx: `s${d}` });
     } });
   });
@@ -60,7 +60,7 @@ async function build(g: Graph): Promise<Learner> {
     mastery: (s) => ({ wins: able(state.get(s)!) ? 3 : state.get(s) === "learning" ? 1 + Math.round(hash(s)) : 0, need: 3 }),
     due: () => [...all.filter((s) => state.get(s) === "refresh"), ...all.filter((s) => state.get(s) === "held")].slice(0, c.due ?? 0),
     topic: (id) => { const s = g.topic.get(id)!.skills, can = s.filter((i) => able(state.get(i)!)).length; return { can, total: s.length, state: can && can === s.length ? "held" : s.some((i) => state.get(i) !== "new") ? "learning" : "new" }; },
-    gaps, fixed: () => (c.days.some((d) => d < 7) ? recent : []), thenAndNow: () => log.filter((a) => a.out === "wrong" && a.mode === "practice").slice(-3),
+    gaps, fixed: () => (c.days.some((d) => d < 7) ? recent : []), thenAndNow: () => log.filter((a) => a.out === "wrong" && a.mode === "practice").reverse(),
     attempts: (s) => (s ? log.filter((a) => a.skills.includes(s)) : log), sessionsThisWeek: () => c.days.filter((d) => midnight().getTime() - d * 864e5 >= monday().getTime()).length,
   };
 }
