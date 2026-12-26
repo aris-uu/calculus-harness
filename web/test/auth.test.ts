@@ -5,11 +5,13 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 import worker from "../worker.ts";
+import { weekStart } from "../src/class-data.ts";
 
 const URL0 = "https://calc.test", ITB = "db6e1183-4c65-405c-82ce-7cd53fa6e9dc";
 /** Just enough of Cloudflare's D1 on top of SQLite. */
 function d1() {
   const db = new DatabaseSync(":memory:"); db.exec("PRAGMA foreign_keys = ON"); db.exec(readFileSync(new URL("../migrations/0001_accounts.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0002_practice.sql", import.meta.url), "utf8"));
   const st = (sql: string, args: any[] = []): any => {
     const go = () => { const s = db.prepare(sql), a = /\?\d/.test(sql) ? [Object.fromEntries(args.map((v, i) => [`?${i + 1}`, v]))] : args; if (s.columns().length) return { results: s.all(...a), meta: { changes: 0 } }; const r = s.run(...a); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
     return { bind: (...x: any[]) => st(sql, x), run: async () => go(), all: async () => go(), first: async () => go().results[0] ?? null };
@@ -136,4 +138,73 @@ test("attacks on the sign-in itself", async () => {
 test("a class of 100 behind one address can sign in at once", async () => {
   const env = site();
   for (let i = 0; i < 100; i++) assert.ok((await new Browser(env).start("microsoft")).href);
+});
+
+const sample = { id: "a1", t: 5000, q: "a_fr_add.1", v: 0, item: { p: "x", a: ["2"] }, skills: ["a_fr_add"],
+  out: "wrong", first: "wrong", help: 1, tries: 1, ms: 4000, mode: "practice", labelled: true, typed: ["private"] };
+async function student(env: any, i: number) {
+  const b = new Browser(env);
+  await b.signIn("google", goog("s"+i, `s${i}@gmail.com`));
+  const user = (await b.me()).user.id;
+  const write = (path: string, x: object, headers = {}) => b.go("/api/"+path, { method: path === "profile" ? "PUT" : "POST",
+    body: { user, ...x }, headers: { origin: URL0, "content-type": "application/json", ...headers } });
+  return { b, user, write, send: (action: string, x = {}) => write("classes", { action, ...x }) };
+}
+test("attempts append once per account and page by arrival, profiles take the newest timestamp", async () => {
+  const env = site(), a = await student(env,1), b = await student(env,2), other = await student(env,1);
+  const send = (x: object, h = {}) => a.write("attempts", { attempts: [sample], ...x }, h);
+  assert.equal((await send({})).status, 204);
+  assert.equal((await send({ attempts: [{ ...sample, out: "right" }] })).status, 204);
+  assert.equal((await send({ user: b.user })).status, 403);
+  assert.equal((await send({}, { origin: "https://evil.example" })).status, 403);
+  assert.equal((await send({}, { "content-type": "text/plain" })).status, 403);
+  for (const edit of [{ skill: "oops" }, { help: 7 }, { ms: -1 }, { skills: ["../x"] }, { item: {} }, { lines: [null] }, { typed: ["x".repeat(140000)] }])
+    assert.equal((await send({ attempts: [{...sample,...edit}] })).status, 400);
+  assert.equal((await send({ attempts: Array(41).fill(sample) })).status, 400);
+  const first = await (await other.b.go("/api/attempts")).json() as any;
+  assert.deepEqual(first.attempts, [sample]);
+  assert.deepEqual(((await (await b.b.go("/api/attempts")).json()) as any).attempts, []);
+  assert.equal((await b.b.go("/api/attempts", { headers: { "x-account": a.user } })).status, 403);
+  assert.equal((await new Browser(env).go("/api/attempts")).status, 401);
+  assert.equal((await a.b.go("/api/attempts?since=1%20OR%201")).status, 400);
+  const late = { ...sample, id: "late", t: 1 };
+  assert.equal((await send({ attempts: [late] })).status, 204);
+  assert.deepEqual(((await (await other.b.go("/api/attempts?since="+first.since)).json()) as any).attempts, [late]);
+  const newer = { profile: { minutes: 20, seen: true }, profileAt: 100 };
+  assert.equal((await a.write("profile", newer)).status, 204);
+  assert.equal((await a.write("profile", { profile: {}, profileAt: 99 })).status, 204);
+  assert.deepEqual(await (await other.b.go("/api/profile")).json(), newer);
+  assert.equal((await b.write("profile", { ...newer, user: a.user })).status, 403);
+  assert.equal((await a.write("profile", { profile: { week: 10 }, profileAt: 120 })).status, 400);
+  env.DB.raw.exec("UPDATE practice SET n=20000");
+  assert.equal((await send({})).status, 204);
+  assert.equal((await send({ attempts: [{ ...sample, id: "extra" }] })).status, 409);
+});
+test("classes require accounts and consent, suppress small cells and revoke on leave", async () => {
+  const env = site(), teacher = await student(env,0), students = [];
+  for (let i=1; i<=5; i++) students.push(await student(env,i));
+  assert.equal((await new Browser(site({ AUTH_SECRET: "" })).go("/api/classes")).status, 404);
+  assert.equal((await new Browser(env).go("/api/classes")).status, 401);
+  assert.equal((await teacher.send("create", { title: "<script>" })).status, 400);
+  const { code } = await (await teacher.send("create", { title: "MA1101" })).json() as any;
+  assert.match(code, /^[A-Z2-9]{10}$/);
+  assert.equal((await students[0].send("lookup", { code })).status, 200);
+  assert.equal((await students[0].send("join", { code, alias: "<img onerror=alert(1)>" })).status, 400);
+  assert.equal((await students[0].send("report", { code })).status, 404);
+  assert.equal((await students[0].send("join", { code: "' OR 1=1--", alias: null })).status, 400);
+  const report = async () => await (await teacher.send("report", { code })).json() as any;
+  const gap = { skill: "a_fr_add", example: { q: "a_fr_add.1", v: 0, bad: 0 } };
+  for (const [i,s] of students.entries()) {
+    assert.equal((await s.send("join", { code, alias: i === 4 ? "Ayu" : null })).status, 200);
+    assert.equal((await s.send("summary", { summary: { week: weekStart(), ready: ["reals"], gaps: [gap,gap] } })).status, 400);
+    assert.equal((await s.send("summary", { summary: { week: weekStart(), ready: ["reals"], gaps: [gap] } })).status, 204);
+    if (i < 4) assert.deepEqual(await report(), { groups: [], topics: [], people: [] });
+  }
+  assert.deepEqual(await report(), { groups: [{ ...gap, n: 5 }], topics: [{ topic: "reals", n: 5 }],
+    people: [{ alias: "Ayu", ready: ["reals"], gaps: ["a_fr_add"] }] });
+  assert.equal((await students[4].send("leave", { code })).status, 204);
+  assert.deepEqual(await report(), { groups: [], topics: [], people: [] });
+  assert.equal(env.DB.raw.prepare("SELECT count(*) n FROM summary").get().n, 4);
+  for (let i=0; i<24; i++) await students[1].send("lookup", { code: "AAAAAAAAAA" });
+  assert.equal((await students[1].send("lookup", { code })).status, 429);
 });
