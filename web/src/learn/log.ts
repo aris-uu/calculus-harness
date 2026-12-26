@@ -91,7 +91,7 @@ function append(copy: Copy, rows: Entry[]) {
 let tab = "";
 function tabKey() {
   if (!tab) {
-    tab = crypto.randomUUID();
+    tab = Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(36)).join("-");
     try {
       const old = sessionStorage.getItem(name);
       if (old) tab = old;
