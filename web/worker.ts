@@ -1,7 +1,7 @@
 // Cloudflare: serves the site (static files, see wrangler.jsonc), signs people in (auth.ts) and stores runs in a D1 database (migrations/).
 // People can read back only their own latest run. Everyone's results are read with `npm run results`, using your own Cloudflare login.
 import { authFor, isOpen, providers, type Env } from "./auth.ts";
-import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, valid } from "./results-format.ts";
+import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, readDraft, fields, valid } from "./results-format.ts";
 import { classes } from "./server/classes.ts";
 
 // both never replace a run with a shorter copy of it, and do nothing when nothing changed
@@ -29,7 +29,7 @@ async function me(req: Request, env: Env) {
   const auth = req.headers.get("cookie")?.includes("session_token=") ? authFor(env) : null;
   if (!auth) return reply({});
   try {
-    const { response, headers: h } = await auth.api.getSession({ headers: req.headers, returnHeaders: true });
+    const { response, headers: h } = await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true }, returnHeaders: true });
     for (const c of h.getSetCookie()) headers.append("set-cookie", c);
     if (!response) return reply({});
     const { id, name, email } = response.user;
@@ -40,14 +40,15 @@ async function me(req: Request, env: Env) {
 
 async function save(req: Request, env: Env) {
   // only this app's own pages
-  if (req.method !== "POST" || !req.headers.get("content-type")?.startsWith("application/json") || req.headers.get("origin") !== new URL(req.url).origin) return end(403);
+  if (req.method !== "POST" || req.headers.get("content-type")?.split(";")[0].trim() !== "application/json" || req.headers.get("origin") !== new URL(req.url).origin) return end(403);
   let run, claimed: unknown;
   try { const x = JSON.parse(await text(req)); run = readRun(x); claimed = x.user; } catch { return end(400); }
   const { name, session: s } = run, auth = authFor(env);
   try {
     let who = name;
+    if (!auth && claimed != null) return end(403);
     if (auth) {
-      const now = await auth.api.getSession({ headers: req.headers });
+      const now = await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true } });
       if (!now) return end(401);
       if (claimed !== now.user.id) return end(403); // a run left on this device by someone else must not land in this account
       who = now.user.id;
@@ -65,19 +66,38 @@ async function practice(req: Request, env: Env, path: string) {
   if ((!get || origin) && origin !== url.origin) return end(403);
   if (!get && req.headers.get("content-type")?.split(";")[0].trim() !== "application/json") return end(403);
   const auth = authFor(env), db = env.DB;
-  if (!auth && path === "/api/classes") return end(404);
+  if (!auth && ["/api/classes","/api/wipe","/api/draft"].includes(path)) return end(404);
   const id = auth ? (await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true } }))?.user.id : null;
   if (auth && !id) return end(401);
   // A cookie can change while a tab still holds another person's unsent log.
-  const x = get ? null : JSON.parse(await text(req, path === "/api/attempts" ? BATCH_BYTES : 16384));
+  const x = get ? null : JSON.parse(await text(req, path === "/api/attempts" || path === "/api/draft" ? BATCH_BYTES : 16384));
   if (id && (get ? req.headers.get("x-account") && req.headers.get("x-account") !== id : x?.user !== id)) return end(403);
+  if (path === "/api/wipe") {
+    if (get) return end(405);
+    valid(fields(x, "user"));
+    // Check membership in the delete itself, including joins racing this request.
+    const removed = await db.prepare(`DELETE FROM user WHERE id=? AND NOT EXISTS
+      (SELECT 1 FROM classroom JOIN member USING(code) WHERE teacher=?) RETURNING id`).bind(id,id).first();
+    return end(removed ? 204 : 409);
+  }
+  if (path === "/api/draft") {
+    if (get) {
+      const row = await db.prepare("SELECT at,body FROM draft WHERE account=?").bind(id).first();
+      return json({ at: row?.at ?? 0, session: row ? JSON.parse(row.body) : null });
+    }
+    readDraft(x);
+    await db.prepare(`INSERT INTO draft(account,at,body) VALUES (?,?,?)
+      ON CONFLICT(account) DO UPDATE SET at=excluded.at,body=excluded.body WHERE excluded.at>draft.at`)
+      .bind(id,x.at,JSON.stringify(x.session)).run();
+    return end(204);
+  }
   if (path === "/api/classes") {
     const out = await classes(db, id!, method, x);
     return typeof out === "number" ? end(out) : json(out);
   }
   if (get && !id) return json(path === "/api/profile" ? { profile: null, profileAt: 0 } : { attempts: [], since: 0, more: false });
   if (!id && x?.user != null) return end(403);
-  const name = id ? null : displayName(x.name);
+  const name = id ? null : displayName(x?.name);
   const owner = id ? "u:" + id : "n:" + name!.normalize("NFC").toLowerCase();
   if (path === "/api/profile") {
     if (get) {
@@ -110,7 +130,7 @@ async function practice(req: Request, env: Env, path: string) {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(req.url);
-    if (["/api/attempts","/api/profile","/api/classes"].includes(pathname)) {
+    if (["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
       try { return await practice(req, env, pathname); }
       catch (e) {
         if (/CHECK constraint failed/.test(String(e))) return end(409);

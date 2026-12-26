@@ -6,6 +6,12 @@ const int = (x: unknown): x is number => Number.isSafeInteger(x);
 export function readRun(x: any): Run {
   const s = x?.session, name = typeof x?.name === "string" ? x.name.trim().slice(0, 40) : "";
   if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || !s.events.length || s.events.length > 500) throw new Error("bad result");
+  valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag ms v item typed choice") &&
+    key(e.q) && safe(e) && (e.uses === undefined || list(e.uses,key)) && (e.out === undefined || outcome(e.out)) &&
+    (e.guess === undefined || Number.isFinite(e.guess) && e.guess >= 0 && e.guess <= 1) &&
+    (e.ms === undefined || Number.isFinite(e.ms) && e.ms >= 0) && (e.v === undefined || integer(e.v)) &&
+    (e.typed === undefined || list(e.typed,t => str(t,4096))) && (e.choice === undefined || integer(e.choice,255)) &&
+    (e.item === undefined || str(e.item?.p,8192) && list(e.item.a ?? e.item.o,t => str(t,16384)))));
   return { name, session: { seed: s.seed, started: s.started, done: !!s.done, events: s.events } };
 }
 export function fileName({ name, session: s }: Pick<Run, "name" | "session">) {
@@ -65,6 +71,42 @@ export function readProfile(x: any): { profile: Profile; profileAt: number } {
       Object.keys(p.share).length <= 64 && Object.keys(p.share).every(k => key(k) && typeof p.share[k] === "boolean"))));
   const t = p.target;
   if (t !== undefined) valid(fields(t, "paper title topics date") && list(t.topics, key, 256) && (t.title === undefined || str(t.title)) &&
-    (t.paper === undefined || key(t.paper)) && (t.date === undefined || (str(t.date, 10) && /^\d{4}-\d\d-\d\d$/.test(t.date) && new Date(t.date).toISOString().startsWith(t.date))));
+    (t.paper === undefined || key(t.paper)) && (t.date === undefined || (str(t.date, 10) && /^\d{4}-\d\d-\d\d$/.test(t.date) && Number.isFinite(Date.parse(t.date)) && new Date(t.date).toISOString().startsWith(t.date))));
   return { profile: p, profileAt: x.profileAt };
+}
+const modes = ["guided","practice","detour","review","check","test","fix","mock","shared"];
+const question = (a: any) => key(a.q) && integer(a.v,100000);
+function activity(a: any) {
+  if (!fields(a,"t q v skill skills mode labelled blanks supplied why") ||
+    (a.supplied !== undefined && !list(a.supplied,key))) return false;
+  if (a.t === "learn") return key(a.skill);
+  if (!question(a)) return false;
+  return a.t === "guided" ? key(a.skill) && list(a.blanks,i => integer(i,255)) :
+    a.t === "problem" && list(a.skills,key) && modes.includes(a.mode) && typeof a.labelled === "boolean";
+}
+function draft(d: any) {
+  return fields(d,"lines at value help steps tries ms first failed more") &&
+    list(d.lines,l => fields(l,"l x") && str(l.l,1024) && str(l.x,4096),128) &&
+    integer(d.at,256) && integer(d.help,6) && integer(d.tries) && integer(d.steps) && integer(d.ms) &&
+    (d.failed === undefined || list(d.failed,key)) && (d.first === undefined || ["right","wrong"].includes(d.first)) &&
+    (d.more === undefined || fields(d.more,"card reached hintAt stuck flagged tag unknown missed declined key marked typed"));
+}
+export function readDraft(x: any) {
+  valid(fields(x,"user at session") && integer(x.at,Date.now()+86400000) && x.at > 0);
+  const s = x.session;
+  if (s === null) return;
+  valid(fields(s,"id goal minutes started ms done now open draft ended mock") && safe(s) && key(s.id) &&
+    integer(s.minutes,1440) && integer(s.started) && integer(s.ms) && (s.ended === undefined || typeof s.ended === "boolean") &&
+    (s.now === null || activity(s.now)) && (s.draft === undefined || draft(s.draft)) &&
+    list(s.done,d => fields(d,"a attempt") && activity(d.a) && (d.attempt === undefined || key(d.attempt)),256) &&
+    list(s.open,o => fields(o,"a draft skill left") && activity(o.a) && draft(o.draft) && key(o.skill) && list(o.left,activity),2));
+  const g = s.goal;
+  valid(fields(g,"t id paper lost minutes") && (["today","review"].includes(g.t) ||
+    (g.t === "fix" && key(g.paper) && list(g.lost,key)) ||
+    (["task","topic","skill","paper","cram","test","mock"].includes(g.t) &&
+      typeof g.id === "string" && /^[\w.:-]+([/,][\w.:-]+)*$/.test(g.id) && (g.t !== "cram" || integer(g.minutes,1440)))));
+  const m = s.mock;
+  if (m !== undefined) valid(fields(m,"items drafts hide") && (m.hide === undefined || typeof m.hide === "boolean") &&
+    list(m.items,i => fields(i,"q v skills pts") && question(i) && list(i.skills,key) && Number.isFinite(i.pts)) &&
+    list(m.drafts,d => d === null || draft(d)) && m.items.length === m.drafts.length);
 }
