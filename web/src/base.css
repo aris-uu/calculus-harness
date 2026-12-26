@@ -1,0 +1,46 @@
+:root {
+  --md-ref-typeface-brand: "Roboto Flex Variable", Roboto, system-ui, sans-serif;
+  --md-ref-typeface-plain: "Roboto Flex Variable", Roboto, system-ui, sans-serif;
+  --c1: var(--md-sys-color-primary); --c2: var(--md-sys-color-tertiary);
+  --ease: cubic-bezier(.2, 0, 0, 1);              /* M3 emphasized */
+  --ease-in: cubic-bezier(.05, .7, .1, 1);        /* emphasized decelerate */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font: 400 16px/24px var(--md-ref-typeface-plain); letter-spacing: .03em; -webkit-tap-highlight-color: transparent; }
+/* clip: motion that starts off-screen must not widen the page, or phones zoom out for a moment */
+#app { min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
+/* M3 type scale */
+.display-s { font-size: 36px; line-height: 44px; letter-spacing: 0; }
+.headline-m { font-size: 28px; line-height: 36px; letter-spacing: 0; }
+.headline-s { font-size: 24px; line-height: 32px; letter-spacing: 0; }
+.title-l { font-size: 22px; line-height: 28px; letter-spacing: 0; }
+.title-m { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .009em; }
+.title-s { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .007em; }
+.body-l { font-size: 16px; line-height: 24px; }
+.body-m { font-size: 14px; line-height: 20px; letter-spacing: .018em; }
+.label-l { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .007em; }
+h1, h2, h3, p { margin: 0; font-weight: 400; }
+.muted { color: var(--md-sys-color-on-surface-variant); }
+/* small top app bar */
+.bar { height: 64px; padding: 0 4px; display: flex; align-items: center; gap: 4px; flex: none; }
+.bar .sp { flex: 1; }
+.katex { font-size: 1.12em; }
+/* figures made by content/figs.py */
+.fig { display: block; width: 100%; max-width: 300px; height: auto; }
+.fig.nl { max-width: 420px; }
+.fig text { font: 12px var(--md-ref-typeface-plain); fill: var(--md-sys-color-on-surface-variant); }
+.fig path, .fig line { fill: none; stroke: currentColor; }
+.fig .g { stroke: var(--md-sys-color-outline-variant); stroke-width: .7; }
+.fig .ax { stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.2; }
+.fig .c1 { stroke: var(--c1); stroke-width: 2.6; stroke-linecap: round; }
+.fig .c2 { stroke: var(--c2); stroke-width: 2.6; stroke-linecap: round; }
+.fig .d { stroke-dasharray: 5 4; }
+.fig .pt { fill: var(--c1); stroke: var(--c1); }
+.fig .op { fill: var(--md-sys-color-surface); stroke: var(--c1); stroke-width: 2; }
+.fig .iv { stroke: var(--c1); stroke-width: 5; stroke-linecap: round; }
+.fig .sh { stroke: var(--md-sys-color-on-surface); stroke-width: 1.8; }
+.fig .fl { fill: var(--md-sys-color-primary-container); stroke: var(--md-sys-color-on-surface); }
+.fig .em { fill: none; stroke: var(--md-sys-color-on-surface); }
+.fig .lb { fill: var(--md-sys-color-on-surface); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

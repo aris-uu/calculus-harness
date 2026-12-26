@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+__pycache__/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+# people's names and answers
+results/
+# old preview, replaced by the app's skill graph
+/graph-preview.html

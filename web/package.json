@@ -1,0 +1,30 @@
+{
+  "name": "calc-trainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test test/",
+    "cloud": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "results": "node results-download.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/roboto-flex": "^6.0.0",
+    "@material-symbols/svg-400": "^0.51.0",
+    "@material/material-color-utilities": "^0.4.0",
+    "@material/web": "^2.5.0",
+    "katex": "^0.19.2",
+    "lit": "^3.3.3",
+    "mathlive": "0.111.4"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

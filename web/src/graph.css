@@ -1,0 +1,103 @@
+.graf { height: 100dvh; display: flex; flex-direction: column; min-width: 0; overflow: clip; }
+.graf .bar { gap: 4px; position: relative; z-index: 3; }
+.graf .search { flex: 1; position: relative; min-width: 0; max-width: 560px; margin: 0 auto; }
+.graf .search md-filled-text-field {
+  width: 100%; --md-filled-text-field-container-shape: 24px; --md-filled-text-field-container-color: var(--md-sys-color-surface-container-high);
+  --md-filled-text-field-active-indicator-height: 0; --md-filled-text-field-hover-active-indicator-height: 0; --md-filled-text-field-focus-active-indicator-height: 0;
+  --md-filled-text-field-top-space: 12px; --md-filled-text-field-bottom-space: 12px;
+}
+.graf .hits { position: absolute; inset: 56px 0 auto; max-height: 60dvh; overflow: auto; border-radius: 24px; background: var(--md-sys-color-surface-container-high); box-shadow: 0 2px 6px 2px color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent); }
+.graf md-list { --md-list-container-color: transparent; padding: 0; min-width: 0; }
+.graf .hits md-list { padding: 8px 0; }
+.graf .none { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 32px; }
+.graf .main { flex: 1; display: flex; min-height: 0; position: relative; overflow: clip; }
+.graf .stage { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; }
+.st.start { color: var(--md-sys-color-tertiary); }
+
+/* filters are also the legend */
+.graf .filters { flex: none; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; }
+.graf .filters md-chip-set { flex-wrap: nowrap; width: max-content; }
+.graf .filters.over { position: absolute; z-index: 2; left: 0; bottom: 8px; max-width: calc(100% - 72px); }
+.graf .filters.over md-filter-chip { background: var(--md-sys-color-surface); border-radius: 8px; }
+
+/* canvas */
+.graf .port { position: absolute; inset: 0; overflow: clip; touch-action: none; cursor: grab; user-select: none; background: var(--md-sys-color-surface); }
+.graf .port:active { cursor: grabbing; }
+.graf .layer { position: absolute; transform-origin: 0 0; }
+.graf .band { position: absolute; left: 0; border-radius: 28px; background: var(--md-sys-color-surface-container-low); }
+.graf .band-name { position: absolute; top: 0; left: 0; padding: 4px 8px; pointer-events: none; white-space: nowrap; color: var(--md-sys-color-on-surface); }
+.graf .lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.graf .lines path { fill: none; }
+.graf .lines .all { stroke: var(--md-sys-color-outline); stroke-width: 1.4; opacity: .85; transition: opacity .2s; }
+.graf .far .lines .all { stroke-width: 2.5; opacity: .6; }
+.graf .lines .all.back { opacity: .16; } /* a skill is selected: its own lines stand out */
+.graf .lines .rest { stroke: var(--md-sys-color-outline); stroke-width: 1.3; }
+.graf .lines .direct { stroke: var(--md-sys-color-primary); stroke-width: 3; }
+.graf .far .lines .direct { stroke-width: 5; }
+.graf .node {
+  position: absolute; left: 0; top: 0; width: 168px; height: 40px; padding: 0 10px; border: 0; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; text-align: start; font: 500 12px/15px var(--md-ref-typeface-plain); letter-spacing: .01em;
+  background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); outline-offset: 2px;
+}
+.graf .node::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity .15s; }
+.graf .node:hover::after { opacity: .08; }
+.graf .node:active::after { opacity: .1; }
+.graf .node:focus-visible { outline: 3px solid var(--md-sys-color-secondary); }
+.graf .node span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.graf .node md-icon { --md-icon-size: 16px; width: 16px; height: 16px; flex: none; }
+.graf .node.gate { border-radius: 4px; background: var(--md-sys-color-surface); box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline); }
+/* with a session: filled = mastered, outlined = uncertain, grey = not yet */
+.graf .node.yes { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.graf .node.unsure { background: var(--md-sys-color-surface); box-shadow: inset 0 0 0 1.5px var(--md-sys-color-tertiary); }
+.graf.known .node:not(.yes, .unsure, .no) { background: none; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); }
+.graf .node.start { background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); box-shadow: none; }
+.graf .node.sel, .graf.known .node.sel { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: none; }
+.graf .node.dim { opacity: .28; }
+.graf .far .node > * { visibility: hidden; }
+.graf .tools { position: absolute; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 2; }
+
+/* lists */
+.graf .rows { flex: 1; overflow: auto; padding: 8px 8px 32px; }
+.graf .rows > * { max-width: 720px; margin: 0 auto; }
+.graf .rows md-list-item, .graf .hits md-list-item { border-radius: 12px; overflow: hidden; --md-list-item-one-line-container-height: 52px; }
+.graf .rows .head { --md-list-item-label-text-size: 16px; --md-list-item-label-text-weight: 500; }
+.graf .rows md-list-item.on { background: var(--md-sys-color-secondary-container); --md-list-item-label-text-color: var(--md-sys-color-on-secondary-container); }
+.graf .num { min-width: 20px; text-align: end; }
+.graf .prompt { overflow-wrap: anywhere; }
+
+/* side sheet; bottom sheet on phones */
+.graf .sheet { width: 400px; flex: none; display: flex; flex-direction: column; background: var(--md-sys-color-surface-container-low); border-start-start-radius: 28px; animation: side .35s var(--ease-in); min-height: 0; }
+@keyframes side { from { transform: translateX(48px); opacity: 0; } }
+.graf .handle { display: none; }
+.graf .sheet header { display: flex; align-items: flex-start; gap: 8px; padding: 16px 12px 8px 24px; }
+.graf .sheet header h2 { flex: 1; min-width: 0; padding-top: 8px; overflow-wrap: anywhere; }
+.graf .sheet .body { flex: 1; overflow-y: auto; padding: 0 24px 32px; display: grid; gap: 20px; align-content: start; }
+.graf .sheet .body > * { min-width: 0; }
+.graf .sheet h3 { margin-bottom: 8px; }
+.graf .state { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.graf .state .start { margin-left: 8px; }
+.graf article { padding: 12px 0 20px; border-top: 1px solid var(--md-sys-color-outline-variant); display: grid; gap: 12px; }
+.graf article > * { min-width: 0; }
+.graf article .prompt { overflow-x: auto; overflow-y: hidden; }
+.graf .qhead { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.graf .scroll { overflow: auto hidden; padding: 2px 0; flex: 1; min-width: 0; }
+.graf .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.graf .opts li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 48px; border-radius: 4px; background: var(--md-sys-color-surface-container-high); }
+.graf .opts li:first-child { border-start-start-radius: 16px; border-start-end-radius: 16px; }
+.graf .opts li:last-child { border-end-start-radius: 16px; border-end-end-radius: 16px; }
+.graf .opts:has(.fig) { grid-template-columns: 1fr 1fr; gap: 8px; }
+.graf .opts:has(.fig) li { position: relative; padding: 8px; border-radius: 12px; }
+.graf .opts:has(.fig) li > [role="img"] { position: absolute; top: 8px; right: 8px; }
+.graf .opts .ok { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.graf .key { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+@media (max-width: 839px) {
+  .graf .sheet { position: absolute; z-index: 4; inset: auto 0 0; width: auto; height: 56%; border-radius: 28px 28px 0 0; transition: height .4s var(--ease); animation-name: rise; box-shadow: 0 -1px 4px color-mix(in srgb, var(--md-sys-color-shadow) 25%, transparent); }
+  @keyframes rise { from { transform: translateY(100%); } }
+  .graf .sheet.tall { height: calc(100% - 8px); }
+  .graf .handle { display: block; flex: none; height: 32px; width: 100%; border: 0; padding: 0; background: none; touch-action: none; cursor: grab; }
+  .graf .handle::before { content: ""; display: block; width: 32px; height: 4px; border-radius: 2px; margin: 0 auto; background: var(--md-sys-color-on-surface-variant); }
+  .graf .handle:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -6px; border-radius: 28px; }
+  .graf .sheet header { padding: 0 8px 8px 16px; }
+  .graf .sheet .body { padding: 0 16px 32px; }
+  .graf .rows { padding-bottom: 60dvh; }
+}

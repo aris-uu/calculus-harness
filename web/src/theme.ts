@@ -1,0 +1,14 @@
+// Material 3 colour roles from one source colour, light and dark.
+import { argbFromHex, DynamicScheme, Hct, hexFromArgb, MaterialDynamicColors, SchemeTonalSpot } from "@material/material-color-utilities";
+const SOURCE = "#2f6a4f";
+const KEY = "calc-trainer.theme";
+const ROLES = ["primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer", "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer", "error", "onError", "errorContainer", "onErrorContainer", "background", "onBackground", "surface", "onSurface", "surfaceVariant", "onSurfaceVariant", "surfaceDim", "surfaceBright", "surfaceContainerLowest", "surfaceContainerLow", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest", "outline", "outlineVariant", "inverseSurface", "inverseOnSurface", "inversePrimary", "scrim", "shadow"] as const;
+const mq = matchMedia("(prefers-color-scheme: dark)");
+export const isDark = () => { const s = localStorage.getItem(KEY); return s ? s === "dark" : mq.matches; };
+export function applyTheme() {
+  const dark = isDark(), s: DynamicScheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(SOURCE)), dark, 0), r = document.documentElement;
+  for (const k of ROLES) r.style.setProperty(`--md-sys-color-${k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}`, hexFromArgb((MaterialDynamicColors as any)[k].getArgb(s)));
+  r.style.colorScheme = dark ? "dark" : "light";
+}
+export function toggleTheme() { localStorage.setItem(KEY, isDark() ? "light" : "dark"); applyTheme(); }
+mq.addEventListener("change", applyTheme);

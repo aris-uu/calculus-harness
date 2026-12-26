@@ -1,0 +1,74 @@
+:root {
+  --ML__static-fonts: true; /* KaTeX's own stylesheet has the fonts */
+  --mi-spring: cubic-bezier(.42, 1.67, .21, .9); /* M3 expressive, fast spatial */
+}
+/* the page ends above the keyboard */
+html:has(.mi-board) { scroll-padding-bottom: var(--mi-height, 0); }
+html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
+
+/* ---- fields: M3 outlined ---- */
+.mi { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.mi-item { flex: 1 1 240px; min-width: 0; }
+.mi-field { position: relative; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 4px 16px; border-radius: 16px; cursor: text; color: var(--md-sys-color-on-surface); }
+.mi-field::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--md-sys-color-outline); pointer-events: none; }
+.mi-field:hover::after { border-color: var(--md-sys-color-on-surface); }
+.mi-field:focus-within::after { border: 3px solid var(--md-sys-color-primary); }
+.mi-label { flex: none; font-size: 20px; color: var(--md-sys-color-on-surface-variant); }
+.mi-field:focus-within .mi-label { color: var(--md-sys-color-primary); }
+.mi math-field {
+  flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; border: 0; background: none; color: inherit; font-size: 24px; outline: none;
+  --caret-color: var(--md-sys-color-primary);
+  --selection-background-color: var(--md-sys-color-primary-container);
+  --selection-color: var(--md-sys-color-on-primary-container);
+  --contains-highlight-color: var(--md-sys-color-primary);
+  --contains-highlight-background-color: transparent;
+  --placeholder-color: var(--md-sys-color-outline);
+  --smart-fence-color: var(--md-sys-color-outline);
+  --smart-fence-opacity: 1;
+}
+.mi math-field::part(menu-toggle), .mi math-field::part(virtual-keyboard-toggle) { display: none; }
+.mi-nudge { height: 0; overflow: hidden; padding: 0 16px; font-size: 14px; line-height: 20px; letter-spacing: .018em; color: var(--md-sys-color-tertiary); opacity: 0; transition: height .2s var(--ease), opacity .2s var(--ease); }
+.nudged .mi-nudge { height: 28px; padding-top: 4px; opacity: 1; }
+.nudged .mi-field::after, .nudged .mi-field:focus-within::after { border-color: var(--md-sys-color-tertiary); }
+.nudged .mi-field { animation: mi-nudge .4s var(--ease-in); }
+@keyframes mi-nudge { 25% { translate: 6px 0; } 60% { translate: -4px 0; } }
+.mi.disabled .mi-field { cursor: default; }
+.mi.disabled .mi-field::after { border: 1px solid var(--md-sys-color-outline-variant); }
+
+/* ---- keyboard ---- */
+.mi-board {
+  position: fixed; z-index: 5; inset: auto 0 0; margin-inline: auto; width: 100%; max-width: 600px;
+  padding: 12px max(8px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  display: grid; gap: 6px; background: var(--md-sys-color-surface-container); border-radius: 28px 28px 0 0;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none;
+}
+.mi-board.enter { animation: mi-enter .4s var(--ease-in); }
+@keyframes mi-enter { from { translate: 0 100%; } }
+.mi-main { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.mi-context { display: flex; gap: 6px; }
+.mi-context .mi-key { flex: 1 1 0; }
+.simple .mi-main { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.simple .mi-key { grid-column: span 2; height: 60px; font-size: 26px; }
+.simple .mi-key[data-k="backspace"], .simple .mi-key[data-k="submit"], .simple .mi-key[data-k="0"] { grid-column: span 4; }
+
+.mi-key {
+  --md-ripple-hover-color: currentColor; --md-ripple-pressed-color: currentColor;
+  position: relative; min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 16px; overflow: hidden;
+  display: grid; place-items: center; font: 400 22px/1 var(--md-ref-typeface-plain); letter-spacing: 0; cursor: pointer;
+  background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+  transition: border-radius .35s var(--mi-spring), opacity .2s var(--ease);
+}
+.mi-key.digit { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: 26px; }
+.simple .mi-key.digit { border-radius: 30px; }
+.mi-key.edit { background: none; color: var(--md-sys-color-on-surface-variant); }
+.mi-key.submit { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-radius: 26px; }
+.mi-key.down, .simple .mi-key.down { border-radius: 8px; transition-duration: .08s; transition-timing-function: linear; }
+.mi-key.edit.down { background: var(--md-sys-color-surface-container-highest); }
+.mi-key:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; z-index: 1; }
+.mi-face { pointer-events: none; display: grid; place-items: center; }
+.mi-face .katex { font-size: 24px; line-height: 1; }
+.mi-face .glyph { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mi-board[inert] .mi-key { opacity: .38; transition-delay: 0s, .5s; } /* no flicker between quick questions */
+.mi-face .symbol { display: grid; }
+.mi-face .symbol svg { width: 26px; height: 26px; fill: currentColor; }

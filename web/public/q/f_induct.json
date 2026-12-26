@@ -1,0 +1,1 @@
+[{"id":"f_induct.1","kind":"mc","space":1,"v":[{"p":"Dalam induksi, setelah membuktikan kasus $n = 1$, langkah berikutnya adalah membuktikan","o":["jika benar untuk $n = k$, maka benar untuk $n = k + 1$","benar untuk $n = 2$ dan $n = 3$","jika benar untuk $n = k + 1$, maka benar untuk $n = k$","benar untuk semua $n$ secara langsung"]}]}]
