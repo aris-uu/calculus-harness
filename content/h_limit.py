@@ -742,7 +742,7 @@ mc(r"Berapa $" + lim("#c#^{#s:s[1]#}", r"\dfrac{#x+a#}{x - #c#}") + "$?", "$#r*o
           S("Tanda penyebut", r"x - #c# \text{ #s:s[3]#}", "b_sign", ask=r"Di sebelah #s:s[2]# $#c#$, $x - #c#$ positif atau negatif?", why=r"Coba $x = #d:c+s[0]*Rational(1,10)#$: $x - #c# = #d:s[0]*Rational(1,10)#$."),
           S("Tentukan tandanya", lim("#c#^{#s:s[1]#}", r"\dfrac{#x+a#}{x - #c#} = #r*oo#"), "a_neg_div", ask="Gabungkan tanda pembilang dan penyebut.", why="Tanda sama memberi positif, tanda berbeda memberi negatif.")],
    c="1..5", a=[-8, -7, -6, 1, 2, 3, 4], s=_ss)
-signs(r"Lengkapi tabel tanda untuk $f(x) = \dfrac{x #+-a#}{x #+-c#}$. (u = tidak terdefinisi)", ["a", "c"], [("$#x-a#$", "-++", "0+"), ("$#x-c#$", "--+", "-0"), ("$f(x)$", "+-+", "0u")],
+signs(r"Lengkapi tabel tanda untuk $f(x) = \dfrac{x #+-a#}{x #+-c#}$. (TD = tidak terdefinisi)", ["a", "c"], [("$#x-a#$", "-++", "0+"), ("$#x-c#$", "--+", "-0"), ("$f(x)$", "+-+", "0u")],
       msg=r"Di kiri $#c#$ tandanya negatif dan di kanan positif. Karena penyebutnya menuju $0$ di sana, $" + lim("#c#^-", r"f(x) = -\infty") + "$ dan $" + lim("#c#^+", r"f(x) = \infty") + "$.", a=[-5, -4, -3, -2, -1, 1, 2], c=[-1, 1, 2, 3, 4, 5], where="a<c")
 mc(r"Berapa $" + lim("#c#", r"\dfrac{#x+a#}{(x - #c#)^2}") + "$?", "$#r*oo#$",
    [("$#-r*oo#$", "b_sign", r"Penyebutnya kuadrat, jadi selalu positif. Tandanya ditentukan pembilang. Berapa $#c# #+a#$?"),

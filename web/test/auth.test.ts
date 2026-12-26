@@ -220,6 +220,8 @@ test("two devices resume the newest draft, including an explicit end", async () 
   assert.equal((await put({ user: b.user })).status,403);
   for (const change of [{ now: {} }, { run: {} }, { queue: [null] }, { done: [null] }, { open: [{}] }, { goal: { t: "skill", id: "../../x" } }, { draft: { lines: [] } }])
     assert.equal((await put({ session: { ...session,...change } })).status,400);
+  const half = { lines: [], at: 0, part: [{ s: "+ ", z: " " }], help: 0, steps: 0, tries: 0, ms: 1 }; // a sign chart not filled in yet
+  assert.equal((await put({ at: 9, session: { ...session, draft: half } })).status,204);
   assert.equal((await put()).status,204);
   assert.deepEqual(await (await phone.b.go("/api/draft")).json(),{ at: 10, session });
   assert.deepEqual(await (await b.b.go("/api/draft")).json(),{ at: 0, session: null });

@@ -35,7 +35,7 @@ export async function mountMock(page: HTMLElement, s: Session, g: Graph, o: { sa
     if (s.ended) return;
     const d = draft(at), v = item(at).v;
     d.ms = one.ms(); s.ms = all.ms();
-    if (ws) d.lines = ws.lines(); else if (input) d.lines = input.values().map((x, i) => ({ l: isInput(v) ? v.l?.[i] ?? "" : "", x })); else if (kind) d.value = kind.value() ?? undefined;
+    if (ws) d.lines = ws.lines(); else if (input) d.lines = input.values().map((x, i) => ({ l: isInput(v) ? v.l?.[i] ?? "" : "", x })); else if (kind) { d.value = kind.value() ?? undefined; d.part = d.value === undefined ? kind.draft() ?? undefined : undefined; }
     o.save(s);
   };
   const filled = (i: number) => { const d = m.drafts[i]; return !!d && (d.value !== undefined || d.lines.some((l) => l.x)); };
@@ -51,7 +51,7 @@ export async function mountMock(page: HTMLElement, s: Session, g: Graph, o: { sa
     else if (v.w && v.a.length === 1) ws = worksheet.mountWorksheet(host, v, { lines: d.lines.length ? d.lines : undefined, live: false, onChange: () => { store(); draw(); }, onLine: (j) => { const r = lines.checkLine(v, ws!.lines(), j); if (r.kind === "ask" || r.kind === "nudge" && r.code !== "finish") ws!.mark(j, r); else ws!.focus(j + 1); store(); } });
     else input = mathinput.mountMathInput(host, v, { onSubmit: on, onChange: () => { store(); draw(); } });
     clean();
-    if (kind && d.value !== undefined) kind.set(d.value);
+    if (kind && (d.value ?? d.part) !== undefined) kind.set(d.value ?? d.part);
     if (input) fill(host, d.lines.map((l) => l.x));
     draw(); page.querySelector(".pv-body")!.scrollTop = 0; ws?.focus(); input?.focus(0); store(); turning = false;
   }

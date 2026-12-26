@@ -66,8 +66,8 @@ export interface Session {
 }
 /** One task under way. wins: versions solved alone; misses: in a row; guided of need: fill-in problems; known: could do it before; test: no help, to skip the lesson. stage, repair: the steps of a quiz correction, and the skill that failed. */
 export interface Run { wins: string[]; fast: number; misses: number; count: number; guided: number; need: number; learnt?: boolean; known?: boolean; test?: boolean; stage?: "retry" | "step" | "repair" | "fresh" | "end"; repair?: string }
-/** Unfinished work on a problem: everything needed to come back to the same line. */
-export interface Draft { lines: Line[]; at: number; value?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[];
+/** Unfinished work on a problem: everything needed to come back to the same line. part: an answer without typing that is not complete yet, so not to be checked. */
+export interface Draft { lines: Line[]; at: number; value?: unknown; part?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[];
   /** The player's own notes: what it has said and shown on this question so far. */
   more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[] } }
 /** What is shown under the student's work. step: number of a solution step. */

@@ -49,7 +49,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const store = () => {
     d.ms = time.ms();
     if (ws) d.lines = ws.lines(); else if (input && m.card?.t !== "ask") d.lines = input.values().map((x, i) => ({ l: typed ? v.l?.[i] ?? "" : "", x }));
-    if (kind) d.value = kind.value() ?? undefined;
+    if (kind) { d.value = kind.value() ?? undefined; d.part = d.value === undefined ? kind.draft() ?? undefined : undefined; }
     if (phase === "work" || phase === "wrong" || phase === "spent") c.save(d);
   };
   const say = (x?: Card) => { m.card = x; store(); draw(); show(); };
@@ -62,7 +62,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   function mountWork(focus = true) {
     if (!typed) {
       kind = kinds!.mountKind(work, q.kind, v, { seed: seedOf(`${c.s.id}${a.q}${n}`), onChange: () => { store(); draw(); }, onSubmit: answer });
-      if (d.value !== undefined) kind.set(d.value);
+      if ((d.value ?? d.part) !== undefined) kind.set(d.value ?? d.part);
     } else if (sheeted) {
       ws = worksheet!.mountWorksheet(work, v, { lines: d.lines.length ? d.lines : undefined, live: !quiet, onLine, onChange: store });
       if (!quiet) recheck(d.lines.length);

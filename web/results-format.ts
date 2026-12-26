@@ -102,7 +102,7 @@ function activity(a: any) {
     a.t === "problem" && list(a.skills,key) && modes.includes(a.mode) && typeof a.labelled === "boolean";
 }
 function draft(d: any) {
-  return fields(d,"lines at value help steps tries ms first failed more") &&
+  return fields(d,"lines at value part help steps tries ms first failed more") &&
     list(d.lines,l => fields(l,"l x") && str(l.l,1024) && str(l.x,4096),128) &&
     integer(d.at,256) && integer(d.help,6) && integer(d.tries) && integer(d.steps) && integer(d.ms) &&
     (d.failed === undefined || list(d.failed,key)) && (d.first === undefined || ["right","wrong"].includes(d.first)) &&
