@@ -49,17 +49,23 @@ export type Activity = { supplied?: string[] } & (
 /** One thing to do today. lesson: a new skill, all stages. repair: a gap below the course. review: due skills together. mix: small unlabelled quiz over recent skills. fix: quiz correction. */
 export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
 /** The plan of a day: made once, on the first visit of that day, and kept; finished tasks stay in it. */
-export interface Day { date: string; tasks: Task[]; minutes: number }
+export interface Day { date: string; tasks: Task[]; minutes: number;
+  /** What it was made from; until a task is done, a new target or first test makes it anew. */
+  from?: string }
 export interface Session {
   id: string; goal: Goal; minutes: number; started: number; ms: number; // ms: active time so far
   done: { a: Activity; attempt?: string }[];
   now: Activity | null;
   /** Problems left open for a detour, innermost last, each with its unfinished work. At most two. */
-  open: { a: Activity; draft: Draft; skill: string; left: Activity[] }[];
+  open: { a: Activity; draft: Draft; skill: string; left: Activity[]; n?: number }[]; // n: problems done in it
+  /** The planner's place: the tasks still to do, the first one running since done[taskStart] and taskMs, and how far that one is. */
+  queue?: Task[]; taskStart?: number; taskMs?: number; run?: Run;
   draft?: Draft; ended?: boolean;
   /** A whole paper, run by the player: all its problems, each with its unfinished work. */
   mock?: { items: { q: string; v: number; skills: string[]; pts: number }[]; drafts: (Draft | null)[]; hide?: boolean };
 }
+/** One task under way. wins: versions solved alone; misses: in a row; guided of need: fill-in problems; known: could do it before; test: no help, to skip the lesson. stage, repair: the steps of a quiz correction, and the skill that failed. */
+export interface Run { wins: string[]; fast: number; misses: number; count: number; guided: number; need: number; learnt?: boolean; known?: boolean; test?: boolean; stage?: "retry" | "step" | "repair" | "fresh" | "end"; repair?: string }
 /** Unfinished work on a problem: everything needed to come back to the same line. */
 export interface Draft { lines: Line[]; at: number; value?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[];
   /** The player's own notes: what it has said and shown on this question so far. */
