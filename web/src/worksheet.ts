@@ -54,7 +54,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
   root.className = "ws"; toolbar.className = "ws-tools";
   host.append(root);
   const labels = [...new Set([...(v.l ?? []), ...(v.w?.vals ?? []).map(([s]) => s)].map(label).filter(Boolean))];
-  const blank = (l = labels[0] ?? ""): Line => ({l,x:""});
+  const blank = (l = label(v.l?.[0] ?? "")): Line => ({l,x:""});
   let lines = o.lines?.length ? copyLines(o.lines) : [blank()];
   let at = lines.length-1, disabled = false, panel = "", frame = 0;
   type Snapshot = {lines: Line[]; at: number; position: number};

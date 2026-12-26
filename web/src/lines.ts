@@ -27,13 +27,14 @@ const split = ({l, x}: Line) => {
   return parts.length === 2 ? {l: clean(parts[0]), x: parts[1]} : {l: clean(l), x};
 };
 
-function wrong(v: InputVariant, l: string, a: Ast, msg?: string): LineVerdict {
+function mistake(v: InputVariant, l: string, a: Ast): LineVerdict {
   const bad = knownMistake(v, [a]);
+  if (!bad) return unsure;
   const steps = v.st ?? [];
   let step = bad?.tag ? steps.findIndex(s => s.k === bad.tag) : -1;
   if (step < 0 && l) step = steps.findIndex(s => clean(s.l ?? "") === l);
   if (step < 0) step = steps.findLastIndex(s => !!s.a);
-  return {kind: "wrong", ...(msg ? {msg} : {}), ...bad, ...(step < 0 ? {} : {step})};
+  return {kind: "wrong", ...bad, ...(step < 0 ? {} : {step})};
 }
 
 // Isolate polynomial roots using the extrema to split the line into monotone
@@ -248,7 +249,7 @@ function integral(v: InputVariant, [f,name,lo,hi]: Rule<"int">, l: string, a: As
     if (!isFinite(got)) continue;
     if (close(want,got,1e-5)) valid++; else invalid++;
   }
-  if (invalid >= 3 && knownMistake(v,[a])) return wrong(v,l,a);
+  if (invalid >= 3) return mistake(v,l,a);
   if (valid < 5 || invalid) return unsure;
   if (op && lower != null && !op.lo) return nudge("bounds");
   if (op || differential || change || lower != null) return ok;
@@ -268,7 +269,7 @@ function approach(a: Ast, name: string, to: number, direction: number) {
 }
 function limit(v: InputVariant, [f,name,target,dir]: Rule<"lim">, l: string, a: Ast): LineVerdict {
   const lim = a.t === "lim" ? a : null;
-  if (!lim && !vars(a).has(name)) return knownMistake(v,[a]) ? wrong(v,l,a) : unsure;
+  if (!lim && !vars(a).has(name)) return mistake(v,l,a);
   const body = lim?.a ?? a, variable = lim?.v ?? name;
   const to = lim ? evaluate(lim.to,{}) : value(target);
   if (Number.isNaN(to)) return unsure;
@@ -292,8 +293,12 @@ function checkAt(v: InputVariant, lines: Line[], i: number): LineVerdict {
   if (!lines[i]?.x.trim()) return nudge("empty");
   const row = lines[i], raw = row.x.trim();
   // Display-only steps can include prose, multiple equations or notation outside our grammar.
-  const authored = v.st?.some(s => s.x.trim() === raw && (!row.l || clean(s.l ?? "") === clean(row.l)));
-  if (authored && !v.a.includes(raw)) return ok;
+  const authored = v.st?.find(s => s.x.trim() === raw && (!row.l || clean(s.l ?? "") === clean(row.l)));
+  if (authored && !v.a.includes(raw)) {
+    if (authored.a && v.a.length === 1 && authored.a === v.a[0] &&
+        (!v.l?.length || clean(authored.l ?? "") === clean(v.l[0]))) return done;
+    return ok;
+  }
   if (/\\(?:leq?|geq?|neq?)\b|[<>≤≥≠]|!=/.test(raw)) return inequality(v,raw);
   const chain = raw.split(equalSign);
   if (chain.length > 2) {
@@ -312,28 +317,32 @@ function checkAt(v: InputVariant, lines: Line[], i: number): LineVerdict {
   const matches = (s: string): Comparison => compare(parse(s),a,!!v.pos);
   const label = v.l?.findIndex(t => clean(t) === l) ?? -1;
   const target = label >= 0 ? label : 0;
-  const answer = check({...v, a:[v.a[target]], form: w && !v.form ? "any" : v.form},[x]);
-  const final = v.a.length === 1 && answer.kind === "right" && (!l || label >= 0 || !v.l?.length && !raw.includes("="));
+  const answer = check({...v, bad:undefined, a:[v.a[target]], form: w && !v.form ? "any" : v.form},[x]);
+  const final = v.a.length === 1 && answer.kind === "right";
+  if (final && (!l || label >= 0)) return done;
 
   // Author-supplied labelled values also cover intermediate quantities such
   // as u and u' which may not appear among the selectable left sides.
   const step = v.st?.some(s => s.a && clean(s.l ?? "") === l && matches(s.a) === "same");
   const vals = w?.vals ?? [];
   const chosen = vals.find(([t]) => clean(t) === l);
-  if (step && !final) return ok;
+  if (step) return ok;
   if (chosen) {
     const result = matches(chosen[1]);
-    if (result === "same") return final ? done : ok;
+    if (result === "same") return final && !v.l?.length ? done : ok;
     if (result === "unsure") return unfinished(a) ? nudge("finish") : unsure;
     const other = vals.find(([,s]) => matches(s) === "same");
     if (other) {
       const t = "$" + clean(other[0]) + "$";
       return side(L("Hasil ini cocok untuk " + t + ". Cek ruas kirinya.", "This is the value of " + t + ". Check the left side."));
     }
-    if (!w?.curve && !w?.int) return knownMistake(v,[a]) ? wrong(v,l,a) : unsure;
+    if (!w?.curve && !w?.int) return mistake(v,l,a);
   }
-  if (w?.solve && l === w.solve[0] && w.solve[1].some(s => matches(s) === "same")) return v.a.length === 1 && answer.kind === "right" ? done : ok;
-  if (w?.solve && l && !(final && l === w.solve[0] && w.solve[1].length === 1)) return solve(v,w.solve,l,a);
+  if (w?.solve && l === w.solve[0] && !vars(a).size) {
+    if (w.solve[1].some(s => matches(s) === "same")) return final ? done : ok;
+    return mistake(v,l,a);
+  }
+  if (w?.solve && l) return solve(v,w.solve,l,a);
   if (w?.curve && (l || a.t === "rel")) {
     if (final && (label >= 0 || /^y'{1,2}$/.test(l)) && !unfinished(a)) return done;
     return curve(v,w.curve,l,a);
@@ -342,7 +351,6 @@ function checkAt(v: InputVariant, lines: Line[], i: number): LineVerdict {
     if (some(a,b => b.t === "derivative" || b.t === "lim")) return nudge("finish");
     return integral(v,w.int,l,a,lines.slice(0,i));
   }
-  if (final) return done;
   if (raw.includes("=") && !chosen && label < 0) {
     if (compare(parse(l),a,!!v.pos) !== "same") return unsure;
     return answer.kind === "right" && v.a.length === 1 ? done : ok;
@@ -353,7 +361,7 @@ function checkAt(v: InputVariant, lines: Line[], i: number): LineVerdict {
   if (l && vals.length && !chosen && label < 0) return unsure;
   if (v.a.length > 1 && v.a.some(s => matches(s) === "same")) return ok;
   if (answer.kind === "nudge") return nudge(answer.code);
-  return knownMistake(v,[a]) ? wrong(v,l,a) : unsure;
+  return mistake(v,l,a);
 }
 
 export function checkLine(v: InputVariant, lines: Line[], i: number): LineVerdict {
@@ -365,6 +373,11 @@ export function finalLine(v: InputVariant, lines: Line[], i = lines.findLastInde
   if (i < 0) return nudge("empty");
   if (v.a.length === 1) {
     const verdict = checkLine(v,lines,i);
+    if (verdict.kind === "nudge" && verdict.code === "constant") {
+      const {l,x} = split(lines[i]);
+      const r = mistake(v,l,parse(x));
+      if (r.kind === "wrong") return r;
+    }
     return verdict.kind === "ok" ? nudge("finish") : verdict;
   }
   const filled = lines.slice(0,i+1).filter(t => t.x.trim()).map(split);
