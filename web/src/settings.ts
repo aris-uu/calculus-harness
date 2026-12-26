@@ -11,7 +11,7 @@ import { L, lang, setLang, type Lang } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import { DAY, iso, learn, midnight, monday, replan, target } from "./learning.ts";
 import { day, left, mins, row, top } from "./parts.ts";
-import { account, load, logout, providers, save, signOut, user } from "./store.ts";
+import { account, load, logout, providers, signOut, user } from "./store.ts";
 import { setTheme, themeChoice } from "./theme.ts";
 import "./settings.css";
 
@@ -43,7 +43,6 @@ export async function show(root: HTMLElement) {
   const wipe = async () => {
     busy = true; failed = false; draw();
     if (!(await learn.wipe?.().catch(() => false))) { busy = false; failed = true; draw(); return; }
-    save(null); if (!providers().length) logout();
     location.hash = "#/"; location.reload();
   };
   const draw = () => {

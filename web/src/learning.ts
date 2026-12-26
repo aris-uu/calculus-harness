@@ -22,7 +22,7 @@ export let learn: Learning = { ...log, ...plan, ...model };
 /** Before the first screen. In development ?fake=<situation> replaces everything with dev/fake-learn.ts. */
 export async function startLearning() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).has("fake")) learn = (await import("../dev/fake-learn.ts")).default;
-  else learn.wipe = ((await import("./sync.ts")) as Pick<Learning, "wipe">).wipe;
+  else learn.wipe = (await import("./sync.ts")).wipe;
   await learn.start();
 }
 export const begin = async (goal: Goal) => { learn.setSession(await learn.startSession(await loadGraph(), goal)); location.hash = "#/latihan"; };
