@@ -22,7 +22,7 @@ async function store(x: unknown) {
   await mkdir(DIR, { recursive: true });
   const path = join(DIR, fileName(run));
   const old = await readFile(path, "utf8").then(JSON.parse).catch(e => { if (e.code !== "ENOENT") throw e; return null; });
-  if (old?.session.events.length > s.events.length) return; // never replace a run with a shorter copy of it
+  if (old && (old.session.events.length > s.events.length || (old.session.events.length === s.events.length && old.session.done))) return; // never replace a run with a shorter copy of it
   if (!old && (await readdir(DIR)).length >= MAX_FILES) throw new Error("full");
   const tmp = `${path}.tmp`;
   await writeFile(tmp, JSON.stringify({ name: run.name, saved: new Date().toISOString(), session: s }, null, 1));

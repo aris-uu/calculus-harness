@@ -6,7 +6,7 @@ import { classes } from "./server/classes.ts";
 
 // both never replace a run with a shorter copy of it, and do nothing when nothing changed
 const UPDATE = (t: string) => `DO UPDATE SET n = excluded.n, done = excluded.done, saved = excluded.saved, session = excluded.session
-  WHERE excluded.n > ${t}.n OR (excluded.n = ${t}.n AND excluded.done <> ${t}.done)`;
+  WHERE excluded.n > ${t}.n OR (excluded.n = ${t}.n AND excluded.done > ${t}.done)`;
 const SAVE_NAME = `INSERT INTO runs (name, started, seed, n, done, saved, session) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (name, started, seed) ${UPDATE("runs")}`;
 // at most 200 runs per account
 const SAVE_USER = `INSERT INTO run (user_id, started, seed, n, done, saved, session) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
