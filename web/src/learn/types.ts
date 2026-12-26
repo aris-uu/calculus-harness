@@ -39,10 +39,12 @@ export type Goal =
   | { t: "test"; id: string };                           // test out of a skill
 /** Why the student gets this now; shown as a short label. */
 export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" };
-export type Activity =
+/** Prerequisites for which the player can supply the corresponding step. */
+export type Activity = { supplied?: string[] } & (
   | { t: "learn"; skill: string; why?: Why }             // explanation, then the worked example step by step
   | { t: "guided"; q: string; v: number; skill: string; blanks: number[]; why?: Why } // the same kind of problem with some steps (numbers) left for the student
   | { t: "problem"; q: string; v: number; skills: string[]; mode: Mode; labelled: boolean; why?: Why }
+);
 /** One thing to do today. lesson: a new skill, all stages. repair: a gap below the course. review: due skills together. mix: small unlabelled quiz over recent skills. fix: quiz correction. */
 export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
 /** The plan of a day: made once, on the first visit of that day, and kept; finished tasks stay in it. */
@@ -54,6 +56,9 @@ export interface Session {
   /** Problems left open for a detour, innermost last, each with its unfinished work. At most two. */
   open: { a: Activity; draft: Draft; skill: string; left: Activity[] }[];
   draft?: Draft; ended?: boolean;
+  /** Serializable planner cursor. Unfinished work survives a reload at any stage. */
+  queue?: Task[]; taskStart?: number; taskMs?: number;
+  run?: { wins: string[]; fast: number; misses: number; count: number; guided: number; stage?: "retry" | "step" | "repair" | "fresh"; repair?: string };
 }
 /** Unfinished work on a problem: everything needed to come back to the same line. */
 export interface Draft { lines: Line[]; at: number; value?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[] }
@@ -82,7 +87,7 @@ export interface Learner {
   /** Newly mastered in the last 7 days. */
   fixed(): string[];
   /** Problems once lost that the student has since shown they can do: for "then and now". */
-  then(): Attempt[];
+  thenAndNow(): Attempt[]; // A callable "then" would make the learner a PromiseLike.
   attempts(skill?: string): Attempt[];
   sessionsThisWeek(): number;
 }

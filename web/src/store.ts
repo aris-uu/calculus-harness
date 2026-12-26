@@ -4,6 +4,7 @@
 import type { Variant } from "./data.ts";
 import type { Event } from "./engine.ts";
 import { deliver, push } from "./sync.ts";
+import * as practice from "./learn/log.ts";
 /** `item` is the question as it was asked, so that a later content build cannot change what was answered. */
 export interface Answered extends Event { v: number; item?: Variant; typed?: string[]; choice?: number; ms: number }
 export interface Session { seed: number; started: number; events: Answered[]; done: boolean }
@@ -28,6 +29,7 @@ export const account = () => (who.providers.length ? who.user : null);
 export const user = (): string | null => (who.providers.length ? who.user?.name ?? null : users.on ? users.names[0] ?? null : null);
 export const names = () => users.names;
 const key = () => (who.providers.length ? who.user && owned(who.user) : users.on && users.names.length ? named(users.names[0]) : null);
+practice.identity(key, () => load());
 
 /** Asks the server who is signed in and takes over a newer run made on another device. Without a connection, what was last known stays. */
 export async function start() {
@@ -65,16 +67,19 @@ export async function signIn(provider: string) {
 export async function signOut() {
   const me = who.user!, s = load();
   try {
+    await practice.sendNow();
     const safe = !s?.events.length || (await deliver(me.name, s, me.id));
     const r = await fetch("./api/auth/sign-out", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
     if (!r.ok) return false;
+    await practice.forgetSent(owned(me));
     if (safe) { write(owned(me), null); write(cleared(me), null); }
   } catch { return false; }
   who = { ...who, user: null }; write(WHO, who);
+  await practice.start();
   return true;
 }
 
-export function login(raw: string) {
+export async function login(raw: string) {
   const typed = raw.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, 40).trim();
   if (!typed) return;
   const name = users.names.find((n) => id(n) === id(typed)) ?? typed;
@@ -82,8 +87,9 @@ export function login(raw: string) {
   if (!users.names.length) { const old = read<Session>(PROBE); if (old) { write(named(name), old); write(PROBE, null); } }
   users = { on: true, names: [name, ...users.names.filter((n) => n !== name)] };
   write(USERS, users);
+  await practice.start();
 }
-export function logout() { users = { ...users, on: false }; write(USERS, users); }
+export function logout() { users = { ...users, on: false }; write(USERS, users); void practice.start(); }
 
 export const load = (): Session | null => { const k = key(); return k ? read<Session>(k) : null; };
 export const save = (s: Session | null) => {
