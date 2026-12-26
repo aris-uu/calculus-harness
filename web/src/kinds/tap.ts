@@ -97,7 +97,7 @@ export function mountTap(host: HTMLElement, v: TapVariant, o: KindOpts): KindVie
       @focus=${() => { focus = i; }} @click=${(e: MouseEvent) => { if (!e.detail) { e.stopPropagation(); toggle(i); } }}></button>`)}`, host.querySelector<HTMLElement>(".btns")!);
   }
   const over = (e: PointerEvent) => { if (e.pointerType !== "mouse" || off) return; const i = e.type === "pointerleave" ? -1 : hit(e); area.style.cursor = i < 0 ? "" : "pointer"; if (i !== hover) { hover = i; draw(); } };
-  area.addEventListener("click", (e) => tapped(hit(e)));
+  area.addEventListener("click", (e) => { measure(); tapped(hit(e)); }); // measured again: a font may have arrived
   area.addEventListener("pointermove", over);
   area.addEventListener("pointerleave", over);
   // arrows: left and right through the parts, up to the one around, down into it
