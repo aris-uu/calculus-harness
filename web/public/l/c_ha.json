@@ -1,0 +1,1 @@
+{"idea":"Bagi pembilang dan penyebut dengan pangkat tertinggi penyebut. Saat $x$ membesar, suku dengan $x$ di penyebut saja mendekati nol.","ex":"c_ha.1","rule":"\\frac{ax^2+b}{cx^2+d}\\to\\frac ac\\quad(c\\ne0)","trap":"Bandingkan derajat sebelum memakai perbandingan koefisien."}

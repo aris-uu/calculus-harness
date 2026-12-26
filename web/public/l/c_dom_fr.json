@@ -1,0 +1,1 @@
+{"idea":"Suatu masukan boleh dipakai jika pembagian menghasilkan nilai real. Cari semua pembuat nol penyebut pada rumus awal.","ex":"c_dom_fr.1","rule":"\\frac{p(x)}{q(x)}:\\quad q(x)\\ne0","trap":"Pembilang boleh nol selama penyebutnya tidak nol."}

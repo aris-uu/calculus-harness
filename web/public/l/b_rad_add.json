@@ -1,0 +1,1 @@
+{"idea":"Akar dengan isi yang sama digabung seperti suku sejenis: tiga $\\sqrt2$ ditambah dua $\\sqrt2$ adalah lima $\\sqrt2$. Sederhanakan dulu setiap akar supaya isinya bisa dibandingkan.","ex":"b_rad_add.1","rule":"\\sqrt8+3\\sqrt2=2\\sqrt2+3\\sqrt2=5\\sqrt2","trap":"Isi akar tidak dijumlahkan: $\\sqrt2+\\sqrt2$ bukan $\\sqrt4$."}

@@ -1,0 +1,1 @@
+{"idea":"Hitung isi kurung dan perkalian sebelum pengurangan di luarnya. Tulis hasil negatif dalam kurung supaya tanda operasi dan tanda bilangan tetap terlihat.","ex":"a_order_neg.1","rule":"5-2(-3)=5-(-6)=11","trap":"Tanda minus sebelum kurung berlaku untuk seluruh isi kurung."}

@@ -1,0 +1,1 @@
+{"idea":"Hubungkan kedua titik dengan satu ruas mendatar dan satu ruas tegak. Jarak langsung adalah sisi miring segitiga yang terbentuk.","ex":"c_dist.1","rule":"d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}","trap":"Jumlah panjang kedua ruas adalah panjang lintasan memutar."}

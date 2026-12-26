@@ -1,0 +1,1 @@
+{"idea":"Volume tabung adalah luas alas lingkaran dikali tinggi. Kerucut dengan alas dan tinggi yang sama mengisi sepertiganya. Bola memakai pangkat tiga jari-jari.","ex":"d_vol_cyl.2","rule":"V_{\\text{tabung}}=\\pi r^2h,\\quad V_{\\text{kerucut}}=\\tfrac13\\pi r^2h,\\quad V_{\\text{bola}}=\\tfrac43\\pi r^3","trap":"Hanya jari-jari yang dipangkatkan, bukan tingginya."}

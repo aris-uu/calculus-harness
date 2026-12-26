@@ -1,0 +1,1 @@
+{"idea":"Setiap faktor $x$ di penyebut menghapus satu faktor $x$ di pembilang. Yang tersisa adalah selisih banyaknya faktor.","ex":"b_exp_quot.1","rule":"\\frac{x^a}{x^b}=x^{a-b}\\quad(x\\ne0)","trap":"Pangkatnya dikurangkan, bukan dibagi."}

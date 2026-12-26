@@ -1,0 +1,1 @@
+{"idea":"Pecah selang integrasi di $c$ lalu jumlahkan kedua integral. Jika urutan batas dibalik, tanda integral berubah.","ex":"i_prop.1","rule":"\\int_a^b f=\\int_a^c f+\\int_c^b f,\\qquad \\int_b^a f=-\\int_a^b f","trap":"Saat mengintegralkan konstanta, kalikan dengan panjang selang bertanda."}

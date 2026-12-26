@@ -1,0 +1,1 @@
+{"idea":"Perkalian menghitung isi beberapa kelompok yang sama besar. Kalau ingat hasil kali yang dekat, tambahkan atau kurangi satu kelompok.","ex":"a_mulfact.1","rule":"7\\times6=5\\times6+2\\times6","trap":"Menambah satu kelompok berisi $6$ berarti menambah $6$, bukan $1$."}

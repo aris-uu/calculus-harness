@@ -1,0 +1,1 @@
+{"idea":"Bebaskan $\\sin^2x$ atau $\\cos^2x$ dari rumus $\\cos2x$. Kuadratnya hilang, dan sebagai gantinya muncul sudut $2x$. Bentuk ini jauh lebih mudah diintegralkan.","ex":"d_half.1","rule":"\\sin^2x=\\frac{1-\\cos2x}2,\\qquad\\cos^2x=\\frac{1+\\cos2x}2","trap":"Pastikan tandanya dengan $x=0$. $\\sin^20=0$, jadi pembilangnya harus $1-\\cos0$."}

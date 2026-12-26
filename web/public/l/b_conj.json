@@ -1,0 +1,1 @@
+{"idea":"Bentuk sekawan dari $\\sqrt a-b$ adalah $\\sqrt a+b$. Saat keduanya dikalikan, suku tengahnya saling menghapus dan akarnya hilang. Karena itu ia dipakai untuk membersihkan akar dari penyebut, dan nanti dari limit.","ex":"b_conj.2","rule":"(\\sqrt a-b)(\\sqrt a+b)=a-b^2","trap":"Mengalikan dengan $\\sqrt a-b$ sendiri masih menyisakan suku $-2b\\sqrt a$."}

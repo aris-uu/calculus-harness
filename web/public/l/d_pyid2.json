@@ -1,0 +1,1 @@
+{"idea":"Bagi setiap suku $\\sin^2x+\\cos^2x=1$ dengan $\\cos^2x$. Hasilnya identitas antara $\\tan$ dan $\\sec$. Membagi dengan $\\sin^2x$ memberi pasangan $\\cot$ dan $\\csc$.","ex":"d_pyid2.1","rule":"1+\\tan^2x=\\sec^2x,\\qquad1+\\cot^2x=\\csc^2x","trap":"Identitas ini berlaku untuk kuadrat. $1+\\tan x$ tidak sama dengan $\\sec x$."}

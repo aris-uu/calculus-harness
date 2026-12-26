@@ -1,0 +1,1 @@
+{"idea":"Irisan $\\cap$ berisi bilangan yang ada di kedua selang, jadi ambil bagian yang tumpang tindih. Gabungan $\\cup$ berisi bilangan yang ada di paling tidak satu selang, jadi ambil semuanya.","ex":"b_set.1","rule":"x\\in A\\cap B:\\ A\\textbf{ dan }B,\\qquad x\\in A\\cup B:\\ A\\textbf{ atau }B","trap":"Gambar kedua selang di satu garis bilangan sebelum menjawab."}

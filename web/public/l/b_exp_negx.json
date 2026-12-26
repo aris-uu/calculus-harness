@@ -1,0 +1,1 @@
+{"idea":"Pangkat berganti tanda saat pindah melewati garis pecahan. Yang pindah hanya faktor yang punya pangkat itu. Koefisiennya tinggal di tempat.","ex":"b_exp_negx.1","rule":"\\frac{3}{x^2}=3x^{-2},\\qquad\\frac{1}{3x^2}=\\frac13x^{-2}","trap":"Pada $3x^{-2}$, angka $3$ tidak ikut turun, karena pangkatnya hanya milik $x$."}

@@ -1,0 +1,1 @@
+{"idea":"Bandingkan tinggi kedua grafik pada posisi mendatar yang sama. Di titik potong, tinggi keduanya sama.","ex":"c_meet.1","rule":"f(x)>g(x)\\iff f(x)-g(x)>0","trap":"Urutan grafik bisa bertukar saat berpotongan."}

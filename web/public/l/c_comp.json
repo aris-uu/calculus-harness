@@ -1,0 +1,1 @@
+{"idea":"Pada $f(g(a))$, hasil dari $g$ menjadi masukan bagi $f$. Baca dari kurung terdalam ke luar.","ex":"c_comp.1","rule":"a\\xrightarrow{g}g(a)\\xrightarrow{f}f(g(a))","trap":"Menukar urutan bisa mengubah hasil. Menambah dua lalu menguadratkan berbeda dari menguadratkan lalu menambah dua."}

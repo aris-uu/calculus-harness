@@ -1,0 +1,1 @@
+{"idea":"Setelah satu putaran penuh, titik kembali ke tempat semula. Karena itu $\\sin$ dan $\\cos$ berulang setiap $2\\pi$.","ex":"d_period.1","rule":"\\sin(\\theta+2\\pi)=\\sin\\theta,\\qquad\\cos(\\theta+2\\pi)=\\cos\\theta","trap":"Setengah putaran membawa titik ke seberang: $\\sin(\\theta+\\pi)=-\\sin\\theta$."}

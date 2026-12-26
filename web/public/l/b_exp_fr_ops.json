@@ -1,0 +1,1 @@
+{"idea":"Aturan pangkat tidak berubah untuk pecahan: kali berarti tambah, bagi berarti kurang. Yang perlu hati-hati hanya hitungan pecahannya, jadi tulis bilangan bulatnya dengan penyebut yang sama.","ex":"b_exp_fr_ops.1","rule":"x^{1/2}\\cdot x^2=x^{\\frac12+\\frac42}=x^{5/2}","trap":"$\\frac12-1=-\\frac12$. Yang dikurangkan $\\frac22$, bukan pembilangnya saja dikurangi $1$."}

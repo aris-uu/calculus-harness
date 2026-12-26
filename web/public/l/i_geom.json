@@ -1,0 +1,1 @@
+{"idea":"Baca grafik dari kiri ke kanan. Daerah di atas sumbu-$x$ menambah nilai integral, sedangkan daerah di bawahnya mengurangi.","ex":"i_geom.1","rule":"\\int_a^b f(x)\\,dx=A_{\\text{atas}}-A_{\\text{bawah}}\\quad(a<b)","g":{"x":[-3.0,3.0],"y":[-3.0,3.0],"fns":[{"e":"x"}],"fill":{"fn":0,"lo":-2,"hi":1}},"trap":"Luas daerah selalu tak negatif. Integral tentu bisa negatif."}

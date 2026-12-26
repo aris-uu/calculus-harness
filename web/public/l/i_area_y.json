@@ -1,0 +1,1 @@
+{"idea":"Untuk pita mendatar, tulis kedua batas sebagai fungsi dari $y$. Panjang pita diukur dari kurva kiri ke kurva kanan.","ex":"i_area_y.1","rule":"A=\\int_c^d [x_{\\text{kanan}}(y)-x_{\\text{kiri}}(y)]\\,dy","trap":"Gunakan ordinat titik potong sebagai batas integral terhadap $y$."}

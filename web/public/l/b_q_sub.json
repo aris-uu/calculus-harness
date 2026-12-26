@@ -1,0 +1,1 @@
+{"idea":"Kalau yang muncul hanya $x^4$ dan $x^2$, beri nama $u=x^2$. Persamaannya menjadi kuadrat biasa dalam $u$. Setelah $u$ ketemu, kembali ke $x$.","ex":"b_q_sub.2","rule":"x^4-5x^2+4=0\\ \\xrightarrow{\\ u=x^2\\ }\\ u^2-5u+4=0","trap":"$u=x^2$ tidak bisa negatif. Nilai $u$ yang negatif tidak memberi $x$ real."}

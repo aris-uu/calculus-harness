@@ -18,14 +18,16 @@ export interface Pick { id: string; uses: string[]; q: QMeta; gain: number; comb
 type Factor = { set: number[]; w: number }; // w: log odds in favour of "has every skill in set"
 
 const SLIP = 0.09, SLIP_MULTI = 0.16, SKIP_M = 0.03, SKIP_U = 0.4;
-export const PRIOR = { MU: 3.0, SD: 1.0, SLOPE: 1.7, SHIFT: 1.6, LEAK: 0.05 };
+export const PRIOR = { MU: 3.0, SD: 1.4, SLOPE: 1.7, SHIFT: 1.6, LEAK: 0.05 };
 const { MU, SD, SLOPE, SHIFT, LEAK } = PRIOR;
-const G0 = -1, GSTEP = 0.1, G = 81; // grid of abilities
+const G0 = -1, GSTEP = 0.1, G = 101; // grid of abilities. SD is wide because some students already know calculus (levels 5 to 7.5): with 1.0 they were not believed
 export const TAG_MULTI = -1.8, TAG_ONE = -1.1; // evidence from a recognised mistake against the skill it points to
 const TAGGED = 0.4; // share of compound attempts without all the skills that show a recognised mistake (a guess)
 const START = 6; // how much finding the starting points counts, next to finding all gaps
 const SWEEPS = 2;
-const MIN = 12, MAX = 20, DOUBT = 0.07, GAIN = 1.2; // when to stop, see done()
+const MIN = 15, MAX = 25, DOUBT = 0.05, GAIN = 1.2; // when to stop, see done()
+/** Fewest and most questions; the length told to students comes from here (length.ts). */
+export const LENGTH = { min: MIN, max: MAX };
 const COST = { mc: 0.8, input: 1, multi: 1 };
 const sig = (x: number) => 1 / (1 + Math.exp(-x));
 const HT = Float64Array.from({ length: 4098 }, (_, i) => { const p = i / 4096; return p <= 0 || p >= 1 ? 0 : -(p * Math.log(p) + (1 - p) * Math.log(1 - p)); });

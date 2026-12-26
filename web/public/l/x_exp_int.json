@@ -1,0 +1,1 @@
+{"idea":"Antiturunan $e^x$ adalah $e^x$ juga. Kalau pangkatnya bukan $x$, ambil $u$ = pangkatnya, lalu periksa apakah $u'$ tersedia di integran.","ex":"x_exp_int.1","rule":"\\int e^{u}\\,u'\\,dx = e^{u} + C","trap":"Menaikkan pangkatnya. $\\int e^{3x}\\,dx$ bukan $\\frac{e^{3x+1}}{3x+1}$, karena itu aturan untuk $x^n$."}

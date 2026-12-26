@@ -1,0 +1,1 @@
+{"idea":"Kerjakan ketiga bagiannya sekaligus: apa yang dilakukan di tengah dilakukan juga di kiri dan di kanan. Kalau dibagi bilangan negatif, kedua tandanya berbalik.","ex":"b_ineq_comp.1","rule":"-6<-2x<4\\ \\Rightarrow\\ 3>x>-2\\ \\Rightarrow\\ -2<x<3","trap":"Tulis hasil akhirnya dari yang kecil ke yang besar."}

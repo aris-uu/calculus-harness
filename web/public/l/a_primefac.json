@@ -1,0 +1,1 @@
+{"idea":"Bagi berulang kali dengan faktor prima sampai yang tersisa juga prima. Pangkat mencatat berapa kali faktor yang sama muncul.","ex":"a_primefac.1","rule":"72=2\\times2\\times2\\times3\\times3=2^3\\times3^2","trap":"Hasil kali bisa tepat meski faktornya belum semua prima."}

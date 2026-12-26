@@ -1,0 +1,1 @@
+{"idea":"Ganti setiap $x$ dengan bilangannya. Lalu hitung seperti biasa: pangkat dulu, kemudian kali, terakhir tambah dan kurang.","ex":"b_eval.1","rule":"x=4:\\quad 2x+3=2\\cdot4+3=11","trap":"Tulis tanda kalinya saat mengganti $x$, supaya $2x$ tidak terbaca $24$."}

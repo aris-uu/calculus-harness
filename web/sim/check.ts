@@ -12,7 +12,7 @@ function exact(as: A[]) { // written apart from the engine: sums over every abil
   const N = nodes.length, ix = new Map(nodes.map((n, i) => [n.id, i])), p = new Array(N).fill(0); let Z = 0, ab = 0;
   const ev = as.map(event), tr = ev.map((e, i) => trust(ev.slice(0, i), e));
   const { MU, SD, SLOPE, SHIFT, LEAK } = PRIOR;
-  for (let th = -1; th < 7.05; th += 0.1) for (let s = 0; s < 1 << N; s++) {
+  for (let th = -1; th < 9.05; th += 0.1) for (let s = 0; s < 1 << N; s++) {
     const has = (id: string) => ((s >> ix.get(id)!) & 1) === 1;
     let w = Math.exp(-((th - MU) ** 2) / (2 * SD * SD));
     for (const n of nodes) { const q = n.req.every(has) ? 1 / (1 + Math.exp(-(SLOPE * (th - n.lv) + SHIFT))) : LEAK; w *= has(n.id) ? q : 1 - q; }

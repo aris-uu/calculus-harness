@@ -1,0 +1,1 @@
+{"idea":"Ambil sebanyak mungkin kelompok utuh, mulai dari kelipatan besar. Bagi lagi sisanya sampai tak cukup untuk satu kelompok.","ex":"a_divlong.1","rule":"n=bq+r,\\quad 0\\le r<b","trap":"Hasil bagi $q$ menghitung kelompok. Sisa $r$ menghitung yang belum masuk kelompok."}

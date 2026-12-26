@@ -1,6 +1,6 @@
 # calc-trainer
 
-Finds where a student's gaps start, from arithmetic to precalculus, for the course MA1101 (Kalkulus I).
+Finds where a student's gaps start, from arithmetic to the end of the course itself, MA1101 (Kalkulus I).
 A short adaptive probe, then a results screen. No live LLM: everything is a static site. Progress lives in the browser, and a copy of each run is saved on the computer that serves the app.
 
 ## Run
@@ -87,11 +87,11 @@ Files that did not change are taken from `content/.cache`. After changing conten
 - `mc(...)`: choice, right option first.
 - `combo(...)`: a question that needs several skills at once.
 - Numbers are drawn at random within constraints (`where`), so one template gives many questions. Up to 40 versions of each are baked; raise `VARIANTS` for more.
-- `gates.py`: MA1101 topics and the skills they need. They are not probed. They decide which skills count as needed ("core").
+- `gates.py`: MA1101 topics and the skills they need. Their own skills and everything under them are what the probe covers ("core").
 
 ## How the probe works
 
-`web/src/engine.ts`. Bayesian: 500 guesses at the whole student (an ability, plus mastered or not for every core skill), updated after each answer. The next question is the one expected to tell the most. It stops after 12 to 20 questions.
+`web/src/engine.ts`. Bayesian: 500 guesses at the whole student (an ability, plus mastered or not for every core skill), updated after each answer. The next question is the one expected to tell the most. It stops after 15 to 25 questions. It covers calculus as well as the foundations: someone without limits is hardly asked about derivatives, someone who has them is taken on to integrals. Runs saved before 2026-12-27 have no `calc` and keep to the foundations until they are continued.
 
 A right answer that took more than twice the student's own usual time counts less, down to 40% at six times (`trust` in `engine.ts`). It never counts against a skill. Time with the app in the background is left out.
 
@@ -108,7 +108,7 @@ node sim/report.ts 3 16 20     # simulated students: 3 processes, 16 each, 20 qu
 
 - The answer-time rule is a guess. With 60 simulated students per setting it made no clear difference, good or bad, even when slowness did mean half-learnt.
 - All accuracy figures come from simulated students. Slip and guess rates and the time per question type are assumptions until real students use it.
-- After about 16 questions, roughly 8 in 10 of the suggested starting points are real gaps in simulation (48 students, 2026-12-26), and fewer than half are also the right place to start (all prerequisites known). Treat them as a suggestion to confirm by practice, not a verdict.
+- When it stops, 7 to 8 in 10 of the suggested starting points are real gaps in simulation (24 students per level, 2026-12-27), and fewer than half are also the right place to start (all prerequisites known). For students who already know nearly all of the course it is about 5 in 10. Treat them as a suggestion to confirm by practice, not a verdict.
 - Compound questions did not make the probe shorter in simulation. See `COST.multi` in `engine.ts`.
 - Anyone can open the answer keys in the skill graph (`#/graf`).
 - There is no practice or teaching yet, only the probe.

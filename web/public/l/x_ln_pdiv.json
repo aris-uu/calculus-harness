@@ -1,0 +1,1 @@
+{"idea":"Kalau derajat pembilang sama dengan atau lebih besar daripada derajat penyebut, bagi dulu. Hasil baginya polinom yang mudah diintegralkan. Sisanya memberi $\\ln$.","ex":"x_ln_pdiv.1","rule":"\\frac{P(x)}{x + a} = Q(x) + \\frac{R}{x + a}","trap":"Memecah penyebutnya. $\\frac{x}{x + 1}$ bukan $\\frac{x}{x} + \\frac{x}{1}$."}

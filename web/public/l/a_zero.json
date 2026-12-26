@@ -1,0 +1,1 @@
+{"idea":"Untuk mengecek pembagian, kalikan hasil bagi dengan pembaginya. Kalau pembaginya nol, hasil kali ini selalu nol, jadi tidak ada hasil bagi yang unik.","ex":"a_zero.1","rule":"\\frac0b=0\\quad(b\\ne0),\\qquad\\frac a0\\ \\text{tidak terdefinisi}","trap":"Bahkan $0/0$ tidak punya satu jawaban tertentu. Semua bilangan memenuhi $0\\times x=0$."}

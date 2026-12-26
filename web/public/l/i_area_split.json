@@ -1,0 +1,1 @@
+{"idea":"Tentukan di mana selisih kedua fungsi berubah tanda. Hitung luas tiap bagian dengan urutan atas dikurangi bawah, lalu jumlahkan.","ex":"i_area_split.1","rule":"A=\\int_a^b |f(x)-g(x)|\\,dx","trap":"Nilai mutlak setelah integrasi tidak bisa mengembalikan luas yang terhapus."}

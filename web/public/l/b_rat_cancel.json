@@ -1,0 +1,1 @@
+{"idea":"Mencoret berarti membagi pembilang dan penyebut dengan bilangan yang sama. Itu hanya bisa kalau bilangan tersebut mengalikan seluruh pembilang dan seluruh penyebut.","ex":"b_rat_cancel.1","rule":"\\frac{3x}{3}=x,\\qquad\\frac{x+3}{3}=\\frac x3+1","trap":"Kalau ragu, coba angka. $\\frac{2+3}{3}=\\frac53$, bukan $2$."}

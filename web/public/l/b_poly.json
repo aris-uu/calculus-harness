@@ -1,0 +1,1 @@
+{"idea":"Derajat adalah pangkat tertinggi dari $x$. Suku yang memuat pangkat itu disebut suku utama. Untuk $x$ yang sangat besar, suku inilah yang menentukan nilai polinomnya.","ex":"b_poly.1","rule":"5x^2-3x^4+1:\\quad\\text{derajat }4,\\quad\\text{suku utama }-3x^4","trap":"Suku utama belum tentu ditulis paling depan."}

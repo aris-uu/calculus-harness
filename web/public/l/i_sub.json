@@ -1,0 +1,1 @@
+{"idea":"Cari bagian yang turunannya juga muncul sebagai faktor. Namai bagian itu $u$, ubah seluruh integral ke $u$, lalu kembalikan ke variabel semula.","ex":"i_sub.1","rule":"u=g(x),\\quad du=g'(x)\\,dx,\\quad \\int f(u)\\,du=F(u)+C\\quad(F'=f)","trap":"Periksa faktor konstanta dengan menurunkan hasilnya. Untuk semua antiturunan, sertakan $+C$."}

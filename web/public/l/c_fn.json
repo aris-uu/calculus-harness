@@ -1,0 +1,1 @@
+{"idea":"Huruf $f$ menamai suatu aturan. Untuk setiap masukan dalam daerah asalnya, aturan itu memberi tepat satu keluaran. Dua masukan berbeda boleh memberi keluaran yang sama.","ex":"c_fn.1","rule":"f(a)=b\\quad\\Longleftrightarrow\\quad a\\xrightarrow{f} b","trap":"Pada $f(3)$, angka $3$ adalah masukan. Tidak ada faktor $f$ yang bisa dicoret."}

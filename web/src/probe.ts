@@ -34,11 +34,13 @@ export async function show(root: HTMLElement, arg: string) {
   const page = (cls = "") => { const d = document.createElement("div"); d.className = cls; root.replaceChildren(d); return d; };
   const [g, { mountMathInput }] = await Promise.all([loadGraph(), import("./mathinput.ts")]);
   const ses: Session = old ?? { seed: (Math.random() * 2 ** 31) | 0, started: Date.now(), events: [], done: false };
+  ses.calc = 1; // an older run that is taken further goes on into calculus
   await painted();
-  const E = new Engine(probeNodes(g), g.combos, { seed: ses.seed + ses.events.length, events: ses.events });
+  const E = new Engine(probeNodes(g, ses), g.combos, { seed: ses.seed + ses.events.length, events: ses.events });
   const from = ses.events.length;
   const more = from > 0 && E.done();
   ses.done = more; save(ses);
+  let plots: typeof import("./plot.ts") | undefined;
   let shown = more ? 0 : E.progress();
 
   const finish = () => { ses.done = true; save(ses); location.replace("#/hasil"); };
@@ -48,7 +50,8 @@ export async function show(root: HTMLElement, arg: string) {
     const c = over ? null : E.next();
     if (!c) return finish();
     const item = await loadQuestion(c.q.id).catch(() => undefined);
-    if (!item) { if (alive) { cleanup(); cleanup = () => {}; render(noLoad(turn), page("probe")); } return; } // the answers so far are saved
+    if (item?.v.some((x) => x.g)) plots ??= await import("./plot.ts").catch(() => undefined);
+    if (!item || (!plots && item.v.some((x) => x.g))) { if (alive) { cleanup(); cleanup = () => {}; render(noLoad(turn), page("probe")); } return; } // the answers so far are saved
     const r = rng(ses.seed + ses.events.length * 7919), v = Math.floor(r() * item.v.length);
     if (!alive) return;
     shown = Math.max(shown, more ? (ses.events.length - from) / 8 : E.progress());
@@ -75,25 +78,29 @@ export async function show(root: HTMLElement, arg: string) {
       <md-linear-progress aria-label=${L("Kemajuan", "Progress")} value=${shown}></md-linear-progress></div>`;
     const body = (inner: unknown) => html`${top}<section class="q">
       <div class="prompt" id="prompt">${text(q.p)}</div>
-      ${q.f ? html`<div class="figure">${svg(q.f)}</div>` : nothing}${inner}</section>`;
+      ${q.f ? html`<div class="figure">${svg(q.f)}</div>` : nothing}${q.g ? html`<div class="figure plot"></div>` : nothing}${inner}</section>`;
     cleanup(); cleanup = () => {}; // only now: the old keyboard stays until the new one is ready
     const view = page("probe");
-    if (isChoice(q)) choice(q, view, body, done, r);
+    let plot: { destroy(): void } | undefined;
+    const draw = () => { if (q.g) plot = plots!.mountPlot(view.querySelector<HTMLElement>(".plot")!, q.g); }; // before the answer field gets the focus: it scrolls into view above the keyboard
+    if (isChoice(q)) choice(q, view, body, done, r, () => plot?.destroy()), draw();
     else {
       render(html`${body(html`<div class="answer"></div>
         <div class="acts-row"><md-text-button @click=${() => done("skip", {})}>${L("Belum tahu", "I don't know")}</md-text-button></div>`)}`, view);
+      draw();
       const submit = () => {
         const typed = input!.values(), res = check(q as InputVariant, typed);
         if (res.kind === "nudge") return input!.nudge(res.field, res.code);
         done(res.kind, { typed, tag: res.kind === "wrong" ? res.tag : "" });
       };
       input = mountMathInput(view.querySelector<HTMLElement>(".answer")!, q as InputVariant, { onSubmit: submit });
-      cleanup = () => input!.destroy();
+      cleanup = () => { input!.destroy(); plot?.destroy(); };
       input.focus();
+      if (plot) requestAnimationFrame(() => view.querySelector(".answer")!.firstElementChild?.scrollIntoView({ block: "nearest" }));
     }
   };
 
-  const choice = (q: ChoiceVariant, view: HTMLElement, body: (x: unknown) => unknown, done: (o: "right" | "wrong" | "skip", x: { choice?: number; tag?: string }) => void, r: () => number) => {
+  const choice = (q: ChoiceVariant, view: HTMLElement, body: (x: unknown) => unknown, done: (o: "right" | "wrong" | "skip", x: { choice?: number; tag?: string }) => void, r: () => number, end: () => void) => {
     const order = q.o.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     let sel = -1;
@@ -113,7 +120,7 @@ export async function show(root: HTMLElement, arg: string) {
         <md-filled-button ?disabled=${sel < 0} @click=${send}>${L("Jawab", "Answer")}</md-filled-button></div>`)}`, view);
     draw();
     addEventListener("keydown", key);
-    cleanup = () => removeEventListener("keydown", key);
+    cleanup = () => { removeEventListener("keydown", key); end(); };
   };
   turn();
   return () => { alive = false; cleanup(); };

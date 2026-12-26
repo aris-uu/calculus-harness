@@ -1,0 +1,1 @@
+{"idea":"Tinggi segitiga bisa ditulis dengan $\\sin$ dari sudut di alasnya. Tinggi yang sama ditulis dari dua sudut berbeda memberi aturan sinus.","ex":"d_sinl.2","rule":"\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C},\\qquad L=\\frac12ab\\sin C","trap":"Untuk luas, sudut yang dipakai harus diapit kedua sisi yang diketahui."}

@@ -1,0 +1,1 @@
+{"idea":"Aturannya tetap sama: keluarkan pangkat yang paling kecil. Sisa setiap suku didapat dengan mengurangkan pangkat, jadi tidak ada lagi pangkat pecahan di dalam kurung.","ex":"b_fac_exp.1","rule":"x^{1/2}+3x^{-1/2}=x^{-1/2}(x+3)","trap":"$-\\frac12$ lebih kecil daripada $\\frac12$, jadi yang keluar $x^{-1/2}$."}

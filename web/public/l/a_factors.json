@@ -1,0 +1,1 @@
+{"idea":"Kalau dua bilangan bulat positif dikalikan, masing-masing adalah faktor dari hasilnya. Hasilnya adalah kelipatan keduanya.","ex":"a_factors.1","rule":"4\\times6=24,\\qquad24\\div4=6","trap":"Kelipatan bisa lebih besar dari bilangan asal. Faktor positifnya paling besar sama dengan bilangan itu."}

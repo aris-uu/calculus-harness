@@ -26,15 +26,15 @@ interface Evidence {
 
 function prior() {
   const s = probe();
-  const key = s?.events.length ? JSON.stringify([s.seed, s.events.map(e => [e.q, e.out, e.tag, e.ms])]) : "";
+  const key = s?.events.length ? JSON.stringify([s.seed, s.calc, s.events.map(e => [e.q, e.out, e.tag, e.ms])]) : "";
   return { key, s };
 }
 
 function initial(g: Graph, { key, s }: ReturnType<typeof prior>, log: readonly Attempt[]) {
-  const engine = key && s ? new Engine(probeNodes(g), g.combos, { seed: s.seed, events: s.events }) : null;
+  const engine = key && s ? new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events }) : null;
   const data = new Map<string, Evidence>();
   for (const n of g.nodes) {
-    const ix = !n.topic ? engine?.ix.get(n.id) : undefined;
+    const ix = engine?.ix.get(n.id);
     const belief = ix !== undefined ? engine!.p[ix] : 0.05 + 0.8 / (1 + Math.exp(1.15 * (n.lv - 2.5)));
     data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false });
   }

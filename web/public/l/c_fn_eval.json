@@ -1,0 +1,1 @@
+{"idea":"Setiap $x$ dalam rumus mewakili masukan yang sama. Tulis masukan negatif dalam kurung agar tanda ikut dipangkatkan.","ex":"c_fn_eval.1","rule":"f(x)=x^2-x\\ \\Rightarrow\\ f(-2)=(-2)^2-(-2)","trap":"Koefisien di depan $x^2$ tidak ikut dikuadratkan."}

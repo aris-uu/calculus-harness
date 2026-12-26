@@ -1,0 +1,1 @@
+{"idea":"Selisih menyatakan besar perubahan. Untuk mencari persentasenya, bandingkan selisih dengan nilai awal. Untuk mencari nilai baru, tambahkan kenaikan atau kurangi penurunan.","ex":"a_pct_change.2","rule":"p=\\frac{\\text{baru}-\\text{awal}}{\\text{awal}}\\times100\\%","trap":"Nilai awal menjadi acuan $100\\%$, termasuk saat nilainya turun."}

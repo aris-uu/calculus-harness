@@ -1,0 +1,1 @@
+{"idea":"Kalau suku pertama dan terakhir berupa kuadrat, curigai kuadrat sempurna. Pastikan suku tengahnya tepat dua kali hasil kali kedua akarnya.","ex":"b_fac_ps.1","rule":"a^2\\pm2ab+b^2=(a\\pm b)^2","trap":"$x^2+10x+16$ berawal dan berakhir dengan kuadrat, tetapi $2\\cdot4\\ne10$. Itu bukan kuadrat sempurna."}

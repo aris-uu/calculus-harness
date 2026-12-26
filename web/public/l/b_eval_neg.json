@@ -1,0 +1,1 @@
+{"idea":"Masukkan bilangan negatif bersama kurungnya. Dengan begitu pangkat mengenai seluruh bilangan itu, dan tanda minus di luar tetap terlihat sebagai operasi tersendiri.","ex":"b_eval_neg.1","rule":"x=-3:\\quad x^2=(-3)^2=9,\\qquad -x^2=-(-3)^2=-9","trap":"Tanpa kurung, $-3^2$ bernilai $-9$ karena pangkat hanya mengenai $3$."}

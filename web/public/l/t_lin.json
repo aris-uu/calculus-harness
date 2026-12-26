@@ -1,0 +1,1 @@
+{"idea":"Turunkan suku demi suku. Pengali konstanta dibiarkan di depan, dan konstanta yang berdiri sendiri hilang.","ex":"t_lin.1","rule":"\\frac{d}{dx}\\big(k\\,f(x) + g(x)\\big) = k\\,f'(x) + g'(x)","trap":"Turunan $5x$ adalah $5$, bukan $5x$ dan bukan $0$. Turunan $5$ adalah $0$."}

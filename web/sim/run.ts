@@ -17,7 +17,7 @@ function student(r: () => number, E: Engine, r2: () => number) { // r2: apart fr
   const z2 = () => Math.sqrt(-2 * Math.log(1 - r2())) * Math.cos(2 * Math.PI * r2()), own = 35e3 * Math.exp(0.4 * z2());
   const z = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
   const th = +mean + 0.8 * z();
-  const by: Record<string, number> = {}; for (const s of "ABCDEF") by[s] = 0.45 * z(); // uneven between strands
+  const by: Record<string, number> = {}; for (const s of new Set(strandOf.values())) by[s] = 0.45 * z(); // uneven between strands
   const know = new Map<string, boolean>();
   for (const x of E.nodes) {
     let miss = 0; for (const q of x.req) if (!know.get(q)) miss++;

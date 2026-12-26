@@ -1,0 +1,1 @@
+{"idea":"Cari operasi terakhir. Tutupi masukan operasi itu dan beri nama $u$. Buka kembali untuk memeriksa apakah rumus awal terbentuk.","ex":"c_decomp.1","rule":"y=\\sqrt{x^2+1}\\Rightarrow u=x^2+1,\\quad y=\\sqrt u","trap":"Semua suku di bawah satu tanda akar atau di dalam satu kurung ikut menjadi masukan."}

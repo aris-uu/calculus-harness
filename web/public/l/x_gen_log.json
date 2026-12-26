@@ -1,0 +1,1 @@
+{"idea":"Ubah dulu ke $\\ln$. Setelah itu $\\ln a$ hanya konstanta pembagi.","ex":"x_gen_log.1","rule":"\\log_a x = \\frac{\\ln x}{\\ln a} \\quad\\Rightarrow\\quad \\frac{d}{dx}\\log_a x = \\frac{1}{x\\ln a}","trap":"Menurunkan $\\ln a$ juga. $\\ln a$ adalah bilangan tetap."}

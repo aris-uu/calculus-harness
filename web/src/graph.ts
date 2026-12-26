@@ -14,7 +14,7 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/textfield/filled-text-field.js";
 import { html, nothing, render, svg as svgTpl } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import { isChoice, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
+import { before, isChoice, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
 import { key } from "./answers.ts";
 import { L, title as named } from "./i18n.ts";
 import { icon } from "./icon.ts";
@@ -109,11 +109,11 @@ export async function show(root: HTMLElement, arg: string) {
   const pick = new Map<string, number>(); // question → version shown
   const has = (id: string) => g.byId.has(id) || gate.has(id) || combo.has(id);
   const title = (id: string) => { const n = g.byId.get(id) ?? gate.get(id); return n ? named(n) : `${L("Soal gabungan", "Combined problem")} ${combo.get(id)!.i + 1}`; };
-  /** What practice has shown goes first, then the first test. A topic: whether its foundations are there. */
+  /** What practice has shown goes first, then the first test. A topic: whether what comes before it is there. */
   const skillState = (id: string): State | undefined => { const s = learner.state(id); return able(s) ? "yes" : s === "learning" ? "unsure" : est?.state(id); };
   const stateOf = (id: string): State | undefined => {
     if (!gate.has(id)) return skillState(id);
-    const st = gate.get(id)!.req.map(skillState);
+    const st = before(g, gate.get(id)!).map(skillState);
     return st.includes("no") ? "no" : st.includes("unsure") ? "unsure" : st.length && st.every((s) => s === "yes") ? "yes" : undefined;
   };
   const starts = (id: string) => !!est?.start.includes(id);
@@ -299,7 +299,7 @@ export async function show(root: HTMLElement, arg: string) {
       ${lay.w > lay.gateX ? html`<div class="band-name title-s" data-x=${lay.gateX - 12} data-y="0">${L("Topik", "Topics")}</div>` : nothing}
     </div>
     <div class="tools">
-      ${sel && !combo.has(sel) ? html`<md-filled-tonal-icon-button toggle ?selected=${only} aria-label=${L("Hanya yang terkait", "Only what is related")} title=${L("Hanya yang terkait", "Only what is related")}
+      ${sel && !combo.has(sel) ? html`<md-filled-tonal-icon-button toggle ?selected=${only} aria-label=${L("Tampilkan yang terkait saja", "Show related only")} title=${L("Tampilkan yang terkait saja", "Show related only")}
           @click=${() => { only = !only; relayout(); requestAnimationFrame(() => (only ? fit() : reveal(sel!))); }}>${icon("focus")}${icon("focus", "selected")}</md-filled-tonal-icon-button>` : nothing}
       <md-filled-tonal-icon-button aria-label=${L("Tampilkan semua", "Show everything")} title=${L("Tampilkan semua", "Show everything")} @click=${fit}>${icon("fit")}</md-filled-tonal-icon-button>
       <md-filled-tonal-icon-button aria-label=${L("Perbesar", "Zoom in")} title=${L("Perbesar", "Zoom in")} @click=${() => zoom(1.5, undefined, undefined, true)}>${icon("add")}</md-filled-tonal-icon-button>
@@ -315,9 +315,9 @@ export async function show(root: HTMLElement, arg: string) {
   const item = (id: string, move = true) => html`<md-list-item type="button" class=${id === sel ? "on" : ""} @click=${() => { if (view === "map") query = ""; select(id, move); }}>
     <div slot="headline">${title(id)}</div>
     ${starts(id) ? html`<span slot="end" class="st start" role="img" aria-label=${L("Mulai dari sini", "Start here")} title=${L("Mulai dari sini", "Start here")}>${icon("flag")}</span>` : nothing}
-    ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="st no" role="img" aria-label=${L("Ada yang kurang", "Something missing")} title=${L("Ada yang kurang", "Something missing")}>${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
+    ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="st no" role="img" aria-label=${L("Belum siap", "Not ready")} title=${L("Belum siap", "Not ready")}>${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
   </md-list-item>`;
-  const none = () => html`<p class="none muted">${icon("search")}<span>${L("Tidak ada", "Nothing")}</span></p>`;
+  const none = () => html`<p class="none muted">${icon("search")}<span>${L("Tidak ditemukan", "Nothing found")}</span></p>`;
   const lists: Record<Tab, () => unknown> = {
     skills: () => {
       const all = !!query || !!filter.size;
@@ -380,11 +380,11 @@ export async function show(root: HTMLElement, arg: string) {
       <button class="handle" aria-label=${L("Ubah tinggi", "Change the height")} @pointerdown=${grab} @click=${tall}></button>
       <header><h2 class="title-l">${title(id)}</h2><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => select(undefined)}>${icon("close")}</md-icon-button></header>
       <div class="body">
-        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Ada yang kurang", "Something missing") }[s] : STATE[s].label}
+        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
           ${starts(id) ? html`<span class="st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
         ${c ? nothing : html`<md-filled-tonal-button href=${t ? `#/topik/${id}` : `#/materi/${id}`}>${t ? L("Buka topik", "Open the topic") : L("Buka materi", "Open the skill")}</md-filled-tonal-button>`}
-        ${n ? html`${chipRow(L("Perlu bisa dulu", "Needs"), n.req)}${chipRow(L("Membuka", "Opens"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.req.includes(id)).map((x) => x.id))}` : nothing}
-        ${t ? chipRow(L("Perlu bisa dulu", "Needs"), t.req) : nothing}
+        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.req.includes(id)).map((x) => x.id))}` : nothing}
+        ${t ? chipRow(L("Pelajari dulu", "Learn first"), t.req) : nothing}
         ${c ? chipRow(L("Materi", "Skills"), c.uses) : nothing}
         ${t ? nothing : qs ? html`<div class="qs">${qs.map(question)}</div>` : html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`}
         ${n ? chipRow(L("Soal gabungan", "Combined problems"), g.combos.filter((x) => x.uses.includes(id)).map((x) => x.id)) : nothing}

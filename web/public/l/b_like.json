@@ -1,0 +1,1 @@
+{"idea":"Suku sejenis punya huruf dan pangkat yang sama persis. $5x+2x$ berarti lima $x$ ditambah dua $x$, jadi yang dihitung hanya banyaknya.","ex":"b_like.2","rule":"5x+2x=(5+2)x=7x","trap":"Bagian hurufnya tetap. $5x+2x$ bukan $7x^2$."}

@@ -1,0 +1,1 @@
+{"idea":"Huruf mewakili sebuah bilangan. Angka yang menempel di depannya menyatakan berapa kali bilangan itu diambil. Tanda kalinya tidak ditulis, tetapi tetap ada.","ex":"b_var.2","rule":"3x=3\\times x=x+x+x","trap":"Saat $x=5$, $3x$ menjadi $3\\times5=15$, bukan $35$."}

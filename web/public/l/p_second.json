@@ -1,0 +1,1 @@
+{"idea":"Di titik stasioner, kecekungan bisa membedakan lembah dan puncak. Jika turunan kedua nol, kembali ke uji turunan pertama.","ex":"p_second.1","rule":"f'(c)=0:\\quad f''(c)>0\\Rightarrow\\min,\\quad f''(c)<0\\Rightarrow\\max\\ \\text{(lokal)}","trap":"Kecekungan saja belum cukup. Cek dulu apakah garis singgungnya mendatar."}

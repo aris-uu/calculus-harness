@@ -1,0 +1,1 @@
+{"idea":"Dua titik dengan koordinat $x$ berbeda menentukan gradien. Gunakan salah satu titik sebagai titik awal untuk menulis persamaan garis.","ex":"c_line_2pt.1","rule":"y-y_1=\\frac{y_2-y_1}{x_2-x_1}(x-x_1)","trap":"Periksa kedua titik. Keduanya harus memenuhi persamaan."}

@@ -1,0 +1,1 @@
+{"idea":"Menurut hukum Hooke, gaya tarik untuk menahan pegas sebanding dengan pertambahan panjang $x$. Saat pegas diregangkan perlahan, jumlahkan gaya kali perpindahan kecil.","ex":"i_work_spring.1","rule":"F(x)=kx,\\qquad W=\\int_a^b kx\\,dx=\\frac{k}{2}(b^2-a^2)","trap":"Ukur $x$ dari panjang alami pegas. Gunakan meter dan newton agar kerja dinyatakan dalam joule."}

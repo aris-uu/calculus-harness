@@ -1,0 +1,1 @@
+{"idea":"Jika kedua koordinat bergantung pada waktu, gabungkan laju mendatar dan tegak untuk mencari kelajuan. Integralkan kelajuan selama gerak berlangsung.","ex":"i_arc_param.1","rule":"L=\\int_a^b\\sqrt{[x'(t)]^2+[y'(t)]^2}\\,dt","trap":"Bagian lintasan yang dilewati dua kali ikut terhitung dua kali."}

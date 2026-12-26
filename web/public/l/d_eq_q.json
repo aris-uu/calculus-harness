@@ -1,0 +1,1 @@
+{"idea":"Pindahkan semua ke satu ruas dan faktorkan. Nolkan tiap faktor, lalu kumpulkan sudutnya. Sudut yang muncul dari dua faktor dihitung sekali.","ex":"d_eq_q.2","rule":"2\\sin^2x=\\sin x\\iff\\sin x\\,(2\\sin x-1)=0","trap":"Membagi kedua ruas dengan $\\sin x$ membuang penyelesaian dari $\\sin x=0$."}

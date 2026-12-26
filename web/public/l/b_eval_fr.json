@@ -1,0 +1,1 @@
+{"idea":"Pecahan dimasukkan dengan kurung juga. Kuadratkan pecahannya dulu, kalikan dengan koefisien, baru samakan penyebut untuk menjumlahkan.","ex":"b_eval_fr.1","rule":"x=\\tfrac13:\\quad 2x^2+x=\\frac29+\\frac39=\\frac59","trap":"Pada $2x^2$, hanya $x$ yang dikuadratkan. Angka $2$ tidak ikut."}

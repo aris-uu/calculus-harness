@@ -1,0 +1,1 @@
+{"idea":"Tanda minus di luar fungsi membalik tinggi. Tanda minus pada masukan menukar sisi kiri dan kanan.","ex":"c_refl.1","rule":"-f(x): (x,-y),\\qquad f(-x):(-x,y)","trap":"Pencerminan terhadap suatu sumbu mempertahankan koordinat sepanjang sumbu itu."}

@@ -1,0 +1,1 @@
+{"idea":"Dalam radian, besar sudut langsung menyatakan panjang busur dalam satuan jari-jari. Juring mengambil bagian yang sama dari luas lingkaran.","ex":"d_arc.1","rule":"s=r\\theta,\\qquad L=\\frac12r^2\\theta","trap":"Kedua rumus hanya berlaku kalau $\\theta$ dalam radian."}

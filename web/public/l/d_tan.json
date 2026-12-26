@@ -1,0 +1,1 @@
+{"idea":"Empat fungsi lainnya dibangun dari $\\sin$ dan $\\cos$. Kalau ragu, tulis kembali semuanya dengan kedua fungsi itu.","ex":"d_tan.2","rule":"\\tan x=\\frac{\\sin x}{\\cos x},\\quad\\cot x=\\frac{\\cos x}{\\sin x},\\quad\\sec x=\\frac1{\\cos x},\\quad\\csc x=\\frac1{\\sin x}","trap":"Huruf awalnya bersilang: $\\sec$ berpasangan dengan $\\cos$, dan $\\csc$ dengan $\\sin$."}

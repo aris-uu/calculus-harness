@@ -1,0 +1,1 @@
+{"idea":"Tulis persamaannya sebagai $y' + P(x)y = Q(x)$, dengan koefisien $y'$ sama dengan $1$. Kalikan dengan $\\mu = e^{\\int P\\,dx}$, supaya ruas kiri menjadi turunan dari satu hasil kali.","ex":"x_ode1_mu.1","rule":"\\mu = e^{\\int P(x)\\,dx} \\quad\\Rightarrow\\quad \\mu y' + \\mu Py = (\\mu y)'","trap":"Membaca $P$ sebelum membagi dengan koefisien $y'$."}

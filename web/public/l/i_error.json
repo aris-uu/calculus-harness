@@ -1,0 +1,1 @@
+{"idea":"Misalkan $f^{(j)}$ kontinu dan $|f^{(j)}|\\le M_j$ di seluruh selang. Dengan $h=(b-a)/n$, batas galat menyatakan seberapa jauh taksiran bisa meleset.","ex":"i_error.1","rule":"|I-T_n|\\le\\frac{M_2(b-a)h^2}{12},\\quad |I-S_n|\\le\\frac{M_4(b-a)h^4}{180}","trap":"Batas atas galat bisa lebih besar daripada galat sebenarnya."}

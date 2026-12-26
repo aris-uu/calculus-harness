@@ -1,0 +1,1 @@
+{"idea":"Ganti dua ruas garis berurutan dengan satu busur parabola melalui tiga titik. Bagi selang menjadi sejumlah genap subselang yang sama panjang.","ex":"i_simpson.1","rule":"S_n=\\frac h3(y_0+4y_1+2y_2+\\cdots+4y_{n-1}+y_n)","trap":"Bobot $4$ untuk indeks ganjil, bukan untuk nilai fungsi yang ganjil. Kedua ujung berbobot $1$."}

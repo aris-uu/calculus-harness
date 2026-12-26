@@ -1,0 +1,1 @@
+{"idea":"Lebar bagian boleh berbeda. Jika lebar terbesar mendekati nol dan semua pilihan titik sampel memberi limit yang sama, limit itu adalah integral tentu.","ex":"i_def.1","rule":"\\int_a^b f(x)\\,dx=\\lim_{\\|P\\|\\to0}\\sum_i f(\\bar x_i)\\,\\Delta x_i","trap":"Menambah banyaknya bagian saja belum cukup jika satu bagian tetap lebar."}

@@ -1,0 +1,1 @@
+{"idea":"Satu utuh bisa ditulis sebagai pecahan dengan pembilang dan penyebut yang sama. Untuk beberapa satuan utuh, hitung semua potongannya.","ex":"a_fr_int.1","rule":"3=3\\times\\frac55=\\frac{15}{5}","trap":"Mengganti penyebut $1$ dengan $5$ tanpa mengubah pembilang membuat nilainya tinggal seperlima."}

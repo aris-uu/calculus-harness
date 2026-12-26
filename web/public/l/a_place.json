@@ -1,0 +1,1 @@
+{"idea":"Nilai sebuah angka bergantung pada posisinya. Dari kanan, tempatnya berturut-turut satuan, puluhan, ratusan, lalu ribuan.","ex":"a_place.1","rule":"3\\,452=3\\,000+400+50+2","trap":"Angka $4$ pada $3\\,452$ bernilai $400$ karena ada dua angka di kanannya."}

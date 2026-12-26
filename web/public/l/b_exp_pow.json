@@ -1,0 +1,1 @@
+{"idea":"$(x^3)^2$ berarti $x^3$ ditulis dua kali sebagai faktor. Setiap kali membawa tiga faktor $x$, jadi semuanya enam.","ex":"b_exp_pow.1","rule":"(x^a)^b=x^{ab}","trap":"Bedakan dengan $x^3\\cdot x^2$, yang berisi $3+2$ faktor."}

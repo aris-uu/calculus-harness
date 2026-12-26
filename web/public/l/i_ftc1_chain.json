@@ -1,0 +1,1 @@
+{"idea":"Dua hal menentukan laju akumulasi, yaitu tinggi di ujung dan kecepatan ujung itu bergerak. Untuk integran kontinu, kalikan keduanya di tiap ujung.","ex":"i_ftc1_chain.1","rule":"\\frac{d}{dx}\\int_{u(x)}^{v(x)}f(t)\\,dt=f(v(x))v'(x)-f(u(x))u'(x)","trap":"$v'(x)$ mengalikan $f(v(x))$. Masukan untuk $f$ tetap $v(x)$."}

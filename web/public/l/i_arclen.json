@@ -1,0 +1,1 @@
+{"idea":"Hampiri busur dengan ruas-ruas pendek. Teorema Pythagoras memberi $ds^2=dx^2+dy^2$. Untuk grafik dengan turunan kontinu, jumlah panjang ruas menuju panjang busur.","ex":"i_arclen.1","rule":"L=\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx","trap":"Yang dikuadratkan adalah kemiringan. Akar mencakup seluruh jumlah."}

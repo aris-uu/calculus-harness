@@ -1,0 +1,1 @@
+{"idea":"Turunkan faktor pertama sambil membiarkan faktor kedua, lalu sebaliknya, dan jumlahkan. Kalau dua sisi persegi panjang bertambah panjang, luasnya bertambah di kedua arah.","ex":"t_prod.1","rule":"(f g)' = f'\\,g + f\\,g'","trap":"$(fg)'$ bukan $f'g'$. Coba $x \\cdot x$: turunannya $2x$, padahal $1 \\cdot 1 = 1$."}

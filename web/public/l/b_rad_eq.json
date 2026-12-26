@@ -1,0 +1,1 @@
+{"idea":"Sendirikan akarnya, lalu kuadratkan kedua ruas. Karena $3^2$ dan $(-3)^2$ sama, pengkuadratan bisa menambah jawaban palsu. Jadi periksa setiap jawaban di persamaan awal.","ex":"b_rad_eq.2","rule":"\\sqrt A=B\\ \\Rightarrow\\ A=B^2,\\ \\text{lalu periksa }B\\ge0","trap":"Yang dikuadratkan adalah seluruh ruas, bukan suku demi suku."}

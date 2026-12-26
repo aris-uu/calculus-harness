@@ -1,0 +1,1 @@
+{"idea":"Tulis parabola sebagai kuadrat ditambah konstanta. Saat kuadrat nol, nilai fungsi paling kecil jika pengalinya positif dan paling besar jika negatif.","ex":"c_parab.1","rule":"y=a(x-h)^2+k\\Rightarrow P=(h,k),\\ a\\ne0","trap":"Jika ditanya nilai maksimum, berikan tinggi puncak."}

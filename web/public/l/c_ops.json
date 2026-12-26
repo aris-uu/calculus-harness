@@ -1,0 +1,1 @@
+{"idea":"Untuk menggabungkan dua fungsi, gunakan masukan yang sama pada keduanya. Lakukan operasi pada kedua keluarannya.","ex":"c_ops.1","rule":"(fg)(x)=f(x)g(x),\\quad(f-g)(x)=f(x)-g(x)","trap":"Pada pembagian, periksa juga bahwa nilai fungsi pembagi tak nol."}

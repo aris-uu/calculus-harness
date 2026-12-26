@@ -1,0 +1,1 @@
+{"idea":"Selama $x$ masih di dalam kurung, sukunya belum bisa digabung dengan suku di ruas lain. Buka kurungnya dulu, lalu kumpulkan suku sejenis.","ex":"b_eq_paren.1","rule":"3(x-2)=x+4\\ \\Rightarrow\\ 3x-6=x+4\\ \\Rightarrow\\ x=5","trap":"Pengali di depan kurung mengenai kedua suku: $3(x-2)=3x-6$."}

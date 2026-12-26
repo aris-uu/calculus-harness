@@ -1,0 +1,1 @@
+{"idea":"Untuk membantah, cukup satu $x$ yang membuat kedua ruas berbeda. Untuk membuktikan, ubah satu ruas sampai menjadi ruas lainnya.","ex":"d_verify.1","rule":"x=90^\\circ:\\quad\\sin2x=0\\ne2=2\\sin x","trap":"Cocok di satu sudut belum membuktikan identitas. $\\sin x+\\cos x=1$ benar di $x=0$, tetapi tidak di $x=45^\\circ$."}

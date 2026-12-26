@@ -1,0 +1,1 @@
+{"idea":"Caranya sama dengan pembagian bersusun biasa. Bagi suku tertinggi, kalikan kembali dengan pembagi, kurangkan, lalu ulangi dengan sisanya.","ex":"b_pdiv.1","rule":"p(x)=(x-a)\\,q(x)+\\text{sisa}","trap":"Saat mengurangkan, semua tanda suku yang dikurangkan berbalik."}

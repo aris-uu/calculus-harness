@@ -1,0 +1,1 @@
+{"idea":"$\\arcsin x$ menjawab pertanyaan: sudut mana yang sinusnya $x$? Masukannya nilai, keluarannya sudut.","ex":"d_inv.1","rule":"\\arcsin\\frac12=\\frac\\pi6\\quad\\text{karena}\\quad\\sin\\frac\\pi6=\\frac12","trap":"$\\sin^{-1}x$ berarti $\\arcsin x$, bukan $\\frac1{\\sin x}$."}

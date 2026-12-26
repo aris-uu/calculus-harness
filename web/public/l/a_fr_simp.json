@@ -1,0 +1,1 @@
+{"idea":"Gabungkan potongan dalam kelompok sama besar. Bagi pembilang dan penyebut dengan FPB agar tak ada faktor bersama selain satu.","ex":"a_fr_simp.1","rule":"\\frac{12}{18}=\\frac{12\\div6}{18\\div6}=\\frac23","trap":"Membagi satu sisi saja mengubah perbandingan."}

@@ -1,0 +1,1 @@
+{"idea":"Cari nilai $\\sin$ dan $\\cos$ dulu, baru bagi atau balik. Kalau penyebutnya nol, nilainya tidak terdefinisi.","ex":"d_tan_val.1","rule":"\\sec\\frac\\pi6=\\frac{1}{\\cos\\frac\\pi6}=\\frac2{\\sqrt3}=\\frac{2\\sqrt3}3","trap":"$\\tan\\frac\\pi2$ tidak terdefinisi, sedangkan $\\tan0=0$. Lihat mana yang nol: penyebut atau pembilang."}

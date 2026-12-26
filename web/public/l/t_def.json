@@ -1,0 +1,1 @@
+{"idea":"Hitung $f(x + h)$, kurangi $f(x)$, bagi dengan $h$, baru ambil limitnya. Faktor $h$ di penyebut harus dicoret dulu, karena selama ia masih ada, $h = 0$ memberi $\\frac{0}{0}$.","ex":"t_def.1","rule":"f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}","trap":"$f(x + h)$ berarti setiap $x$ diganti $x + h$. Itu bukan $f(x) + h$."}

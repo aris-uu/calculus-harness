@@ -1,0 +1,1 @@
+{"idea":"Cari dua kuadrat sempurna berurutan yang mengapit bilangan di dalam akar. Akar kuadratnya terletak di antara kedua bilangan yang dikuadratkan.","ex":"a_sqrt_est.1","rule":"16<20<25\\implies4<\\sqrt{20}<5","trap":"Bandingkan kuadrat kedua batas dengan bilangan di dalam akar, bukan dengan akarnya."}

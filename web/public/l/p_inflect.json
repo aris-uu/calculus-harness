@@ -1,0 +1,1 @@
+{"idea":"Di titik belok, grafik kontinu dan kecekungannya berubah. Periksa kedua sisi setiap calon, termasuk saat turunan kedua tidak ada.","ex":"p_inflect.1","rule":"f''\\colon\\ -\\to+\\quad\\text{atau}\\quad +\\to-","trap":"$y=x^4$ punya $y''(0)=0$, tetapi tetap cekung ke atas di kedua sisi."}

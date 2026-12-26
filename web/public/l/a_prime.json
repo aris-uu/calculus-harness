@@ -1,0 +1,1 @@
+{"idea":"Bilangan prima punya tepat dua faktor positif, yaitu satu dan dirinya sendiri. Untuk menyingkirkan satu pilihan, cukup temukan satu faktor lain.","ex":"a_prime.1","rule":"13=1\\times13,\\qquad15=3\\times5","trap":"Bilangan $1$ hanya punya satu faktor positif."}

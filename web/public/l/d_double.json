@@ -1,0 +1,1 @@
+{"idea":"Tulis $2x$ sebagai $x+x$, lalu pakai rumus jumlah. $\\cos2x$ punya tiga bentuk. Pilih yang memakai fungsi yang sudah diketahui.","ex":"d_double.1","rule":"\\begin{aligned}\\sin2x&=2\\sin x\\cos x\\\\\\cos2x&=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x\\end{aligned}","trap":"$\\sin2x$ bukan $2\\sin x$. Di $x=90^\\circ$, nilainya $0$ dan $2$."}

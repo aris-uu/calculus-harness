@@ -1,0 +1,1 @@
+{"idea":"Masukan bisa berupa satu ekspresi utuh. Tulis aturan dengan huruf lain, misalnya $u$, lalu ganti setiap $u$ dengan ekspresi itu.","ex":"c_fn_expr.1","rule":"f(u)=u^2+1\\Rightarrow f(2x)=(2x)^2+1","trap":"Pada $f(2x)$, yang dikali dua adalah masukan. Pada $2f(x)$, yang dikali dua adalah keluaran."}

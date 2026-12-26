@@ -1,0 +1,1 @@
+{"idea":"Pusat massa adalah titik tumpu yang membuat sistem seimbang. Kalikan setiap massa dengan koordinat bertanda untuk memperoleh momennya terhadap titik asal.","ex":"i_mass1.1","rule":"M=\\sum_i m_i x_i,\\qquad \\bar x=\\frac{M}{\\sum_i m_i}","trap":"Massa selalu positif, tetapi posisi di sisi kiri titik asal menyumbang momen negatif."}

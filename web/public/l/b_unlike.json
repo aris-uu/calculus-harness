@@ -1,0 +1,1 @@
+{"idea":"Suku dengan huruf atau pangkat berbeda menghitung benda yang berbeda. Saat $x=10$, $x^2$ bernilai $100$ dan $x$ bernilai $10$, jadi keduanya tidak bisa dihitung sebagai satu jenis.","ex":"b_unlike.1","rule":"3x+2\\quad\\text{dan}\\quad x^2+5x\\quad\\text{sudah sederhana}","trap":"Jawaban akhir boleh memuat tanda tambah atau kurang."}

@@ -1,0 +1,1 @@
+{"idea":"Tempat pertama di kanan koma menyatakan persepuluhan, lalu perseratusan dan perseribuan. Sejajarkan koma dan bandingkan dari kiri. Nol di ujung kanan bagian desimal tidak mengubah nilai.","ex":"a_dec_place.1","rule":"0{,}7=0{,}700>0{,}689","trap":"Lebih banyak angka di belakang koma belum tentu berarti nilainya lebih besar."}

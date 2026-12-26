@@ -1,0 +1,1 @@
+{"idea":"Kurung menentukan apakah tanda negatif ikut dipangkatkan. Kalau ikut, tiap pasangan faktor negatif menghasilkan tanda positif. Pangkat ganjil menyisakan satu faktor negatif.","ex":"a_pow_neg.2","rule":"-3^2=-(3^2)=-9,\\qquad(-3)^2=9","trap":"Saat memasukkan bilangan negatif ke $x^2$, gunakan kurung untuk seluruh nilai $x$."}

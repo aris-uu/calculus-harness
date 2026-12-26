@@ -1,0 +1,1 @@
+{"idea":"Cari dua kelipatan seratus yang mengapit bilangan itu. Pilih yang jaraknya lebih pendek. Untuk bilangan positif tepat di tengah, bulatkan ke atas.","ex":"a_round.1","rule":"1\\,249\\approx1\\,200,\\quad1\\,250\\approx1\\,300","trap":"Untuk membulatkan ke ratusan, periksa dua angka terakhir bersama-sama."}

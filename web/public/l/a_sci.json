@@ -1,0 +1,1 @@
+{"idea":"Dalam notasi ilmiah, satu angka bukan nol berada di depan koma pada faktor pertama. Setiap faktor $10$ menggeser koma satu tempat ke kanan. Setiap pembagian dengan $10$ menggesernya ke kiri.","ex":"a_sci.1","rule":"3{,}2\\times10^3=3\\,200,\\quad 3{,}2\\times10^{-2}=0{,}032","trap":"Hitung perpindahan koma, termasuk saat melewati angka pertama yang bukan nol."}

@@ -1,0 +1,1 @@
+{"idea":"Pangkat hanya mengenai apa yang langsung ditempelinya. Pada $3x^2$ itu hanya $x$. Dengan kurung, angka $3$ ikut dikuadratkan.","ex":"b_coef_pow.1","rule":"3x^2=3\\cdot x\\cdot x,\\qquad (3x)^2=3x\\cdot3x=9x^2","trap":"Kuadratkan $x$ dulu, baru kalikan dengan koefisiennya."}

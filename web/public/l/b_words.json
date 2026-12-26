@@ -1,0 +1,1 @@
+{"idea":"Beri nama $x$ pada bilangan yang belum diketahui, lalu susun kalimatnya sedikit demi sedikit. Setelah itu uji dengan satu bilangan yang mudah, misalnya $x=10$.","ex":"b_words.1","rule":"\\text{“}5\\text{ kurangnya dari }2x\\text{”}\\ \\longrightarrow\\ 2x-5","trap":"Urutan kata bisa terbalik dari urutan hitung. “$5$ kurangnya dari $A$” berarti $A-5$."}

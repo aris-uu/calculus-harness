@@ -1,0 +1,1 @@
+{"idea":"Kadang semua suku $x$ habis saat disederhanakan, dan yang tersisa hanya pernyataan tentang bilangan. Kalau salah, tidak ada $x$ yang memenuhi. Kalau benar, semua $x$ memenuhi.","ex":"b_eq_types.1","rule":"6=9:\\ \\text{tidak ada penyelesaian},\\qquad 6=6:\\ \\text{semua }x","trap":"$0=0$ tidak berarti $x=0$. Coba $x=1$, persamaannya juga benar."}

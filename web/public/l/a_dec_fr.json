@@ -1,0 +1,1 @@
+{"idea":"Nilai tempat terakhir menentukan penyebut saat desimal diubah menjadi pecahan. Untuk arah sebaliknya, bagi pembilang dengan penyebut atau ubah penyebut menjadi pangkat sepuluh kalau bisa.","ex":"a_dec_fr.1","rule":"0{,}35=\\frac{35}{100}=\\frac7{20}","trap":"Pada $0{,}05$, angka $5$ menempati perseratusan. Nol setelah koma ikut menentukan nilainya."}

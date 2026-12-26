@@ -1,0 +1,1 @@
+{"idea":"Sepertiga dari seperempat berarti membagi satu perempat menjadi tiga bagian sama besar. Setiap bagian baru berukuran seperdua belas. Kalikan pembilang untuk menghitung banyaknya bagian baru.","ex":"a_fr_mul.1","rule":"\\frac ab\\times\\frac cd=\\frac{ac}{bd}\\quad(b,d\\ne0)","trap":"Membalik pecahan kedua akan mengubah perkalian ini menjadi pembagian."}

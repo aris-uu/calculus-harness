@@ -1,0 +1,1 @@
+{"idea":"Bagi cairan menjadi lapisan mendatar. Pada ketinggian $y$, kalikan berat lapisan dengan jarak angkat ke saluran keluar setinggi $H$. Abaikan gesekan.","ex":"i_work_pump.1","rule":"W=\\int_a^b \\gamma A(y)(H-y)\\,dy,\\qquad \\gamma=\\rho g","trap":"$\\gamma$ adalah berat per satuan volume. Jika satuannya $\\mathrm{N/m^3}$, jangan kalikan dengan $g$ lagi."}

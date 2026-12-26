@@ -1,0 +1,1 @@
+{"idea":"Untuk mencari sebagian dari suatu jumlah, cari dulu nilai satu bagian. Kalikan dengan banyaknya bagian yang diminta.","ex":"a_fr_of.1","rule":"\\frac ab\\times N=a\\times(N\\div b)","trap":"Membagi dengan penyebut baru memberi nilai satu bagian."}

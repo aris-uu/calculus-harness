@@ -127,10 +127,10 @@ if __name__ == "__main__":
         errs, order, anc, dropped = check()
         core = set()
         for g in dsl.GATES:
-            if g["course"] != "MA1101": continue   # the probe is about getting ready for the first course
-            for r in g["req"]:
+            if g["course"] != "MA1101": continue   # the probe covers the first course and everything under it
+            for r in g["req"] + g["skills"] + [i for i in order if N[i].get("topic") == g["id"]]:
                 if r in anc: core |= {r} | anc[r]
-        for i in order: N[i]["core"] = i in core and "topic" not in N[i]
+        for i in order: N[i]["core"] = i in core
         for e in errs: print("ERROR", e)
         if errs: sys.exit(1)
         nodes = [N[i] for i in order]

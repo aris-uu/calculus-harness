@@ -1,0 +1,1 @@
+{"idea":"Pada batang tipis, massa tiap potongan sama dengan massa jenis linear kali panjang kecilnya. Ganti jumlah massa dan momen dengan integral.","ex":"i_rod.1","rule":"m=\\int_a^b\\rho(x)\\,dx,\\quad M=\\int_a^b x\\rho(x)\\,dx,\\quad\\bar x=M/m","trap":"$\\rho(x)$ bersatuan massa per panjang. Untuk momen, kalikan lagi dengan posisi $x$."}

@@ -1,0 +1,1 @@
+{"idea":"Harga setelah diskon hanya sebagian dari harga awal. Cari bagian yang masih dibayar, lalu bagi harga akhir dengan bagian itu agar kembali ke satu utuh.","ex":"a_pct_rev.1","rule":"\\text{awal}=\\frac{\\text{akhir}}{1-p/100}\\quad(0\\le p<100)","trap":"Menambah persentase yang sama ke harga diskon memakai acuan yang lebih kecil."}

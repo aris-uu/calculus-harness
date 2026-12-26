@@ -1,0 +1,1 @@
+{"idea":"Cari bentuk berpangkat beserta turunan bagian dalamnya sebagai faktor. Jika hanya berbeda faktor konstan, sesuaikan koefisiennya.","ex":"p_anti_gen.1","rule":"\\int u^n u'\\,dx=\\frac{u^{n+1}}{n+1}+C,\\quad n\\ne-1","trap":"Jika $u=x^2+1$, faktor $x$ dalam $u'=2x$ tidak boleh diabaikan."}

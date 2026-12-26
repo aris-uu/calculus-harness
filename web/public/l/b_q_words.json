@@ -1,0 +1,1 @@
+{"idea":"Beri nama yang ditanya, lalu susun persamaannya dari kalimat soal. Persamaan kuadrat bisa memberi dua akar. Pilih yang masuk akal untuk situasinya.","ex":"b_q_words.1","rule":"x(x+2)=24\\ \\Rightarrow\\ (x-4)(x+6)=0\\ \\Rightarrow\\ x=4","trap":"Panjang tidak bisa negatif, jadi akar negatifnya dibuang."}

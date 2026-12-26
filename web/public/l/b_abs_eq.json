@@ -1,0 +1,1 @@
+{"idea":"Dua bilangan punya jarak yang sama dari nol: $5$ dan $-5$. Jadi isi nilai mutlaknya bisa bernilai $b$ atau $-b$, dan keduanya menjadi persamaan sendiri.","ex":"b_abs_eq.1","rule":"|A|=b\\ \\Rightarrow\\ A=b\\ \\text{ atau }\\ A=-b\\qquad(b\\ge0)","trap":"Kalau ruas kanannya negatif, tidak ada penyelesaian."}

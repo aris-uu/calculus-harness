@@ -5,7 +5,7 @@ import { lang } from "./i18n.ts";
 import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
-/** topic: the course topic it is taught in; without one it is a foundation skill (arithmetic to precalculus), which the probe covers if `core`. */
+/** topic: the course topic it is taught in; without one it is a foundation skill (arithmetic to precalculus). core: the probe covers it. */
 export interface Skill extends NodeMeta { strand: string; title: string; en: string; conf: string[]; topic?: string; les?: 1 }
 /** A course topic. req: foundation skills it needs. skills: what is learnt in it, in order. */
 export interface Gate { id: string; title: string; en: string; req: string[]; week: number; course: string; skills: string[] }
@@ -85,8 +85,10 @@ export function loadGraph(): Promise<Graph> {
   if (!graph) { graph = json("graph.json").then(prepare); graph.catch(() => { graph = undefined; }); }
   return graph;
 }
-/** What the probe may use: it only knows typed and choice questions. */
-export const probeNodes = (g: Graph): Skill[] => g.nodes.map((n) => ({ ...n, qs: n.qs.filter((q) => q.kind === "input" || q.kind === "mc") }));
+/** What has to be there before a topic: its foundations, and what its own skills build on from other topics. */
+export const before = (g: Graph, t: Gate): string[] => [...new Set([...t.req, ...t.skills.flatMap((k) => { const n = g.byId.get(k); return n?.topic ? n.req : []; })])].filter((k) => g.byId.get(k)?.topic !== t.id);
+/** What the probe may use: it only knows typed and choice questions. Runs from before it covered calculus (no `calc`) keep to the foundations. */
+export const probeNodes = (g: Graph, run: { calc?: 1 }): Skill[] => g.nodes.map((n) => ({ ...n, core: n.core && (!!run.calc || !n.topic), qs: n.qs.filter((q) => q.kind === "input" || q.kind === "mc") }));
 
 /** Puts the step texts shared by all versions back into each version. */
 export function full(qs: (Question & { st?: Partial<Step>[] })[]): Question[] {

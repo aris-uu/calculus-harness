@@ -1,0 +1,1 @@
+{"idea":"Mulai dari titik yang diketahui. Untuk mencapai $x$, langkah mendatarnya $x-a$, sehingga perubahan tinggi sebesar $m(x-a)$.","ex":"c_line_pt.1","rule":"y-b=m(x-a)","trap":"Uji dengan $x=a$. Hasilnya harus $b$."}

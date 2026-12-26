@@ -1,0 +1,1 @@
+{"idea":"Maksimum lokal berarti nilainya paling tinggi dibandingkan titik di dekatnya. Pada puncak yang tajam atau melengkung, grafik beralih dari naik ke turun.","ex":"c_read_ext.1","rule":"f(a)\\ge f(x)\\quad\\text{untuk }x\\text{ di sekitar }a","trap":"Bedakan lokasi $a$ dan tinggi $f(a)$."}

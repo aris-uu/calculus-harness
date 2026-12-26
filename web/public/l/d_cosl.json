@@ -1,0 +1,1 @@
+{"idea":"Aturan cosinus adalah Pythagoras dengan koreksi untuk sudut yang bukan siku-siku. Sudut lancip memendekkan sisi ketiga, sudut tumpul memanjangkannya.","ex":"d_cosl.1","rule":"c^2=a^2+b^2-2ab\\cos C","trap":"Untuk sudut tumpul, $\\cos C$ negatif, jadi $-2ab\\cos C$ menjadi positif."}

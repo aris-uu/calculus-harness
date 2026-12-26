@@ -1,0 +1,1 @@
+{"idea":"Tandai dulu kedua faktornya. $\\sin x$ dan $\\cos x$ masing-masing satu fungsi utuh, seperti $x^2$. Setelah itu aturan hasil kali atau hasil bagi dipakai seperti biasa.","ex":"t_trigmix.1","rule":"(x^n \\sin x)' = n x^{n-1}\\sin x + x^n \\cos x","trap":"$\\sin x$ bukan hasil kali, jadi $x^2 \\sin x$ hanya punya dua faktor: $x^2$ dan $\\sin x$."}

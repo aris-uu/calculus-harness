@@ -1,0 +1,1 @@
+{"idea":"Tanda minus di depan kurung berarti dikali $-1$. Ia mengenai setiap suku di dalam, jadi semua tandanya berbalik.","ex":"b_dist_neg.1","rule":"-(a-b)=-a+b","trap":"Uji dengan $x=0$. $-(x-3)$ bernilai $3$, dan $-x+3$ juga $3$."}

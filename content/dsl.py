@@ -54,7 +54,7 @@ def strand(id, title, en):
 
 
 def node(id, title, en, req="", lv=1.0, conf="", topic=""):
-    """topic: id of the course topic (gate) this skill belongs to. Skills with a topic are taught in the course and never probed."""
+    """topic: id of the course topic (gate) this skill belongs to. Skills with a topic are taught in the course."""
     global _cur
     if id in NODES:
         raise Content(f"duplicate node {id}")

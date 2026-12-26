@@ -1,0 +1,1 @@
+{"idea":"Langkahnya sama dengan menyelesaikan persamaan. Anggap huruf lain sebagai bilangan yang sudah diketahui, lalu lepaskan huruf yang dicari dari operasi di sekitarnya.","ex":"b_formula.2","rule":"V=x^2h\\ \\Rightarrow\\ h=\\frac{V}{x^2}\\quad(x\\ne0)","trap":"Pengali dihilangkan dengan membagi. Yang ditambahkan dihilangkan dengan mengurangi."}

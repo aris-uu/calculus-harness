@@ -1,0 +1,1 @@
+{"idea":"Akar boleh dipecah pada perkalian. Cari faktor kuadrat sempurna yang terbesar, lalu keluarkan akarnya.","ex":"b_rad_simp.1","rule":"\\sqrt{12}=\\sqrt{4\\cdot3}=\\sqrt4\\cdot\\sqrt3=2\\sqrt3","trap":"Yang keluar adalah akar dari faktor itu: dari $4$ yang keluar $2$."}

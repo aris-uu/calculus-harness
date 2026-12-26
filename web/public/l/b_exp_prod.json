@@ -1,0 +1,1 @@
+{"idea":"Pangkat menghitung banyaknya faktor. $x^3$ berisi tiga faktor $x$ dan $x^2$ berisi dua, jadi hasil kalinya berisi lima faktor.","ex":"b_exp_prod.1","rule":"x^a\\cdot x^b=x^{a+b}","trap":"$x$ tanpa pangkat berarti $x^1$. Ia tetap menyumbang satu faktor."}

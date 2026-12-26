@@ -1,0 +1,1 @@
+{"idea":"Limit berbentuk $\\frac{f(a+h) - f(a)}{h}$ adalah $f'(a)$. Cocokkan bentuknya: apa $f$-nya dan berapa $a$-nya? Setelah itu cukup pakai aturan turunan.","ex":"t_deflim.2","rule":"\\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h} = f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}","trap":"Mengira hasilnya $0$ karena pembilangnya menuju $0$. Penyebutnya juga menuju $0$."}

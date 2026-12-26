@@ -1,0 +1,1 @@
+{"idea":"Terjemahkan semua syarat ukuran ke pertaksamaan untuk variabel yang sama. Ambil irisannya.","ex":"p_opt_domain.1","rule":"x>0,\\ L-2x>0\\quad\\Rightarrow\\quad 0<x<\\frac L2","trap":"Jika kotak harus punya ruang di dalamnya, ukuran nol tidak boleh ikut meski rumus volumenya masih bisa dihitung."}

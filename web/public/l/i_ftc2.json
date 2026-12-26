@@ -1,0 +1,1 @@
+{"idea":"Jika $f$ kontinu, cari satu fungsi $F$ dengan $F'=f$. Integral tentu memberi perubahan nilai $F$ dari awal ke akhir.","ex":"i_ftc2.1","rule":"\\int_a^b f(x)\\,dx=[F(x)]_a^b=F(b)-F(a)","trap":"Kurangkan seluruh nilai di batas bawah. Konstanta yang sama di kedua batas saling menghapus."}

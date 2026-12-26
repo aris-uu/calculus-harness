@@ -1,0 +1,1 @@
+{"idea":"Kalikan kedua ruas dengan semua penyebutnya supaya pecahannya hilang. Setelah selesai, periksa jawabannya: yang membuat penyebut nol harus dibuang.","ex":"b_rat_eq.1","rule":"\\frac Ax=\\frac{B}{x+c}\\ \\Rightarrow\\ A(x+c)=Bx","trap":"Jawaban yang membuat penyebut nol bukan penyelesaian, walaupun hitungannya benar."}

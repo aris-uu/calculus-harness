@@ -1,0 +1,1 @@
+{"idea":"Kerjakan bagian atas dulu sampai menjadi satu pecahan. Lalu bagi dengan bagian bawah, yang sama saja dengan mengalikan dengan kebalikannya. Bentuk ini muncul saat menurunkan $\\frac1x$ dari definisi.","ex":"b_rat_complex.2","rule":"\\frac{\\;\\frac{A}{B}\\;}{h}=\\frac AB\\cdot\\frac1h=\\frac{A}{Bh}","trap":"Jangan mencoret $h$ sebelum bagian atas menjadi satu pecahan."}

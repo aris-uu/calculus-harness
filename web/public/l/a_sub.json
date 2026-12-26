@@ -1,0 +1,1 @@
+{"idea":"Kalau satuannya kurang, tukar satu puluhan menjadi sepuluh satuan. Nilai seluruh bilangan tetap.","ex":"a_sub.1","rule":"42=4\\times10+2=3\\times10+12","trap":"Sesudah ditukar, jumlah puluhan berkurang satu."}

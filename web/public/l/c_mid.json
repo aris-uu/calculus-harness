@@ -1,0 +1,1 @@
+{"idea":"Separuh jalan dari satu titik ke titik lain berarti separuh perubahan pada setiap koordinat. Ini sama dengan mengambil rata-rata masing-masing koordinat.","ex":"c_mid.1","rule":"M=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2}\\right)","trap":"Setengah selisih memberi perpindahan dari titik awal."}

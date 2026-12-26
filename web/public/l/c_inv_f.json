@@ -1,0 +1,1 @@
+{"idea":"Beri nama $y$ pada keluaran. Selesaikan persamaan untuk masukan lama, lalu gunakan $x$ sebagai nama masukan invers.","ex":"c_inv_f.1","rule":"y=f(u)\\iff u=f^{-1}(y)","trap":"Batalkan operasi terakhir lebih dulu."}

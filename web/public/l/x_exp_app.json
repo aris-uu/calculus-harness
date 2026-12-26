@@ -1,0 +1,1 @@
+{"idea":"Caranya sama seperti untuk polinom: turunkan, cari nolnya, periksa tandanya. Faktorkan $e^u$ keluar. Nilainya selalu positif, jadi tanda $f'$ ditentukan faktor yang lain.","ex":"x_exp_app.1","rule":"e^{u} > 0, \\qquad \\ln x = c \\iff x = e^{c}","trap":"Mencari $x$ dari $e^{-x} = 0$. Persamaan itu tidak punya solusi."}

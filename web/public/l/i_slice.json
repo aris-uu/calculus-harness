@@ -1,0 +1,1 @@
+{"idea":"Potong benda menjadi lempeng tipis. Untuk lempeng tegak lurus sumbu-$x$, kalikan luas penampang di $x$ dengan tebal $dx$.","ex":"i_slice.1","rule":"V=\\int_a^b A(x)\\,dx","trap":"Kenali bentuk penampang sebelum memilih rumus luas. Panjang sisi saja belum memberi luas."}

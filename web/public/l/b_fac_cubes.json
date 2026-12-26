@@ -1,0 +1,1 @@
+{"idea":"Kurung pertama memuat kedua akar pangkat tiganya. Suku tengah di kurung kedua dipasang supaya semua suku lain habis saat dikalikan kembali.","ex":"b_fac_cubes.1","rule":"a^3-b^3=(a-b)(a^2+ab+b^2),\\qquad a^3+b^3=(a+b)(a^2-ab+b^2)","trap":"Kurung pertama bertanda sama dengan soal. Suku tengah di kurung kedua berlawanan."}

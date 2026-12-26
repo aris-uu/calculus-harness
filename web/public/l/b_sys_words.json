@@ -1,0 +1,1 @@
+{"idea":"Beri satu huruf untuk setiap hal yang belum diketahui. Setiap keterangan di soal menjadi satu persamaan. Biasanya satu untuk banyaknya dan satu untuk nilainya.","ex":"b_sys_words.1","rule":"\\text{banyaknya: }x+y=\\ldots,\\qquad\\text{harganya: }px+ry=\\ldots","trap":"Jangan mencampur satuan. Banyak tiket dan harga masuk ke persamaan yang berbeda."}

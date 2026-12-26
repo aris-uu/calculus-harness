@@ -1,0 +1,1 @@
+{"idea":"Kurangkan atau jumlahkan persamaan sampai hurufnya tinggal sedikit. Begitu satu nilai ketemu, masukkan ke persamaan lain, satu per satu. Lihat dulu apakah ada kelompok huruf yang muncul di dua persamaan.","ex":"b_sys3.1","rule":"x+(y+z)=9,\\ \\ y+z=5\\ \\Rightarrow\\ x=4","trap":"Periksa hasilnya di ketiga persamaan."}

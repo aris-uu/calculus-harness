@@ -1,0 +1,1 @@
+{"idea":"Penyebutnya sudah sama, jadi cukup gabungkan pembilangnya. Beri kurung pada pembilang yang dikurangkan, karena tanda minus mengenai seluruhnya.","ex":"b_rat_add1.1","rule":"\\frac{A}{C}-\\frac{B}{C}=\\frac{A-(B)}{C}","trap":"Garis pecahan bekerja seperti kurung. Kurung itu harus muncul saat kedua pembilang digabung."}

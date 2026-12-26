@@ -1,0 +1,1 @@
+{"idea":"Tulis $p(x)=(x-a)q(x)+r$, lalu masukkan $x=a$. Kurungnya nol, jadi yang tersisa hanya $r$. Sisa pembagian bisa dihitung tanpa membagi.","ex":"b_remainder.1","rule":"p(a)=r,\\qquad p(a)=0\\ \\Longleftrightarrow\\ x-a\\text{ faktor dari }p(x)","trap":"Untuk pembagi $x+3$, nilai yang dimasukkan adalah $-3$."}
