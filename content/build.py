@@ -8,7 +8,7 @@ import hashlib, importlib, json, os, pickle, shutil, sys, time
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 import dsl
-MODS = [m for m in ("a_arith", "b_algebra", "c_functions", "d_trig", "e_explog", "f_more", "g_combo", "gates", "h_limit", "i_deriv", "j_apps", "k_integral", "l_transc", "n_techint", "o_series", "p_space", "r_partial", "s_double", "t_ode", "x_exams") if os.path.exists(os.path.join(os.path.dirname(__file__), m + ".py"))]
+MODS = [m for m in ("a_arith", "b_algebra", "c_functions", "d_trig", "e_explog", "f_more", "g_combo", "gates", "gates2", "h_limit", "i_deriv", "j_apps", "k_integral", "l_transc", "n_techint", "o_series", "p_space", "r_partial", "s_double", "t_ode", "x_exams", "x_exams2") if os.path.exists(os.path.join(os.path.dirname(__file__), m + ".py"))]
 
 
 PARTS = 3
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     t = time.time()
     only = next((sys.argv[i + 1].split(",") for i, a in enumerate(sys.argv) if a == "--only"), None)   # quick check of one's own files; writes nothing
     mods = [m for m in MODS if not only or m in only]
-    jobs = [(m, i) for m in mods for i in range(1 if m == "gates" else PARTS)]
+    jobs = [(m, i) for m in mods for i in range(1 if m.startswith("gates") else PARTS)]
     miss = set()
     with ProcessPoolExecutor(min(4, (os.cpu_count() or 2) - 1), max_tasks_per_child=1) as ex:
         for (m, part), (ns, st, ga, co, xs, qz, mi) in zip(jobs, ex.map(load, *zip(*jobs))):
@@ -127,6 +127,7 @@ if __name__ == "__main__":
         errs, order, anc, dropped = check()
         core = set()
         for g in dsl.GATES:
+            if g["course"] != "MA1101": continue   # the probe is about getting ready for the first course
             for r in g["req"]:
                 if r in anc: core |= {r} | anc[r]
         for i in order: N[i]["core"] = i in core and "topic" not in N[i]
