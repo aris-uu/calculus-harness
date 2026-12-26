@@ -10,7 +10,7 @@ import { before } from "./home.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Attempt, Learner, SkillState } from "./learn/types.ts";
-import { able, DAY, learn, midnight, monday } from "./learning.ts";
+import { able, DAY, learn, midnight, monday, thenNow } from "./learning.ts";
 import { cap, day, go, markOf, ofTotal, row, skillRow, track } from "./parts.ts";
 import { load } from "./store.ts";
 import { svg, tex, text } from "./tex.ts";
@@ -54,7 +54,7 @@ export async function show(root: HTMLElement, arg: string) {
   const now = () => {
     const can = g.nodes.filter((n) => able(learner.state(n.id))).length, due = learner.due(), p = growth(g, learner), probe = load();
     const strands = g.strands.map((s) => { const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.state(i)); return { s, ids, st, n: st.filter(able).length, any: st.some((x) => x !== "new") }; });
-    const past = learner.thenAndNow().slice().reverse().flatMap((a) => { const b = learner.attempts(a.skills[0]).filter((x) => x.t > a.t && x.first === "right").at(-1); return b ? [[a, b]] : []; });
+    const past = thenNow(learner);
     const test = html`<ul class="group">${row(probe?.done ? { href: "#/hasil", start: icon("flag"), head: L("Hasil tes awal", "First test result"), end: icon("right") } : { href: "#/cek", start: icon("flag"), head: probe?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), sub: L("12–20 soal · 15 mnt", "12–20 questions · 15 min"), end: icon("right") })}</ul>`;
     if (!can && !learn.attempts().length) return html`<div class="pg blank"><h2 class="wide">${L("Belum ada catatan", "Nothing recorded yet")}</h2>${test}</div>`;
     return html`<div class="pg w2"><div class="col">

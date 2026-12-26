@@ -7,11 +7,10 @@ import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import "./base.css";
-import { html, render } from "lit";
+import { render } from "lit";
 import { L } from "./i18n.ts";
-import { icon } from "./icon.ts";
 import { startLearning } from "./learning.ts";
-import { trail } from "./parts.ts";
+import { noLoad, trail } from "./parts.ts";
 import { shell, type Frame } from "./shell.ts";
 import { start, user } from "./store.ts";
 import { applyTheme } from "./theme.ts";
@@ -58,8 +57,7 @@ async function route() {
     if (mine !== turn) return;
     console.error(e);
     app.replaceChildren(root);
-    render(html`<div class="pg" style="padding-top:35dvh;justify-items:center;text-align:center"><p class="title-m">${navigator.onLine ? L("Halaman ini gagal dimuat.", "This page didn't load.") : L("Halaman ini belum tersimpan di sini. Sambungkan internet.", "This page isn't saved here yet. Connect to the internet.")}</p>
-      <md-filled-tonal-button @click=${() => location.reload()}>${icon("refresh", "icon")}${L("Coba lagi", "Try again")}</md-filled-tonal-button></div>`, root);
+    render(noLoad(() => location.reload()), root);
   }
 }
 // where the page was, for the way back

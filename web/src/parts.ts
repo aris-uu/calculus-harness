@@ -61,6 +61,9 @@ export const goBack = (up: string) => { if (trail.depth > 0) history.back(); els
 export const top = (o: { cls?: string; back?: string; title?: unknown; end?: unknown }) => html`<div class="bar ${o.cls ?? "w1"}">
   ${o.back ? html`<md-icon-button aria-label=${L("Kembali", "Back")} title=${L("Kembali", "Back")} @click=${() => goBack(o.back!)}>${icon("back")}</md-icon-button>` : nothing}
   ${o.title ? html`<div class="bar-title title-l">${o.title}</div>` : nothing}<span class="sp"></span>${o.end ?? nothing}</div>`;
+/** Instead of a screen or a question that couldn't be fetched. */
+export const noLoad = (retry: () => void) => html`<div class="pg trouble" role="alert"><p class="title-m">${navigator.onLine ? L("Halaman ini gagal dimuat.", "This page didn't load.") : L("Halaman ini belum tersimpan di sini. Sambungkan internet.", "This page isn't saved here yet. Connect to the internet.")}</p>
+  <md-filled-tonal-button @click=${retry}>${icon("refresh", "icon")}${L("Coba lagi", "Try again")}</md-filled-tonal-button></div>`;
 let snack = 0;
 export function say(text: string) {
   document.querySelector(".snack")?.remove();

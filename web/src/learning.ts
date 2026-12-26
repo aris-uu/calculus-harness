@@ -1,6 +1,9 @@
 // The way the screens reach the log, the planner and the model (docs/ARCHITECTURE.md), and the few questions about progress that several screens ask.
 import { L, title } from "./i18n.ts";
 import { loadGraph, type Gate, type Graph, type Paper } from "./data.ts";
+import * as log from "./learn/log.ts";
+import * as model from "./learn/model.ts";
+import * as plan from "./learn/plan.ts";
 import type { Attempt, Day, Goal, Learner, Profile, Session, SkillState } from "./learn/types.ts";
 
 export interface Learning {
@@ -12,28 +15,20 @@ export interface Learning {
   changed(f: () => void): () => void;
   today(g: Graph): Promise<Day>; startSession(g: Graph, goal: Goal): Promise<Session>;
   learner(g: Graph): Promise<Learner>;
-  /** Deletes everything about this student, here and on the server. False: not done. */
+  /** Deletes everything about this student, here and, with an account, on the server together with the account. False: not done. */
   wipe?(): Promise<boolean>;
 }
-/** Nothing known and nothing planned: until the modules are there. */
-let kept: Profile = {};
-const none: Learning = {
-  start: async () => {}, attempts: () => [], record: () => {}, profile: () => kept, setProfile: (p) => { kept = { ...kept, ...p }; },
-  session: () => null, setSession: () => {}, day: () => null, setDay: () => {}, changed: () => () => {},
-  today: async () => ({ date: iso(new Date()), tasks: [], minutes: 0 }), startSession: async () => { throw new Error("no planner"); },
-  learner: async (g) => ({
-    state: () => "new", p: () => 0, mastery: () => ({ wins: 0, need: 3 }), due: () => [], gaps: () => [], fixed: () => [], thenAndNow: () => [], attempts: () => [], sessionsThisWeek: () => 0,
-    topic: (id) => ({ can: 0, total: g.topic.get(id)?.skills.length ?? 0, state: "new" }),
-  }),
-};
-export let learn: Learning = none;
+export let learn: Learning = { ...log, ...plan, ...model };
 /** Before the first screen. In development ?fake=<situation> replaces everything with dev/fake-learn.ts. */
 export async function startLearning() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).has("fake")) learn = (await import("../dev/fake-learn.ts")).default;
-  else learn = Object.assign({ ...none }, ...(await Promise.all(Object.values(import.meta.glob("./learn/{log,plan,model}.ts")).map((f) => f()))));
+  else learn.wipe = (await import("./sync.ts")).wipe;
   await learn.start();
 }
 export const begin = async (goal: Goal) => { learn.setSession(await learn.startSession(await loadGraph(), goal)); location.hash = "#/latihan"; };
+
+/** Today's plan follows a new target or pace, unless some of it is done already. */
+export const replan = () => { const d = learn.day(); if (d && !d.tasks.some((t) => t.done)) learn.setDay({ ...d, date: "" }); };
 
 // ---- dates ----
 
@@ -56,6 +51,8 @@ export const paperSkills = (g: Graph, p: Pick<Paper, "topics"> & Partial<Pick<Pa
   const uses = uniq((p.items ?? []).flatMap((i) => g.exam.get(i)?.uses ?? [])).filter((s) => g.byId.has(s));
   return uses.length ? uses : uniq(p.topics.flatMap((t) => g.topic.get(t)?.skills ?? []));
 };
+/** Problems once lost and solved on a later day, newest first, as [then, now]. */
+export const thenNow = (l: Learner): [Attempt, Attempt][] => l.thenAndNow().flatMap((a) => { const b = l.attempts().findLast((x) => x.q === a.q && x.first === "right" && midnight(x.t) > midnight(a.t)); return b ? [[a, b] as [Attempt, Attempt]] : []; });
 /** Topics in the order they are taught. */
 export const course = (g: Graph, c = "MA1101"): Gate[] => g.gates.map((t, i) => ({ t, i })).filter(({ t }) => t.course === c).sort((a, b) => a.t.week - b.t.week || a.i - b.i).map(({ t }) => t);
 /** Where the student is in the course: the topic after the last one they have worked on or can do. */

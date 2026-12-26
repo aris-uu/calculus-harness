@@ -18,7 +18,7 @@
 .week .strip { gap: 4px; }
 .week .track { height: 8px; }
 .topics .trail .all { color: var(--md-sys-color-primary); font-weight: 700; }
-.topics .here { background: var(--md-sys-color-primary-container); color: var(--on-hero); --mark-on: var(--md-sys-color-on-primary-container); --mark-tick: var(--md-sys-color-primary-container); --mark-off: var(--md-sys-color-on-primary-container); --mark-rest: color-mix(in srgb, var(--md-sys-color-on-primary-container) 26%, transparent); }
+.topics .here { background: var(--md-sys-color-primary-container); color: var(--on-hero); --mark-on: var(--md-sys-color-on-primary-container); --mark-tick: var(--md-sys-color-primary-container); --mark-due: var(--mark-on); --mark-due-tick: var(--mark-tick); --mark-off: var(--md-sys-color-on-primary-container); --mark-rest: color-mix(in srgb, var(--md-sys-color-on-primary-container) 26%, transparent); }
 .topics .here .trail { color: inherit; }
 .topics .away { opacity: .6; }
 .aim { display: inline-grid; vertical-align: -3px; margin-left: 6px; color: var(--md-sys-color-tertiary); }

@@ -5,26 +5,30 @@ import "@material/web/chips/assist-chip.js";
 import "@material/web/chips/chip-set.js";
 import "@material/web/dialog/dialog.js";
 import "@material/web/iconbutton/icon-button.js";
+import "@material/web/button/filled-button.js";
 import "@material/web/list/list.js";
 import "@material/web/list/list-item.js";
 import "@material/web/progress/circular-progress.js";
 import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
-import { html, nothing, render, type TemplateResult } from "lit";
-import { isChoice, isInput, loadGraph, loadQuestion, probeNodes, type Gate, type Graph, type Variant } from "./data.ts";
+import { html, nothing, render } from "lit";
+import { key, values } from "./answers.ts";
+import { isChoice, loadGraph, loadQuestion, probeNodes, type Gate, type Graph, type Variant } from "./data.ts";
 import { Engine } from "./engine.ts";
+import { L, title } from "./i18n.ts";
 import { icon, type IconName } from "./icon.ts";
+import { row as line, top } from "./parts.ts";
 import { load, save, user, type Answered, type Session } from "./store.ts";
-import { rich, svg, tex, text } from "./tex.ts";
+import { rich, svg, text } from "./tex.ts";
 import "./results.css";
 
 // ---- what the session says about each skill (also used by the graph) ----
 
 export type State = "yes" | "unsure" | "no";
 export const STATE: Record<State, { icon: IconName; label: string }> = {
-  yes: { icon: "check", label: "Dikuasai" },
-  unsure: { icon: "unsure", label: "Belum pasti" },
-  no: { icon: "close", label: "Belum dikuasai" },
+  yes: { icon: "check", label: L("Bisa", "Can do") },
+  unsure: { icon: "unsure", label: L("Belum pasti", "Not sure yet") },
+  no: { icon: "close", label: L("Belum bisa", "Can't do yet") },
 };
 export interface Estimate {
   engine: Engine;
@@ -73,10 +77,6 @@ export async function estimate(g: Graph, s: Session): Promise<Estimate> {
 }
 export const stateIcon = (s: State, slot?: string) => html`<span class="st ${s}" slot=${slot ?? nothing} role="img" aria-label=${STATE[s].label} title=${STATE[s].label}>${icon(STATE[s].icon)}</span>`;
 
-/** The answer key of a typed question, or what was typed. */
-export const values = (v: Variant, a: string[]): TemplateResult =>
-  html`<span class="vals">${a.map((x, i) => html`<span>${isInput(v) && v.l?.[i] ? html`${text(v.l[i])} ` : nothing}${tex(`\\displaystyle ${x}`)}</span>`)}</span>`;
-
 // ---- the screen ----
 
 type Tab = "sum" | "topics" | "answers";
@@ -85,7 +85,7 @@ let tab: Tab = "sum"; // survives a visit to the graph
 export async function show(root: HTMLElement) {
   const s = load();
   if (!s?.events.length) { location.replace("#/"); return; }
-  render(html`<div class="wait"><md-circular-progress indeterminate aria-label="Menghitung hasil"></md-circular-progress></div>`, root);
+  render(html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Menghitung hasil", "Working out the result")}></md-circular-progress></div>`, root);
   const g = await loadGraph();
   const [est, variants] = await Promise.all([
     estimate(g, s),
@@ -95,8 +95,8 @@ export async function show(root: HTMLElement) {
 
   const open = new Set<string>();
   const dialog = () => root.querySelector("md-dialog")!;
-  const resume = () => { if (s.done) save({ ...s, done: false }); location.hash = "#/"; };
-  const restart = () => { save(null); tab = "sum"; location.hash = "#/"; };
+  const resume = () => { location.hash = s.done ? "#/cek/lagi" : "#/cek"; };
+  const restart = () => { save(null); tab = "sum"; location.hash = "#/cek"; };
   const download = () => {
     const { engine } = est;
     const out = {
@@ -114,43 +114,40 @@ export async function show(root: HTMLElement) {
   const summary = () => html`
     <div class="cols">
       <section>
-        <h2 class="title-l">Mulai dari sini</h2>
+        <h2 class="wide">${L("Mulai dari sini", "Start here")}</h2>
         ${est.start.length
-          ? html`<md-list class="start">${est.start.map((id) => html`
-              <md-list-item type="link" href="#/graf/${id}">
-                <div slot="headline">${g.byId.get(id)!.title}</div>
-                ${est.state(id) === "unsure" ? html`<span slot="end" class="tag label-l">${icon("unsure")}Belum pasti</span>` : nothing}
-                ${icon("right", "end")}
-              </md-list-item>`)}</md-list>`
-          : html`<p class="done title-m">${icon("check")}Semua dikuasai</p>`}
+          ? html`<ul class="group start">${est.start.map((id) => line({ href: `#/materi/${id}`, head: title(g.byId.get(id)!), end: icon("right") }))}</ul>`
+          : html`<p class="done title-m">${icon("check")}${L("Semua dasar sudah bisa", "All foundations are in place")}</p>`}
+        <md-filled-button class="big full" href="#/">${L("Ke rencana hari ini", "Today's plan")}</md-filled-button>
       </section>
       <section>
-        <h2 class="title-l">Penguasaan</h2>
+        <h2 class="sec">${L("Menurut bidang", "By area")}</h2>
         <ul class="strands">${g.strands.map((d) => {
           const n = { yes: 0, unsure: 0, no: 0 };
           for (const k of g.nodes) if (k.strand === d.id) { const t = est.state(k.id); if (t) n[t]++; }
           return html`<li>
-            <h3 class="title-s">${d.title}</h3>
+            <h3 class="title-s">${title(d)}</h3>
             <div class="track" aria-hidden="true">${(["yes", "unsure", "no"] as const).map((k) => n[k] ? html`<i class=${k} style="flex-grow:${n[k]}"></i>` : nothing)}</div>
             <div class="counts label-l">${(["yes", "unsure", "no"] as const).map((k) => html`<span>${stateIcon(k)}${n[k]}</span>`)}</div>
           </li>`;
         })}</ul>
       </section>
-    </div>`;
+    </div>
+    <ul class="group more">${line({ click: resume, start: icon("play"), head: s.done ? L("Lanjutkan tesnya", "Continue the test") : L("Lanjutkan tes awal", "Continue the first test"), sub: s.done ? L("8 soal lagi, supaya hasilnya lebih pasti", "8 more questions, for a surer result") : undefined, end: icon("right") })}</ul>`;
 
-  const GROUP: [State, string][] = [["yes", "Siap"], ["unsure", "Belum pasti"], ["no", "Terhambat"]];
+  const GROUP: [State, string][] = [["yes", L("Siap", "Ready")], ["unsure", L("Belum pasti", "Not sure yet")], ["no", L("Ada yang kurang", "Something missing")]];
   const topics = () => html`<div class="cols groups">${GROUP.map(([k, label]) => {
-    const ts = g.gates.filter((t) => est.gate(t) === k);
+    const ts = g.gates.filter((t) => t.req.length && est.gate(t) === k);
     return ts.length ? html`<section>
-      <h2 class="title-l">${label} <span class="muted">${ts.length}</span></h2>
+      <h2 class="sec">${label}<span class="aside">${ts.length}</span></h2>
       <div class="topics">${ts.map((t) => {
         const on = open.has(t.id);
         const ic = html`<md-icon slot="start" class="st ${k}" aria-hidden="true">${icon(k === "no" ? "lock" : STATE[k].icon)}</md-icon>`;
         return k === "yes"
-          ? html`<div><md-list-item>${ic}<div slot="headline">${t.title}</div></md-list-item></div>`
+          ? html`<div><md-list-item>${ic}<div slot="headline">${title(t)}</div></md-list-item></div>`
           : html`<div><md-list-item type="button" aria-expanded=${on} @click=${() => { on ? open.delete(t.id) : open.add(t.id); update(); }}>
-              ${ic}<div slot="headline">${t.title}</div><span slot="end" class="turn ${on ? "on" : ""}">${icon("more")}</span></md-list-item>
-            ${on ? html`<div class="gaps"><md-chip-set aria-label=${t.title}>${est.gaps(t).map((id) => html`<md-assist-chip href="#/graf/${id}" label=${g.byId.get(id)!.title} title=${g.byId.get(id)!.title}>
+              ${ic}<div slot="headline">${title(t)}</div><span slot="end" class="turn ${on ? "on" : ""}">${icon("more")}</span></md-list-item>
+            ${on ? html`<div class="gaps"><md-chip-set aria-label=${title(t)}>${est.gaps(t).map((id) => html`<md-assist-chip href="#/materi/${id}" label=${title(g.byId.get(id)!)} title=${title(g.byId.get(id)!)}>
                 ${icon(STATE[est.state(id)!].icon, "icon")}</md-assist-chip>`)}</md-chip-set></div>` : nothing}</div>`;
       })}</div>
     </section>` : nothing;
@@ -158,7 +155,6 @@ export async function show(root: HTMLElement) {
 
   const row = (cls: string, ic: IconName, label: string, body: unknown) =>
     html`<div class="ans ${cls}"><span class="ic" role="img" aria-label=${label} title=${label}>${icon(ic)}</span><div class="scroll">${body}</div></div>`;
-  const key = (v: Variant) => (isChoice(v) ? rich(v.o[0]) : values(v, isInput(v) ? v.a : []));
   const mine = (v: Variant, e: Answered) => (isChoice(v) ? (e.choice === undefined ? nothing : rich(v.o[e.choice])) : values(v, e.typed ?? []));
   const answers = () => html`<ol class="answers">${s.events.map((e, i) => {
     const v = variants[i];
@@ -166,35 +162,31 @@ export async function show(root: HTMLElement) {
     return html`<li>
       <p class="q body-l">${text(v.p)}</p>
       ${v.f ? svg(v.f) : nothing}
-      ${e.out === "right" ? row("right", "check", "Jawabanmu benar", mine(v, e)) : html`
-        ${e.out === "skip" ? row("skip", "remove", "Dilewati", "Dilewati") : row("wrong", "close", "Jawabanmu", mine(v, e))}
-        ${row("key", "check", "Jawaban yang benar", key(v))}`}
+      ${e.out === "right" ? row("right", "check", L("Jawabanmu benar", "Your answer is right"), mine(v, e)) : html`
+        ${e.out === "skip" ? row("skip", "remove", L("Dilewati", "Skipped"), L("Dilewati", "Skipped")) : row("wrong", "close", L("Jawabanmu", "Your answer"), mine(v, e))}
+        ${row("key", "check", L("Jawaban yang benar", "The right answer"), key(v))}`}
     </li>`;
   })}</ol>`;
 
-  const TABS: [Tab, string][] = [["sum", "Ringkasan"], ["topics", "Topik"], ["answers", "Jawaban"]];
+  const TABS: [Tab, string][] = [["sum", L("Ringkasan", "Summary")], ["topics", L("Topik", "Topics")], ["answers", L("Jawaban", "Answers")]];
   const pages = { sum: summary, topics, answers };
   function update() {
     render(html`
       <div class="res">
         <header>
-          <div class="bar">
-            <h1 class="title-l">Hasil</h1><span class="sp"></span>
-            <md-icon-button aria-label="Mulai ulang" title="Mulai ulang" @click=${() => dialog().show()}>${icon("restart")}</md-icon-button>
-            <md-icon-button aria-label="Unduh hasil" title="Unduh hasil" @click=${download}>${icon("download")}</md-icon-button>
-            <md-icon-button aria-label="Graf keterampilan" title="Graf keterampilan" href="#/graf">${icon("graph")}</md-icon-button>
-            <md-filled-tonal-button @click=${resume}>Lanjut</md-filled-tonal-button>
-          </div>
-          <md-tabs aria-label="Hasil" @change=${(e: Event) => { const t = TABS[(e.target as any).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; update(); scrollTo(0, 0); } }}>
+          ${top({ cls: "w2", back: "#/kemajuan", title: L("Hasil tes awal", "First test result"), end: html`
+            <md-icon-button aria-label=${L("Unduh hasil", "Download the result")} title=${L("Unduh hasil", "Download the result")} @click=${download}>${icon("download")}</md-icon-button>
+            <md-icon-button aria-label=${L("Mulai ulang", "Start over")} title=${L("Mulai ulang", "Start over")} @click=${() => dialog().show()}>${icon("restart")}</md-icon-button>` })}
+          <md-tabs aria-label=${L("Hasil", "Result")} @change=${(e: Event) => { const t = TABS[(e.target as any).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; update(); scrollTo(0, 0); } }}>
             ${TABS.map(([id, label]) => html`<md-primary-tab id="tab-${id}" aria-controls="panel" ?active=${tab === id}>${label}</md-primary-tab>`)}
           </md-tabs>
         </header>
         <div class="page" id="panel" role="tabpanel" aria-labelledby="tab-${tab}">${pages[tab]()}</div>
         <md-dialog>
-          <div slot="headline">Hapus jawaban dan mulai ulang?</div>
+          <div slot="headline">${L("Hapus jawaban dan mulai ulang?", "Delete the answers and start over?")}</div>
           <div slot="actions">
-            <md-text-button @click=${() => dialog().close()}>Batal</md-text-button>
-            <md-text-button @click=${restart}>Hapus</md-text-button>
+            <md-text-button @click=${() => dialog().close()}>${L("Batal", "Cancel")}</md-text-button>
+            <md-text-button @click=${restart}>${L("Hapus", "Delete")}</md-text-button>
           </div>
         </md-dialog>
       </div>`, root);
