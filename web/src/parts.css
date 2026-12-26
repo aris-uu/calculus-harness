@@ -1,0 +1,72 @@
+:root {
+  --spring: linear(0, .32 7%, .87 17%, 1.13 27%, 1.09 36%, .985 50%, .995 64%, 1);
+  --on-hero: var(--md-sys-color-on-primary-container);
+}
+/* The voice of the app: Roboto Flex at its widest for the few things that matter on a screen. */
+.wide { font-family: var(--md-ref-typeface-brand); font-weight: 720; font-stretch: 132%; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+h1.wide { font-size: 30px; line-height: 36px; }
+.sec { font: 650 16px/24px var(--md-ref-typeface-brand); font-stretch: 112%; letter-spacing: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 0 4px; margin: 0 0 8px; }
+.sec > .aside { font: 400 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+
+/* the bar keeps to the page under it */
+.bar:is(.w1, .w2) { width: 100%; max-width: 640px; margin: 0 auto; }
+@media (min-width: 840px) { .bar:is(.w1, .w2) { padding: 0 12px; } }
+@media (min-width: 1000px) { .bar.w2 { max-width: 1120px; } .pg.w2 { max-width: 1120px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 40px; } }
+
+/* page: one column on phones */
+.pg { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 16px 32px; display: grid; gap: 28px; align-content: start; animation: page-in .28s var(--ease-in); }
+.pg > *, .pg section { min-width: 0; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+.bar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 4px; }
+.bar > .bar-title:first-child { padding-left: 12px; }
+/* a screen that has nothing to show yet: a ring, but only after 300 ms */
+#app > main:empty::before { content: ""; width: 40px; height: 40px; margin: 35dvh auto; border-radius: 50%; border: 4px solid var(--md-sys-color-primary); border-top-color: transparent; opacity: 0; animation: appear .2s .3s forwards, turn 1s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes appear { to { opacity: 1; } }
+
+/* marks */
+.mark { width: 24px; height: 24px; flex: none; display: block; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.mark .ring { stroke: var(--mark-off, var(--md-sys-color-outline)); stroke-width: 2; }
+.mark.learning .ring { stroke-width: 2.6; stroke: var(--mark-rest, var(--md-sys-color-outline-variant)); }
+.mark .on { stroke: var(--mark-on, var(--md-sys-color-primary)); stroke-width: 3; }
+.mark .fill { fill: var(--mark-on, var(--md-sys-color-primary)); }
+.mark .tick { stroke: var(--mark-tick, var(--md-sys-color-on-primary)); stroke-width: 2.4; }
+.mark.refresh .fill { fill: var(--md-sys-color-tertiary-container); }
+.mark.refresh .tick { stroke: var(--md-sys-color-on-tertiary-container); stroke-width: 1.9; }
+.mark.pop { animation: pop .7s .35s var(--spring) backwards; }
+@keyframes pop { from { transform: scale(0) rotate(-90deg); } }
+.strip { display: flex; gap: clamp(3px, 1.4%, 8px); }
+.strip .mark { flex: 0 1 26px; min-width: 0; width: auto; height: auto; aspect-ratio: 1; }
+.track { display: flex; gap: 3px; height: 12px; }
+.track i { flex-basis: 0; min-width: 6px; border-radius: 3px; background: var(--mark-rest, var(--md-sys-color-surface-container-highest)); }
+.track i:first-child { border-start-start-radius: 6px; border-end-start-radius: 6px; }
+.track i:last-child { border-start-end-radius: 6px; border-end-end-radius: 6px; }
+.track .able { background: var(--mark-on, var(--md-sys-color-primary)); }
+.track .learning { background: repeating-linear-gradient(-45deg, var(--mark-on, var(--md-sys-color-primary)) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1.5px var(--mark-on, var(--md-sys-color-primary)); }
+
+/* grouped list: one tonal shape, split by gaps */
+.group { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.group > li { min-width: 0; border-radius: 4px; overflow: hidden; background: var(--md-sys-color-surface-container); }
+.group > li:first-child { border-start-start-radius: 20px; border-start-end-radius: 20px; }
+.group > li:last-child { border-end-start-radius: 20px; border-end-end-radius: 20px; }
+.row { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 10px 16px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; text-decoration: none; outline: none; }
+a.row, button.row { cursor: pointer; }
+button.row:disabled { cursor: default; }
+.row .lead, .row .trail { flex: none; display: grid; place-items: center; color: var(--md-sys-color-on-surface-variant); }
+.row .txt { flex: 1; min-width: 0; display: grid; }
+.row .head { font-size: 16px; line-height: 22px; font-weight: 500; letter-spacing: .005em; overflow-wrap: break-word; text-wrap: pretty; }
+.row .sub { font-size: 14px; line-height: 20px; letter-spacing: .015em; color: var(--md-sys-color-on-surface-variant); overflow-wrap: break-word; }
+.row .trail { font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+
+/* buttons: larger than the default where they are the point of the screen */
+.big { --md-filled-button-container-height: 64px; --md-filled-button-label-text-size: 18px; --md-filled-button-label-text-weight: 600; --md-filled-button-icon-size: 26px; --md-filled-button-container-shape: 32px; --md-filled-button-with-leading-icon-leading-space: 24px; --md-filled-button-with-leading-icon-trailing-space: 32px; }
+.mid { --md-filled-button-container-height: 56px; --md-filled-button-label-text-size: 16px; --md-filled-tonal-button-container-height: 56px; --md-filled-tonal-button-label-text-size: 16px; --md-outlined-button-container-height: 56px; --md-outlined-button-label-text-size: 16px; --md-text-button-container-height: 56px; --md-text-button-label-text-size: 16px; }
+.full { width: 100%; }
+
+/* what a focused screen asks for, at the thumb */
+.dock { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 8px; align-items: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); margin-top: auto; background: var(--md-sys-color-surface-container); }
+.dock > md-filled-button, .dock > md-filled-tonal-button { flex: 1; }
+
+.snack { position: fixed; z-index: 20; inset: auto 16px calc(88px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; padding: 14px 16px; border-radius: 8px; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); animation: page-in .25s var(--ease-in); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 840px) { h1.wide { font-size: 38px; line-height: 46px; } .pg { padding: 0 24px 48px; } }

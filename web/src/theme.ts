@@ -10,5 +10,8 @@ export function applyTheme() {
   for (const k of ROLES) r.style.setProperty(`--md-sys-color-${k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}`, hexFromArgb((MaterialDynamicColors as any)[k].getArgb(s)));
   r.style.colorScheme = dark ? "dark" : "light";
 }
+/** null: as the device does. */
+export const themeChoice = () => localStorage.getItem(KEY) as "light" | "dark" | null;
+export function setTheme(t: "light" | "dark" | null) { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); applyTheme(); }
 export function toggleTheme() { localStorage.setItem(KEY, isDark() ? "light" : "dark"); applyTheme(); }
 mq.addEventListener("change", applyTheme);

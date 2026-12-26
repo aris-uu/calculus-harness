@@ -1,2 +1,65 @@
-import { html, render } from "lit";
-export function show(root: HTMLElement, _arg: string) { render(html`<div class="bar"><h1 class="title-l">skill</h1></div>`, root); }
+// Materi: one skill. What it is, an example worked step by step, what it needs and what it opens, and practising it.
+import "@material/web/button/filled-button.js";
+import "@material/web/button/filled-tonal-button.js";
+import "@material/web/button/text-button.js";
+import { html, nothing, render } from "lit";
+import { key } from "./answers.ts";
+import { loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
+import { L, title } from "./i18n.ts";
+import { icon } from "./icon.ts";
+import { able, learn } from "./learning.ts";
+import { go, mark, ofTotal, skillRow, stateName, top } from "./parts.ts";
+import { svg, tex, text } from "./tex.ts";
+import "./skill.css";
+
+const plots = Object.values(import.meta.glob<{ mountPlot(host: HTMLElement, g: PlotSpec): { destroy(): void } }>("./plot.ts"))[0];
+
+export async function show(root: HTMLElement, id: string) {
+  const g = await loadGraph(), n = g.byId.get(id);
+  if (!n) { location.replace("#/topik"); return; }
+  const learner = await learn.learner(g), st = learner.state(id), m = learner.mastery(id), topic = n.topic && g.topic.get(n.topic);
+  const opens = g.nodes.filter((x) => x.req.includes(id)).map((x) => x.id), ready = able(st);
+  let lesson: Lesson | undefined, q: Question | undefined, missing = false, plot: { destroy(): void } | undefined, alive = true;
+  let shown = 0;
+  const why = new Set<number>();
+
+  const example = () => {
+    const v = q?.v[0];
+    if (!v) return nothing;
+    const st = v.st ?? [];
+    return html`<section class="example"><h2 class="sec">${L("Contoh", "Example")}</h2>
+      <div class="ask">${text(v.p)}${v.f ? svg(v.f) : nothing}</div>
+      <ol>${st.slice(0, shown).map((s, i) => html`<li><span class="no" aria-hidden="true">${i + 1}</span><div class="do"><span class="what"><span class="title-s">${text(s.d)}</span>${s.w ? html`<md-text-button aria-expanded=${why.has(i)} @click=${() => { why.has(i) ? why.delete(i) : why.add(i); draw(); }}>${L("Kenapa?", "Why?")}</md-text-button>` : nothing}</span>
+        <div class="scroll">${tex(`\\displaystyle ${s.x}`)}</div>
+        ${s.w && why.has(i) ? html`<p class="body-m">${text(s.w)}</p>` : nothing}</div></li>`)}</ol>
+      ${st.length ? shown < st.length ? html`<div class="more"><md-filled-tonal-button @click=${() => { shown++; draw(); }}>${shown ? L("Langkah berikutnya", "Next step") : L("Langkah pertama", "First step")}</md-filled-tonal-button></div>` : nothing
+        : shown ? html`<div class="scroll key">${key(v)}</div>` : html`<div class="more"><md-filled-tonal-button @click=${() => { shown = 1; draw(); }}>${L("Lihat jawabannya", "Show the answer")}</md-filled-tonal-button></div>`}
+    </section>`;
+  };
+  const links = (name: string, ids: string[]) => ids.length ? html`<section><h2 class="sec">${name}</h2><ul class="group">${ids.map((i) => skillRow(g, learner, i))}</ul></section>` : nothing;
+  const acts = html`${ready ? html`<md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise again")}</md-filled-button>`
+    : html`<md-text-button class="mid" @click=${() => go({ t: "test", id })}>${L("Aku sudah bisa", "I can do this")}</md-text-button><md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan", "Practise")}</md-filled-button>`}`;
+  const draw = () => {
+    if (!alive) return;
+    render(html`<div class="skill">${top({ cls: "w2", back: topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
+      <div class="pg w2"><div class="read">
+        <header>${topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
+          <p class="state title-m">${mark(st, m)}${stateName(st)}${st === "learning" ? html`<span class="muted">${ofTotal(m.wins, m.need)}</span>` : nothing}</p></header>
+        ${lesson ? html`<section class="lesson"><p class="idea">${text(lesson.idea)}</p>
+          ${lesson.rule ? html`<div class="rule scroll">${tex(lesson.rule, true)}</div>` : nothing}
+          ${lesson.g ? html`<div class="plot"></div>` : lesson.f ? html`<div class="pic">${svg(lesson.f)}</div>` : nothing}
+          ${lesson.trap ? html`<p class="trap"><span role="img" aria-label=${L("Sering keliru", "Easy to get wrong")} title=${L("Sering keliru", "Easy to get wrong")}>${icon("warn")}</span><span>${text(lesson.trap)}</span></p>` : nothing}</section>` : nothing}
+        ${missing ? html`<p class="body-l muted">${L("Penjelasannya belum tersimpan di sini. Sambungkan internet.", "The explanation isn't saved here yet. Connect to the internet.")}</p>` : example()}
+      </div><div class="near"><div class="acts">${acts}</div>${links(L("Perlu bisa dulu", "Needs"), n.req)}${links(L("Membuka", "Opens"), opens.slice(0, 4))}</div></div>
+      <div class="dock">${acts}</div></div>`, root);
+  };
+  await Promise.all([
+    n.les ? loadLesson(id).then((x) => { lesson = x; }, () => { missing = true; }) : undefined,
+    loadQuestions(id).then((qs) => { q = qs[0]; }, () => { missing = true; }),
+  ]);
+  if (lesson) q = (await loadQuestions(lesson.ex.split(".")[0]).catch(() => [])).find((x) => x.id === lesson!.ex) ?? q;
+  draw();
+  const host = root.querySelector<HTMLElement>(".plot");
+  if (host && plots) plots().then((p) => { if (alive) plot = p.mountPlot(host, lesson!.g!); }); else host?.remove();
+  return () => { alive = false; plot?.destroy(); };
+}

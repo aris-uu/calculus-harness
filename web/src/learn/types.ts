@@ -36,7 +36,8 @@ export type Goal =
   | { t: "paper"; id: string }                           // prepare for a paper: its topics
   | { t: "cram"; id: string; minutes: number }           // paper or topic ids joined by ","; the time there is
   | { t: "fix"; paper: string; lost: string[] }          // exam problem ids
-  | { t: "test"; id: string };                           // test out of a skill
+  | { t: "test"; id: string }                            // test out of a skill, or of all skills of a topic
+  | { t: "mock"; id: string };                           // the whole paper, marked at the end
 /** Why the student gets this now; shown as a short label. */
 export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" };
 export type Activity =
@@ -82,7 +83,7 @@ export interface Learner {
   /** Newly mastered in the last 7 days. */
   fixed(): string[];
   /** Problems once lost that the student has since shown they can do: for "then and now". */
-  then(): Attempt[];
+  thenAndNow(): Attempt[];
   attempts(skill?: string): Attempt[];
   sessionsThisWeek(): number;
 }

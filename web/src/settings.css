@@ -1,0 +1,17 @@
+.settings .panel { display: grid; gap: 20px; padding: 16px; border-radius: 20px; background: var(--md-sys-color-surface-container); }
+.settings .panel + .group { margin-top: 8px; }
+.seg-row { display: grid; gap: 8px; min-width: 0; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+.seg button, .wdays button { min-height: 48px; min-width: 0; padding: 0 4px; border: 0; border-radius: 6px; background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); font-family: inherit; cursor: pointer; transition: border-radius .3s var(--ease), background-color .2s; }
+.seg button:first-child { border-start-start-radius: 24px; border-end-start-radius: 24px; }
+.seg button:last-child { border-start-end-radius: 24px; border-end-end-radius: 24px; }
+.seg button[aria-checked="true"], .wdays button[aria-pressed="true"] { background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); border-radius: 24px; }
+.seg button:focus-visible, .wdays button:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.wdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.wdays button { border-radius: 12px; font-size: 13px; letter-spacing: 0; }
+.settings .when { display: flex; flex-wrap: wrap; gap: 12px; }
+.settings .when > * { flex: 1 1 180px; }
+.settings .when md-outlined-text-field { flex-basis: 100px; --md-outlined-text-field-container-shape: 16px; }
+.settings .danger .head, .settings .danger .lead { color: var(--md-sys-color-error); }
+.settings md-text-button.danger { --md-text-button-label-text-color: var(--md-sys-color-error); --md-text-button-hover-label-text-color: var(--md-sys-color-error); --md-text-button-focus-label-text-color: var(--md-sys-color-error); --md-text-button-pressed-label-text-color: var(--md-sys-color-error); }
+.settings .about p { max-width: 62ch; }
