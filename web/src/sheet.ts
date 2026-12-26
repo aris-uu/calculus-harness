@@ -18,8 +18,7 @@ function skills(g: Graph, id: string) {
 }
 function shuffled<T>(items: T[], n: number) {
   const copy = items.slice();
-  for (let i = copy.length - 1; i; --i) {
-    if (i < 0) break;
+  for (let i = copy.length - 1; i > 0; --i) {
     n = (n * 48271) % 2147483647;
     const j = n % (i + 1);
     [copy[i],copy[j]] = [copy[j],copy[i]];
@@ -83,7 +82,12 @@ export async function show(root: HTMLElement, arg: string) {
     count: 6, level: 0, seed: seed(), edits: [[],[]], version: 0, key: false };
   try {
     const stored = JSON.parse(sessionStorage.getItem(key) ?? "null");
-    if (stored && (!arg || stored.arg === arg) && stored.ids.every((id: string) => skills(g,id).length)) d = stored;
+    if (stored && (!arg || stored.arg === arg) && Array.isArray(stored.ids) && stored.ids.length <= 12 &&
+      stored.ids.every((id: string) => skills(g,id).length) && [0,1].includes(stored.version) &&
+      [0,1,2,3].includes(stored.level) && Number.isInteger(stored.count) && stored.count > 0 && stored.count <= 24 &&
+      Number.isSafeInteger(stored.seed) && stored.seed > 0 && typeof stored.key === "boolean" &&
+      Array.isArray(stored.edits) && stored.edits.length === 2 && stored.edits.every((xs: unknown) =>
+        Array.isArray(xs) && xs.length <= 24 && xs.every(n => n === null || Number.isSafeInteger(n) && n >= 0))) d = stored;
   } catch { /* optional session storage */ }
   let rows: Awaited<ReturnType<typeof bank>> = [], error = false, loading = false, request = 0;
   const selected = () => [...new Set(d.ids.flatMap(id => skills(g,id)))];
@@ -105,7 +109,7 @@ export async function show(root: HTMLElement, arg: string) {
       .map(t => html`<option value=${t.id}>${title(t)}</option>`);
     function add(id: string) { if (id && d.ids.length < 12 && !d.ids.includes(id)) { d.ids.push(id); void build(); } }
     const shuffle = L("Acak soal","Shuffle question");
-    render(html`<div class="teach sheet">
+    render(html`<div class="teaching worksheets">
       <div class="bar no-paper"><md-icon-button href="#/" title=${home} aria-label=${home}>${icon("back")}</md-icon-button>
         <h1 class="title-l">${heading}</h1><span class="sp"></span>
         <md-filled-button ?disabled=${!items.length} @click=${async () => { await document.fonts.ready; window.print(); }}>${L("Cetak","Print")}</md-filled-button></div>

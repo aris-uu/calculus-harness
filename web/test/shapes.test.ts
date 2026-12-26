@@ -75,7 +75,7 @@ const XS = [0.31, 0.77, 1.19, 1.83, 2.41, 3.3, -0.43, -1.27, -2.2, 0.052, 5.9];
 function derives(f: (x: number) => number, d: (x: number) => number): boolean | null {
   let n = 0;
   for (const x of XS) {
-    const h = 1e-4 * Math.max(1, Math.abs(x)), v = [-2, -1, 1, 2].map((k) => f(x + k * h)), y = d(x);
+    const h = 1e-6 * Math.max(1, Math.abs(x)), v = [-2, -1, 1, 2].map((k) => f(x + k * h)), y = d(x);
     if (![...v, y].every(Number.isFinite) || Math.abs(y) > 1e6 || Math.max(...v.map(Math.abs)) > 1e7) continue;
     const z = (v[0] - 8 * v[1] + 8 * v[2] - v[3]) / (12 * h);
     if (!near(z, y, 1e-3)) return false;
@@ -83,7 +83,8 @@ function derives(f: (x: number) => number, d: (x: number) => number): boolean | 
   }
   return n >= 3 ? true : null;
 }
-const quad = (f: (x: number) => number, a: number, b: number) => { const n = 4000, h = (b - a) / n; let s = 0; for (let i = 0; i < n; i++) { const m = a + (i + 0.5) * h, r = (h / 2) * Math.sqrt(0.6); s += (5 * f(m - r) + 8 * f(m) + 5 * f(m + r)) / 9; } return s * h; };
+// The three Gauss weights sum to two on [-1, 1]. Each panel maps that interval to width h.
+const quad = (f: (x: number) => number, a: number, b: number) => { const n = 4000, h = (b - a) / n; let s = 0; for (let i = 0; i < n; i++) { const m = a + (i + 0.5) * h, r = (h / 2) * Math.sqrt(0.6); s += (5 * f(m - r) + 8 * f(m) + 5 * f(m + r)) / 9; } return s * h / 2; };
 
 test("derivatives, limits, integrals and curves agree with numbers", (t) => {
   const bad: string[] = [], n = { d: 0, lim: 0, int: 0, curve: 0 };
@@ -100,7 +101,7 @@ test("derivatives, limits, integrals and curves agree with numbers", (t) => {
         if (r === false) say(`${up} = ${d} is not the derivative of ${e}`); else if (r) n.d++;
       }
       if (w.int && w.int.length === 2) {
-        const f = E(w.int[0]), F = E(v.a[0].replace(/\+\s*C|C\s*\+/, "+0")), x = w.int[1];
+        const f = E(w.int[0]), F = E(v.a[0]), x = w.int[1];
         const r = derives((z) => F({ [x]: z, C: 0 }), (z) => f({ [x]: z }));
         if (r === false) say(`${v.a[0]} is not an antiderivative of ${w.int[0]}`); else if (r) n.int++;
       } else if (w.int && w.int.length === 4 && !/[a-df-z]/.test((w.int[2] + w.int[3]).replace(/\\[a-z]+/gi, ""))) {

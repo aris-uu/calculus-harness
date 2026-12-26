@@ -54,7 +54,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
   root.className = "ws"; toolbar.className = "ws-tools";
   host.append(root);
   const labels = [...new Set([...(v.l ?? []), ...(v.w?.vals ?? []).map(([s]) => s)].map(label).filter(Boolean))];
-  const blank = (l = labels[0] ?? ""): Line => ({l,x:""});
+  const blank = (l = label(v.l?.[0] ?? "")): Line => ({l,x:""});
   let lines = o.lines?.length ? copyLines(o.lines) : [blank()];
   let at = lines.length-1, disabled = false, panel = "", frame = 0;
   type Snapshot = {lines: Line[]; at: number; position: number};
@@ -69,6 +69,10 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     },
   });
   root.append(toolbar);
+  // A toolbar click must leave physical keystrokes going to the math field.
+  root.addEventListener("mousedown", e => {
+    if ((e.target as Element).closest("button")) e.preventDefault();
+  });
 
   function reveal() {
     cancelAnimationFrame(frame);
@@ -107,8 +111,8 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     item.classList.toggle("ws-active",i === at);
     const choose = () => { panel = panel === "labels" && i === at ? "" : "labels"; focus(i); };
     const name = L("Pilih ruas kiri","Choose left side");
-    render(labels.length > 1 ? html`<button type="button" title=${name} aria-label=${name+" "+l} aria-expanded=${panel==="labels" && at===i}
-      @click=${choose}>${tex((l || labels[0])+"=")}${icon(arrow)}</button>` : nothing,slot("ws-label"));
+    render(labels.length ? html`<button type="button" title=${name} aria-label=${name+" "+l} aria-expanded=${panel==="labels" && at===i}
+      @click=${choose}>${l ? tex(l+"=") : L("Bebas","Free")}${icon(arrow)}</button>` : nothing,slot("ws-label"));
     render(html`<span class=${success ? "ws-ok" : ""} role="img" aria-label=${success ? L("Sesuai","Correct") : L("Belum dikonfirmasi","Unconfirmed")}>${icon(success ? tick : neutral)}</span>`,slot("ws-mark"));
     const message = m?.kind === "side" || m?.kind === "ask" ? m.text : m?.kind === "wrong" ? m.msg ?? L("Cek lagi baris ini","Check this line")
       : m?.kind === "nudge" ? NUDGE[m.code] : m?.kind === "unsure" ? NUDGE.unsure : "";
@@ -117,7 +121,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
       mark(i,checkLine(v,lines,i));
       o.onLine(i);
     };
-    const chips = at !== i ? [] : panel === "labels" ? labels : panel === "reuse" ? pieces(v,lines.slice(0,i)) : [];
+    const chips = at !== i ? [] : panel === "labels" ? [...labels,""] : panel === "reuse" ? pieces(v,lines.slice(0,i)) : [];
     const pick = (s: string) => {
       const isLabel = panel === "labels";
       panel = "";
@@ -126,7 +130,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     };
     render(html`${message ? html`<div class="ws-message">${text(message)}</div>` : nothing}
       ${m?.kind === "ask" ? html`<div class="ws-chips">${m.options.map(([t,x]) => html`<button type="button" @click=${()=>select(x)}>${tex(t)}</button>`)}</div>` : nothing}
-      ${chips.length ? html`<div class="ws-chips">${chips.map(s => html`<button type="button" @click=${()=>pick(s)}>${tex(s+(panel==="labels"?"=":""))}</button>`)}</div>` : nothing}`,slot("ws-feedback"));
+      ${chips.length ? html`<div class="ws-chips">${chips.map(s => html`<button type="button" @click=${()=>pick(s)}>${s ? tex(s+(panel==="labels"?"=":"")) : L("Bebas","Free")}</button>`)}</div>` : nothing}`,slot("ws-feedback"));
   }
   function paint() {
     lines.forEach((_,i) => paintLine(i));
@@ -134,7 +138,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
       ?disabled=${off} @click=${fn}><md-ripple></md-ripple>${icon(svg)}</button>`;
     render(html`${tool(undo,L("Urungkan","Undo"),()=>history(false),!past.length)}
       ${tool(redo,L("Ulangi","Redo"),()=>history(true),!future.length)}
-      ${tool(copy,L("Salin baris di atas","Copy line above"),duplicate,at === 0 && !lines[0].x)}
+      ${tool(copy,lines[at].x ? L("Salin baris ini","Copy this line") : L("Salin baris di atas","Copy line above"),duplicate,at === 0 && !lines[0].x)}
       ${tool(reuse,L("Pakai lagi","Reuse"),()=>{ panel = panel === "reuse" ? "" : "reuse"; focus(); },!pieces(v,lines.slice(0,at)).length)}
       ${tool(remove,L("Hapus baris","Delete line"),erase,lines.length === 1 && !lines[0].x)}`,toolbar);
   }
@@ -186,7 +190,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
     lines = entry.lines; restore(0,entry.at,entry.position);
   }
   function duplicate() {
-    if (at === 0) change(1,rows=>rows.splice(1,0,{...rows[0]}),1);
+    if (lines[at].x) change(at+1,rows=>rows.splice(at+1,0,{...rows[at]}),at+1);
     else change(at,rows=>rows[at] = {...rows[at-1]},at);
   }
   function erase() {
@@ -199,7 +203,7 @@ export function mountWorksheet(host: HTMLElement, v: InputVariant, o: Options): 
       const m = checkLine(v,lines,at);
       mark(at,m);
       o.onLine(at);
-      if (!root.isConnected || disabled || m.kind === "ask" || m.kind === "nudge" && !lines[at].x) return;
+      if (!root.isConnected || disabled || m.kind === "ask" || m.kind === "nudge" || m.kind === "side" || m.kind === "wrong") return;
     }
     if (at+1 < lines.length) focus(at+1);
     else if (lines[at].x.trim()) change(at+1,rows=>rows.push(blank(label(v.l?.[at+1] ?? rows[at].l))),at+1);
