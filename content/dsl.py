@@ -221,7 +221,7 @@ def _steps(steps, env, answers, labels, un):
             last = v
         r["x"] = fill(s["line"], env) if s["line"] else (l + " " + r["a"]).strip()
         out.append(r)
-    if last is not None and steps[-1]["a"] is not None and not any(same(last, a) for a in answers):
+    if answers and last is not None and steps[-1]["a"] is not None and not any(same(last, a) for a in answers):
         raise Content(f"{_cur['id']}: the last step gives {last}, the answer is {answers}")
     return out
 
