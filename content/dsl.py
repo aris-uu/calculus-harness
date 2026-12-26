@@ -252,7 +252,7 @@ def _work(w, env):
         r["int"] = [E(f), v, *[E(e) for e in b]]
     if w["limit"]:
         f, v, to, *side = w["limit"]
-        r["lim"] = [E(f), v, E(to), *side]
+        r["lim"] = [E(f), v, E(to), *[fill(x, env) for x in side]]
     return r
 
 
