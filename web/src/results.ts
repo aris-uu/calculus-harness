@@ -75,7 +75,7 @@ export async function show(root: HTMLElement) {
         ${start.length
           ? html`<ul class="group start">${start.map((id) => line({ href: `#/materi/${id}`, head: title(g.byId.get(id)!), end: icon("right") }))}</ul>`
           : html`<p class="done title-m">${icon("check")}${s.calc ? L("Kamu sudah bisa semua materi", "You know everything here") : L("Kamu sudah bisa semua materi dasar", "You know all the basics")}</p>`}
-        <md-filled-button class="big full" href="#/">${L("Lihat rencana hari ini", "See today's plan")}</md-filled-button>
+        <md-filled-button class="mid full" href="#/">${L("Lihat rencana hari ini", "See today's plan")}</md-filled-button>
       </section>
       <section>
         <h2 class="sec">${L("Per bidang", "By area")}</h2>
@@ -84,7 +84,7 @@ export async function show(root: HTMLElement) {
           for (const k of g.nodes) if (k.strand === d.id) { const t = learner.verdict(k.id); if (t) of[t].push(k.id); }
           if (!of.yes.length && !of.unsure.length && !of.no.length) return nothing;
           return html`<li>
-            <h3><button class="area" aria-expanded=${on} @click=${() => toggle(d.id)}>
+            <h3><button class="area" aria-expanded=${on} @click=${() => toggle(d.id)}><md-ripple></md-ripple>
               <span class="title-s">${title(d)}</span>
               <span class="turn ${on ? "on" : ""}">${icon("more")}</span>
               <span class="track" aria-hidden="true">${(["yes", "unsure", "no"] as const).map((k) => of[k].length ? html`<i class=${k} style="flex-grow:${of[k].length}"></i>` : nothing)}</span>

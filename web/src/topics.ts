@@ -45,7 +45,7 @@ function all(root: HTMLElement, g: Graph, learner: Learner) {
     <div class="find"><div class="pill"><label>${icon("search")}<input type="search" placeholder=${L("Cari materi", "Find a skill")} aria-label=${L("Cari materi", "Find a skill")} .value=${query} @input=${(e: Event) => { query = (e.target as HTMLInputElement).value.trimStart(); draw(); }}></label>
       ${query ? html`<md-icon-button aria-label=${L("Hapus", "Clear")} title=${L("Hapus", "Clear")} @click=${() => { query = ""; draw(); root.querySelector("input")!.focus(); }}>${icon("close")}</md-icon-button>`
       : html`<md-icon-button href="#/graf" aria-label=${L("Peta semua materi", "Map of all skills")} title=${L("Peta semua materi", "Map of all skills")}>${icon("graph")}</md-icon-button>`}</div></div>
-    ${courses.length > 1 && !query ? html`<div class="courses" role="group">${courses.map((c) => html`<button class="chip label-l" aria-pressed=${c === which} @click=${() => { which = c; draw(); }}>${c}</button>`)}</div>` : nothing}
+    ${courses.length > 1 && !query ? html`<div class="courses" role="group">${courses.map((c) => html`<button class="chip label-l" aria-pressed=${c === which} @click=${() => { which = c; draw(); }}><md-ripple></md-ripple>${c}</button>`)}</div>` : nothing}
     <div class="pg weeks">${query ? found() : weeks()}</div></div>`, root);
   draw();
   // opens at the week the student is in
@@ -70,7 +70,7 @@ function one(root: HTMLElement, g: Graph, learner: Learner, t: Gate) {
         ${ready ? html`<p class="title-m count">${L("Sudah bisa", "Can do")} ${ofTotal(ready, t.skills.length)}</p>` : nothing}</div>
       ${t.skills.length ? html`
       <div class="start">${done ? html`<md-filled-tonal-button class="mid" @click=${() => go({ t: "topic", id: t.id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise more")}</md-filled-tonal-button>`
-        : html`<md-filled-button class="big" @click=${() => go({ t: "topic", id: t.id })}>${icon("play", "icon")}${begun ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button>
+        : html`<md-filled-button class="mid" @click=${() => go({ t: "topic", id: t.id })}>${icon("play", "icon")}${begun ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button>
           <md-text-button class="mid" @click=${() => go({ t: "test", id: t.id })}>${L("Aku sudah bisa", "I can do this")}</md-text-button>`}</div>` : nothing}
     </header>
     <div><ol class="path">${path.map(({ s, under }) => {

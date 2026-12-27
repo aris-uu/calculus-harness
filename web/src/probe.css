@@ -1,6 +1,6 @@
 .probe { flex: 1; display: flex; flex-direction: column; min-height: calc(100dvh - var(--mi-height, 0px)); }
-.probe .bar { gap: 8px; padding-right: 16px; }
-.probe .bar md-linear-progress { flex: 1; --md-linear-progress-track-height: 4px; --md-linear-progress-active-indicator-height: 4px; --md-linear-progress-track-shape: 2px; --md-linear-progress-active-indicator-shape: 2px; }
+.probe .bar { gap: 8px; width: 100%; max-width: 672px; margin: 0 auto; padding-right: 16px; }
+.probe .bar .lin { flex: 1; }
 .probe .q { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 24px; justify-content: safe center; animation: enter .4s var(--ease-in); }
 @keyframes enter { from { opacity: 0; transform: translateX(32px); } }
 .probe .q .prompt { font-size: 22px; line-height: 34px; letter-spacing: 0; text-wrap: pretty; overflow-wrap: break-word; }
@@ -8,7 +8,7 @@
 .probe .q .figure { align-self: center; width: 100%; display: grid; justify-items: center; }
 .probe .opts { display: grid; gap: 8px; }
 .probe .opts.figs { grid-template-columns: 1fr 1fr; }
-.probe .opt { position: relative; display: flex; align-items: center; min-height: 56px; padding: 12px 20px; border: 0; border-radius: 16px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font: 400 17px/26px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; transition: border-radius .35s var(--ease), background-color .2s; --md-ripple-hover-color: var(--md-sys-color-on-surface); --md-ripple-pressed-color: var(--md-sys-color-on-surface); overflow: hidden; outline: none; }
+.probe .opt { position: relative; display: flex; align-items: center; min-height: 56px; padding: 12px 16px; border: 0; border-radius: 16px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font: 400 16px/24px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; transition: border-radius .35s var(--ease), background-color .2s; --md-ripple-hover-color: var(--md-sys-color-on-surface); --md-ripple-pressed-color: var(--md-sys-color-on-surface); overflow: hidden; outline: none; }
 .probe .opt:active { border-radius: 28px; }
 .probe .opt[aria-checked="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: 28px; }
 .probe .opt:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }

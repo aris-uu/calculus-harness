@@ -4,10 +4,17 @@
   --c1: var(--md-sys-color-primary); --c2: var(--md-sys-color-tertiary);
   --ease: cubic-bezier(.2, 0, 0, 1);              /* M3 emphasized */
   --ease-in: cubic-bezier(.05, .7, .1, 1);        /* emphasized decelerate */
+  /* M3 elevation, levels 1 to 4 */
+  --el1: 0 1px 2px rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+  --el2: 0 1px 2px rgb(0 0 0 / .3), 0 2px 6px 2px rgb(0 0 0 / .15);
+  --el3: 0 1px 3px rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15);
+  --el4: 0 2px 3px rgb(0 0 0 / .3), 0 6px 10px 4px rgb(0 0 0 / .15);
+  --md-ripple-pressed-opacity: .1;
 }
 * { box-sizing: border-box; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 html, body { margin: 0; height: 100%; }
-body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font: 400 16px/24px var(--md-ref-typeface-plain); letter-spacing: .03em; -webkit-tap-highlight-color: transparent; }
+body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font: 400 16px/24px var(--md-ref-typeface-plain); letter-spacing: .031em; -webkit-tap-highlight-color: transparent; }
 /* clip: motion that starts off-screen must not widen the page, or phones zoom out for a moment */
 #app { min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 /* M3 type scale */
@@ -19,6 +26,7 @@ body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-sur
 .title-s { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .007em; }
 .body-l { font-size: 16px; line-height: 24px; }
 .body-m { font-size: 14px; line-height: 20px; letter-spacing: .018em; }
+.body-s { font-size: 12px; line-height: 16px; letter-spacing: .033em; }
 .label-l { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .007em; }
 h1, h2, h3, p { margin: 0; font-weight: 400; }
 .muted { color: var(--md-sys-color-on-surface-variant); }

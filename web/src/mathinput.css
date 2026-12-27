@@ -9,14 +9,15 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 /* ---- fields: M3 outlined ---- */
 .mi { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
 .mi-item { flex: 1 1 240px; min-width: 0; }
-.mi-field { position: relative; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 4px 16px; border-radius: 16px; cursor: text; color: var(--md-sys-color-on-surface); }
+.mi-field { position: relative; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 4px 16px; border-radius: 4px; cursor: text; color: var(--md-sys-color-on-surface); }
+.mi-field:has(.mi-label .mfrac) { min-height: 72px; }
 .mi-field::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--md-sys-color-outline); pointer-events: none; }
 .mi-field:hover::after { border-color: var(--md-sys-color-on-surface); }
 .mi-field:focus-within::after { border: 3px solid var(--md-sys-color-primary); }
 .mi-label { flex: none; font-size: 20px; color: var(--md-sys-color-on-surface-variant); }
 .mi-field:focus-within .mi-label { color: var(--md-sys-color-primary); }
 .mi math-field {
-  flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; border: 0; background: none; color: inherit; font-size: 24px; outline: none;
+  flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; border: 0; background: none; color: inherit; font-size: 24px; outline: none;
   --caret-color: var(--md-sys-color-primary);
   --selection-background-color: var(--md-sys-color-primary-container);
   --selection-color: var(--md-sys-color-on-primary-container);
@@ -48,26 +49,25 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .mi-context { display: flex; gap: 6px; }
 .mi-context .mi-key { flex: 1 1 0; }
 .simple .mi-main { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-.simple .mi-key { grid-column: span 2; height: 60px; font-size: 26px; }
+.simple .mi-key { grid-column: span 2; height: 60px; font-size: 24px; }
 .simple .mi-key[data-k="backspace"], .simple .mi-key[data-k="submit"], .simple .mi-key[data-k="0"] { grid-column: span 4; }
 
 .mi-key {
   position: relative; min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 16px; overflow: hidden;
-  display: grid; place-items: center; font: 400 22px/1 var(--md-ref-typeface-plain); letter-spacing: 0; cursor: pointer;
+  display: grid; place-items: center; font: 400 22px/28px var(--md-ref-typeface-plain); letter-spacing: 0; cursor: pointer;
   background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
   touch-action: none; -webkit-tap-highlight-color: transparent;
   transition: border-radius .35s var(--mi-spring), opacity .2s var(--ease);
 }
 /* no md-ripple here: it waits for a click, and touches on the board give none, so it would stay lit */
 .mi-key::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; pointer-events: none; transition: opacity .2s linear; }
-.mi-key.down::before { opacity: .12; transition: none; }
+.mi-key.down::before { opacity: .1; transition: none; }
 @media (hover: hover) { .mi-key:not(.down):hover::before { opacity: .08; } }
 .mi-key.digit { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: 26px; }
 .simple .mi-key.digit { border-radius: 30px; }
 .mi-key.edit { background: none; color: var(--md-sys-color-on-surface-variant); }
 .mi-key.submit { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-radius: 26px; }
 .mi-key.down, .simple .mi-key.down { border-radius: 8px; transition-duration: .08s; transition-timing-function: linear; }
-.mi-key.edit.down { background: var(--md-sys-color-surface-container-highest); }
 .mi-key:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; z-index: 1; }
 .mi-face { pointer-events: none; display: grid; place-items: center; }
 .mi-face .katex { font-size: 24px; line-height: 1; }
@@ -78,9 +78,9 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .mi math-field { touch-action: none; }
 .mi-board { padding-top: 22px; }
 .mi-grip { position: absolute; inset: 0 0 auto; height: 22px; cursor: ew-resize; display:grid; place-items:center; }
-.mi-grip::before { content:""; width:44px; height:4px; border-radius:4px; background: var(--md-sys-color-outline-variant); }
+.mi-grip::before { content:""; width:32px; height:4px; border-radius:2px; background: var(--md-sys-color-on-surface-variant); opacity:.4; }
 .mi-key.current { background: var(--md-sys-color-tertiary-container); color:var(--md-sys-color-on-tertiary-container); box-shadow: inset 0 -3px var(--md-sys-color-tertiary); }
-.mi-more .mi-key, .mi-context .mi-key { font-size: 16px; }
+.mi-more .mi-key, .mi-context .mi-key { font-size: 16px; line-height: 24px; }
 .mi-more .mi-face .katex, .mi-context .mi-face .katex { font-size: 20px; }
 .mi-more [data-k="diff"] .katex, .mi-more [data-k="dy"] .katex { font-size: 17px; }
 @media (max-width: 390px), (max-height: 740px) {

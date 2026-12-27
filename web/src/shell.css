@@ -1,22 +1,22 @@
 body > nav { position: fixed; z-index: 10; display: flex; background: var(--md-sys-color-surface-container); }
 body > nav a { position: relative; display: flex; align-items: center; justify-content: center; color: var(--md-sys-color-on-surface-variant); text-decoration: none; font: 500 12px/16px var(--md-ref-typeface-plain); letter-spacing: .04em; outline: none; border-radius: 16px; -webkit-tap-highlight-color: transparent; }
-body > nav a.on { color: var(--md-sys-color-on-surface); font-weight: 700; }
+body > nav a.on { color: var(--md-sys-color-secondary); }
 body > nav .pill { position: relative; display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; overflow: hidden; }
 body > nav .pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--md-sys-color-secondary-container); transform: scaleX(.3); opacity: 0; transition: transform .4s var(--spring), opacity .15s; }
 body > nav .on .pill::before { transform: none; opacity: 1; }
 body > nav .spot { position: relative; }
-body > nav .due { position: absolute; top: -2px; left: 32px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; box-shadow: 0 0 0 2px var(--md-sys-color-surface-container); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font: 700 11px/18px var(--md-ref-typeface-plain); letter-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
+body > nav .due { position: absolute; top: 2px; left: 28px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); font: 500 11px/16px var(--md-ref-typeface-plain); letter-spacing: .045em; text-align: center; font-variant-numeric: tabular-nums; }
 body > nav .pill md-icon { position: relative; }
 body > nav .on .pill { color: var(--md-sys-color-on-secondary-container); }
-@media (max-width: 719px) {
-  body > nav { inset: auto 0 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
-  body > nav a { flex: 1; flex-direction: column; gap: 2px; }
+@media (max-width: 599px) {
+  body > nav { inset: auto 0 0; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+  body > nav a { flex: 1; flex-direction: column; gap: 4px; }
   body > nav[data-frame="wide"] { display: none; }
-  #app[data-frame="all"] { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  #app[data-frame="all"] { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
-@media (min-width: 720px) {
-  body > nav { inset: 0 auto 0 0; width: 96px; flex-direction: column; justify-content: center; gap: 12px; background: none; }
-  body > nav a { flex-direction: column; gap: 4px; min-height: 56px; margin: 0 8px; }
+@media (min-width: 600px) {
+  body > nav { inset: 0 auto 0 0; width: 96px; flex-direction: column; justify-content: center; gap: 4px; background: none; }
+  body > nav a { flex-direction: column; gap: 4px; min-height: 64px; margin: 0 8px; }
   #app:is([data-frame="all"], [data-frame="wide"]) { padding-left: 96px; }
   .snack { bottom: 24px; }
 }

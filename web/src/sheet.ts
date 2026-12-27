@@ -122,8 +122,8 @@ export async function show(root: HTMLElement, arg: string) {
               ${g.strands.map(b => html`<optgroup label=${title(b)}>${options(g.nodes.filter(n => n.strand === b.id))}</optgroup>`)}
             </select>
           </label>
-          <div class="teach-row">${d.ids.map(id => html`<button class="teach-chip" aria-label=${L("Hapus ","Remove ")+label(id)}
-            @click=${() => { d.ids = d.ids.filter(x => x !== id); void build(); }}>${label(id)}${icon("close")}</button>`)}</div>
+          <div class="teach-row">${d.ids.map(id => html`<button class="chip closes label-l" aria-label=${L("Hapus ","Remove ")+label(id)}
+            @click=${() => { d.ids = d.ids.filter(x => x !== id); void build(); }}><md-ripple></md-ripple><span>${label(id)}</span>${icon("close")}</button>`)}</div>
           <div class="sheet-fields">
             <label>${L("Jumlah","Count")}<select @change=${(e: Event) => { d.count = Number((e.target as HTMLSelectElement).value); draw(); }}>
               ${Array.from({length:24},(_,i) => html`<option ?selected=${d.count === i+1}>${i+1}</option>`)}</select></label>
@@ -135,8 +135,8 @@ export async function show(root: HTMLElement, arg: string) {
         </aside>
         <section class="sheet-page">
           <div class="teach-row no-paper">
-            ${["A","B"].map((v,i) => html`<button class="teach-chip" aria-pressed=${String(i === d.version)} @click=${() => { d.version = i; draw(); }}>${L("Versi ","Version ")}${v}</button>`)}
-            <button class="teach-chip" aria-pressed=${String(d.key)} @click=${() => { d.key = !d.key; draw(); }}>${icon("check")}${L("Kunci", "Solution")}</button>
+            ${["A","B"].map((v,i) => html`<button class="chip label-l" aria-pressed=${String(i === d.version)} @click=${() => { d.version = i; draw(); }}><md-ripple></md-ripple>${L("Versi ","Version ")}${v}</button>`)}
+            <button class="chip label-l" aria-pressed=${String(d.key)} @click=${() => { d.key = !d.key; draw(); }}><md-ripple></md-ripple>${icon("check")}${L("Kunci", "Solution")}</button>
           </div>
           ${error ? html`<md-text-button @click=${() => build(false)}>${retry}</md-text-button>` : loading ? nothing :
             !items.length ? html`<p role="status">${L("Belum ada soal cetak untuk topik ini. Pilih topik lain.", "No printable questions for this topic. Choose another.")}</p>` :

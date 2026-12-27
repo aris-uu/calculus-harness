@@ -1,13 +1,13 @@
 .plot { --p-c1: var(--md-sys-color-primary); --p-c2: var(--md-sys-color-tertiary); --p-c3: var(--md-sys-color-error); display: grid; gap: 4px; width: 100%; min-width: 0; -webkit-user-select: none; user-select: none; }
 .plot [hidden] { display: none; }
-.plot-box { position: relative; width: 100%; margin: 0 auto; border-radius: 20px; overflow: hidden; background: var(--md-sys-color-surface-container-low); }
+.plot-box { position: relative; width: 100%; margin: 0 auto; border-radius: 16px; overflow: hidden; background: var(--md-sys-color-surface-container-low); }
 .plot-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .plot-over { position: absolute; inset: 0; pointer-events: none; }
 .plot-svg path, .plot-svg circle { vector-effect: non-scaling-stroke; }
 .plot .grid { fill: none; stroke: var(--md-sys-color-outline-variant); stroke-width: 1; opacity: .55; }
 .plot .ax, .plot .tk { fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.25; }
 .plot .tip { fill: var(--md-sys-color-on-surface-variant); }
-.plot .axes text { font: 400 12.5px var(--md-ref-typeface-plain); font-variant-numeric: tabular-nums; letter-spacing: 0; fill: var(--md-sys-color-on-surface-variant); text-anchor: middle; paint-order: stroke; stroke: var(--md-sys-color-surface-container-low); stroke-width: 3.5px; stroke-linejoin: round; }
+.plot .axes text { font: 400 12px var(--md-ref-typeface-plain); font-variant-numeric: tabular-nums; letter-spacing: 0; fill: var(--md-sys-color-on-surface-variant); text-anchor: middle; paint-order: stroke; stroke: var(--md-sys-color-surface-container-low); stroke-width: 3.5px; stroke-linejoin: round; }
 .plot .axes .en { text-anchor: end; } .plot .axes .st { text-anchor: start; }
 .plot .axes .nm { font: italic 17px KaTeX_Math, serif; fill: var(--md-sys-color-on-surface); }
 .plot .fr { stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1; }
@@ -26,7 +26,7 @@
 .plot .pt { fill: var(--p-c1); stroke: var(--md-sys-color-surface-container-low); stroke-width: 1.5; }
 .plot .pt.c2 { fill: var(--p-c2); } .plot .pt.c3 { fill: var(--p-c3); }
 .plot .pt.open { fill: var(--md-sys-color-surface-container-low); stroke: var(--p-c1); stroke-width: 2.5; }
-.plot-l { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 15px; line-height: 20px; color: var(--md-sys-color-on-surface); will-change: transform; text-shadow: 0 0 3px var(--md-sys-color-surface-container-low), 0 0 3px var(--md-sys-color-surface-container-low), 0 0 2px var(--md-sys-color-surface-container-low); }
+.plot-l { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface); will-change: transform; text-shadow: 0 0 3px var(--md-sys-color-surface-container-low), 0 0 3px var(--md-sys-color-surface-container-low), 0 0 2px var(--md-sys-color-surface-container-low); }
 .plot-l.c1 { color: var(--p-c1); } .plot-l.c2 { color: var(--p-c2); } .plot-l.c3 { color: var(--p-c3); }
 
 /* points that move a slider */
@@ -78,7 +78,7 @@
 .plot .guide { fill: none; stroke: var(--md-sys-color-tertiary); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .plot .guide.ok, .plot .guide.key { stroke: var(--md-sys-color-primary); }
 .plot .guide.no { stroke: var(--md-sys-color-error); opacity: .5; }
-.plot-tag { position: absolute; left: 0; top: 0; height: 24px; padding: 0 8px; border-radius: 12px; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); font: 500 13px/24px var(--md-ref-typeface-plain); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+.plot-tag { position: absolute; left: 0; top: 0; height: 24px; padding: 4px 8px; border-radius: 12px; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); font: 500 12px/16px var(--md-ref-typeface-plain); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
 .plot-tag.x { translate: -50% -27px; } .plot-tag.y { translate: 3px -50%; }
 .plot-cur { position: absolute; left: -14px; top: 0; width: 28px; height: 100%; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; outline: none; }
 .plot-cur:focus-visible { opacity: 1; border-radius: 14px; background: color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent); box-shadow: inset 0 0 0 2.5px var(--md-sys-color-secondary); }
@@ -90,11 +90,11 @@
 .plot .band.on { fill: color-mix(in srgb, var(--md-sys-color-tertiary) 20%, transparent); }
 .plot .cuts { fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.5; stroke-dasharray: 5 5; }
 .plot-b { position: absolute; top: 0; height: 100%; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; outline: none; }
-.plot-b:hover:enabled { background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
+.plot-b:hover:enabled { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); }
 .plot-b:focus-visible { box-shadow: inset 0 0 0 3px var(--md-sys-color-secondary); border-radius: 8px; }
 .plot-b > b { position: absolute; left: 50%; bottom: 10px; translate: -50%; }
 .plot-b[data-m=""] .k-badge { background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); }
-.plot-b[data-m="ok"] { outline: 2.5px solid var(--md-sys-color-primary); outline-offset: -3px; border-radius: 20px; }
-.plot-b[data-m="no"] { outline: 2.5px dashed var(--md-sys-color-error); outline-offset: -3px; border-radius: 20px; }
+.plot-b[data-m="ok"] { outline: 2.5px solid var(--md-sys-color-primary); outline-offset: -3px; border-radius: 16px; }
+.plot-b[data-m="no"] { outline: 2.5px dashed var(--md-sys-color-error); outline-offset: -3px; border-radius: 16px; }
 .plot-b:disabled { cursor: default; }
 @media (forced-colors: active) { .plot-b.on, .k [aria-checked="true"], .k .sel { outline: 3px solid Highlight; } }

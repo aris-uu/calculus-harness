@@ -1,5 +1,4 @@
 // Tes awal: the adaptive first test. Answers are never marked right or wrong here: that is shown with the results.
-import "@material/web/progress/linear-progress.js";
 import "@material/web/progress/circular-progress.js";
 import "@material/web/ripple/ripple.js";
 import "./probe.css";
@@ -75,7 +74,7 @@ export async function show(root: HTMLElement, arg: string) {
     let input: ReturnType<typeof Mount> | undefined;
     const top = html`<div class="bar">
       <md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => goBack("#/")}>${icon("close")}</md-icon-button>
-      <md-linear-progress aria-label=${L("Kemajuan", "Progress")} value=${shown}></md-linear-progress></div>`;
+      <div class="lin" role="progressbar" aria-label=${L("Kemajuan", "Progress")} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(shown * 100)} style=${`--lin:${shown}`}><i></i></div></div>`;
     const body = (inner: unknown) => html`${top}<section class="q">
       <div class="prompt" id="prompt">${text(q.p)}</div>
       ${q.f ? html`<div class="figure">${svg(q.f)}</div>` : nothing}${q.g ? html`<div class="figure plot"></div>` : nothing}${inner}</section>`;

@@ -87,7 +87,7 @@ function first(root: HTMLElement) {
       ${row({ start: icon("paper"), head: n ? L(`Paling banyak ${rest.questions} soal lagi`, `Up to ${rest.questions} more questions`) : L(`Sekitar ${questions()}`, `About ${questions()}`) })}
       ${row({ start: icon("pause"), head: L("Bisa dilanjutkan nanti", "You can finish it later") })}
     </ul>
-    <md-filled-button class="big full" href="#/cek">${icon("play", "icon")}${n ? L("Lanjutkan", "Continue") : L("Mulai tes", "Start the test")}</md-filled-button></div>`, root);
+    <md-filled-button class="mid full" href="#/cek">${icon("play", "icon")}${n ? L("Lanjutkan", "Continue") : L("Mulai tes", "Start the test")}</md-filled-button></div>`, root);
 }
 
 // ---- the plan ----
@@ -147,7 +147,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
       ${learner.due().length ? html`<ul class="group tasks">${row({ click: () => go({ t: "review" }), start: html`<span class="disc">${icon("refresh")}</span>`, head: L("Ulang yang tersisa", "Review the rest"), end: learner.due().length })}</ul>` : nothing}
       <md-filled-tonal-button class="mid full" @click=${more}>${L("Lanjut lagi", "Keep going")}</md-filled-tonal-button></section>`;
     return html`<section class="today"><h1 class="sec">${L("Hari ini", "Today")}${rest ? html`<span class="aside">${mins(rest)}</span>` : nothing}</h1>${list}
-      <md-filled-button class="big full" @click=${() => (open ? (location.hash = "#/latihan") : tasks.length ? go({ t: "today" }) : more())}>${icon("play", "icon")}${open || some ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button></section>`;
+      <md-filled-button class="mid full" @click=${() => (open ? (location.hash = "#/latihan") : tasks.length ? go({ t: "today" }) : more())}>${icon("play", "icon")}${open || some ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button></section>`;
   };
 
   const week = () => {

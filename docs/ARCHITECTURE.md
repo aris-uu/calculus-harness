@@ -31,6 +31,8 @@ When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" wit
 
 ## Rules for every screen
 - Material 3: components, colour roles, type scale, shape, state layers, motion. No filler text, subtitles, taglines, emoji or explanatory captions. A control has a plain label or a clear icon with an accessible name and tooltip.
+- The numbers come from the token files in `web/node_modules/@material/web/tokens/versions/latest`. Shared pieces are in `parts.css`: `.mid` (medium button), `.join` (connected button group), `.chip`, `.group`/`.row` (segmented list), `.lin` (progress); `--el1` to `--el4` are the elevations. `node dev/m3.mjs <dev server> [width] [names] [--dark]` compares every screen with the spec and should report 0 differences.
+- Different from Material on purpose: headings use Roboto Flex at its widest (sizes are on the scale); text with formulas has wider lines; the keyboard, plots, answer cards and progress marks have no Material component and only borrow its colours, shapes and states; player bars keep a small title because skill names are long; seven weekday buttons are 41 px wide on a phone; the name on the sign-in page is a wordmark.
 - Design for 360 px first, then check 390, 768 and 1280, light and dark, with long names and with nothing in it yet. Nothing may shift, overflow sideways or sit under the keyboard. Touch targets are at least 48 px.
 - Never use colour alone. Everything works by keyboard and with a screen reader; every drag has another way (arrow keys or tapping). Respect `prefers-reduced-motion`.
 - Tone: short, calm, exact. No "Oops", no "Salah!", no exclamation marks, no praise for easy things. Never name a school level. Wrong is cheap.

@@ -32,9 +32,9 @@ export async function show(root: HTMLElement) {
   const remind: { days: number[]; time: string } = (() => { try { return JSON.parse(localStorage.getItem(REMIND)!) ?? null; } catch { return null; } })() ?? { days: [1, 3], time: "19:00" };
   const dialog = (c: string) => root.querySelector<MdDialog>(`md-dialog.${c}`)!;
   /** One of a few values, all in sight. */
-  const seg = <T,>(name: string, now: T, all: [T, string][], set: (v: T) => void) => html`<div class="seg-row"><h3 class="title-m" id="seg-${name}">${name}</h3><div class="seg" role="radiogroup" aria-labelledby="seg-${name}"
+  const seg = <T,>(name: string, now: T, all: [T, string][], set: (v: T) => void) => html`<div class="seg-row"><h3 class="title-m" id="seg-${name}">${name}</h3><div class="join" role="radiogroup" aria-labelledby="seg-${name}"
       @keydown=${(e: KeyboardEvent) => { const d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0; if (!d) return; e.preventDefault(); const b = [...(e.currentTarget as HTMLElement).children] as HTMLElement[]; b[(b.indexOf(document.activeElement as HTMLElement) + d + b.length) % b.length].focus(); (document.activeElement as HTMLElement).click(); }}>
-    ${all.map(([v, l]) => html`<button role="radio" class="label-l" aria-checked=${v === now} tabindex=${v === now ? 0 : -1} @click=${() => { set(v); draw(); }}>${l}</button>`)}</div></div>`;
+    ${all.map(([v, l]) => html`<button role="radio" class="label-l" aria-checked=${v === now} tabindex=${v === now ? 0 : -1} @click=${() => { set(v); draw(); }}><md-ripple></md-ripple>${l}</button>`)}</div></div>`;
   const leave = async () => {
     if (!providers().length) { logout(); location.hash = "#/"; location.reload(); return; }
     note = ""; draw();
@@ -55,7 +55,7 @@ export async function show(root: HTMLElement) {
         ${seg(L("Sesi per minggu", "Sessions a week"), p.week ?? 3, [2, 3, 4, 5, 6].map((n) => [n, String(n)]), (week) => learn.setProfile({ week }))}</div>
         <ul class="group">${row({ href: "#/kuis/atur", start: icon("flag"), head: t ? t.title : L("Pilih kuis", "Choose a quiz"), end: t?.date ? left(t.date) : icon("right") })}</ul></section>
       <section><h2 class="sec">${L("Pengingat", "Reminders")}</h2><div class="panel">
-        <div class="wdays" role="group" aria-label=${L("Hari", "Days")}>${DAYS.map((_, i) => { const d = from + i * DAY + DAY / 2; return html`<button aria-pressed=${remind.days.includes(i)} aria-label=${day(d, { weekday: "long" })} class="label-l" @click=${() => { remind.days = remind.days.includes(i) ? remind.days.filter((x) => x !== i) : [...remind.days, i].sort(); localStorage.setItem(REMIND, JSON.stringify(remind)); draw(); }}>${day(d, { weekday: "short" })}</button>`; })}</div>
+        <div class="join wdays" role="group" aria-label=${L("Hari", "Days")}>${DAYS.map((_, i) => { const d = from + i * DAY + DAY / 2; return html`<button aria-pressed=${remind.days.includes(i)} aria-label=${day(d, { weekday: "long" })} class="label-l" @click=${() => { remind.days = remind.days.includes(i) ? remind.days.filter((x) => x !== i) : [...remind.days, i].sort(); localStorage.setItem(REMIND, JSON.stringify(remind)); draw(); }}><md-ripple></md-ripple>${day(d, { weekday: "short" })}</button>`; })}</div>
         <div class="when"><md-outlined-text-field type="time" label=${L("Jam", "Time")} .value=${remind.time} @input=${(e: Event) => { remind.time = (e.target as HTMLInputElement).value || remind.time; localStorage.setItem(REMIND, JSON.stringify(remind)); }}></md-outlined-text-field>
           <md-filled-tonal-button class="mid" ?disabled=${!remind.days.length} @click=${() => file("latihan-kalkulus.ics", "text/calendar", calendar(remind.days, remind.time, p.minutes ?? 25, location.origin + location.pathname))}>${icon("eventAdd", "icon")}${L("Tambah ke kalender", "Add to calendar")}</md-filled-tonal-button></div></div></section>
       <section><h2 class="sec">${L("Tampilan", "Appearance")}</h2><div class="panel">

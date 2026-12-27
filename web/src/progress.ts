@@ -39,7 +39,7 @@ function chart(p: { t: number; n: number }[], at: number, move: (i: number) => v
     <div class="area" @pointermove=${pick} @pointerdown=${pick} @pointerleave=${() => move(-1)}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${svgt`<path d=${"M" + p.map((x, k) => `${X(k)} ${Y(x.n)}`).join("L")}/>`}${at >= 0 ? svgt`<path class="at" d="M${X(i)} 0V100"/>` : nothing}</svg>
       <i style="left:${X(i)}%;top:${Y(p[i].n)}%"></i>
-      ${at >= 0 ? html`<span class="tip label-l" style="left:clamp(40px, ${X(i)}%, calc(100% - 40px))"><b>${p[i].n}</b> ${day(Math.min(Date.now(), p[i].t + WEEK - DAY / 2))}</span>` : nothing}
+      ${at >= 0 ? html`<span class="tip body-s" style="left:clamp(40px, ${X(i)}%, calc(100% - 40px))"><b>${p[i].n}</b> ${day(Math.min(Date.now(), p[i].t + WEEK - DAY / 2))}</span>` : nothing}
     </div>
     <figcaption class="body-m"><span>${day(p[0].t)} · ${lo}</span><span>${L("Sekarang", "Now")} · ${hi}</span></figcaption></figure>`;
 }
@@ -78,14 +78,14 @@ export async function show(root: HTMLElement, arg: string) {
     const all = learn.attempts().filter((a) => !missed || a.first !== "right").slice().reverse(), part = all.slice(0, upto), days = new Map<number, Attempt[]>();
     for (const a of part) { const d = midnight(a.t).getTime(); days.set(d, [...(days.get(d) ?? []), a]); }
     const today = midnight().getTime();
-    return html`<div class="pg log"><div class="chips" role="group" aria-label=${L("Saring", "Filter")}>${([[false, L("Semua", "All")], [true, L("Yang salah", "Wrong")]] as const).map(([v, l]) => html`<button class="chip label-l" aria-pressed=${missed === v} @click=${() => { missed = v; upto = PAGE; draw(); }}>${l}</button>`)}</div>
+    return html`<div class="pg log"><div class="join" role="group" aria-label=${L("Saring", "Filter")}>${([[false, L("Semua", "All")], [true, L("Yang salah", "Wrong")]] as const).map(([v, l]) => html`<button class="label-l" aria-pressed=${missed === v} @click=${() => { missed = v; upto = PAGE; draw(); }}><md-ripple></md-ripple>${l}</button>`)}</div>
       ${days.size ? [...days].map(([d, as]) => html`<section><h2 class="sec">${d === today ? L("Hari ini", "Today") : cap(day(d, { weekday: "long", day: "numeric", month: "long" }))}</h2><ul class="group">${as.map((a) => {
         const on = open.has(a.id), ok = a.first === "right", word = ok ? L("Benar", "Right") : a.first === "skip" ? L("Dilewati", "Skipped") : a.out === "right" ? L("Benar setelah dicoba lagi", "Right after another try") : L("Belum tepat", "Not right");
         return html`${row({ click: () => flip(a.id), start: html`<span class="got ${ok ? "ok" : ""}" role="img" aria-label=${word} title=${word}>${icon(ok ? "check" : a.first === "skip" ? "remove" : a.out === "right" ? "refresh" : "close")}</span>`, head: html`<span class="ask">${text(a.item.p)}</span>`, end: html`<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
           ${on ? html`<li class="in full">${a.item.f ? svg(a.item.f) : nothing}
             ${a.lines?.length ? html`<div><h3 class="label-l">${L("Langkahmu", "Your working")}</h3>${a.lines.map((x) => html`<div class="scroll">${tex(`\\displaystyle ${x.l} ${x.x}`)}</div>`)}</div>` : ok ? nothing : html`<div><h3 class="label-l">${L("Jawabanmu", "Your answer")}</h3><div class="scroll">${given(a)}</div></div>`}
             <div><h3 class="label-l">${L("Kunci", "Solution")}</h3><div class="scroll">${key(a.item)}</div></div>
-            <p class="to">${a.skills.filter((s) => g.byId.has(s)).slice(0, 3).map((s) => html`<a class="chip label-l" href="#/materi/${s}">${title(g.byId.get(s)!)}</a>`)}</p></li>` : nothing}`;
+            <p class="chips">${a.skills.filter((s) => g.byId.has(s)).slice(0, 3).map((s) => html`<a class="chip label-l" href="#/materi/${s}"><md-ripple></md-ripple><span>${title(g.byId.get(s)!)}</span></a>`)}</p></li>` : nothing}`;
       })}</ul></section>`) : html`<p class="body-l muted nothing">${missed ? L("Tidak ada yang salah", "None wrong") : L("Belum ada jawaban", "No answers yet")}</p>`}
       ${all.length > upto ? html`<md-filled-tonal-button class="mid full" @click=${() => { upto += PAGE; draw(); }}>${L("Lebih lama", "Older")}</md-filled-tonal-button>` : nothing}</div>`;
   };

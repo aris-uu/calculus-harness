@@ -103,7 +103,7 @@ export const mline = (s: string) => html`<div class="mline" tabindex="-1">${tex(
 
 export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra?: unknown }) {
   const text = o.why ? whyText(c.g, o.why) : "";
-  const pop = (e: Event) => (e.currentTarget as HTMLElement).parentElement!.querySelector<HTMLElement>("[popover]")!.togglePopover();
+  const pop = (e: Event) => { const b = e.currentTarget as HTMLElement, x = b.parentElement!.querySelector<HTMLElement>("[popover]")!; if (!x.togglePopover()) return; const r = b.getBoundingClientRect(); x.style.left = `${Math.max(8, Math.min(innerWidth - x.offsetWidth - 8, r.left + r.width / 2 - x.offsetWidth / 2))}px`; x.style.top = `${r.bottom + 4}px`; };
   const menu = (e: Event) => { const m = (e.currentTarget as HTMLElement).nextElementSibling as MdMenu; m.anchorElement = e.currentTarget as HTMLElement; m.open = !m.open; };
   return html`<header class="pv-bar">
       <md-icon-button aria-label=${L("Simpan dan tutup", "Save and close")} title=${L("Simpan dan tutup", "Save and close")} @click=${() => c.leave()}>${icon("close")}</md-icon-button>
@@ -113,14 +113,14 @@ export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra
       ${o.menu?.length ? html`<span class="pv-menu"><md-icon-button aria-label=${L("Lainnya", "More")} title=${L("Lainnya", "More")} @click=${menu}>${icon("dots")}</md-icon-button>
         <md-menu positioning="popover" anchor-corner="end-end" menu-corner="start-end">${o.menu.map((m) => html`<md-menu-item @click=${m.run}>${icon(m.icon, "start")}<div slot="headline">${m.label}</div></md-menu-item>`)}</md-menu></span>` : nothing}
     </header>
-    <div class="pv-prog" role="progressbar" aria-label=${L("Kemajuan sesi", "Session progress")} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(c.progress() * 100)}><i style=${`scale:${c.progress()} 1`}></i></div>`;
+    <div class="lin pv-prog" role="progressbar" aria-label=${L("Kemajuan sesi", "Session progress")} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(c.progress() * 100)} style=${`--lin:${c.progress()}`}><i></i></div>`;
 }
 
 export interface Button { label: string; run(): void; off?: boolean }
 /** The main button sits at the bottom right on every page, where the keyboard has its own. */
 export const dock = (main: Button | null, side?: Button | null, top?: unknown) => html`<footer class="pv-dock ${top ? "said" : ""}">${top ?? nothing}
-  <div class="pv-acts">${side ? html`<md-text-button @click=${side.run}>${side.label}</md-text-button>` : nothing}
-    ${main ? html`<md-filled-button class="main" ?disabled=${!!main.off} @click=${main.run}>${main.label}</md-filled-button>` : nothing}</div></footer>`;
+  <div class="pv-acts">${side ? html`<md-text-button class="mid" @click=${side.run}>${side.label}</md-text-button>` : nothing}
+    ${main ? html`<md-filled-button class="main mid" ?disabled=${!!main.off} @click=${main.run}>${main.label}</md-filled-button>` : nothing}</div></footer>`;
 /** Leaves the focus on the page, where Enter means the main button (onEnter); a focus ring nobody asked for would only distract. */
 export const focusMain = (root: ParentNode) => requestAnimationFrame(() => root.querySelector<HTMLElement>(".pv-body")?.focus({ preventScroll: true }));
 
@@ -174,7 +174,7 @@ export function confirm(text: string, yes: string, run: () => void) {
   const d = document.createElement("dialog");
   d.className = "pv-ask";
   const done = (f?: () => void) => { d.close(); d.remove(); f?.(); };
-  render(html`<p class="body-l">${text}</p><div><md-text-button @click=${() => done()}>${L("Kembali", "Back")}</md-text-button><md-text-button @click=${() => done(run)}>${yes}</md-text-button></div>`, d);
+  render(html`<h2 class="headline-s">${text}</h2><div><md-text-button @click=${() => done()}>${L("Kembali", "Back")}</md-text-button><md-text-button @click=${() => done(run)}>${yes}</md-text-button></div>`, d);
   document.body.append(d); d.showModal();
 }
 addEventListener("resize", () => fit(document));

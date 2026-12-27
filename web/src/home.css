@@ -1,31 +1,29 @@
 /* signing in */
 .hello { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; }
-.scene { position: relative; display: flex; align-items: flex-end; min-height: 280px; overflow: hidden; background: var(--md-sys-color-primary-container); color: var(--on-hero); border-radius: 0 0 40px 40px; padding: 24px; }
+.scene { position: relative; display: flex; align-items: flex-end; min-height: 280px; overflow: hidden; background: var(--md-sys-color-primary-container); color: var(--on-hero); border-radius: 0 0 48px 48px; padding: 24px; }
 .scene svg { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 88px); }
 .scene .curve { fill: none; stroke: var(--md-sys-color-primary); stroke-width: 5; stroke-linecap: round; opacity: .45; }
 .scene .tan path { stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
 .scene .tan circle { fill: currentColor; }
 .scene h1.wide { position: relative; font-size: clamp(48px, 15.2vw, 112px); line-height: 1; font-stretch: 151%; font-weight: 800; letter-spacing: -.03em; }
 .ways { display: grid; gap: 12px; width: min(100%, 440px); margin: 0 auto; padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); }
-.ways md-outlined-text-field { --md-outlined-text-field-container-shape: 16px; }
 .ways .failed { color: var(--md-sys-color-error); text-align: center; }
 .ways .known { display: flex; flex-wrap: wrap; gap: 8px; max-height: 30dvh; overflow-y: auto; padding: 4px 0; }
 .ways .known > * { max-width: 100%; }
 .ways .known span { display: block; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 840px) { .hello { grid-template: 1fr / 1.2fr 1fr; } .scene { border-radius: 0 48px 48px 0; padding: 48px; } .scene h1.wide { font-size: clamp(72px, 8.4vw, 128px); } .ways { align-self: center; } }
 
-.avatar { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin-right: 4px; border-radius: 50%; color: var(--md-sys-color-on-secondary-container); font: 650 16px/1 var(--md-ref-typeface-brand); text-decoration: none; outline: none; }
+.avatar { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin-right: 4px; border-radius: 50%; color: var(--md-sys-color-on-secondary-container); font: 500 16px/24px var(--md-ref-typeface-brand); text-decoration: none; outline: none; }
 .avatar::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--md-sys-color-secondary-container); }
 .avatar span { position: relative; }
-.word { font-weight: 760; font-stretch: 140%; letter-spacing: -.02em; }
+.word { font-weight: 700; font-stretch: 140%; letter-spacing: -.02em; }
 .bar .net-off { display: inline-flex; align-items: center; gap: 6px; color: var(--md-sys-color-on-surface-variant); }
 .bar .net-off md-icon { --md-icon-size: 20px; }
 
 /* the first test */
 .first { gap: 24px; padding-top: 24px; }
 .first header { display: grid; gap: 12px; }
-.first h1 { font-size: 34px; line-height: 40px; }
-.first .row { min-height: 68px; }
+.first h1 { font-size: 32px; line-height: 40px; }
 
 /* dashboard */
 .home { gap: 24px; }
@@ -33,39 +31,38 @@
 .home .side { gap: 32px; }
 .target { position: relative; border-radius: 28px; background: var(--md-sys-color-primary-container); color: var(--on-hero); overflow: hidden; --mark-on: var(--md-sys-color-on-primary-container); --mark-tick: var(--md-sys-color-primary-container); --mark-due: var(--mark-on); --mark-due-tick: var(--mark-tick); --mark-off: var(--md-sys-color-on-primary-container); --mark-rest: color-mix(in srgb, var(--md-sys-color-on-primary-container) 26%, transparent); }
 .target > a { position: relative; display: grid; gap: 10px; padding: 16px 20px 18px; color: inherit; text-decoration: none; outline: none; border-radius: inherit; }
-.target .when { font-size: 34px; line-height: 40px; margin-top: -8px; }
+.target .when { font-size: 32px; line-height: 40px; margin-top: -8px; }
 .target .acts { display: flex; align-items: center; gap: 8px; padding: 0 20px 20px; }
 .target .acts md-filled-tonal-button { flex: 1; --md-filled-tonal-button-container-color: var(--md-sys-color-on-primary-container); --md-filled-tonal-button-label-text-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-hover-label-text-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-pressed-label-text-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-focus-label-text-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-icon-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-hover-icon-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-focus-icon-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-pressed-icon-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-hover-state-layer-color: var(--md-sys-color-primary-container); --md-filled-tonal-button-pressed-state-layer-color: var(--md-sys-color-primary-container); }
 .target .times { flex-wrap: wrap; }
 .target .times > span { flex-basis: 100%; }
-.target .times md-filled-tonal-button { --md-filled-tonal-button-container-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 14%, transparent); --md-filled-tonal-button-label-text-color: var(--on-hero); --md-filled-tonal-button-hover-label-text-color: var(--on-hero); --md-filled-tonal-button-pressed-label-text-color: var(--on-hero); --md-filled-tonal-button-focus-label-text-color: var(--on-hero); --md-filled-tonal-button-hover-state-layer-color: var(--on-hero); --md-filled-tonal-button-pressed-state-layer-color: var(--on-hero); --md-filled-tonal-button-container-height: 48px; --md-filled-tonal-button-leading-space: 8px; --md-filled-tonal-button-trailing-space: 8px; }
+.target .times md-filled-tonal-button { --md-filled-tonal-button-container-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 14%, transparent); --md-filled-tonal-button-label-text-color: var(--on-hero); --md-filled-tonal-button-hover-label-text-color: var(--on-hero); --md-filled-tonal-button-pressed-label-text-color: var(--on-hero); --md-filled-tonal-button-focus-label-text-color: var(--on-hero); --md-filled-tonal-button-hover-state-layer-color: var(--on-hero); --md-filled-tonal-button-pressed-state-layer-color: var(--on-hero); --md-filled-tonal-button-leading-space: 8px; --md-filled-tonal-button-trailing-space: 8px; }
 .target .set { position: absolute; right: 8px; bottom: 6px; --md-text-button-label-text-color: var(--on-hero); --md-text-button-hover-label-text-color: var(--on-hero); --md-text-button-focus-label-text-color: var(--on-hero); --md-text-button-pressed-label-text-color: var(--on-hero); --md-text-button-icon-color: var(--on-hero); --md-text-button-hover-icon-color: var(--on-hero); --md-text-button-focus-icon-color: var(--on-hero); --md-text-button-pressed-icon-color: var(--on-hero); }
 
 .today .group { margin-bottom: 16px; }
 .disc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
-.tasks .row { gap: 12px; padding: 10px 16px 10px 12px; }
 .tasks .more { color: var(--md-sys-color-on-surface-variant); font-weight: 400; white-space: nowrap; }
 .tasks .now { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .tasks .now .sub, .tasks .now .trail { color: inherit; }
 .tasks .now .disc { background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); }
 .tasks .done .disc { background: none; }
 .tasks .done .disc .mark { width: 32px; height: 32px; }
-.tasks .done .head { font-weight: 400; color: var(--md-sys-color-on-surface-variant); }
+.tasks .done .head { color: var(--md-sys-color-on-surface-variant); }
 .tasks .fresh .mark { animation: pop .8s .25s var(--spring) backwards; }
 .finish { display: grid; justify-items: center; gap: 16px; padding: 12px 0 24px; text-align: center; }
 .finish .shape { position: relative; display: grid; place-items: center; width: 112px; height: 112px; }
 .finish .cookie { position: absolute; inset: 0; fill: var(--md-sys-color-primary); animation: pop 1s .1s var(--spring) backwards; }
-.finish .shape md-icon { position: relative; --md-icon-size: 56px; width: 56px; height: 56px; color: var(--md-sys-color-on-primary); }
+.finish .shape md-icon { position: relative; --md-icon-size: 48px; width: 48px; height: 48px; color: var(--md-sys-color-on-primary); }
 
 .days { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); margin: 0; padding: 0; }
-.days li { display: grid; justify-items: center; gap: 8px; font-size: 13px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
+.days li { display: grid; justify-items: center; gap: 8px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--md-sys-color-on-surface-variant); }
 .days .mark, .days i { width: 32px; height: 32px; }
 .days i { display: grid; place-items: center; }
 .days i::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--md-sys-color-surface-container-highest); }
 .days .is { color: var(--md-sys-color-on-surface); font-weight: 700; }
 .days .is i::before { width: 26px; height: 26px; background: none; box-shadow: inset 0 0 0 2.5px var(--md-sys-color-primary); }
 
-.before { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 20px; overflow: hidden; color: inherit; text-decoration: none; outline: none; }
+.before { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; outline: none; }
 .before > div { min-width: 0; padding: 14px 16px; background: var(--md-sys-color-surface-container); }
 .before .ask { grid-column: 1 / -1; padding: 16px; overflow-x: auto; }
 .before .was, .before .is { display: grid; gap: 8px; align-content: start; }
@@ -77,6 +74,6 @@
 @media (min-width: 1000px) {
   .home { padding-top: 8px; }
   .target > a { padding: 24px 28px; }
-  .target .when { font-size: 44px; line-height: 52px; }
+  .target .when { font-size: 45px; line-height: 52px; }
   .first { max-width: 720px; }
 }
