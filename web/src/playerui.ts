@@ -8,6 +8,7 @@ import "@material/web/menu/menu-item.js";
 import "@material/web/ripple/ripple.js";
 import type { MdMenu } from "@material/web/menu/menu.js";
 import { html, nothing, render, svg } from "lit";
+import { ruleParts } from "./coach.ts";
 import type { Graph } from "./data.ts";
 import { icon, type IconName } from "./icon.ts";
 import { L, title } from "./i18n.ts";
@@ -34,6 +35,8 @@ export interface Ctx {
   detour(skill: string, d: Draft): Promise<boolean>;
   test(skill: string): void;
   leave(): void;
+  /** In a detour: closes its card, back to the problem under it. */
+  back?(): void;
 }
 export interface Item { icon: IconName; label: string; run(): void }
 
@@ -79,6 +82,20 @@ export function onEnter(run: () => void, over = false) {
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const move = (el: Element, frames: Keyframe[], ms: number, easing = "cubic-bezier(.05, .7, .1, 1)") => el.animate(frames, { duration: still() ? 0 : ms, easing, fill: "both" }).finished.catch(() => {});
+/** A card can be pulled down by its top edge to close it. */
+export function slide(el: HTMLElement, close: () => void) {
+  let id = -1, from = 0, since = 0, dy = 0;
+  const top = (e: PointerEvent) => { const t = e.target as Element; return !t.closest("button, a, md-icon-button, md-menu, md-text-button, [popover]") && (!!t.closest(".pv-bar") || e.clientY - el.getBoundingClientRect().top < 48); };
+  el.addEventListener("pointerdown", (e) => { if (e.button || !e.isPrimary || !top(e) || el.matches(".pv-sheet") && innerWidth >= 1100) return; id = e.pointerId; from = e.clientY; since = e.timeStamp; dy = 0; el.setPointerCapture(id); });
+  el.addEventListener("pointermove", (e) => { if (e.pointerId !== id) return; dy = Math.max(0, e.clientY - from); el.style.translate = `0 ${dy}px`; });
+  const end = (e: PointerEvent) => {
+    if (e.pointerId !== id) return;
+    id = -1;
+    if (e.type === "pointerup" && (dy > 120 || dy > 32 && dy / (e.timeStamp - since) > .5)) return close(); // from where it is
+    el.style.translate = ""; if (dy) el.animate([{ translate: `0 ${dy}px` }, { translate: "0 0" }], { duration: still() ? 0 : 200, easing: "cubic-bezier(.05, .7, .1, 1)" });
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
 /** Lets the keyboard slide away and gives its room back to the page. The field may stay: written lines are still read after the answer. */
 export async function dropBoard(ms = 200) {
   const b = document.querySelector<HTMLElement>(".mi-board");
@@ -99,6 +116,7 @@ export function fit(root: ParentNode, again = true) {
     el.classList.toggle("wide", el.scrollWidth > el.clientWidth + 1);
   }
 }
+export const rule = (s: string) => html`<div class="pv-rule">${ruleParts(s).map((x) => mline(x))}</div>`;
 export const mline = (s: string) => html`<div class="mline" tabindex="-1">${tex(`\\displaystyle ${s}`)}</div>`;
 
 export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra?: unknown }) {
@@ -106,7 +124,7 @@ export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra
   const pop = (e: Event) => { const b = e.currentTarget as HTMLElement, x = b.parentElement!.querySelector<HTMLElement>("[popover]")!; if (!x.togglePopover()) return; const r = b.getBoundingClientRect(); x.style.left = `${Math.max(8, Math.min(innerWidth - x.offsetWidth - 8, r.left + r.width / 2 - x.offsetWidth / 2))}px`; x.style.top = `${r.bottom + 4}px`; };
   const menu = (e: Event) => { const m = (e.currentTarget as HTMLElement).nextElementSibling as MdMenu; m.anchorElement = e.currentTarget as HTMLElement; m.open = !m.open; };
   return html`<header class="pv-bar">
-      <md-icon-button aria-label=${L("Simpan dan tutup", "Save and close")} title=${L("Simpan dan tutup", "Save and close")} @click=${() => c.leave()}>${icon("close")}</md-icon-button>
+      <md-icon-button aria-label=${c.back ? L("Kembali ke soal", "Back to the problem") : L("Simpan dan tutup", "Save and close")} title=${c.back ? L("Kembali ke soal", "Back to the problem") : L("Simpan dan tutup", "Save and close")} @click=${() => (c.back ?? c.leave)()}>${icon("close")}</md-icon-button>
       <h1 class="title-m">${o.title ?? ""}</h1>
       ${text ? html`<span class="pv-why"><md-icon-button aria-label=${L("Kenapa ini?", "Why this?")} title=${L("Kenapa ini?", "Why this?")} @click=${pop}>${icon("info")}</md-icon-button><div popover class="pv-pop body-m">${text}</div></span>` : nothing}
       <span class="sp"></span>${o.extra ?? nothing}
@@ -140,7 +158,7 @@ const check = () => svg`<path class="tick" d="M15 24.5l6.2 6.2L33.5 18.5" pathLe
 export function sheet(label: string, draw: () => { body: unknown; foot?: unknown }, o: { enter?(): void; closed?(): void } = {}) {
   const el = document.createElement("section"), back = document.activeElement as HTMLElement | null;
   el.className = "pv-sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", label);
-  const update = () => { const d = draw(); render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Kembali ke soal", "Back to the problem")} title=${L("Kembali ke soal", "Back to the problem")} @click=${() => close()}>${icon("back")}</md-icon-button><h2 class="title-m">${label}</h2></header><div class="pv-body">${d.body}</div>${d.foot ?? nothing}`, el); fit(el); };
+  const update = () => { const d = draw(); render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Kembali ke soal", "Back to the problem")} title=${L("Kembali ke soal", "Back to the problem")} @click=${() => close()}>${icon("close")}</md-icon-button><h2 class="title-m">${label}</h2></header><div class="pv-body">${d.body}</div>${d.foot ?? nothing}`, el); fit(el); };
   const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } };
   let open = true;
   const enter = o.enter ? onEnter(() => o.enter!(), true) : () => {};
@@ -153,6 +171,7 @@ export function sheet(label: string, draw: () => { body: unknown; foot?: unknown
     if (!quick) { back?.focus?.({ preventScroll: true }); o.closed?.(); }
   }
   document.body.append(el); document.documentElement.classList.add("pv-side"); addEventListener("keydown", key, true);
+  slide(el, () => void close());
   update(); (el.querySelector("md-icon-button") as HTMLElement).focus({ preventScroll: true });
   return { el, update, close, get open() { return open; } };
 }
@@ -166,6 +185,7 @@ export function choose(label: string, items: { label: string; run(): void }[]) {
   render(html`${items.map((x) => html`<button @click=${() => done(x.run)}><md-ripple></md-ripple>${x.label}</button>`)}`, d);
   d.addEventListener("cancel", (e) => { e.preventDefault(); void done(); });
   d.addEventListener("click", (e) => { if (e.target === d) void done(); });
+  slide(d, () => void done());
   document.body.append(d); d.showModal();
   return () => d.remove();
 }

@@ -117,7 +117,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     mf.smartSuperscript = false; // see leaveExponent
     mf.popoverPolicy = "off";
     mf.environmentPopoverPolicy = "off";
-    mf.setAttribute("aria-label", label ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
+    mf.setAttribute("aria-label", label?.replace(/[$\\{}=_\s]/g, "") ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
     mf.setAttribute("aria-describedby", `${uid}-${i}`);
     mf.addEventListener("keydown", (e) => onKeydown(e, mf), { capture: true });
     mf.addEventListener("beforeinput", (e) => onText(e as InputEvent, mf), { capture: true });

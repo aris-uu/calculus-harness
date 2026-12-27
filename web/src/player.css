@@ -5,6 +5,8 @@ html:has(.play) .mi-grip { height: 6px; }
 .play > .strips { grid-area: 1 / 1; z-index: 1; }
 .pv { grid-area: 2 / 1; min-height: 0; display: flex; flex-direction: column; background: var(--md-sys-color-surface); position: relative; transform-origin: 50% 0; }
 .play:not([data-depth="0"]) .pv { border-radius: 28px 28px 0 0; }
+.play:not([data-depth="0"]) .pv::before, .pv-sheet::before { content: ""; position: absolute; top: 8px; left: 50%; width: 32px; max-width: none; height: 4px; margin-left: -16px; border-radius: 2px; background: var(--md-sys-color-on-surface-variant); pointer-events: none; }
+.play:not([data-depth="0"]) .pv-bar, .pv-sheet .pv-bar { touch-action: none; user-select: none; -webkit-user-select: none; }
 .play:not([data-depth="0"]) { background: var(--md-sys-color-surface-container-high); }
 .pv-wait { grid-row: 1 / -1; display: grid; place-content: center; }
 .pv > *, .strips > * { width: 100%; max-width: 672px; margin-inline: auto; }
@@ -41,13 +43,17 @@ html:has(.play) .mi-grip { height: 6px; }
 .hear { display: grid; }
 .hear > * { animation: pv-in .35s var(--ease-in); }
 .card { border-radius: 16px; padding: 12px 16px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); display: grid; gap: 4px; }
-.card .row, .card.row { display: flex; align-items: flex-start; gap: 8px; }
+.card .row, .card.row { display: flex; align-items: flex-start; gap: 8px; min-height: 0; }
+.card .row { padding: 0; }
+.card.hint { gap: 8px; }
+.card.hint .links { margin-top: 0; }
+.card .more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.offer { margin-top: 12px; }
 .card .row > p, .card.row > p, .card.row > div { flex: 1; min-width: 0; }
 .card md-icon-button { --md-icon-button-icon-size: 20px; --md-icon-button-state-layer-height: 40px; --md-icon-button-state-layer-width: 40px; --md-icon-button-icon-color: currentColor; margin: -8px -8px -8px 0; width: 48px; height: 48px; }
 .card .mline { font-size: 20px; }
 .card .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 0 -12px; }
 .card.stop .links { margin-left: 0; margin-top: 8px; }
-.card .head { align-items: center; min-height: 24px; }
 .card .muted { color: inherit; }
 .card.back, .card.good { align-items: center; grid-template-columns: auto 1fr; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
 .card.back { display: flex; gap: 12px; }
@@ -59,7 +65,7 @@ html:has(.play) .mi-grip { height: 6px; }
 .pv-tools { flex: none; display: flex; align-items: center; min-height: 56px; padding: 0 4px; }
 .pv-dock { flex: none; display: grid; gap: 12px; padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
 .pv-dock.said:has(.row, .won, p) { background: var(--md-sys-color-surface-container); border-radius: 28px 28px 0 0; padding-top: 20px; animation: pv-up .4s var(--ease-in); }
-.pv-dock .row { display: flex; align-items: center; gap: 16px; min-height: 48px; }
+.pv-dock .row { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 0; }
 .pv-dock .row > p { flex: 1; min-width: 0; }
 .pv-acts { display: flex; align-items: center; gap: 8px; }
 .pv-acts .main { flex: 1; }
@@ -81,8 +87,8 @@ html:has(.play) .mi-grip { height: 6px; }
 .teach { display: grid; gap: 20px; padding: 16px 0; }
 .pv-idea { font-size: 22px; line-height: 34px; letter-spacing: 0; text-wrap: pretty; }
 /* on the card's own colour a tonal button would vanish */
-.card md-filled-tonal-button { --md-filled-tonal-button-container-color: var(--md-sys-color-secondary); --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-focus-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-state-layer-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-state-layer-color: var(--md-sys-color-on-secondary); }
-.pv-rule { display: grid; justify-items: center; padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-size: 20px; }
+.card md-filled-tonal-button { --md-filled-tonal-button-icon-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-icon-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-focus-icon-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-icon-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-container-color: var(--md-sys-color-secondary); --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-focus-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-state-layer-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-state-layer-color: var(--md-sys-color-on-secondary); }
+.pv-rule { contain: inline-size; width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2em; padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-size: 20px; }
 .pv-trap { display: flex; gap: 12px; align-items: flex-start; }
 .pv-trap md-icon { color: var(--md-sys-color-tertiary); flex: none; }
 .pv-example { display: grid; gap: 20px; padding: 16px 0; }
@@ -116,6 +122,7 @@ html:has(.play) .mi-grip { height: 6px; }
 .pv-sheet > * { width: 100%; max-width: 672px; margin-inline: auto; }
 .pv-sheet .pv-body { padding-top: 8px; gap: 20px; }
 @media (min-width: 1100px) {
+  .pv-sheet::before { display: none; }
   .pv-sheet { inset: 0 0 0 auto; width: 500px; border-radius: 16px 0 0 16px; box-shadow: var(--el1); animation-name: pv-aside; }
   html.pv-side #app { padding-right: 500px; }
   html.pv-side .mi-board { right: 500px; }
@@ -124,10 +131,10 @@ html:has(.play) .mi-grip { height: 6px; }
 /* a detour lies over the problem it came from */
 .strips .strip { position: relative; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 0; background: none; color: var(--md-sys-color-on-surface-variant); font: 400 14px/20px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; overflow: hidden; animation: pv-fade .4s; }
 .strips .strip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.strips .strip md-icon { flex: none; }
 .under { display: block; height: 10px; border-bottom: 2px solid var(--md-sys-color-outline-variant); }
 
 .pv-choose { width: 100%; max-width: 600px; margin: auto auto 0; padding: 0 0 calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; box-shadow: var(--el1); background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); animation: pv-up .35s var(--ease-in); }
+.pv-choose { touch-action: none; }
 .pv-choose::before { content: ""; display: block; width: 32px; height: 4px; margin: 22px auto; border-radius: 2px; background: var(--md-sys-color-on-surface-variant); }
 .pv-choose button { position: relative; display: block; width: 100%; min-height: 56px; padding: 8px 24px; border: 0; background: none; color: inherit; font: 400 16px/24px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; outline-offset: -3px; }
 .pv-ask { min-width: 280px; max-width: min(400px, calc(100vw - 48px)); border: 0; box-shadow: var(--el3); padding: 24px; border-radius: 28px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }

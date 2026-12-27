@@ -8,13 +8,13 @@ import type { Activity, Draft } from "./learn/types.ts";
 import type { InputVariant } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
 import type { PlotView } from "./plot.ts";
-import { bar, copyLink, dock, dropBoard, fit, focusMain, mline, nameOf, onEnter, onHide, sheet, stopwatch, type Ctx, type Sheet, type View } from "./playerui.ts";
+import { bar, copyLink, dock, dropBoard, fit, focusMain, mline, nameOf, rule, onEnter, onHide, sheet, stopwatch, type Ctx, type Sheet, type View } from "./playerui.ts";
 import { stepList } from "./solution.ts";
 import { rich, svg, text } from "./tex.ts";
 
 const teach = (l: Lesson, plot: HTMLElement | null) => html`
   <p class="pv-idea">${text(l.idea)}</p>
-  ${l.rule ? html`<div class="pv-rule">${mline(l.rule)}</div>` : nothing}
+  ${l.rule ? rule(l.rule) : nothing}
   ${plot ? plot : l.f ? html`<div class="figure">${svg(l.f)}</div>` : nothing}
   ${l.trap ? html`<div class="pv-trap">${icon("warn")}<p class="body-l"><span class="sr">${L("Sering salah: ", "Common mistake: ")}</span>${text(l.trap)}</p></div>` : nothing}`;
 async function plotFor(l: Lesson): Promise<{ el: HTMLElement; view: PlotView } | null> {

@@ -29,6 +29,26 @@ export function place(st: Step[], lines: Line[], from = 0): { step: number; othe
   return { step: Math.min(far + 1, st.length - 1), other: !known };
 }
 
+// ---- the answer and its steps ----
+const bare = (l: string) => l.replace(/\$/g, "").trim().replace(/\s*=$/, "").trim();
+const NAME = /^(?:\\text\{[^}]*\}|\\d?frac\{d\\?\w*\}\{d\\?\w+\}|(?:\([a-z][+-][a-z]\)|[A-Za-z])(?:_\{?\w+\}?|'|\((?:[\w,.-]|\\pi)*\))*)$/;
+/** What the question asks for, written before the field: "A". Empty: only "=". Never a calculation of the last step (34\times10+6), which would give the answer away. */
+export function ending(v: InputVariant & { st?: Step[] }): string {
+  if (v.l?.[0]) return bare(v.l[0]);
+  const last = v.st?.findLast((s) => s.a !== undefined), l = bare(last?.l ?? ""), tight = l.replace(/\s/g, "");
+  if (!l || last!.a !== v.a[0] || !NAME.test(tight)) return "";
+  return l;
+}
+/** The question with that prefix, for a single field. */
+export const single = <V extends InputVariant>(v: V): V => ({ ...v, l: [`$${ending(v)} =$`] });
+/** The steps before the answer that get a line: those with a left side, or all of them when none has one. */
+export function stepRows(st: Step[] | undefined): number[] {
+  if (!st) return [];
+  const last = st.findLastIndex((s) => s.a !== undefined), all = st.map((_, i) => i).filter((i) => i < last), own = all.filter((i) => st[i].l && st[i].a !== undefined);
+  return own.length ? own : all;
+}
+export const stepLine = (st: Step[], i: number): { l: string; x: string; step: number; name?: string } => (st[i].l && st[i].a !== undefined ? { l: bare(st[i].l!), x: "", step: i } : { l: "", x: "", step: i, name: st[i].d });
+
 // ---- hints ----
 export type Level = 1 | 2 | 3 | 4 | 5;
 /** The levels there is something to say on, for one step. */
@@ -75,7 +95,7 @@ export function departs(st: Step[], d: Draft, own: string, worked = false): numb
   const m = d.more ?? {};
   if (m.marked !== undefined) return m.marked;
   if (m.tag) { const i = st.findIndex((s) => (s.k ?? own) === m.tag); if (i >= 0) return i; }
-  if (worked && d.lines.length > 1) { const ok = d.lines.map((l) => stepOf(st, l)), bad = ok.indexOf(-1); if (bad > 0 && ok[bad - 1] >= 0) return Math.min(ok[bad - 1] + 1, st.length - 1); }
+  if (worked && d.lines.length > 1) { const ok = d.lines.filter((l) => l.x).map((l) => stepOf(st, l)), bad = ok.indexOf(-1); if (bad > 0 && ok[bad - 1] >= 0) return Math.min(ok[bad - 1] + 1, st.length - 1); }
   return null;
 }
 
@@ -109,3 +129,13 @@ export function practised(s: Session, g: Graph): string[] {
 }
 /** A stable number for shuffling: the same question looks the same after a reload. */
 export const seedOf = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+/** A rule in parts: they stand side by side, or under each other where there is no room. */
+export const ruleParts = (s: string) => {
+  const out = [""]; let deep = 0;
+  for (const t of s.split(/(\\qquad|\\begin|\\end|\\left(?![a-z])|\\right(?![a-z])|\\[{}]|[{}])/)) {
+    if (t === "\\qquad" && !deep) { out.push(""); continue; }
+    if (t === "{" || t === "\\begin" || t === "\\left") deep++; else if (t === "}" || t === "\\end" || t === "\\right") deep--;
+    out[out.length - 1] += t;
+  }
+  return out.map((x) => x.trim()).filter(Boolean);
+};

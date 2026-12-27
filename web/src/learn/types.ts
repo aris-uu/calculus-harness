@@ -75,7 +75,9 @@ export interface Run { wins: string[]; fast: number; misses: number; count: numb
 /** Unfinished work on a problem: everything needed to come back to the same line. part: an answer without typing that is not complete yet, so not to be checked. */
 export interface Draft { lines: Line[]; at: number; value?: unknown; part?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[];
   /** The player's own notes: what it has said and shown on this question so far. */
-  more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[] } }
+  more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[];
+    /** Hint levels shown for the step in hintAt. */ shown?: number[];
+    /** The steps are open: which one each line stands for, the answer (-1) last. */ rows?: number[] } }
 /** What is shown under the student's work. step: number of a solution step. */
 export type Card =
   | { t: "say"; text: string; known?: boolean }          // response to a wrong answer; known: written for exactly this mistake

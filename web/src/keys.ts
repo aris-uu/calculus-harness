@@ -48,7 +48,7 @@ export function padFor(v: InputVariant, topic = "", worksheet = false): Pad {
   const line = asked.has("y") && /garis/i.test(v.p); // a line is written in x
   const vars = [...new Set([...letters(shown), ...(line ? ["x"] : [])])].filter((c) => !asked.has(c)).sort((a, b) => "xy".includes(b) ? ("xy".includes(a) ? a.localeCompare(b) : 1) : "xy".includes(a) ? -1 : a.localeCompare(b));
   const trig = /\\(sin|cos|tan|sec|csc|cot|arc\w+|theta)|\^\{?\\circ|radian/.test(all + v.p);
-  const log = /\\(ln|log|exp)|(^|[^a-zA-Z\\])e(?![a-zA-Z])/.test(all);
+  const log = /\\(ln|log|exp)|(^|[^a-zA-Z\\])e(?![a-zA-Z])/.test(all) || /waktu paruh|half-life/i.test(v.p);
   const context = [
     ...vars,
     ...(/\\theta/.test(all) ? ["theta"] : []),
@@ -68,8 +68,7 @@ export function padFor(v: InputVariant, topic = "", worksheet = false): Pad {
   if (!worksheet && !row.length && simple) return { simple, context, main: SIMPLE };
   const extra = worksheet ? ["x","=","sin","cos","ln"] : [];
   const top = [...new Set([...row,...context,...extra])];
-  const main = FULL.map(k => worksheet && k === "submit" ? "next" : k);
-  return { simple:false, context:[...top.slice(0,5),"more"], main };
+  return { simple:false, context:[...top.slice(0,5),"more"], main: FULL };
 
 }
 

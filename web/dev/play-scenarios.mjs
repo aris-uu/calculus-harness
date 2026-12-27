@@ -40,7 +40,7 @@ export default {
   async today(p) {
     const due = await old(p, +(process.env.DUE ?? 4));
     await p.wait(800); await p.page.reload(); await p.wait(1500); await p.shot("home");
-    await p.page.locator(".today md-filled-button.big").click(); await p.wait(1200);
+    await p.page.locator(".today md-filled-button.full").click(); await p.wait(1200);
     const seen = [];
     for (let i = 0; i < 25; i++) {
       const s = await p.session(), a = s.now; if (s.ended || !a) break;
@@ -48,9 +48,25 @@ export default {
       if (a.mode === "review" || i < 6) await p.shot(`${i}-${a.mode ?? a.t}`);
       await pass(p);
       if ((await p.session()).done.length <= s.done.length) throw new Error(`stuck: ${seen.join(" ")}`);
-      if (i === 3) { await p.goto("#/"); await p.shot("home-between"); await p.page.locator(".today md-filled-button.big").click(); await p.wait(1000); }
+      if (i === 3) { await p.goto("#/"); await p.shot("home-between"); await p.page.locator(".today md-filled-button.full").click(); await p.wait(1000); }
     }
     console.log("due:", due.join(" ")); console.log(seen.join("\n")); await p.shot("end"); await p.goto("#/"); await p.shot("home-after");
+  },
+  /** One field for the answer; after a mistake the steps, with their left sides written. Q=<question>/<version> picks another one. */
+  async steps(p) {
+    const rows = () => p.page.evaluate(() => [...document.querySelectorAll(".ws .mi-item")].map((e) => `${e.querySelector(".ws-name")?.innerText ?? ""}[${e.querySelector(".ws-label .katex-mathml annotation")?.textContent ?? ""}] ${e.querySelector("math-field").value}${e.querySelector(".ws-mark md-icon") ? " ok" : ""}${e.classList.contains("ws-active") ? " <" : ""}`));
+    const put = async (x) => { await p.type([x], true); await p.enter(); console.log(x, "->", (await rows()).join(" | "), "::", await p.page.evaluate(() => document.querySelector(".hear")?.innerText.replace(/\s+/g, " ") ?? "")); };
+    const q = process.env.Q ?? "i_area_y.3/0"; await p.goto(`#/soal/${q}`); await p.wait(1800); await p.shot("start");
+    const v = await p.page.evaluate(async (q) => { const [id, n] = q.split("/"); return (await (await import("/src/data.ts")).loadQuestion(id)).v[+n]; }, q);
+    if (await p.page.getByText("Tulis langkah").count()) throw new Error("steps offered before a mistake");
+    await put(v.bad?.[0]?.[0] ?? "7"); await p.shot("wrong");
+    await p.click("Tulis langkah"); await p.shot("open"); console.log("open:", (await rows()).join(" | "));
+    await put("7y"); await p.shot("step-wrong");
+    await p.click("Petunjuk"); await p.shot("hint"); await p.page.reload(); await p.wait(1800); console.log("reloaded:", (await rows()).join(" | ")); await p.shot("reloaded");
+    for (const s of v.st.slice(0, -1).filter((s) => s.a && s.l)) await put(s.a);
+    await p.shot("steps-done"); await put(v.a[0]); await p.shot("right");
+    if (!/Benar/.test(await p.page.evaluate(() => document.querySelector(".pv-dock")?.innerText ?? ""))) throw new Error("the right answer did not end the question");
+    const a = (await p.attempts()).at(-1); console.log(JSON.stringify({ first: a.first, out: a.out, tries: a.tries, help: a.help, lines: a.lines }));
   },
   /** Everything that can be said about a wrong answer, and the ways to get help. */
   async help(p) {
@@ -58,7 +74,7 @@ export default {
     const v = await p.item();
     await p.type([v.bad?.[0]?.[0] ?? "7"]); await p.enter(); await p.shot("known-wrong");
     await p.page.reload(); await p.wait(1500); await p.shot("reloaded");
-    for (let i = 1; i <= 5; i++) { await p.click("Petunjuk"); await p.shot(`hint-${i}`); if (await p.page.locator(".pv-sheet").count()) await p.click("Kembali ke soal"); }
+    for (let i = 1; i <= 5; i++) { if (i === 1) await p.click("Petunjuk"); else { const b = p.page.locator(".card.hint .more md-filled-tonal-button"); console.log("next hint:", await b.innerText()); await b.click(); await p.wait(700); } await p.shot(`hint-${i}`); if (await p.page.locator(".pv-sheet").count()) await p.click("Kembali ke soal"); }
     await p.click("Aku bingung"); await p.shot("stuck"); await p.click("Tidak paham soalnya"); await p.shot("alike");
     await p.page.locator(".pv-menu md-icon-button").click(); await p.shot("menu"); await p.page.keyboard.press("Escape");
     await p.click("Kunci"); await p.shot("key"); await p.click("Semua"); await p.shot("key-all"); await p.click("Soal baru"); await p.shot("fresh");
@@ -75,6 +91,20 @@ export default {
     for (let i = 0; i < 8 && (await p.session()).open.length; i++) { await p.solve(); await p.shot(`detour-${i}`); }
     const s = await p.session(); console.log("same problem:", s.now.q === before.now.q && s.now.v === before.now.v, JSON.stringify(s.draft.lines));
     await p.shot("back");
+  },
+  /** The card of a detour: X, a pull, a tap on what is under it and the browser's back button all lead to the problem. */
+  async card(p) {
+    const SK = "t_chain", at = async () => { const s = await p.session(); return `${s.open.length} deep, ${await p.page.evaluate(() => `${location.hash} pv=${history.state?.pv ?? 0}`)}`; };
+    const deep = async () => { await p.goto("#/"); await p.wait(300); await p.page.evaluate(async () => { const log = await import("/src/learn/log.ts"), plan = await import("/src/learn/plan.ts"), d = await import("/src/data.ts"), g = await d.loadGraph(), s = log.session(), k = s.now.skills?.[0] ?? s.now.skill, w = g.nodes.find((x) => x.les && x.id !== k).id; log.setSession(await plan.detour(g, s, w, s.draft ?? { lines: [], at: 0, help: 0, steps: 0, tries: 0, ms: 0 })); }); await p.goto("#/latihan"); await p.wait(1800); };
+    await p.goto("#/"); await p.begin({ t: "skill", id: SK }); await until(p, "problem"); const q = (await p.session()).now.q;
+    const same = async (how) => { const s = await p.session(), ok = !s.open.length && s.now.q === q && (await p.page.evaluate(() => location.hash)) !== "#/"; console.log(how, "->", await at(), ok ? "ok" : "WRONG"); if (!ok) throw new Error(how); };
+    const drag = async (dy, steps) => { const b = await p.page.locator(".pv:last-of-type .pv-bar h1").boundingBox(); await p.page.mouse.move(b.x + 20, b.y + 10); await p.page.mouse.down(); await p.page.mouse.move(b.x + 20, b.y + 10 + dy, { steps }); await p.wait(120); if (dy > 60) await p.shot("pulled"); await p.page.mouse.up(); await p.wait(900); };
+    await deep(); console.log("open:", await at()); await p.shot("card"); await drag(30, 6); if (!(await p.session()).open.length) throw new Error("a small pull closed it"); console.log("small pull ->", await at());
+    await p.page.locator(".pv:last-of-type .pv-bar md-icon-button").first().click(); await p.wait(900); await same("X"); await p.shot("back");
+    await deep(); await drag(260, 12); await same("pull");
+    await deep(); await p.page.goBack(); await p.wait(900); await same("browser back");
+    await deep(); await p.page.locator(".strip").click(); await p.wait(900); await same("tap under it");
+    await p.page.locator(".pv-bar md-icon-button").first().click(); await p.wait(900); console.log("X on the problem ->", await p.page.evaluate(() => location.hash));
   },
   /** A whole paper. */
   async mock(p) {

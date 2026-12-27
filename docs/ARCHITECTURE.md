@@ -46,7 +46,7 @@ When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" wit
 | `src/data.ts`, `src/i18n.ts`, `src/learn/types.ts` | shared shapes: change only in small, additive ways |
 | `src/math.ts` | reading and comparing maths, form of answers |
 | `src/lines.ts` | line-by-line checker: `checkLine(v, lines, i): LineVerdict`, `finalLine(...)` |
-| `src/worksheet.ts` | working area with several lines, chips for left sides, copy line, undo: `mountWorksheet(host, v, opts): WorksheetView` |
+| `src/worksheet.ts` | the steps under a question, one row each with its left side written, the answer last: `mountSteps(host, v, opts): StepsView` |
 | `src/mathinput.ts`, `src/keys.ts` | one maths field and the docked keyboard |
 | `src/kinds/index.ts` | all questions without typing: `mountKind(host, kind, v, opts): KindView` |
 | `src/plot.ts` | interactive plot: `mountPlot(host, spec, opts): PlotView` |
@@ -59,6 +59,14 @@ When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" wit
 | `src/classes.ts`, `src/sheet.ts` | lecturer page, printable sheets, quiz builder |
 | `worker.ts`, `auth.ts`, `migrations/`, `results-server.ts` | server on Cloudflare and on this PC |
 | `src/probe.ts`, `results.ts`, `graph.ts`, `engine.ts` | the first test, its results, the full graph |
+
+### Answer, steps, hints and cards (2026-12-27)
+
+- A typed question starts with **one field with its prefix** (`A =`). The prefix is a name, never a calculation: `34 \times 10 + 6 =` would give the answer away, so there it is only `=`.
+- **Tulis langkah** appears after a wrong answer. Each step has its left side (or its name) written; a right step opens the next one. Steps are never required, and are not offered without help or in mock tests.
+- A **hint card** keeps what it has shown for this step. Its button names what comes next (rule, example, answer to the step), so Petunjuk below is off until the student moves on.
+- A **detour is a card** over its problem: X, a pull down on its top edge, a tap on the problem above it and the browser's back button all return to the problem. X on the problem itself leaves the session. Sheets close the same way.
+- Long rules are parted at `\qquad` where there is no room (`ruleParts`).
 
 ### Interfaces between them
 
@@ -73,9 +81,9 @@ export type LineVerdict =
   | { kind: "unsure" };                                     // couldn't check: said honestly, never counted as wrong
 export function checkLine(v: InputVariant, lines: Line[], i: number): LineVerdict;
 
-// worksheet.ts: also used with one line only
-export interface WorksheetView { lines(): Line[]; mark(i: number, v: LineVerdict | null): void; focus(i?: number): void; setDisabled(b: boolean): void; destroy(): void }
-export function mountWorksheet(host: HTMLElement, v: InputVariant, o: { lines?: Line[]; live: boolean; onLine(i: number): void; onChange(): void }): WorksheetView; // live: check each line on Enter
+// worksheet.ts: only opened after a mistake; until then a question has one field, `single(v)` in coach.ts, with `ending(v)` as its prefix
+export interface Row extends Line { step: number; name?: string } // step: -1 for the answer; name: shown when the step has no left side
+export function mountSteps(host: HTMLElement, v: InputVariant, o: { rows: Row[]; onLine(i: number): void; onChange(): void }): StepsView;
 
 // kinds/index.ts
 export interface KindView { value(): unknown | null; set(value: unknown): void; setDisabled(b: boolean): void; reveal(): void; destroy(): void } // null: nothing to check yet; reveal: marks the right answer in place

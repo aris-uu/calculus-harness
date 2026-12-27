@@ -8,7 +8,7 @@ import * as log from "./learn/log.ts";
 import { learner } from "./learn/model.ts";
 import { advance, back, detour, startSession, today } from "./learn/plan.ts";
 import type { Activity, Goal, Session, Task } from "./learn/types.ts";
-import { dock, fit, focusMain, move, nameOf, onEnter, ring, type Ctx, type Moved, type View } from "./playerui.ts";
+import { dock, fit, focusMain, move, nameOf, onEnter, ring, slide, type Ctx, type Moved, type View } from "./playerui.ts";
 import { text } from "./tex.ts";
 import "@material/web/progress/circular-progress.js";
 
@@ -21,7 +21,7 @@ export async function show(root: HTMLElement, arg: string) {
   const shared = location.hash.replace(/^#\/?/, "").startsWith("soal/") ? arg.split("/") : null;
   let alive = true, view: View | undefined, s: Session, turn = 0;
   const wait = setTimeout(() => { if (alive) render(html`<div class="pv-wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`, el); }, 300);
-  const end = () => { alive = false; clearTimeout(wait); view?.destroy(); document.querySelectorAll(".pv-sheet, .pv-choose, .pv-ask, .pv-snack").forEach((x) => x.remove()); document.documentElement.classList.remove("pv-side"); };
+  const end = () => { alive = false; clearTimeout(wait); removeEventListener("popstate", popped); view?.destroy(); document.querySelectorAll(".pv-sheet, .pv-choose, .pv-ask, .pv-snack").forEach((x) => x.remove()); document.documentElement.classList.remove("pv-side"); };
 
   let g: Graph;
   /** A shared problem has a small session of its own, so that opening a link never touches the day's practice. */
@@ -37,6 +37,14 @@ export async function show(root: HTMLElement, arg: string) {
     try { keep(await startSession(g, goal)); await paper(); } catch (e) { console.warn(e); if (alive) trouble(() => void begin(goal, way)); return; }
     if (alive) await open(way);
   };
+
+  // ---- a detour is a card: X, a pull down, a tap on what is under it and the browser's back button all close it ----
+  let here = location.hash;
+  const closeCard = () => { if (!alive || !s.open.length) return; keep(back(g, s)); void open("back"); };
+  /** One entry in the browser's history per open card. */
+  const entries = () => { here = location.hash; const n = history.state?.pv ?? 0, d = s.ended ? 0 : s.open.length; if (d > n) history.pushState({ ...history.state, pv: d }, ""); else if (d < n) history.go(d - n); };
+  const popped = () => { if (alive && s && location.hash === here && (history.state?.pv ?? 0) < s.open.length) closeCard(); };
+  addEventListener("popstate", popped);
 
   // ---- pages ----
   const parent = async (a: Activity) => { if (a.t !== "problem") return nameOf(g, a.skill); const q = await loadQuestion(a.q); return q.v[a.v % q.v.length].p; };
@@ -69,7 +77,9 @@ export async function show(root: HTMLElement, arg: string) {
       },
       test: (skill) => void begin({ t: "test", id: skill }),
       leave: () => go("#/"),
+      ...(s.open.length ? { back: closeCard } : {}),
     };
+    if (s.open.length) slide(page, closeCard);
     const depth = s.open.length, left = s.open.at(-1)?.skill;
     const pages = async (): Promise<View> => {
       if (s.mock) return (await import("./mock.ts")).mountMock(page, s, g, { save: keep, leave: c.leave, again: (lost) => void begin({ t: "fix", paper: (s.goal as { id: string }).id, lost }) });
@@ -88,10 +98,10 @@ export async function show(root: HTMLElement, arg: string) {
     try { const v = await pages(); if (!alive || mine !== turn) { v.destroy(); return; } view = v; }
     catch (e) { console.error(e); if (alive && mine === turn) trouble(() => void open("first")); return; }
     // how deep: the problems waiting underneath, the nearest one with its statement
-    render(html`${strips.map((p, i) => (i === strips.length - 1 ? html`<button class="strip" aria-label=${L("Kembali ke soal", "Back to the problem")} title=${L("Kembali ke soal", "Back to the problem")} @click=${() => { keep(back(g, s)); void open("back"); }}><md-ripple></md-ripple>${icon("back")}<span>${text(p)}</span></button>` : html`<i class="under"></i>`))}`, stack as HTMLElement);
+    render(html`${strips.map((p, i) => (i === strips.length - 1 ? html`<button class="strip" aria-label=${L("Kembali ke soal", "Back to the problem")} title=${L("Kembali ke soal", "Back to the problem")} @click=${closeCard}><md-ripple></md-ripple><span>${text(p)}</span></button>` : html`<i class="under"></i>`))}`, stack as HTMLElement);
     el.style.setProperty("--strips", `${strips.length ? 48 + (strips.length - 1) * 10 : 0}px`);
     el.dataset.depth = String(strips.length);
-    page.style.opacity = ""; fit(page);
+    page.style.opacity = ""; fit(page); entries();
     const gone = () => { was?.remove(); };
     if (way === "over") { page.style.zIndex = "2"; await move(page, [{ translate: "0 100%" }, { translate: "0 0" }], 450); gone(); }
     else if (way === "back" && was) { was.style.zIndex = "2"; await Promise.all([move(was, [{}, { translate: "0 100%" }], 320, "cubic-bezier(.3, 0, .8, .15)"), move(page, [{ scale: ".97", opacity: .6 }, { scale: "1", opacity: 1 }], 400)]); gone(); }

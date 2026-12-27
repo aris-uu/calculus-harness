@@ -1,6 +1,6 @@
 // One question: the statement stays in view, the work is checked, and whatever is said about it appears in one place, right under the work.
 import { html, nothing, render } from "lit";
-import { attempt, checkStep, draft0, independent, keyStep, levels, more, nextLevel, offerStop, place, response, seedOf, skillAt, stepQuestion, strict, type Level, type Problem } from "./coach.ts";
+import { attempt, checkStep, draft0, ending, independent, keyStep, levels, more, nextLevel, offerStop, place, response, seedOf, single, skillAt, stepLine, stepOf, stepQuestion, stepRows, strict, type Level, type Problem } from "./coach.ts";
 import { isInput, loadLesson, loadQuestion, type InputVariant, type Lesson } from "./data.ts";
 import { icon } from "./icon.ts";
 import { L } from "./i18n.ts";
@@ -12,14 +12,11 @@ import { check } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
 import { fill, openLesson } from "./lesson.ts";
 import type { PlotView } from "./plot.ts";
-import { bar, choose, copyLink, dock, dropBoard, fit, focusMain, lower, mline, nameOf, onEnter, onHide, ring, snack, stopwatch, teachable, type Ctx, type Item, type Moved, type Sheet, type View } from "./playerui.ts";
+import { bar, choose, copyLink, dock, dropBoard, fit, focusMain, lower, mline, nameOf, rule, onEnter, onHide, ring, snack, stopwatch, teachable, type Ctx, type Item, type Moved, type Sheet, type View } from "./playerui.ts";
 import { openAlike, openKey, solution } from "./solution.ts";
 import { rich, svg, text } from "./tex.ts";
-import type { WorksheetView } from "./worksheet.ts";
+import type { StepsView } from "./worksheet.ts";
 
-const LEVEL: Record<Level, () => string> = {
-  1: () => L("Petunjuk", "Hint"), 2: () => L("Pertanyaan", "Question"), 3: () => L("Aturan", "Rule"), 4: () => L("Contoh serupa", "Similar example"), 5: () => L("Jawaban langkah ini", "Answer to this step"),
-};
 /** Long statements get smaller type, so that the work keeps its room. */
 export const sizeOf = (p: string) => (p.replace(/\$[^$]*\$/g, "xxxxxx").length > 150 ? "small" : "");
 const quietTitle: Partial<Record<Problem["mode"], () => string>> = {
@@ -31,16 +28,21 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const typed = isInput(v), sheeted = typed && !!v.w && v.a.length === 1, quiet = strict(a.mode), given = a.supplied ?? [], sol = solution(v);
   const [mathinput, worksheet, linesMod, kinds, plotMod] = await Promise.all([
     typed ? import("./mathinput.ts") : null, sheeted ? import("./worksheet.ts") : null, sheeted ? import("./lines.ts") : null, typed ? null : import("./kinds/index.ts"), v.g && q.kind !== "graph" ? import("./plot.ts") : null]);
+  const end = sheeted ? ending(v) : "", asked = sheeted ? single(v) : v, rowsOf = sheeted && !quiet ? stepRows(st) : [];
   const alike = q.v.length > 1 && sol ? q.v[(n + 1) % q.v.length] : null;
   const rules = new Map<string, Lesson>(); // rules of the skills in this question, fetched before anyone asks
   if (!quiet) await Promise.all([...new Set([own, ...(st ?? []).map((_, i) => skillAt(st, i, own))])].filter((k) => c.g.byId.get(k)?.les).map((k) => loadLesson(k).then((l) => { rules.set(k, l); }, () => {})));
   const model: Learner = await learner(c.g);
   const d = structuredClone(d0 ?? draft0()), m = (d.more ??= {}), time = stopwatch(d.ms);
+  if (sheeted && !m.rows && d.lines.length > 1) { // kept from before the answer had a field of its own
+    const old = d.lines.filter((l) => l.x);
+    if (d.tries && rowsOf.length) { m.rows = [...old.map(() => -1), -1]; d.lines = [...old, { l: end, x: "" }]; } else d.lines = old.slice(-1);
+  }
   if (c.returned) m.card = { t: "back", skill: c.returned };
 
   const work = document.createElement("div"), key = document.createElement("div");
   work.className = "work"; key.className = "slot";
-  let input: MathInput | undefined, ws: WorksheetView | undefined, kind: KindView | undefined, plot: PlotView | undefined, over: Sheet | undefined;
+  let input: MathInput | undefined, ws: StepsView | undefined, kind: KindView | undefined, plot: PlotView | undefined, over: Sheet | undefined;
   let phase: "work" | "busy" | "right" | "wrong" | "spent" = "work", moved: Moved[] = [], dead = false;
   const plotEl = document.createElement("div");
   if (plotMod && v.g) { plotEl.className = "figure plot"; plot = plotMod.mountPlot(plotEl, v.g); }
@@ -48,7 +50,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   // ---- keeping the work ----
   const store = () => {
     d.ms = time.ms();
-    if (ws) d.lines = ws.lines(); else if (input && m.card?.t !== "ask") d.lines = input.values().map((x, i) => ({ l: typed ? v.l?.[i] ?? "" : "", x }));
+    if (ws) { d.lines = ws.lines(); m.rows = ws.steps(); } else if (input && m.card?.t !== "ask") d.lines = input.values().map((x, i) => ({ l: sheeted ? end : typed ? v.l?.[i] ?? "" : "", x }));
     if (kind) { d.value = kind.value() ?? undefined; d.part = d.value === undefined ? kind.draft() ?? undefined : undefined; }
     if (phase === "work" || phase === "wrong" || phase === "spent") c.save(d);
   };
@@ -63,38 +65,57 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (!typed) {
       kind = kinds!.mountKind(work, q.kind, v, { seed: seedOf(`${c.s.id}${a.q}${n}`), onChange: () => { store(); draw(); }, onSubmit: answer });
       if ((d.value ?? d.part) !== undefined) kind.set(d.value ?? d.part);
-    } else if (sheeted) {
-      ws = worksheet!.mountWorksheet(work, v, { lines: d.lines.length ? d.lines : undefined, live: !quiet, onLine, onChange: store });
-      if (!quiet) recheck(d.lines.length);
-      if (focus) ws.focus();
+    } else if (m.rows) {
+      const n = d.lines.length - 1, rows = d.lines.map((l, i) => ({ ...l, step: m.rows![i] ?? -1, ...(!l.l && i < n && st?.[m.rows![i]] ? { name: st[m.rows![i]].d } : {}) }));
+      ws = worksheet!.mountSteps(work, v, { rows, onLine, onChange: store });
+      const open = recheck();
+      if (focus) { ws.focus(open < 0 ? n : open); }
     } else {
       const old = input;
-      input = mathinput!.mountMathInput(work, v, { onSubmit: answer, onChange: store });
+      input = mathinput!.mountMathInput(work, asked as InputVariant, { onSubmit: answer, onChange: store });
       old?.destroy();
       fill(work, d.lines.map((l) => l.x));
       if (focus) input.focus(0);
     }
   }
-  /** Ticks for the first n lines, after coming back or after a change further up. */
-  function recheck(n: number, from = 0): LineVerdict[] {
-    const all = ws!.lines(), out: LineVerdict[] = [];
-    for (let i = from; i < Math.min(n, all.length); i++) { const r = linesMod!.checkLine(v as InputVariant, all, i); if (r.kind !== "nudge" && r.kind !== "ask") { ws!.mark(i, r); out.push(r); } }
-    return out;
+  /** What a line is worth. A step that is asked for by name is held against that step; the answer against the question. */
+  function judge(all: Line[], i: number): LineVerdict {
+    const { x } = all[i], r = linesMod!.checkLine(v as InputVariant, all, i), step = ws?.steps()[i] ?? -1, last = i === all.length - 1;
+    if (r.kind === "ask" || r.kind === "side") return r;
+    if (last || r.kind === "done") {
+      const c = check(v as InputVariant, [x]);
+      return c.kind === "right" ? { kind: "done" } : c.kind === "nudge" ? { kind: "nudge", code: c.code } : { ...(r.kind === "wrong" ? r : {}), kind: "wrong", ...(c.tag ? { tag: c.tag } : {}), ...(c.msg ? { msg: c.msg } : {}) };
+    }
+    if ((r.kind === "unsure" || r.kind === "wrong") && all[i].l && st?.[step]?.a !== undefined) {
+      const c = checkStep(stepQuestion(v, st, step), [x]);
+      return c.kind === "right" ? { kind: "ok" } : c.kind === "nudge" ? { kind: "nudge", code: c.code } : { ...(r.kind === "wrong" ? r : {}), kind: "wrong", step };
+    }
+    return r;
   }
+  /** Ticks for the steps that were right, after coming back. */
+  /** Ticks the steps that are right. Returns the first one that is not. */
+  function recheck() { const all = ws!.lines(); return all.slice(0, -1).map((l, i) => { const r = l.x ? judge(all, i) : undefined; if (r?.kind === "ok") ws!.mark(i, r); return r?.kind === "ok"; }).indexOf(false); }
   function onLine(i: number) {
     if (phase !== "work") return;
-    const all = ws!.lines(), r = linesMod!.checkLine(v as InputVariant, all, i);
-    if (r.kind === "nudge" && !(quiet && r.code === "finish") || r.kind === "ask") return ws!.mark(i, r);
-    if (quiet) { ws!.focus(i + 1); return store(); }
+    const all = ws!.lines(), r = judge(all, i), step = ws!.steps()[i], last = i === all.length - 1;
+    if (r.kind === "wrong") { ws!.mark(i, null); return miss({ typed: [all[i].x], tag: r.tag, msg: r.msg, step: r.step, ...(last ? { whole: true } : { line: i, whole: false }) }); }
     ws!.mark(i, r);
-    if (i < all.length - 1) recheck(all.length, i + 1);
-    if (r.kind === "done") return void right();
-    if (r.kind === "ok" || r.kind === "unsure") { if (m.card?.t !== "stop") m.card = undefined; m.reached = 0; ws!.focus(i + 1); store(); draw(); show(); return; }
-    if (r.kind === "side") return store();
-    if (r.kind === "wrong") miss({ typed: [all[i].x], tag: r.tag, msg: r.msg, step: r.step, line: i, whole: whole(all[i]) });
+    if (r.kind === "done") { if (!last) ws!.set(all.length - 1, all[i].x); return void right(); }
+    if (r.kind !== "ok" && r.kind !== "unsure") return store();
+    if (m.card?.t !== "stop") m.card = undefined;
+    m.reached = 0;
+    const far = Math.max(step, stepOf(st!, all[i])), next = rowsOf.find((x) => x > far);
+    if (i + 1 === all.length - 1 && next !== undefined) ws!.add(i + 1, stepLine(st!, next)); else ws!.focus(i + 1);
+    store(); draw(); show();
   }
-  /** Does this line claim to be the answer? A wrong line on the way there is not yet a wrong answer. */
-  const whole = (l: Line) => { const last = st?.at(-1)?.l ?? (v as InputVariant).l?.[0] ?? "", s = (x: string) => x.replace(/[\s$=]/g, ""); return !l.l || s(l.l) === s(last) || !!response(v as InputVariant, [l.x]); };
+  /** The steps, once an answer was wrong: they start where the student is, and the answer stays below them. */
+  function openSteps() {
+    const x = input?.values()[0] ?? "", from = where().step, first = rowsOf.find((i) => i >= from) ?? rowsOf.at(-1)!, old = input;
+    (document.activeElement as HTMLElement | null)?.blur?.(); // the button goes away; a field that took the focus from it would lose it again
+    input = undefined; m.rows = [first, -1]; d.lines = [stepLine(st!, first), { l: end, x }].map(({ l, x }) => ({ l, x })); d.help = more(d.help, 1);
+    if (m.card?.t === "say" && !m.card.known) m.card = undefined;
+    mountWork(); old?.destroy(); store(); draw(); show();
+  }
 
   function answer() {
     if (phase !== "work") return;
@@ -103,13 +124,12 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
       const r = kinds!.checkKind(q.kind, v, x);
       return r.out === "right" ? void right() : miss({ tag: r.tag, msg: r.msg, whole: true, typed: [JSON.stringify(x)] });
     }
-    if (ws) { // only without help: the whole working at once
-      const all = ws.lines(); if (!all.length) return ws.focus();
-      const r = all.map((_, i) => linesMod!.checkLine(v as InputVariant, all, i)), bad = r.at(-1)!;
-      if (r.some((x) => x.kind === "done")) return void right();
-      if (bad.kind === "nudge" || bad.kind === "ask" || bad.kind === "ok" || bad.kind === "side") return ws.mark(all.length - 1, bad.kind === "ok" ? { kind: "nudge", code: "finish" } : bad);
-      const w = r.find((x) => x.kind === "wrong");
-      return miss({ typed: [all.at(-1)!.x], whole: true, ...(w?.kind === "wrong" ? { tag: w.tag, msg: w.msg, step: w.step } : {}) });
+    if (sheeted) {
+      const x = input!.values(), r = judge([{ l: end, x: x[0] }], 0);
+      if (r.kind === "nudge" || r.kind === "ask") return input!.nudge(0, r.kind === "ask" ? "ask" : r.code);
+      if (r.kind === "side" && !quiet) return say({ t: "say", text: L("Ini salah satu langkahnya, belum jawabannya.", "This is one of the steps, not the answer yet."), known: true });
+      if (r.kind === "done") return void right();
+      return miss({ typed: x, whole: true, ...(r.kind === "wrong" ? { tag: r.tag, msg: r.msg, step: r.step } : {}) });
     }
     const x = input!.values(), r = check(v as InputVariant, x);
     if (r.kind === "nudge") return input!.nudge(r.field, r.code);
@@ -129,8 +149,9 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     const step = x.step ?? (sk && st ? st.findIndex((s) => s.k === sk) : -1), at = step >= 0 ? step : where().step;
     if (offer(sk, miss[sk] ?? 0)) return say({ t: "stop", skill: sk, step: at, said: x.msg });
     if (x.msg) return say({ t: "say", text: x.msg, known: true });
+    if (x.line !== undefined && x.step !== undefined) return say({ t: "say", text: L(`Cek langkah ini: ${lower(st![x.step].d)}.`, `Check this step: ${lower(st![x.step].d)}.`) });
     if (x.line !== undefined) return say({ t: "say", text: x.line ? L(`Baris ${x.line + 1} tidak sesuai dengan baris ${x.line}.`, `Line ${x.line + 1} doesn't follow from line ${x.line}.`) : L("Baris 1 belum cocok dengan soalnya.", "Line 1 doesn't match the problem yet.") });
-    const k = typed && v.a.length === 1 && !ws ? keyStep(st, d.at) : null;
+    const k = typed && v.a.length === 1 && !sheeted ? keyStep(st, d.at) : null;
     if (k !== null) return askLine(k);
     say({ t: "say", text: L("Belum tepat.", "Not quite.") });
   }
@@ -161,13 +182,14 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   function hint(least: number = 0) {
     if (m.card?.t === "ask") { const s = m.card.step; backToWork(); d.at = s; }
     const { step, other } = where();
-    if (m.hintAt !== step) { m.hintAt = step; m.reached = 0; }
+    if (m.hintAt !== step) { m.hintAt = step; m.reached = 0; m.shown = []; }
     const free = st?.[step]?.k && given.includes(st[step].k!), lv = free ? 5 : nextLevel(has(step), Math.max(m.reached ?? 0, least));
     if (!lv || (lv === 5 && m.reached === 5)) return void openTheKey();
     give(lv, step, other);
   }
   function give(level: Level, step: number, other = false) {
-    d.help = more(d.help, level); m.reached = level; m.hintAt = step;
+    if (m.hintAt !== step) m.shown = [];
+    m.shown = [...new Set([...(m.shown ?? []), level])]; d.help = more(d.help, level); m.reached = Math.max(level, m.hintAt === step ? m.reached ?? 0 : 0); m.hintAt = step;
     if (level === 5 && st) { d.steps = Math.max(d.steps, step + 1); d.at = Math.min(step + 1, st.length - 1); }
     say({ t: "hint", level, step, ...(other ? { other } : {}) });
     if (level === 4) openExample(); else refocus();
@@ -204,10 +226,10 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   }
   const close = () => { kind?.setDisabled(true); ws?.setDisabled(true); input?.setDisabled(true); void dropBoard().then(() => { if (!dead) { still(); draw(); } }); };
   /** The field gives way to what was written in it. */
-  function still() { if (!input) return; input.destroy(); input = undefined; const x = m.typed ?? d.lines.map((l) => l.x); work.replaceChildren(); render(html`<div class="was ${phase}">${mline(x.map((s, i) => `${((v as InputVariant).l?.[i] ?? "").replace(/\$/g, "")} ${s}`.trim()).join("\\quad ") || "\\text{–}")}${phase === "right" ? icon("check") : nothing}</div>`, work); fit(work); }
+  function still() { if (!input) return; input.destroy(); input = undefined; const x = m.typed ?? d.lines.map((l) => l.x); work.replaceChildren(); render(html`<div class="was ${phase}">${mline(x.map((s, i) => `${((asked as InputVariant).l?.[i] ?? "").replace(/\$/g, "").replace(/^\s*=/, "")} ${s}`.trim()).join("\\quad ") || "\\text{–}")}${phase === "right" ? icon("check") : nothing}</div>`, work); fit(work); }
 
   // ---- ending ----
-  const done = (out: "right" | "wrong" | "skip") => attempt({ q: a.q, v: n, item: v, skills: a.skills, mode: a.mode, labelled: a.labelled, ctx: c.s.id }, { ...d, ms: time.ms() }, { out, ...(ws ? { lines: d.lines } : typed ? { typed: m.typed ?? d.lines.map((l) => l.x).filter(Boolean) } : { pick: d.value }) });
+  const done = (out: "right" | "wrong" | "skip") => attempt({ q: a.q, v: n, item: v, skills: a.skills, mode: a.mode, labelled: a.labelled, ctx: c.s.id }, { ...d, ms: time.ms() }, { out, ...(ws ? { lines: d.lines.filter((l) => l.x) } : typed ? { typed: m.typed ?? d.lines.map((l) => l.x).filter(Boolean) } : { pick: d.value }) });
   async function right() {
     store(); phase = "busy"; d.first ??= "right"; d.tries++; m.typed = undefined;
     kind?.setDisabled(true); ws?.setDisabled(true); input?.setDisabled(true);
@@ -227,31 +249,37 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const stopCard = (skill: string, step: number, said?: string) => html`<div class="card stop">${said ? html`<div class="row"><p class="body-l">${text(said)}</p>${flag()}</div>` : nothing}
     <p class="title-m">${L(`Latihan ${lower(nameOf(c.g, skill))} dulu?`, `Practise ${lower(nameOf(c.g, skill))} first?`)}</p>
     <div class="links"><md-filled-tonal-button @click=${() => void detour(skill, step)}>${L("Latihan 3 menit", "Practise for 3 minutes")}</md-filled-tonal-button><md-text-button @click=${() => showStep(step)}>${L("Tunjukkan langkah ini", "Show this step")}</md-text-button></div></div>`;
+  const offerSteps = () => !!rowsOf.length && !m.rows && d.tries > 0 && !!input, stepsLink = () => (offerSteps() ? html`<md-text-button @click=${openSteps}>${L("Tulis langkah", "Write the steps")}</md-text-button>` : nothing), stepsButton = () => html`<md-filled-tonal-button @click=${openSteps}>${icon("add", "icon")}${L("Tulis langkah", "Write the steps")}</md-filled-tonal-button>`;
   function card(x: Card | undefined): unknown {
     if (!x) return nothing;
     switch (x.t) {
       case "back": return html`<p class="card back body-l">${icon("check")}<span>${L(`Kamu sudah melatih ${lower(nameOf(c.g, x.skill))}. Lanjutkan soalnya.`, `You have practised ${lower(nameOf(c.g, x.skill))}. Now finish the problem.`)}</span></p>`;
-      case "say": return html`<div class="card row"><p class="body-l">${text(x.text)}</p>${flag()}</div>`;
+      case "say": return html`<div class="card"><div class="row"><p class="body-l">${text(x.text)}</p>${flag()}</div>${offerSteps() ? html`<div class="more">${stepsButton()}</div>` : nothing}</div>`;
       case "ok": return html`<div class="card row good">${icon("check")}<div>${mline(st![x.step].x)}<p class="body-l">${L("Berikutnya: ", "Next: ")}${lower(st![x.step + 1].d)}</p></div></div>`;
       case "ask": return html`<div class="card ask"><div class="row"><p class="body-l">${L("Belum tepat. Coba baris ini dulu: ", "Not quite. Try this line first: ")}${st![x.step].q ? text(st![x.step].q!) : lower(st![x.step].d)}</p><md-icon-button aria-label=${L("Lewati", "Skip")} title=${L("Lewati", "Skip")} @click=${() => backToWork()}>${icon("close")}</md-icon-button></div>${key}</div>`;
       case "stop": return stopCard(x.skill, x.step, x.said);
-      case "alike": return html`<div class="card hint"><p class="label-l">${L("Soal serupa", "Similar problem")}</p><p class="body-l">${text(alike!.p)}</p>${mline(solution(alike!)!.at(-1)!.x)}<div class="links"><md-text-button @click=${openExample}>${L("Lihat langkahnya", "See the steps")}</md-text-button></div></div>`;
+      case "alike": return html`<div class="card hint"><p class="label-l">${L("Soal serupa", "Similar problem")}</p><p class="body-l">${text(alike!.p)}</p>${mline(solution(alike!)!.at(-1)!.x)}<div class="links"><md-text-button @click=${openExample}>${L("Lihat langkahnya", "See the steps")}</md-text-button>${stepsLink()}</div></div>`;
       case "hint": return hintCard(x.level as Level, x.step, !!x.other);
     }
   }
+  /** What was shown for this step stays, and a button says what comes next. */
   function hintCard(lv: Level, step: number, other: boolean) {
-    const s = st?.[step], all = has(step).filter((l) => l <= Math.max(lv, m.hintAt === step ? m.reached ?? 0 : 0)), i = all.indexOf(lv), sk = skillAt(st, step, own), r = rules.get(sk);
-    const n = accepted().length;
-    const turn = (to: Level) => say({ t: "hint", level: to, step, ...(other ? { other } : {}) });
+    const s = st?.[step], on = new Set(m.shown ?? [lv]), sk = skillAt(st, step, own), r = rules.get(sk), n = accepted().length, next = upNext();
+    const links = [on.has(3) && r?.rule ? html`<md-text-button @click=${() => void lesson(sk)}>${L("Buka penjelasan", "Open the explanation")}</md-text-button>` : nothing, on.has(4) ? html`<md-text-button @click=${openExample}>${L("Contoh serupa", "Similar example")}</md-text-button>` : nothing, next ? nothing : stepsLink()];
     return html`<div class="card hint">
-      <div class="row head"><p class="label-l">${LEVEL[lv]()}</p>${i > 0 ? html`<md-icon-button aria-label=${L("Petunjuk sebelumnya", "Previous hint")} title=${L("Petunjuk sebelumnya", "Previous hint")} @click=${() => turn(all[i - 1])}>${icon("left")}</md-icon-button>` : nothing}
-        ${i < all.length - 1 ? html`<md-icon-button aria-label=${L("Petunjuk berikutnya", "Next hint")} title=${L("Petunjuk berikutnya", "Next hint")} @click=${() => turn(all[i + 1])}>${icon("right")}</md-icon-button>` : nothing}</div>
-      ${other ? html`<p class="body-m muted">${L("Petunjuk ini memakai cara yang berbeda dari caramu.", "This hint uses a different method from yours.")}</p>` : nothing}
-      ${lv === 1 ? html`<p class="body-l">${n && !other ? (n === 1 ? L("Baris 1 benar. ", "Line 1 is right. ") : L(`Baris 1 sampai ${n} benar. `, `Lines 1 to ${n} are right. `)) : nothing}${step || n ? L("Berikutnya: ", "Next: ") : L("Mulai dari: ", "Start with: ")}${text(lower(s!.d))}</p>`
-        : lv === 2 ? html`<p class="body-l">${text(s!.q!)}</p>`
-        : lv === 3 ? (r?.rule ? html`<div class="pv-rule">${mline(r.rule)}</div><div class="links"><md-text-button @click=${() => void lesson(sk)}>${L("Buka penjelasan", "Open the explanation")}</md-text-button></div>` : html`<p class="body-l">${text(r?.idea ?? s?.w ?? "")}</p>`)
-        : lv === 4 ? html`<div class="links"><md-text-button @click=${openExample}>${L("Buka contoh", "Open the example")}</md-text-button></div>`
-        : html`<p class="body-m muted">${text(s!.d)}</p>${mline(s!.x)}`}</div>`;
+      ${other ? html`<p class="body-m">${L("Petunjuk ini memakai cara yang berbeda dari caramu.", "This hint uses a different method from yours.")}</p>` : nothing}
+      ${on.has(1) && s ? html`<p class="body-l">${n && !other ? (n === 1 ? L("Baris 1 benar. ", "Line 1 is right. ") : L(`Baris 1 sampai ${n} benar. `, `Lines 1 to ${n} are right. `)) : nothing}${step || n ? L("Berikutnya: ", "Next: ") : L("Mulai dari: ", "Start with: ")}${text(lower(s.d))}.</p>` : nothing}
+      ${on.has(2) && s?.q ? html`<p class="body-l">${text(s.q)}</p>` : nothing}
+      ${on.has(3) ? (r?.rule ? rule(r.rule) : html`<p class="body-l">${text(r?.idea ?? s?.w ?? "")}</p>`) : nothing}
+      ${on.has(5) && s ? html`<div>${on.has(1) ? nothing : html`<p class="body-m">${text(s.d)}</p>`}${mline(s.x)}</div>` : nothing}
+      ${links.some((x) => x !== nothing) ? html`<div class="links">${links}</div>` : nothing}
+      ${next ? html`<div class="more"><md-filled-tonal-button @click=${() => hint()}>${next}</md-filled-tonal-button>${stepsLink()}</div>` : nothing}</div>`;
+  }
+  /** The name of the next hint for the same step; empty when there is none, or the student has moved on. */
+  function upNext(): string {
+    const x = m.card; if (x?.t !== "hint" || where().step !== x.step) return "";
+    const lv = nextLevel(has(x.step), m.reached ?? 0);
+    return lv === null ? L("Lihat kunci", "See the solution") : { 1: L("Petunjuk", "Hint"), 2: L("Petunjuk lagi", "Another hint"), 3: L("Lihat aturannya", "See the rule"), 4: L("Lihat contoh serupa", "See a similar example"), 5: L("Lihat jawaban langkah ini", "See the answer to this step") }[lv];
   }
   /** One short sentence about this answer; nothing when there is nothing to add. */
   function verdict(): string {
@@ -274,15 +302,15 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (phase === "work" && !quiet) menu.push({ icon: "skip", label: L("Lewati soal ini", "Skip this problem"), run: () => void skip() });
     const helps = !quiet && (st || rules.has(own) || alike), title = a.labelled ? nameOf(c.g, own) : quietTitle[a.mode]?.() ?? "";
     const tools = html`<div class="pv-tools">${quiet
-      ? html`<md-text-button @click=${() => void skip()}>${L("Belum tahu", "I don't know yet")}</md-text-button><span class="sp"></span>${ws ? html`<md-filled-tonal-button @click=${answer}>${L("Jawab", "Answer")}</md-filled-tonal-button>` : nothing}`
-      : html`${helps ? html`<md-text-button @click=${() => hint()}>${icon("bulb", "icon")}${L("Petunjuk", "Hint")}</md-text-button>` : nothing}<md-text-button @click=${stuck}>${L("Aku bingung", "I'm stuck")}</md-text-button><span class="sp"></span>${d.tries ? html`<md-text-button @click=${openTheKey}>${L("Kunci", "Solution")}</md-text-button>` : nothing}`}</div>`;
+      ? html`<md-text-button @click=${() => void skip()}>${L("Belum tahu", "I don't know yet")}</md-text-button><span class="sp"></span>`
+      : html`${helps ? html`<md-text-button ?disabled=${m.card?.t === "hint" && !!upNext()} @click=${() => hint()}>${icon("bulb", "icon")}${L("Petunjuk", "Hint")}</md-text-button>` : nothing}<md-text-button @click=${stuck}>${L("Aku bingung", "I'm stuck")}</md-text-button><span class="sp"></span>${d.tries ? html`<md-text-button @click=${openTheKey}>${L("Kunci", "Solution")}</md-text-button>` : nothing}`}</div>`;
     const viewKey = sol ? { label: L("Lihat langkah", "See the steps"), run: openTheKey } : null;
     const rest = c.s.goal.t === "review" && a.mode === "review" ? model.due().length : 0;
     render(html`${bar(c, { title, why: a.why, menu, extra: rest ? html`<span class="label-l muted">${L(`Sisa ${rest}`, `${rest} left`)}</span>` : undefined })}
       <div class="prompt pinned ${sizeOf(v.p)}" tabindex="-1" id="prompt">${text(v.p)}${v.f ? html`<div class="figure">${svg(v.f)}</div>` : nothing}</div>
       <div class="pv-body" tabindex="-1">${plot ? plotEl : nothing}
         ${m.card?.t === "ask" && phase === "work" ? html`<div class="was">${mline((m.typed ?? []).map((s) => `${((v as InputVariant).l?.[0] ?? "").replace(/\$/g, "")} ${s}`.trim()).join("\\quad "))}</div>` : work}
-        <div class="hear" role="status">${phase === "work" ? card(m.card) : nothing}</div></div>
+        <div class="hear" role="status">${phase === "work" ? html`${card(m.card)}${offerSteps() && !["say", "hint", "alike"].includes(m.card?.t ?? "") ? html`<div class="offer">${stepsButton()}</div>` : nothing}` : nothing}</div></div>
       ${phase === "work" ? html`${tools}${kind ? dock({ label: L("Periksa", "Check"), run: answer, off: kind.value() == null }) : nothing}`
         : phase === "busy" ? html`<div class="pv-tools"></div>`
         : dock(phase === "spent" ? { label: L("Soal baru", "New problem"), run: () => void giveUp() } : { label: L("Lanjut", "Continue"), run: () => (phase === "wrong" ? void giveUp() : c.next()) }, viewKey, said())}`, page);
