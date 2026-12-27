@@ -1,6 +1,6 @@
 // One question: the statement stays in view, the work is checked, and whatever is said about it appears in one place, right under the work.
 import { html, nothing, render } from "lit";
-import { attempt, checkStep, draft0, ending, independent, keyStep, levels, more, nextLevel, offerStop, place, response, seedOf, single, skillAt, stepLine, stepOf, stepQuestion, stepRows, strict, type Level, type Problem } from "./coach.ts";
+import { attempt, checkStep, counted, draft0, ending, independent, keyStep, levels, more, nextLevel, offerStop, place, response, seedOf, single, skillAt, stepLine, stepOf, stepQuestion, stepRows, strict, type Level, type Problem } from "./coach.ts";
 import { isInput, loadLesson, loadQuestion, type InputVariant, type Lesson } from "./data.ts";
 import { icon } from "./icon.ts";
 import { L } from "./i18n.ts";
@@ -43,6 +43,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const work = document.createElement("div"), key = document.createElement("div");
   work.className = "work"; key.className = "slot";
   let input: MathInput | undefined, ws: StepsView | undefined, kind: KindView | undefined, plot: PlotView | undefined, over: Sheet | undefined;
+  const count = counted(c.s, a); // now: the session has moved on by the time the answer is discussed
   let phase: "work" | "busy" | "right" | "wrong" | "spent" = "work", moved: Moved[] = [], dead = false;
   const plotEl = document.createElement("div");
   if (plotMod && v.g) { plotEl.className = "figure plot"; plot = plotMod.mountPlot(plotEl, v.g); }
@@ -306,7 +307,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
       : html`${helps ? html`<md-text-button ?disabled=${m.card?.t === "hint" && !!upNext()} @click=${() => hint()}>${icon("bulb", "icon")}${L("Petunjuk", "Hint")}</md-text-button>` : nothing}<md-text-button @click=${stuck}>${L("Aku bingung", "I'm stuck")}</md-text-button><span class="sp"></span>${d.tries ? html`<md-text-button @click=${openTheKey}>${L("Kunci", "Solution")}</md-text-button>` : nothing}`}</div>`;
     const viewKey = sol ? { label: L("Lihat langkah", "See the steps"), run: openTheKey } : null;
     const rest = c.s.goal.t === "review" && a.mode === "review" ? model.due().length : 0;
-    render(html`${bar(c, { title, why: a.why, menu, extra: rest ? html`<span class="label-l muted">${L(`Sisa ${rest}`, `${rest} left`)}</span>` : undefined })}
+    render(html`${bar(c, { title, why: a.why, menu, count, extra: rest ? html`<span class="label-l muted">${L(`Sisa ${rest}`, `${rest} left`)}</span>` : undefined })}
       <div class="prompt pinned ${sizeOf(v.p)}" tabindex="-1" id="prompt">${text(v.p)}${v.f ? html`<div class="figure">${svg(v.f)}</div>` : nothing}</div>
       <div class="pv-body" tabindex="-1">${plot ? plotEl : nothing}
         ${m.card?.t === "ask" && phase === "work" ? html`<div class="was">${mline((m.typed ?? []).map((s) => `${((v as InputVariant).l?.[0] ?? "").replace(/\$/g, "")} ${s}`.trim()).join("\\quad "))}</div>` : work}

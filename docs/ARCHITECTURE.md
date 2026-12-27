@@ -23,7 +23,11 @@ Wide screens: two columns, navigation rail instead of the bottom bar.
 1. **Penjelasan**: idea, rule, picture or interactive plot, the usual trap. One screen.
 2. **Contoh**: a worked example, revealed step by step; every step has "Kenapa?".
 3. **Lengkapi**: the same kind of problem with steps left blank, first one or two late steps, then more (faded). Only steps with an `a` can be blank.
-4. **Latihan**: independent problems until 3 independent successes on different versions, of which at least one of another question type when there is one. Two misses in a row: back to a shorter "Lengkapi", or a detour if one step keeps failing.
+4. **Latihan**: three problems alone at most (`ALONE`), right or wrong, numbered "Soal 2 dari 3". It stops earlier once the skill is mastered, or after two misses in a row.
+
+**A lesson does not insist on mastery** (decided 2026-12-27). Mastery still takes 3 independent successes on different versions, but they may come on several days. What is not there yet rests for the day, and the plan goes on to the next skill. From the next day on it comes back as a `repair` with the label "Coba lagi", next to something new and never instead of it: one a day, the longest waiting first, with at most one fill-in before the problems. A gap found below it goes first.
+
+The bar shows what is still left if all goes well (`ahead` and `measure` in `plan.ts`): it never goes back and is full only at the end.
 Someone who gets the first two independent problems right at a good pace is not made to do more. "Aku sudah bisa" on the first screen starts a test (`Mode "test"`, 2–3 problems without help).
 
 ### Detour

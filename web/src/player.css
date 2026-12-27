@@ -20,7 +20,9 @@ html:has(.play) .mi-grip { height: 6px; }
 .pv-pop { position: absolute; inset: auto; margin: 0; border: 0; padding: 12px 16px; max-width: 320px; border-radius: 12px; box-shadow: var(--el2); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); }
 .pv-menu md-menu { --md-menu-container-shape: 16px; }
 .pv-pop:popover-open { position: fixed; animation: pv-fade .15s; }
-.pv .pv-prog { flex: none; width: calc(100% - 32px); max-width: 640px; }
+.pv .pv-prog { flex: none; display: flex; align-items: center; gap: 12px; height: 4px; width: calc(100% - 32px); max-width: 640px; }
+.pv-prog .lin { flex: 1; }
+.pv-prog span { flex: none; white-space: nowrap; }
 
 /* statement */
 .prompt { font-size: 22px; line-height: 34px; letter-spacing: 0; text-wrap: pretty; overflow-wrap: break-word; }

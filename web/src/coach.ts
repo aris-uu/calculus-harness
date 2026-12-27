@@ -114,9 +114,10 @@ export function attempt(p: { q: string; v: number; item: Variant; skills: string
 }
 
 // ---- session ----
-const COST = { learn: 2.5, guided: 2, problem: 1.6 }; // minutes
-/** How far along: by what has been done, against the minutes planned. Never full before the end. */
-export const progress = (s: Session) => (s.ended ? 1 : Math.min(0.95, s.done.reduce((n, x) => n + COST[x.a.t], 0) / Math.max(1, s.minutes)));
+/** How far along, as the planner sees it: what is still left decides, not what has been done. Full only at the end. */
+export const progress = (s: Session) => (s.ended ? 1 : s.bar ?? 0);
+/** Which problem of a lesson this is, counted from 1. Only while a lesson or repair is on its own problems. */
+export const counted = (s: Session, a: Problem): number | null => ((a.mode !== "practice" && a.mode !== "test") || s.open.length || !s.run ? null : s.run.count + 1);
 /** mm:ss of the time left; with a plus once it has run out. */
 export function clock(ms: number): string {
   const s = Math.floor(Math.abs(ms) / 1000);

@@ -36,6 +36,24 @@ export default {
     for (let i = 0; i < 6; i++) { const v = await p.item(); await p.right(v); await p.shot(`right-${i}`); await p.enter(); s = await p.session(); if (s.ended) break; }
     await p.shot("end");
   },
+  /** A lesson that does not get there: three problems with a mistake in the second, something else the same day, the skill again two days later. */
+  async unfinished(p) {
+    if (process.env.TOPIC) { await p.page.evaluate(async (t) => (await import("/src/learn/log.ts")).setProfile({ target: { topics: [t] } }), process.env.TOPIC); await p.page.reload(); await p.wait(1200); }
+    await p.goto("#/"); await p.page.locator(".today md-filled-button.full").click(); await p.wait(1200);
+    const first = (await p.session()).queue[0].skills[0], tasks = () => p.page.evaluate(async () => (await import("/src/learn/log.ts")).day()?.tasks.map((t) => `${t.kind}:${t.skills[0]}:${t.why.t}${t.done ? ":done" : ""}`).join(" "));
+    await until(p, "problem");
+    for (let i = 0; i < 3; i++) {
+      const v = await p.item(); await p.shot(`alone-${i + 1}`);
+      if (i === 1) { await p.type(v.a.map(() => "77"), v.a.length === 1); await p.enter(); }
+      await p.right(v); await p.shot(`answered-${i + 1}`); await p.enter();
+    }
+    console.log("after three:", (await p.session()).queue?.[0]?.id); if ((await p.session()).queue?.[0]?.skills[0] === first && (await p.session()).queue[0].kind === "lesson") throw new Error("the lesson goes on");
+    for (let i = 0; i < 12 && !(await p.session()).ended; i++) await pass(p, true);
+    await p.shot("end"); console.log("same day:", await tasks());
+    const later = async (days) => { await p.goto("#/"); await p.page.evaluate(async () => { const log = await import("/src/learn/log.ts"); log.setDay({ ...log.day(), date: "2000-01-01" }); }); if (days) await p.page.clock.setFixedTime(Date.now() + days * 864e5); await p.page.reload(); await p.wait(1500); };
+    await later(0); await p.shot("home-same-day"); console.log("more today:", await tasks());
+    await later(2); await p.shot("home-later"); console.log("two days later:", await tasks());
+  },
   /** A day with skills due again: their problems come between those of the new skill. */
   async today(p) {
     const due = await old(p, +(process.env.DUE ?? 4));

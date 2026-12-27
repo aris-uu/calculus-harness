@@ -43,7 +43,7 @@ export type Goal =
   | { t: "test"; id: string }                            // test out of a skill
   | { t: "mock"; id: string };                           // a whole paper, marked at the end
 /** Why the student gets this now; shown as a short label. */
-export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" };
+export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" } | { t: "again" };
 /** Prerequisites for which the player can supply the corresponding step. */
 export type Activity = { supplied?: string[] } & (
   | { t: "learn"; skill: string; why?: Why }             // explanation, then the worked example step by step
@@ -65,6 +65,8 @@ export interface Session {
   /** The planner's place: the tasks still to do, the first one running since done[taskStart] and taskMs, and how far that one is. */
   queue?: Task[]; taskStart?: number; taskMs?: number; run?: Run;
   draft?: Draft; ended?: boolean;
+  /** How far along, 0 to 1, and the minutes still ahead that it was worked out from. */
+  bar?: number; left?: number;
   /** A whole paper, run by the player: all its problems, each with its unfinished work. */
   /** Mocks left unfinished when something else was started, one per paper at most. */
   paused?: Session[];

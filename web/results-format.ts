@@ -116,7 +116,7 @@ export function readDraft(x: any) {
 function practice(s: any, held = false) {
   valid(s && typeof s === "object" && (!held || s.mock) && (s.paused === undefined || (!held && Array.isArray(s.paused) && s.paused.length <= 32)));
   for (const p of s.paused ?? []) practice(p,true);
-  valid(fields(s,"id goal minutes started ms done now open draft ended mock paused queue taskStart taskMs run") && safe({ ...s, paused: null }) && key(s.id) &&
+  valid(fields(s,"id goal minutes started ms done now open draft ended mock paused queue taskStart taskMs run bar left") && safe({ ...s, paused: null }) && key(s.id) &&
     integer(s.minutes,1440) && integer(s.started) && integer(s.ms) && (s.ended === undefined || typeof s.ended === "boolean") &&
     (s.now === null || activity(s.now)) && (s.draft === undefined || draft(s.draft)) &&
     list(s.done,d => fields(d,"a attempt") && activity(d.a) && (d.attempt === undefined || key(d.attempt)),256) &&
@@ -129,6 +129,7 @@ function practice(s: any, held = false) {
   if (s.queue !== undefined) valid(list(s.queue,t => fields(t,"id kind skills topic minutes done why") &&
     str(t.id) && ["lesson","repair","review","mix","fix"].includes(t.kind) && list(t.skills,key) &&
     (t.topic === undefined || key(t.topic)) && Number.isFinite(t.minutes) && t.minutes >= 0 && typeof t.done === "boolean"));
+  for (const [n, max] of [[s.bar,1],[s.left,100000]]) if (n !== undefined) valid(typeof n === "number" && n >= 0 && n <= max);
   for (const n of [s.taskStart,s.taskMs]) if (n !== undefined) valid(integer(n));
   const r = s.run;
   if (r !== undefined) valid(fields(r,"wins fast misses count guided need learnt known test stage repair") &&

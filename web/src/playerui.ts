@@ -12,6 +12,7 @@ import { ruleParts } from "./coach.ts";
 import type { Graph } from "./data.ts";
 import { icon, type IconName } from "./icon.ts";
 import { L, title } from "./i18n.ts";
+import { ALONE } from "./learn/plan.ts";
 import type { Attempt, Draft, Session, Why } from "./learn/types.ts";
 import { tex } from "./tex.ts";
 import "./player.css";
@@ -52,6 +53,7 @@ export const whyText = (g: Graph, w: Why): string => ({
   foundation: () => L("Dasar untuk materi kuliah", "Needed for the course"),
   mix: () => L("Campuran materi yang baru dipelajari", "Mix of recent topics"),
   gap: () => L("Beberapa kali salah", "Missed a few times"),
+  again: () => L("Coba lagi", "Try again"),
 }[w.t]());
 
 /** Active time in ms, on top of what a draft already has; stops while the app is in the background. */
@@ -119,7 +121,7 @@ export function fit(root: ParentNode, again = true) {
 export const rule = (s: string) => html`<div class="pv-rule">${ruleParts(s).map((x) => mline(x))}</div>`;
 export const mline = (s: string) => html`<div class="mline" tabindex="-1">${tex(`\\displaystyle ${s}`)}</div>`;
 
-export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra?: unknown }) {
+export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra?: unknown; count?: number | null }) {
   const text = o.why ? whyText(c.g, o.why) : "";
   const pop = (e: Event) => { const b = e.currentTarget as HTMLElement, x = b.parentElement!.querySelector<HTMLElement>("[popover]")!; if (!x.togglePopover()) return; const r = b.getBoundingClientRect(); x.style.left = `${Math.max(8, Math.min(innerWidth - x.offsetWidth - 8, r.left + r.width / 2 - x.offsetWidth / 2))}px`; x.style.top = `${r.bottom + 4}px`; };
   const menu = (e: Event) => { const m = (e.currentTarget as HTMLElement).nextElementSibling as MdMenu; m.anchorElement = e.currentTarget as HTMLElement; m.open = !m.open; };
@@ -131,7 +133,7 @@ export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra
       ${o.menu?.length ? html`<span class="pv-menu"><md-icon-button aria-label=${L("Lainnya", "More")} title=${L("Lainnya", "More")} @click=${menu}>${icon("dots")}</md-icon-button>
         <md-menu positioning="popover" anchor-corner="end-end" menu-corner="start-end">${o.menu.map((m) => html`<md-menu-item @click=${m.run}>${icon(m.icon, "start")}<div slot="headline">${m.label}</div></md-menu-item>`)}</md-menu></span>` : nothing}
     </header>
-    <div class="lin pv-prog" role="progressbar" aria-label=${L("Kemajuan sesi", "Session progress")} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(c.progress() * 100)} style=${`--lin:${c.progress()}`}><i></i></div>`;
+    <div class="pv-prog"><div class="lin" role="progressbar" aria-label=${L("Kemajuan sesi", "Session progress")} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(c.progress() * 100)} style=${`--lin:${c.progress()}`}><i></i></div>${o.count != null ? html`<span class="label-l muted">${L(`Soal ${o.count} dari ${ALONE}`, `Problem ${o.count} of ${ALONE}`)}</span>` : nothing}</div>`;
 }
 
 export interface Button { label: string; run(): void; off?: boolean }

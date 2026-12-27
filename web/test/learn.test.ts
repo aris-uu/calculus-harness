@@ -5,6 +5,7 @@ import { prepare, type Graph } from "../src/data.ts";
 import * as log from "../src/learn/log.ts";
 import { learner } from "../src/learn/model.ts";
 import { advance, back, detour, mocks, startSession, today } from "../src/learn/plan.ts";
+import { counted, progress } from "../src/coach.ts";
 import { readDraft } from "../results-format.ts";
 import type { Activity, Attempt, Session } from "../src/learn/types.ts";
 
@@ -134,23 +135,62 @@ test("lesson: explanation, two fill-ins, then alone until three successes", asyn
   assert.ok(blanks[0] < blanks[1]);
   assert.ok(s.ended && (await learner(g)).state("c") === "can");
 });
-test("two misses in a row lead back to a fill-in of the step that failed", async () => {
-  const g = await student();
-  let s = await startSession(g, { t: "skill", id: "c" });
-  for (let i = 0; i < 3; i++) s = await play(g, s);
-  s = await play(g, s, { ...wrong, failed: ["b"] });
-  assert.equal(name(s.now), "practice");
-  s = await play(g, s, { ...wrong, failed: ["b"] });
-  assert.ok(s.now?.t === "guided" && s.now.blanks.join() === "1");
-  assert.ok(!s.now.supplied?.includes("b"), "the blank step is not given away");
-  s = await play(g, s);
-  assert.equal(name(s.now), "practice");
+test("a lesson has three problems alone at most, and stops after two misses in a row", async () => {
+  for (const [outs, state] of [["rrr", "can"], ["rwr", "learning"], ["wrw", "learning"], ["rrw", "learning"], ["ww", "learning"], ["rww", "learning"]] as const) {
+    const g = await student(); let s = await startSession(g, { t: "skill", id: "c" });
+    for (let i = 0; i < 3; i++) s = await play(g, s);
+    for (const o of outs) { assert.equal(name(s.now), "practice", outs); s = await play(g, s, o === "w" ? wrong : {}); }
+    assert.ok(s.ended, outs); assert.equal((await learner(g)).state("c"), state, outs);
+  }
+});
+test("not there yet: something else the same day, and a short second try on another one, next to something new", async () => {
+  const at = async (days: number, outs: string) => {
+    const g = await student(), old = clock; if (days) clock = Date.now() - days * 864e5;
+    [...outs].forEach((o, i) => log.record(attempt({ q: "c.1", v: i, skills: ["c"], ...(o === "w" ? wrong : {}) }))); clock = old;
+    return g;
+  };
+  let g = await at(0, "rwr"), d = await today(g);
+  assert.ok(!d.tasks.some((t) => (t.kind === "lesson" || t.kind === "repair") && t.skills[0] === "c"), "not again today");
+  assert.equal(d.tasks.find((t) => t.kind === "lesson")!.skills[0], "d");
+  for (const [outs, first] of [["rwr", "practice"], ["ww", "learn"]]) {
+    g = await at(2, outs); d = await today(g);
+    assert.deepEqual(d.tasks.slice(0, 2).map((t) => [t.kind, t.skills[0]]), [["repair", "c"], ["lesson", "d"]]);
+    assert.deepEqual(d.tasks[0].why, { t: "again" });
+    let s = await startSession(g, { t: "task", id: d.tasks[0].id }); const seen: string[] = [];
+    while (s.now) { seen.push(name(s.now)); s = await play(g, s); }
+    assert.equal(seen[0], first); assert.equal(seen.filter((x) => x === "guided").length, first === "learn" ? 1 : 0);
+    assert.equal((await learner(g)).state("c"), "can");
+  }
+  // nothing else left: then it is the lesson itself
+  g = await at(2, "ww"); { const old = clock; clock = Date.now() - 1.5 * 864e5; for (const k of ["a", "b", "d", "e"]) wins(k, [[0, false], [1, false], [2, false]]); clock = old; }
+  assert.equal((await today(g)).tasks[0].skills[0], "c");
 });
 test("a lesson ends in sight even when nothing works", async () => {
   const g = await student();
   let s = await startSession(g, { t: "skill", id: "c" }), i = 0;
   while (s.now && i++ < 40) s = await play(g, s, wrong);
-  assert.ok(s.ended && i < 20, `${i}`);
+  assert.ok(s.ended && i === 5, `${i}`);
+});
+test("the bar shows what is left: steady when all goes well, never back, full only at the end", async () => {
+  const g = await student();
+  let s = await startSession(g, { t: "skill", id: "c" }); const bars: number[] = [];
+  while (s.now) { bars.push(Math.round(progress(s) * 100)); s = await play(g, s); }
+  assert.deepEqual(bars, [0, 22, 40, 58, 72, 86]); assert.equal(progress(s), 1);
+  for (const goal of [{ t: "skill", id: "d" }, { t: "today" }] as const) for (let seed = 1; seed < 9; seed++) {
+    const g = await student(); let s = await startSession(g, goal), i = 0, last = 0, rest = 0;
+    while (s.now && i++ < 60) {
+      const b = progress(s); assert.ok(b >= last && b < 1); last = b; rest = b > 0.95 ? rest + 1 : 0;
+      const miss = (seed * 7 + i * i * 3) % 5 < 2; s = await play(g, s, miss ? wrong : {});
+      assert.ok(s.ended || !miss || s.run?.count === 0 || progress(s) - b < 0.35);
+    }
+    assert.ok(s.ended && rest <= 2, `${rest} pages with a full bar`);
+  }
+});
+test("the problems of a lesson are numbered, and only those", async () => {
+  const g = await student(), seen: (number | null)[] = [];
+  let s = await startSession(g, { t: "skill", id: "c" }), a = s.now;
+  while (s.now) { a = s.now; seen.push(a.t === "problem" ? counted(s, a) : null); if (a.t === "problem") assert.equal(counted({ ...s, open: [{} as never] }, a), null); s = await play(g, s, seen.length === 5 ? { help: 3 } : {}); }
+  assert.deepEqual(seen, [null, null, null, 1, 2, 3]);
 });
 test("testing out: three without help, or the lesson after two misses", async () => {
   let g = await student(), s = await startSession(g, { t: "skill", id: "c" });

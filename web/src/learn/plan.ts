@@ -31,6 +31,16 @@ function recent(g: Graph, l: Learner) {
   return ids.sort((a, b) => Number(l.mastery(b).wins === 2) - Number(l.mastery(a).wins === 2));
 }
 
+/** Problems alone in one lesson, right or wrong. Mastery may take several days: what is not there yet is tried again on another one. */
+export const ALONE = 3;
+const alone = (l: Learner, k: string) => l.attempts(k).filter(a => (a.mode === "practice" || a.mode === "test") && a.skills.length === 1);
+/** Its lesson was done, today or before, without getting there. resting: today, so it waits for another day. */
+function open(l: Learner, k: string): "resting" | "again" | undefined {
+  if (demonstrated(l.state(k))) return undefined;
+  const xs = alone(l, k), morning = new Date().setHours(0, 0, 0, 0);
+  return xs.length < 2 ? undefined : xs.filter(a => a.t >= morning).length >= 2 ? "resting" : "again";
+}
+
 // Without the first test or an answer nothing is known about a foundation, and nothing is held against it.
 const doubted = (l: Learner, k: string) => !ready(l, k) && (!!log.probe()?.events.length || l.attempts(k).length > 0);
 // Prefer the lowest accessible gap that unlocks the most upcoming material.
@@ -62,18 +72,22 @@ function compose(g: Graph, l: Learner, date: string): Day {
   const later = (ids: string[]) => [...ids.filter(k => l.status(k) !== "placed"), ...ids.filter(k => l.status(k) === "placed")];
   const order = unique([...later(wanted), ...later([...ordered, ...g.nodes.filter(n => !n.topic && usable(g, n.id)).map(n => n.id)])]);
   const upcoming = order.filter(k => !demonstrated(l.state(k)));
-  const lesson = upcoming[0] ?? order[0];
+  // an unfinished skill comes back next to something new, never instead of it; the one that has waited longest first
+  const rests = (k: string) => open(l, k) === "resting", tried = new Map(upcoming.filter(k => open(l, k) === "again").map(k => [k, alone(l, k).at(-1)!.t]));
+  const again = [...tried.keys()].sort((a, b) => tried.get(a)! - tried.get(b)!)[0] as string | undefined;
+  const lesson = upcoming.find(k => !rests(k) && !tried.has(k)) ?? again ?? upcoming[0] ?? order[0];
   const tasks: Task[] = [];
   if (lesson) {
     const topic = topics.find(t => t.skills.includes(lesson))?.id ?? g.byId.get(lesson)?.topic;
-    const gaps = unique([...log.deferred().filter(k => usable(g, k) && !demonstrated(l.state(k))), ...blockers(g, l, upcoming),
-      ...(topic ? l.gaps(topic).filter(k => usable(g, k) && doubted(l, k)) : [])]).filter(k => k !== lesson);
+    const under = again ? blockers(g, l, [again]) : [];
+    const gaps = unique([...log.deferred().filter(k => usable(g, k) && !demonstrated(l.state(k))), ...under, ...(again ? [again] : []), ...blockers(g, l, upcoming),
+      ...(topic ? l.gaps(topic).filter(k => usable(g, k) && doubted(l, k)) : [])]).filter(k => k !== lesson && !rests(k));
     const repair = gaps[0], due = l.due().filter(k => usable(g, k) && k !== repair);
     const recentIds = recent(g, l);
     // what is due comes as a review already
     const mix = unique([lesson, ...recentIds.filter(k => !due.includes(k)), ...(repair ? [repair] : [])]).slice(0, 4);
     const limit = minutes >= 10 ? 4 : minutes >= 5 ? 3 : 2;
-    if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: repair, by: lesson }));
+    if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), repair === again ? { t: "again" } : { t: "blocked", skill: repair, by: under.includes(repair) ? again! : lesson }));
     const next = task("lesson", [lesson], 0, wanted.includes(lesson) ? { t: "goal" } : { t: "next", topic });
     next.topic = topic;
     tasks.push(next);
@@ -92,10 +106,10 @@ function compose(g: Graph, l: Learner, date: string): Day {
 }
 
 function lessons(g: Graph, l: Learner, ids: string[], minutes: number) {
-  const rank = (k: string) => demonstrated(l.state(k)) ? 2 : l.status(k) === "placed" ? 1 : 0;
+  const rank = (k: string) => demonstrated(l.state(k)) ? 3 : open(l, k) === "resting" ? 2 : l.status(k) === "placed" ? 1 : 0;
   const order = [...ids].sort((a, b) => rank(a) - rank(b));
   const next = order.slice(0, Math.max(1, Math.floor(minutes / 8)));
-  const repair = blockers(g, l, next).find(k => !next.includes(k)), tasks: Task[] = [];
+  const repair = blockers(g, l, next).find(k => !next.includes(k) && open(l, k) !== "resting"), tasks: Task[] = [];
   if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: repair, by: next[0] }));
   for (const [i, k] of next.entries()) tasks.push(task("lesson", [k], Math.ceil((minutes - sum(tasks)) / (next.length - i)), { t: "goal" }));
   return tasks;
@@ -215,17 +229,16 @@ async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, 
   const labelled = mode === "detour" || (mode === "practice" && Math.max(s.run?.wins.length ?? 0, l.mastery(x.id).wins) < 2);
   return { t: "problem", ...v, skills: uses(x), mode, labelled, why, ...supply(g, l, uses(x)) };
 }
-/** A worked problem with steps left blank: a few late ones first (stage 1), then most. failed: only the step that went wrong. */
-async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number, why?: Why, failed?: string): Promise<Activity | null> {
-  const ex = (await lessonOf(x))?.ex, gone = missing(g, l, uses(x)).filter(k => k !== failed), own = uses(x)[0];
+/** A worked problem with steps left blank: a few late ones first (stage 1), then most. */
+async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number, why?: Why): Promise<Activity | null> {
+  const ex = (await lessonOf(x))?.ex, gone = missing(g, l, uses(x)), own = uses(x)[0];
   for (let qs = x.qs.filter(q => q.steps && q.n); qs.length;) {
     const v = pick(s, qs, ex, ex ? [{ q: ex, v: 0 }] : [])!;
     const st = (await loadQuestion(v.q).catch(() => undefined))?.v[v.v]?.st ?? [];
     const all = st.flatMap((step, i) => step.a ? [i] : []), ask = all.filter(i => !gone.includes(st[i].k ?? ""));
     if (ask.length) {
-      const target = failed ? ask.find(i => (st[i].k ?? own) === failed) : undefined;
       const n = stage === 1 ? Math.min(2, Math.ceil(ask.length / 3)) : Math.ceil(0.8 * ask.length);
-      return { t: "guided", ...v, skill: own, blanks: target === undefined ? ask.slice(-n) : [target], why, ...(gone.length ? { supplied: gone } : {}) };
+      return { t: "guided", ...v, skill: own, blanks: ask.slice(-n), why, ...(gone.length ? { supplied: gone } : {}) };
     }
     qs = qs.filter(q => q.id !== v.q);
   }
@@ -236,7 +249,7 @@ async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number,
 
 function begin(l: Learner, t: Task, test = false): Run {
   const known = demonstrated(l.state(t.skills[0])), skip = known || l.mastery(t.skills[0]).wins > 0; // seen the lesson on another day
-  return { wins: [], fast: 0, misses: 0, count: 0, guided: 0, need: skip ? 0 : isRepair(t) ? 1 : 2, learnt: skip, known, test };
+  return { wins: [], fast: 0, misses: 0, count: 0, guided: 0, need: skip ? 0 : isRepair(t) || alone(l, t.skills[0]).length > 1 ? 1 : 2, learnt: skip, known, test };
 }
 /** Counts what was just done. */
 function tally(g: Graph, r: Run, t: Task, now: Activity, x?: Attempt) {
@@ -260,11 +273,8 @@ function tally(g: Graph, r: Run, t: Task, now: Activity, x?: Attempt) {
   }
   r.misses++; r.repair = failed;
   if (x.first !== "right") { r.wins = []; r.fast = 0; }
-  if (r.misses < 2 || t.kind === "fix") return;
-  // twice in a row: a shorter fill-in; and someone who tested out gets the lesson after all
-  if (r.test) Object.assign(r, { test: false, learnt: false, count: 0, need: 2 });
-  else r.need = r.guided + 1;
-  r.misses = 0;
+  // twice in a row: the lesson stops there for today; someone who tested out gets it after all
+  if (r.misses > 1 && r.test) Object.assign(r, { test: false, learnt: false, count: 0, need: 2, misses: 0 });
 }
 /** Everything that is due, without a time limit. What is still due after its problem (skipped, or solved with too much help) is asked once more at the end, by itself; after that it waits for another day. A miss takes a skill out: it has to be learnt again, by the plan. */
 function backlog(g: Graph, l: Learner, s: Session) {
@@ -327,13 +337,13 @@ async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> 
     }
     default: {
       if (!x || !usable(g, k)) return null;
-      if (r.wins.length >= 3 || r.count >= 8 || (cram && late) || (!r.known && r.count && demonstrated(l.state(k)))) return null;
+      if (r.count >= ALONE || r.misses > 1 || (cram && late) || (!r.known && r.count && demonstrated(l.state(k)))) return null;
       if (r.test) return problem(g, l, s, x, "test", why);
       // two quick successes: the last one comes unlabelled in the mix
       if (r.wins.length === 2 && r.fast >= 2 && s.queue!.some(y => y.kind === "mix" && y.skills.includes(k))) return null;
       if (!r.learnt && x.les) return { t: "learn", skill: k, why };
       if (r.guided < r.need) {
-        const a = await guide(g, l, s, x, r.count ? 1 : r.guided + 1, why, r.count ? r.repair : undefined);
+        const a = await guide(g, l, s, x, r.guided + 1, why);
         if (a) return a;
         r.guided = r.need;
       }
@@ -347,15 +357,45 @@ function finish(l: Learner, t: Task) {
   const d = log.day(), ends = (y: Task) => !y.done && (y.id === t.id || (y.kind === "lesson" || isRepair(y)) && y.skills[0] === t.skills[0] && demonstrated(l.state(y.skills[0])) || y.kind === "review" && y.skills.every(k => l.state(k) !== "refresh"));
   if (d?.tasks.some(ends)) log.setDay({ ...d, tasks: d.tasks.map(y => ends(y) ? { ...y, done: true } : y) });
 }
+const tested = (l: Learner, s: Session, t: Task) => s.goal.t === "test" || (s.goal.t !== "skill" && t.kind === "lesson" && l.status(t.skills[0]) === "placed");
+const COST = { learn: 2.5, guided: 2, problem: 1.6 }; // minutes
+/** Minutes still ahead if everything goes well from here: what the bar of the session is made of. */
+function ahead(g: Graph, l: Learner, s: Session): number {
+  return sum((s.queue ?? []).map((t, i) => {
+    const r = i ? begin(l, t, tested(l, s, t)) : s.run!, [k] = t.skills, x = g.byId.get(k);
+    const spent = i ? 0 : (s.ms - (s.taskMs ?? 0)) / minute, seen = new Set(i ? [] : s.done.slice(s.taskStart ?? 0).flatMap(({ a }) => a.t === "problem" ? a.skills : []));
+    const minutes = () => {
+      if (s.goal.t === "cram") return Math.max(0.5, t.minutes - spent);
+      if (t.kind === "review") {
+        const asked = new Set(s.done.flatMap(({ a }) => a.t === "problem" && a.mode === "review" ? a.skills : []));
+        const due = (s.goal.t === "review" ? l.due().filter(k => usable(g, k)) : t.skills.filter(k => l.state(k) === "refresh")).filter(k => !asked.has(k));
+        const n = reviews(g, l, due, due.length).length;
+        return COST.problem * (s.goal.t === "review" ? Math.max(1, n) : Math.min(n, Math.ceil(t.minutes / COST.problem)));
+      }
+      if (t.kind === "mix") { const left = t.skills.filter(k => !seen.has(k) && (l.state(k) !== "new" || ready(l, k))); return COST.problem * reviews(g, l, left, left.length).length; }
+      if (t.kind === "fix") return COST.problem + (r.stage === "step" ? COST.guided : r.stage === "repair" ? (r.learnt ? 0 : COST.learn) + (r.guided ? 0 : COST.guided) : 0);
+      if (!x || !usable(g, k)) return 0;
+      const wins = r.known || r.test ? r.wins.length : Math.max(r.wins.length, l.mastery(k).wins);
+      const own = COST.problem * Math.max(1, Math.min(3 - wins, ALONE - r.count));
+      return r.test ? own : own + (r.learnt || !x.les ? 0 : COST.learn) + COST.guided * Math.max(0, r.need - r.guided);
+    };
+    return { ...t, minutes: minutes() };
+  }));
+}
+/** The bar moves by the share of the rest that was done just now: it never goes back, waits after a miss, and is full only at the end. */
+function measure(g: Graph, l: Learner, s: Session): Session {
+  const left = ahead(g, l, s), bar = s.bar ?? 0;
+  return { ...s, left, bar: s.left ? Math.min(1, bar + (1 - bar) * Math.max(0, s.left - left) / s.left) : bar };
+}
 /** Goes on to the next activity, over as many finished tasks as it takes. */
 async function onward(g: Graph, l: Learner, s: Session): Promise<Session> {
   s.draft = undefined;
   while (s.queue?.length) {
-    s.run ??= begin(l, s.queue[0], s.goal.t === "test" || (s.goal.t !== "skill" && s.queue[0].kind === "lesson" && l.status(s.queue[0].skills[0]) === "placed"));
+    s.run ??= begin(l, s.queue[0], tested(l, s, s.queue[0]));
     // reviews that all came in between are done, also when the session stops here
     for (const t of s.queue.slice(1)) if (t.kind === "review" && !dueNow(g, l, s, t)) { finish(l, t); s.queue = s.queue.filter(y => y !== t); }
     const now = await step(g, l, s);
-    if (now) return { ...s, now: await between(g, l, s, now) ?? now };
+    if (now) return measure(g, l, { ...s, now: await between(g, l, s, now) ?? now });
     finish(l, s.queue[0]);
     s = { ...s, queue: s.queue.slice(1), run: undefined, taskStart: s.done.length, taskMs: s.ms };
   }
