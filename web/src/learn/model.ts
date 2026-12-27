@@ -128,7 +128,7 @@ function apply(g: Graph, r: Replay, a: Attempt) {
 }
 
 export function ready(l: Learner, id: string) {
-  return demonstrated(l.state(id)) || (l.state(id) === "new" && l.p(id) > 0.7);
+  return demonstrated(l.state(id)) || l.placed(id) || (l.state(id) === "new" && l.p(id) > 0.7);
 }
 
 /** Replay only the suffix unless sync inserted older evidence or the probe changed. */
@@ -155,6 +155,7 @@ export async function learner(g: Graph): Promise<Learner> {
   const p = (id: string) => skills.get(id)?.p ?? 0;
   const l: Learner = {
     state, p,
+    placed: id => !!seed.key && state(id) === "new" && (r!.data.get(id)?.belief ?? 0) > 0.7,
     mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: 3 }),
     due: () => [...skills.keys()].filter(id => state(id) === "refresh").sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
     topic(id) {

@@ -49,15 +49,18 @@ export async function estimate(g: Graph, s: Session): Promise<Estimate> {
   if (memo?.key === key) return memo.est;
   await frame();
   const engine = new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events });
-  const p = (id: string) => engine.p[engine.ix.get(id)!];
+  const p = (id: string) => engine.p[engine.ix.get(id)!], missed = engine.missed();
   const state = (id: string): State | undefined => {
     if (!engine.ix.has(id)) return undefined;
     const x = p(id);
-    return x > 0.7 ? "yes" : x < 0.3 ? "no" : "unsure";
+    return x > 0.7 ? "yes" : x < 0.3 && missed.has(id) ? "no" : "unsure";
   };
+  // nothing likely missing: then what is least sure, of the skills whose prerequisites are there
+  const lowest = () => engine.nodes.filter((n) => state(n.id) !== "yes" && n.req.every((r) => state(r) === "yes")).map((n) => n.id).sort((a, b) => p(a) - p(b));
+  const first = engine.frontier().map((f) => f.id);
   const est: Estimate = {
     engine,
-    start: engine.frontier().slice(0, 5).map((f) => f.id),
+    start: (first.length ? first : lowest()).slice(0, 5),
     state,
     gate: (t) => { if (t.skills.length && t.skills.every((k) => state(k) === "yes")) return "can"; const st = before(g, t).map(state); return st.includes("no") ? "no" : st.includes("unsure") ? "unsure" : "yes"; },
     gaps: (t) => {

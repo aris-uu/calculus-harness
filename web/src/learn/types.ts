@@ -96,6 +96,8 @@ export interface Learner {
   state(skill: string): SkillState;
   /** Chance that the skill is mastered, 0 to 1. */
   p(skill: string): number;
+  /** The first test says they can do it, and no answer since has spoken against it. Not mastery: it only comes later in the plan, and then without the lesson. */
+  placed(skill: string): boolean;
   /** Independent successes so far and needed. */
   mastery(skill: string): { wins: number; need: number };
   /** Skills due for review, most urgent first. */

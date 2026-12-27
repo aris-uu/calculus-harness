@@ -2,7 +2,7 @@
 //
 // Belief: a cloud of particles. Each particle is a guess at the whole student: an ability and, for every skill,
 // mastered or not. A skill is likely mastered only if all its prerequisites are (more likely with higher ability).
-// After an answer (Bayes): reweight, resample, then move each particle (Gibbs over skills, Metropolis over ability).
+// After an answer (Bayes): reweight, resample, then move each particle (Gibbs over skills, Metropolis over ability and over a skill with all that builds on it).
 // A question may need several skills at once: a right answer is evidence for all of them, a wrong one says at least one is missing.
 // Next question: the one expected to remove the most uncertainty (which skills are gaps, and where to start) per unit of the student's time.
 
@@ -24,7 +24,8 @@ const G0 = -1, GSTEP = 0.1, G = 101; // grid of abilities. SD is wide because so
 export const TAG_MULTI = -1.8, TAG_ONE = -1.1; // evidence from a recognised mistake against the skill it points to
 const TAGGED = 0.4; // share of compound attempts without all the skills that show a recognised mistake (a guess)
 const START = 6; // how much finding the starting points counts, next to finding all gaps
-const SWEEPS = 2;
+const SWEEPS = 2, SETTLE = 12;
+const BLOCKS = 12, BLOCK_MAX = 80; // block moves per particle and round, and the most skills in one
 const MIN = 15, MAX = 25, DOUBT = 0.05, GAIN = 1.2; // when to stop, see done()
 /** Fewest and most questions; the length told to students comes from here (length.ts). */
 export const LENGTH = { min: MIN, max: MAX };
@@ -63,6 +64,9 @@ export class Engine {
   nodes: NodeMeta[]; combos: ComboMeta[]; N: number; P: number;
   ix = new Map<string, number>();
   par: number[][]; kid: number[][];
+  private under: Int32Array[] = []; // a skill and everything that builds on it, parents first; only the small ones
+  private about: number[][] = []; // the compound questions that touch each of these
+  private was = new Uint8Array(BLOCK_MAX);
   S: Uint8Array;                // particle × skill
   g: Uint8Array;                // ability, as grid index
   ev: Float64Array;             // log odds from questions on one skill
@@ -89,6 +93,11 @@ export class Engine {
     this.kid = order.map(() => []);
     this.par.forEach((ps, i) => ps.forEach((q) => this.kid[q].push(i)));
     this.at = order.map(() => []);
+    for (let i = 0; i < N; i++) {
+      const seen = new Set([i]), st = [i];
+      while (st.length && seen.size <= BLOCK_MAX) for (const c of this.kid[st.pop()!]) if (!seen.has(c)) { seen.add(c); st.push(c); }
+      if (seen.size > 1 && seen.size <= BLOCK_MAX) this.under.push(Int32Array.from(seen).sort());
+    }
     this.rand = rng(opt.seed ?? 1);
     this.S = new Uint8Array(P * N); this.g = new Uint8Array(P); this.ev = new Float64Array(N); this.p = new Float64Array(N);
     this.lvs = [...new Set(order.map((n) => n.lv))]; this.lvOf = Int32Array.from(order, (n) => this.lvs.indexOf(n.lv));
@@ -112,7 +121,7 @@ export class Engine {
       const fs = this.learn(e); this.events.push(e); this.weigh(w, fs);
       const max = w.reduce((a, b) => Math.max(a, b)); let a = 0, b = 0;
       for (const x of w) { const y = Math.exp(x - max); a += y; b += y * y; }
-      if (!--left || a * a < 0.5 * P * b) { this.resample(w); this.sweep(left ? SWEEPS : 6); w = new Float64Array(P); }
+      if (!--left || a * a < 0.5 * P * b) { this.resample(w); this.sweep(left ? SWEEPS : SETTLE, left ? 1 : SETTLE >> 1); w = new Float64Array(P); }
     }
     if (!this.events.length) this.sweep(1);
   }
@@ -154,14 +163,41 @@ export class Engine {
     for (const f of fs) for (let k = 0, o = 0; k < P; k++, o += N) { let ok = true; for (const i of f.set) if (!S[o + i]) { ok = false; break; } if (ok) w[k] += f.w; }
   }
 
-  /** Gibbs over skills, Metropolis over ability. The last round also gives the marginals (averaged chances, less noisy than counts). */
-  private sweep(times: number) {
+  /**
+   * Draws a skill and everything that builds on it anew from the prior, and keeps that by how well it fits the answers.
+   * One skill at a time cannot do this: "missing, with all that needs it" and "there, with most of it" are far apart, so the particles
+   * that survived resampling kept whole areas as missing without a single answer about them.
+   */
+  private block(o: number, t: number, miss: Int32Array, kAt: Int32Array, ks: Int32Array) {
+    const { S, N, ev, rand, odds, was } = this, b = t * N, u = Math.floor(rand() * this.under.length), ids = this.under[u], fs = this.about[u];
+    let d = -this.fit(o, fs);
+    for (let k = 0; k < ids.length; k++) {
+      const i = ids[k], x = odds[b + i], old = (was[k] = S[o + i]), now = rand() < (miss[i] ? LEAK : x / (1 + x)) ? 1 : 0;
+      if (now !== old) { d += ev[i] * (now - old); S[o + i] = now; for (let z = kAt[i]; z < kAt[i + 1]; z++) miss[ks[z]] += old - now; }
+    }
+    d += this.fit(o, fs);
+    if (d >= 0 || rand() < Math.exp(d)) return;
+    for (let k = 0; k < ids.length; k++) {
+      const i = ids[k], now = S[o + i];
+      if (now !== was[k]) { S[o + i] = was[k]; for (let z = kAt[i]; z < kAt[i + 1]; z++) miss[ks[z]] += now - was[k]; }
+    }
+  }
+  /** Evidence of the compound questions fs in the particle at o. */
+  private fit(o: number, fs: number[]) {
+    let w = 0;
+    for (const f of fs) { const { set } = this.joint[f]; let ok = true; for (const i of set) if (!this.S[o + i]) { ok = false; break; } if (ok) w += this.joint[f].w; }
+    return w;
+  }
+
+  /** Gibbs over skills, Metropolis over ability, and block moves. The last `keep` rounds also give the marginals (averaged chances, less noisy than counts). */
+  private sweep(times: number, keep = 1) {
     const { S, N, P, kid, ev, rand, up, odds, childOdds, L1, L0, lvOf, at, joint, p } = this;
     const leak = LEAK / (1 - LEAK), L = this.lvs.length;
     const evO = ev.map(Math.exp), jo = joint.map((f) => Math.exp(f.w));
     const kAt = new Int32Array(N + 1), ks = Int32Array.from(kid.flat()); kid.forEach((x, i) => (kAt[i + 1] = kAt[i] + x.length));
     const miss = new Int32Array(N), n1 = new Int32Array(L), n0 = new Int32Array(L); // miss: prerequisites not mastered
     p.fill(0);
+    this.about = this.under.map((ids) => [...new Set([...ids].flatMap((i) => at[i]))]);
     for (let k = 0; k < P; k++) {
       const o = k * N;
       miss.fill(0);
@@ -178,7 +214,8 @@ export class Engine {
           for (let l = 0, a = t * L, b = u * L; l < L; l++, a++, b++) d += n1[l] * (L1[b] - L1[a]) + n0[l] * (L0[b] - L0[a]);
           if (d >= 0 || rand() < Math.exp(d)) t = u;
         }
-        const b = t * N, last = r === times - 1;
+        if (this.under.length) for (let m = 0; m < BLOCKS; m++) this.block(o, t, miss, kAt, ks);
+        const b = t * N, last = r >= times - keep;
         for (let i = N - 1; i >= 0; i--) {
           const old = S[o + i], z0 = kAt[i], z1 = kAt[i + 1], fs = at[i];
           let x = evO[i] * (miss[i] ? leak : odds[b + i]);
@@ -195,7 +232,7 @@ export class Engine {
       }
       this.g[k] = t;
     }
-    for (let i = 0; i < N; i++) p[i] /= P;
+    for (let i = 0; i < N; i++) p[i] /= P * keep;
   }
 
   /** ms: time taken, if known. */
@@ -298,6 +335,14 @@ export class Engine {
     const n = this.events.length, sure = Math.min(1, Math.max(0, (0.26 - this.doubt()) / (0.26 - DOUBT)));
     this.bar = Math.max(this.bar, this.done() ? 1 : Math.min(0.95, (n / MAX) * (0.7 + 0.3 * sure)));
     return this.bar;
+  }
+
+  /** Skills that a question went wrong on, with what those need and what builds on them. Only for these is "can't do" more than a guess from the general level. */
+  missed(): Set<string> {
+    const out = new Set<number>();
+    const walk = (i: number, next: number[][], seen = new Set<number>()) => { if (seen.has(i)) return; seen.add(i); out.add(i); next[i].forEach((x) => walk(x, next, seen)); };
+    for (const e of this.events) if (e.out !== "right") for (const u of [...e.uses, ...(e.tag ? [e.tag] : [])]) { const i = this.ix.get(u); if (i !== undefined) { walk(i, this.par); walk(i, this.kid); } }
+    return new Set([...out].map((i) => this.nodes[i].id));
   }
 
   /** Skills not mastered whose prerequisites are: where to start. */

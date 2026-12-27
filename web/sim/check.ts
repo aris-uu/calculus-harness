@@ -1,4 +1,4 @@
-// Compares the engine's beliefs with exact enumeration on a small made-up graph. node sim/check.ts   (exit code 1 if off)
+// Compares the engine's beliefs with exact enumeration on a small made-up graph. node sim/check.ts [first case] [how many]   (exit code 1 if off; the parts can run side by side)
 import { Engine, PRIOR, guessRate, evidence, trust, TAG_MULTI, TAG_ONE, type NodeMeta, type ComboMeta, type Pick, type Outcome, type QMeta } from "../src/engine.ts";
 const Qs = (id: string, kind: "input" | "mc" = "input"): QMeta[] => [{ id: id + ".1", kind, n: 9, opts: kind === "mc" ? 4 : 0 }];
 const shape: [string, string[], number][] = [["a", [], 1.5], ["b", [], 2.2], ["c", ["a"], 2.5], ["d", ["a", "b"], 3], ["e", ["b"], 2.8], ["f", ["c", "d"], 3.4], ["g", ["d", "e"], 3.6], ["h", ["f"], 4], ["i", ["f", "g"], 4.2], ["j", [], 3]];
@@ -34,7 +34,8 @@ const cases: Record<string, A[]> = {
   "one skill twice": [["g", "right"], ["g", "wrong"], ["ce", "wrong"], ["ce", "wrong"], ["c", "right"]],
 };
 let bad = 0;
-for (const [name, as] of Object.entries(cases)) {
+const [from = 0, many = 99] = process.argv.slice(2).map(Number);
+for (const [name, as] of Object.entries(cases).slice(from, from + many)) {
   const x = exact(as), show: string[] = [];
   for (const mode of ["live", "rebuilt"]) {
     // averaged over a few seeds: this looks for a wrong formula, not for sampling noise

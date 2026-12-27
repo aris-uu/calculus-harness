@@ -57,7 +57,7 @@ function one(root: HTMLElement, g: Graph, learner: Learner, t: Gate) {
   const seen = new Set(t.skills), open = new Set<string>();
   /** Each skill with the missing foundations that come first; a foundation is listed once, where it is first needed. */
   const path = t.skills.map((s) => ({ s, under: able(learner.state(s)) ? [] : learner.gaps(s).filter((x) => !seen.has(x) && seen.add(x)) }));
-  const next = path.flatMap((p) => [...p.under, p.s]).find((s) => !able(learner.state(s)));
+  const left = path.flatMap((p) => [...p.under, p.s]).filter((s) => !able(learner.state(s))), next = left.find((s) => !learner.placed(s)) ?? left[0];
   const node = (s: string, foot: boolean) => {
     const st = learner.state(s);
     return html`<li class="${foot ? "foot" : ""} ${able(st) ? "ok" : ""} ${s === next ? "next" : ""}"><a href="#/materi/${s}" aria-current=${s === next ? "step" : "false"}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>

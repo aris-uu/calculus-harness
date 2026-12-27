@@ -60,7 +60,7 @@ async function build(g: Graph): Promise<Learner> {
     mastery: (s) => ({ wins: able(state.get(s)!) ? 3 : state.get(s) === "learning" ? 1 + Math.round(hash(s)) : 0, need: 3 }),
     due: () => [...all.filter((s) => state.get(s) === "refresh"), ...all.filter((s) => state.get(s) === "held")].slice(0, c.due ?? 0),
     topic: (id) => { const s = g.topic.get(id)!.skills, can = s.filter((i) => able(state.get(i)!)).length; return { can, total: s.length, state: can && can === s.length ? "held" : s.some((i) => state.get(i) !== "new") ? "learning" : "new" }; },
-    gaps, fixed: () => (c.days.some((d) => d < 7) ? recent : []), thenAndNow: () => log.filter((a) => a.out === "wrong" && a.mode === "practice").reverse(),
+    placed: () => false, gaps, fixed: () => (c.days.some((d) => d < 7) ? recent : []), thenAndNow: () => log.filter((a) => a.out === "wrong" && a.mode === "practice").reverse(),
     attempts: (s) => (s ? log.filter((a) => a.skills.includes(s)) : log), sessionsThisWeek: () => c.days.filter((d) => midnight().getTime() - d * 864e5 >= monday().getTime()).length,
   };
 }
