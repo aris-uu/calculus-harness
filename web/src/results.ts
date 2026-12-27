@@ -76,7 +76,7 @@ export async function estimate(g: Graph, s: Session): Promise<Estimate> {
   memo = { key, est };
   return est;
 }
-export const stateIcon = (s: State, slot?: string) => html`<span class="st ${s}" slot=${slot ?? nothing} role="img" aria-label=${STATE[s].label} title=${STATE[s].label}>${icon(STATE[s].icon)}</span>`;
+export const stateIcon = (s: State, slot?: string) => html`<span class="found-st ${s}" slot=${slot ?? nothing} role="img" aria-label=${STATE[s].label} title=${STATE[s].label}>${icon(STATE[s].icon)}</span>`;
 
 // ---- the screen ----
 
@@ -152,7 +152,7 @@ export async function show(root: HTMLElement) {
       <h2 class="sec">${label}<span class="aside">${ts.length}</span></h2>
       <div class="topics">${ts.map((t) => {
         const on = open.has(t.id);
-        const ic = html`<md-icon slot="start" class="st ${k === "can" ? "yes" : k}" aria-hidden="true">${icon(k === "no" ? "lock" : k === "can" ? "check" : k === "yes" ? "play" : STATE[k].icon)}</md-icon>`;
+        const ic = html`<md-icon slot="start" class="found-st ${k === "can" ? "yes" : k}" aria-hidden="true">${icon(k === "no" ? "lock" : k === "can" ? "check" : k === "yes" ? "play" : STATE[k].icon)}</md-icon>`;
         return known
           ? html`<div><md-list-item type="link" href="#/topik/${t.id}">${ic}<div slot="headline">${title(t)}</div><span slot="end">${icon("right")}</span></md-list-item></div>`
           : html`<div><md-list-item type="button" aria-expanded=${on} @click=${() => toggle(t.id)}>

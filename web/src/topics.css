@@ -7,9 +7,9 @@
 .find input::-webkit-search-cancel-button { display: none; }
 .find .pill:focus-within { box-shadow: inset 0 0 0 2px var(--md-sys-color-primary); }
 .courses { display: flex; gap: 8px; width: calc(100% - 32px); max-width: 608px; margin: 0 auto 20px; }
-.chip { min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); background: none; color: var(--md-sys-color-on-surface-variant); font-family: inherit; cursor: pointer; }
-.chip[aria-pressed="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); box-shadow: none; }
-.chip:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.courses .chip { min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); background: none; color: var(--md-sys-color-on-surface-variant); font-family: inherit; cursor: pointer; }
+.courses .chip[aria-pressed="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); box-shadow: none; }
+.courses .chip:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 .weeks .half, .found { display: grid; gap: 20px; align-content: start; min-width: 0; }
 .week { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
 .week h2 { font-size: 28px; line-height: 60px; font-stretch: 100%; font-weight: 600; color: var(--md-sys-color-on-surface-variant); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
@@ -22,10 +22,10 @@
 .topics .here .trail { color: inherit; }
 .topics .away { opacity: .6; }
 .aim { display: inline-grid; vertical-align: -3px; margin-left: 6px; color: var(--md-sys-color-tertiary); }
-.here .aim { color: inherit; }
+.topics .here .aim { color: inherit; }
 .aim md-icon { --md-icon-size: 18px; width: 18px; height: 18px; }
 .mile { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-left: 44px; padding: 0 16px 0 20px; border-radius: 24px; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); font: 700 16px/24px var(--md-ref-typeface-brand); font-stretch: 130%; text-decoration: none; outline: none; }
-.none { padding: 48px 0; text-align: center; }
+.topics .none { padding: 48px 0; text-align: center; }
 @media (min-width: 1000px) { .topics .pg.weeks { max-width: 1120px; } .weeks:has(.half) { grid-template-columns: 1fr 1fr; gap: 40px; } .found { max-width: 640px; width: 100%; margin: 0 auto; } }
 
 /* one topic: the path */

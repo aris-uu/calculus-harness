@@ -314,8 +314,8 @@ export async function show(root: HTMLElement, arg: string) {
   const passes = (id: string) => !filter.size || filter.has(stateOf(id)!) || (filter.has("start") && starts(id));
   const item = (id: string, move = true) => html`<md-list-item type="button" class=${id === sel ? "on" : ""} @click=${() => { if (view === "map") query = ""; select(id, move); }}>
     <div slot="headline">${title(id)}</div>
-    ${starts(id) ? html`<span slot="end" class="st start" role="img" aria-label=${L("Mulai dari sini", "Start here")} title=${L("Mulai dari sini", "Start here")}>${icon("flag")}</span>` : nothing}
-    ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="st no" role="img" aria-label=${L("Belum siap", "Not ready")} title=${L("Belum siap", "Not ready")}>${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
+    ${starts(id) ? html`<span slot="end" class="found-st start" role="img" aria-label=${L("Mulai dari sini", "Start here")} title=${L("Mulai dari sini", "Start here")}>${icon("flag")}</span>` : nothing}
+    ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="found-st no" role="img" aria-label=${L("Belum siap", "Not ready")} title=${L("Belum siap", "Not ready")}>${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
   </md-list-item>`;
   const none = () => html`<p class="none muted">${icon("search")}<span>${L("Tidak ditemukan", "Nothing found")}</span></p>`;
   const lists: Record<Tab, () => unknown> = {
@@ -380,8 +380,8 @@ export async function show(root: HTMLElement, arg: string) {
       <button class="handle" aria-label=${L("Ubah tinggi", "Change the height")} @pointerdown=${grab} @click=${tall}></button>
       <header><h2 class="title-l">${title(id)}</h2><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => select(undefined)}>${icon("close")}</md-icon-button></header>
       <div class="body">
-        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
-          ${starts(id) ? html`<span class="st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
+        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="found-st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
+          ${starts(id) ? html`<span class="found-st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
         ${c ? nothing : html`<md-filled-tonal-button href=${t ? `#/topik/${id}` : `#/materi/${id}`}>${t ? L("Buka topik", "Open the topic") : L("Buka materi", "Open the skill")}</md-filled-tonal-button>`}
         ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.req.includes(id)).map((x) => x.id))}` : nothing}
         ${t ? chipRow(L("Pelajari dulu", "Learn first"), t.req) : nothing}

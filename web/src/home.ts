@@ -163,7 +163,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
 
   const draw = () => {
     if (!alive) return;
-    render(html`${top({ cls: "w2", title: html`<span class="word">Kalkulus</span>`, end: html`${navigator.onLine ? nothing : html`<span class="off label-l">${icon("offline")}Offline</span>`}${avatar()}` })}
+    render(html`${top({ cls: "w2", title: html`<span class="word">Kalkulus</span>`, end: html`${navigator.onLine ? nothing : html`<span class="net-off label-l">${icon("offline")}Offline</span>`}${avatar()}` })}
       <div class="pg w2 home"><div class="col">${hero()}${today()}</div><div class="col side">${probe()}${week()}${mastered()}${past()}</div></div>`, root);
   };
   draw();

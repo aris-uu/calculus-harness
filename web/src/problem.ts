@@ -249,7 +249,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
       ${other ? html`<p class="body-m muted">${L("Petunjuk ini memakai cara yang berbeda dari caramu.", "This hint uses a different method from yours.")}</p>` : nothing}
       ${lv === 1 ? html`<p class="body-l">${n && !other ? (n === 1 ? L("Baris 1 benar. ", "Line 1 is right. ") : L(`Baris 1 sampai ${n} benar. `, `Lines 1 to ${n} are right. `)) : nothing}${step || n ? L("Berikutnya: ", "Next: ") : L("Mulai dari: ", "Start with: ")}${text(lower(s!.d))}</p>`
         : lv === 2 ? html`<p class="body-l">${text(s!.q!)}</p>`
-        : lv === 3 ? (r?.rule ? html`<div class="rule">${mline(r.rule)}</div><div class="links"><md-text-button @click=${() => void lesson(sk)}>${L("Buka penjelasan", "Open the explanation")}</md-text-button></div>` : html`<p class="body-l">${text(r?.idea ?? s?.w ?? "")}</p>`)
+        : lv === 3 ? (r?.rule ? html`<div class="pv-rule">${mline(r.rule)}</div><div class="links"><md-text-button @click=${() => void lesson(sk)}>${L("Buka penjelasan", "Open the explanation")}</md-text-button></div>` : html`<p class="body-l">${text(r?.idea ?? s?.w ?? "")}</p>`)
         : lv === 4 ? html`<div class="links"><md-text-button @click=${openExample}>${L("Buka contoh", "Open the example")}</md-text-button></div>`
         : html`<p class="body-m muted">${text(s!.d)}</p>${mline(s!.x)}`}</div>`;
   }
@@ -264,7 +264,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     const top = moved.find((x) => x.mastered), one = moved[0];
     if (phase === "right") return top
       ? html`<div class="won" role="status">${ring(top.wins, top.need, top.before, true)}<div><p class="title-l">${nameOf(c.g, top.skill)}</p><p class="body-l">${L("Sekarang kamu bisa", "You can do this now")}</p></div></div>`
-      : html`<div class="row" role="status">${one ? ring(one.wins, one.need, one.before) : html`<span class="yes">${icon("check")}</span>`}<p class="body-l">${verdict()}${v.msg ? html` ${text(v.msg)}` : nothing}</p></div>`;
+      : html`<div class="row" role="status">${one ? ring(one.wins, one.need, one.before) : html`<span class="pv-yes">${icon("check")}</span>`}<p class="body-l">${verdict()}${v.msg ? html` ${text(v.msg)}` : nothing}</p></div>`;
     if (phase === "wrong") return html`<div class="row" role="status"><p class="body-l">${m.card?.t === "say" ? text(m.card.text) : html`${L("Belum tepat.", "Not quite.")}${!typed && v.msg ? html` ${text(v.msg)}` : nothing}`}</p>${flag()}</div>`;
     return !sol && v.msg ? html`<p class="body-l">${text(v.msg)}</p>` : nothing;
   }
@@ -291,7 +291,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   // ---- start ----
   if (m.key) phase = "spent"; else if (quiet && d.first === "wrong") phase = "wrong";
   draw(); mountWork(phase === "work"); draw();
-  if (phase !== "work") { kind?.setDisabled(true); if (phase === "wrong" || !sol) kind?.reveal(); ws?.setDisabled(true); still(); draw(); if (phase === "spent" && sol) openTheKey(); else focusMain(page); }
+  if (phase !== "work") { kind?.setDisabled(true); if (phase === "wrong" || !sol) kind?.reveal(); ws?.setDisabled(true); void dropBoard(0); still(); draw(); if (phase === "spent" && sol) openTheKey(); else focusMain(page); }
   else if (m.card?.t === "ask") askLine(m.card.step);
   show();
   const off = [onEnter(() => { if (phase === "work") { if (kind) answer(); else refocus(); } else if (phase === "right") c.next(); else if (phase !== "busy") void giveUp(); }), onHide(store)];

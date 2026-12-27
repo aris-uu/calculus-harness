@@ -18,8 +18,8 @@
 .avatar::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--md-sys-color-secondary-container); }
 .avatar span { position: relative; }
 .word { font-weight: 760; font-stretch: 140%; letter-spacing: -.02em; }
-.off { display: inline-flex; align-items: center; gap: 6px; color: var(--md-sys-color-on-surface-variant); }
-.off md-icon { --md-icon-size: 20px; }
+.bar .net-off { display: inline-flex; align-items: center; gap: 6px; color: var(--md-sys-color-on-surface-variant); }
+.bar .net-off md-icon { --md-icon-size: 20px; }
 
 /* the first test */
 .first { gap: 24px; padding-top: 24px; }
@@ -73,7 +73,6 @@
 .before .label-l { display: flex; align-items: center; gap: 6px; }
 .before .label-l md-icon { --md-icon-size: 18px; width: 18px; height: 18px; }
 .before .ans { overflow: auto hidden; padding: 2px 0; }
-.vals { display: inline-flex; flex-wrap: wrap; gap: 4px 20px; }
 
 @media (min-width: 1000px) {
   .home { padding-top: 8px; }

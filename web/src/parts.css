@@ -71,3 +71,5 @@ button.row:disabled { cursor: default; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 840px) { h1.wide { font-size: 38px; line-height: 46px; } .pg { padding: 0 24px 48px; } }
 .trouble { padding-top: 35dvh; justify-items: center; text-align: center; }
+/* answers with several parts (answers.ts) */
+.vals { display: inline-flex; flex-wrap: wrap; gap: 4px 20px; }

@@ -53,7 +53,7 @@ html:has(.play) .mi-board { padding-top: 6px; }
 .card.back { display: flex; gap: 12px; }
 .card.ask .slot { margin-top: 8px; }
 .card .mi-field { background: var(--md-sys-color-surface); }
-.card .rule { padding: 4px 0; background: none; color: inherit; }
+.card .pv-rule { padding: 4px 0; background: none; color: inherit; }
 
 /* bottom */
 .pv-tools { flex: none; display: flex; align-items: center; min-height: 56px; padding: 0 4px; }
@@ -65,7 +65,7 @@ html:has(.play) .mi-board { padding-top: 6px; }
 .pv-acts .main { flex: 1; }
 .pv-acts md-filled-button { --md-filled-button-container-height: 56px; --md-filled-button-label-text-size: 16px; }
 .pv-acts md-text-button { --md-text-button-container-height: 56px; }
-.yes { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); flex: none; }
+.pv-yes { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); flex: none; }
 
 /* successes: one arc each */
 .ring { width: 48px; height: 48px; flex: none; fill: none; stroke: var(--md-sys-color-outline-variant); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
@@ -81,13 +81,13 @@ html:has(.play) .mi-board { padding-top: 6px; }
 
 /* lessons */
 .teach { display: grid; gap: 20px; padding: 16px 0; }
-.idea { font-size: 20px; line-height: 30px; letter-spacing: 0; text-wrap: pretty; }
+.pv-idea { font-size: 20px; line-height: 30px; letter-spacing: 0; text-wrap: pretty; }
 /* on the card's own colour a tonal button would vanish */
 .card md-filled-tonal-button { --md-filled-tonal-button-container-color: var(--md-sys-color-secondary); --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-focus-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-label-text-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-hover-state-layer-color: var(--md-sys-color-on-secondary); --md-filled-tonal-button-pressed-state-layer-color: var(--md-sys-color-on-secondary); }
-.rule { display: grid; justify-items: center; padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-size: 20px; }
-.trap { display: flex; gap: 12px; align-items: flex-start; }
-.trap md-icon { color: var(--md-sys-color-tertiary); flex: none; }
-.example { display: grid; gap: 20px; padding: 16px 0; }
+.pv-rule { display: grid; justify-items: center; padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-size: 20px; }
+.pv-trap { display: flex; gap: 12px; align-items: flex-start; }
+.pv-trap md-icon { color: var(--md-sys-color-tertiary); flex: none; }
+.pv-example { display: grid; gap: 20px; padding: 16px 0; }
 
 /* steps of a solution */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; }

@@ -12,7 +12,7 @@
 .graf .none { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 32px; }
 .graf .main { flex: 1; display: flex; min-height: 0; position: relative; overflow: clip; }
 .graf .stage { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; }
-.st.start { color: var(--md-sys-color-tertiary); }
+.found-st.start { color: var(--md-sys-color-tertiary); }
 
 /* filters are also the legend */
 .graf .filters { flex: none; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; }

@@ -1,7 +1,6 @@
 // Answer fields plus our own keyboard, docked at the bottom of the screen.
 import { html, nothing, render, svg, type TemplateResult } from "lit";
 import { MathfieldElement } from "mathlive";
-import "@material/web/ripple/ripple.js";
 import backspaceSvg from "@material-symbols/svg-400/rounded/backspace.svg?raw";
 import checkSvg from "@material-symbols/svg-400/rounded/check.svg?raw";
 import leftSvg from "@material-symbols/svg-400/rounded/chevron_left.svg?raw";
@@ -344,7 +343,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   // ---- keyboard ----
   const key = (k: KeyId) => html`
     <button type="button" class="mi-key ${kind(k)}" data-k=${k} tabindex="-1" aria-label=${ARIA[k] ?? k} title=${ARIA[k] ?? k}>
-      <md-ripple aria-hidden="true"></md-ripple><span class="mi-face">${FACE[k]?.() ?? (TEMPLATES[k] ? tex(TEMPLATES[k]) : /^[a-zA-Z]$/.test(k) ? tex(k) : k)}</span>
+      <span class="mi-face">${FACE[k]?.() ?? (TEMPLATES[k] ? tex(TEMPLATES[k]) : /^[a-zA-Z]$/.test(k) ? tex(k) : k)}</span>
     </button>`;
   const tabs = ["functions","calculus","letters"];
   let keys: HTMLButtonElement[] = [], page = -1;
@@ -359,8 +358,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
       <div class="mi-main">${(MORE[page] ?? pad.main).map(key)}</div>`,board);
     board.classList.toggle("mi-more",page>=0);
     keys = [...board.querySelectorAll<HTMLButtonElement>(".mi-key")];
-    keys.forEach(b => b.tabIndex = -1);
-    if (page>=0) keys[page+1].classList.add("current");
+    keys.forEach((b,i) => { b.tabIndex = -1; b.classList.toggle("current",page>=0 && i===page+1); }); // the buttons are reused between pages
     keys[0].tabIndex = 0;
   }
   show(-1);

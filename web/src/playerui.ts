@@ -79,10 +79,13 @@ export function onEnter(run: () => void, over = false) {
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const move = (el: Element, frames: Keyframe[], ms: number, easing = "cubic-bezier(.05, .7, .1, 1)") => el.animate(frames, { duration: still() ? 0 : ms, easing, fill: "both" }).finished.catch(() => {});
-/** Lets the keyboard slide away before the field it belongs to is taken down. */
-export async function dropBoard() {
-  const b = document.querySelector(".mi-board");
-  if (b) await move(b, [{ translate: "0 0" }, { translate: "0 100%" }], 200, "cubic-bezier(.3, 0, .8, .15)");
+/** Lets the keyboard slide away and gives its room back to the page. The field may stay: written lines are still read after the answer. */
+export async function dropBoard(ms = 200) {
+  const b = document.querySelector<HTMLElement>(".mi-board");
+  if (!b) return;
+  if (ms) await move(b, [{ translate: "0 0" }, { translate: "0 100%" }], ms, "cubic-bezier(.3, 0, .8, .15)");
+  b.style.display = "none";
+  if (![...document.querySelectorAll<HTMLElement>(".mi-board")].some((x) => x.style.display !== "none")) document.documentElement.style.removeProperty("--mi-height");
 }
 
 /** Wide formulas shrink a little, then scroll. */

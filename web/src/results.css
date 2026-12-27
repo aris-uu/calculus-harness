@@ -1,10 +1,9 @@
 .wait { flex: 1; display: grid; place-items: center; }
 /* state of a skill: icon and colour, shared with the graph */
-.st { display: inline-grid; place-items: center; flex: none; }
-.st.yes { color: var(--md-sys-color-primary); }
-.st.unsure { color: var(--md-sys-color-tertiary); }
-.st.no { color: var(--md-sys-color-on-surface-variant); }
-.vals { display: inline-flex; flex-wrap: wrap; gap: 4px 20px; }
+.found-st { display: inline-grid; place-items: center; flex: none; }
+.found-st.yes { color: var(--md-sys-color-primary); }
+.found-st.unsure { color: var(--md-sys-color-tertiary); }
+.found-st.no { color: var(--md-sys-color-on-surface-variant); }
 
 .res { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .res header { position: sticky; top: 0; z-index: 2; background: var(--md-sys-color-surface); }
@@ -43,7 +42,7 @@
   position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; padding: 12px 16px; border: 0; border-radius: 20px;
   background: var(--md-sys-color-surface-container); color: inherit; font: inherit; text-align: start; cursor: pointer;
 }
-.res .area:hover { background: var(--md-sys-color-surface-container-high); }
+@media (hover: hover) { .res .area:hover { background: var(--md-sys-color-surface-container-high); } }
 .res .area:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 .res .area .counts { grid-column: 1 / -1; }
 .res .detail { padding: 16px 0; }
@@ -75,12 +74,12 @@
 .res .q { overflow-wrap: anywhere; }
 .res .answers .fig { max-width: 220px; }
 .res .answers .ans .fig { max-width: 160px; }
-.ans { display: flex; gap: 12px; align-items: flex-start; }
-.ans .ic { display: grid; }
-.ans .scroll { overflow: auto hidden; padding: 2px 0; flex: 1; min-width: 0; }
-.ans.right .ic, .ans.key .ic { color: var(--md-sys-color-primary); }
-.ans.wrong .ic { color: var(--md-sys-color-error); }
-.ans.skip { color: var(--md-sys-color-on-surface-variant); }
+.res .ans { display: flex; gap: 12px; align-items: flex-start; }
+.res .ans .ic { display: grid; }
+.res .ans .scroll { overflow: auto hidden; padding: 2px 0; flex: 1; min-width: 0; }
+.res .ans.right .ic, .res .ans.key .ic { color: var(--md-sys-color-primary); }
+.res .ans.wrong .ic { color: var(--md-sys-color-error); }
+.res .ans.skip { color: var(--md-sys-color-on-surface-variant); }
 @media (min-width: 840px) {
   .res .bar { padding: 0 24px; }
   .res .page { padding: 32px 24px 64px; }

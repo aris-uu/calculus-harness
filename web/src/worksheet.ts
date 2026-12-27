@@ -1,3 +1,4 @@
+import "@material/web/ripple/ripple.js";
 import { html, nothing, render } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import undo from "@material-symbols/svg-400/rounded/undo.svg?raw";

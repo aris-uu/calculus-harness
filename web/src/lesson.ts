@@ -13,10 +13,10 @@ import { stepList } from "./solution.ts";
 import { rich, svg, text } from "./tex.ts";
 
 const teach = (l: Lesson, plot: HTMLElement | null) => html`
-  <p class="idea">${text(l.idea)}</p>
-  ${l.rule ? html`<div class="rule">${mline(l.rule)}</div>` : nothing}
+  <p class="pv-idea">${text(l.idea)}</p>
+  ${l.rule ? html`<div class="pv-rule">${mline(l.rule)}</div>` : nothing}
   ${plot ? plot : l.f ? html`<div class="figure">${svg(l.f)}</div>` : nothing}
-  ${l.trap ? html`<div class="trap">${icon("warn")}<p class="body-l"><span class="sr">${L("Sering salah: ", "Common mistake: ")}</span>${text(l.trap)}</p></div>` : nothing}`;
+  ${l.trap ? html`<div class="pv-trap">${icon("warn")}<p class="body-l"><span class="sr">${L("Sering salah: ", "Common mistake: ")}</span>${text(l.trap)}</p></div>` : nothing}`;
 async function plotFor(l: Lesson): Promise<{ el: HTMLElement; view: PlotView } | null> {
   if (!l.g) return null;
   const el = document.createElement("div"); el.className = "figure plot";
@@ -44,7 +44,7 @@ export async function mountLearn(page: HTMLElement, a: Extract<Activity, { t: "l
     render(html`${bar(c, { title: nameOf(c.g, a.skill), why: a.why })}
       <div class="pv-body" tabindex="-1">${!d.at
         ? html`<section class="teach" aria-label=${L("Penjelasan", "Explanation")}>${teach(l, plot?.el ?? null)}</section>`
-        : html`<section class="example" aria-label=${L("Contoh", "Example")}><div class="prompt">${text(v!.p)}</div>${v!.f ? html`<div class="figure">${svg(v!.f)}</div>` : nothing}
+        : html`<section class="pv-example" aria-label=${L("Contoh", "Example")}><div class="prompt">${text(v!.p)}</div>${v!.f ? html`<div class="figure">${svg(v!.f)}</div>` : nothing}
             ${stepList(st!, { upto: d.steps, open, g: c.g, own: a.skill, toggle: (i) => { open.has(i) ? open.delete(i) : open.add(i); draw(); } })}</section>`}</div>
       ${dock({ label: !d.at ? (st ? L("Lihat contoh", "See an example") : L("Lanjut", "Continue")) : last ? L("Lanjut", "Continue") : L("Langkah berikutnya", "Next step"), run: go },
         d.at ? { label: L("Penjelasan", "Explanation"), run: () => { d.at = 0; store(); draw(); } } : deep || c.s.goal.t === "test" ? null : { label: L("Aku sudah bisa", "I can do this"), run: () => c.test(a.skill) })}`, page);

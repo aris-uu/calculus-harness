@@ -52,13 +52,16 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .simple .mi-key[data-k="backspace"], .simple .mi-key[data-k="submit"], .simple .mi-key[data-k="0"] { grid-column: span 4; }
 
 .mi-key {
-  --md-ripple-hover-color: currentColor; --md-ripple-pressed-color: currentColor;
   position: relative; min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 16px; overflow: hidden;
   display: grid; place-items: center; font: 400 22px/1 var(--md-ref-typeface-plain); letter-spacing: 0; cursor: pointer;
   background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
   touch-action: none; -webkit-tap-highlight-color: transparent;
   transition: border-radius .35s var(--mi-spring), opacity .2s var(--ease);
 }
+/* no md-ripple here: it waits for a click, and touches on the board give none, so it would stay lit */
+.mi-key::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; pointer-events: none; transition: opacity .2s linear; }
+.mi-key.down::before { opacity: .12; transition: none; }
+@media (hover: hover) { .mi-key:not(.down):hover::before { opacity: .08; } }
 .mi-key.digit { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: 26px; }
 .simple .mi-key.digit { border-radius: 30px; }
 .mi-key.edit { background: none; color: var(--md-sys-color-on-surface-variant); }
