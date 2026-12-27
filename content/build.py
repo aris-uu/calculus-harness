@@ -74,6 +74,9 @@ def check():
     for n in N.values():   # the basic skills its steps use, the most used first
         used = collections.Counter(k for qq in n["qs"] for k in {s.get("k") for v in [*qq["v"], qq] for s in v.get("st", [])} if k != n["id"] and "basic" in N.get(k, ()))
         if used: n["drill"] = [k for k, _ in used.most_common()]
+        if "basic" in n:   # the other basic skills inside each of its short questions
+            inside = {qq["id"]: sorted({s.get("k") for s in [*qq.get("st", []), *qq["v"][0].get("st", [])]} & {k for k in N if "basic" in N[k]} - {n["id"]}) for qq in n["qs"] if qq["id"] in n["basic"]["q"]}
+            if any(inside.values()): n["basic"]["u"] = {q: ks for q, ks in inside.items() if ks}
     errs += [f"{n['id']}: no topic" for n in N.values() if "topic" not in n]
     errs += [f"topic {t}: no skills" for t in topics - {n.get("topic") for n in N.values()}]
     for c in dsl.COMBOS.values():

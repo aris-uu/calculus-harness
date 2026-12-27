@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { fileName, readRun } from "./results-format.ts";
+import { fileName, readRun, size } from "./results-format.ts";
 import { personPath, savePractice } from "./server/files.ts";
 
 const DIR = process.env.RESULTS_DIR ?? resolve(import.meta.dirname, "../results"), where = process.argv.includes("--local") ? "--local" : "--remote", PAGE = 20;
@@ -27,7 +27,7 @@ function copy(query: (after: number) => string) {
     for (const r of rows) {
       last = r.id; total++;
       const run = readRun({ name: r.name, session: JSON.parse(r.session) }), path = join(DIR, fileName(run)), old = read(path);
-      if (old && (old.session.events.length > run.session.events.length || (old.session.events.length === run.session.events.length && old.session.done === run.session.done))) continue;
+      if (old && (size(old.session) > size(run.session) || (size(old.session) === size(run.session) && old.session.done === run.session.done))) continue;
       writeFileSync(path, JSON.stringify({ name: run.name, ...(r.email ? { email: r.email, way: r.way } : {}), saved: new Date(r.saved).toISOString(), session: run.session }, null, 1));
       fresh++;
     }

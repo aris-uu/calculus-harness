@@ -1,20 +1,24 @@
 // What a saved run looks like: shared by the PC server (results-server.ts), Cloudflare (worker.ts) and the download (results-download.ts).
-export interface Run { name: string; session: { seed: number; started: number; done: boolean; calc?: 1; events: unknown[] } }
+export interface Run { name: string; session: { seed: number; started: number; done: boolean; calc?: 1; events: unknown[]; quick?: unknown[]; paced?: 1 } }
+/** Grows with every answer: of two copies of a run, the larger one is the later one. */
+export const size = (s: { events: unknown[]; quick?: unknown[]; paced?: 1 }) => s.events.length + (s.quick?.length ?? 0) + (s.paced ? 1 : 0);
 export const MAX_BYTES = 1.5e6; // a full run is around 0.1 MB; a D1 row holds at most 2 MB
 const int = (x: unknown): x is number => Number.isSafeInteger(x);
 /** Returns only the known fields; throws on anything that is not a run. */
 export function readRun(x: any): Run {
   valid(fields(x,"user name session") && (x.user === undefined || key(x.user)) &&
-    fields(x.session,"seed started done calc events") && (x.session.calc === undefined || x.session.calc === 1) && str(x.name,256));
+    fields(x.session,"seed started done calc events quick paced") && (x.session.calc === undefined || x.session.calc === 1) && (x.session.paced === undefined || x.session.paced === 1) && str(x.name,256));
   const s = x?.session, name = typeof x?.name === "string" ? x.name.trim().slice(0, 40) : "";
   if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || !s.events.length || s.events.length > 500) throw new Error("bad result");
-  valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag ms v item typed choice") &&
+  valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag ms think v item typed choice") &&
     key(e.q) && safe(e) && (e.uses === undefined || list(e.uses,key)) && (e.out === undefined || outcome(e.out)) &&
     (e.guess === undefined || Number.isFinite(e.guess) && e.guess >= 0 && e.guess <= 1) &&
-    (e.ms === undefined || Number.isFinite(e.ms) && e.ms >= 0) && (e.v === undefined || integer(e.v)) &&
+    (e.ms === undefined || Number.isFinite(e.ms) && e.ms >= 0) && (e.think === undefined || Number.isFinite(e.think) && e.think >= 0) && (e.v === undefined || integer(e.v)) &&
     (e.tag === undefined || key(e.tag)) && (e.typed === undefined || list(e.typed,t => str(t,4096))) && (e.choice === undefined || integer(e.choice,255)) &&
     (e.item === undefined || variant(e.item) && ("a" in e.item || "o" in e.item))));
-  return { name, session: { seed: s.seed, started: s.started, done: !!s.done, ...(s.calc ? { calc: 1 as const } : {}), events: s.events } };
+  valid(s.quick === undefined || Array.isArray(s.quick) && s.quick.length <= 60 && s.quick.every((e: any) => fields(e,"q v out ms think t") &&
+    key(e.q) && integer(e.v) && outcome(e.out) && [e.ms, e.think, e.t].every((n) => Number.isFinite(n) && n >= 0)));
+  return { name, session: { seed: s.seed, started: s.started, done: !!s.done, ...(s.calc ? { calc: 1 as const } : {}), events: s.events, ...(s.quick ? { quick: s.quick } : {}), ...(s.paced ? { paced: 1 as const } : {}) } };
 }
 export function fileName({ name, session: s }: Pick<Run, "name" | "session">) {
   const slug = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "tanpa-nama";

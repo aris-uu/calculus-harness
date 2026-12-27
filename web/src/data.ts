@@ -5,8 +5,8 @@ import { lang } from "./i18n.ts";
 import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
-/** topic: the group it stands in; every skill has one. basic: it has to become automatic; its short questions, and the seconds a fluent student thinks at most. drill: the basic skills its steps use, the most used first. */
-export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; conf: string[]; topic: string; les?: 1; basic?: { q: string[]; s: number }; drill?: string[] }
+/** topic: the group it stands in; every skill has one. basic: it has to become automatic; its short questions, the seconds a fluent student thinks at most, and the other basic skills inside each question (u). drill: the basic skills its steps use, the most used first. */
+export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; conf: string[]; topic: string; les?: 1; basic?: { q: string[]; s: number; u?: Record<string, string[]> }; drill?: string[] }
 /** A topic: a group of skills. skills and strand (the area it is listed under) follow from the skills themselves. */
 export interface Gate { id: string; title: string; en: string; strand: string; skills: string[] }
 /** An exam-style problem over several skills. Ids start with "x_". */

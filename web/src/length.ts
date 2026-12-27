@@ -8,5 +8,8 @@ export const minutesFor = (n: number) => Math.max(5, Math.ceil((n * PER_QUESTION
 const span = (a: number, b: number) => (a === b ? `${a}` : `${a}–${b}`);
 export const questions = () => L(`${LENGTH.min}–${LENGTH.max} soal`, `${LENGTH.min}–${LENGTH.max} questions`);
 export const minutes = () => { const t = span(minutesFor(LENGTH.min), minutesFor(LENGTH.max)); return L(`${t} menit`, `${t} minutes`); };
+const PER_QUICK = 12; // seconds: a guess, the short questions after the test. Correct it with real students.
+/** Minutes for n short questions. */
+export const quickMinutes = (n: number) => Math.max(1, Math.ceil((n * PER_QUICK) / 60));
 /** What can still come, after n answers. */
 export const most = (n: number) => { const q = Math.max(1, LENGTH.max - n); return { questions: q, minutes: minutesFor(q) }; };

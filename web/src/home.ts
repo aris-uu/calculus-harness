@@ -12,7 +12,8 @@ import { L, title } from "./i18n.ts";
 import { googleLogo, icon, microsoftLogo, type IconName } from "./icon.ts";
 import type { Learner, Task, Why } from "./learn/types.ts";
 import { able, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target, thenNow } from "./learning.ts";
-import { minutes, most, questions } from "./length.ts";
+import { minutes, most, questions, quickMinutes } from "./length.ts";
+import { MOST } from "./speed.ts";
 import { cookieShape, day, go, left, mark, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { mocks, written } from "./learn/plan.ts";
 import { load, login, names, needsTest, providers, signIn, user } from "./store.ts";
@@ -85,6 +86,7 @@ function first(root: HTMLElement) {
     <ul class="group">
       ${row({ start: icon("timer"), head: n ? L(`Paling lama ${rest.minutes} menit lagi`, `Up to ${rest.minutes} more minutes`) : L(`Sekitar ${minutes()}`, `About ${minutes()}`) })}
       ${row({ start: icon("paper"), head: n ? L(`Paling banyak ${rest.questions} soal lagi`, `Up to ${rest.questions} more questions`) : L(`Sekitar ${questions()}`, `About ${questions()}`) })}
+      ${row({ start: icon("bolt"), head: L(`Lalu soal singkat, paling lama ${quickMinutes(MOST)} menit`, `Then short questions, up to ${quickMinutes(MOST)} minutes`) })}
       ${row({ start: icon("pause"), head: L("Bisa dilanjutkan nanti", "You can finish it later") })}
     </ul>
     <md-filled-button class="mid full" href="#/cek">${icon("play", "icon")}${n ? L("Lanjutkan", "Continue") : L("Mulai tes", "Start the test")}</md-filled-button></div>`, root);
@@ -161,7 +163,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
     return html`<section><h2 class="sec">${L("Minggu ini", "This week")}<span class="aside">${n && n < want ? L(`${n} dari ${want} sesi`, `${n} of ${want} sessions`) : n ? L(`${n} sesi`, `${n} sessions`) : L(`Target ${want} sesi`, `Aim for ${want} sessions`)}</span></h2>
       <ol class="days">${Array.from({ length: 7 }, (_, i) => { const d = midnight(from.getTime() + i * DAY + DAY / 2), did = on.has(d.getTime()); return html`<li class="${did ? "did" : ""} ${d.getTime() === now ? "is" : ""}"><span class="vh">${day(d, { weekday: "long" })}${did ? `, ${L("latihan", "practised")}` : ""}</span><span aria-hidden="true">${day(d, { weekday: "short" })}</span>${did ? mark("held") : html`<i></i>`}</li>`; })}</ol></section>`;
   };
-  const probe = () => { const p = load(); return p?.done ? nothing : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`; };
+  const probe = () => { const p = load(); return p?.done ? (p.paced ? nothing : html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}</ul>`) : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`; };
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const past = () => {
     const [x] = thenNow(learner);

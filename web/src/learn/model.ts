@@ -1,6 +1,7 @@
 import { before, probeNodes, type Graph } from "../data.ts";
 import { Engine } from "../engine.ts";
 import { history, probe } from "./log.ts";
+import { allowed, LOST, measured, type Timed } from "../speed.ts";
 import { interval, rating, retrievability, review, type Memory, type Rating } from "./fsrs.ts";
 import type { Attempt, Fluency, Learner, SkillState, Status, Verdict } from "./types.ts";
 
@@ -27,24 +28,25 @@ interface Evidence {
   /** Basic skills: how long they thought, answer by answer. step: inside a longer problem. */
   timed?: Timed[];
 }
-interface Timed { t: number; ms: number; ok: boolean; quick: boolean; step?: boolean; ctx?: string }
 
 function prior() {
   const s = probe();
   const key = s?.events.length ? JSON.stringify([s.seed, s.calc, s.events.map(e => [e.q, e.out, e.tag, e.ms])]) : "";
-  return { key, s };
+  return { key, s, speed: key ? JSON.stringify([s!.events.map(e => e.think), s!.quick]) : "" };
 }
 
-function initial(g: Graph, { key, s }: ReturnType<typeof prior>, log: readonly Attempt[]) {
-  const engine = key && s ? new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events }) : null;
+let last: { g: Graph; key: string; engine: Engine } | undefined; // slow to make, and the speed part does not change it
+function initial(g: Graph, { key, s, speed }: ReturnType<typeof prior>, log: readonly Attempt[]) {
+  if (key && s && (last?.key !== key || last.g !== g)) last = { g, key, engine: new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events }) };
+  const engine = key ? last!.engine : null, { pace, timed } = measured(g, key ? s : null);
   const data = new Map<string, Evidence>();
   for (const n of g.nodes) {
     const ix = engine?.ix.get(n.id);
     const belief = ix !== undefined ? engine!.p[ix] : 0.05 + 0.8 / (1 + Math.exp(1.15 * (n.lv - 2.5)));
-    data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false });
+    data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false, timed: timed.get(n.id) });
   }
   const tested = new Set(engine?.nodes.map(n => n.id)), missed = engine?.missed() ?? new Set<string>();
-  return { key, log, data, tested, missed, count: 0, times: [] as number[], pace: [] as number[], lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
+  return { key, speed, log, data, tested, missed, count: 0, times: [] as number[], pace, lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
 }
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
@@ -93,39 +95,36 @@ export function fast(g: Graph, a: Attempt) {
 
 // ---- quickness ----
 
-const LOST = 60000; // a longer pause was not thinking
-/** Every basic skill has its own allowance (content/gates.py). It is stretched, at most to twice, for someone whose best answers take longer than that. */
-const allowed = (r: Replay, secs: number) => {
-  const xs = r.pace.slice().sort((a, b) => a - b);
-  return secs * 1000 * (xs.length < 5 ? 1.5 : Math.min(2, Math.max(1, 1.3 * xs[xs.length >> 2])));
-};
 /** Notes how long an answer to a basic skill took to think of. */
 function time(g: Graph, r: Replay, a: Attempt) {
   const own = a.skills.length === 1 ? g.byId.get(a.skills[0]) : undefined;
   if (own?.basic?.q.includes(a.q) && a.think !== undefined && a.think <= LOST && a.help <= 2) {
-    const ok = a.first === "right" && a.out === "right", most = allowed(r, own.basic.s);
+    const ok = a.first === "right" && a.out === "right", most = allowed(r.pace, own.basic.s);
     (r.data.get(own.id)!.timed ??= []).push({ t: a.t, ms: a.think, ok, quick: ok && a.think <= most, ctx: a.ctx });
     if (ok) { r.pace.push(a.think / (own.basic.s * 1000)); if (r.pace.length > 40) r.pace.shift(); }
   }
   // inside a longer problem there is more to think about: only what took far too long says something
   for (const [k, ms] of a.pace ?? []) {
     const b = g.byId.get(k)?.basic;
-    if (b && ms <= 3 * LOST) (r.data.get(k)!.timed ??= []).push({ t: a.t, ms, ok: true, quick: ms <= 3 * allowed(r, b.s), step: true });
+    if (b && ms <= 3 * LOST) (r.data.get(k)!.timed ??= []).push({ t: a.t, ms, ok: true, quick: ms <= 3 * allowed(r.pace, b.s), step: true });
   }
 }
 const FLUENT = 2; // quick days
-function fluency(known: boolean, timed: Timed[] = []): Fluency {
+/** Quick in the first test counts at once, as a skill known from it does, until practice shows it slow. */
+function fluency(known: boolean, entries: Timed[] = []): Fluency {
+  const timed = entries.filter(x => !x.part).sort((a, b) => a.t - b.t), tests = timed.filter(x => x.test);
+  const tested = tests.length ? tests.at(-1)!.quick : entries.some(x => x.part);
   const by = new Map<string, Timed[]>();
   for (const x of timed) if (!x.step) { const d = new Date(x.t).toDateString(); by.set(d, [...(by.get(d) ?? []), x]); }
   let dull = false; // most answers of the last day took too long
   const days = [...by.values()].flatMap(xs => {
     const right = xs.filter(x => x.ok), ms = right.map(x => x.ms).sort((a, b) => a - b), n = right.filter(x => x.quick).length;
     if (ms.length) dull = n < right.length / 2;
-    return ms.length ? [{ t: xs.at(-1)!.t, ms: ms[ms.length >> 1], quick: n > 1 && n >= 0.75 * xs.length }] : [];
+    return ms.length ? [{ t: xs.at(-1)!.t, ms: ms[ms.length >> 1], quick: (n > 1 || right.some(x => x.test)) && n >= 0.75 * xs.length }] : [];
   });
   const last = timed.at(-1), late = !!last?.step && !last.quick, quick = days.filter(d => d.quick).length;
   const slow = late || dull;
-  return { state: !known ? "no" : quick >= FLUENT && !slow ? "fluent" : "can", days, slow };
+  return { state: !known ? "no" : (tested || quick >= FLUENT) && !slow ? "fluent" : "can", days, slow };
 }
 
 function apply(g: Graph, r: Replay, a: Attempt) {
@@ -196,7 +195,7 @@ export function ready(l: Learner, id: string) {
 export async function learner(g: Graph, now = Date.now()): Promise<Learner> {
   const log = history(), seed = prior();
   let r = cache.get(g);
-  if (!r || r.log !== log || r.key !== seed.key) {
+  if (!r || r.log !== log || r.key !== seed.key || r.speed !== seed.speed) {
     r = initial(g, seed, log);
     cache.set(g, r);
   }

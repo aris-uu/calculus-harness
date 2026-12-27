@@ -3,12 +3,14 @@
 // A name keeps people's progress apart on one device and protects nothing.
 import type { Variant } from "./data.ts";
 import type { Event } from "./engine.ts";
+import { size } from "../results-format.ts";
+import type { Quick } from "./speed.ts";
 import { deliver, push } from "./sync.ts";
 import * as practice from "./learn/log.ts";
 /** `item` is the question as it was asked, so that a later content build cannot change what was answered. */
 export interface Answered extends Event { v: number; item?: Variant; typed?: string[]; choice?: number; ms: number }
-/** calc: the run covers calculus too; without it, only the foundations. */
-export interface Session { seed: number; started: number; events: Answered[]; done: boolean; calc?: 1 }
+/** calc: the run covers calculus too; without it, only the foundations. quick: the short questions after it, for speed; paced: that part is over. */
+export interface Session { seed: number; started: number; events: Answered[]; done: boolean; calc?: 1; quick?: Quick[]; paced?: 1 }
 export interface Account { id: string; name: string; email: string }
 interface Who { providers: string[]; user: Account | null }
 
@@ -52,7 +54,7 @@ export async function start() {
     who = now; write(WHO, now.providers.length ? now : null);
     if (now.user && x.run) {
       const k = owned(now.user), mine = read<Session>(k), run: Session = x.run;
-      const newer = !mine || run.started > mine.started || (run.started === mine.started && run.seed === mine.seed && run.events.length > mine.events.length);
+      const newer = !mine || run.started > mine.started || (run.started === mine.started && run.seed === mine.seed && size(run) > size(mine));
       if (newer && run.started > (read<number>(cleared(now.user)) ?? 0)) write(k, run);
     }
     if (late && (was !== now.user?.id || known?.providers.length !== now.providers.length)) location.reload();

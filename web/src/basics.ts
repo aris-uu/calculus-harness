@@ -6,6 +6,9 @@ import { icon } from "./icon.ts";
 import type { Fluency, Learner } from "./learn/types.ts";
 import { learn } from "./learning.ts";
 import { fluencyMark, fluencyName, ofTotal, row, seconds, top } from "./parts.ts";
+import { quickMinutes } from "./length.ts";
+import { MOST } from "./speed.ts";
+import { load } from "./store.ts";
 import "./basics.css";
 
 const ORDER: Fluency["state"][] = ["fluent", "can", "no"];
@@ -21,13 +24,14 @@ export async function show(root: HTMLElement) {
   let learner = await learn.learner(g), alive = true;
   const draw = () => {
     if (!alive) return;
-    const all = basics(g, learner), n = (s: Fluency["state"]) => all.filter((x) => x.f.state === s).length;
+    const test = load(), all = basics(g, learner), n = (s: Fluency["state"]) => all.filter((x) => x.f.state === s).length;
     const next = all.filter((x) => x.f.state === "can" && x.f.days.length).sort((a, b) => +b.f.slow - +a.f.slow || b.f.days.at(-1)!.t - a.f.days.at(-1)!.t).slice(0, 4);
     const areas = g.strands.map((s) => ({ s, xs: all.filter((x) => x.n.strand === s.id).sort((a, b) => ORDER.indexOf(a.f.state) - ORDER.indexOf(b.f.state) || a.n.lv - b.n.lv) })).filter((x) => x.xs.length);
     render(html`<div class="basics">${top({ cls: "w2", back: "#/kemajuan" })}
       <div class="pg w2"><div class="col"><h1 class="wide">${L("Keterampilan dasar", "Basic skills")}</h1>
         <section class="total"><p><b class="wide">${n("fluent")}</b><span class="title-l">${L(`dari ${all.length} lancar`, `of ${all.length} fluent`)}</span></p>
           ${speeds(all.map((x) => x.f.state))}<p class="body-m muted">${L(`${n("can")} bisa, ${n("no")} belum`, `${n("can")} can do, ${n("no")} not yet`)}</p></section>
+        ${test?.done && !test.paced ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (test.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (test.quick?.length ?? 0))} min`) })}</ul>` : nothing}
         ${next.length ? html`<section><h2 class="sec">${L("Dilatih berikutnya", "Coming up")}</h2><ul class="group">${next.map(({ n, f }) => row({ href: `#/materi/${n.id}`, start: fluencyMark(f.state), head: title(n), sub: slower(f) ? L("Melambat", "Slowing down") : fluencyName(f.state), end: pace(f) }))}</ul></section>` : nothing}
       </div><div class="col"><section><h2 class="sec">${L("Lancar per bidang", "Fluent by area")}</h2><ul class="group">${areas.map(({ s, xs }) => {
         const on = open.has(s.id), k = xs.filter((x) => x.f.state === "fluent").length;

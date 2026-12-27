@@ -33,12 +33,13 @@ Someone who gets the first two independent problems right at a good pace is not 
 ### Warm-up (`Task.kind = "warm"`, `src/warm.ts`, 2026-12-27)
 Basic skills have to become quick, so that they cost no attention inside longer problems.
 - **Which skills**: 50, marked with `basic(...)` in `content/gates.py`, each with the seconds a practised student needs. The build notes which of them a skill's steps use (`drill`).
-- **When**: only if today's lesson leans on basic skills that go right but not quickly, or were never timed. At most three skills, about 3 minutes, right before that lesson, which follows by itself.
+- **When**: only if today's lesson leans on basic skills that go right but not quickly, or were not measured in the first test. At most three skills, about 3 minutes, right before that lesson, which follows by itself.
 - **How**: mixed short questions, four per skill (five for one skill alone). No clock on the screen, only a progress bar. Right goes on by itself; a tap on an option is the answer. A missed skill comes back after two others. The second miss takes it out: it gets a lesson the next day.
 - **Thinking time** is the longest pause before or while answering (`pauses` in `playerui.ts`), first tries without help only. Nothing is noted for a question that was reopened, or when the pause is over a minute.
-- **Bisa / Lancar** (`fluency` in `model.ts`): fluent is right and quick on two different days. The limit stretches up to twice for students who are slower throughout. Being slow never holds back a lesson and never counts as a mistake.
+- **First test** (`src/speed.ts`): after the adaptive questions come at most 24 short ones, only on basic skills the student knows. The next one is the question that says something about the most skills not measured yet: a quick right answer counts for the basic skills inside it too, a slow one only for itself. Kept in the run as `quick`; `paced` when that part is over. Someone who finished the test before this existed gets it from Home (`#/cek/cepat`).
+- **Bisa / Lancar** (`fluency` in `model.ts`): fluent is right and quick in the first test, or on two different days, until practice shows it slow. The limit stretches up to twice for students who are slower throughout. Being slow never holds back a lesson and never counts as a mistake.
 - **Fill-ins** show the time of each step that was right at once. A basic step that took more than three times its limit goes into the next warm-up.
-- `#/dasar` shows all basic skills; a skill's own page has the times and "Latih 1 menit". `node dev/play.mjs <server> <out> warmup|single|pace` plays them.
+- `#/dasar` shows all basic skills; a skill's own page has the times and "Latih 1 menit". `node dev/play.mjs <server> <out> warmup|single|pace|speed` plays them.
 
 ### Detour
 When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" with two buttons, do it now (about 3 minutes) or show this step and go on. Then learn → 2 to 4 short problems → back to the very same line. At most two deep; deeper gaps are given as the step's answer and become a `repair` task for another day.

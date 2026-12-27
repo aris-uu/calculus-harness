@@ -4,7 +4,7 @@ import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join, resolve } from "node:path";
 import type { Connect, Plugin } from "vite";
-import { BATCH_BYTES, MAX_BYTES, displayName, fileName, readAttempts, readProfile, readRun, valid } from "./results-format.ts";
+import { BATCH_BYTES, MAX_BYTES, displayName, fileName, readAttempts, readProfile, readRun, size, valid } from "./results-format.ts";
 import { personPath, savePractice } from "./server/files.ts";
 import { offline } from "./server/offline.ts";
 
@@ -22,7 +22,7 @@ async function store(x: unknown) {
   await mkdir(DIR, { recursive: true });
   const path = join(DIR, fileName(run));
   const old = await readFile(path, "utf8").then(JSON.parse).catch(e => { if (e.code !== "ENOENT") throw e; return null; });
-  if (old && (old.session.events.length > s.events.length || (old.session.events.length === s.events.length && old.session.done))) return; // never replace a run with a shorter copy of it
+  if (old && (size(old.session) > size(s) || (size(old.session) === size(s) && old.session.done))) return; // never replace a run with a shorter copy of it
   if (!old && (await readdir(DIR)).length >= MAX_FILES) throw new Error("full");
   const tmp = `${path}.tmp`;
   await writeFile(tmp, JSON.stringify({ name: run.name, saved: new Date().toISOString(), session: s }, null, 1));

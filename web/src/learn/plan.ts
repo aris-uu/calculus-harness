@@ -60,7 +60,7 @@ export async function today(g: Graph): Promise<Day> {
   const probe = log.probe();
   // answers from earlier days can still arrive, on a new device: then reviews are due that the plan does not know
   const morning = new Date().setHours(0, 0, 0, 0), earlier = log.history().filter(a => a.t < morning).length;
-  const from = JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, earlier, probe?.done ? [probe.started, probe.events.length] : false]);
+  const from = JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, earlier, probe?.done ? [probe.started, probe.events.length, probe.paced ?? 0] : false]);
   if (saved?.date === date && (saved.from === from || saved.tasks.some(t => t.done))) return saved;
   const day = { ...compose(g, await learner(g)), from };
   log.setDay(day);

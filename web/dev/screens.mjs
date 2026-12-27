@@ -19,7 +19,7 @@ export const screens = (id) => [
   ["hasil", "#/hasil", (p) => p.locator(".area").nth(1).click()],
   ["hasil topik", "#/hasil", (p) => p.locator("md-primary-tab").nth(1).click()], ["hasil jawaban", "#/hasil", (p) => p.locator("md-primary-tab").nth(2).click()],
   ["setelan", "#/setelan"], ["cetak", "#/cetak"], ["kelas", "#/kelas"], ["graf", "#/graf"],
-  ["tes", "#/cek/lagi"], ["masuk", "#/", async (p) => { await p.evaluate(() => { localStorage.clear(); localStorage["calc-trainer.users.v1"] = '{"on":true,"names":["Uji"]}'; }); await p.reload({ waitUntil: "networkidle" }); }],
+  ["tes", "#/cek/lagi"], ["cepat", "#/cek/cepat"], ["masuk", "#/", async (p) => { await p.evaluate(() => { localStorage.clear(); localStorage["calc-trainer.users.v1"] = '{"on":true,"names":["Uji"]}'; }); await p.reload({ waitUntil: "networkidle" }); }],
   ...id.kinds.map(([kind, q]) => [`soal ${kind}`, "", (p) => p.evaluate(async ([kind, q]) => { // as it looks while answering, then with the answer shown
     await import("/src/playerui.ts"); const { mountKind } = await import("/src/kinds/index.ts"), { loadQuestion } = await import("/src/data.ts"), v = (await loadQuestion(q)).v[0], main = document.querySelector("#app main");
     main.innerHTML = `<div class="pv-body"><div></div><div></div></div>`;

@@ -16,3 +16,5 @@
 .probe .acts-row { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
 .probe .answer { display: contents; }
 @media (min-width: 840px) { .probe .q .prompt { font-size: 24px; line-height: 38px; } }
+.probe .go .pg { display: grid; gap: 24px; padding-top: 24px; }
+.probe .go h1 { font-size: 32px; line-height: 40px; }

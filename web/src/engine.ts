@@ -12,7 +12,7 @@ export interface QMeta { id: string; kind: QKind; n: number; opts: number; steps
 export interface NodeMeta { id: string; req: string[]; lv: number; core: boolean; qs: QMeta[] }
 export interface ComboMeta { id: string; uses: string[]; qs: QMeta[] }
 export type Outcome = "right" | "wrong" | "skip";
-export interface Event { q: string; uses: string[]; out: Outcome; guess: number; tag?: string; ms?: number }
+export interface Event { q: string; uses: string[]; out: Outcome; guess: number; tag?: string; ms?: number; think?: number }
 export interface Pick { id: string; uses: string[]; q: QMeta; gain: number; combo: boolean }
 
 type Factor = { set: number[]; w: number }; // w: log odds in favour of "has every skill in set"

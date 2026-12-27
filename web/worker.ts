@@ -1,7 +1,7 @@
 // Cloudflare: serves the site (static files, see wrangler.jsonc), signs people in (auth.ts) and stores runs in a D1 database (migrations/).
 // People can read back only their own latest run. Everyone's results are read with `npm run results`, using your own Cloudflare login.
 import { authFor, isOpen, providers, type Env } from "./auth.ts";
-import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, readDraft, fields, valid } from "./results-format.ts";
+import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, readDraft, fields, size, valid } from "./results-format.ts";
 import { classes } from "./server/classes.ts";
 
 // both never replace a run with a shorter copy of it, and do nothing when nothing changed
@@ -53,7 +53,7 @@ async function save(req: Request, env: Env) {
       if (claimed !== now.user.id) return end(403); // a run left on this device by someone else must not land in this account
       who = now.user.id;
     }
-    await env.DB.prepare(auth ? SAVE_USER : SAVE_NAME).bind(who, s.started, s.seed, s.events.length, +s.done, Date.now(), JSON.stringify(s)).run();
+    await env.DB.prepare(auth ? SAVE_USER : SAVE_NAME).bind(who, s.started, s.seed, size(s), +s.done, Date.now(), JSON.stringify(s)).run();
   } catch { return end(503); } // the phone keeps it and tries again
   return end(204);
 }

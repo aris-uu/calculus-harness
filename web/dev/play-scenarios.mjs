@@ -23,6 +23,41 @@ const slowly = (p, id) => p.page.evaluate(async (id) => {
   log.setProfile({ target: { topics: [g.byId.get(id).topic] } });
 }, id);
 export default {
+  /** The end of the first test and the short questions after it: quick, slow, wrong and left halfway; then the result, Home and the basic skills. */
+  async speed(p) {
+    const KEY = "calc-trainer.probe.v1:tes", run = () => p.page.evaluate((k) => JSON.parse(localStorage[k]), KEY);
+    await p.page.evaluate(async (KEY) => {
+      const d = await import("/src/data.ts"), { Engine } = await import("/src/engine.ts"), g = await d.loadGraph(), e = new Engine(d.probeNodes(g, { calc: 1 }), g.combos, { seed: 5 }), events = [];
+      for (let i = 0; i < 25 && !e.done(); i++) { const k = e.next(), v = (await d.loadQuestion(k.q.id)).v[0], out = i % 8 === 7 ? "wrong" : "right"; e.answer(k, out, undefined, 2e4); events.push({ q: k.q.id, uses: k.uses, out, guess: e.events.at(-1).guess, v: 0, item: v, ms: 2e4, think: 9e3, ...(v.o ? { choice: 0 } : { typed: ["1"] }) }); }
+      events.pop(); // one is left to answer
+      localStorage[KEY] = JSON.stringify({ seed: 5, started: Date.now() - 9e5, events, done: false, calc: 1 });
+    }, KEY);
+    await p.goto("#/cek"); await p.page.waitForSelector(".probe .q"); await p.shot("last-of-test"); await p.click("Belum tahu"); await p.page.waitForSelector(".probe .go"); await p.shot("intro");
+    const last = (await run()).events.at(-1); console.log("last", last.ms, last.think, (await run()).events.length);
+    await p.click("Mulai");
+    let i = 0;
+    for (; i < 30; i++) {
+      const x = await p.page.evaluate(async (KEY) => {
+        const d = await import("/src/data.ts"), { rng } = await import("/src/engine.ts"), { learner } = await import("/src/learn/model.ts"), { nextQuick } = await import("/src/speed.ts"), g = await d.loadGraph(), s = JSON.parse(localStorage[KEY]), n = s.quick?.length ?? 0;
+        const { q } = nextQuick(g, (await learner(g)).known, s); if (!q || s.paced) return null; const it = await d.loadQuestion(q), r = rng(s.seed + n * 7919 + 13); return { q, n, ...it.v[Math.floor(r() * it.v.length)] };
+      }, KEY);
+      if (!x) break;
+      if (i === 3) { await p.page.locator("md-icon-button").first().click(); await p.wait(900); await p.shot("left-home"); await p.goto("#/cek/cepat"); await p.page.waitForSelector(".probe .go"); await p.shot("back"); await p.click("Lanjutkan"); }
+      if (i < 2 || x.o) await p.shot(`q${i}`);
+      if (i === 4) await p.wait(16000);
+      if (x.o) { await p.page.locator(".opt").first().click(); await p.click("Jawab"); }
+      else {
+        await p.page.waitForSelector(".probe math-field");
+        await p.page.evaluate((vs) => { const f = [...document.querySelectorAll(".probe math-field")]; vs.forEach((v, i) => { f[i].setValue(v); f[i].dispatchEvent(new Event("input", { bubbles: true, composed: true })); }); }, i === 5 ? x.a.map(() => "77") : x.a);
+        await p.page.keyboard.press("Enter");
+      }
+      await p.page.waitForFunction(([k, n]) => (JSON.parse(localStorage[k]).quick?.length ?? 0) > n, [KEY, x.n]); await p.wait(350);
+    }
+    console.log(i, (await run()).quick.map((x) => `${x.q} ${x.out} ${x.think}`).join(", "));
+    await p.page.waitForSelector(".res, .basics"); await p.wait(500); await p.page.evaluate(() => scrollTo(0, 1e5)); await p.shot("result"); console.log("paced", (await run()).paced, await p.page.evaluate(() => location.hash));
+    await p.goto("#/dasar"); await p.shot("basics"); await p.goto("#/"); await p.shot("home");
+    console.log("tasks", await p.page.evaluate(async () => (await import("/src/learn/log.ts")).day()?.tasks.map((t) => t.kind).join(" ")));
+  },
   /** A warm-up before a lesson: right answers, one skill missed twice, the result, the lesson, and what the pages show after it. */
   async warmup(p) {
     await slowly(p, SKILL); await p.wait(2500); await p.page.reload(); await p.wait(1500); await p.shot("home");
