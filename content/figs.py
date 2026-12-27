@@ -127,3 +127,77 @@ def frac_bar(n, d):
     w = 220 / d
     return f'<svg class="fig nl" viewBox="0 0 240 50" role="img">' + "".join(
         f'<rect class="{"fl" if i < n else "em"}" x="{_n(10+i*w)}" y="8" width="{_n(w)}" height="32"/>' for i in range(d)) + "</svg>"
+
+
+# ---------- solids (class "solid": small files, so dsl.py keeps all number versions) ----------
+def _svg(w, h, body):
+    return f'<svg class="fig solid" viewBox="0 0 {w} {h}" role="img">' + "".join(body) + "</svg>"
+
+
+def _path(pts, close=False):
+    return "M" + "L".join(f"{_n(x)} {_n(y)}" for x, y in pts) + ("Z" if close else "")
+
+
+def _lab(x, y, text, anchor="middle"):
+    return f'<text class="lb" x="{x}" y="{y}" text-anchor="{anchor}">{text}</text>'
+
+
+def slices(line, end, half=False, shrink=False):
+    """Solid on a triangular base under a line, drawn as upright slices: squares, or half discs with half=True.
+    The slices grow with x, or shrink to a point with shrink=True. line: label of the line, end: label of the last x."""
+    P = lambda x, y, z: (66 + 148 * x - 45 * y, 100 + 38 * y - 72 * z)
+    s = (lambda x: 1 - x) if shrink else (lambda x: x)
+    base = [P(0, 0, 0), P(1, 0, 0), P(1, 1, 0)] if not shrink else [P(0, 0, 0), P(1, 0, 0), P(0, 1, 0)]
+    o = [f'<path class="ax" d="{_path([P(0, 0, 0), P(1.2, 0, 0)])}"/><path class="ax" d="{_path([P(0, 0, 0), P(0, 1.15, 0)])}"/>',
+         f'<path class="fl" fill-opacity=".45" stroke-width="1.5" d="{_path(base, True)}"/>']
+    for i, x in enumerate((0, .2, .4, .6, .8) if shrink else (.2, .4, .6, .8, 1)):
+        d = s(x)
+        pts = [P(x, d / 2 * (1 - math.cos(math.pi * k / 12)), d / 2 * math.sin(math.pi * k / 12)) for k in range(13)] if half else \
+              [P(x, 0, 0), P(x, d, 0), P(x, d, d), P(x, 0, d)]
+        main = i == (1 if shrink else 3)
+        o.append(f'<path class="fl" fill-opacity="{".95" if main else ".25"}" stroke-width="{1.8 if main else .8}" d="{_path(pts, True)}"/>')
+    if not half:
+        o += [f'<path class="sh" stroke-opacity=".5" d="{_path([P(1, 0, 1), P(0, 0, 0), P(1, 1, 1)])}"/>']
+    lx, ly = P(.5, .5, 0)
+    o += [_lab(252, 104, "x"), _lab(P(0, 1.15, 0)[0] - 7, _n(P(0, 1.15, 0)[1] + 4), "y"),
+          _lab(_n(P(1, 0, 0)[0] + 5), 115, end, "start"),
+          _lab(_n(lx + (14 if shrink else -14)), _n(ly + (17 if shrink else 16)), line, "start" if shrink else "end")]
+    return _svg(262, 152, o)
+
+
+def revolve(R, r=None, labels=(), below=False, axis="", t=.6):
+    """Region turned about a horizontal axis. R, r: outer and inner distance to the axis for x from 0 to 1, as parts of 1.
+    below: the region lies under the axis. labels: (x, distance, text, anchor), distance counted towards the region."""
+    c, k, w = 80, 58, 150
+    X = lambda x: 45 + w * x
+    Y = lambda d, side=1: c + (d if below else -d) * k * side
+    r = r or (lambda x: 0)
+    xs = [(i / 20) ** 2 for i in range(21)]
+    line = lambda f, side: _path([(X(x), Y(f(x), side)) for x in xs])
+    ring = lambda x, f: f"M{_n(X(x))} {_n(c - k * f(x))}a{_n(k * f(x) * .22)} {_n(k * f(x))} 0 1 0 .01 0Z" if f(x) else ""
+    o = [f'<path class="fl" fill-opacity=".55" stroke-width="1.8" d="{_path([(X(x), Y(R(x))) for x in xs] + [(X(x), Y(r(x))) for x in reversed(xs)], True)}"/>',
+         f'<path class="sh" stroke-opacity=".45" d="{line(R, -1)}"/>']
+    if r(1) or r(.5):
+        o.append(f'<path class="sh" stroke-opacity=".45" d="{line(r, -1)}"/>')
+    o += [f'<path class="sh" stroke-opacity=".45" d="{ring(x, R)}{ring(x, r)}"/>' for x in (0, 1)]
+    o += [f'<path class="fl" fill-rule="evenodd" fill-opacity=".9" d="{ring(t, R)}{ring(t, r)}"/>',
+          f'<path class="c1" d="M{_n(X(t))} {_n(Y(r(t)))}V{_n(Y(R(t)))}"/>',
+          f'<path class="ax d" d="M12 {c}H236"/>', _lab(240, c + 4, axis, "start")]
+    o += [_lab(_n(X(x)), _n(Y(d)), text, a) for x, d, text, a in labels]
+    return _svg(280, 160, o)
+
+
+def shell(axis, line, end):
+    """Region under a falling line, turned about a vertical line to its left, with one thin shell."""
+    a, x0, w, y0, h = 125, 150, 85, 122, 92           # axis, left end of the region, its width, floor, its height
+    t, ht = x0 + .4 * w, .6 * h
+    rx, ry = t - a, 9
+    o = [f'<path class="ax" d="M8 {y0}H268"/>',
+         f'<path class="fl" fill-opacity=".55" stroke-width="1.8" d="M{x0} {y0}V{y0-h}L{x0+w} {y0}Z"/>',
+         f'<path class="sh" stroke-opacity=".45" d="M{2*a-x0} {y0}V{y0-h}L{2*a-x0-w} {y0}"/>',
+         f'<path class="fl" fill-opacity=".6" d="M{_n(a-rx)} {_n(y0-ht)}V{y0}A{_n(rx)} {ry} 0 0 0 {_n(t)} {y0}V{_n(y0-ht)}A{_n(rx)} {ry} 0 0 1 {_n(a-rx)} {_n(y0-ht)}Z"/>',
+         f'<ellipse class="em" cx="{a}" cy="{_n(y0-ht)}" rx="{_n(rx)}" ry="{ry}"/>',
+         f'<path class="c1" d="M{_n(t)} {y0}V{_n(y0-ht)}"/>',
+         f'<path class="ax d" d="M{a} 16V146"/>', _lab(a - 6, 22, axis, "end"),
+         _lab(_n(x0 + .55 * w + 6), _n(y0 - .5 * h - 4), line, "start"), _lab(x0 + w, y0 + 16, end), _lab(274, y0 + 4, "x")]
+    return _svg(284, 152, o)

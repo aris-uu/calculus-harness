@@ -1,5 +1,6 @@
 """MA1101, minggu 10–12. Integral tentu dan penggunaannya."""
 from dsl import *
+from figs import revolve, shell, slices
 
 strand("I", "Integral", "Integrals")
 
@@ -140,38 +141,39 @@ graph(r"Grafik menunjukkan $f$. Jika $A(x)=\int_{-3}^x f(t)\,dt$, ketuk semua ba
 
 node("i_ftc1_chain", "Batas integral berupa fungsi", "Differentiating moving bounds",
      "i_ftc1 t_chain", 6.8, topic="ftc")
-lesson(r"Dua hal menentukan laju akumulasi, yaitu tinggi di ujung dan kecepatan ujung itu bergerak. Untuk integran kontinu, kalikan keduanya di tiap ujung.",
-       r"\frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt=f(v(x))v'(x)-f(u(x))u'(x)",
-       trap=r"$v'(x)$ mengalikan $f(v(x))$. Masukan untuk $f$ tetap $v(x)$.")
+lesson(r"Kalau batas atasnya $v(x)$, masukkan $v(x)$ ke $f$, lalu kalikan dengan $v'(x)$. Ini aturan rantai. Kalau batas bawahnya juga memuat $x$, hitung dengan cara yang sama, lalu kurangkan.",
+       r"\begin{aligned}\frac{d}{dx}\int_a^{v(x)}f(t)\,dt&=f(v(x))\,v'(x)\\ \frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt&=f(v(x))\,v'(x)\\ &\quad-f(u(x))\,u'(x)\end{aligned}",
+       trap=r"Turunan $\int_0^{x^2}\cos t\,dt$ ditulis $\cos(x^2)$ saja. Masih harus dikali turunan $x^2$, yaitu $2x$.")
 q(r"Tentukan turunan $H(x)=\int_0^{#a#x^2}\cos(t+#b#)\,dt$.", "2*a*x*cos(a*x**2+b)",
-  {"cos(a*x**2+b)": ("t_chain", r"Batas atas sudah masuk ke kosinus. Seberapa cepat batas itu bergerak?"),
-   "cos(2*a*x+b)": ("c_comp_f", r"Di ujung kanan, $t=#a#x^2$. Di mana seharusnya faktor $#2*a#x$ muncul?")},
-  labels=["$H'(x)=$"], work=work({"v": "a*x**2", "v'": "2*a*x", "H'": "2*a*x*cos(a*x**2+b)"}),
-  steps=[S("Turunkan batas", l="v'=", a="2*a*x", skill="t_pow", ask=r"Berapa turunan $v=#a#x^2$?", why="Batasnya bergerak dengan laju yang bergantung pada $x$."),
-         S("Cari tinggi", l="f(v)=", a="cos(a*x**2+b)", skill="i_ftc1", ask=r"Apa nilai integran di $t=v$?", why="Ganti hanya variabel integrasi dengan batas atas."),
-         S("Kalikan", l="H'(x)=", a="2*a*x*cos(a*x**2+b)", ask="Bagaimana menggabungkan laju dan tinggi?", why="Aturan rantai berlaku pada fungsi akumulasi.")], a="2..6", b="1..5")
+  {"cos(a*x**2+b)": ("t_chain", r"Bagian $\cos$ sudah benar. Batas atasnya, $#a#x^2$, juga berubah kalau $x$ berubah. Berapa turunannya?"),
+   "cos(2*a*x+b)": ("c_comp_f", r"$#2*a#x$ memang turunan batas atasnya. Apakah ia mengganti isi $\cos$, atau mengalikan?")},
+  labels=["$H'(x)=$"], work=work({"u": "a*x**2", "u'": "2*a*x", "H'": "2*a*x*cos(a*x**2+b)"}),
+  steps=[S("Beri nama batas atasnya", l="u=", a="a*x**2", skill="t_layers", ask="Bagian mana dari integral itu yang memuat $x$?", why=r"$x$ hanya ada di batas atas. Jadi $H$ bergantung pada $u$, dan $u$ bergantung pada $x$."),
+         S("Turunkan $H$ terhadap $u$", l=r"\frac{dH}{du}=", a="cos(u+b)", skill="i_ftc1", ask=r"Berapa turunan $\int_0^u\cos(t+#b#)\,dt$ terhadap $u$?", why="Teorema dasar kalkulus: ganti $t$ dengan batas atasnya, $u$."),
+         S("Turunkan $u$ terhadap $x$", l=r"\frac{du}{dx}=", a="2*a*x", skill="t_pow", ask=r"Berapa turunan $#a#x^2$?", why="Aturan pangkat."),
+         S("Kalikan", r"H'(x)=\cos(#a#x^2+#b#)\cdot #2*a#x", l="H'(x)=", a="2*a*x*cos(a*x**2+b)", ask="Bagaimana kedua turunan itu digabung?", why=r"Aturan rantai: $\frac{dH}{dx}=\frac{dH}{du}\cdot\frac{du}{dx}$. Lalu tulis $u$ kembali sebagai $#a#x^2$.")], a="2..6", b="1..5")
 q(r"Jika $F(x)=\int_{#a#x}^{x^2}(t+#b#)\,dt$, cari $F'(x)$.", "2*x*(x**2+b)-a*(a*x+b)",
-  {"2*x*(x**2+b)+a*(a*x+b)": ("i_prop", "Kedua laju sudah benar. Ujung mana yang mengurangi akumulasi?"),
-   "2*x*(x**2+b)": ("", "Batas bawah juga bergerak. Berapa sumbangannya?")},
-  labels=["$F'(x)=$"], form="any", work=work({"U": "2*x*(x**2+b)", "L": "a*(a*x+b)", "F'": "2*x*(x**2+b)-a*(a*x+b)"}),
-  steps=[S("Hitung di atas", l="U=", a="2*x*(x**2+b)", ask="Berapa tinggi kali laju di batas atas?", why=r"Di $t=x^2$, laju batasnya $2x$."),
-         S("Hitung di bawah", l="L=", a="a*(a*x+b)", ask="Berapa hasil kali serupa di batas bawah?", why=r"Batas $#a#x$ bergerak dengan laju $#a#$."),
-         S("Ambil selisih", l="F'(x)=", a="2*x*(x**2+b)-a*(a*x+b)", ask=r"Bagaimana tanda $L$ dalam hasil akhir?", why="Memindahkan batas bawah ke atas menimbulkan tanda minus.")], a="2..6", b="2..6")
+  {"2*x*(x**2+b)+a*(a*x+b)": ("i_prop", "Kedua bagiannya benar. Yang dari batas bawah ditambah atau dikurangi?"),
+   "2*x*(x**2+b)": ("", r"Itu bagian dari batas atas. Batas bawahnya, $#a#x$, juga memuat $x$.")},
+  labels=["$F'(x)=$"], form="any", work=work({"F'": "2*x*(x**2+b)-a*(a*x+b)"}),
+  steps=[S("Bagian batas atas", r"(x^2+#b#)\cdot 2x", a="2*x*(x**2+b)", ask="Masukkan $t=x^2$ ke dalam kurung. Lalu dikali apa?", why="$t$ diganti $x^2$, lalu dikali turunan $x^2$, yaitu $2x$."),
+         S("Bagian batas bawah", r"(#a#x+#b#)\cdot #a#", a="a*(a*x+b)", ask=r"Lakukan hal yang sama untuk batas $#a#x$. Apa hasilnya?", why=r"$t$ diganti $#a#x$, lalu dikali turunan $#a#x$, yaitu $#a#$."),
+         S("Atas dikurangi bawah", r"F'(x)=2x(x^2+#b#)-#a#(#a#x+#b#)", l="F'(x)=", a="2*x*(x**2+b)-a*(a*x+b)", skill="i_prop", ask="Bagian mana yang dikurangkan?", why=r"$\int_{#a#x}^{x^2}=\int_0^{x^2}-\int_0^{#a#x}$, jadi bagian batas bawah dikurangkan.")], a="2..6", b="2..6")
 mc(r"Jika $f$ kontinu dan $H(x)=\int_1^{(x-#a#)^2}f(t)\,dt$, mengapa $H'(#a#)=0$?",
-   "Laju perubahan batas atas nol di titik itu.",
-   [(r"Kedua batas sama saat $x=#a#$.", "c_fn_eval", r"Batas atas menjadi $0$, sedangkan batas bawah $1$."),
-    (r"$f(0)$ pasti nol.", "", r"Coba $f(t)=1$. Apakah $f(0)$ nol?")],
-   steps=[S("Cari laju batas", r"v'(x)=2(x-#a#)", "t_chain", ask="Apa turunan batas atas?", why="Bagian dalam kuadrat memiliki turunan satu."),
-          S("Evaluasi hasil kali", r"H'(#a#)=f(0)\cdot0=0", ask="Apa yang terjadi pada faktor pengali?", why="Faktor nol cukup, berapa pun tinggi di ujung itu.")], a="2..9")
+   r"Turunan batas atasnya nol di $x=#a#$.",
+   [(r"Kedua batasnya sama saat $x=#a#$.", "c_fn_eval", r"Di $x=#a#$ batas atasnya $0$, sedangkan batas bawahnya $1$."),
+    (r"$f(0)$ pasti nol.", "", r"Coba $f(t)=1$. Berapa $f(0)$?")],
+   steps=[S("Turunkan $H$", r"H'(x)=f\big((x-#a#)^2\big)\cdot 2(x-#a#)", "t_chain", ask="Masukkan batas atasnya ke $f$. Lalu dikali apa?", why=r"Turunan batas atasnya, $(x-#a#)^2$, adalah $2(x-#a#)$."),
+          S(r"Masukkan $x=#a#$", r"H'(#a#)=f(0)\cdot 0=0", ask=r"Berapa $2(x-#a#)$ saat $x=#a#$?", why="Berapa pun $f(0)$, dikali $0$ hasilnya $0$.")], a="2..9")
 
 
 q(r"Misalkan $f$ kontinu pada $\mathbb R$, $f(0)=#a#$ dan $f(#b#)=#c#$. Jika $A(x)=\int_{x^2}^{#b#+x}f(t)\,dt$, tentukan $A'(0)$.", "c",
-  {"c-a": ("t_chain", "Kedua tinggi sudah benar. Berapa laju masing-masing batas?"),
-   "-c": ("", "Batas mana yang bergerak dengan laju positif di nol?")},
-  work=work({"U": "c", "L": "0", "A'(0)": "c"}),
-  steps=[S("Batas atas", r"U=f(#b#)\cdot 1=#c#", l="U=", a="c", ask="Berapa tinggi kali laju di batas atas saat $x=0$?", why=r"Turunan $#b#+x$ adalah satu."),
-         S("Batas bawah", r"L=f(0)\cdot 0=0", l="L=", a="0", ask="Seberapa cepat batas bawah bergerak di nol?", why=r"Laju $2x$ bernilai nol di sana."),
-         S("Kurangkan", r"A'(0)=U-L=#c#", l="A'(0)=", a="c", ask="Bagaimana menggabungkan kedua kontribusi?", why="Kenaikan batas bawah mengurangi akumulasi sebesar integral pada bagian yang dilewati.")],
+  {"c-a": ("t_chain", r"Nilai $f$ di kedua batas sudah benar. Masing-masing masih dikali turunan batasnya. Berapa turunan $x^2$ di $x=0$?"),
+   "-c": ("", r"Yang dikurangkan bagian dari batas bawah. $f(#b#)$ berasal dari batas atas atau batas bawah?")},
+  work=work({"A'(0)": "c"}),
+  steps=[S("Turunkan $A$", r"A'(x)=f(#b#+x)\cdot 1-f(x^2)\cdot 2x", ask="Apa turunan $A$ kalau kedua batasnya memuat $x$?", why=r"Turunan $#b#+x$ adalah $1$ dan turunan $x^2$ adalah $2x$. Bagian batas bawah dikurangkan."),
+         S("Masukkan $x=0$", r"A'(0)=f(#b#)\cdot 1-f(0)\cdot 0", "t_at", ask="Menjadi apa tiap bagian kalau $x=0$?", why=r"$#b#+0=#b#$, $0^2=0$, dan $2\cdot 0=0$."),
+         S("Pakai nilai $f$", r"A'(0)=#c#\cdot 1-#a#\cdot 0=#c#", l="A'(0)=", a="c", ask=r"Berapa $f(#b#)$ dan $f(0)$ menurut soal?", why=r"$f(#b#)=#c#$ dan $f(0)=#a#$ diketahui dari soal.")],
   a="2..8", b="1..4", c="2..8", where="a!=c")
 
 
@@ -240,52 +242,56 @@ flaw(r"Dicari semua antiturunan $f(x)=#a#\cos(#a#x)$. Ketuk baris pertama yang b
 
 node("i_sub_def", "Mengubah batas saat substitusi", "Substitution in definite integrals",
      "i_sub i_ftc2", 7.0, topic="subst")
-lesson(r"Ubah setiap batas dengan rumus yang dipakai untuk mengganti variabel. Pasangkan batas pertama dengan batas pertama, meski hasilnya lebih besar.",
+lesson(r"Kalau integralnya ditulis dalam $u$, batasnya juga harus dalam $u$. Masukkan batas $x$ yang lama ke rumus $u$. Setelah itu kamu tidak perlu kembali ke $x$.",
        r"\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du",
-       trap=r"Batas $x$ hanya boleh dipakai lagi setelah antiturunan ditulis kembali dalam $x$.")
+       trap=r"Tetap memakai batas yang lama. Untuk $u=x^2+1$ dan $x$ dari $0$ sampai $2$, batas $u$ adalah $1$ dan $5$.")
 q(r"Gunakan $u=x^2+#a#$ untuk menghitung $\int_0^{#b#}2x(x^2+#a#)^2\,dx$.", "(B**3-a**3)/3",
-  {"b**3/3": ("", r"Integralnya sudah dalam $u$, tetapi batasnya masih dalam $x$."),
-   "B**3/3": ("i_ftc2", r"Di $x=0$, nilai $u$ bukan nol. Berapa yang harus dikurangkan?")},
-  work=work({"u": "x**2+a", "u(0)": "a", "u(#b#)": "B", "I": "(B**3-a**3)/3"}, integral=("2*x*(x**2+a)**2", "x", 0, "b")),
-  steps=[S("Ganti diferensial", r"du=2x\,dx", "t_diff", ask=r"Faktor mana yang menjadi $du$?", why=r"Turunan $x^2+#a#$ adalah $2x$."),
-         S("Ubah batas", r"u(0)=#a#,\quad u(#b#)=#B#", ask="Ke mana kedua batas berpindah?", why=r"Masukkan kedua nilai $x$ ke rumus $u$."),
-         S(r"Integralkan dalam $u$", r"I=\int_{#a#}^{#B#}u^2\,du=\left[\frac{u^3}{3}\right]_{#a#}^{#B#}", "p_anti", ask="Apa antiturunan integran baru?", why=r"Seluruh faktor di luar kuadrat sudah masuk ke $du$."),
-         S("Hitung selisih", r"I=\frac{#B**3#-#a**3#}{3}=#(B**3-a**3)/3#", l="I=", a="(B**3-a**3)/3", skill="i_ftc2", ask="Berapa selisih nilai di batas baru?", why=r"Kedua batas sudah dalam $u$, jadi tidak perlu kembali ke $x$.")],
+  {"b**3/3": ("", r"Kamu masih memakai batas $x$, yaitu $0$ dan $#b#$. Berapa $u$ di kedua batas itu?"),
+   "B**3/3": ("i_ftc2", r"Nilai di batas atas benar. Di batas bawah $x=0$. Berapa $u$ di sana?")},
+  work=work({"u": "x**2+a"}, integral=("2*x*(x**2+a)**2", "x", 0, "b")),
+  steps=[S("Cari $du$", r"du=2x\,dx", "t_diff", ask=r"Berapa $du$ kalau $u=x^2+#a#$?", why=r"Turunan $x^2+#a#$ adalah $2x$. Di soal memang ada $2x\,dx$."),
+         S("Ganti batasnya", r"u(0)=#a#,\qquad u(#b#)=#B#", ask=r"Berapa $u$ saat $x=0$, dan berapa saat $x=#b#$?", why=r"Masukkan ke $u=x^2+#a#$: $0^2+#a#=#a#$ dan $#b#^2+#a#=#B#$."),
+         S("Tulis semuanya dalam $u$", r"\int_0^{#b#}2x(x^2+#a#)^2\,dx=\int_{#a#}^{#B#}u^2\,du", "i_sub", ask=r"Menjadi apa $(x^2+#a#)^2$, dan menjadi apa $2x\,dx$?", why=r"$(x^2+#a#)^2$ menjadi $u^2$, dan $2x\,dx$ menjadi $du$."),
+         S("Cari antiturunannya", r"\left[\frac{u^3}{3}\right]_{#a#}^{#B#}", "p_anti", ask="Apa antiturunan $u^2$?", why="Pangkatnya naik menjadi $3$, lalu dibagi $3$."),
+         S("Masukkan batas", r"\frac{#B#^3-#a#^3}{3}=\frac{#B**3#-#a**3#}{3}=#(B**3-a**3)/3#", a="(B**3-a**3)/3", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#B#$ dan $#a#$ dimasukkan?", why="Batasnya sudah dalam $u$, jadi langsung dimasukkan ke $u$.")],
   a="1..5", b="1..3", let={"B": "a+b**2"})
-flaw(r"Cari baris pertama yang keliru saat menghitung $I=\int_0^1 #a#(#b#-#a#x)^3\,dx$.",
+flaw(r"Ketuk baris pertama yang salah saat menghitung $I=\int_0^1 #a#(#b#-#a#x)^3\,dx$.",
      [r"u=#b#-#a#x", r"du=-#a#\,dx", r"I=-\int_0^1 u^3\,du"], 2, r"I=-\int_{#b#}^{#b-a#}u^3\,du",
-     msg=r"Tanda minus sudah benar. Batasnya harus ikut berubah menjadi $u(0)=#b#$ dan $u(1)=#b-a#$.", a="2..4", b="5..9")
-order(r"Urutkan langkah untuk menghitung $\int_0^{\pi/2}\sin^{#j#}x\cos x\,dx$ dengan mengubah batas.",
-      [r"Pilih $u=\sin x$ sehingga $du=\cos x\,dx$.",
-       r"Dari rumus $u$, peroleh $u(0)=0$ dan $u(\pi/2)=1$.",
-       r"Gunakan kedua batas itu untuk menulis $\int_0^1 u^{#j#}\,du$.",
+     msg=r"$0$ dan $1$ adalah batas $x$. Batas untuk $u=#b#-#a#x$ adalah $u(0)=#b#$ dan $u(1)=#b-a#$.", a="2..4", b="5..9")
+order(r"Urutkan langkah untuk menghitung $\int_0^{\pi/2}\sin^{#j#}x\cos x\,dx$ dengan mengganti batasnya.",
+      [r"Ambil $u=\sin x$, jadi $du=\cos x\,dx$.",
+       r"Ganti batasnya: $u(0)=0$ dan $u(\pi/2)=1$.",
+       r"Tulis integralnya dalam $u$: $\int_0^1 u^{#j#}\,du$.",
        r"Hitung $\left[\dfrac{u^{#j+1#}}{#j+1#}\right]_0^1=#1/(j+1)#$."],
-      msg=r"Setelah mengganti integran dan batas, selesaikan seluruh perhitungan dalam $u$.", j="2..7")
+      msg=r"Batas yang baru dihitung dari rumus $u$, jadi $u$ dipilih lebih dulu. Hasil akhirnya langsung didapat tanpa kembali ke $x$.", j="2..7")
 
 
 # 4.5–4.6
 node("i_sym", "Simetri dalam integral", "Symmetry of definite integrals", "i_ftc2 c_even", 7.0, topic="mvtint")
-lesson(r"Pada selang simetris, pasangkan nilai di $x$ dan $-x$. Untuk fungsi ganjil keduanya saling menghapus, untuk fungsi genap keduanya sama.",
-       r"\int_{-a}^a f(x)\,dx=\int_0^a [f(x)+f(-x)]\,dx",
+lesson(r"Kalau $f$ ganjil, luas di kiri dan di kanan $0$ saling menghapus, jadi integralnya nol. Kalau $f$ genap, kedua sisinya sama, jadi hitung satu sisi lalu kalikan dua. Ini hanya berlaku pada selang simetris, dari $-a$ sampai $a$.",
+       r"\begin{aligned}f\text{ ganjil:}\quad&\int_{-a}^a f(x)\,dx=0\\ f\text{ genap:}\quad&\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx\end{aligned}",
        viz=dict(x=(-3, 3), y=(-3, 3), fns=["x**3/4-x/2"], fill_=dict(fn=0, lo=-2, hi=2)),
-       trap=r"Periksa batas dan integrannya. Selang simetris saja tidak menjamin hasil nol.")
+       trap=r"Menjawab nol tanpa melihat batasnya. $\int_{-1}^2 x^3\,dx$ tidak nol, karena selangnya tidak simetris.")
 q(r"Manfaatkan simetri untuk menghitung $\int_{-#b#}^{#b#}(x^5+#a#x^2)\,dx$.", "2*a*b**3/3",
-  {"0": ("c_even", r"Suku $x^5$ memang ganjil. Bagaimana dengan $x^2$?"),
-   "a*b**3/3": ("", "Ini sumbangan suku genap dari separuh selang. Bagaimana dengan separuh lainnya?")},
-  work=work({"f(x)+f(-x)": "2*a*x**2", "I": "2*a*b**3/3"}, integral=("x**5+a*x**2", "x", "-b", "b")),
-  steps=[S("Pasangkan nilai", l="f(x)+f(-x)=", a="2*a*x**2", skill="c_even", ask=r"Apa yang tersisa saat integran di $x$ dan $-x$ dijumlahkan?", why="Hanya suku berpangkat ganjil yang berubah tanda."),
-         S("Integralkan sisanya", r"I=\int_0^{#b#}#2*a#x^2\,dx=\left[\frac{#2*a#x^3}{3}\right]_0^{#b#}", "p_anti", ask="Di selang mana hasil penjumlahan itu diintegralkan?", why="Setiap pasangan cukup dihitung sekali."),
-         S("Masukkan batas", l="I=", a="2*a*b**3/3", skill="i_ftc2", ask="Berapa selisih nilai antiturunannya?", why="Nilai di batas bawah nol.")], a="2..7", b="1..4")
-mc(r"Integral mana yang pasti nol karena integrannya ganjil dan selangnya simetris?",
+  {"0": ("c_even", r"Suku $x^5$ memang memberi $0$. Apakah $#a#x^2$ juga fungsi ganjil?"),
+   "a*b**3/3": ("", r"Itu baru dari $0$ sampai $#b#$. Berapa bagian dari $-#b#$ sampai $0$?")},
+  work=work(integral=("x**5+a*x**2", "x", "-b", "b")),
+  steps=[S("Pisahkan kedua suku", r"\int_{-#b#}^{#b#}x^5\,dx+\int_{-#b#}^{#b#}#a#x^2\,dx", "c_even", ask="Suku mana yang ganjil, dan suku mana yang genap?", why=r"$x^5$ fungsi ganjil dan $#a#x^2$ fungsi genap, jadi dihitung dengan cara berbeda."),
+         S("Suku ganjil jadi nol", r"\int_{-#b#}^{#b#}x^5\,dx=0", l=r"\int_{-#b#}^{#b#}x^5\,dx=", a="0", ask="Berapa integral fungsi ganjil pada selang simetris?", why=r"$(-x)^5=-x^5$. Luas di bawah sumbu-$x$ sama besar dengan luas di atasnya, jadi saling menghapus."),
+         S("Suku genap: dua kali separuhnya", r"\int_{-#b#}^{#b#}#a#x^2\,dx=2\int_0^{#b#}#a#x^2\,dx", ask=r"Luas di kiri dan di kanan $0$ sama. Bagaimana menghitungnya dari satu sisi saja?", why=r"$(-x)^2=x^2$, jadi luas di kiri dan di kanan $0$ sama besar."),
+         S("Cari antiturunannya", r"2\left[\frac{#a#x^3}{3}\right]_0^{#b#}", "p_anti", ask=r"Apa antiturunan $#a#x^2$?", why="Pangkatnya naik menjadi $3$, lalu dibagi $3$."),
+         S("Masukkan batas", r"2\left(\frac{#a#\cdot #b#^3}{3}-0\right)=#2*a*b**3/3#", a="2*a*b**3/3", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why=r"Nilai di batas atas dikurangi nilai di batas bawah. Suku $x^5$ tidak menambah apa-apa.")], a="2..7", b="1..4")
+mc(r"Integral mana yang pasti nol karena simetri?",
    r"$\int_{-#a#}^{#a#}x\cos x\,dx$",
-   [(r"$\int_{-#a#}^{#a#}x\sin x\,dx$", "c_even", r"Saat $x$ diganti $-x$, kedua faktor berubah tanda. Apa tanda hasil kalinya?"),
-    (r"$\int_0^{#a#}x\cos x\,dx$", "", "Fungsinya ganjil, tetapi tidak ada bagian selang di kiri nol.")],
-   msg=r"Kosinus genap, sehingga $(-x)\cos(-x)=-x\cos x$.", a="1..6")
-mc(r"Fungsi kontinu $f$ berperiode $#p#$. Jika $\int_0^{#p#} f(x)\,dx=#a#$, berapa $\int_1^{#p+1#} f(x)\,dx$?",
-   "$#a#$", [("$#a*p#$", "", "Nilai yang diberikan sudah mencakup satu periode penuh."),
-             ("$0$", "", "Grafik yang berulang tidak harus memiliki luas bertanda nol.")],
-   steps=[S("Geser bagian akhir", r"\int_{#p#}^{#p+1#} f(x)\,dx=\int_0^1 f(x)\,dx", ask="Di mana pola bagian terakhir muncul sebelumnya?", why="Pergeseran satu periode mempertahankan nilai fungsi."),
-          S("Gabungkan kembali", r"\int_1^{#p+1#} f(x)\,dx=\int_0^{#p#} f(x)\,dx=#a#", "i_prop", ask="Selang mana yang kini lengkap?", why=r"Bagian yang digeser tepat mengisi $[0,1]$.")], p="2..6", a="2..7")
+   [(r"$\int_{-#a#}^{#a#}x\sin x\,dx$", "c_even", r"$x$ dan $\sin x$ sama-sama ganjil. Hasil kali dua fungsi ganjil adalah fungsi genap."),
+    (r"$\int_0^{#a#}x\cos x\,dx$", "", "Fungsinya memang ganjil, tetapi selangnya mulai dari $0$. Tidak ada sisi kiri yang bisa menghapusnya.")],
+   msg=r"$x$ ganjil dan $\cos x$ genap, jadi hasil kalinya ganjil. Selangnya juga simetris.", a="1..6")
+mc(r"Fungsi kontinu $f$ berperiode $#p#$, artinya grafiknya berulang setiap $#p#$ satuan. Jika $\int_0^{#p#} f(x)\,dx=#a#$, berapa $\int_1^{#p+1#} f(x)\,dx$?",
+   "$#a#$", [("$#a*p#$", "", r"$#a#$ sudah nilai untuk satu periode penuh. Selang dari $1$ sampai $#p+1#$ panjangnya berapa periode?"),
+             ("$0$", "", r"Berulang tidak berarti integralnya nol. Selang dari $1$ sampai $#p+1#$ juga satu periode penuh.")],
+   steps=[S(r"Pecah di $x=#p#$", r"\int_1^{#p+1#} f(x)\,dx=\int_1^{#p#} f(x)\,dx+\int_{#p#}^{#p+1#} f(x)\,dx", "i_prop", ask="Di mana grafiknya mulai berulang?", why=r"Mulai $x=#p#$, grafiknya mengulang bagian yang dimulai dari $x=0$."),
+          S("Geser potongan kedua", r"\int_{#p#}^{#p+1#} f(x)\,dx=\int_0^1 f(x)\,dx", ask=r"Grafik dari $#p#$ sampai $#p+1#$ sama dengan grafik di selang mana?", why=r"Karena $f(x+#p#)=f(x)$, kedua potongan itu sama bentuknya."),
+          S("Gabungkan", r"\int_0^1 f(x)\,dx+\int_1^{#p#} f(x)\,dx=\int_0^{#p#} f(x)\,dx=#a#", "i_prop", ask=r"Selang dari $0$ sampai $1$ dan dari $1$ sampai $#p#$ bersambung menjadi apa?", why="Kedua selang bertemu di $x=1$, jadi integralnya bisa digabung.")], p="2..6", a="2..7")
 
 
 node("i_mvt", "Nilai rata-rata fungsi dan titik pencapaiannya", "Mean value theorem for integrals",
@@ -381,29 +387,32 @@ mc(r"Selang dan batas $M_4>0$ tetap. Jika banyak subselang Simpson dilipatduakan
 
 # 5.1
 node("i_area", "Luas antara kurva dengan irisan tegak", "Area with vertical slices", "i_ftc2 c_meet b_dist_sub", 7.0, topic="area")
-lesson(r"Bayangkan pita tegak yang menghubungkan dua grafik. Tingginya adalah selisih nilai atas dan bawah. Geser batas kanan untuk melihat luas terkumpul.",
+lesson(r"Luas di antara dua kurva adalah integral dari kurva atas dikurangi kurva bawah. Kalau daerahnya tertutup, batas integralnya adalah titik potong kedua kurva. Geser $b$ untuk melihat luasnya bertambah.",
        r"A=\int_a^b [f(x)-g(x)]\,dx\quad(f\ge g)",
        viz=dict(x=(-.5, 3.5), y=(-1, 8), fns=["2*x", "x**2-x"], sliders=[("b", 0, 3, .1, 2.5)],
                 fill_=dict(fn=0, g=1, lo=0, hi="b"), vlines=["b"]),
-       trap="Jika kedua kurva bertukar posisi, pecah integral di titik perpotongannya.")
-q(r"Berapa luas daerah tertutup yang dibatasi $y=#a#x$ dan $y=x^2-#b#x$?", "d**3/6",
-  {"-d**3/6": ("c_meet", "Titik potongnya sudah cocok. Cek urutan kedua kurva di $x=1$."),
-   "a*d**2/2": ("", r"Itu luas sampai sumbu-$x$. Kurva mana yang sebenarnya membatasi daerah dari bawah?")},
-  work=work({"h(x)": "d*x-x**2", "A": "d**3/6"}, solve=("x", [0, "d"]), integral=("d*x-x**2", "x", 0, "d")),
-  steps=[S("Cari perpotongan", r"x(x-#d#)=0\ \Rightarrow\ x=0,\ #d#", "c_meet", ask="Kapan kedua ordinat sama?", why=r"Samakan kedua ruas kanan lalu keluarkan faktor $x$."),
-         S("Cari tinggi pita", r"h(x)=#a#x-(x^2-#b#x)=#d#x-x^2", "b_dist_sub", l="h(x)=", a="d*x-x**2", ask="Grafik mana di atas di antara kedua titik potong?", why=r"Pada $0<x<#d#$ berlaku $x(#d#-x)>0$, jadi garis ada di atas."),
-         S("Integralkan tinggi", r"A=\left[\frac{#d#x^2}{2}-\frac{x^3}{3}\right]_0^{#d#}", "i_ftc2", ask="Apa antiturunan selisih tadi?", why="Lebar tiap pita diukur sepanjang sumbu mendatar."),
-         S("Hitung luas", r"A=\frac{#d**3#}{2}-\frac{#d**3#}{3}=#d**3/6#", l="A=", a="d**3/6", ask="Berapa hasil setelah memasukkan batas?", why="Samakan penyebut kedua pecahan menjadi enam.")],
+       trap="Tertukar antara kurva atas dan kurva bawah. Kalau luasnya keluar negatif, periksa lagi urutannya.")
+q(r"Berapa luas daerah yang dibatasi $y=#a#x$ dan $y=x^2-#b#x$?", "d**3/6",
+  {"-d**3/6": ("c_meet", r"Besarnya benar, tetapi luas tidak mungkin negatif. Di $x=1$, kurva mana yang lebih tinggi?"),
+   "a*d**2/2": ("", r"Itu luas antara garis dan sumbu-$x$. Di soal, daerahnya dibatasi kurva apa di bagian bawah?")},
+  work=work({"A": "d**3/6"}, solve=("x", [0, "d"]), integral=("d*x-x**2", "x", 0, "d")),
+  steps=[S("Samakan kedua kurva", r"#a#x=x^2-#b#x\ \Rightarrow\ x^2-#d#x=0", "c_meet", ask="Di titik potong, nilai $y$ kedua kurva sama. Persamaan apa yang didapat?", why=r"Kurangi kedua ruas dengan $#a#x$, supaya salah satu ruasnya nol dan bisa difaktorkan."),
+         S("Cari titik potongnya", r"x(x-#d#)=0\ \Rightarrow\ x=0\ \text{atau}\ x=#d#", "b_poly_roots", ask=r"Faktorkan $x^2-#d#x$. Kapan hasilnya nol?", why="Perkalian bernilai nol kalau salah satu faktornya nol. Kedua nilai $x$ ini menjadi batas integral."),
+         S("Cari kurva yang di atas", r"x=1:\quad \underbrace{#a#}_{\text{garis}}>\underbrace{#1-b#}_{\text{parabola}}", ask=r"Coba $x=1$. Kurva mana yang lebih tinggi?", why=r"Di antara $0$ dan $#d#$ kedua kurva tidak berpotongan lagi, jadi cukup coba satu titik."),
+         S("Atas dikurangi bawah", r"#a#x-(x^2-#b#x)=#d#x-x^2", a="d*x-x**2", skill="b_dist_sub", ask="Berapa garis dikurangi parabola?", why=r"Beri kurung pada $x^2-#b#x$, karena tanda minus mengenai kedua sukunya."),
+         S("Tulis integralnya", r"A=\int_0^{#d#}(#d#x-x^2)\,dx", ask="Dari $x$ berapa sampai $x$ berapa daerahnya?", why=r"Daerahnya di antara kedua titik potong, dari $x=0$ sampai $x=#d#$."),
+         S("Cari antiturunannya", r"A=\left[\frac{#d#x^2}{2}-\frac{x^3}{3}\right]_0^{#d#}", "p_anti", ask=r"Apa antiturunan $#d#x-x^2$?", why="Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru."),
+         S("Masukkan batas", r"A=\frac{#d**3#}{2}-\frac{#d**3#}{3}=#d**3/6#", l="A=", a="d**3/6", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#d#$ dan $0$ dimasukkan?", why=r"Di $x=0$ kedua suku nol. Di $x=#d#$, $\frac{#d#\cdot #d#^2}{2}=\frac{#d**3#}{2}$.")],
   a="2..5", b="2..5", where="b!=2*a", let={"d": "a+b"})
-graph(r"Untuk luas antara garis dan parabola, ketuk semua bagian yang memakai tinggi pita berupa nilai parabola dikurangi nilai garis.",
+graph(r"Ketuk semua bagian tempat parabola berada di atas garis.",
       dict(x=(-3, 3), y=(-3, 5), fns=["x**2/2-1", "1"]),
       dict(t="region", cuts=[-3, -2, 2, 3], ok=[0, 2]),
-      msg=r"Parabola berada di atas garis untuk $x<-2$ dan $x>2$.")
-mc(r"Pada $[0,#a#]$, daerah dibatasi $y=-x$ dan $y=-x-#b#$. Mana integral luasnya?",
+      msg=r"Untuk $x<-2$ dan $x>2$, parabola lebih tinggi. Di bagian itu, luasnya dihitung dari parabola dikurangi garis.")
+mc(r"Pada $[0,#a#]$, daerah dibatasi $y=-x$ dan $y=-x-#b#$. Integral mana yang memberi luasnya?",
    r"$\int_0^{#a#}[-x-(-x-#b#)]\,dx$",
-   [(r"$\int_0^{#a#}[(-x-#b#)-(-x)]\,dx$", "c_meet", r"Di $x=0$, mana yang lebih tinggi, $0$ atau $-#b#$?"),
-    (r"$\int_0^{#a#}(2x+#b#)\,dx$", "", "Ini menjumlahkan jarak kedua garis ke sumbu. Cari jarak antargaris.")],
-   msg=r"Garis $y=-x$ selalu $#b#$ satuan di atas garis lain, meski keduanya di bawah sumbu untuk $x>0$.", a="2..5", b="2..6")
+   [(r"$\int_0^{#a#}[(-x-#b#)-(-x)]\,dx$", "c_meet", r"Urutannya terbalik. Di $x=0$, mana yang lebih tinggi, $0$ atau $-#b#$?"),
+    (r"$\int_0^{#a#}(2x+#b#)\,dx$", "", "Itu menjumlahkan jarak kedua garis ke sumbu-$x$. Yang dicari jarak dari garis yang satu ke garis yang lain.")],
+   msg=r"Garis $y=-x$ selalu $#b#$ satuan lebih tinggi. Atas dikurangi bawah tetap berlaku walaupun daerahnya di bawah sumbu-$x$.", a="2..5", b="2..6")
 
 
 node("i_area_split", "Luas saat grafik bersilangan", "Splitting areas at crossings", "i_area c_abs_pw", 7.1, topic="area")
@@ -459,92 +468,112 @@ q(r"Hitung luas daerah di antara $x=y^2$ dan $x=#a#y$.", "a**3/6",
 
 # 5.2–5.3
 node("i_slice", "Volume dari luas penampang", "Volume by cross sections", "i_ftc2 d_area c_model", 7.0, topic="volume")
-lesson(r"Potong benda menjadi lempeng tipis. Untuk lempeng tegak lurus sumbu-$x$, kalikan luas penampang di $x$ dengan tebal $dx$.",
+lesson(r"Bayangkan benda diiris tipis-tipis seperti roti tawar. Volume satu irisan adalah luas permukaannya, $A(x)$, dikali tebalnya, $dx$. Integral menjumlahkan semua irisan.",
        r"V=\int_a^b A(x)\,dx",
-       trap="Kenali bentuk penampang sebelum memilih rumus luas. Panjang sisi saja belum memberi luas.")
-q(r"Alas benda adalah daerah $0\le y\le #a#x$, $0\le x\le #b#$. Penampang tegak lurus sumbu-$x$ berupa persegi dengan satu sisi pada alas. Berapa volumenya?", "a**2*b**3/3",
-  {"a*b**2/2": ("d_area", "Itu luas alas. Bagaimana mengubah panjang ruas menjadi luas persegi?"),
-   "a*b**3/3": ("b_coef_pow", r"Ketika sisi $#a#x$ dikuadratkan, apa yang terjadi pada $#a#$?")},
-  work=work({"s": "a*x", "A(x)": "a**2*x**2", "V": "a**2*b**3/3"}, integral=("a**2*x**2", "x", 0, "b")),
-  steps=[S("Ukur sisi", l="s=", a="a*x", ask="Berapa panjang ruas di alas pada posisi $x$?", why="Batas bawahnya nol, jadi panjang ruas sama dengan ordinat garis."),
-         S("Kuadratkan sisi", l="A(x)=", a="a**2*x**2", skill="d_area", ask="Berapa luas satu persegi?", why="Kedua sisi yang dikalikan sama panjang."),
-         S("Jumlahkan lempeng", r"V=\left[\frac{#a*a#x^3}{3}\right]_0^{#b#}=#a**2*b**3/3#", "i_ftc2", l="V=", a="a**2*b**3/3", ask="Berapa integral luas penampang?", why=r"Tebal lempeng diukur sepanjang sumbu-$x$ dari $0$ sampai $#b#$.")],
+       fig=slices("y = 2x", "3"),
+       trap=r"Mengintegralkan panjang sisinya. Kalau irisannya persegi bersisi $2x$, yang diintegralkan adalah luasnya, $4x^2$.")
+q(r"Alas sebuah benda adalah daerah di bawah garis $y=#a#x$, dari $x=0$ sampai $x=#b#$. Setiap irisan yang tegak lurus sumbu-$x$ berbentuk persegi yang berdiri di atas alas. Berapa volumenya?", "a**2*b**3/3",
+  {"a*b**2/2": ("d_area", r"Kamu mengintegralkan $#a#x$, yaitu panjang sisi perseginya. Berapa luas perseginya?"),
+   "a*b**3/3": ("b_coef_pow", r"Hampir. Dalam $(#a#x)^2$, angka $#a#$ juga dikuadratkan.")},
+  fig=lambda e: slices(f"y = {e['a']}x", str(e["b"])),
+  work=work({"A(x)": "a**2*x**2", "V": "a**2*b**3/3"}, integral=("a**2*x**2", "x", 0, "b")),
+  steps=[S("Cari sisi perseginya", l="s=", a="a*x", ask=r"Di posisi $x$, berapa jarak dari sumbu-$x$ ke garis $y=#a#x$?", why=r"Sisi bawah persegi terletak di alas, dari sumbu-$x$ sampai garis $y=#a#x$."),
+         S("Cari luas satu persegi", r"A(x)=(#a#x)^2=#a*a#x^2", l="A(x)=", a="a**2*x**2", skill="d_area", ask=r"Berapa luas persegi yang sisinya $#a#x$?", why="Luas persegi adalah sisi dikali sisi."),
+         S("Tulis integralnya", r"V=\int_0^{#b#}#a*a#x^2\,dx", ask="Bendanya ada dari $x$ berapa sampai $x$ berapa?", why=r"Volume satu irisan adalah $A(x)\,dx$. Irisannya ada dari $x=0$ sampai $x=#b#$."),
+         S("Cari antiturunannya", r"V=\left[\frac{#a*a#x^3}{3}\right]_0^{#b#}", "p_anti", ask=r"Apa antiturunan $#a*a#x^2$?", why="Pangkatnya naik menjadi $3$, lalu dibagi $3$."),
+         S("Masukkan batas", r"V=\frac{#a*a#\cdot #b#^3}{3}-0=#a**2*b**3/3#", l="V=", a="a**2*b**3/3", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why="Nilai di batas atas dikurangi nilai di batas bawah.")],
   a="2..5", b="2..5")
-mc(r"Penampang tegak lurus sumbu-$x$ berbentuk setengah lingkaran dengan diameter $#a#-x$ untuk $0\le x\le #a#$. Pilih integral volumenya.",
+mc(r"Alas sebuah benda adalah daerah di bawah garis $y=#a#-x$, dari $x=0$ sampai $x=#a#$. Setiap irisan yang tegak lurus sumbu-$x$ berbentuk setengah lingkaran yang diameternya terletak di alas. Integral mana yang memberi volumenya?",
    r"$\dfrac{\pi}{8}\int_0^{#a#}(#a#-x)^2\,dx$",
-   [(r"$\dfrac{\pi}{2}\int_0^{#a#}(#a#-x)^2\,dx$", "d_circ", "Panjang yang diberikan adalah diameter. Berapa jari-jarinya?"),
-    (r"$\dfrac{\pi}{4}\int_0^{#a#}(#a#-x)^2\,dx$", "d_circ", "Jari-jarinya benar. Berapa bagian dari lingkaran yang dipakai?")],
-   steps=[S("Bagi diameter", r"r=\frac{#a#-x}{2}", "d_circ", ask="Berapa jari-jarinya?", why="Diameter dua kali jari-jari."),
-          S("Ambil separuh luas", r"A(x)=\frac{\pi r^2}2=\frac{\pi}{8}(#a#-x)^2", ask="Luas apa yang diintegralkan?", why=r"Kuadrat faktor setengah memberi seperempat, lalu ambil separuhnya untuk penampang.")], a="2..8")
+   [(r"$\dfrac{\pi}{2}\int_0^{#a#}(#a#-x)^2\,dx$", "d_circ", r"Di sini $#a#-x$ dipakai sebagai jari-jari, padahal itu diameternya."),
+    (r"$\dfrac{\pi}{4}\int_0^{#a#}(#a#-x)^2\,dx$", "d_circ", "Itu untuk lingkaran penuh. Irisannya setengah lingkaran.")],
+   fig=lambda e: slices(f"y = {e['a']} − x", str(e["a"]), half=True, shrink=True),
+   steps=[S("Cari jari-jarinya", r"r=\frac{#a#-x}{2}", "d_circ", ask=r"Diameternya $#a#-x$. Berapa jari-jarinya?", why=r"Diameternya membentang dari sumbu-$x$ sampai garis $y=#a#-x$. Jari-jari adalah setengahnya."),
+          S("Cari luas setengah lingkaran", r"A(x)=\frac12\pi r^2=\frac12\pi\cdot\frac{(#a#-x)^2}{4}=\frac{\pi}{8}(#a#-x)^2", "d_circ", ask="Berapa luas setengah lingkaran dengan jari-jari itu?", why=r"Kuadrat dari $\frac{#a#-x}{2}$ adalah $\frac{(#a#-x)^2}{4}$."),
+          S("Tulis integralnya", r"V=\frac{\pi}{8}\int_0^{#a#}(#a#-x)^2\,dx", ask="Bendanya ada dari $x$ berapa sampai $x$ berapa?", why=r"Volume satu irisan adalah $A(x)\,dx$. Irisannya ada dari $x=0$ sampai $x=#a#$.")], a="2..8")
 
 
 node("i_disk", "Benda putar dengan metode cakram", "Disk method", "i_slice d_circ", 7.1, topic="volume")
-lesson(r"Iris tegak lurus sumbu putar. Jika ruas dari sumbu sampai kurva terisi penuh, putarannya membentuk cakram. Jari-jarinya adalah jarak dari sumbu ke ujung ruas.",
-       r"V=\pi\int_a^b R(x)^2\,dx\quad(\text{sumbu putar mendatar})",
+lesson(r"Kalau daerah di bawah kurva diputar mengelilingi sumbu-$x$, setiap irisan tegaknya menjadi cakram. Jari-jarinya adalah tinggi kurva di situ, jadi volumenya integral dari $\pi R^2$. Geser $t$ untuk melihat jari-jarinya berubah.",
+       r"V=\pi\int_a^b R(x)^2\,dx",
        viz=dict(x=(-1.5, 4), y=(-.5, 5), fns=["sqrt(2*x)"], sliders=[("t", 0, 3, .1, 1.5)],
                 fill_=dict(fn=0, lo=0, hi=3), vlines=["t"], pts=[("t", "sqrt(2*t)"), ("t", 0)]),
-       trap=r"Putar ruas tegak di $x=t$ terhadap sumbu-$x$. Untuk sumbu putar tegak, cakram bertumpuk sepanjang sumbu-$y$. Gunakan $dy$.")
-q(r"Daerah $0\le y\le\sqrt{#a#x}$, $0\le x\le #b#$ diputar mengelilingi sumbu-$x$. Tentukan volumenya.", "pi*a*b**2/2",
-  {"a*b**2/2": ("d_circ", r"Jari-jari sudah dikuadratkan. Faktor apa yang melengkapi luas lingkaran?"),
-   "pi*2*sqrt(a)*b**Rational(3,2)/3": ("", "Kamu mengintegralkan jari-jari. Apa rumus luas satu cakram?")},
-  form="any", work=work({"R": "sqrt(a*x)", "A(x)": "pi*a*x", "V": "pi*a*b**2/2"}, integral=("pi*a*x", "x", 0, "b")),
-  steps=[S("Ukur jari-jari", l="R=", a="sqrt(a*x)", ask="Seberapa jauh kurva dari sumbu putar?", why="Ruas tegak menyentuh sumbu sehingga tidak ada lubang."),
-         S("Cari luas cakram", l="A(x)=", a="pi*a*x", skill="d_circ", ask="Berapa luas setelah ruas diputar?", why="Kuadrat akar mengembalikan isi akar."),
-         S("Integralkan luas", r"V=\pi\left[\frac{#a#x^2}{2}\right]_0^{#b#}=#pi*a*b**2/2#", "i_ftc2", l="V=", a="pi*a*b**2/2", ask="Berapa volume seluruh tumpukan?", why=r"Setiap cakram memiliki tebal $dx$.")], a="2..7", b="2..5")
-mc(r"Daerah $0\le x\le y^2$, $0\le y\le #b#$ diputar mengelilingi sumbu-$y$. Pilih susunan integral dengan cakram.",
+       trap=r"Lupa mengkuadratkan jari-jarinya. Luas lingkaran $\pi R^2$, jadi yang diintegralkan juga $\pi R^2$.")
+q(r"Daerah di bawah kurva $y=\sqrt{#a#x}$ dari $x=0$ sampai $x=#b#$ diputar mengelilingi sumbu-$x$. Berapa volumenya?", "pi*a*b**2/2",
+  {"a*b**2/2": ("d_circ", r"Hampir. Luas lingkaran $\pi R^2$. Ke mana $\pi$-nya?"),
+   "pi*2*sqrt(a)*b**Rational(3,2)/3": ("", "Yang kamu integralkan $R$. Rumus luas lingkaran memakai $R$ atau $R^2$?")},
+  form="any", fig=lambda e: revolve(lambda x: x ** .5, labels=[(.3, .85, f"y = √({e['a']}x)", "end"), (1.12, .1, str(e["b"]), "start")], axis="x"),
+  work=work({"R": "sqrt(a*x)", "V": "pi*a*b**2/2"}, integral=("pi*a*x", "x", 0, "b")),
+  steps=[S("Cari jari-jarinya", r"R=\sqrt{#a#x}", l="R=", a="sqrt(a*x)", ask="Seberapa jauh kurva dari sumbu-$x$?", why="Pusat cakramnya di sumbu-$x$ dan tepinya di kurva."),
+         S("Cari luas satu cakram", r"\pi R^2=\pi\left(\sqrt{#a#x}\right)^2=#a#\pi x", l=r"\pi R^2=", a="pi*a*x", skill="d_circ", ask="Berapa luas lingkaran dengan jari-jari itu?", why=r"Kuadrat dari $\sqrt{#a#x}$ adalah $#a#x$."),
+         S("Tulis integralnya", r"V=\int_0^{#b#}#a#\pi x\,dx", "i_slice", ask="Cakramnya ada dari $x$ berapa sampai $x$ berapa?", why=r"Volume adalah integral dari luas irisannya. Daerahnya dari $x=0$ sampai $x=#b#$."),
+         S("Cari antiturunannya", r"V=#a#\pi\left[\frac{x^2}{2}\right]_0^{#b#}", "p_anti", ask="Apa antiturunan $x$?", why=r"$#a#\pi$ konstanta, jadi bisa ditaruh di depan."),
+         S("Masukkan batas", r"V=#a#\pi\left(\frac{#b#^2}{2}-0\right)=#pi*a*b**2/2#", l="V=", a="pi*a*b**2/2", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why="Nilai di batas atas dikurangi nilai di batas bawah.")], a="2..7", b="2..5")
+mc(r"Daerah di antara sumbu-$y$ dan kurva $x=y^2$, dari $y=0$ sampai $y=#b#$, diputar mengelilingi sumbu-$y$. Integral mana yang memberi volumenya?",
    r"$\pi\int_0^{#b#}y^4\,dy$",
-   [(r"$\pi\int_0^{#b#}y^2\,dy$", "d_circ", r"$y^2$ adalah jari-jari. Berapa kuadratnya?"),
-    (r"$\pi\int_0^{#b*b#}x\,dx$", "", "Cakram tegak lurus sumbu tegak. Ke arah mana tebalnya diukur?")],
-   steps=[S("Iris mendatar", r"R(y)=y^2", ask="Dari mana ke mana irisan membentang?", why=r"Ruas dari $0$ ke $y^2$ dimulai tepat di sumbu putar."),
-          S("Tumpuk cakram", r"V=\pi\int_0^{#b#}(y^2)^2\,dy", ask="Apa luas dan tebal setiap cakram?", why=r"Posisi cakram ditentukan oleh $y$.")], b="2..6")
+   [(r"$\pi\int_0^{#b#}y^2\,dy$", "d_circ", r"$y^2$ baru jari-jarinya. Luas lingkaran memakai kuadrat jari-jari."),
+    (r"$\pi\int_0^{#b*b#}x\,dx$", "", "Sumbu putarnya sumbu-$y$, jadi cakramnya bertumpuk ke atas. Diintegralkan terhadap $x$ atau $y$?")],
+   steps=[S("Cari jari-jarinya", r"R=y^2", ask="Seberapa jauh kurva dari sumbu-$y$?", why="Sumbu putarnya sumbu-$y$, jadi jari-jarinya diukur mendatar dari sumbu itu ke kurva."),
+          S("Cari luas satu cakram", r"\pi R^2=\pi\left(y^2\right)^2=\pi y^4", "d_circ", ask="Berapa luas lingkaran dengan jari-jari itu?", why=r"$(y^2)^2=y^4$, karena pangkatnya dikalikan."),
+          S("Tulis integralnya", r"V=\pi\int_0^{#b#}y^4\,dy", "i_slice", ask="Cakramnya ada dari $y$ berapa sampai $y$ berapa?", why=r"Cakramnya bertumpuk dari $y=0$ sampai $y=#b#$, jadi integralnya terhadap $y$.")], b="2..6")
 
 
 node("i_washer", "Benda putar dengan metode cincin", "Washer method", "i_disk i_area", 7.2, topic="volume")
-lesson(r"Ruas yang tegak lurus sumbu putar tetapi tidak menyentuhnya menyisakan lubang. Kurangkan luas cakram dalam dari luas cakram luar.",
-       r"V=\pi\int_a^b (R^2-r^2)\,dx\quad(R\ge r,\ \text{sumbu putar mendatar})",
+lesson(r"Kalau ada celah antara daerah dan sumbu putar, benda putarnya berlubang. Setiap irisannya berbentuk cincin: lingkaran berjari-jari $R$ dikurangi lubang berjari-jari $r$. Geser $t$ untuk melihat $R$ berubah sementara $r$ tetap.",
+       r"V=\pi\int_a^b (R^2-r^2)\,dx",
        viz=dict(x=(-1.5, 4), y=(-.5, 5), fns=["x+1", "1"], sliders=[("t", 0, 3, .1, 1.5)],
                 fill_=dict(fn=0, g=1, lo=0, hi=3), vlines=["t"], pts=[("t", "t+1"), ("t", 1)]),
-       trap=r"Di $x=t$, kedua ujung ruas berjarak $1$ dan $t+1$ dari sumbu-$x$. Selisih kuadrat jari-jari berbeda dari kuadrat selisihnya. Ukur keduanya dari sumbu putar.")
-q(r"Daerah $#a#\le y\le x+#a#$ untuk $0\le x\le #b#$ diputar mengelilingi sumbu-$x$. Berapa volumenya?", "pi*(b**3/3+a*b**2)",
-  {"pi*b**3/3": ("", "Ini memakai kuadrat selisih jari-jari. Kurangkan luas kedua cakram."),
-   "pi*(b**3/3+a*b**2+a**2*b)": ("", "Cakram luar sudah dihitung. Berapa volume lubang di tengah?")},
-  form="any", work=work({"R": "x+a", "r": "a", "A(x)": "pi*(x**2+2*a*x)", "V": "pi*(b**3/3+a*b**2)"}, integral=("pi*(x**2+2*a*x)", "x", 0, "b")),
-  steps=[S("Ukur kedua jarak", r"R=x+#a#,\quad r=#a#", ask="Ujung mana yang lebih jauh dari sumbu?", why="Kedua grafik berada di atas sumbu putar."),
-         S("Kurangkan luas", r"A(x)=\pi[(x+#a#)^2-#a*a#]=\pi(x^2+#2*a#x)", "b_sq", l="A(x)=", a="pi*(x**2+2*a*x)", ask="Apa yang tersisa setelah kuadrat dijabarkan?", why="Konstanta hilang, tetapi suku silang tetap ada."),
-         S("Integralkan cincin", r"V=\pi\left[\frac{x^3}{3}+#a#x^2\right]_0^{#b#}=#pi*(b**3/3+a*b**2)#", "i_ftc2", l="V=", a="pi*(b**3/3+a*b**2)", ask="Berapa integral luas sepanjang sumbu?", why="Batas bawah nol membuat kedua suku antiturunan nol.")], a="2..5", b="2..5")
-mc(r"Daerah $0\le y\le x$, $0\le x\le #b#$ diputar terhadap garis $y=#a#$. Pilih integral volumenya.",
+       trap=r"Menghitung $(R-r)^2$. Kuadratkan $R$ dan $r$ dulu, baru kurangkan. Untuk $R=3$ dan $r=1$, $R^2-r^2=8$, sedangkan $(R-r)^2=4$.")
+q(r"Daerah di antara garis $y=#a#$ dan $y=x+#a#$, dari $x=0$ sampai $x=#b#$, diputar mengelilingi sumbu-$x$. Berapa volumenya?", "pi*(b**3/3+a*b**2)",
+  {"pi*b**3/3": ("", r"Kamu memakai $(R-r)^2$. Kuadratkan $R$ dan $r$ dulu, baru kurangkan."),
+   "pi*(b**3/3+a*b**2+a**2*b)": ("", r"Itu volume tanpa lubang. Lubangnya berbentuk tabung dengan jari-jari $#a#$.")},
+  form="any", fig=lambda e: revolve(lambda x: .35 + .65 * x, lambda x: .35, [(.3, .85, f"y = x + {e['a']}", "end"), (1.07, .27, f"y = {e['a']}", "start")], axis="x"),
+  work=work({"R": "x+a", "r": "a", "A(x)": "pi*(x**2+2*a*x)", "V": "pi*(b**3/3+a*b**2)"}, integral=("pi*(x**2+2*a*x)", "x", 0, "b")),
+  steps=[S("Cari kedua jari-jarinya", r"R=x+#a#,\qquad r=#a#", ask=r"Berapa jarak tiap garis ke sumbu-$x$?", why=r"$R$ adalah jarak dari sumbu-$x$ ke garis yang jauh, dan $r$ jarak ke garis yang dekat."),
+         S("Cari luas satu cincin", r"A(x)=\pi\left[(x+#a#)^2-#a#^2\right]", l="A(x)=", a="pi*(x**2+2*a*x)", skill="d_circ", ask="Berapa luas lingkaran besar dikurangi luas lubangnya?", why=r"Luas lingkaran besar $\pi R^2$ dikurangi luas lubang $\pi r^2$."),
+         S("Jabarkan kuadratnya", r"A(x)=\pi(x^2+#2*a#x)", l="A(x)=", a="pi*(x**2+2*a*x)", skill="b_sq", ask=r"Jabarkan $(x+#a#)^2$. Apa yang tersisa setelah dikurangi $#a#^2$?", why=r"$(x+#a#)^2=x^2+#2*a#x+#a*a#$, lalu $#a*a#$ habis dikurangi $#a#^2$."),
+         S("Tulis integralnya", r"V=\pi\int_0^{#b#}(x^2+#2*a#x)\,dx", "i_slice", ask="Cincinnya ada dari $x$ berapa sampai $x$ berapa?", why=r"Volume adalah integral dari luas irisannya. Daerahnya dari $x=0$ sampai $x=#b#$."),
+         S("Cari antiturunannya", r"V=\pi\left[\frac{x^3}{3}+#a#x^2\right]_0^{#b#}", "p_anti", ask=r"Apa antiturunan $x^2+#2*a#x$?", why=r"Antiturunan $#2*a#x$ adalah $\frac{#2*a#x^2}{2}=#a#x^2$."),
+         S("Masukkan batas", r"V=\pi\left(\frac{#b#^3}{3}+#a#\cdot #b#^2\right)=#pi*(b**3/3+a*b**2)#", l="V=", a="pi*(b**3/3+a*b**2)", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why="Di $x=0$ kedua sukunya nol.")], a="2..5", b="2..5")
+mc(r"Daerah di bawah garis $y=x$, dari $x=0$ sampai $x=#b#$, diputar mengelilingi garis $y=#a#$. Integral mana yang memberi volumenya?",
    r"$\pi\int_0^{#b#}[#a*a#-(#a#-x)^2]\,dx$",
-   [(r"$\pi\int_0^{#b#}[(#a#-x)^2-#a*a#]\,dx$", "", r"Sumbu ada di atas daerah. Ujung mana yang paling jauh dari $y=#a#$?"),
-    (r"$\pi\int_0^{#b#}x^2\,dx$", "i_disk", "Ruas tegak tidak mencapai sumbu putar. Apa yang mengisi bagian tengah?")],
-   steps=[S("Ukur dari atas", r"R=#a#-0,\quad r=#a#-x", ask="Berapa jarak kedua ujung ke garis putar?", why="Batas bawah daerah justru menghasilkan jari-jari luar."),
-          S("Bentuk cincin", r"V=\pi\int_0^{#b#}[#a*a#-(#a#-x)^2]\,dx", ask="Bagaimana mengurangkan lubangnya?", why="Kedua jarak dikuadratkan secara terpisah.")], a="4..7", b="2..3")
+   [(r"$\pi\int_0^{#b#}[(#a#-x)^2-#a*a#]\,dx$", "", r"Jari-jari luar dan dalamnya tertukar. Mana yang lebih jauh dari garis $y=#a#$: sumbu-$x$ atau garis $y=x$?"),
+    (r"$\pi\int_0^{#b#}x^2\,dx$", "i_disk", r"Itu kalau diputar mengelilingi sumbu-$x$. Di soal, sumbu putarnya $y=#a#$.")],
+   fig=lambda e: revolve(lambda x: 1, lambda x: 1 - .6 * x, [(.36, .6, "y = x", "end"), (1.07, 1.05, "x", "start")], below=True, axis=f"y = {e['a']}"),
+   steps=[S("Cari jari-jari luarnya", r"R=#a#", ask=r"Berapa jarak dari garis $y=#a#$ ke sumbu-$x$?", why=r"Sisi daerah yang paling jauh dari sumbu putar adalah sumbu-$x$, yaitu $y=0$."),
+          S("Cari jari-jari lubangnya", r"r=#a#-x", ask=r"Berapa jarak dari garis $y=#a#$ ke garis $y=x$?", why=r"Garis $y=x$ berada di bawah $y=#a#$, jadi jaraknya $#a#-x$."),
+          S("Tulis integralnya", r"V=\pi\int_0^{#b#}[#a*a#-(#a#-x)^2]\,dx", ask="Berapa luas satu cincin?", why=r"Luas satu cincin adalah $\pi(R^2-r^2)$. Daerahnya dari $x=0$ sampai $x=#b#$.")], a="4..7", b="2..3")
 
 
 node("i_shell", "Benda putar dengan kulit tabung", "Cylindrical shells", "i_area i_slice d_vol_cyl", 7.2, topic="volume")
-lesson(r"Pilih pita sejajar sumbu putar di satu sisi sumbu. Saat diputar, pita membentuk kulit tabung tipis. Jika dibentangkan, panjangnya sama dengan keliling lingkaran.",
-       r"V=2\pi\int_a^b r(x)h(x)\,dx\quad(\text{sumbu putar tegak})",
+lesson(r"Ambil pita tipis yang sejajar dengan sumbu putar. Kalau diputar, pita itu menjadi kulit tabung, dan kalau dibuka menjadi lembaran sepanjang $2\pi r$, setinggi $h$, setebal $dx$. Di gambar, sumbu putarnya garis $x=-1$; geser $t$ untuk melihat $r$ dan $h$ berubah.",
+       r"V=2\pi\int_a^b r\cdot h\,dx",
        viz=dict(x=(-1.5, 4), y=(-.5, 5), fns=["3-x"], sliders=[("t", 0, 3, .1, 1.5)],
                 fill_=dict(fn=0, lo=0, hi=3), vlines=[-1, "t"], pts=[("t", "3-t"), ("t", 0)]),
-       trap=r"Pada gambar, pita di $x=t$ berputar terhadap garis $x=-1$. Jari-jari adalah jarak pita ke sumbu, sedangkan tinggi adalah panjang pita. Keduanya bisa berubah.")
-q(r"Putar daerah $0\le y\le #a#-x$, $0\le x\le #a#$ terhadap $x=-#b#$. Gunakan kulit tabung untuk mencari volumenya.", "pi*(a**3/3+b*a**2)",
-  {"pi*a**3/3": ("", r"Jari-jari $x$ cocok untuk sumbu-$y$. Berapa jarak ke $x=-#b#$?"),
-   "pi*(a**3/6+b*a**2/2)": ("d_circ", r"Periksa keliling. Berapa keliling lingkaran berjari-jari $r$?")},
-  form="any", work=work({"r": "x+b", "h": "a-x", "r h": "(x+b)*(a-x)", "V": "pi*(a**3/3+b*a**2)"}, integral=("2*pi*(x+b)*(a-x)", "x", 0, "a")),
-  steps=[S("Ukur jari-jari", l="r=", a="x+b", ask="Berapa jarak pita tegak ke sumbu?", why=r"Jaraknya $x-(-#b#)$."),
-         S("Ukur tinggi", l="h=", a="a-x", skill="i_area", ask="Di mana kedua ujung pita?", why="Pita membentang dari sumbu mendatar sampai garis miring."),
-         S("Bentuk integral", r"V=2\pi\int_0^{#a#}(#expand((x+b)*(a-x))#)\,dx", ask="Bagaimana menulis keliling kali tinggi kali tebal?", why=r"Jabarkan $(x+#b#)(#a#-x)$ agar bisa diintegralkan per suku."),
-         S("Evaluasi", r"V=2\pi\left[#-x**3/3+(a-b)*x**2/2+a*b*x#\right]_0^{#a#}=#pi*(a**3/3+b*a**2)#", "i_ftc2", l="V=", a="pi*(a**3/3+b*a**2)", ask="Berapa selisih nilai antiturunannya?", why=r"Faktor $2\pi$ mengalikan seluruh selisih.")], a="2..6", b="2..5", where="a!=b")
-mc(r"Daerah $0\le x\le #a#-y^2$, $0\le y\le #b#$ diputar terhadap sumbu-$x$. Pilih integral dengan kulit tabung.",
+       trap=r"Selalu memakai $r=x$. Itu hanya benar kalau sumbu putarnya sumbu-$y$. Untuk sumbu putar $x=-1$, jaraknya $r=x+1$.")
+q(r"Daerah di bawah garis $y=#a#-x$, dari $x=0$ sampai $x=#a#$, diputar mengelilingi garis $x=-#b#$. Tentukan volumenya dengan metode kulit tabung.", "pi*(a**3/3+b*a**2)",
+  {"pi*a**3/3": ("", r"Kamu memakai $r=x$, yaitu jarak ke sumbu-$y$. Berapa jarak ke garis $x=-#b#$?"),
+   "pi*(a**3/6+b*a**2/2)": ("d_circ", r"Hasilmu setengah dari yang benar. Keliling lingkaran itu $\pi r$ atau $2\pi r$?")},
+  form="any", fig=lambda e: shell(f"x = −{e['b']}", f"y = {e['a']} − x", str(e["a"])),
+  work=work({"r": "x+b", "h": "a-x", "V": "pi*(a**3/3+b*a**2)"}, integral=("2*pi*(x+b)*(a-x)", "x", 0, "a")),
+  steps=[S("Cari jari-jarinya", l="r=", a="x+b", ask=r"Berapa jarak dari pita di posisi $x$ ke garis $x=-#b#$?", why=r"Jaraknya $x-(-#b#)=x+#b#$."),
+         S("Cari tinggi pitanya", r"h=#a#-x", l="h=", a="a-x", skill="i_area", ask=r"Pita itu tegak dari sumbu-$x$ sampai garis. Berapa tingginya?", why=r"Ujung bawahnya di sumbu-$x$ dan ujung atasnya di garis $y=#a#-x$."),
+         S("Tulis integralnya", r"V=2\pi\int_0^{#a#}(x+#b#)(#a#-x)\,dx", ask=r"Masukkan $r$ dan $h$ ke rumus kulit tabung. Dari $x$ berapa sampai $x$ berapa?", why=r"Volume satu kulit adalah $2\pi r\cdot h\cdot dx$. Daerahnya dari $x=0$ sampai $x=#a#$."),
+         S("Kalikan kedua kurung", r"V=2\pi\int_0^{#a#}\left(#expand((x+b)*(a-x))#\right)dx", "b_foil", ask=r"Berapa $(x+#b#)(#a#-x)$ setelah dikalikan?", why="Setelah dikalikan, tiap suku bisa diintegralkan sendiri-sendiri."),
+         S("Cari antiturunannya", r"V=2\pi\left[#-x**3/3+(a-b)*x**2/2+a*b*x#\right]_0^{#a#}", "p_anti", ask="Apa antiturunan tiap sukunya?", why="Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru."),
+         S("Masukkan batas", r"V=2\pi\left(-\frac{#a**3#}{3}#+(a-b)*a**2/2#+#a*a*b#\right)=#pi*(a**3/3+b*a**2)#", l="V=", a="pi*(a**3/3+b*a**2)", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#a#$ dan $0$ dimasukkan?", why="Di $x=0$ semua sukunya nol.")], a="2..6", b="2..5", where="a!=b")
+mc(r"Daerah di antara sumbu-$y$ dan kurva $x=#a#-y^2$, dari $y=0$ sampai $y=#b#$, diputar mengelilingi sumbu-$x$. Integral mana yang memberi volumenya dengan metode kulit tabung?",
    r"$2\pi\int_0^{#b#}y(#a#-y^2)\,dy$",
-   [(r"$2\pi\int_0^{#b#}y^2(#a#-y^2)\,dy$", "d_circ", "Untuk kulit tabung gunakan keliling. Apakah jari-jari dikuadratkan?"),
-    (r"$\pi\int_0^{#b#}(#a#-y^2)^2\,dy$", "i_disk", r"Ini memakai cakram mendatar dengan sumbu putar tegak. Periksa sumbu pada soal.")],
-   steps=[S("Iris sejajar sumbu", r"r=y,\quad h=#a#-y^2", ask="Berapa jarak dan panjang pita mendatar?", why=r"Jarak vertikal menjadi jari-jari, panjang mendatar menjadi tinggi tabung."),
-          S("Susun integral", r"V=2\pi\int_0^{#b#}y(#a#-y^2)\,dy", ask="Ke arah mana tebal pita diukur?", why=r"Pita mendatar memiliki tebal $dy$.")], b=[2, 3], a="5..12", where="a>b*b")
-match(r"Daerah $1\le x\le 3$, $0\le y\le x$ diputar. Pasangkan sumbu dan arah pita dengan metode serta diferensialnya.",
+   [(r"$2\pi\int_0^{#b#}y^2(#a#-y^2)\,dy$", "d_circ", r"Rumus kulit tabung memakai keliling, $2\pi r$. Jari-jarinya tidak dikuadratkan."),
+    (r"$\pi\int_0^{#b#}(#a#-y^2)^2\,dy$", "i_disk", r"Itu metode cakram untuk putaran mengelilingi sumbu-$y$. Di soal, sumbu putarnya sumbu-$x$.")],
+   steps=[S("Cari jari-jarinya", r"r=y", ask=r"Berapa jarak dari pita di ketinggian $y$ ke sumbu-$x$?", why=r"Pitanya harus sejajar dengan sumbu-$x$, jadi mendatar. Jaraknya ke sumbu-$x$ adalah $y$."),
+          S("Cari panjang pitanya", r"h=#a#-y^2", ask=r"Pita itu mendatar dari sumbu-$y$ sampai kurva. Berapa panjangnya?", why=r"Ujung kirinya di $x=0$ dan ujung kanannya di $x=#a#-y^2$."),
+          S("Tulis integralnya", r"V=2\pi\int_0^{#b#}y(#a#-y^2)\,dy", ask=r"Masukkan $r$ dan $h$ ke rumus. Dari $y$ berapa sampai $y$ berapa?", why=r"Tebal pita mendatar adalah $dy$, jadi integralnya terhadap $y$, dari $0$ sampai $#b#$.")], b=[2, 3], a="5..12", where="a>b*b")
+match(r"Daerah di bawah garis $y=x$, dari $x=1$ sampai $x=3$, diputar. Pasangkan sumbu putar dan arah pitanya dengan metode yang cocok.",
       [(r"Sumbu-$x$, pita tegak", r"Cakram, $dx$"),
        (r"Sumbu-$y$, pita mendatar", r"Cincin, $dy$"),
        (r"Sumbu-$y$, pita tegak", r"Kulit tabung, $dx$")],
-      msg=r"Pita sejajar sumbu membentuk kulit tabung. Untuk pita tegak lurus, lihat apakah ada celah antara pita dan sumbu.")
+      msg=r"Pita yang sejajar dengan sumbu putar menjadi kulit tabung. Pita yang tegak lurus menjadi cakram kalau menempel di sumbu, dan menjadi cincin kalau ada celah.")
 
 
 # 5.4

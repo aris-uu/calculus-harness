@@ -37,6 +37,9 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 /* figures made by content/figs.py */
 .fig { display: block; width: 100%; max-width: 300px; height: auto; }
 .fig.nl { max-width: 420px; }
+/* drawings of solids stay whole above the open keyboard */
+.prompt.pinned .fig.solid { max-height: 130px; }
+.prompt.pinned:has(.fig.solid) { max-height: 60%; }
 .fig text { font: 12px var(--md-ref-typeface-plain); fill: var(--md-sys-color-on-surface-variant); }
 .fig path, .fig line { fill: none; stroke: currentColor; }
 .fig .g { stroke: var(--md-sys-color-outline-variant); stroke-width: .7; }

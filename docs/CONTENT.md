@@ -30,6 +30,8 @@ q(r"Turunkan $y = \sin(#a#x^#n#)$.", "a*n*x**(n-1)*cos(a*x**n)",
 
 ### Steps
 
+How steps and texts should read, with examples: [STYLE.md](STYLE.md).
+
 - One idea per step. Every step names the skill it uses: that is what sends a student to the right repair. A step whose skill is the question's own can leave `skill` out.
 - `do`: 1 to 4 words, no full stop. `ask`: a question whose answer is this step, without giving it away (hint level 2). `why`: the reason, one or two sentences. Never restate the step.
 - Give `a=` wherever the result is an expression, so that the step can be asked and checked; `l=` is its left side. Steps with the same `l` must have equal values (the build checks this) and the last `a` must be the answer. When two states are not equal (before and after differentiating), use different left sides: that is the point.

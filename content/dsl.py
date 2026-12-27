@@ -322,7 +322,7 @@ def _add(kind, build, params, let, where, first=None):
             continue
         seen.add(key)
         out.append(v)
-        if len(out) >= (FIG_VARIANTS if any('<svg' in str(x) for x in (v.get('f', ''), v.get('o', ''))) else STEP_VARIANTS if 'st' in v else VARIANTS):
+        if len(out) >= (FIG_VARIANTS if any('<svg' in str(x) and 'fig solid' not in str(x) for x in (v.get('f', ''), v.get('o', ''))) else STEP_VARIANTS if 'st' in v else VARIANTS):
             break
     if not out:
         raise Content(f"{qid}: no valid variants")
