@@ -326,7 +326,9 @@ function checkAt(v: InputVariant, lines: Line[], i: number): LineVerdict {
   const step = v.st?.some(s => s.a && clean(s.l ?? "") === l && matches(s.a) === "same");
   const vals = w?.vals ?? [];
   const chosen = vals.find(([t]) => clean(t) === l);
-  if (step) return ok;
+  // Without a label of its own, the question is answered under the label of its last step ("A = 125/6").
+  const end = clean(v.st?.findLast(s => s.a)?.l ?? "");
+  if (step) return final && !v.l?.length && l === end ? done : ok;
   if (chosen) {
     const result = matches(chosen[1]);
     if (result === "same") return final && !v.l?.length ? done : ok;

@@ -78,3 +78,27 @@ test("limits, curves, substitution, parts, bounds and constants", () => {
   assert.deepEqual(line(parts,"(x-1)e^x"),{kind:"nudge",code:"constant"});
   assert.equal(line(parts,"xe^x-e^x+K").kind,"done");
 });
+
+test("the final answer ends the question under the label of the last step", () => {
+  const dir = new URL("../public/q/", import.meta.url), errors = new Set<string>();
+  let count = 0;
+  for (const file of readdirSync(dir)) for (const q of full(JSON.parse(readFileSync(new URL(file, dir), "utf8")))) for (const v of q.v) {
+    if (!isInput(v) || !v.w || v.a.length !== 1 || v.l?.length) continue;
+    const last = v.st?.findLast(s => s.a);
+    if (!last?.l || last.a !== v.a[0]) continue;
+    count++;
+    const x = v.form === "decimal" ? String(evaluate(parse(v.a[0]),{})).replace(".",",") : v.a[0];
+    if (checkLine(v,[{l:last.l,x}],0).kind !== "done") errors.add(q.id);
+  }
+  assert.ok(count > 1000);
+  assert.deepEqual([...errors],[]);
+});
+
+test("a finished area ends the question, its strip does not", () => {
+  const q = full(JSON.parse(readFileSync(new URL("../public/q/i_area_y.json", import.meta.url), "utf8"))).find(q => q.id === "i_area_y.3")!;
+  const v = q.v.find(v => v.p.includes("x=5y")) as InputVariant;
+  const work = [{l:"w(y)",x:"5y-y^2"},{l:"A",x:"\\frac{125}{6}"}];
+  assert.equal(checkLine(v,work,0).kind,"ok");
+  assert.equal(checkLine(v,work,1).kind,"done");
+  assert.equal(checkLine(v,[{l:"w(y)",x:"\\frac{125}{6}"}],0).kind === "done",false);
+});
