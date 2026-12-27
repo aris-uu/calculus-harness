@@ -45,7 +45,9 @@ function blockers(g: Graph, l: Learner, ids: string[]) {
 export async function today(g: Graph): Promise<Day> {
   const date = localDay(Date.now()), saved = log.day();
   const probe = log.probe();
-  const from = JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, probe?.done ? [probe.started, probe.events.length] : false]);
+  // answers from earlier days can still arrive, on a new device: then reviews are due that the plan does not know
+  const morning = new Date().setHours(0, 0, 0, 0), earlier = log.history().filter(a => a.t < morning).length;
+  const from = JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, earlier, probe?.done ? [probe.started, probe.events.length] : false]);
   if (saved?.date === date && (saved.from === from || saved.tasks.some(t => t.done))) return saved;
   const day = { ...compose(g, await learner(g), date), from };
   log.setDay(day);
@@ -68,16 +70,18 @@ function compose(g: Graph, l: Learner, date: string): Day {
       ...(topic ? l.gaps(topic).filter(k => usable(g, k) && doubted(l, k)) : [])]).filter(k => k !== lesson);
     const repair = gaps[0], due = l.due().filter(k => usable(g, k) && k !== repair);
     const recentIds = recent(g, l);
-    const mix = unique([lesson, ...recentIds, ...(repair ? [repair] : [])]).slice(0, 4);
+    // what is due comes as a review already
+    const mix = unique([lesson, ...recentIds.filter(k => !due.includes(k)), ...(repair ? [repair] : [])]).slice(0, 4);
     const limit = minutes >= 10 ? 4 : minutes >= 5 ? 3 : 2;
     if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), { t: "blocked", skill: repair, by: lesson }));
-    if (due.length && tasks.length < limit - 1) {
-      const budget = Math.max(1, Math.min(Math.ceil(minutes * 0.25), due.length * 2));
-      tasks.push(task("review", due.slice(0, budget * 3), budget, { t: "due" }));
-    }
     const next = task("lesson", [lesson], 0, wanted.includes(lesson) ? { t: "goal" } : { t: "next", topic });
     next.topic = topic;
     tasks.push(next);
+    // behind what is new, but its problems come in between: see between()
+    if (due.length && tasks.length < limit) {
+      const budget = Math.max(1, Math.min(Math.ceil(minutes * 0.25), due.length * 2));
+      tasks.push(task("review", due.slice(0, budget * 3), budget, { t: "due" }));
+    }
     if (tasks.length < limit && (tasks.length === 1 || minutes >= 10 || recentIds.length)) {
       tasks.push(task("mix", mix, Math.max(1, Math.round(minutes * 0.16)), { t: "mix" }));
     }
@@ -125,18 +129,15 @@ const source = (g: Graph, id: string) => g.byId.get(id) ?? g.exam.get(id) ?? g.c
 
 // Greedy set cover. An exam or compound problem is only useful as a review
 // when the other skills it asks for are already accessible.
-function reviews(g: Graph, l: Learner, ids: string[], max: number) {
+function reviews(g: Graph, l: Learner, ids: string[], max: number, not?: string) {
   const due = new Set(ids);
   const candidates = [...g.nodes.filter(n => ids.includes(n.id)), ...g.combos, ...g.exams].filter(x =>
-    x.qs.some(q => q.n) && uses(x).every(k => due.has(k) || ready(l, k)));
-  const cover = candidates.map(x => {
-    const keys = new Set(uses(x));
-    for (const k of uses(x)) for (const req of g.byId.get(k)?.req ?? []) keys.add(req);
-    return { x, keys };
-  });
+    x.qs.some(q => q.n) && !uses(x).includes(not!) && uses(x).every(k => due.has(k) || ready(l, k)));
+  // only what a problem is about: skills it merely rests on get partial credit, which does not settle a review
+  const cover = candidates.map(x => ({ x, keys: uses(x) }));
   const picks: string[] = [];
   while (due.size && picks.length < max) {
-    const best = cover.map(({ x, keys }) => ({ x, keys, n: [...keys].filter(k => due.has(k)).length }))
+    const best = cover.map(({ x, keys }) => ({ x, keys, n: keys.filter(k => due.has(k)).length }))
       .sort((a, b) => b.n - a.n || ids.indexOf(uses(a.x)[0]) - ids.indexOf(uses(b.x)[0]))[0];
     if (!best?.n) break;
     picks.push(best.x.id);
@@ -167,7 +168,8 @@ async function tasksFor(g: Graph, goal: Goal, l: Learner, minutes: number): Prom
     case "review": {
       const due = l.due().filter(k => usable(g, k));
       const fallback = recent(g, l);
-      return due.length ? [task("review", due, minutes, { t: "due" })]
+      // the session takes what is due from the model; a saved session holds at most 64 skills
+      return due.length ? [task("review", due.slice(0, 60), Math.ceil(reviews(g, l, due, due.length).length * 1.6), { t: "due" })]
         : fallback.length ? [task("mix", fallback.slice(0, 6), minutes, { t: "mix" })]
         : (await today(g)).tasks.filter(t => t.kind === "lesson" || t.kind === "repair");
     }
@@ -264,6 +266,31 @@ function tally(g: Graph, r: Run, t: Task, now: Activity, x?: Attempt) {
   else r.need = r.guided + 1;
   r.misses = 0;
 }
+/** Everything that is due, without a time limit. What is still due after its problem (skipped, or solved with too much help) is asked once more at the end, by itself; after that it waits for another day. A miss takes a skill out: it has to be learnt again, by the plan. */
+function backlog(g: Graph, l: Learner, s: Session) {
+  const asked = new Map<string, number>();
+  for (const { a } of s.done) if (a.t === "problem" && a.mode === "review") for (const k of a.skills) asked.set(k, (asked.get(k) ?? 0) + 1);
+  const due = l.due().filter(k => usable(g, k)), first = due.filter(k => !asked.has(k));
+  return reviews(g, l, first, 1)[0] ?? due.find(k => asked.get(k) === 1);
+}
+/** The next problem of a review task, wherever in the session it comes; null when nothing is due any more or its time is up. not: a skill still being taught. */
+function dueNow(g: Graph, l: Learner, s: Session, t: Task, not?: string) {
+  if (s.goal.t === "review") return backlog(g, l, s);
+  const asked = s.done.filter(({ a }) => a.t === "problem" && a.mode === "review"), ids = new Set(asked.map(x => x.attempt));
+  const seen = new Set(asked.flatMap(({ a }) => a.t === "problem" ? a.skills : []));
+  if (l.attempts().reduce((ms, a) => ids.has(a.id) ? ms + a.ms : ms, 0) >= t.minutes * minute) return undefined;
+  return reviews(g, l, t.skills.filter(k => l.state(k) === "refresh" && !seen.has(k)), 1, not)[0];
+}
+/** Reviews of the day come between new work: one before each new skill, then one after every problem solved alone. Never during the explanation and the fill-ins, and never after a miss. */
+async function between(g: Graph, l: Learner, s: Session, now: Activity): Promise<Activity | null> {
+  const [t, ...rest] = s.queue!, r = s.run!, last = s.done.at(-1)?.a, due = rest.find(y => y.kind === "review");
+  if (!due || (t.kind !== "lesson" && !isRepair(t))) return null;
+  const opening = s.done.length === (s.taskStart ?? 0);
+  const won = now.t === "problem" && last?.t === "problem" && (last.mode === "practice" || last.mode === "test") && r.wins.length > 0 && !r.misses;
+  if (!opening && !won) return null;
+  const next = dueNow(g, l, s, due, t.skills[0]);
+  return next ? problem(g, l, s, source(g, next)!, "review", due.why) : null;
+}
 /** The next activity of the running task; null when it is done. */
 async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> {
   const t = s.queue![0], r = s.run!, [k] = t.skills, x = g.byId.get(k), { why } = t;
@@ -271,7 +298,7 @@ async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> 
   const late = s.ms - (s.taskMs ?? 0) >= t.minutes * minute, cram = s.goal.t === "cram";
   switch (t.kind) {
     case "review": {
-      const next = late ? undefined : reviews(g, l, t.skills.filter(k => l.state(k) === "refresh" && !seen.has(k)), 1)[0];
+      const next = dueNow(g, l, s, t);
       return next ? problem(g, l, s, source(g, next)!, "review", why) : null;
     }
     case "mix": {
@@ -314,10 +341,10 @@ async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> 
     }
   }
 }
-/** Ticks the task off, and any other lesson of the day whose skill was shown on the way. */
+/** Ticks the task off, and any other lesson or review of the day that was done on the way. */
 function finish(l: Learner, t: Task) {
   if (isRepair(t)) log.defer(t.skills[0], true);
-  const d = log.day(), ends = (y: Task) => !y.done && (y.id === t.id || (y.kind === "lesson" || isRepair(y)) && y.skills[0] === t.skills[0] && demonstrated(l.state(y.skills[0])));
+  const d = log.day(), ends = (y: Task) => !y.done && (y.id === t.id || (y.kind === "lesson" || isRepair(y)) && y.skills[0] === t.skills[0] && demonstrated(l.state(y.skills[0])) || y.kind === "review" && y.skills.every(k => l.state(k) !== "refresh"));
   if (d?.tasks.some(ends)) log.setDay({ ...d, tasks: d.tasks.map(y => ends(y) ? { ...y, done: true } : y) });
 }
 /** Goes on to the next activity, over as many finished tasks as it takes. */
@@ -325,8 +352,10 @@ async function onward(g: Graph, l: Learner, s: Session): Promise<Session> {
   s.draft = undefined;
   while (s.queue?.length) {
     s.run ??= begin(l, s.queue[0], s.goal.t === "test" || (s.goal.t !== "skill" && s.queue[0].kind === "lesson" && l.status(s.queue[0].skills[0]) === "placed"));
+    // reviews that all came in between are done, also when the session stops here
+    for (const t of s.queue.slice(1)) if (t.kind === "review" && !dueNow(g, l, s, t)) { finish(l, t); s.queue = s.queue.filter(y => y !== t); }
     const now = await step(g, l, s);
-    if (now) return { ...s, now };
+    if (now) return { ...s, now: await between(g, l, s, now) ?? now };
     finish(l, s.queue[0]);
     s = { ...s, queue: s.queue.slice(1), run: undefined, taskStart: s.done.length, taskMs: s.ms };
   }
@@ -360,7 +389,8 @@ export async function startSession(g: Graph, goal: Goal): Promise<Session> {
   if (goal.t === "mock") return base; // the player lays out the paper
   const queue = await tasksFor(g, goal, l, wish);
   const s = await onward(g, l, { ...base, queue, minutes: Math.max(1, Math.round(sum(queue))), taskStart: 0, taskMs: 0 });
-  if (!s.now) throw new Error("nothing to practise");
+  // a task of the day may have been done on the way, by other practice: then it is ticked off
+  if (!s.now && !(queue.length && (goal.t === "task" || goal.t === "today"))) throw new Error("nothing to practise");
   return s;
 }
 /** After the current activity, with its attempt if it had one. */
@@ -370,7 +400,8 @@ export async function advance(g: Graph, from: Session, x?: Attempt): Promise<Ses
   s.done.push({ a: now, ...(x ? { attempt: x.id } : {}) });
   s.ms += x?.ms ?? s.draft?.ms ?? 0;
   const o = s.open.at(-1);
-  if (!o) { if (s.run && s.queue?.length) tally(g, s.run, s.queue[0], now, x); return onward(g, l, s); }
+  const inserted = now.t === "problem" && now.mode === "review" && s.queue?.[0]?.kind !== "review"; // no part of the lesson it came in
+  if (!o) { if (s.run && s.queue?.length && !inserted) tally(g, s.run, s.queue[0], now, x); return onward(g, l, s); }
   // a detour: two short problems, one more for each miss, never more than four
   if (now.t === "problem") {
     o.n = (o.n ?? 0) + 1;

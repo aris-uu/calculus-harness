@@ -22,6 +22,8 @@ interface Evidence {
   memory?: Memory;
   last?: number;
   due?: number;
+  /** The latest day indirect practice can put the next review off to. */
+  limit?: number;
 }
 
 function prior() {
@@ -44,8 +46,19 @@ function initial(g: Graph, { key, s }: ReturnType<typeof prior>, log: readonly A
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
 
+/** Due from the start of a day, never the day it was practised: the plan is made once a day, so an hour in the afternoon would come a day late. */
+function dueDay(t: number, days: number) {
+  const d = new Date(t + days * DAY), next = new Date(t);
+  d.setHours(0, 0, 0, 0);
+  next.setHours(24, 0, 0, 0);
+  return Math.max(+d, +next);
+}
+
 // Partial transfers are a planner policy outside FSRS. Interpolate the change
-// to each trace, never issue an independent win for a prerequisite.
+// to each trace, never issue an independent win for a prerequisite. The time
+// since the last review shrinks by the same share, and the wait for a question
+// about the skill itself can at most double.
+const FIRST = 7; // days until the first check of a new skill, at most: a lesson done well in ten minutes says little about next month
 function update(e: Evidence, t: number, grade: Rating, weight = 1) {
   const prev = e.memory, next = review(prev ?? null, (t - (e.last ?? t)) / DAY, grade);
   if (weight < 1) {
@@ -54,8 +67,11 @@ function update(e: Evidence, t: number, grade: Rating, weight = 1) {
     next.difficulty = weight * next.difficulty + (1 - weight) * (prev?.difficulty ?? 5);
   }
   e.memory = next;
-  e.last = t;
-  e.due = t + interval(next) * DAY;
+  e.last = weight < 1 && e.last !== undefined ? e.last + weight * (t - e.last) : t;
+  e.due = dueDay(e.last, interval(next));
+  if (weight === 1) e.limit = grade === 1 ? undefined : dueDay(t, 2 * interval(next));
+  else if (e.limit !== undefined) e.due = Math.min(e.due, e.limit);
+  if (e.passed !== undefined && !e.held) e.due = Math.min(e.due, dueDay(e.passed, FIRST));
 }
 
 function typical(times: number[]) {

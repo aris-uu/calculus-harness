@@ -277,7 +277,8 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
       ? html`<md-text-button @click=${() => void skip()}>${L("Belum tahu", "I don't know yet")}</md-text-button><span class="sp"></span>${ws ? html`<md-filled-tonal-button @click=${answer}>${L("Jawab", "Answer")}</md-filled-tonal-button>` : nothing}`
       : html`${helps ? html`<md-text-button @click=${() => hint()}>${icon("bulb", "icon")}${L("Petunjuk", "Hint")}</md-text-button>` : nothing}<md-text-button @click=${stuck}>${L("Aku bingung", "I'm stuck")}</md-text-button><span class="sp"></span>${d.tries ? html`<md-text-button @click=${openTheKey}>${L("Kunci", "Solution")}</md-text-button>` : nothing}`}</div>`;
     const viewKey = sol ? { label: L("Lihat langkah", "See the steps"), run: openTheKey } : null;
-    render(html`${bar(c, { title, why: a.why, menu })}
+    const rest = c.s.goal.t === "review" && a.mode === "review" ? model.due().length : 0;
+    render(html`${bar(c, { title, why: a.why, menu, extra: rest ? html`<span class="label-l muted">${L(`Sisa ${rest}`, `${rest} left`)}</span>` : undefined })}
       <div class="prompt pinned ${sizeOf(v.p)}" tabindex="-1" id="prompt">${text(v.p)}${v.f ? html`<div class="figure">${svg(v.f)}</div>` : nothing}</div>
       <div class="pv-body" tabindex="-1">${plot ? plotEl : nothing}
         ${m.card?.t === "ask" && phase === "work" ? html`<div class="was">${mline((m.typed ?? []).map((s) => `${((v as InputVariant).l?.[0] ?? "").replace(/\$/g, "")} ${s}`.trim()).join("\\quad "))}</div>` : work}

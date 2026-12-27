@@ -106,7 +106,7 @@ const SEEN = "calc-trainer.home"; // what was on the dashboard last time, so tha
 interface Seen { day: string; done: string[]; ready: Record<string, number> }
 
 async function dashboard(root: HTMLElement, g: Graph) {
-  const plan = await learn.today(g);
+  let plan = await learn.today(g);
   let learner = await learn.learner(g), alive = true;
   const old: Seen = (() => { try { return JSON.parse(sessionStorage.getItem(SEEN)!) ?? null; } catch { return null; } })() ?? { day: "", done: [], ready: {} };
   const fresh = (t: Task) => t.done && old.day === plan.date && !old.done.includes(t.id);
@@ -144,6 +144,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
         head: label(g, x), end: x.done ? undefined : mins(x.minutes),
       }))}</ul>`;
     if (all && !own) return html`<section class="today over"><div class="finish"><span class="shape">${cookieShape}${icon("check")}</span><h1 class="wide">${L("Selesai untuk hari ini", "Done for today")}</h1></div>${list}
+      ${learner.due().length ? html`<ul class="group tasks">${row({ click: () => go({ t: "review" }), start: html`<span class="disc">${icon("refresh")}</span>`, head: L("Ulang yang tersisa", "Review the rest"), end: learner.due().length })}</ul>` : nothing}
       <md-filled-tonal-button class="mid full" @click=${more}>${L("Lanjut lagi", "Keep going")}</md-filled-tonal-button></section>`;
     return html`<section class="today"><h1 class="sec">${L("Hari ini", "Today")}${rest ? html`<span class="aside">${mins(rest)}</span>` : nothing}</h1>${list}
       <md-filled-button class="big full" @click=${() => (open ? (location.hash = "#/latihan") : tasks.length ? go({ t: "today" }) : more())}>${icon("play", "icon")}${open || some ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button></section>`;
@@ -169,7 +170,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
   draw();
   const keep = () => sessionStorage.setItem(SEEN, JSON.stringify({ day: plan.date, done: (learn.day() ?? plan).tasks.filter((t) => t.done).map((t) => t.id), ready: old.ready }));
   keep();
-  const stop = learn.changed(async () => { learner = await learn.learner(g); draw(); keep(); });
+  const stop = learn.changed(async () => { if (!alive) return; if (plan.date === iso(new Date())) plan = await learn.today(g); learner = await learn.learner(g); draw(); keep(); });
   /** A new day, a new plan. */
   const wake = () => { if (!document.hidden && plan.date !== iso(new Date())) dispatchEvent(new HashChangeEvent("hashchange")); };
   document.addEventListener("visibilitychange", wake);

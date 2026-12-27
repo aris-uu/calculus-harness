@@ -108,8 +108,8 @@ export async function show(root: HTMLElement, arg: string) {
     const kinds: Partial<Record<Task["kind"], string>> = { mix: L("Soal campuran", "Mixed problems"), fix: L("Perbaiki soal kuis", "Fix quiz problems") };
     render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => go("#/")}>${icon("close")}</md-icon-button></header>
       <div class="pv-body end">
-        ${can.length ? html`<section><h1 class="headline-m">${L("Sekarang kamu bisa", "You can now do")}</h1><ul class="skills">${can.map(row)}</ul></section>` : html`<h1 class="headline-m">${L("Selesai", "Done")}</h1>`}
-        ${rest.length ? html`<section><h2 class="title-s muted">${L("Masih dipelajari", "Still learning")}</h2><ul class="skills">${rest.map(row)}</ul></section>` : nothing}
+        ${can.length ? html`<section><h1 class="headline-m">${s.goal.t === "review" ? L("Masih bisa", "You still can") : L("Sekarang kamu bisa", "You can now do")}</h1><ul class="skills">${can.map(row)}</ul></section>` : html`<h1 class="headline-m">${L("Selesai", "Done")}</h1>`}
+        ${rest.length ? html`<section><h2 class="title-s muted">${s.goal.t === "review" ? L("Perlu dipelajari lagi", "To learn again") : L("Masih dipelajari", "Still learning")}</h2><ul class="skills">${rest.map(row)}</ul></section>` : nothing}
         ${next ? html`<section><h2 class="title-s muted">${L("Berikutnya", "Next")}</h2><button class="nextup" @click=${on}><md-ripple></md-ripple><span class="title-m">${kinds[next.kind] || next.skills.slice(0, 3).map((k) => nameOf(g, k)).join(", ") || (next.topic && g.topic.get(next.topic) ? title(g.topic.get(next.topic)!) : "")}</span><span class="body-m">${next.minutes} ${L("menit", "min")}</span></button></section>` : nothing}
       </div>
       ${next ? dock({ label: L("Lanjut", "Continue"), run: on }, { label: L("Nanti saja", "Later"), run: () => go("#/") }) : dock({ label: L("Selesai", "Done"), run: () => go("#/") })}`, page);

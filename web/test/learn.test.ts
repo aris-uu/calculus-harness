@@ -73,10 +73,15 @@ test("one lost exam problem is a slip, the same step in two is a gap", async () 
 });
 test("due after a delay, held once passed again; exercising a skill inside another puts its review off", async () => {
   const g = await student(), old = clock, day = 864e5;
-  clock = Date.now() - 100 * day;
+  clock = Date.now() - 30 * day;
   wins("a", [[0, false], [1, false], [2, false]]); wins("b", [[0, false], [1, false], [2, false]]);
   let l = await learner(g);
   assert.deepEqual([l.state("a"), l.state("b")], ["refresh", "refresh"]);
+  clock = Date.now() - 29 * day + 7 * day;
+  log.record(attempt({ q: "b.1", v: 1, skills: ["b"] }));
+  assert.equal((await learner(g)).state("a"), "refresh", "the first check has to be about the skill itself");
+  log.record(attempt({ q: "a.1", v: 0, skills: ["a"], item: { p: "", a: ["3"] } }));
+  assert.equal((await learner(g)).state("a"), "held");
   clock = Date.now() - day;
   log.record(attempt({ q: "b.1", v: 0, skills: ["b"] })); // its first step uses a
   l = await learner(g);
@@ -198,6 +203,63 @@ test("today: its tasks in order, each ticked off", async () => {
   assert.ok(s.ended && log.day()!.tasks.every((t) => t.done));
   assert.ok((await startSession(g, { t: "today" })).now, "more on request");
 });
+test("today: due reviews come between the new problems, not through the explanation or after a miss", async () => {
+  const g = await student(), old = clock;
+  clock = Date.now() - 100 * 864e5;
+  for (const k of ["a", "b", "d"]) wins(k, [[0, false], [1, false], [2, false]]);
+  clock = old;
+  assert.deepEqual((await today(g)).tasks.map((t) => t.kind), ["lesson", "review", "mix"]);
+  assert.ok(!(await today(g)).tasks[2].skills.some((k) => ["a", "b", "d"].includes(k)), "no skill twice");
+  // each problem clears only the skill it is about, so that all three stay due until asked
+  const seen: string[] = []; let s = await startSession(g, { t: "today" }), i = 0, missed = false;
+  while (s.now && i++ < 40) {
+    const a = s.now, review = a.t === "problem" && a.mode === "review"; seen.push(name(a));
+    if (review) { assert.ok(!a.skills.includes("c") && !a.labelled); assert.deepEqual(a.why, { t: "due" }); }
+    const wins = s.run?.wins.length, miss = name(a) === "practice" && !missed;
+    s = await play(g, s, miss ? wrong : {});
+    if (miss) { missed = true; assert.equal(name(s.now), "practice", "straight on after a miss"); }
+    if (review && s.queue?.[0]?.kind === "lesson") assert.equal(s.run?.wins.length, wins, "no part of the lesson");
+  }
+  assert.equal(seen.slice(0, 4).join(), "review,learn,guided,guided");
+  assert.ok(s.ended && log.day()!.tasks.every((t) => t.done), seen.join());
+  assert.deepEqual((await learner(g)).due(), []);
+});
+test("today: several reviews alternate with the lesson; a task done on the way is ticked off", async () => {
+  const g = await student(), old = clock;
+  // skills without anything in common, so that no problem clears two of them
+  for (const id of ["p", "q", "r"]) { const n = { ...g.byId.get("a")!, id, req: [], qs: g.byId.get("a")!.qs.map((q) => ({ ...q, id: q.id.replace("a.", `${id}.`) })) }; g.nodes.push(n); g.byId.set(id, n); }
+  clock = Date.now() - 100 * 864e5;
+  for (const k of ["p", "q", "r"]) for (const v of [0, 1, 2]) log.record(attempt({ q: `${k}.0`, v, skills: [k], labelled: false, item: { p: "", a: ["3"] } }));
+  clock = old;
+  let s = await startSession(g, { t: "today" }), i = 0; const seen: string[] = [];
+  while (s.now && i++ < 40) { seen.push(name(s.now)); s = await play(g, s); if (seen.filter((x) => x === "review").length === 3) break; }
+  assert.equal(seen.join(), "review,learn,guided,guided,practice,review,practice,review");
+  assert.equal(name(s.now), "practice");
+  const day = log.day()!, review = day.tasks.find((t) => t.kind === "review")!;
+  assert.ok(review.done && !day.tasks[0].done, "ticked off although the lesson goes on");
+  assert.ok((await startSession(g, { t: "task", id: review.id })).ended, "opened again: finished, not an error");
+});
+test("a plan made before older answers arrived is made again, until something in it is done", async () => {
+  const g = await student(), long = Date.now() - 100 * 864e5, old = (k: string) => [0, 1, 2].map((v) => attempt({ q: `${k}.0`, v, skills: [k], labelled: false, t: long + v }));
+  assert.deepEqual((await today(g)).tasks.map((t) => t.kind), ["lesson", "mix"]);
+  log.merge(old("d"));
+  const d = await today(g);
+  assert.deepEqual(d.tasks.map((t) => t.kind), ["lesson", "review", "mix"]);
+  log.setDay({ ...d, tasks: d.tasks.map((t, i) => ({ ...t, done: !i })) });
+  log.merge(old("a"));
+  assert.deepEqual((await today(g)).tasks.map((t) => t.skills), d.tasks.map((t) => t.skills));
+});
+test("due from the start of a day, and never on the day itself", async () => {
+  const g = await student(), old = clock, at = (days: number, h: number) => { const d = new Date(); d.setDate(d.getDate() + days); return d.setHours(h, 0, 0, 0); };
+  clock = at(-1, 20);
+  for (const v of [0, 1, 2]) log.record(attempt({ q: "a.0", v, skills: ["a"], labelled: false, help: 2 })); // hard: due again within hours
+  assert.equal((await learner(g)).state("a"), "refresh", "yesterday evening: due today, whatever the hour");
+  const h = await student();
+  clock = Date.now() - 1000;
+  for (const v of [0, 1, 2]) log.record(attempt({ q: "a.0", v, skills: ["a"], labelled: false, help: 2 }));
+  assert.equal((await learner(h)).state("a"), "can");
+  clock = old;
+});
 test("review: due skills only, together where one problem covers them", async () => {
   const g = await student(), old = clock;
   clock = Date.now() - 100 * 864e5;
@@ -208,6 +270,50 @@ test("review: due skills only, together where one problem covers them", async ()
   s = await play(g, s);
   assert.ok(s.ended);
   assert.deepEqual((await learner(g)).due(), []);
+});
+test("review: the whole backlog, however large; skipped ones once more; the review of the day is ticked off", async () => {
+  const g = await student(), old = clock, many = Array.from({ length: 80 }, (_, i) => `n${i}`);
+  for (const id of many) { const n = { ...g.byId.get("a")!, id, req: [], qs: g.byId.get("a")!.qs.map((q) => ({ ...q, id: q.id.replace("a.", `${id}.`) })) }; g.nodes.push(n); g.byId.set(id, n); }
+  clock = Date.now() - 50 * 864e5;
+  for (const k of many) for (const v of [0, 1, 2]) log.record(attempt({ q: `${k}.0`, v, skills: [k], labelled: false, item: { p: "", a: ["3"] } }));
+  clock = old;
+  assert.ok((await today(g)).tasks.some((t) => t.kind === "review"));
+  let s = await startSession(g, { t: "review" }), i = 0; const seen: string[] = [];
+  readDraft({ user: "u", at: Date.now(), session: s });
+  while (s.now && i++ < 200) {
+    const k = (s.now as P).skills[0]; seen.push(k);
+    s = await play(g, s, { ms: 6e4, ...(k === "n3" && seen.filter((x) => x === k).length === 1 ? { first: "skip", out: "skip" } : k === "n5" ? wrong : k === "n7" ? { help: 5 } : {}) } as Partial<Attempt>);
+  }
+  const l = await learner(g);
+  assert.equal(seen.length, 82); assert.deepEqual(seen.slice(-2), ["n3", "n7"]);
+  assert.deepEqual(l.due(), ["n7"], "twice with too much help: another day");
+  assert.equal(l.state("n5"), "learning", "missed: to be learnt again");
+  const review = log.day()!.tasks.find((t) => t.kind === "review")!;
+  assert.equal(review.done, !review.skills.includes("n7"));
+});
+test("review: a problem that only rests on what is due does not stand in for it", async () => {
+  const g = await student(), old = clock, copy = (id: string, req: string[]) => { const n = { ...g.byId.get("a")!, id, req, qs: g.byId.get("a")!.qs.map((q) => ({ ...q, id: q.id.replace("a.", `${id}.`) })) }; g.nodes.push(n); g.byId.set(id, n); return n; };
+  copy("p", []); copy("q", []); const top = copy("top", ["p", "q"]);
+  g.combos.push({ id: "m", uses: ["top"], qs: top.qs } as unknown as Graph["combos"][number]);
+  const won = (k: string) => { for (const v of [0, 1, 2]) log.record(attempt({ q: `${k}.0`, v, skills: [k], labelled: false, item: { p: "", a: ["3"] } })); };
+  clock = Date.now() - 30 * 864e5; won("p"); won("q");
+  clock = old; won("top");
+  let s = await startSession(g, { t: "review" }), i = 0; const seen: string[] = [];
+  while (s.now && i++ < 20) { seen.push(...(s.now as P).skills); s = await play(g, s); }
+  assert.deepEqual(seen, ["p", "q"]); assert.deepEqual((await learner(g)).due(), []);
+});
+test("the first check comes within a week, and indirect practice cannot put a review off for ever", async () => {
+  const g = await student(), old = clock, day = 864e5; let start = Date.now() - 10 * day;
+  clock = start; for (const v of [0, 1, 2]) log.record(attempt({ q: "a.0", v, skills: ["a"], labelled: false, ms: 9000 }));
+  clock = start + 8 * day; log.record(attempt({ q: "a.1", v: 0, skills: ["a"], labelled: false, item: { p: "", a: ["3"] }, ms: 20000 }));
+  assert.equal((await learner(g)).state("a"), "held", "due after seven days at the latest, so the eighth counts");
+  const h = await student();
+  start = Date.now() - 100 * day;
+  clock = start; for (const v of [0, 1, 2]) log.record(attempt({ q: "a.0", v, skills: ["a"], labelled: false }));
+  clock = start + 7.5 * day; log.record(attempt({ q: "a.1", v: 0, skills: ["a"], item: { p: "", a: ["3"] } })); // held, due after 40 days or so
+  for (let d = 9; d < 99; d += 3) { clock = start + d * day; log.record(attempt({ q: "b.1", v: d % 4, skills: ["b"] })); } // uses a every time
+  assert.deepEqual([(await learner(h)).state("a"), (await learner(h)).due().includes("a")], ["refresh", true]);
+  clock = old;
 });
 test("fix: the lost version, the skill that failed, then fresh numbers", async () => {
   const g = await student();

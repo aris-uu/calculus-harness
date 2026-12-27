@@ -4,6 +4,8 @@ body > nav a.on { color: var(--md-sys-color-on-surface); font-weight: 700; }
 body > nav .pill { position: relative; display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; overflow: hidden; }
 body > nav .pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--md-sys-color-secondary-container); transform: scaleX(.3); opacity: 0; transition: transform .4s var(--spring), opacity .15s; }
 body > nav .on .pill::before { transform: none; opacity: 1; }
+body > nav .spot { position: relative; }
+body > nav .due { position: absolute; top: -2px; left: 32px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; box-shadow: 0 0 0 2px var(--md-sys-color-surface-container); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font: 700 11px/18px var(--md-ref-typeface-plain); letter-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
 body > nav .pill md-icon { position: relative; }
 body > nav .on .pill { color: var(--md-sys-color-on-secondary-container); }
 @media (max-width: 719px) {

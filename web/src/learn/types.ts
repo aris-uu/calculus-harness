@@ -54,7 +54,7 @@ export type Activity = { supplied?: string[] } & (
 export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
 /** The plan of a day: made once, on the first visit of that day, and kept; finished tasks stay in it. */
 export interface Day { date: string; tasks: Task[]; minutes: number;
-  /** What it was made from; until a task is done, a new target or first test makes it anew. */
+  /** What it was made from; until a task is done, a new target, first test or older answers from another device make it anew. */
   from?: string }
 export interface Session {
   id: string; goal: Goal; minutes: number; started: number; ms: number; // ms: active time so far

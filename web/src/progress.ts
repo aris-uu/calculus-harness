@@ -59,10 +59,10 @@ export async function show(root: HTMLElement, arg: string) {
     const test = html`<ul class="group">${row(probe?.done ? { href: "#/hasil", start: icon("flag"), head: L("Hasil tes awal", "First test result"), end: icon("right") } : { href: "#/cek", start: icon("flag"), head: probe?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: minutes() })}</ul>`;
     if (!can && !learn.attempts().length) return html`<div class="pg blank"><h2 class="wide">${L("Belum ada latihan", "No practice yet")}</h2>${test}</div>`;
     return html`<div class="pg w2"><div class="col">
+      ${due.length ? html`<section><h2 class="sec">${L("Perlu diulang", "Due for review")}<span class="aside">${due.length}</span></h2><ul class="group">${due.slice(0, 3).map((i) => skillRow(g, learner, i))}</ul>
+        <md-filled-tonal-button class="mid full after" @click=${() => go({ t: "review" })}>${icon("refresh", "icon")}${due.length > 1 ? L("Ulang semua", "Review all") : L("Ulang sekarang", "Review now")}</md-filled-tonal-button></section>` : nothing}
       <section class="sum"><p><b class="wide">${can}</b><span class="title-l">${L("materi sudah bisa", can === 1 ? "skill you can do" : "skills you can do")}</span></p>
         ${p.length > 2 && p.at(-1)!.n - p[0].n > 2 ? chart(p, at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}</section>
-      ${due.length ? html`<section><h2 class="sec">${L("Perlu diulang", "Due for review")}<span class="aside">${due.length}</span></h2><ul class="group">${due.slice(0, 3).map((i) => skillRow(g, learner, i))}</ul>
-        <md-filled-tonal-button class="mid full after" @click=${() => go({ t: "review" })}>${icon("refresh", "icon")}${L("Ulang sekarang", "Review now")}</md-filled-tonal-button></section>` : nothing}
       ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(a, b))}</div></section>` : nothing}
     </div><div class="col">
       <section><h2 class="sec">${L("Per bidang", "By area")}</h2><ul class="group">${strands.map(({ s, ids, st, n, any }) => {

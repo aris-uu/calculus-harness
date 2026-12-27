@@ -13,7 +13,7 @@ One line: **open it, see today's plan, press one button, learn one thing properl
 ### Dashboard (Beranda)
 From top to bottom, on a phone one screen without scrolling for the first three:
 1. **Target**: next quiz or exam, days left, "Siap 7 dari 12" as a count of demonstrated skills, never a predicted grade. Without a target: the course week the student is in.
-2. **Hari ini**: 2 to 4 tasks (`Task`) with kind, skill names, minutes and done state, and one large button, "Mulai" / "Lanjutkan", which runs them in order. Any task can be tapped by itself. When all are done, a calm finished state with "Lanjut lagi" for more.
+2. **Hari ini**: 2 to 4 tasks (`Task`) with kind, skill names, minutes and done state, and one large button, "Mulai" / "Lanjutkan", which runs them in order, with the reviews in between. Any task can be tapped by itself. When all are done, a calm finished state with "Lanjut lagi" for more.
 3. **Minggu ini**: the week as 7 dots and "2 dari 3 sesi". No streaks, no loss.
 4. **Baru dikuasai**, and one "dulu dan sekarang" card when there is one.
 
@@ -107,6 +107,10 @@ Pure modules (`lines`, `math`, `learn/*` except `log`, `plot` maths, `kinds` che
 - Evidence: `Attempt`. An independent success is `first: "right"`, `help` 0 to 2, not in `guided`. Discussion, reading a lesson or the key is exposure and never counts.
 - **Can do** (`can`): 3 independent successes on different versions, at least one with `labelled: false` or in a mixed set when possible. A recognised mistake in an exam problem is evidence against the skill it reveals; other misses there only against the failed steps' skills.
 - **Held**: passed again after a delay chosen by FSRS-7. **Refresh**: due. FSRS memory is kept per skill; a success on a skill also counts, with a weight, for the skills it exercises (its solution steps), so that one good problem can clear several reviews.
+- Reviews fall due at the start of a day, never on the day of the practice itself (decided 2026-12-27): the plan is made once a day, so a due hour in the afternoon would cost a day.
+- The first check of a new skill comes 7 days after it was learnt at the latest. Practice of a skill inside another problem shortens the time since its last review by its share only, never settles a due review, and can at most double the wait the last direct check earned (decided 2026-12-27).
+- **Backlog** (decided 2026-12-27): the goal `review` asks everything due, without a time limit, and can be stopped anywhere. Kemajuan lists what is due, and its place in the navigation carries the count. What was skipped or solved with too much help comes once more at the end; a missed skill leaves the reviews and goes back to the plan. `node dev/play.mjs <server> <out> backlog` plays it.
+- **Today mixes reviews with new work** (decided 2026-12-27, `between()` in `plan.ts`): one due problem before each new skill or repair, then one after every problem solved alone. Never during the explanation and the fill-ins, and never after a miss. What is left comes after the lesson, before the mix. A single task opened from the list stays by itself. `node dev/play.mjs <server> <out> today` plays such a day.
 - One miss is a slip. A gap needs the same mistake in two different problems, or a miss on the skill by itself.
 - The probe gives the starting belief for every skill it covers, calculus included; practice overrides it.
 - A skill the probe is sure of (p > 0.7) and practice has not touched is **placed** (decided 2026-12-27): the plan goes past it to the first skill that is not, and comes back to placed ones last, as problems without the lesson or help. It counts as "sudah bisa" on every screen, with its own mark (a ring with a tick). Placed is not mastered: that still takes three successes. A miss ends it.

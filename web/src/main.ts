@@ -9,9 +9,10 @@ import "@material/web/button/text-button.js";
 import "./base.css";
 import { render } from "lit";
 import { L } from "./i18n.ts";
-import { startLearning } from "./learning.ts";
+import { loadGraph } from "./data.ts";
+import { learn, startLearning } from "./learning.ts";
 import { noLoad, trail } from "./parts.ts";
-import { shell, type Frame } from "./shell.ts";
+import { badge, shell, type Frame } from "./shell.ts";
 import { needsTest, start, user } from "./store.ts";
 import { applyTheme } from "./theme.ts";
 
@@ -52,6 +53,7 @@ async function route() {
     app.replaceChildren(root); // while it is empty, base styles show that something is loading
     scrollTo(0, 0);
     const end = await show(root, toHome ? "" : arg);
+    if (mine === turn) void count_due();
     if (mine === turn) { leave = end; if (history.state?.y) scrollTo(0, history.state.y); } else end?.();
   } catch (e) {
     if (mine !== turn) return;
@@ -60,6 +62,12 @@ async function route() {
     render(noLoad(() => location.reload()), root);
   }
 }
+/** Not on the pages without navigation: nobody sees it there, and every answer would wait for it. */
+async function count_due() {
+  if (app.dataset.frame === "none") return;
+  if (!user() || !learn.attempts().length) return badge(0);
+  try { badge((await learn.learner(await loadGraph())).due().length); } catch { /* offline before the first load: no badge */ }
+}
 // where the page was, for the way back
 let saved = 0;
 addEventListener("scroll", () => { clearTimeout(saved); saved = window.setTimeout(() => history.replaceState({ ...history.state, y: scrollY }, ""), 120); }, { passive: true });
@@ -67,6 +75,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 await start();
 await startLearning();
+learn.changed(() => void count_due());
 /** Every entry of the history knows its number, so that "back" knows whether there is one of ours before it. */
 const count = () => { trail.depth = history.state?.n ?? (trail.depth + 1); if (history.state?.n === undefined) history.replaceState({ ...history.state, n: trail.depth }, ""); };
 trail.depth = -1; count();
