@@ -48,12 +48,13 @@ export const teachable = (g: Graph, k: string) => { const s = g.byId.get(k); ret
 export const whyText = (g: Graph, w: Why): string => ({
   blocked: () => L(`Dibutuhkan untuk ${lower(nameOf(g, (w as { by: string }).by))}`, `Needed for ${lower(nameOf(g, (w as { by: string }).by))}`),
   due: () => L("Perlu diulang", "Due for review"),
-  next: () => { const t = g.topic.get((w as { topic?: string }).topic ?? ""); return t ? L(`Berikutnya di ${title(t)}`, `Next in ${title(t)}`) : L("Materi berikutnya", "Next in the course"); },
+  next: () => { const t = g.topic.get((w as { topic?: string }).topic ?? ""); return t ? L(`Berikutnya di ${title(t)}`, `Next in ${title(t)}`) : L("Materi berikutnya", "Next"); },
   goal: () => L("Untuk kuis atau ujianmu", "For your quiz or exam"),
-  foundation: () => L("Dasar untuk materi kuliah", "Needed for the course"),
+  foundation: () => L("Dasar untuk banyak materi lain", "Many other skills build on it"),
   mix: () => L("Campuran materi yang baru dipelajari", "Mix of recent topics"),
   gap: () => L("Beberapa kali salah", "Missed a few times"),
   again: () => L("Coba lagi", "Try again"),
+  warm: () => { const by = nameOf(g, (w as { by: string }).by); return L(`Dipakai di ${lower(by)}`, `Used in ${lower(by)}`); },
 }[w.t]());
 
 /** Active time in ms, on top of what a draft already has; stops while the app is in the background. */
@@ -62,6 +63,11 @@ export function stopwatch(base = 0) {
   const flip = () => { if (document.hidden) { if (from) sum += performance.now() - from; from = 0; } else from ||= performance.now(); };
   document.addEventListener("visibilitychange", flip);
   return { ms: () => Math.round(sum + (from ? performance.now() - from : 0)), stop() { document.removeEventListener("visibilitychange", flip); } };
+}
+/** The longest pause between two keys or taps. The time to the first key alone would miss someone who types a sign and then thinks. */
+export function pauses(clock: { ms(): number }) {
+  let last = clock.ms(), most = 0;
+  return { touch() { const t = clock.ms(); most = Math.max(most, t - last); last = t; }, longest: () => most, reset() { last = clock.ms(); most = 0; } };
 }
 /** Calls save when the page may be about to go away. */
 export function onHide(save: () => void) {

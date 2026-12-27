@@ -107,6 +107,10 @@ html:has(.play) .mi-grip { height: 6px; }
 .step.now > .n { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
 .step .do { display: flex; align-items: center; justify-content: space-between; min-height: 40px; color: var(--md-sys-color-on-surface-variant); }
 .step.later .do { opacity: .7; }
+.step .do .title-s { flex: 1; }
+.took { flex: none; margin-left: 4px; padding: 6px 12px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.took.late { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.pv-bolt { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); flex: none; }
 .step .mline { font-size: 20px; }
 .why { position: relative; min-height: 48px; margin: -4px -12px -4px 0; padding: 0 12px; border: 0; border-radius: 24px; background: none; color: var(--md-sys-color-primary); cursor: pointer; font-family: inherit; overflow: hidden; outline-offset: -4px; }
 .reason { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }

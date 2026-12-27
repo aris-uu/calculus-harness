@@ -7,7 +7,7 @@ import { check, equal, parse, vars, type InputVariant } from "./math.ts";
 export type Problem = Extract<Activity, { t: "problem" }>;
 export const draft0 = (): Draft => ({ lines: [], at: 0, help: 0, steps: 0, tries: 0, ms: 0 });
 /** No hints and no ticks per line. */
-export const strict = (m: Mode) => m === "check" || m === "test" || m === "mock";
+export const strict = (m: Mode) => m === "check" || m === "test" || m === "mock" || m === "warm";
 export const skillAt = (st: Step[] | undefined, i: number, own: string) => st?.[i]?.k ?? own;
 
 // ---- reading ----
@@ -109,6 +109,7 @@ export function attempt(p: { q: string; v: number; item: Variant; skills: string
     tries: d.tries, ms: Math.max(1, Math.round(d.ms)), mode: p.mode, labelled: p.labelled,
     ...(r.typed?.length ? { typed: r.typed } : {}), ...(r.lines?.length ? { lines: r.lines } : {}), ...(r.pick != null ? { pick: r.pick } : {}),
     ...(m.tag ? { tag: m.tag } : {}), ...(uniq.length ? { failed: uniq } : {}), ...(m.unknown ? { unknown: m.unknown } : {}),
+    ...(d.think ? { think: Math.round(d.think) } : {}), ...(d.pace?.length ? { pace: d.pace.slice(0, 32) } : {}),
     ...(m.stuck ? { stuck: m.stuck } : {}), ...(m.flagged ? { flagged: m.flagged } : {}), ...(p.ctx ? { ctx: p.ctx } : {}),
   };
 }
@@ -125,7 +126,7 @@ export function clock(ms: number): string {
 }
 /** Skills practised in a session, in order, without the ones only passed on a detour or named by an exam problem. */
 export function practised(s: Session, g: Graph): string[] {
-  const all = s.done.flatMap((x) => (x.a.t === "problem" ? x.a.skills.length < 3 ? x.a.skills : [] : [x.a.skill]));
+  const all = s.done.flatMap((x) => (x.a.t === "problem" && x.a.mode === "warm" ? [] : x.a.t === "problem" ? x.a.skills.length < 3 ? x.a.skills : [] : x.a.t === "warmed" ? [] : [x.a.skill]));
   return [...new Set(all)].filter((k) => g.byId.has(k));
 }
 /** A stable number for shuffling: the same question looks the same after a reload. */

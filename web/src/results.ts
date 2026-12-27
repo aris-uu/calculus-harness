@@ -1,4 +1,4 @@
-// Results of the first test, with what practice has shown since; all of it comes from the learner model: where to start, which MA1101 topics are ready, mastery by strand, and the student's answers.
+// Results of the first test, with what practice has shown since; all of it comes from the learner model: where to start, which topics are ready, mastery by strand, and the student's answers.
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import "@material/web/chips/assist-chip.js";
@@ -101,7 +101,7 @@ export async function show(root: HTMLElement) {
 
   const GROUP: [Verdict | "can", string][] = [["can", L("Sudah bisa", "Can do")], ["yes", L("Siap", "Ready")], ["unsure", L("Belum pasti", "Not sure yet")], ["no", L("Belum siap", "Not ready")]];
   const topics = () => html`<div class="cols groups">${GROUP.map(([k, label]) => {
-    const ts = g.gates.filter((t) => t.req.length && (learner.gate(t.id) ?? "unsure") === k);
+    const ts = g.gates.filter((t) => (learner.gate(t.id) ?? "unsure") === k);
     const known = k === "can" || k === "yes";
     return ts.length ? html`<section>
       <h2 class="sec">${label}<span class="aside">${ts.length}</span></h2>

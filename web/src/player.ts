@@ -47,7 +47,7 @@ export async function show(root: HTMLElement, arg: string) {
   addEventListener("popstate", popped);
 
   // ---- pages ----
-  const parent = async (a: Activity) => { if (a.t !== "problem") return nameOf(g, a.skill); const q = await loadQuestion(a.q); return q.v[a.v % q.v.length].p; };
+  const parent = async (a: Activity) => { if (a.t === "warmed") return ""; if (a.t !== "problem") return nameOf(g, a.skill); const q = await loadQuestion(a.q); return q.v[a.v % q.v.length].p; };
   async function open(way: Way, returned?: string) {
     const mine = ++turn, page = document.createElement("div"), strips = await Promise.all(s.open.map((o) => parent(o.a))).catch(() => s.open.map(() => ""));
     if (!alive || mine !== turn) return;
@@ -85,6 +85,8 @@ export async function show(root: HTMLElement, arg: string) {
       if (s.mock) return (await import("./mock.ts")).mountMock(page, s, g, { save: keep, leave: c.leave, again: (lost) => void begin({ t: "fix", paper: (s.goal as { id: string }).id, lost }) });
       const a = s.now;
       if (s.ended || !a) return finale(page);
+      if (a.t === "warmed") return (await import("./warm.ts")).mountWarmed(page, a, c);
+      if (a.t === "problem" && a.mode === "warm") return (await import("./warm.ts")).mountWarm(page, a, s.draft, c);
       if (a.t === "problem") return (await import("./problem.ts")).mountProblem(page, a, s.draft, c);
       const m = await import("./lesson.ts");
       return a.t === "learn" ? m.mountLearn(page, a, s.draft, c) : m.mountGuided(page, a, s.draft, c);

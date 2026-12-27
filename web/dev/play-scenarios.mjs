@@ -1,8 +1,8 @@
 const SKILL = process.env.SKILL ?? "t_chain", LOW = process.env.LOW ?? "b_exp_neg", PAPER = process.env.PAPER;
 const until = async (p, t) => { for (let i = 0; i < 6; i++) { const s = await p.session(); if (s.now?.t === t) return s; await p.solve(); } throw new Error(`never came to ${t}`); };
-/** n skills from the start of the course, learnt long ago. */
+/** The first n skills of limits and derivatives, learnt long ago. */
 const old = (p, n) => p.page.evaluate(async (n) => {
-  const d = await import("/src/data.ts"), log = await import("/src/learn/log.ts"), g = await d.loadGraph(), ids = g.gates.filter((t) => t.course === "MA1101").sort((a, b) => a.week - b.week).flatMap((t) => t.skills).filter((k) => g.byId.get(k).qs.some((q) => q.n > 2)).slice(0, n);
+  const d = await import("/src/data.ts"), log = await import("/src/learn/log.ts"), g = await d.loadGraph(), ids = g.gates.filter((t) => "LT".includes(t.strand)).flatMap((t) => t.skills).filter((k) => g.byId.get(k).qs.some((q) => q.n > 2)).slice(0, n);
   for (const k of ids) { const q = await d.loadQuestion(g.byId.get(k).qs.find((q) => q.n > 2).id); for (const v of [0, 1, 2]) log.record({ id: `old-${k}-${v}`, t: Date.now() - 100 * 864e5 + v * 6e4, q: q.id, v, item: q.v[v], skills: [k], out: "right", first: "right", help: 0, tries: 1, ms: 25000, mode: "check", labelled: false }); }
   return ids;
 }, n);
@@ -14,7 +14,39 @@ const pass = async (p, fast = false) => {
   await p.page.evaluate(async () => { const log = await import("/src/learn/log.ts"), d = await import("/src/data.ts"), s = log.session(), n = s.now, q = await d.loadQuestion(n.q), x = { id: `m${Date.now()}`, t: Date.now(), q: n.q, v: n.v, item: q.v[n.v], skills: n.skills, mode: n.mode, labelled: n.labelled, out: "right", first: "right", help: 0, tries: 1, ms: 25000 }; log.record(x); log.setSession(await (await import("/src/learn/plan.ts")).advance(await d.loadGraph(), s, x)); location.hash = "#/latihan"; });
   await p.wait(700);
 };
+/** Everything that a skill rests on can be done, the basic ones slowly. */
+const slowly = (p, id) => p.page.evaluate(async (id) => {
+  const d = await import("/src/data.ts"), log = await import("/src/learn/log.ts"), g = await d.loadGraph(), ids = new Set(), add = (k) => { if (!ids.has(k)) { ids.add(k); g.byId.get(k).req.forEach(add); } };
+  g.byId.get(id).req.forEach(add); (g.byId.get(id).drill ?? []).forEach(add);
+  for (const k of ids) { const n = g.byId.get(k), qid = n.basic?.q[0] ?? n.qs.find((q) => q[2] > 2)?.[0] ?? n.qs[0].id ?? n.qs[0][0], q = await d.loadQuestion(qid.id ?? qid);
+    for (let v = 0; v < 4; v++) log.record({ id: `s-${k}-${v}`, t: Date.now() - 2 * 864e5 + v * 6e4, q: q.id, v: v % q.v.length, item: q.v[v % q.v.length], skills: [k], out: "right", first: "right", help: 0, tries: 1, ms: 3e4, mode: "practice", labelled: false, ...(n.basic ? { think: n.basic.s * 2300 } : {}) }); }
+  log.setProfile({ target: { topics: [g.byId.get(id).topic] } });
+}, id);
 export default {
+  /** A warm-up before a lesson: right answers, one skill missed twice, the result, the lesson, and what the pages show after it. */
+  async warmup(p) {
+    await slowly(p, SKILL); await p.wait(2500); await p.page.reload(); await p.wait(1500); await p.shot("home");
+    await p.begin({ t: "task", id: await p.page.evaluate(async () => (await import("/src/learn/log.ts")).day().tasks.find((t) => t.kind === "warm").id) }); await p.shot("first");
+    let lost = "", misses = 0;
+    for (let i = 0; i < 20; i++) {
+      const s = await p.session(), a = s.now; if (a.t !== "problem" || a.mode !== "warm") break;
+      const v = await p.item(), k = a.skills[0], n = s.done.length;
+      if (i === 1) lost = k;
+      if (i && k === lost && misses < 2) {
+        misses++;
+        if (v.a) { await p.type(v.a.map(() => "77"), v.a.length === 1); await p.enter(); } else await p.page.locator(".k .opt").filter({ visible: true }).nth(0).evaluate((b, i) => b.parentElement.children[i].click(), v.o.map((_, i) => i).sort((a, b) => (v.o[a] < v.o[b] ? -1 : 1)).findIndex((o) => o !== v.ok && o !== 0));
+        await p.shot(`miss-${misses}`); await p.enter(); await p.wait(400); continue;
+      }
+      if (i < 2 || v.o) await p.shot(`q${i}-${v.kind}`);
+      if (v.a) { await p.type(v.a, v.a.length === 1); await p.page.keyboard.press("Enter"); } else await p.page.evaluate(() => document.querySelector(".k .opt")?.click());
+      if (i < 3) { await p.page.waitForTimeout(80); await p.page.screenshot({ path: `${p.out}/warmup-right-${i}.png` }); }
+      for (let j = 0; j < 20 && (await p.session()).done.length === n; j++) { await p.wait(200); if (await p.page.locator(".fixed").count()) { await p.enter(); break; } }
+      await p.wait(500);
+    }
+    console.log((await p.attempts()).filter((x) => x.mode === "warm").map((x) => `${x.skills[0]} ${x.first} ${x.think}`).join("\n"));
+    await p.shot("result"); await p.enter(); await p.wait(700); await p.shot("then"); console.log("then", (await p.session()).now.t);
+    await p.goto("#/"); await p.shot("home-after"); await p.goto("#/kemajuan"); await p.shot("progress"); await p.goto("#/dasar"); await p.shot("basics"); await p.goto(`#/materi/${lost}`); await p.shot("skill");
+  },
   /** Many skills due: the badge, everything reviewed in one go, nothing left. */
   async backlog(p) {
     const nav = () => p.page.locator("nav .due").allTextContents();
@@ -23,6 +55,27 @@ export default {
     let n = 0;
     for (; n < 30; n++) { const s = await p.session(); if (s.ended) break; await pass(p, true); if (n === 2) { await p.shot("review-later"); await p.goto("#/kemajuan"); console.log("badge", await nav()); await p.goto("#/latihan"); } }
     await p.shot("end"); await p.goto("#/kemajuan"); await p.shot("progress-after"); console.log("problems", n, "badge", await nav()); await p.goto("#/"); await p.shot("home-after");
+  },
+  /** Fill-ins with one slow step: the times beside the steps and the note. */
+  async pace(p) {
+    await slowly(p, SKILL); await p.begin({ t: "skill", id: SKILL });
+    for (let i = 0; i < 15 && (await p.session()).now.t === "learn"; i++) { await p.page.locator(".pv md-filled-button").filter({ visible: true }).last().click(); await p.wait(700); }
+    const v = await p.item(), n = (await p.session()).done.length;
+    for (let i = 0; i < 12; i++) {
+      const y = await p.session(); if (y.done.length > n) break;
+      const st = v.st[y.draft?.steps ?? y.now.blanks[0]]; if (!i || st.k) await p.wait(+(process.env.SLOW ?? 24000)); await p.type([st.a], true); await p.enter();
+      if (await p.page.locator(".took").count()) break;
+    }
+    await p.shot("times"); console.log(JSON.stringify((await p.attempts()).at(-1).pace));
+  },
+  /** A warm-up left in the middle, "I don't know", and a warm-up of one skill to its end, by keyboard. */
+  async single(p) {
+    await slowly(p, SKILL); await p.wait(1500); await p.begin({ t: "warm", id: LOW });
+    const v = await p.item(); await p.click("Belum tahu"); await p.shot("unknown"); await p.page.reload(); await p.wait(1500); await p.shot("unknown-reloaded"); await p.enter(); await p.wait(500);
+    await p.page.reload(); await p.wait(1500);
+    for (let i = 0; i < 9; i++) { const s = await p.session(); if (s.now.t !== "problem") break; const v = await p.item(); await p.type(v.a, v.a.length === 1); await p.page.keyboard.press("Enter"); await p.wait(1700); }
+    await p.shot("result"); console.log((await p.attempts()).filter((x) => x.mode === "warm").map((x) => `${x.first} ${x.out} ${x.think}`).join(", "));
+    await p.enter(); await p.wait(900); await p.shot("skill"); console.log(p.page.url());
   },
   /** Explanation, example, fill-ins, alone, the end. */
   async lesson(p) {

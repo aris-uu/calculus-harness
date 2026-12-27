@@ -1,4 +1,4 @@
-// Topik: the course by week, and one topic as a path: its skills in order, with only those foundations under them that are missing.
+// Topik: every topic, by area, and one topic as a path: its skills in order, with only those foundations under them that are missing.
 import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
@@ -7,7 +7,7 @@ import { loadGraph, type Gate, type Graph } from "./data.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Learner } from "./learn/types.ts";
-import { able, course, current, learn, target } from "./learning.ts";
+import { able, current, learn, target } from "./learning.ts";
 import { go, markOf, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import "./topics.css";
 
@@ -18,22 +18,17 @@ export async function show(root: HTMLElement, id: string) {
 }
 
 function all(root: HTMLElement, g: Graph, learner: Learner) {
-  const courses = [...new Set(g.gates.map((t) => t.course))].filter((c) => g.gates.some((t) => t.course === c && t.skills.length));
-  let which = courses[0] ?? "MA1101";
-  const now = current(g, learner, learn.profile().hide), aim = new Set(target(g)?.topics);
+  const now = current(g), aim = new Set(target(g)?.topics);
   const norm = (s: string) => s.toLowerCase(), hit = (x: { title: string; en: string }) => norm(query).split(/\s+/).every((w) => norm(`${x.title} ${x.en}`).includes(w));
   const topic = (t: Gate) => {
     const n = t.skills.filter((s) => learner.known(s)).length, away = learn.profile().hide?.includes(t.id);
-    return row({ href: `#/topik/${t.id}`, cls: `${t.id === now.id ? "here" : ""} ${away ? "away" : ""}`, head: html`${title(t)}${aim.has(t.id) ? html`<span class="aim" role="img" aria-label=${L("Untuk kuis atau ujianmu", "For your quiz or exam")} title=${L("Untuk kuis atau ujianmu", "For your quiz or exam")}>${icon("flag")}</span>` : nothing}`,
+    return row({ href: `#/topik/${t.id}`, cls: `${t.id === now?.id ? "here" : ""} ${away ? "away" : ""}`, head: html`${title(t)}${aim.has(t.id) ? html`<span class="aim" role="img" aria-label=${L("Untuk kuis atau ujianmu", "For your quiz or exam")} title=${L("Untuk kuis atau ujianmu", "For your quiz or exam")}>${icon("flag")}</span>` : nothing}`,
       sub: !away && t.skills.length ? strip(learner, t.skills, 14) : undefined, end: away ? L("Di luar rencana", "Not in plan") : n ? html`<span class=${n === t.skills.length ? "all" : ""} aria-label=${ofTotal(n, t.skills.length)}>${n}/${t.skills.length}</span>` : undefined });
   };
-  const weeks = () => {
-    const by = new Map<number, Gate[]>();
-    for (const t of course(g, which)) by.set(t.week, [...(by.get(t.week) ?? []), t]);
-    const exam = (kind: "uts" | "uas") => { const p = g.quizzes.find((q) => q.kind === kind && q.course === which); return p ? html`<a class="mile" href="#/kuis/${p.id}"><md-ripple></md-ripple><md-focus-ring></md-focus-ring>${kind.toUpperCase()}${icon("right")}</a>` : html`<div class="mile">${kind.toUpperCase()}</div>`; };
-    const half = (from: number, to: number, kind: "uts" | "uas") => html`<div class="half">${[...by].filter(([w]) => w >= from && w <= to).map(([w, ts]) => html`<section class="week"><h2 class="wide" aria-label=${L(`Minggu ${w}`, `Week ${w}`)}>${w}</h2><ul class="group">${ts.map(topic)}</ul></section>`)}${exam(kind)}</div>`;
-    return html`${half(0, 9, "uts")}${half(10, 99, "uas")}`;
-  };
+  const areas = () => g.strands.map((x) => {
+    const ts = g.gates.filter((t) => t.strand === x.id), ids = ts.flatMap((t) => t.skills), n = ids.filter((k) => learner.known(k)).length;
+    return html`<section class="area"><h2 class="sec">${title(x)}${n ? html`<span class="aside" aria-label=${ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : nothing}</h2><ul class="group">${ts.map(topic)}</ul></section>`;
+  });
   const found = () => {
     const ts = g.gates.filter(hit), ns = g.nodes.filter(hit).sort((a, b) => +!norm(title(a)).startsWith(norm(query)) - +!norm(title(b)).startsWith(norm(query))).slice(0, 40);
     if (!ts.length && !ns.length) return html`<p class="none body-l muted">${L("Tidak ditemukan", "Nothing found")}</p>`;
@@ -45,11 +40,10 @@ function all(root: HTMLElement, g: Graph, learner: Learner) {
     <div class="find"><div class="pill"><label>${icon("search")}<input type="search" placeholder=${L("Cari materi", "Find a skill")} aria-label=${L("Cari materi", "Find a skill")} .value=${query} @input=${(e: Event) => { query = (e.target as HTMLInputElement).value.trimStart(); draw(); }}></label>
       ${query ? html`<md-icon-button aria-label=${L("Hapus", "Clear")} title=${L("Hapus", "Clear")} @click=${() => { query = ""; draw(); root.querySelector("input")!.focus(); }}>${icon("close")}</md-icon-button>`
       : html`<md-icon-button href="#/graf" aria-label=${L("Peta semua materi", "Map of all skills")} title=${L("Peta semua materi", "Map of all skills")}>${icon("graph")}</md-icon-button>`}</div></div>
-    ${courses.length > 1 && !query ? html`<div class="courses" role="group">${courses.map((c) => html`<button class="chip label-l" aria-pressed=${c === which} @click=${() => { which = c; draw(); }}><md-ripple></md-ripple>${c}</button>`)}</div>` : nothing}
-    <div class="pg weeks">${query ? found() : weeks()}</div></div>`, root);
+    <div class="pg ${query ? "" : "areas"}">${query ? found() : areas()}</div></div>`, root);
   draw();
-  // opens at the week the student is in
-  if (!query && !history.state?.y) { const el = root.querySelector(".here"); if (el && el.getBoundingClientRect().bottom > innerHeight - 100) el.closest(".week")!.scrollIntoView({ block: "center" }); }
+  // opens at the topic of today's lesson
+  if (!query && !history.state?.y) { const el = root.querySelector(".here"); if (el && el.getBoundingClientRect().bottom > innerHeight - 100) el.scrollIntoView({ block: "center" }); }
 }
 
 function one(root: HTMLElement, g: Graph, learner: Learner, t: Gate) {

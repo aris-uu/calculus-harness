@@ -30,8 +30,7 @@
 .papers .katex-display { overflow: auto hidden; }
 .papers .lain { display: grid; gap: 16px; }
 .papers .lain .sec { margin: 8px 0 0; }
-.papers .wk { display: grid; grid-template-columns: 28px 1fr; }
-.papers .wk > span { line-height: 48px; }
+.papers .area { display: grid; gap: 4px; }
 .papers .date { display: grid; gap: 12px; }
 .papers .date .sec { margin: 0; }
 .papers md-outlined-text-field { width: 100%; }

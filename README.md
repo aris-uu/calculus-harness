@@ -1,6 +1,6 @@
 # calc-trainer
 
-Finds where a student's gaps start, from arithmetic to the end of the course itself, MA1101 (Kalkulus I).
+Finds where a student's gaps start, from arithmetic to integrals and their uses.
 A short adaptive probe, then a results screen. No live LLM: everything is a static site. Progress lives in the browser, and a copy of each run is saved on the computer that serves the app.
 
 ## Run
@@ -87,11 +87,11 @@ Files that did not change are taken from `content/.cache`. After changing conten
 - `mc(...)`: choice, right option first.
 - `combo(...)`: a question that needs several skills at once.
 - Numbers are drawn at random within constraints (`where`), so one template gives many questions. Up to 40 versions of each are baked; raise `VARIANTS` for more.
-- `gates.py`: MA1101 topics and the skills they need. Their own skills and everything under them are what the probe covers ("core").
+- `gates.py`: the topics and their skills, and the basic skills that should become quick. The probe covers every skill.
 
 ## How the probe works
 
-`web/src/engine.ts`. Bayesian: 500 guesses at the whole student (an ability, plus mastered or not for every core skill), updated after each answer. The next question is the one expected to tell the most. It stops after 15 to 25 questions. It covers calculus as well as the foundations: someone without limits is hardly asked about derivatives, someone who has them is taken on to integrals. Runs saved before 2026-12-27 have no `calc` and keep to the foundations until they are continued.
+`web/src/engine.ts`. Bayesian: 500 guesses at the whole student (an ability, plus mastered or not for every skill), updated after each answer. The next question is the one expected to tell the most. It stops after 15 to 25 questions. It covers calculus as well as the foundations: someone without limits is hardly asked about derivatives, someone who has them is taken on to integrals. Runs saved before 2026-12-27 have no `calc` and keep to the foundations until they are continued.
 
 A right answer that took more than twice the student's own usual time counts less, down to 40% at six times (`trust` in `engine.ts`). It never counts against a skill. Time with the app in the background is left out.
 

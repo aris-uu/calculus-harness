@@ -12,7 +12,7 @@ import { check } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
 import { fill, openLesson } from "./lesson.ts";
 import type { PlotView } from "./plot.ts";
-import { bar, choose, copyLink, dock, dropBoard, fit, focusMain, lower, mline, nameOf, rule, onEnter, onHide, ring, snack, stopwatch, teachable, type Ctx, type Item, type Moved, type Sheet, type View } from "./playerui.ts";
+import { bar, choose, copyLink, dock, dropBoard, fit, focusMain, lower, mline, nameOf, rule, onEnter, onHide, pauses, ring, snack, stopwatch, teachable, type Ctx, type Item, type Moved, type Sheet, type View } from "./playerui.ts";
 import { openAlike, openKey, solution } from "./solution.ts";
 import { rich, svg, text } from "./tex.ts";
 import type { StepsView } from "./worksheet.ts";
@@ -33,7 +33,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const rules = new Map<string, Lesson>(); // rules of the skills in this question, fetched before anyone asks
   if (!quiet) await Promise.all([...new Set([own, ...(st ?? []).map((_, i) => skillAt(st, i, own))])].filter((k) => c.g.byId.get(k)?.les).map((k) => loadLesson(k).then((l) => { rules.set(k, l); }, () => {})));
   const model: Learner = await learner(c.g);
-  const d = structuredClone(d0 ?? draft0()), m = (d.more ??= {}), time = stopwatch(d.ms);
+  const d = structuredClone(d0 ?? draft0()), m = (d.more ??= {}), time = stopwatch(d.ms), pause = pauses(time), basic = !d0?.ms && a.skills.length === 1 && !!c.g.byId.get(own)?.basic?.q.includes(a.q);
   if (sheeted && !m.rows && d.lines.length > 1) { // kept from before the answer had a field of its own
     const old = d.lines.filter((l) => l.x);
     if (d.tries && rowsOf.length) { m.rows = [...old.map(() => -1), -1]; d.lines = [...old, { l: end, x: "" }]; } else d.lines = old.slice(-1);
@@ -64,7 +64,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const where = () => (st ? place(st, accepted(), d.at) : { step: 0, other: false });
   function mountWork(focus = true) {
     if (!typed) {
-      kind = kinds!.mountKind(work, q.kind, v, { seed: seedOf(`${c.s.id}${a.q}${n}`), onChange: () => { store(); draw(); }, onSubmit: answer });
+      kind = kinds!.mountKind(work, q.kind, v, { seed: seedOf(`${c.s.id}${a.q}${n}`), onChange: () => { pause.touch(); store(); draw(); }, onSubmit: answer });
       if ((d.value ?? d.part) !== undefined) kind.set(d.value ?? d.part);
     } else if (m.rows) {
       const n = d.lines.length - 1, rows = d.lines.map((l, i) => ({ ...l, step: m.rows![i] ?? -1, ...(!l.l && i < n && st?.[m.rows![i]] ? { name: st[m.rows![i]].d } : {}) }));
@@ -73,7 +73,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
       if (focus) { ws.focus(open < 0 ? n : open); }
     } else {
       const old = input;
-      input = mathinput!.mountMathInput(work, asked as InputVariant, { onSubmit: answer, onChange: store });
+      input = mathinput!.mountMathInput(work, asked as InputVariant, { onSubmit: answer, onChange: () => { pause.touch(); store(); } });
       old?.destroy();
       fill(work, d.lines.map((l) => l.x));
       if (focus) input.focus(0);
@@ -232,7 +232,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   // ---- ending ----
   const done = (out: "right" | "wrong" | "skip") => attempt({ q: a.q, v: n, item: v, skills: a.skills, mode: a.mode, labelled: a.labelled, ctx: c.s.id }, { ...d, ms: time.ms() }, { out, ...(ws ? { lines: d.lines.filter((l) => l.x) } : typed ? { typed: m.typed ?? d.lines.map((l) => l.x).filter(Boolean) } : { pick: d.value }) });
   async function right() {
-    store(); phase = "busy"; d.first ??= "right"; d.tries++; m.typed = undefined;
+    store(); phase = "busy"; d.first ??= "right"; pause.touch(); if (basic && !d.tries && !d.help && !m.rows) d.think = pause.longest(); d.tries++; m.typed = undefined;
     kind?.setDisabled(true); ws?.setDisabled(true); input?.setDisabled(true);
     const x = done("right"); time.stop();
     [moved] = await Promise.all([c.finish(x), dropBoard()]);

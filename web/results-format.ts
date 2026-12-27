@@ -63,7 +63,7 @@ function variant(v: any) {
 }
 export function readAttempts(x: any): Attempt[] {
   valid(fields(x, "name user attempts") && list(x.attempts, a => {
-    if (!fields(a, "id t q v item skills out first help tries ms mode labelled typed lines pick tag failed unknown stuck flagged ctx")) return false;
+    if (!fields(a, "id t q v item skills out first help tries ms mode labelled typed lines pick tag failed unknown stuck flagged ctx think pace")) return false;
     const v = a.item;
     return key(a.id) && integer(a.t) && key(a.q) && integer(a.v, 100000) &&
       variant(v) &&
@@ -74,6 +74,8 @@ export function readAttempts(x: any): Attempt[] {
       (a.lines === undefined || list(a.lines, l => fields(l, "l x") && str(l.l, 1024) && str(l.x, 4096), 128)) &&
       (a.failed === undefined || list(a.failed, key)) && (a.tag === undefined || a.tag === "" || key(a.tag)) &&
       (a.stuck === undefined || ["start","question","algebra","rule"].includes(a.stuck)) &&
+      (a.think === undefined || integer(a.think, 31 * 86400000)) &&
+      (a.pace === undefined || list(a.pace, p => Array.isArray(p) && p.length === 2 && key(p[0]) && integer(p[1], 31 * 86400000))) &&
       ["unknown","flagged","ctx"].every(k => a[k] === undefined || str(a[k], 4096)) && safe(a) &&
       new TextEncoder().encode(JSON.stringify(a)).length <= 32768;
   }, 40) && x.attempts.length);
@@ -91,22 +93,23 @@ export function readProfile(x: any): { profile: Profile; profileAt: number } {
     (t.paper === undefined || key(t.paper)) && (t.date === undefined || (str(t.date, 10) && /^\d{4}-\d\d-\d\d$/.test(t.date) && Number.isFinite(Date.parse(t.date)) && new Date(t.date).toISOString().startsWith(t.date))));
   return { profile: p, profileAt: x.profileAt };
 }
-const modes = ["guided","practice","detour","review","check","test","fix","mock","shared"];
+const modes = ["guided","practice","detour","review","check","test","fix","mock","shared","warm"];
 const question = (a: any) => key(a.q) && integer(a.v,100000);
 function activity(a: any) {
   if (!fields(a,"t q v skill skills mode labelled blanks supplied why") ||
     (a.supplied !== undefined && !list(a.supplied,key))) return false;
   if (a.t === "learn") return key(a.skill);
+  if (a.t === "warmed") return list(a.skills,key);
   if (!question(a)) return false;
   return a.t === "guided" ? key(a.skill) && list(a.blanks,i => integer(i,255)) :
     a.t === "problem" && list(a.skills,key) && modes.includes(a.mode) && typeof a.labelled === "boolean";
 }
 function draft(d: any) {
-  return fields(d,"lines at value part help steps tries ms first failed more") &&
+  return fields(d,"lines at value part help steps tries ms first failed more think pace") &&
     list(d.lines,l => fields(l,"l x") && str(l.l,1024) && str(l.x,4096),128) &&
     integer(d.at,256) && integer(d.help,6) && integer(d.tries) && integer(d.steps) && integer(d.ms) &&
     (d.failed === undefined || list(d.failed,key)) && (d.first === undefined || ["right","wrong"].includes(d.first)) &&
-    (d.more === undefined || fields(d.more,"card reached hintAt stuck flagged tag unknown missed declined key marked typed"));
+    (d.more === undefined || fields(d.more,"card reached hintAt stuck flagged tag unknown missed declined key marked typed shown rows"));
 }
 export function readDraft(x: any) {
   valid(fields(x,"user at session") && integer(x.at,Date.now()+86400000) && x.at > 0);
@@ -124,10 +127,10 @@ function practice(s: any, held = false) {
   const g = s.goal;
   valid(fields(g,"t id paper lost minutes") && (["today","review"].includes(g.t) ||
     (g.t === "fix" && key(g.paper) && list(g.lost,key)) ||
-    (["task","topic","skill","paper","cram","test","mock"].includes(g.t) &&
+    (["task","topic","skill","paper","cram","test","mock","warm"].includes(g.t) &&
       typeof g.id === "string" && /^[\w:-]+([/,][\w:-]+)*$/.test(g.id) && (g.t !== "cram" || integer(g.minutes,1440)))));
   if (s.queue !== undefined) valid(list(s.queue,t => fields(t,"id kind skills topic minutes done why") &&
-    str(t.id) && ["lesson","repair","review","mix","fix"].includes(t.kind) && list(t.skills,key) &&
+    str(t.id) && ["lesson","repair","review","mix","fix","warm"].includes(t.kind) && list(t.skills,key) &&
     (t.topic === undefined || key(t.topic)) && Number.isFinite(t.minutes) && t.minutes >= 0 && typeof t.done === "boolean"));
   for (const [n, max] of [[s.bar,1],[s.left,100000]]) if (n !== undefined) valid(typeof n === "number" && n >= 0 && n <= max);
   for (const n of [s.taskStart,s.taskMs]) if (n !== undefined) valid(integer(n));

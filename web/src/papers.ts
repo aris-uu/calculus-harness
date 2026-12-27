@@ -13,7 +13,7 @@ import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Attempt, Learner, Profile } from "./learn/types.ts";
 import { mocks, written } from "./learn/plan.ts";
-import { able, course, date, DAY, iso, learn, paperSkills, replan, target } from "./learning.ts";
+import { able, date, DAY, iso, learn, paperSkills, replan, target } from "./learning.ts";
 import { day, go, left, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { svg, text } from "./tex.ts";
 import "./papers.css";
@@ -22,7 +22,7 @@ const frame = (f: string) => dispatchEvent(new CustomEvent("frame", { detail: f 
 export async function show(root: HTMLElement, arg: string) {
   const g = await loadGraph(), learner = await learn.learner(g), [id, sub] = arg.split("/");
   if (id === "atur") return choose(root, g, sub);
-  const own = target(g), p = g.quizzes.find((q) => q.id === id) ?? (id === "lain" && own && !own.paper ? { id: "lain", title: own.title, en: own.title, min: 0, items: [], topics: own.topics, course: "", kind: "kuis" as const } : undefined);
+  const own = target(g), p = g.quizzes.find((q) => q.id === id) ?? (id === "lain" && own && !own.paper ? { id: "lain", title: own.title, en: own.title, min: 0, items: [], topics: own.topics, kind: "kuis" as const } : undefined);
   if (!p) return list(root, g, learner);
   if (sub === "perbaiki" && p.items.length) return repair(root, g, p);
   if (sub === "hasil" && last(g, p)) return outcome(root, g, learner, p);
@@ -123,15 +123,13 @@ function choose(root: HTMLElement, g: Graph, pre?: string) {
   const ok = () => (pick === "lain" ? topics.size > 0 : !!pick);
   const save = () => { const t: NonNullable<Profile["target"]> = { topics: pick === "lain" ? [...topics] : g.quizzes.find((q) => q.id === pick)!.topics, ...(pick === "lain" ? (name.trim() ? { title: name.trim() } : {}) : { paper: pick }), ...(when ? { date: when } : {}) }; learn.setProfile({ target: t, seen: true }); replan(); };
   const soon = (n: number) => iso(new Date(Date.now() + n * DAY));
-  const by = new Map<number, typeof g.gates>();
-  for (const t of course(g)) if (t.skills.length) by.set(t.week, [...(by.get(t.week) ?? []), t]);
   const draw = () => render(html`<div class="papers focus">${top({ back: "#/kuis" })}<div class="pg">
     <h1 class="wide">${known ? L("Kuis yang mana?", "Which quiz?") : L("Topik kuisnya apa saja?", "Which topics are on the quiz?")}</h1>
     ${known ? html`<ul class="group pick" role="radiogroup">${[...g.quizzes.map((q) => [q.id, title(q)]), ["lain", L("Kuis lain", "Another quiz")]].map(([id, n]) => html`<li class=${pick === id ? "on" : ""}><label class="row"><md-ripple></md-ripple>
       <md-radio touch-target="wrapper" name="paper" aria-label=${n} ?checked=${pick === id} @change=${() => { pick = id; draw(); }}></md-radio><span class="txt"><span class="head">${n}</span></span></label></li>`)}</ul>` : nothing}
     ${pick === "lain" ? html`<section class="lain"><md-outlined-text-field label=${L("Nama", "Name")} placeholder=${L("Kuis 3", "Quiz 3")} maxlength="60" .value=${name} @input=${(e: Event) => (name = (e.target as HTMLInputElement).value)}></md-outlined-text-field>
       <h2 class="sec">${L("Topik", "Topics")}${topics.size ? html`<span class="aside">${topics.size}</span>` : nothing}</h2>
-      ${[...by].map(([w, ts]) => html`<div class="wk"><span class="title-m muted" aria-label=${L(`Minggu ${w}`, `Week ${w}`)}>${w}</span><div class="chips">${ts.map((t) => html`<button class="chip label-l" aria-pressed=${topics.has(t.id)} @click=${() => { topics.has(t.id) ? topics.delete(t.id) : topics.add(t.id); draw(); }}><md-ripple></md-ripple>${topics.has(t.id) ? icon("check") : nothing}<span>${title(t)}</span></button>`)}</div></div>`)}</section>` : nothing}
+      ${g.strands.map((x) => html`<div class="area"><h3 class="title-s muted">${title(x)}</h3><div class="chips">${g.gates.filter((t) => t.strand === x.id).map((t) => html`<button class="chip label-l" aria-pressed=${topics.has(t.id)} @click=${() => { topics.has(t.id) ? topics.delete(t.id) : topics.add(t.id); draw(); }}><md-ripple></md-ripple>${topics.has(t.id) ? icon("check") : nothing}<span>${title(t)}</span></button>`)}</div></div>`)}</section>` : nothing}
     <section class="date"><h2 class="sec">${L("Kapan?", "When?")}</h2><div class="chips">
       ${([[1, L("Besok", "Tomorrow")], [2, L("Lusa", "In 2 days")], [7, L("Minggu depan", "Next week")]] as const).map(([n, l]) => html`<button class="chip label-l" aria-pressed=${when === soon(n)} @click=${() => { when = when === soon(n) ? "" : soon(n); draw(); }}><md-ripple></md-ripple><span>${l}</span></button>`)}</div>
       <md-outlined-text-field type="date" label=${L("Tanggal", "Date")} min=${soon(0)} .value=${when} @input=${(e: Event) => { when = (e.target as MdOutlinedTextField).value; draw(); }}></md-outlined-text-field></section>

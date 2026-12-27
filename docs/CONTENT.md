@@ -1,6 +1,8 @@
 # Writing content
 
-Read `content/dsl.py` (docstrings) and a neighbouring content file first. `D:/projects/learning/calc-course-plan.md` §5, §7, §9, §15 explain why it is built like this. `docs/SYLLABUS.md` has the course order and where to look in the reference book.
+Read `content/dsl.py` (docstrings) and a neighbouring content file first. `D:/projects/learning/calc-course-plan.md` §5, §7, §9, §15 explain why it is built like this. `docs/SYLLABUS.md` says where to look in the reference book; the app does not use it.
+
+Every skill belongs to one topic: `topic=`, or a line in `gates.py` (`gate(id, title, en, skills)`). The build stops if one has none. Mark a skill that must become automatic with `basic("ids", seconds)`.
 
 Everything a student sees is written and checked beforehand. No AI runs live, so **what you write is what they get**: it must be right, short and specific.
 

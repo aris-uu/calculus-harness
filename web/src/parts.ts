@@ -6,7 +6,7 @@ import { html, nothing, svg } from "lit";
 import type { Graph } from "./data.ts";
 import { lang, L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
-import type { Goal, Learner, Status } from "./learn/types.ts";
+import type { Fluency, Goal, Learner, Status } from "./learn/types.ts";
 import { able, begin, date, daysTo } from "./learning.ts";
 import "./parts.css";
 
@@ -31,6 +31,14 @@ export const mark = (s: Status, m?: { wins: number; need: number }, cls = "") =>
     : svg`<path class="fill" d=${COOKIE}/><path class="tick" d="M16.2 10.2A4.7 4.7 0 1 0 16.6 13.4M16.6 7.6v2.9h-2.9"/>`}</svg>`;
 };
 export const markOf = (learner: Learner, id: string, cls = "") => mark(learner.status(id), learner.mastery(id), cls);
+
+/** Fluent: the shape of lasting skills with a bolt. */
+export const fluencyMark = (s: Fluency["state"], cls = "") => { const n = fluencyName(s); return s === "fluent" ? html`<svg class="mark held ${cls}" viewBox="0 0 24 24" role="img" aria-label=${n}><title>${n}</title><path class="fill" d=${COOKIE}/><path class="tick" d="M13.2 6.2L8 13h3.6l-.8 4.8L16 11h-3.6z"/></svg>` : mark(s === "can" ? "can" : "new", undefined, cls); };
+export const fluencyName = (s: Fluency["state"]) => ({ no: L("Belum", "Not yet"), can: L("Bisa", "Can do"), fluent: L("Lancar", "Fluent") })[s];
+const sec = (ms: number) => Math.max(1, Math.round(ms / 1000));
+export const secs = (ms: number) => `${sec(ms)} ${L("detik", "s")}`;
+/** Thinking time, after what it was before. */
+export const seconds = (ms: number, was?: number) => html`<span class="secs">${was !== undefined && sec(was) !== sec(ms) ? html`${sec(was)} <span role="img" aria-label=${L("menjadi", "to")}>→</span> ` : nothing}<b>${secs(ms)}</b></span>`;
 
 const RANK: Status[] = ["held", "can", "refresh", "placed", "learning", "unsure", "missing", "new"];
 /** How far a group of skills is: one mark each while they fit, a bar beyond that. pop: how many of the last ready ones are new. */

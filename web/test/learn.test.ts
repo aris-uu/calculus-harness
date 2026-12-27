@@ -1,12 +1,12 @@
-// The model and the planner on a small made-up course: a (foundation) <- b <- c, d; an exam problem over c and d.
+// The model and the planner on a small made-up graph: a <- b <- c, d; an exam problem over c and d.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { prepare, type Graph } from "../src/data.ts";
 import * as log from "../src/learn/log.ts";
 import { learner } from "../src/learn/model.ts";
-import { advance, back, detour, mocks, startSession, today } from "../src/learn/plan.ts";
+import { advance, back, detour, mocks, startSession, today, tomorrow, turn, warmth } from "../src/learn/plan.ts";
 import { counted, progress } from "../src/coach.ts";
-import { readDraft } from "../results-format.ts";
+import { readAttempts, readDraft } from "../results-format.ts";
 import type { Activity, Attempt, Session } from "../src/learn/types.ts";
 
 const steps = (k: string) => [{ d: "one", x: "1", a: "1", k: "a" }, { d: "two", x: "2", a: "2", ...(k === "a" ? {} : { k: "b" }) }, { d: "three", x: "3", a: "3" }];
@@ -15,10 +15,10 @@ const meta = (id: string) => [id, "input", 4, 0, 1];
 const node = (id: string, lv: number, req: string[], topic?: string, les = true) => ({ id, strand: "S", title: id, en: id, lv, req, conf: [], ...(topic ? { topic } : {}), ...(les ? { les: 1 } : {}), qs: [meta(`${id}.0`), meta(`${id}.1`)] });
 const graph = (): Graph => prepare({
   strands: [], combos: [],
-  nodes: [node("a", 5, []), node("b", 6, ["a"], undefined, false), node("c", 7, ["b"], "t"), node("d", 7, ["b"], "t"), node("e", 8, ["c"], "u")],
-  gates: [{ id: "t", title: "T", en: "T", req: ["b"], week: 1, course: "MA1101", skills: [] }, { id: "u", title: "U", en: "U", req: [], week: 2, course: "MA1101", skills: [] }],
+  nodes: [node("a", 5, [], "s"), node("b", 6, ["a"], "s", false), node("c", 7, ["b"], "t"), node("d", 7, ["b"], "t"), node("e", 8, ["c"], "u")],
+  gates: ["s", "t", "u"].map((id) => ({ id, title: id, en: id })),
   exams: [{ id: "x_1", topics: ["t"], uses: ["c", "d"], pts: 10, qs: [meta("x_1.0")] }],
-  quizzes: [{ id: "k1", title: "K", en: "K", min: 60, items: ["x_1"], topics: ["t"], course: "MA1101", kind: "kuis" }],
+  quizzes: [{ id: "k1", title: "K", en: "K", min: 60, items: ["x_1"], topics: ["t"], kind: "kuis" }],
 });
 globalThis.fetch = (async (path: string) => {
   const id = path.split("/").at(-1)!.replace(".json", "");
@@ -34,7 +34,7 @@ type P = Extract<Activity, { t: "problem" }>;
 /** Answers the current activity and goes on. */
 async function play(g: Graph, s: Session, o: Partial<Attempt> = {}) {
   const a = s.now!;
-  if (a.t === "learn") return advance(g, s);
+  if (a.t === "learn" || a.t === "warmed") return advance(g, s);
   const x = attempt(a.t === "guided" ? { q: a.q, v: a.v, skills: [a.skill], mode: "guided", ...o } : { q: a.q, v: a.v, skills: a.skills, mode: a.mode, labelled: a.labelled, ...o });
   log.record(x);
   return advance(g, s, x);
@@ -105,14 +105,14 @@ test("a day has two to four tasks and is kept until something it rests on change
   const g = await student(), d = await today(g);
   assert.ok(d.tasks.length >= 2 && d.tasks.length <= 4);
   assert.deepEqual(d.tasks.map((t) => t.kind), ["lesson", "mix"], "nothing is held against an unknown foundation");
-  assert.equal(d.tasks[0].skills[0], "c");
+  assert.equal(d.tasks[0].skills[0], "a", "what the most other skills build on");
   assert.equal(d.tasks.reduce((s, t) => s + t.minutes, 0), 25);
-  wins("c", [[0, false], [1, false], [2, false]]);
+  wins("a", [[0, false], [1, false], [2, false]]);
   assert.deepEqual(await today(g), d);
   log.setProfile({ target: { topics: ["u"] } });
   assert.deepEqual((await today(g)).tasks.map((t) => t.skills[0])[0], "e");
 });
-test("a known gap below the course comes first, with what it is for", async () => {
+test("a known gap comes first, with what it is for", async () => {
   const g = await student();
   log.record(attempt({ q: "b.0", v: 0, skills: ["b"], ...wrong }));
   const [t] = (await today(g)).tasks;
@@ -145,7 +145,7 @@ test("a lesson has three problems alone at most, and stops after two misses in a
 });
 test("not there yet: something else the same day, and a short second try on another one, next to something new", async () => {
   const at = async (days: number, outs: string) => {
-    const g = await student(), old = clock; if (days) clock = Date.now() - days * 864e5;
+    const g = await student(), old = clock; log.setProfile({ target: { topics: ["t"] } }); if (days) clock = Date.now() - days * 864e5;
     [...outs].forEach((o, i) => log.record(attempt({ q: "c.1", v: i, skills: ["c"], ...(o === "w" ? wrong : {}) }))); clock = old;
     return g;
   };
@@ -405,4 +405,68 @@ test("an unfinished mock is put on hold and picked up where it was", async () =>
   assert.equal(mocks().length, 0); // handed in: nothing left to resume
   log.setSession({ ...mock, mock: { ...mock.mock!, drafts: [null] } });
   assert.equal(mocks().length, 0); // nothing written: nothing to keep
+});
+
+// ---- a warm-up ----
+
+const DAY = 864e5;
+/** Skill a becomes a basic one: b's steps use it. */
+const basics = async () => { const g = await student(); g.byId.get("a")!.basic = { q: ["a.0"], s: 4 }; g.byId.get("b")!.drill = ["a"]; g.byId.get("c")!.drill = ["a"]; log.setProfile({ target: { topics: ["t"] } }); return g; };
+const quick = (days: number, secs: number[], o: Partial<Attempt> = {}) => secs.forEach((x, i) => log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"], labelled: false, think: x * 1000, t: Date.now() - days * DAY + i, ...o })));
+
+test("fluent: right and quick on two different days; slow again when it slows down", async () => {
+  const g = await basics(), f = async () => { const x = (await learner(g)).fluency("a")!; return [x.state, x.slow]; };
+  assert.deepEqual(await f(), ["no", false]);
+  assert.equal((await learner(g)).fluency("b"), undefined);
+  quick(9, [9, 9, 9]); assert.deepEqual(await f(), ["can", true]);
+  quick(5, [3, 3, 3]); assert.deepEqual(await f(), ["can", false]);
+  quick(5, [3, 3]); assert.deepEqual(await f(), ["can", false], "the same day does not count twice");
+  quick(3, [3, 80, 3]); assert.deepEqual(await f(), ["fluent", false], "a break is not thinking time");
+  log.record(attempt({ q: "c.0", v: 0, skills: ["c"], mode: "guided", pace: [["a", 40000]] })); assert.deepEqual(await f(), ["can", true]);
+});
+test("only a lesson whose basic skills go right but slowly gets a warm-up", async () => {
+  let g = await basics();
+  assert.ok(!(await today(g)).tasks.some((t) => t.kind === "warm"), "not yet learnt: that is a lesson");
+  g = await basics(); quick(2, [9, 9, 9]);
+  const d = await today(g);
+  assert.deepEqual([d.tasks[0].kind, d.tasks[0].skills, d.tasks[0].why], ["warm", ["a"], { t: "warm", by: "c" }]);
+  assert.equal(d.tasks.reduce((s, t) => s + t.minutes, 0), 25);
+  g = await basics(); quick(5, [3, 3, 3]); quick(2, [3, 3, 3]);
+  assert.ok(!(await today(g)).tasks.some((t) => t.kind === "warm"), "fluent already");
+});
+test("after a repair the warm-up still comes right before its lesson, which keeps its time", async () => {
+  const g = await basics(); quick(2, [9, 9, 9]); log.record(attempt({ q: "b.0", v: 0, skills: ["b"], ...wrong, t: Date.now() - DAY }));
+  const { tasks } = await today(g);
+  assert.deepEqual(tasks.slice(0, 3).map((t) => t.kind), ["repair", "warm", "lesson"]);
+  assert.ok(tasks[2].minutes >= 7, `${tasks[2].minutes}`);
+});
+test("a warm-up ends with its result, and the lesson follows", async () => {
+  const g = await basics(); quick(2, [9, 9, 9]);
+  let s = await startSession(g, { t: "task", id: (await today(g)).tasks[0].id }); const seen: string[] = [];
+  while (s.now && seen.at(-1) !== "learn") { seen.push(name(s.now)); assert.ok(warmth(s) <= 1); s = await play(g, s, { think: 3000, ctx: s.id }); }
+  assert.deepEqual(seen, [...Array(5).fill("warm"), "warmed", "learn"]);
+  assert.ok(log.day()!.tasks[0].done);
+});
+test("one miss in a warm-up is a slip, the second one takes the skill out and brings it back as a lesson", async () => {
+  const g = await basics(); quick(2, [9, 9, 9]);
+  let s = await startSession(g, { t: "warm", id: "a" });
+  s = await play(g, s, { ...wrong, mode: "warm", ctx: s.id });
+  assert.ok((await learner(g)).known("a")); assert.equal(name(s.now), "warm");
+  s = await play(g, s, { ...wrong, mode: "warm", ctx: s.id });
+  assert.equal(name(s.now), "warmed");
+  assert.ok(!(await learner(g)).known("a") && log.deferred().includes("a"));
+  assert.ok((await tomorrow(g)).tasks.some((t) => t.kind === "repair" && t.skills[0] === "a"));
+});
+test("a missed skill returns after two others", () => {
+  const skills = ["x", "y", "z"], done: { k: string; ok: boolean }[] = [], order: string[] = [];
+  for (let i = 0; i < 40; i++) { const { next } = turn(skills, done, 4); if (!next) break; order.push(next); done.push({ k: next, ok: i !== 1 }); }
+  assert.equal(order.length, 12); assert.equal(order[1], "y"); assert.equal(order.indexOf("y", 2), 4);
+  assert.ok(order.every((k, i) => i > 9 || k !== order[i + 1]), order.join(""));
+});
+test("the server accepts warm-ups, their times and a saved result", () => {
+  const a = attempt({ q: "a.0", v: 0, skills: ["a"], mode: "warm", think: 2500, pace: [["a", 900]] });
+const draft = { lines: [], at: 0, help: 0, steps: 0, tries: 1, ms: 5, think: 2500, pace: [["a", 900]], more: { shown: [1], rows: [-1] } } as Session["draft"];
+  const now: Activity = { t: "problem", q: "a.0", v: 0, skills: ["a"], mode: "warm", labelled: false, why: { t: "warm", by: "c" } }, queue: Session["queue"] = [{ id: "w", kind: "warm", skills: ["a"], minutes: 1, done: false }];
+  for (const x of [now, { t: "warmed", skills: ["a"] } as Activity]) readDraft({ user: "x", at: 1, session: { id: "s", goal: { t: "warm", id: "a" }, minutes: 5, started: 1, ms: 0, done: [{ a: now, attempt: "k" }], now: x, open: [], queue, draft } });
+  assert.ok(readAttempts({ name: "x", attempts: [a] }).length === 1);
 });

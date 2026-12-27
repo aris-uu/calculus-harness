@@ -11,7 +11,7 @@ import { loadGraph, type Graph } from "./data.ts";
 import { L, title } from "./i18n.ts";
 import { googleLogo, icon, microsoftLogo, type IconName } from "./icon.ts";
 import type { Learner, Task, Why } from "./learn/types.ts";
-import { able, current, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target, thenNow } from "./learning.ts";
+import { able, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target, thenNow } from "./learning.ts";
 import { minutes, most, questions } from "./length.ts";
 import { cookieShape, day, go, left, mark, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { mocks, written } from "./learn/plan.ts";
@@ -92,48 +92,53 @@ function first(root: HTMLElement) {
 
 // ---- the plan ----
 
-const KIND: Record<Task["kind"], IconName> = { lesson: "book", repair: "repair", review: "refresh", mix: "shuffle", fix: "fix" };
+const KIND: Record<Task["kind"], IconName> = { lesson: "book", repair: "repair", review: "refresh", mix: "shuffle", fix: "fix", warm: "bolt" };
 const name = (g: Graph, id: string) => { const n = g.byId.get(id) ?? g.topic.get(id); return n ? title(n) : ""; };
 /** Inside a sentence; words like "f(x)", "UTS" or "Rolle" stay as they are. */
 const lower = (s: string) => (/^[A-Z][a-z]+( |$)/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const label = (g: Graph, t: Task) => {
   const [a, ...rest] = t.skills.map((s) => name(g, s));
+  if (t.kind === "warm") return L("Pemanasan", "Warm-up");
   if (t.kind === "mix") return L("Soal campuran", "Mixed problems");
   if (t.kind === "fix") return L("Perbaiki soal kuis", "Fix quiz problems");
   return html`${a}${rest.length ? html` <span class="more">+${rest.length}</span>` : nothing}`;
 };
+const under = (g: Graph, { why }: Task) => (why?.t === "warm" ? L(`Untuk ${lower(name(g, why.by))}`, `For ${lower(name(g, why.by))}`) : undefined);
 const SEEN = "calc-trainer.home"; // what was on the dashboard last time, so that only what is new moves
 interface Seen { day: string; done: string[]; ready: Record<string, number> }
 
 async function dashboard(root: HTMLElement, g: Graph) {
   let plan = await learn.today(g);
   let learner = await learn.learner(g), alive = true;
+  const over = () => { const t = (learn.day() ?? plan).tasks; return t.length > 0 && t.every((x) => x.done); };
+  let coming = over() ? await learn.tomorrow(g) : null;
   const old: Seen = (() => { try { return JSON.parse(sessionStorage.getItem(SEEN)!) ?? null; } catch { return null; } })() ?? { day: "", done: [], ready: {} };
   const fresh = (t: Task) => t.done && old.day === plan.date && !old.done.includes(t.id);
 
+  /** The quiz being studied for, if there is one. */
   const hero = () => {
-    const t = target(g), top_ = t ? undefined : g.topic.get(plan.tasks.find((x) => x.kind === "lesson")?.topic ?? "") ?? current(g, learner, learn.profile().hide);
-    if (!t && !top_) return nothing;
-    const ids = t ? paperSkills(g, t.paper ?? t) : top_!.skills, ready = ids.filter((i) => able(learner.state(i))).length, can = ids.filter((i) => learner.known(i)).length;
-    const k = t ? t.href : top_!.id, days = t?.date ? daysTo(t.date) : undefined, pop = k in old.ready ? Math.max(0, ready - old.ready[k]) : 0;
+    const t = target(g);
+    if (!t) return nothing;
+    const ids = paperSkills(g, t.paper ?? t), ready = ids.filter((i) => able(learner.state(i))).length, can = ids.filter((i) => learner.known(i)).length;
+    const k = t.href, days = t.date ? daysTo(t.date) : undefined, pop = k in old.ready ? Math.max(0, ready - old.ready[k]) : 0;
     old.ready[k] = ready;
-    const over = days !== undefined && days < 0, soon = days !== undefined && days >= 0 && days <= 2;
+    const past = days !== undefined && days < 0, soon = days !== undefined && days >= 0 && days <= 2;
     return html`<section class="target ${soon ? "soon" : ""}">
-      <a href=${t ? t.href : `#/topik/${top_!.id}`}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
-        <span class="title-m what">${t ? t.title : L(`Minggu ${top_!.week}`, `Week ${top_!.week}`)}</span>
-        <span class="wide when">${t ? (t.date ? left(t.date) : L("Tanggal belum diisi", "No date yet")) : title(top_!)}</span>
-        ${over ? nothing : html`${strip(learner, ids, 18, pop)}${can ? html`<span class="title-m">${L("Sudah bisa", "Can do")} ${ofTotal(can, ids.length)}</span>` : nothing}`}
+      <a href=${t.href}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
+        <span class="title-m what">${t.title}</span>
+        <span class="wide when">${t.date ? left(t.date) : L("Tanggal belum diisi", "No date yet")}</span>
+        ${past ? nothing : html`${strip(learner, ids, 18, pop)}${can ? html`<span class="title-m">${L("Sudah bisa", "Can do")} ${ofTotal(can, ids.length)}</span>` : nothing}`}
       </a>
-      ${over && t?.paper ? html`<div class="acts"><md-filled-tonal-button class="mid" href="${t.href}/perbaiki">${icon("fix", "icon")}${L("Perbaiki yang salah", "Fix the wrong ones")}</md-filled-tonal-button></div>`
-      : soon ? html`<div class="acts times" role="group" aria-labelledby="time"><span id="time" class="title-m">${L("Punya waktu berapa?", "How much time do you have?")}</span>${[20, 40, 90].map((m) => html`<md-filled-tonal-button @click=${() => go({ t: "cram", id: t!.paper?.id ?? t!.topics.join(","), minutes: m })}>${mins(m)}</md-filled-tonal-button>`)}</div>`
-      : t ? nothing : html`<md-text-button class="set" href="#/kuis/atur">${icon("event", "icon")}${L("Ada kuis?", "Quiz coming up?")}</md-text-button>`}
+      ${past && t.paper ? html`<div class="acts"><md-filled-tonal-button class="mid" href="${t.href}/perbaiki">${icon("fix", "icon")}${L("Perbaiki yang salah", "Fix the wrong ones")}</md-filled-tonal-button></div>`
+      : soon ? html`<div class="acts times" role="group" aria-labelledby="time"><span id="time" class="title-m">${L("Punya waktu berapa?", "How much time do you have?")}</span>${[20, 40, 90].map((m) => html`<md-filled-tonal-button @click=${() => go({ t: "cram", id: t.paper?.id ?? t.topics.join(","), minutes: m })}>${mins(m)}</md-filled-tonal-button>`)}</div>`
+      : nothing}
     </section>`;
   };
 
   const today = () => {
-    const s = learn.session(), tasks = (learn.day() ?? plan).tasks, all = tasks.length > 0 && tasks.every((t) => t.done), some = tasks.some((t) => t.done);
+    const s = learn.session(), tasks = (learn.day() ?? plan).tasks, all = over(), some = tasks.some((t) => t.done);
     const open = s && !s.ended && s.now ? s : null, own = open && open.goal.t !== "today" && open.goal.t !== "task", rest = tasks.filter((t) => !t.done).reduce((n, t) => n + t.minutes, 0), t = target(g);
-    const next = tasks.find((x) => !x.done), more = () => go(t?.paper ? { t: "paper", id: t.paper.id } : { t: "topic", id: t?.topics.find((x) => learner.gate(x) !== "can") ?? current(g, learner, learn.profile().hide).id });
+    const next = tasks.find((x) => !x.done), more = () => go(t?.paper ? { t: "paper", id: t.paper.id } : t?.topics.length ? { t: "topic", id: t.topics.find((x) => learner.gate(x) !== "can") ?? t.topics[0] } : { t: "today" });
     const list = html`<ul class="group tasks">
       ${mocks(s).map((m) => row({ click: () => go(m.goal), start: html`<span class="disc">${icon("timer")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, m.goal))}`, `Continue ${lower(goalName(g, m.goal))}`), end: `${written(m)}/${m.mock!.items.length}` }))}
       ${own ? row({ cls: "now", href: "#/latihan", start: html`<span class="disc">${icon("play")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, open.goal))}`, `Continue ${lower(goalName(g, open.goal))}`) }) : nothing}
@@ -141,12 +146,13 @@ async function dashboard(root: HTMLElement, g: Graph) {
         cls: `${x.done ? "done" : ""} ${fresh(x) ? "fresh" : ""} ${!own && x === next && open ? "now" : ""}`,
         ...(x.done ? { href: g.byId.has(x.skills[0]) ? `#/materi/${x.skills[0]}` : "#/topik" } : { click: () => go({ t: "task", id: x.id }) }),
         start: x.done ? html`<span class="disc">${mark("held")}</span>` : html`<span class="disc">${icon(KIND[x.kind])}</span>`,
-        head: label(g, x), end: x.done ? undefined : mins(x.minutes),
+        head: label(g, x), sub: x.done ? undefined : under(g, x), end: x.done ? undefined : mins(x.minutes),
       }))}</ul>`;
     if (all && !own) return html`<section class="today over"><div class="finish"><span class="shape">${cookieShape}${icon("check")}</span><h1 class="wide">${L("Selesai untuk hari ini", "Done for today")}</h1></div>${list}
       ${learner.due().length ? html`<ul class="group tasks">${row({ click: () => go({ t: "review" }), start: html`<span class="disc">${icon("refresh")}</span>`, head: L("Ulang yang tersisa", "Review the rest"), end: learner.due().length })}</ul>` : nothing}
-      <md-filled-tonal-button class="mid full" @click=${more}>${L("Lanjut lagi", "Keep going")}</md-filled-tonal-button></section>`;
-    return html`<section class="today"><h1 class="sec">${L("Hari ini", "Today")}${rest ? html`<span class="aside">${mins(rest)}</span>` : nothing}</h1>${list}
+      <md-filled-tonal-button class="mid full" @click=${more}>${L("Lanjut lagi", "Keep going")}</md-filled-tonal-button>
+      ${coming?.tasks.length ? html`<h2 class="sec">${L("Besok", "Tomorrow")}<span class="aside">${mins(coming.tasks.reduce((n, x) => n + x.minutes, 0))}</span></h2><ul class="group tasks">${coming.tasks.map((x) => row({ start: html`<span class="disc">${icon(KIND[x.kind])}</span>`, head: label(g, x), sub: under(g, x), end: mins(x.minutes) }))}</ul>` : nothing}</section>`;
+    return html`<section class="today"><h1 class="wide">${L("Hari ini", "Today")}${rest ? html`<span class="title-m muted">${mins(rest)}</span>` : nothing}</h1>${list}
       <md-filled-button class="mid full" @click=${() => (open ? (location.hash = "#/latihan") : tasks.length ? go({ t: "today" }) : more())}>${icon("play", "icon")}${open || some ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button></section>`;
   };
 
@@ -170,7 +176,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
   draw();
   const keep = () => sessionStorage.setItem(SEEN, JSON.stringify({ day: plan.date, done: (learn.day() ?? plan).tasks.filter((t) => t.done).map((t) => t.id), ready: old.ready }));
   keep();
-  const stop = learn.changed(async () => { if (!alive) return; if (plan.date === iso(new Date())) plan = await learn.today(g); learner = await learn.learner(g); draw(); keep(); });
+  const stop = learn.changed(async () => { if (!alive) return; if (plan.date === iso(new Date())) plan = await learn.today(g); learner = await learn.learner(g); coming = over() ? await learn.tomorrow(g) : null; draw(); keep(); });
   /** A new day, a new plan. */
   const wake = () => { if (!document.hidden && plan.date !== iso(new Date())) dispatchEvent(new HashChangeEvent("hashchange")); };
   document.addEventListener("visibilitychange", wake);

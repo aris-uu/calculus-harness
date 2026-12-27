@@ -5,16 +5,18 @@ import { lang } from "./i18n.ts";
 import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
-/** topic: the course topic it is taught in; without one it is a foundation skill (arithmetic to precalculus). core: the probe covers it. */
-export interface Skill extends NodeMeta { strand: string; title: string; en: string; conf: string[]; topic?: string; les?: 1 }
-/** A course topic. req: foundation skills it needs. skills: what is learnt in it, in order. */
-export interface Gate { id: string; title: string; en: string; req: string[]; week: number; course: string; skills: string[] }
+/** topic: the group it stands in; every skill has one. basic: it has to become automatic; its short questions, and the seconds a fluent student thinks at most. drill: the basic skills its steps use, the most used first. */
+export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; conf: string[]; topic: string; les?: 1; basic?: { q: string[]; s: number }; drill?: string[] }
+/** A topic: a group of skills. skills and strand (the area it is listed under) follow from the skills themselves. */
+export interface Gate { id: string; title: string; en: string; strand: string; skills: string[] }
 /** An exam-style problem over several skills. Ids start with "x_". */
 export interface Exam { id: string; topics: string[]; uses: string[]; pts: number; qs: QMeta[] }
-export interface Paper { id: string; title: string; en: string; min: number; items: string[]; topics: string[]; course: string; kind: "kuis" | "uts" | "uas" }
+export interface Paper { id: string; title: string; en: string; min: number; items: string[]; topics: string[]; kind: "kuis" | "uts" | "uas" }
 export interface Graph {
   strands: Strand[]; nodes: Skill[]; combos: ComboMeta[]; gates: Gate[]; exams: Exam[]; quizzes: Paper[];
   byId: Map<string, Skill>; topic: Map<string, Gate>; exam: Map<string, Exam>;
+  /** How many skills build on this one, directly or not. */
+  opens: Map<string, number>;
 }
 
 /** One step of a worked solution. d: what is done. x: its line (LaTeX). a: its value (LaTeX), if it can be asked; l: the left side of it.
@@ -77,7 +79,10 @@ export function prepare(g: any): Graph {
   g.quizzes ??= [];
   g.byId = new Map(g.nodes.map((n: Skill) => [n.id, n]));
   g.exam = new Map(g.exams.map((x: Exam) => [x.id, x]));
-  for (const t of g.gates as Gate[]) { const own = g.nodes.filter((n: Skill) => n.topic === t.id).map((n: Skill) => n.id); t.skills = [...(t.skills ?? []), ...own]; t.week ??= 0; t.course ??= "MA1101"; }
+  for (const t of g.gates as Gate[]) { const own = (g.nodes as Skill[]).filter((n) => n.topic === t.id); t.skills = own.map((n) => n.id); t.strand = own[0]?.strand ?? ""; }
+  const above = new Map<string, Set<string>>((g.nodes as Skill[]).map((n) => [n.id, new Set()]));
+  for (const n of (g.nodes as Skill[]).slice().reverse()) for (const r of n.req) { const x = above.get(r); if (x) { x.add(n.id); above.get(n.id)!.forEach((k) => x.add(k)); } } // the skills are in order: what builds on n comes after it
+  g.opens = new Map([...above].map(([k, x]) => [k, x.size]));
   g.topic = new Map(g.gates.map((t: Gate) => [t.id, t]));
   return g as Graph;
 }
@@ -85,10 +90,11 @@ export function loadGraph(): Promise<Graph> {
   if (!graph) { graph = json("graph.json").then(prepare); graph.catch(() => { graph = undefined; }); }
   return graph;
 }
-/** What has to be there before a topic: its foundations, and what its own skills build on from other topics. */
-export const before = (g: Graph, t: Gate): string[] => [...new Set([...t.req, ...t.skills.flatMap((k) => { const n = g.byId.get(k); return n?.topic ? n.req : []; })])].filter((k) => g.byId.get(k)?.topic !== t.id);
-/** What the probe may use: it only knows typed and choice questions. Runs from before it covered calculus (no `calc`) keep to the foundations. */
-export const probeNodes = (g: Graph, run: { calc?: 1 }): Skill[] => g.nodes.map((n) => ({ ...n, core: n.core && (!!run.calc || !n.topic), qs: n.qs.filter((q) => q.kind === "input" || q.kind === "mc") }));
+/** What has to be there before a topic: what its skills build on from other topics. */
+export const before = (g: Graph, t: Gate): string[] => [...new Set(t.skills.flatMap((k) => g.byId.get(k)?.req ?? []))].filter((k) => g.byId.get(k)?.topic !== t.id);
+const CALCULUS = ["L", "T", "P", "I", "X"]; // areas
+/** What the probe may use: it only knows typed and choice questions. Runs from before it covered calculus (no `calc`) keep to what comes before it. */
+export const probeNodes = (g: Graph, run: { calc?: 1 }): (Skill & NodeMeta)[] => g.nodes.map((n) => ({ ...n, core: !!run.calc || !CALCULUS.includes(n.strand), qs: n.qs.filter((q) => q.kind === "input" || q.kind === "mc") }));
 
 /** Puts the step texts shared by all versions back into each version. */
 export function full(qs: (Question & { st?: Partial<Step>[] })[]): Question[] {

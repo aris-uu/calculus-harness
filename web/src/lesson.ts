@@ -4,11 +4,14 @@ import { attempt, checkStep, draft0, skillAt, stepQuestion } from "./coach.ts";
 import { isInput, loadLesson, loadQuestion, type Graph, type Lesson, type Question } from "./data.ts";
 import { icon } from "./icon.ts";
 import { L } from "./i18n.ts";
+import * as log from "./learn/log.ts";
+import { learner } from "./learn/model.ts";
 import type { Activity, Draft } from "./learn/types.ts";
 import type { InputVariant } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
+import { secs } from "./parts.ts";
 import type { PlotView } from "./plot.ts";
-import { bar, copyLink, dock, dropBoard, fit, focusMain, mline, nameOf, rule, onEnter, onHide, sheet, stopwatch, type Ctx, type Sheet, type View } from "./playerui.ts";
+import { bar, copyLink, dock, dropBoard, fit, focusMain, mline, nameOf, rule, onEnter, onHide, pauses, sheet, stopwatch, type Ctx, type Sheet, type View } from "./playerui.ts";
 import { stepList } from "./solution.ts";
 import { rich, svg, text } from "./tex.ts";
 
@@ -60,10 +63,13 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
   const [q, { mountMathInput }] = await Promise.all([loadQuestion(a.q), import("./mathinput.ts")]);
   const n = a.v % q.v.length, v = q.v[n], st = v.st ?? [], d = structuredClone(d0 ?? draft0()), given = a.supplied ?? [];
   const blank = (i: number) => a.blanks.includes(i) && st[i].a !== undefined && !given.includes(st[i].k ?? "");
-  const open = new Set<number>(), time = stopwatch(d.ms), slot = document.createElement("div");
+  const open = new Set<number>(), time = stopwatch(d.ms), pause = pauses(time), slot = document.createElement("div");
   const got = (d.value ??= { ok: [], shown: [] }) as { ok: number[]; shown: number[] };
   let input: MathInput | undefined, said = "", done = false, dead = false;
   slot.className = "slot";
+  /** Thinking time of the steps that were right at once, and the basic skills among them that took far too long. */
+  const took = new Map<number, number>(), late: string[] = [];
+  let whole = !d0?.ms; // a step seen before the page was left has no fair time
   const store = () => { d.ms = time.ms(); if (input) d.lines = input.values().map((x) => ({ l: "", x })); c.save(d); };
   /** To the next blank; what is given in between appears on the way. */
   const go = async (fresh = true) => {
@@ -72,8 +78,8 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
     if (d.steps >= st.length) return end();
     const i = d.steps, sq = stepQuestion(v, st, i);
     slot.replaceChildren(); draw(); const old = input; // a field must be in the document before it is set up
-    input = mountMathInput(slot, sq as InputVariant, { onSubmit: () => answer(sq), onChange: store });
-    old?.destroy();
+    input = mountMathInput(slot, sq as InputVariant, { onSubmit: () => answer(sq), onChange: () => { pause.touch(); store(); } });
+    old?.destroy(); pause.reset();
     if (d.lines[0]?.x) fill(slot, d.lines.map((l) => l.x));
     store(); draw(); input.focus(0);
     requestAnimationFrame(() => page.querySelector(".step.now")?.scrollIntoView({ block: "center", behavior: "smooth" }));
@@ -82,7 +88,10 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
     const typed = input!.values(), r = checkStep(sq, typed), i = d.steps;
     if (r.kind === "nudge") return input!.nudge(r.field, r.code);
     d.tries++;
-    if (r.kind === "right") { got.ok.push(i); d.steps++; void go(); return; }
+    if (r.kind === "right") {
+      pause.touch();
+      if (whole && !d.more?.missed?.[i]) { const ms = Math.round(pause.longest()); took.set(i, ms); (d.pace ??= []).push([skillAt(st, i, a.skill), ms]); }
+      whole = true; got.ok.push(i); d.steps++; void go(); return; }
     d.first = "wrong"; (d.failed ??= []).push(skillAt(st, i, a.skill));
     const more = (d.more ??= {}), miss = (more.missed ??= {}); miss[i] = (miss[i] ?? 0) + 1;
     if (miss[i] >= 2) return give();
@@ -90,21 +99,24 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
     store(); draw();
   };
   /** Shows this step and goes on. */
-  const give = () => { const i = d.steps; got.shown.push(i); open.add(i); d.first ??= "wrong"; d.help = 5; d.steps++; void go(); };
+  const give = () => { const i = d.steps; whole = true; got.shown.push(i); open.add(i); d.first ??= "wrong"; d.help = 5; d.steps++; void go(); };
   const end = async () => {
     if (done) return; done = true; time.stop(); d.ms = time.ms();
     await dropBoard(); input?.destroy(); input = undefined;
     await c.finish(attempt({ q: a.q, v: n, item: v, skills: [a.skill], mode: "guided", labelled: true, ctx: c.s.id }, d, { out: got.shown.length ? "wrong" : "right" }));
+    const m = await learner(c.g);
+    if ((log.profile().minutes ?? 25) >= 10) late.push(...new Set((d.pace ?? []).map(([k]) => k).filter((k) => { const f = m.fluency(k); return f?.slow && f.state === "can"; })));
     if (dead) return; draw(); page.querySelector(".pv-body")!.scrollTo({ top: 1e5, behavior: "smooth" }); focusMain(page);
   };
   const draw = () => {
     render(html`${bar(c, { title: nameOf(c.g, a.skill), why: a.why, menu: [{ icon: "link", label: L("Salin tautan soal", "Copy link to the problem"), run: () => void copyLink(a.q, n) }] })}
       <div class="prompt pinned">${text(v.p)}${v.f ? html`<div class="figure">${rich(v.f)}</div>` : nothing}</div>
       <div class="pv-body" tabindex="-1">${stepList(st, { upto: st.length, open, g: c.g, own: a.skill, toggle: (i) => { open.has(i) ? open.delete(i) : open.add(i); draw(); },
+        end: (i) => (done && took.has(i) ? html`<span class="took label-l ${late.includes(skillAt(st, i, a.skill)) ? "late" : ""}">${secs(took.get(i)!)}</span>` : undefined),
         state: (i) => (i < d.steps ? (got.ok.includes(i) ? "ok" : got.shown.includes(i) ? "shown" : "") : i === d.steps ? "now" : "later"),
         line: (i) => (i < d.steps ? undefined : i > d.steps ? !blank(i) ? html`<span></span>` : html`<span class="gap" aria-label=${L("belum diisi", "still blank")}></span>`
           : html`${st[i].q ? html`<p class="body-l asks">${text(st[i].q!)}</p>` : nothing}${slot}<div class="hear" role="status">${said ? html`<p class="said body-l">${text(said)}</p>` : nothing}</div>`) })}</div>
-      ${done ? dock({ label: L("Lanjut", "Continue"), run: () => c.next() }) : html`<div class="pv-tools"><md-text-button @click=${give}>${L("Tunjukkan langkah ini", "Show this step")}</md-text-button></div>`}`, page);
+      ${done ? dock({ label: L("Lanjut", "Continue"), run: () => c.next() }, null, late.length ? html`<div class="row"><span class="pv-bolt">${icon("bolt")}</span><p class="body-l">${L(`${nameOf(c.g, late[0])} masuk pemanasan besok.`, `${nameOf(c.g, late[0])} is in tomorrow's warm-up.`)}</p></div>` : undefined) : html`<div class="pv-tools"><md-text-button @click=${give}>${L("Tunjukkan langkah ini", "Show this step")}</md-text-button></div>`}`, page);
     fit(page);
   };
   draw(); await go(false);

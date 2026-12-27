@@ -3,13 +3,12 @@
 // SIM_WORLD=plain (default): time says nothing about the skill. shaky: half of the gaps a student is ready for are half-learnt: often right, but slowly.
 // SIM_TIME=0: the engine is not told the time.
 // Prints, per student and per number of questions, the columns in COL.
+import { prepare, probeNodes } from "../src/data.ts";
 import { readFileSync } from "node:fs";
-import { Engine, rng, type NodeMeta, type Outcome, type QMeta, type Pick, type ComboMeta } from "../src/engine.ts";
+import { Engine, rng, type NodeMeta, type Outcome, type Pick, type ComboMeta } from "../src/engine.ts";
 const [n = "6", Q = "40", policy = "combo", seed0 = "0", mean = "3.1", parts = "0"] = process.argv.slice(2);
-const g = JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8"));
-const qm = ([id, kind, n, opts]: any): QMeta => ({ id, kind, n, opts });
-const nodes: NodeMeta[] = g.nodes.map((x: any) => ({ ...x, qs: x.qs.map(qm) }));
-const combos: ComboMeta[] = policy === "combo" ? g.combos.map((x: any) => ({ ...x, qs: x.qs.map(qm) })) : [];
+const g = prepare(JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
+const nodes: NodeMeta[] = probeNodes(g, { calc: 1 }), combos: ComboMeta[] = policy === "combo" ? g.combos : [];
 const shakyWorld = process.env.SIM_WORLD === "shaky", timed = process.env.SIM_TIME !== "0";
 const strandOf = new Map<string, string>(g.nodes.map((x: any) => [x.id, x.strand]));
 

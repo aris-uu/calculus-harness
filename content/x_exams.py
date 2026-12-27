@@ -84,7 +84,7 @@ q(r"Sebuah kotak tanpa tutup dengan alas persegi harus bervolume $#V# \text{ m}^
 quiz("kuis-19-okt", "Latihan kuis turunan", "Practice quiz on derivatives", 50, "k19_1 k19_2 k19_3 k19_4 k19_5", "deriv_rules deriv_trig chain implicit higher extrema sketch optim")
 
 # ==================== Latihan kuis 1: minggu 1-5 ====================
-exam("lk1_1", "reals ineq", "b_ineq_rat b_rat_add b_sign b_dist_sub b_ineq_not", 3)
+exam("lk1_1", "rational ineq", "b_ineq_rat b_rat_add b_sign b_dist_sub b_ineq_not", 3)
 numline(r"Tandai himpunan penyelesaian $\dfrac{#x+a#}{#x-b#} \geq 2$.", [("b", "a+2*b", "(]")], lo=-6, hi=12,
   steps=[S("Pindahkan semua ke kiri", r"\frac{#x+a#}{#x-b#} - 2 \geq 0", "b_ineq_rat", ask=r"Mengapa tidak langsung dikalikan dengan $#x-b#$?", why=r"Tanda $#x-b#$ belum diketahui. Kalau negatif, arah pertidaksamaannya berbalik."),
          S("Satukan penyebutnya", r"\frac{#x+a# - 2(#x-b#)}{#x-b#} = \frac{#a+2*b# - x}{#x-b#} \geq 0", "b_rat_add", ask="Bagaimana kedua suku digabung?", why=r"Minus mengenai seluruh $2(#x-b#)$."),
@@ -145,7 +145,7 @@ q(r"Tentukan persamaan garis singgung kurva $x^2 + xy + y^2 = #r[0]**2+r[0]*r[1]
          S("Tulis garisnya", r"y #+-r[1]*1# = #-Rational(2*r[0]+r[1],r[0]+2*r[1])#(x #+-r[0]*1#)", "c_line_pt", l="y =", a="r[1]-Rational(2*r[0]+r[1],r[0]+2*r[1])*(x-r[0])", ask="Garis lewat satu titik dengan kemiringan itu: apa persamaannya?", why=r"$y - y_1 = m(x - x_1)$.")],
   r=[(1, 1), (2, 1), (1, 2), (1, -1), (3, -1), (-1, 3), (2, -3), (-3, 2), (1, 3), (3, 1), (4, -1), (3, -2), (-2, 3), (-2, 4), (4, -3)], **ANY)
 
-quiz("latihan-kuis-1", "Latihan kuis 1", "Practice quiz 1", 50, "lk1_1 lk1_2 lk1_3 lk1_4 lk1_5", "reals ineq coords limit limit_trig cont deriv_def implicit")
+quiz("latihan-kuis-1", "Latihan kuis 1", "Practice quiz 1", 50, "lk1_1 lk1_2 lk1_3 lk1_4 lk1_5", "rational ineq coords limit limit_trig cont deriv_def implicit")
 
 # ==================== Latihan kuis 2: minggu 6-11 ====================
 exam("lk2_1", "related", "d_vol_cyl d_sim_var t_rel_setup t_related t_chain b_eq1", 3)
@@ -286,7 +286,7 @@ q(r"Tentukan panjang kurva $y = #a#\cosh\left(\frac{x}{#a#}\right)$ dari $x = 0$
 quiz("latihan-kuis-3", "Latihan kuis 3", "Practice quiz 3", 50, "lk3_1 lk3_2 lk3_3 lk3_4 lk3_5", "volume arclen lnexp growth ode1 invtrig hyper")
 
 # ==================== UTS 1: minggu 1-8 ====================
-exam("uts1_1", "reals ineq functions", "c_dom_mix b_abs_ineq b_rat_undef b_set b_ineq_not b_ineq c_dom_rt", 5)
+exam("uts1_1", "rational ineq functions", "c_dom_mix b_abs_ineq b_rat_undef b_set b_ineq_not b_ineq c_dom_rt", 5)
 numline(r"Tandai daerah asal $f(x) = \dfrac{\sqrt{|#x-a#| - #b#}}{#x-c#}$.", [(None, "a-b", "(]"), ("a+b", "c", "[)"), ("c", None, "()")], lo=-8, hi=10,
   steps=[S("Syarat akar", r"|#x-a#| - #b# \geq 0", "c_dom_rt", ask="Kapan akarnya terdefinisi?", why="Isi akar tidak boleh negatif, tetapi boleh nol."),
          S("Uraikan nilai mutlak", r"#x-a# \leq -#b# \text{ atau } #x-a# \geq #b#", "b_abs_ineq", ask=r"$|u| \geq #b#$ berarti $u$ berada di mana?", why=r"Jarak $u$ dari $0$ paling sedikit $#b#$, jadi ada dua bagian."),
@@ -392,10 +392,10 @@ q(r"Diketahui $f(x) = #x**3+q*x#$ pada $[0, #b#]$. Tentukan kemiringan tali busu
          S("Pilih yang di dalam selang", r"c = \frac{#b#}{\sqrt{3}}", "b_q_sqrt", l="c =", a="b/sqrt(3)", ask=r"Akar mana yang terletak di $(0, #b#)$?", why=r"$-\frac{#b#}{\sqrt{3}}$ berada di luar selang.")],
   b="2..5", q=[-3, -2, -1, 1, 2, 3, 4], where="b*b+q>0 and 6*(b*b+q) not in (6*(b**3+q*b),2*b*b,3*b)", **ANY)
 
-quiz("uts-1", "Latihan UTS 1", "Practice midterm 1", 100, "uts1_1 uts1_2 uts1_3 uts1_4 uts1_5 uts1_6 uts1_7 uts1_8", "reals ineq functions limit_def limit_inf limit_trig cont deriv_def deriv_rules related linapprox extrema sketch mvt", kind="uts")
+quiz("uts-1", "Latihan UTS 1", "Practice midterm 1", 100, "uts1_1 uts1_2 uts1_3 uts1_4 uts1_5 uts1_6 uts1_7 uts1_8", "rational ineq functions limit_def limit_inf limit_trig cont deriv_def deriv_rules related linapprox extrema sketch mvt", kind="uts")
 
 # ==================== UTS 2: minggu 1-8 ====================
-exam("uts2_1", "trigfn functions", "d_amp d_g_sin d_eq d_special_r b_eq2 b_eq1", 5)
+exam("uts2_1", "triggraphs trigeq", "d_amp d_g_sin d_eq d_special_r b_eq2 b_eq1", 5)
 q(r"Tinggi air di sebuah pelabuhan $H(t) = #A# + #2*B#\cos\left(#2*pi*t/P#\right)$ meter, dengan $t$ dalam jam. Tentukan tinggi maksimumnya, periodenya, dan waktu pertama ($t > 0$) saat tingginya $#A+s*B#$ meter.", ["A+2*B", "P", "Rational(P,3) if s<0 else Rational(P,6)"],
   {"2*B": ("d_amp", r"$#2*B#$ adalah amplitudo, diukur dari garis tengah $#A#$, bukan dari dasar."),
    "A+4*B": ("d_amp", r"Amplitudonya $#2*B#$. Tinggi maksimum adalah garis tengah ditambah satu amplitudo."),
@@ -486,7 +486,7 @@ q(r"Sebuah mobil melaju $#v# \text{ m/s}$ lalu direm dengan perlambatan tetap $#
          S("Isi waktunya", r"s(#Rational(v,a)#) = #Rational(v*v,a)# - #Rational(v*v,2*a)#", "b_eval_fr", l="s =", a="Rational(v*v,2*a)", ask="Berapa jarak sampai berhenti?", why=r"Tepat setengah dari jarak kalau kecepatannya tetap.")],
   v=[10, 12, 15, 16, 18, 20, 24, 25, 30], a="2..6", where="v%a==0")
 
-quiz("uts-2", "Latihan UTS 2", "Practice midterm 2", 100, "uts2_1 uts2_2 uts2_3 uts2_4 uts2_5 uts2_6 uts2_7", "coords functions trigfn limit deriv_rules higher extrema sketch optim antideriv ode", kind="uts")
+quiz("uts-2", "Latihan UTS 2", "Practice midterm 2", 100, "uts2_1 uts2_2 uts2_3 uts2_4 uts2_5 uts2_6 uts2_7", "coords triggraphs trigeq limit deriv_rules higher extrema sketch optim antideriv ode", kind="uts")
 
 # ==================== UAS 1: minggu 10-15 ====================
 exam("uas1_1", "riemann", "i_sigma_area f_sigma_p f_sigma_f i_def l_atinf", 5)

@@ -11,6 +11,8 @@ import sympy as sp
 from sympy.parsing.sympy_parser import parse_expr, standard_transformations
 
 NODES, STRANDS, GATES, COMBOS, EXAMS, QUIZZES = {}, [], [], {}, {}, []
+TOPICS = []   # (skill, topic) from gate()
+BASICS = []   # (skill, question ids, seconds) from basic()
 _cur = None
 _strand = None
 SYM = {c: sp.Symbol(c) for c in "xyztuhknrspqmvwPVAL"}
@@ -54,7 +56,7 @@ def strand(id, title, en):
 
 
 def node(id, title, en, req="", lv=1.0, conf="", topic=""):
-    """topic: id of the course topic (gate) this skill belongs to. Skills with a topic are taught in the course."""
+    """topic: id of the topic (gate) this skill belongs to; gates.py lists the skills that do not name theirs."""
     global _cur
     if id in NODES:
         raise Content(f"duplicate node {id}")
@@ -91,9 +93,9 @@ def exam(id, topics, uses, pts=3):
     EXAMS[id] = _cur
 
 
-def quiz(id, title, en, minutes, items, topics, course="MA1101", kind="kuis"):
+def quiz(id, title, en, minutes, items, topics, kind="kuis"):
     """A whole paper: items are exam ids."""
-    QUIZZES.append(dict(id=id, title=title, en=en, min=minutes, items=["x_" + i for i in items.split()], topics=topics.split(), course=course, kind=kind))
+    QUIZZES.append(dict(id=id, title=title, en=en, min=minutes, items=["x_" + i for i in items.split()], topics=topics.split(), kind=kind))
 
 
 def combo(id, uses):
@@ -106,9 +108,18 @@ def combo(id, uses):
     COMBOS[id] = _cur
 
 
-def gate(id, title, en, req, week=0, course="MA1101", skills=""):
-    """A course topic. req: foundation skills it needs. Its own skills are the nodes with topic=id, or the ones listed in `skills`."""
-    GATES.append(dict(id=id, title=title, en=en, req=req.split(), week=week, course=course, skills=skills.split()))
+def gate(id, title, en, skills=""):
+    """A topic: a group of skills on the topics page. Its skills are the ones listed in `skills`, or the nodes with topic=id."""
+    for k in skills.split(): TOPICS.append((k, id))
+    GATES.append(dict(id=id, title=title, en=en))
+
+
+def basic(skills, secs):
+    """Skills that should become automatic; they get warm-ups. secs: how long a fluent student thinks at most.
+    "t_pow:1" takes only that question of a skill, else all its typed and choice questions."""
+    for x in skills.split():
+        k, _, qs = x.partition(":")
+        BASICS.append((k, [f"{k}.{n}" for n in qs.split(",")] if qs else None, secs))
 
 
 def _params(params, let, where, seed, first=None):

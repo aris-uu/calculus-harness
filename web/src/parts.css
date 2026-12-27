@@ -35,6 +35,7 @@ h1.wide { font-size: 28px; line-height: 36px; }
 .mark.refresh .tick { stroke: var(--mark-due-tick, var(--md-sys-color-on-tertiary-container)); stroke-width: 1.9; }
 .mark.pop { animation: pop .7s .35s var(--spring) backwards; }
 @keyframes pop { from { transform: scale(0) rotate(-90deg); } }
+.secs b { font-weight: 600; color: var(--md-sys-color-on-surface); }
 .strip { display: flex; gap: clamp(3px, 1.4%, 8px); }
 .strip .mark { flex: 0 1 26px; min-width: 0; width: auto; height: auto; aspect-ratio: 1; }
 .track { display: flex; gap: 3px; height: 12px; }
@@ -112,3 +113,11 @@ md-filled-button.mid:active, md-filled-tonal-button.mid:active, md-outlined-butt
 .trouble { padding-top: 35dvh; justify-items: center; text-align: center; }
 /* answers with several parts (answers.ts) */
 .vals { display: inline-flex; flex-wrap: wrap; gap: 4px 20px; }
+
+/* a row of a group that opens */
+.turn { display: grid; transition: transform .3s var(--ease); }
+.turn.on { transform: rotate(180deg); }
+.group > .in { animation: page-in .25s var(--ease-in); }
+.group > .in ul { list-style: none; margin: 0; padding: 4px 0 12px; }
+.mini { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px; color: inherit; text-decoration: none; outline: none; font-size: 14px; line-height: 20px; }
+.mini .mark { width: 22px; height: 22px; }

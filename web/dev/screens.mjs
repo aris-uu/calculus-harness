@@ -15,7 +15,7 @@ export const screens = (id) => [
   ["home", "#/"], ["kuis", "#/kuis"], ["paper", `#/kuis/${id.quiz}`], ["atur", "#/kuis/atur"], ["tanggal", `#/kuis/atur/${id.quiz}`],
   ["salah", `#/kuis/${id.quiz}`, (p) => p.getByText("Perbaiki yang salah").click()],
   ["topik", "#/topik"], ["topic", `#/topik/${id.topic}`], ["materi", `#/materi/${id.skill}`],
-  ["kemajuan", "#/kemajuan"], ["riwayat", "#/kemajuan", (p) => p.getByText("Riwayat").click()],
+  ["kemajuan", "#/kemajuan"], ["dasar", "#/dasar", (p) => p.locator(".basics .col:last-child .row").first().click()], ["lancar", `#/materi/b_dist`], ["riwayat", "#/kemajuan", (p) => p.getByText("Riwayat").click()],
   ["hasil", "#/hasil", (p) => p.locator(".area").nth(1).click()],
   ["hasil topik", "#/hasil", (p) => p.locator("md-primary-tab").nth(1).click()], ["hasil jawaban", "#/hasil", (p) => p.locator("md-primary-tab").nth(2).click()],
   ["setelan", "#/setelan"], ["cetak", "#/cetak"], ["kelas", "#/kelas"], ["graf", "#/graf"],
@@ -26,7 +26,7 @@ export const screens = (id) => [
     const [a, b] = main.firstElementChild.children, o = { seed: 1, onChange() {}, onSubmit() {} };
     mountKind(a, kind, v, o); mountKind(b, kind, v, o).reveal();
   }, [kind, q])]),
-  ["lesson", "", (p) => begin(p, { t: "skill", id: id.skill })], ["mock", "", (p) => begin(p, { t: "mock", id: id.quiz })], ["review", "", (p) => begin(p, { t: "today" })],
+  ["lesson", "", (p) => begin(p, { t: "skill", id: id.skill })], ["mock", "", (p) => begin(p, { t: "mock", id: id.quiz })], ["pemanasan", "", (p) => begin(p, { t: "warm", id: "b_dist" })], ["review", "", (p) => begin(p, { t: "today" })],
 ];
 const begin = (p, goal) => p.evaluate(async (g) => { await (await import("/src/learning.ts")).begin(g); }, goal);
 /** Ids that the screens need, and a finished first test. */

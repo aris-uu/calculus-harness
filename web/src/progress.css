@@ -5,25 +5,10 @@
 .sum { display: grid; gap: 16px; }
 .sum p { display: flex; align-items: baseline; gap: 12px; }
 .sum b { font-size: 57px; line-height: 64px; font-weight: 700; font-stretch: 145%; letter-spacing: -.04em; color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; }
-.chart { margin: 0; outline: none; border-radius: 12px; }
-.chart:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
-.chart .area { position: relative; height: 128px; touch-action: pan-y; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
-.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.chart path { fill: none; stroke: var(--md-sys-color-primary); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.chart .at { stroke: var(--md-sys-color-outline); stroke-width: 1; }
-.chart i { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--md-sys-color-primary); box-shadow: 0 0 0 3px var(--md-sys-color-surface); }
-.chart .tip { position: absolute; top: -20px; transform: translateX(-50%); padding: 4px 8px; border-radius: 4px; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); white-space: nowrap; pointer-events: none; }
-.chart figcaption { display: flex; justify-content: space-between; padding-top: 8px; color: var(--md-sys-color-on-surface-variant); font-variant-numeric: tabular-nums; }
 .after { margin-top: 12px; }
 .stack { display: grid; gap: 12px; }
 .prog .trail { display: flex; align-items: center; gap: 8px; }
 .prog .sub .track { margin: 8px 0 4px; height: 8px; }
-.turn { display: grid; transition: transform .3s var(--ease); }
-.turn.on { transform: rotate(180deg); }
-.prog .in { animation: page-in .25s var(--ease-in); }
-.prog .in ul { list-style: none; margin: 0; padding: 4px 0 12px; }
-.mini { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px; color: inherit; text-decoration: none; outline: none; font-size: 14px; line-height: 20px; }
-.mini .mark { width: 22px; height: 22px; }
 .blank { padding-top: 20dvh !important; }
 .blank h2 { font-size: 28px; line-height: 36px; }
 

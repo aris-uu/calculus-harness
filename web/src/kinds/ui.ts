@@ -28,7 +28,8 @@ export interface KindView {
   reveal(): void;
   destroy(): void;
 }
-export interface KindOpts { seed: number; onChange(): void; onSubmit(): void }
+/** instant: a tap is the answer, and the options keep their places from one question to the next. */
+export interface KindOpts { seed: number; instant?: boolean; onChange(): void; onSubmit(): void }
 
 const all = { add, check, close, del, down, grip, out, up };
 const inner = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")]));

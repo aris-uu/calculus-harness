@@ -14,7 +14,7 @@ const key = "calc-trainer.print.v1";
 
 function skills(g: Graph, id: string) {
   const topic = g.topic.get(id);
-  return topic ? topic.skills.length ? topic.skills : topic.req : g.byId.has(id) ? [id] : [];
+  return topic ? topic.skills : g.byId.has(id) ? [id] : [];
 }
 function shuffled<T>(items: T[], n: number) {
   const copy = items.slice();

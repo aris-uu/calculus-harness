@@ -1,4 +1,4 @@
-// The skill graph: columns by prerequisite depth, bands by strand, MA1101 topics in the last column.
+// The skill graph: columns by prerequisite depth, bands by strand, topics in the last column.
 // Lines are drawn for the selected skill's chain only. A list view shows the same content.
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/chips/assist-chip.js";
@@ -14,7 +14,7 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/textfield/filled-text-field.js";
 import { html, nothing, render, svg as svgTpl } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import { isChoice, loadGraph, loadQuestions, type Graph, type Question, type Skill } from "./data.ts";
+import { before, isChoice, loadGraph, loadQuestions, type Graph, type Question, type Skill } from "./data.ts";
 import { key } from "./answers.ts";
 import { L, title as named } from "./i18n.ts";
 import { icon } from "./icon.ts";
@@ -122,7 +122,7 @@ export async function show(root: HTMLElement, arg: string) {
     sel = id; qs = undefined; pick.clear();
     chain = new Set();
     if (id) {
-      const t = gate.get(id), base = t ? [...t.req, ...t.skills] : combo.get(id)?.uses;
+      const t = gate.get(id), base = t ? t.skills : combo.get(id)?.uses;
       chain = walk(base ?? [id], (i) => g.byId.get(i)!.req);
       if (!base) {
         const up = walk([id], (i) => kids.get(i)!);
@@ -374,8 +374,8 @@ export async function show(root: HTMLElement, arg: string) {
         ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="found-st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: learner.gate(id) === "can" ? L("Sudah bisa", "Can do") : L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
           ${starts(id) ? html`<span class="found-st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
         ${c ? nothing : html`<md-filled-tonal-button href=${t ? `#/topik/${id}` : `#/materi/${id}`}>${t ? L("Buka topik", "Open the topic") : L("Buka materi", "Open the skill")}</md-filled-tonal-button>`}
-        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.skills.includes(id) || x.req.includes(id)).map((x) => x.id))}` : nothing}
-        ${t ? chipRow(L("Pelajari dulu", "Learn first"), t.req) : nothing}
+        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), [n.topic])}` : nothing}
+        ${t ? chipRow(L("Pelajari dulu", "Learn first"), before(g, t)) : nothing}
         ${c ? chipRow(L("Materi", "Skills"), c.uses) : nothing}
         ${t ? nothing : qs ? html`<div class="qs">${qs.map(question)}</div>` : html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`}
         ${n ? chipRow(L("Soal gabungan", "Combined problems"), g.combos.filter((x) => x.uses.includes(id)).map((x) => x.id)) : nothing}

@@ -2,8 +2,8 @@
 import type { Variant } from "../data.ts";
 
 /** guided: a worked example with blanks to fill in; never counts as a success. practice: normal, help allowed. detour: short repair inside another problem. review: due again. check: no help, no ticks per line; test: "I can do this already".
- *  fix: repairing a lost quiz question. mock: whole paper, marked at the end. shared: a single problem from a link. */
-export type Mode = "guided" | "practice" | "detour" | "review" | "check" | "test" | "fix" | "mock" | "shared";
+ *  fix: repairing a lost quiz question. mock: whole paper, marked at the end. shared: a single problem from a link. warm: a short question of a basic skill, for speed. */
+export type Mode = "guided" | "practice" | "detour" | "review" | "check" | "test" | "fix" | "mock" | "shared" | "warm";
 /** Highest help used: 0 none, 1 where, 2 question, 3 rule, 4 worked example like this, 5 next line, 6 the answer key. From 3 on it is not an independent success. */
 export type Help = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 /** What someone said when they tapped "I'm stuck". */
@@ -25,6 +25,8 @@ export interface Attempt {
   unknown?: string;                  // a wrong answer nobody has written a response for
   stuck?: Stuck; flagged?: string;   // "this feedback is wrong"
   ctx?: string;                      // session or paper
+  think?: number;                    // ms: the longest pause before or while answering. Only where the answer is all there was to write
+  pace?: [skill: string, ms: number][]; // the same for steps that were right the first time
 }
 
 export type SkillState = "new" | "learning" | "can" | "held" | "refresh"; // held: also passed a delayed check. refresh: could do it, due again
@@ -41,17 +43,19 @@ export type Goal =
   | { t: "cram"; id: string; minutes: number }           // paper or topic ids joined by ","; the time there is
   | { t: "fix"; paper: string; lost: string[] }          // exam problem ids
   | { t: "test"; id: string }                            // test out of a skill
+  | { t: "warm"; id: string }                            // a warm-up for one basic skill
   | { t: "mock"; id: string };                           // a whole paper, marked at the end
 /** Why the student gets this now; shown as a short label. */
-export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" } | { t: "again" };
+export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" } | { t: "again" } | { t: "warm"; by: string };
 /** Prerequisites for which the player can supply the corresponding step. */
 export type Activity = { supplied?: string[] } & (
   | { t: "learn"; skill: string; why?: Why }             // explanation, then the worked example step by step
   | { t: "guided"; q: string; v: number; skill: string; blanks: number[]; why?: Why } // the same kind of problem with some steps (numbers) left for the student
   | { t: "problem"; q: string; v: number; skills: string[]; mode: Mode; labelled: boolean; why?: Why }
+  | { t: "warmed"; skills: string[]; why?: Why }         // how the warm-up went
 );
-/** One thing to do today. lesson: a new skill, all stages. repair: a gap below the course. review: due skills together. mix: small unlabelled quiz over recent skills. fix: quiz correction. */
-export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
+/** One thing to do today. lesson: a new skill, all stages. repair: a gap below it. review: due skills together. mix: small unlabelled quiz over recent skills. fix: quiz correction. warm: short questions of basic skills the lesson uses. */
+export interface Task { id: string; kind: "lesson" | "repair" | "review" | "mix" | "fix" | "warm"; skills: string[]; topic?: string; minutes: number; done: boolean; why?: Why }
 /** The plan of a day: made once, on the first visit of that day, and kept; finished tasks stay in it. */
 export interface Day { date: string; tasks: Task[]; minutes: number;
   /** What it was made from; until a task is done, a new target, first test or older answers from another device make it anew. */
@@ -75,7 +79,7 @@ export interface Session {
 /** One task under way. wins: versions solved alone; misses: in a row; guided of need: fill-in problems; known: could do it before; test: no help, to skip the lesson. stage, repair: the steps of a quiz correction, and the skill that failed. */
 export interface Run { wins: string[]; fast: number; misses: number; count: number; guided: number; need: number; learnt?: boolean; known?: boolean; test?: boolean; stage?: "retry" | "step" | "repair" | "fresh" | "end"; repair?: string }
 /** Unfinished work on a problem: everything needed to come back to the same line. part: an answer without typing that is not complete yet, so not to be checked. */
-export interface Draft { lines: Line[]; at: number; value?: unknown; part?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[];
+export interface Draft { lines: Line[]; at: number; value?: unknown; part?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[]; think?: number; pace?: [string, number][];
   /** The player's own notes: what it has said and shown on this question so far. */
   more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[];
     /** Hint levels shown for the step in hintAt. */ shown?: number[];
@@ -99,6 +103,14 @@ export interface Profile {
   seen?: boolean;     // has been through the first choice
   hide?: string[];    // topics the student has put aside
   share?: Record<string, boolean>; // class id: may the lecturer see me by name
+}
+/** How quick a basic skill goes. no: can't do it yet. can: right, but not yet quick on two days. fluent: right and quick on two days. */
+export interface Fluency {
+  state: "no" | "can" | "fluent";
+  /** Days with right answers, oldest first: t is in that day, ms the usual thinking time. quick: right and quick that day. */
+  days: { t: number; ms: number; quick: boolean }[];
+  /** Slow the last time, or while solving something bigger. */
+  slow: boolean;
 }
 /** The one source for what a student can do. Screens, plan and class summary read it from here and never work it out from the first test or the attempts themselves. */
 export interface Learner {
@@ -129,5 +141,7 @@ export interface Learner {
   /** Problems once lost that the student has since shown they can do: for "then and now". */
   thenAndNow(): Attempt[]; // not "then": a function of that name would make `await learner(g)` hang
   attempts(skill?: string): Attempt[];
+  /** undefined: not a basic skill. */
+  fluency(skill: string): Fluency | undefined;
   sessionsThisWeek(): number;
 }

@@ -4,11 +4,11 @@ python content/build.py [--sample out.txt]     VARIANTS=5 for a quick build whil
   --only i_deriv,j_apps    builds and checks just these files, writes no public files
 CONTENT_LANG=en python content/build.py [--missing out.json]     the English texts, into web/public/en
 """
-import hashlib, importlib, json, os, pickle, shutil, sys, time
+import collections, hashlib, importlib, json, os, pickle, shutil, sys, time
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 import dsl
-MODS = [m for m in ("a_arith", "b_algebra", "c_functions", "d_trig", "e_explog", "f_more", "g_combo", "gates", "gates2", "h_limit", "i_deriv", "j_apps", "k_integral", "l_transc", "n_techint", "o_series", "p_space", "r_partial", "s_double", "t_ode", "x_exams", "x_exams2") if os.path.exists(os.path.join(os.path.dirname(__file__), m + ".py"))]
+MODS = [m for m in ("a_arith", "b_algebra", "c_functions", "d_trig", "e_explog", "f_more", "g_combo", "gates", "h_limit", "i_deriv", "j_apps", "k_integral", "l_transc", "n_techint", "o_series", "p_space", "r_partial", "s_double", "t_ode", "x_exams", "x_exams2") if os.path.exists(os.path.join(os.path.dirname(__file__), m + ".py"))]
 
 
 PARTS = 3
@@ -26,7 +26,7 @@ def load(mod, part):
             return data
     dsl.PART = (part, PARTS)
     importlib.import_module(mod)
-    data = dsl.NODES, dsl.STRANDS, dsl.GATES, dsl.COMBOS, dsl.EXAMS, dsl.QUIZZES, dsl.MISSING
+    data = dsl.NODES, dsl.STRANDS, dsl.GATES, dsl.COMBOS, dsl.EXAMS, dsl.QUIZZES, dsl.MISSING, dsl.TOPICS, dsl.BASICS
     os.makedirs(os.path.dirname(path), exist_ok=True)
     pickle.dump((key, data), open(path, "wb"))
     return data
@@ -61,16 +61,25 @@ def check():
             if u not in N: errs.append(f"{n['id']}: unknown skill {u}")
     for z in dsl.QUIZZES:
         errs += [f"paper {z['id']}: unknown problem {i}" for i in z["items"] if i not in dsl.EXAMS] + [f"paper {z['id']}: unknown topic {t}" for t in z["topics"] if t not in topics]
-    for g in dsl.GATES:
-        errs += [f"topic {g['id']}: unknown skill {s}" for s in g["skills"] if s not in N]
+    if len(topics) < len(dsl.GATES): errs.append("two topics with one id")
+    for k, t in dsl.TOPICS:   # every skill has exactly one topic
+        if k not in N: errs.append(f"topic {t}: unknown skill {k}")
+        elif "topic" in N[k]: errs.append(f"{k}: in topic {N[k]['topic']} and in {t}")
+        else: N[k]["topic"] = t
+    for k, qs, secs in dsl.BASICS:
+        if k not in N: errs.append(f"basic: unknown skill {k}"); continue
+        quick = [x["id"] for x in N[k]["qs"] if x["kind"] in ("input", "mc") and (qs is None or x["id"] in qs)]
+        if len(quick) < len(qs or [0]): errs.append(f"basic {k}: no such typed or choice question")
+        N[k]["basic"] = dict(q=quick, s=secs)
+    for n in N.values():   # the basic skills its steps use, the most used first
+        used = collections.Counter(k for qq in n["qs"] for k in {s.get("k") for v in [*qq["v"], qq] for s in v.get("st", [])} if k != n["id"] and "basic" in N.get(k, ()))
+        if used: n["drill"] = [k for k, _ in used.most_common()]
+    errs += [f"{n['id']}: no topic" for n in N.values() if "topic" not in n]
+    errs += [f"topic {t}: no skills" for t in topics - {n.get("topic") for n in N.values()}]
     for c in dsl.COMBOS.values():
         for t in c["uses"] + [b[1] for qq in c["qs"] for v in qq["v"] for b in v.get("bad", [])] + [t for qq in c["qs"] for v in qq["v"] for t in v.get("t", [])]:
             if t and t not in N:
                 errs.append(f"combo {c['id']}: unknown node {t}")
-    for g in dsl.GATES:
-        for r in g["req"]:
-            if r not in N:
-                errs.append(f"gate {g['id']}: unknown node {r}")
     # topological order, cycle check, redundant edges
     order, state = [], {}
 
@@ -112,11 +121,11 @@ if __name__ == "__main__":
     jobs = [(m, i) for m in mods for i in range(1 if m.startswith("gates") else PARTS)]
     miss = set()
     with ProcessPoolExecutor(min(4, (os.cpu_count() or 2) - 1), max_tasks_per_child=1) as ex:
-        for (m, part), (ns, st, ga, co, xs, qz, mi) in zip(jobs, ex.map(load, *zip(*jobs))):
+        for (m, part), (ns, st, ga, co, xs, qz, mi, tp, ba) in zip(jobs, ex.map(load, *zip(*jobs))):
             merge(dsl.NODES, ns, part); merge(dsl.COMBOS, co, part); merge(dsl.EXAMS, xs, part)
             if part == 0:
                 have = {s["id"] for s in dsl.STRANDS}
-                dsl.STRANDS.extend(s for s in st if s["id"] not in have); dsl.GATES.extend(ga); dsl.QUIZZES.extend(qz)
+                dsl.STRANDS.extend(s for s in st if s["id"] not in have); dsl.GATES.extend(ga); dsl.TOPICS.extend(tp); dsl.BASICS.extend(ba); dsl.QUIZZES.extend(qz)
             miss |= mi
     N = dsl.NODES
     count = lambda ns: (len(ns), sum(len(n["qs"]) for n in ns), sum(1 for n in ns if "lesson" in n), sum(1 for n in ns for x in n["qs"] if "st" in x or any("st" in v for v in x["v"])))
@@ -125,16 +134,10 @@ if __name__ == "__main__":
     if "--missing" in sys.argv: json.dump(sorted(miss), open(sys.argv[sys.argv.index("--missing") + 1], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if not only:
         errs, order, anc, dropped = check()
-        core = set()
-        for g in dsl.GATES:
-            if g["course"] != "MA1101": continue   # the probe covers the first course and everything under it
-            for r in g["req"] + g["skills"] + [i for i in order if N[i].get("topic") == g["id"]]:
-                if r in anc: core |= {r} | anc[r]
-        for i in order: N[i]["core"] = i in core
         for e in errs: print("ERROR", e)
         if errs: sys.exit(1)
         nodes = [N[i] for i in order]
-        print(f"{sum(len(n['req']) for n in nodes)} edges ({len(dropped)} redundant removed), {sum(n['core'] for n in nodes)} core, {len(dsl.GATES)} topics, {len(dsl.COMBOS)} compound, {len(dsl.QUIZZES)} papers")
+        print(f"{sum(len(n['req']) for n in nodes)} edges ({len(dropped)} redundant removed), {len(dsl.GATES)} topics, {len(dsl.BASICS)} basic skills, {len(dsl.COMBOS)} compound, {len(dsl.QUIZZES)} papers")
         pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "public")
         if dsl.LANG != "id": pub = os.path.join(pub, dsl.LANG)   # same questions, other texts
         put = lambda path, d: json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

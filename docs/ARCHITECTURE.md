@@ -12,8 +12,8 @@ One line: **open it, see today's plan, press one button, learn one thing properl
 
 ### Dashboard (Beranda)
 From top to bottom, on a phone one screen without scrolling for the first three:
-1. **Target**: next quiz or exam, days left, "Siap 7 dari 12" as a count of demonstrated skills, never a predicted grade. Without a target: the course week the student is in.
-2. **Hari ini**: 2 to 4 tasks (`Task`) with kind, skill names, minutes and done state, and one large button, "Mulai" / "Lanjutkan", which runs them in order, with the reviews in between. Any task can be tapped by itself. When all are done, a calm finished state with "Lanjut lagi" for more.
+1. **Target**: next quiz or exam, days left, "Siap 7 dari 12" as a count of demonstrated skills, never a predicted grade. Only there when a quiz has been chosen; otherwise "Hari ini" is the heading of the page.
+2. **Hari ini**: 2 to 4 tasks (`Task`) with kind, skill names, minutes and done state, the warm-up right before the lesson it is for, and one large button, "Mulai" / "Lanjutkan", which runs them in order, with the reviews in between. Any task can be tapped by itself. When all are done, a calm finished state with "Lanjut lagi" for more, and tomorrow's plan under "Besok".
 3. **Minggu ini**: the week as 7 dots and "2 dari 3 sesi". No streaks, no loss.
 4. **Baru dikuasai**, and one "dulu dan sekarang" card when there is one.
 
@@ -30,8 +30,21 @@ Wide screens: two columns, navigation rail instead of the bottom bar.
 The bar shows what is still left if all goes well (`ahead` and `measure` in `plan.ts`): it never goes back and is full only at the end.
 Someone who gets the first two independent problems right at a good pace is not made to do more. "Aku sudah bisa" on the first screen starts a test (`Mode "test"`, 2–3 problems without help).
 
+### Warm-up (`Task.kind = "warm"`, `src/warm.ts`, 2026-12-27)
+Basic skills have to become quick, so that they cost no attention inside longer problems.
+- **Which skills**: 50, marked with `basic(...)` in `content/gates.py`, each with the seconds a practised student needs. The build notes which of them a skill's steps use (`drill`).
+- **When**: only if today's lesson leans on basic skills that go right but not quickly, or were never timed. At most three skills, about 3 minutes, right before that lesson, which follows by itself.
+- **How**: mixed short questions, four per skill (five for one skill alone). No clock on the screen, only a progress bar. Right goes on by itself; a tap on an option is the answer. A missed skill comes back after two others. The second miss takes it out: it gets a lesson the next day.
+- **Thinking time** is the longest pause before or while answering (`pauses` in `playerui.ts`), first tries without help only. Nothing is noted for a question that was reopened, or when the pause is over a minute.
+- **Bisa / Lancar** (`fluency` in `model.ts`): fluent is right and quick on two different days. The limit stretches up to twice for students who are slower throughout. Being slow never holds back a lesson and never counts as a mistake.
+- **Fill-ins** show the time of each step that was right at once. A basic step that took more than three times its limit goes into the next warm-up.
+- `#/dasar` shows all basic skills; a skill's own page has the times and "Latih 1 menit". `node dev/play.mjs <server> <out> warmup|single|pace` plays them.
+
 ### Detour
 When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" with two buttons, do it now (about 3 minutes) or show this step and go on. Then learn → 2 to 4 short problems → back to the very same line. At most two deep; deeper gaps are given as the step's answer and become a `repair` task for another day.
+
+## All skills are equal (decided 2026-12-27)
+The graph (`graph.json`) is the only source for what there is and what comes first. There are no courses or weeks in the data or on the screens. Every skill is in exactly one topic, every topic in one area. What a topic needs follows from the edges. Without a quiz the plan finishes the topic already begun, then takes what the most other skills build on (`route` in `plan.ts`).
 
 ## Rules for every screen
 - Material 3: components, colour roles, type scale, shape, state layers, motion. No filler text, subtitles, taglines, emoji or explanatory captions. A control has a plain label or a clear icon with an accessible name and tooltip.
@@ -58,8 +71,8 @@ When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" wit
 | `src/learn/model.ts` | `learner(g): Promise<Learner>`: pure function of probe and attempts, and the **only** source for what a student can do (decided 2026-12-27). Screens, plan, results and map read `status`, `known`, `verdict`, `gate`, `gaps` and `start` from it; none of them runs the engine or sets thresholds |
 | `src/learn/fsrs.ts` | FSRS-7 |
 | `src/learn/plan.ts` | `today()`, `startSession(goal)`, `advance(session, result)`, `detour(...)` |
-| `src/player.ts` + `src/problem.ts`, `src/lesson.ts` | runs a `Session`: learn, guided, problem, detour, end screen. Routes `latihan` (current session) and `soal/<qid>/<v>` (shared problem) |
-| `src/home.ts`, `topics.ts`, `skill.ts`, `papers.ts`, `progress.ts`, `settings.ts`, `shell.ts` | screens and navigation |
+| `src/player.ts` + `src/problem.ts`, `src/lesson.ts`, `src/warm.ts` | runs a `Session`: warm-up, learn, guided, problem, detour, end screen. Routes `latihan` (current session) and `soal/<qid>/<v>` (shared problem) |
+| `src/home.ts`, `topics.ts`, `skill.ts`, `papers.ts`, `progress.ts`, `basics.ts`, `settings.ts`, `shell.ts` | screens and navigation |
 | `src/classes.ts`, `src/sheet.ts` | lecturer page, printable sheets, quiz builder |
 | `worker.ts`, `auth.ts`, `migrations/`, `results-server.ts` | server on Cloudflare and on this PC |
 | `src/probe.ts`, `results.ts`, `graph.ts`, `engine.ts` | the first test, its results, the full graph |

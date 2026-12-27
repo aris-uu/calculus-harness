@@ -18,6 +18,8 @@ export interface ListOptions {
   learn?(skill: string): void;
   /** The student says that their own work departs here. */
   mark?(i: number): void;
+  /** At the end of the first line of a step. */
+  end?(i: number): unknown;
   /** Shown under one step: the student's own line. */
   under?(i: number): unknown;
   /** Replaces the line of a step: a field, or nothing yet. */
@@ -30,7 +32,7 @@ export function stepList(st: Step[], o: ListOptions): TemplateResult {
     const why = !!s.w && o.state?.(i) !== "now" && o.state?.(i) !== "later", open = why && o.open.has(i), k = skillAt(st, i, o.own), is = o.state?.(i) ?? "";
     return html`<li class="step ${is} ${i === o.upto - 1 ? "last" : ""}">
       <span class="n" aria-hidden="true">${is === "ok" ? icon("check") : i + 1}</span>
-      <div class="do"><span class="title-s">${text(s.d)}</span>${why ? html`<button class="why label-l" aria-expanded=${open} @click=${() => o.toggle(i)}><md-ripple></md-ripple>${L("Kenapa?", "Why?")}</button>` : nothing}</div>
+      <div class="do"><span class="title-s">${text(s.d)}</span>${why ? html`<button class="why label-l" aria-expanded=${open} @click=${() => o.toggle(i)}><md-ripple></md-ripple>${L("Kenapa?", "Why?")}</button>` : nothing}${o.end?.(i) ?? nothing}</div>
       ${o.line?.(i) ?? mline(s.x)}
       ${why ? html`<div class="reason ${open ? "open" : ""}" ?inert=${!open}><div><p class="body-m">${text(s.w!)}</p>
         ${(o.learn && k !== o.own && teachable(o.g, k)) || o.mark ? html`<div class="links">

@@ -1,5 +1,7 @@
 # Course syllabus (ITB, 2019 version)
 
+Background for authors only. The app, the plan and the data do not follow it: the graph does that (ARCHITECTURE.md, "All skills are equal").
+
 Reference book: Varberg, Purcell, Rigdon, *Calculus*, 9th ed. ("Purcell"). Section numbers below are from that book.
 Local page scans for authors: `D:/projects/learning/scratch/purcell/pNNN.jpg` (NNN = PDF page) with `sections.json` = section -> [first page, last page]. They are for scope, order, notation and typical problem types only. **Never copy its text, problems or figures into this repository.**
 

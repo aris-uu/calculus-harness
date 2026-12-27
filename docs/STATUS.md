@@ -5,11 +5,13 @@ Branch `course`. Not merged into `main`. Deployed from here since 2026-12-27.
 ## Works
 Seen in a browser at 390 px: first visit, dashboard, topics, papers; a whole lesson (explanation, example, fill-ins, practice, end); hints, "Aku bingung", answer key; a detour and the way back, with reloads; a mock paper to its result. `node dev/play.mjs <url> <folder> lesson|help|detour|mock` plays these again.
 
-Content: MA1101 complete as a first version, 419 lessons, 1050 question types, 51 exam problems, 8 papers. Tests re-check derivatives, limits, integrals and curves numerically.
+Warm-ups and thinking time (2026-12-27): played in a browser at 360, 390 and 1280 px. The seconds per basic skill are estimates; correct them once real students have answered.
+
+Content: limits, derivatives and integrals complete as a first version, 420 lessons, 1052 question types, 51 exam problems, 8 papers. Tests re-check derivatives, limits, integrals and curves numerically.
 
 ## Missing
 - Lessons for `e_explog.py` (21 skills) and `f_more.py` (29).
-- MA1201: only the topics (`content/_gates2.py`) and skill ids (`docs/SKILLS.md`).
+- Later calculus: only the topics (`content/_gates2.py`) and skill ids (`docs/SKILLS.md`).
 - English texts of the course content.
 
 ## Not checked

@@ -892,7 +892,31 @@ q(r"Diketahui $F(x) = f(x^2)$ dan $f'(#c*c#) = #m#$. Berapa $F'(#c#)$?", "2*c*m"
 match(r"$f$ sembarang fungsi yang punya turunan. Pasangkan dengan turunannya.", [(r"$f(#n#x)$", r"$#n#f'(#n#x)$"), (r"$#n#f(x)$", r"$#n#f'(x)$"), (r"$\big(f(x)\big)^{#n#}$", r"$#n#\big(f(x)\big)^{#n-1#}f'(x)$"), (r"$f(x^{#n#})$", r"$#n#x^{#n-1#}f'(x^{#n#})$")], [r"$f'(#n#x)$"],
       msg=r"Tentukan mana yang di luar dan mana yang di dalam. Apa yang ada di dalam $f$ tetap ada di dalam $f'$.", n="3..14")
 
-node("t_chain_mix", "Memilih dan menggabungkan aturan", "Choosing and combining the rules", "t_chain_root t_trigmix b_fac_common", 5.85, topic="chain")
+node("t_pick", "Memilih aturan", "Choosing a rule", "t_chain t_quot", 5.7, topic="chain")
+lesson(r"Bayangkan menghitung $y$ untuk satu nilai $x$, lalu lihat operasi yang dikerjakan terakhir. Operasi itu menentukan aturan yang dipakai pertama.",
+       r"\begin{array}{ll} f \cdot g & \text{hasil kali} \\ f / g & \text{hasil bagi} \\ f(g(x)) & \text{rantai} \\ x^n & \text{pangkat} \end{array}",
+       ex=1, trap=r"$x \sin x$ hasil kali, tetapi $\sin(x^2)$ rantai: di situ $x^2$ masuk ke dalam $\sin$.")
+_RULES = ("Hasil kali", "Hasil bagi", "Rantai", "Pangkat")
+_HINT = {"Hasil kali": "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.", "Hasil bagi": "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+         "Rantai": "Aturan rantai kalau ada fungsi di dalam fungsi.", "Pangkat": "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$."}
+_pk = lambda rows: [(e, r, *[x for o in _RULES if o != r for x in (o, _HINT[o])], w) for e, r, w in rows]
+_pick = [mc(r"Aturan mana yang dipakai pertama untuk menurunkan $y = #s:t[0]#$?", r"#s:t[1]#", [("#s:t[2]#", "", "#s:t[3]#"), ("#s:t[4]#", "", "#s:t[5]#"), ("#s:t[6]#", "", "#s:t[7]#")],
+   msg="#s:t[8]#", steps=[S("Cari operasi terakhir", r"y = #s:t[0]#", "t_layers", "#s:t[8]#", ask=r"Kalau $x$ diberi nilai, apa yang dihitung terakhir?"),
+                          S("Pilih aturannya", r"\text{#s:t[1]#}", ask="Aturan mana yang cocok dengan operasi itu?", why="Operasi terakhir menentukan aturan yang dipakai pertama.")], t=_pk(rows), first=dict(t=_pk(rows)[0])) for rows in (
+  [(r"x^2\sin 3x", "Hasil kali", r"$x^2$ dikalikan dengan $\sin 3x$."), (r"(x^2+1)^5", "Rantai", r"$x^2+1$ ada di dalam pangkat $5$."),
+   (r"\dfrac{\cos x}{x^2+1}", "Hasil bagi", r"$\cos x$ dibagi $x^2+1$."), (r"4x^7", "Pangkat", r"Hanya $x$ yang dipangkatkan. Bilangan $4$ tinggal ikut."),
+   (r"x\cos x", "Hasil kali", r"$x$ dikalikan dengan $\cos x$."), (r"\sin(x^3)", "Rantai", r"$x^3$ ada di dalam $\sin$."),
+   (r"\dfrac{x^2}{\sin x}", "Hasil bagi", r"$x^2$ dibagi $\sin x$."), (r"\dfrac{x^5}{3}", "Pangkat", r"Penyebutnya bilangan, jadi ini $\frac13x^5$."),
+   (r"(2x+1)^3\,x", "Hasil kali", r"$(2x+1)^3$ dikalikan dengan $x$."), (r"\cos(5x+2)", "Rantai", r"$5x+2$ ada di dalam $\cos$."),
+   (r"\dfrac{3x+1}{x-4}", "Hasil bagi", r"$3x+1$ dibagi $x-4$."), (r"x^{-4}", "Pangkat", r"Hanya $x$ yang dipangkatkan. Pangkat negatif memakai aturan yang sama.")],
+  [(r"\sqrt{x^2+9}", "Rantai", r"$x^2+9$ ada di dalam akar."), (r"\sin x\cos x", "Hasil kali", r"$\sin x$ dikalikan dengan $\cos x$."),
+   (r"\dfrac{(x+1)^4}{x^3}", "Hasil bagi", r"$(x+1)^4$ dibagi $x^3$."), (r"\sqrt[3]{x}", "Pangkat", r"$\sqrt[3]{x}$ sama dengan $x^{1/3}$."),
+   (r"\sin^2x", "Rantai", r"$\sin x$ ada di dalam pangkat $2$."), (r"x^3(x^2+1)^4", "Hasil kali", r"$x^3$ dikalikan dengan $(x^2+1)^4$."),
+   (r"\dfrac{\sin 2x}{x}", "Hasil bagi", r"$\sin 2x$ dibagi $x$."), (r"6\sqrt{x}", "Pangkat", r"$6\sqrt x$ sama dengan $6x^{1/2}$."),
+   (r"(3x-2)^8", "Rantai", r"$3x-2$ ada di dalam pangkat $8$."), (r"x^4\tan x", "Hasil kali", r"$x^4$ dikalikan dengan $\tan x$."),
+   (r"\dfrac{x}{\sqrt{x+1}}", "Hasil bagi", r"$x$ dibagi $\sqrt{x+1}$."), (r"\tan(x^2)", "Rantai", r"$x^2$ ada di dalam $\tan$.")])]
+
+node("t_chain_mix", "Memilih dan menggabungkan aturan", "Choosing and combining the rules", "t_chain_root t_trigmix t_pick b_fac_common", 5.85, topic="chain")
 lesson(r"Tanyakan: apa yang dikerjakan terakhir kalau $y$ dihitung? Perkalian berarti aturan hasil kali, pembagian berarti hasil bagi, fungsi seperti $\sin$ atau pangkat berarti aturan rantai. Setelah itu tangani tiap bagiannya.",
        r"\big(x^2\sin(3x)\big)' = \underbrace{2x\sin(3x)}_{f'g} + \underbrace{x^2 \cdot 3\cos(3x)}_{f\,g'}",
        ex=2, trap=r"$\sin(x^2)$ komposisi, $x^2 \sin x$ hasil kali. Yang satu memakai aturan rantai, yang lain aturan hasil kali.")

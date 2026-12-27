@@ -2,7 +2,7 @@ import { before, probeNodes, type Graph } from "../data.ts";
 import { Engine } from "../engine.ts";
 import { history, probe } from "./log.ts";
 import { interval, rating, retrievability, review, type Memory, type Rating } from "./fsrs.ts";
-import type { Attempt, Learner, SkillState, Status, Verdict } from "./types.ts";
+import type { Attempt, Fluency, Learner, SkillState, Status, Verdict } from "./types.ts";
 
 const DAY = 86400000;
 export function independent(a: Attempt) {
@@ -24,7 +24,10 @@ interface Evidence {
   due?: number;
   /** The latest day indirect practice can put the next review off to. */
   limit?: number;
+  /** Basic skills: how long they thought, answer by answer. step: inside a longer problem. */
+  timed?: Timed[];
 }
+interface Timed { t: number; ms: number; ok: boolean; quick: boolean; step?: boolean; ctx?: string }
 
 function prior() {
   const s = probe();
@@ -41,7 +44,7 @@ function initial(g: Graph, { key, s }: ReturnType<typeof prior>, log: readonly A
     data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false });
   }
   const tested = new Set(engine?.nodes.map(n => n.id)), missed = engine?.missed() ?? new Set<string>();
-  return { key, log, data, tested, missed, count: 0, times: [] as number[], lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
+  return { key, log, data, tested, missed, count: 0, times: [] as number[], pace: [] as number[], lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
 }
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
@@ -88,9 +91,50 @@ export function fast(g: Graph, a: Attempt) {
   return rating(a, pace && pace * cost(a)) === 4;
 }
 
+// ---- quickness ----
+
+const LOST = 60000; // a longer pause was not thinking
+/** Every basic skill has its own allowance (content/gates.py). It is stretched, at most to twice, for someone whose best answers take longer than that. */
+const allowed = (r: Replay, secs: number) => {
+  const xs = r.pace.slice().sort((a, b) => a - b);
+  return secs * 1000 * (xs.length < 5 ? 1.5 : Math.min(2, Math.max(1, 1.3 * xs[xs.length >> 2])));
+};
+/** Notes how long an answer to a basic skill took to think of. */
+function time(g: Graph, r: Replay, a: Attempt) {
+  const own = a.skills.length === 1 ? g.byId.get(a.skills[0]) : undefined;
+  if (own?.basic?.q.includes(a.q) && a.think !== undefined && a.think <= LOST && a.help <= 2) {
+    const ok = a.first === "right" && a.out === "right", most = allowed(r, own.basic.s);
+    (r.data.get(own.id)!.timed ??= []).push({ t: a.t, ms: a.think, ok, quick: ok && a.think <= most, ctx: a.ctx });
+    if (ok) { r.pace.push(a.think / (own.basic.s * 1000)); if (r.pace.length > 40) r.pace.shift(); }
+  }
+  // inside a longer problem there is more to think about: only what took far too long says something
+  for (const [k, ms] of a.pace ?? []) {
+    const b = g.byId.get(k)?.basic;
+    if (b && ms <= 3 * LOST) (r.data.get(k)!.timed ??= []).push({ t: a.t, ms, ok: true, quick: ms <= 3 * allowed(r, b.s), step: true });
+  }
+}
+const FLUENT = 2; // quick days
+function fluency(known: boolean, timed: Timed[] = []): Fluency {
+  const by = new Map<string, Timed[]>();
+  for (const x of timed) if (!x.step) { const d = new Date(x.t).toDateString(); by.set(d, [...(by.get(d) ?? []), x]); }
+  let dull = false; // most answers of the last day took too long
+  const days = [...by.values()].flatMap(xs => {
+    const right = xs.filter(x => x.ok), ms = right.map(x => x.ms).sort((a, b) => a - b), n = right.filter(x => x.quick).length;
+    if (ms.length) dull = n < right.length / 2;
+    return ms.length ? [{ t: xs.at(-1)!.t, ms: ms[ms.length >> 1], quick: n > 1 && n >= 0.75 * xs.length }] : [];
+  });
+  const last = timed.at(-1), late = !!last?.step && !last.quick, quick = days.filter(d => d.quick).length;
+  const slow = late || dull;
+  return { state: !known ? "no" : quick >= FLUENT && !slow ? "fluent" : "can", days, slow };
+}
+
 function apply(g: Graph, r: Replay, a: Attempt) {
   const direct = new Set(a.skills), miss = new Set([...(a.failed ?? []), ...(a.tag ? [a.tag] : [])]);
-  const isolated = direct.size === 1 && !g.exam.has(a.q.split(".")[0]) && a.mode !== "mock";
+  // working fast costs a slip now and then: in a warm-up only the second miss means a gap
+  const warm = a.mode === "warm", again = warm && r.data.get(a.skills[0])?.seen.some(x => x.mode === "warm" && x.ctx === a.ctx && x.first !== "right");
+  const isolated = direct.size === 1 && !g.exam.has(a.q.split(".")[0]) && a.mode !== "mock" && (!warm || again);
+  if (warm) { if (!again) miss.clear(); else if (a.first !== "right") miss.add(a.skills[0]); }
+  time(g, r, a);
   if (isolated && a.first === "wrong" && !miss.size) miss.add(a.skills[0]);
   for (const id of new Set([...direct, ...miss])) r.data.get(id)?.seen.push(a);
 
@@ -113,8 +157,8 @@ function apply(g: Graph, r: Replay, a: Attempt) {
   }
   if (!independent(a)) return;
 
-  const pace = typical(r.times), grade = rating(a, pace && pace * cost(a));
-  if (!a.help && a.ms > 0) {
+  const pace = warm ? undefined : typical(r.times), grade = rating(a, pace && pace * cost(a));
+  if (!warm && !a.help && a.ms > 0) {
     r.times.push(a.ms / cost(a));
     if (r.times.length > 31) r.times.shift();
   }
@@ -149,7 +193,7 @@ export function ready(l: Learner, id: string) {
 }
 
 /** Replay only the suffix unless sync inserted older evidence or the probe changed. */
-export async function learner(g: Graph): Promise<Learner> {
+export async function learner(g: Graph, now = Date.now()): Promise<Learner> {
   const log = history(), seed = prior();
   let r = cache.get(g);
   if (!r || r.log !== log || r.key !== seed.key) {
@@ -157,7 +201,7 @@ export async function learner(g: Graph): Promise<Learner> {
     cache.set(g, r);
   }
   while (r.count < log.length) apply(g, r, log[r.count++]);
-  const now = Date.now(), count = log.length;
+  const count = log.length;
   // Keep views at a point in time, even if another screen appends an answer.
   const skills = new Map<string, { state: SkillState; p: number; wins: number; passed?: number; due?: number; n: number; seen: Attempt[]; gap?: boolean }>();
   for (const [id, e] of r.data) {
@@ -174,6 +218,8 @@ export async function learner(g: Graph): Promise<Learner> {
   // Practice goes first. The belief without forgetting: a skill nobody has practised cannot fall due.
   const status = (id: string): Status => {
     const s = state(id), b = data.get(id)?.belief ?? 0;
+    // right answers since the test never make a skill less known than the test found it
+    if (s === "learning" && tested.has(id) && !data.get(id)?.gap && b > 0.7) return "placed";
     return s !== "new" || !tested.has(id) ? s : b > 0.7 ? "placed" : b < 0.3 && missed.has(id) ? "missing" : "unsure";
   };
   const known = (id: string) => { const s = status(id); return s === "placed" || demonstrated(s); };
@@ -187,7 +233,7 @@ export async function learner(g: Graph): Promise<Learner> {
     mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: 3 }),
     due: () => [...skills.keys()].filter(id => state(id) === "refresh").sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
     topic(id) {
-      const t = g.topic.get(id), ids = t?.skills.length ? t.skills : t?.req ?? [];
+      const ids = g.topic.get(id)?.skills ?? [];
       const states = ids.map(state), can = states.filter(demonstrated).length;
       const status = !states.length || states.every(s => s === "new") ? "new" : can < states.length ? "learning"
         : states.includes("refresh") ? "refresh" : states.every(s => s === "held") ? "held" : "can";
@@ -203,10 +249,7 @@ export async function learner(g: Graph): Promise<Learner> {
     start() {
       const open = g.nodes.filter(n => !known(n.id) && verdict(n.id));
       const there = (k: string) => known(k) || p(k) >= 0.5;
-      const kids = new Map<string, string[]>();
-      for (const n of g.nodes) for (const q of n.req) kids.set(q, [...(kids.get(q) ?? []), n.id]);
-      const unlocks = (id: string) => { const seen = new Set<string>(), st = [id]; while (st.length) for (const c of kids.get(st.pop()!) ?? []) if (!seen.has(c)) { seen.add(c); st.push(c); } return seen.size; };
-      const first = open.filter(n => p(n.id) < 0.5 && n.req.every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + unlocks(n.id)) })).sort((a, b) => b.w - a.w);
+      const first = open.filter(n => p(n.id) < 0.5 && n.req.every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + g.opens.get(n.id)!) })).sort((a, b) => b.w - a.w);
       return first.length ? first.map(x => x.id) : open.filter(n => n.req.every(known)).map(n => n.id).sort((a, b) => p(a) - p(b));
     },
     gaps(id) {
@@ -224,6 +267,7 @@ export async function learner(g: Graph): Promise<Learner> {
       roots.forEach(walk);
       return [...lowest].sort((a, b) => Number(!!skills.get(b)?.gap) - Number(!!skills.get(a)?.gap) || p(a) - p(b));
     },
+    fluency: id => g.byId.get(id)?.basic ? fluency(known(id), data.get(id)?.timed) : undefined,
     fixed: () => [...skills.keys()].filter(id => (skills.get(id)!.passed ?? -Infinity) >= now - 7 * DAY)
       .sort((a, b) => skills.get(b)!.passed! - skills.get(a)!.passed!),
     thenAndNow: () => then.slice(),

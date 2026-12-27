@@ -37,9 +37,10 @@
 .target .times { flex-wrap: wrap; }
 .target .times > span { flex-basis: 100%; }
 .target .times md-filled-tonal-button { --md-filled-tonal-button-container-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 14%, transparent); --md-filled-tonal-button-label-text-color: var(--on-hero); --md-filled-tonal-button-hover-label-text-color: var(--on-hero); --md-filled-tonal-button-pressed-label-text-color: var(--on-hero); --md-filled-tonal-button-focus-label-text-color: var(--on-hero); --md-filled-tonal-button-hover-state-layer-color: var(--on-hero); --md-filled-tonal-button-pressed-state-layer-color: var(--on-hero); --md-filled-tonal-button-leading-space: 8px; --md-filled-tonal-button-trailing-space: 8px; }
-.target .set { position: absolute; right: 8px; bottom: 6px; --md-text-button-label-text-color: var(--on-hero); --md-text-button-hover-label-text-color: var(--on-hero); --md-text-button-focus-label-text-color: var(--on-hero); --md-text-button-pressed-label-text-color: var(--on-hero); --md-text-button-icon-color: var(--on-hero); --md-text-button-hover-icon-color: var(--on-hero); --md-text-button-focus-icon-color: var(--on-hero); --md-text-button-pressed-icon-color: var(--on-hero); }
 
 .today .group { margin-bottom: 16px; }
+.today > h1.wide { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 4px 12px; font-size: 32px; line-height: 40px; }
+.today.over .full { margin-bottom: 28px; }
 .disc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
 .tasks .more { color: var(--md-sys-color-on-surface-variant); font-weight: 400; white-space: nowrap; }
 .tasks .now { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }

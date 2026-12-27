@@ -12,7 +12,7 @@ page.on("pageerror", (e) => errs.push(`page: ${e.message}`));
 page.on("console", (m) => { if (m.type() === "error" && !/favicon|api\//.test(m.text() + m.location().url)) errs.push(`console: ${m.text()}`); });
 let shots = 0;
 const p = {
-  page, wait: (ms) => page.waitForTimeout(ms),
+  page, out, wait: (ms) => page.waitForTimeout(ms),
   shot: async (n) => { await page.waitForTimeout(450); await page.screenshot({ path: `${out}/${name}-${String(++shots).padStart(2, "0")}-${n}.png` }); },
   goto: async (hash) => { await page.goto(`${url}/${hash}`); await page.waitForTimeout(700); },
   /** Starts a session from the modules, as the screens do. */

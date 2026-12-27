@@ -1,4 +1,4 @@
-// The first test over the whole course: calculus is asked, saved runs are accepted, and older runs keep to the foundations.
+// The first test over the whole graph: calculus is asked, saved runs are accepted, and older runs keep to the foundations.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,19 +7,20 @@ import { Engine, LENGTH } from "../src/engine.ts";
 import { readRun } from "../results-format.ts";
 const file = (p: string) => JSON.parse(readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8"));
 const g = prepare(file("graph.json"));
-const run = (knows: (topic?: string) => boolean, seed: number) => {
+const calc = (id: string) => "LTPIX".includes(g.byId.get(id)!.strand);
+const run = (knows: (calculus: boolean) => boolean, seed: number) => {
   const E = new Engine(probeNodes(g, { calc: 1 }), g.combos, { seed });
-  while (!E.done()) { const c = E.next()!; E.answer(c, c.uses.every((u) => knows(g.byId.get(u)!.topic)) ? "right" : "skip"); }
+  while (!E.done()) { const c = E.next()!; E.answer(c, c.uses.every((u) => knows(calc(u))) ? "right" : "skip"); }
   return E;
 };
-const share = (E: Engine, topics: boolean) => { const p = E.nodes.map((n, i) => [n, E.p[i]] as const).filter(([n]) => !!g.byId.get(n.id)!.topic === topics); return p.filter(([, x]) => x > 0.5).length / p.length; };
+const share = (E: Engine, calculus: boolean) => { const p = E.nodes.map((n, i) => [n, E.p[i]] as const).filter(([n]) => calc(n.id) === calculus); return p.filter(([, x]) => x > 0.5).length / p.length; };
 
-test("every MA1101 skill is covered, with a question the first test can ask", () => {
+test("every skill is covered, with a question the first test can ask", () => {
   const nodes = probeNodes(g, { calc: 1 });
-  for (const n of nodes) if (n.topic && g.topic.get(n.topic)!.course === "MA1101") assert.ok(n.core && n.qs.length, n.id);
+  for (const n of nodes) assert.ok(n.core && n.qs.length, n.id);
 });
 test("calculus is asked of those who get that far, and hardly of others", () => {
-  const asked = (E: Engine) => E.events.filter((e) => e.uses.some((u) => g.byId.get(u)!.topic)).length;
+  const asked = (E: Engine) => E.events.filter((e) => e.uses.some(calc)).length;
   for (const seed of [1, 2, 3]) {
     const all = run(() => true, seed), pre = run((t) => !t, seed), none = run(() => false, seed);
     assert.ok(all.events.length <= LENGTH.max);
@@ -30,11 +31,11 @@ test("calculus is asked of those who get that far, and hardly of others", () => 
 });
 test("an older run keeps to the foundations", () => {
   const E = new Engine(probeNodes(g, {}), g.combos, { seed: 1 });
-  assert.ok(E.N > 200 && E.nodes.every((n) => !g.byId.get(n.id)!.topic));
+  assert.ok(E.N > 200 && E.nodes.every((n) => !calc(n.id)));
 });
 test("a topic waits for the topics it builds on", () => {
   const b = before(g, g.topic.get("chain")!);
-  assert.ok(b.some((k) => g.byId.get(k)!.topic) && b.every((k) => g.byId.get(k)!.topic !== "chain"));
+  assert.ok(b.length > 0 && b.every((k) => g.byId.get(k)!.topic !== "chain"));
 });
 test("the server accepts every question the first test may ask", () => {
   for (const n of probeNodes(g, { calc: 1 }).filter((n) => n.core)) for (const q of full(file(`q/${n.id}.json`))) if (q.kind === "input" || q.kind === "mc") {

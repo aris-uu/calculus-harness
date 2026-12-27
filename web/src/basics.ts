@@ -1,0 +1,41 @@
+// Keterampilan dasar: the skills that every longer problem uses, and which of them are quick by now.
+import { html, nothing, render } from "lit";
+import { loadGraph, type Graph } from "./data.ts";
+import { L, title } from "./i18n.ts";
+import { icon } from "./icon.ts";
+import type { Fluency, Learner } from "./learn/types.ts";
+import { learn } from "./learning.ts";
+import { fluencyMark, fluencyName, ofTotal, row, seconds, top } from "./parts.ts";
+import "./basics.css";
+
+const ORDER: Fluency["state"][] = ["fluent", "can", "no"];
+export const basics = (g: Graph, l: Learner) => g.nodes.filter((n) => n.basic).map((n) => ({ n, f: l.fluency(n.id)! }));
+/** Shares of the three states; the numbers stand next to it in words. */
+export const speeds = (st: Fluency["state"][]) => html`<div class="track" aria-hidden="true">${ORDER.map((k) => { const n = st.filter((x) => x === k).length; return n ? html`<i class=${k === "fluent" ? "able" : k === "can" ? "placed" : "new"} style="flex-grow:${n}"></i>` : nothing; })}</div>`;
+/** Thinking time of the last day, after the day before it. */
+export const pace = (f: Fluency) => { const [was, now] = f.days.length > 1 ? f.days.slice(-2) : [undefined, f.days[0]]; return now ? seconds(now.ms, was?.ms) : undefined; };
+const slower = (f: Fluency) => f.slow && f.days.some((d) => d.quick);
+
+export async function show(root: HTMLElement) {
+  const g = await loadGraph(), open = new Set<string>();
+  let learner = await learn.learner(g), alive = true;
+  const draw = () => {
+    if (!alive) return;
+    const all = basics(g, learner), n = (s: Fluency["state"]) => all.filter((x) => x.f.state === s).length;
+    const next = all.filter((x) => x.f.state === "can" && x.f.days.length).sort((a, b) => +b.f.slow - +a.f.slow || b.f.days.at(-1)!.t - a.f.days.at(-1)!.t).slice(0, 4);
+    const areas = g.strands.map((s) => ({ s, xs: all.filter((x) => x.n.strand === s.id).sort((a, b) => ORDER.indexOf(a.f.state) - ORDER.indexOf(b.f.state) || a.n.lv - b.n.lv) })).filter((x) => x.xs.length);
+    render(html`<div class="basics">${top({ cls: "w2", back: "#/kemajuan" })}
+      <div class="pg w2"><div class="col"><h1 class="wide">${L("Keterampilan dasar", "Basic skills")}</h1>
+        <section class="total"><p><b class="wide">${n("fluent")}</b><span class="title-l">${L(`dari ${all.length} lancar`, `of ${all.length} fluent`)}</span></p>
+          ${speeds(all.map((x) => x.f.state))}<p class="body-m muted">${L(`${n("can")} bisa, ${n("no")} belum`, `${n("can")} can do, ${n("no")} not yet`)}</p></section>
+        ${next.length ? html`<section><h2 class="sec">${L("Dilatih berikutnya", "Coming up")}</h2><ul class="group">${next.map(({ n, f }) => row({ href: `#/materi/${n.id}`, start: fluencyMark(f.state), head: title(n), sub: slower(f) ? L("Melambat", "Slowing down") : fluencyName(f.state), end: pace(f) }))}</ul></section>` : nothing}
+      </div><div class="col"><section><h2 class="sec">${L("Lancar per bidang", "Fluent by area")}</h2><ul class="group">${areas.map(({ s, xs }) => {
+        const on = open.has(s.id), k = xs.filter((x) => x.f.state === "fluent").length;
+        return html`${row({ click: () => { on ? open.delete(s.id) : open.add(s.id); draw(); }, cls: on ? "on" : "", head: title(s), sub: speeds(xs.map((x) => x.f.state)), end: html`<span class="n">${ofTotal(k, xs.length)}</span><span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
+          ${on ? html`<li class="in"><ul>${xs.map(({ n, f }) => html`<li><a class="mini" href="#/materi/${n.id}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${fluencyMark(f.state)}<span>${title(n)}</span></a></li>`)}</ul></li>` : nothing}`;
+      })}</ul></section></div></div></div>`, root);
+  };
+  draw();
+  const stop = learn.changed(async () => { learner = await learn.learner(g); draw(); });
+  return () => { alive = false; stop(); };
+}

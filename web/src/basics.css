@@ -1,0 +1,8 @@
+.basics { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.basics .col { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.basics .total { display: grid; gap: 12px; }
+.basics .total p { display: flex; align-items: baseline; gap: 12px; }
+.basics .total b { font-size: 57px; line-height: 64px; font-weight: 700; font-stretch: 145%; letter-spacing: -.04em; color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; }
+.basics .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.basics .trail { display: flex; align-items: center; gap: 8px; }
+.basics .sub .track { margin: 8px 0 4px; height: 8px; }

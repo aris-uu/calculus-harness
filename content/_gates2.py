@@ -1,4 +1,4 @@
-"""Topics of the second course, MA1201, by week (docs/SYLLABUS.md). req may also name skills of the first course."""
+"""Not built: a plan for later topics, from when they followed a syllabus. gate() no longer takes req, week or course, and "conics" and "vectors" exist by now (gates.py)."""
 from dsl import gate
 
 

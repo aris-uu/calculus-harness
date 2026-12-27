@@ -6,12 +6,12 @@ import { rich, tex } from "../tex.ts";
 import { badge, choose, fitter, ic, shuffled, type KindOpts, type KindView, type Mark } from "./ui.ts";
 
 export function mountMc(host: HTMLElement, v: ChoiceVariant, o: KindOpts): KindView {
-  const order = shuffled(v.o.length, o.seed), figs = v.o[0].startsWith("<svg"), shows = v.o.map(rich);
+  const order = o.instant ? v.o.map((_, i) => i).sort((a, b) => (v.o[a] < v.o[b] ? -1 : 1)) : shuffled(v.o.length, o.seed), figs = v.o[0].startsWith("<svg"), shows = v.o.map(rich);
   let sel = -1, off = false, shown = false;
   const pick = (i: number) => { if (off) return; sel = i; draw(); o.onChange(); };
   const mark = (i: number): Mark => (!shown ? "" : i === 0 ? "ok" : i === sel ? "no" : "");
-  const draw = () => render(html`<div class="opts ${figs ? "figs" : ""}" role="radiogroup" aria-label=${L("Pilihan", "Options")} aria-disabled=${off}>
-    ${order.map((i, k) => html`<button class="opt" role="radio" aria-checked=${sel === i} data-m=${mark(i)} ?disabled=${off} tabindex=${sel === i || (sel < 0 && !k) ? 0 : -1} @click=${() => pick(i)}>
+  const draw = () => render(html`<div class="opts ${figs ? "figs" : ""} ${o.instant ? "instant" : ""}" role="radiogroup" aria-label=${L("Pilihan", "Options")} aria-disabled=${off}>
+    ${order.map((i, k) => html`<button class="opt" role="radio" aria-checked=${sel === i} data-m=${mark(i)} ?disabled=${off} tabindex=${sel === i || (sel < 0 && !k) ? 0 : -1} @click=${() => { pick(i); if (o.instant) o.onSubmit(); }}>
       <md-ripple ?disabled=${off}></md-ripple><span class=${figs ? "pic" : "fit"}>${shows[i]}</span>${badge(mark(i))}</button>`)}</div>`, host);
   draw();
   const fit = fitter(host), keys = choose(host, { n: order.length, at: () => order.indexOf(sel), pick: (k) => pick(order[k]), submit: o.onSubmit, off: () => off });

@@ -13,7 +13,7 @@ export interface Learning {
   session(): Session | null; setSession(s: Session | null): void;
   day(): Day | null; setDay(d: Day): void;
   changed(f: () => void): () => void;
-  today(g: Graph): Promise<Day>; startSession(g: Graph, goal: Goal): Promise<Session>;
+  today(g: Graph): Promise<Day>; tomorrow(g: Graph): Promise<Day>; startSession(g: Graph, goal: Goal): Promise<Session>;
   learner(g: Graph): Promise<Learner>;
   /** Deletes everything about this student, here and, with an account, on the server together with the account. False: not done. */
   wipe?(): Promise<boolean>;
@@ -53,15 +53,8 @@ export const paperSkills = (g: Graph, p: Pick<Paper, "topics"> & Partial<Pick<Pa
 };
 /** Problems once lost and solved on a later day, newest first, as [then, now]. */
 export const thenNow = (l: Learner): [Attempt, Attempt][] => l.thenAndNow().flatMap((a) => { const b = l.attempts().findLast((x) => x.q === a.q && x.first === "right" && midnight(x.t) > midnight(a.t)); return b ? [[a, b] as [Attempt, Attempt]] : []; });
-/** Topics in the order they are taught. */
-export const course = (g: Graph, c = "MA1101"): Gate[] => g.gates.map((t, i) => ({ t, i })).filter(({ t }) => t.course === c).sort((a, b) => a.t.week - b.t.week || a.i - b.i).map(({ t }) => t);
-/** Where the student is in the course: the topic after the last one they have worked on or can do. */
-export function current(g: Graph, L: Learner, hide: string[] = []): Gate {
-  const ts = course(g).filter((t) => t.skills.length && !hide.includes(t.id));
-  const done = (t: Gate) => t.skills.every((s) => L.known(s));
-  const last = Math.max(0, ...ts.map((t, i) => (t.skills.some((s) => L.state(s) !== "new") ? i : 0)));
-  return ts.slice(last).find((t) => !done(t)) ?? ts.find((t) => !done(t)) ?? ts.find((t) => t.skills.some((s) => !able(L.state(s)))) ?? ts[0];
-}
+/** The topic of today's lesson, if there is one. */
+export const current = (g: Graph): Gate | undefined => g.topic.get(learn.day()?.tasks.find((t) => t.kind === "lesson")?.topic ?? "");
 /** The own target or the paper behind it, in one shape. */
 export interface Target { paper?: Paper; title: string; topics: string[]; date?: string; href: string }
 export function target(g: Graph): Target | null {
@@ -76,6 +69,7 @@ export const goalName = (g: Graph, x: Goal): string => {
   const one = (id: string) => { const n = g.byId.get(id) ?? g.topic.get(id); return n ? title(n) : ""; };
   switch (x.t) {
     case "topic": case "skill": case "test": return one(x.id);
+    case "warm": return L("Pemanasan", "Warm-up");
     case "review": return L("Ulang materi", "Review");
     case "paper": return paper(x.id);
     case "cram": return paper(x.id);

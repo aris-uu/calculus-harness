@@ -3,8 +3,10 @@ import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
-import { html, nothing, render, svg as svgt } from "lit";
+import { html, nothing, render } from "lit";
 import { given, key } from "./answers.ts";
+import { basics, speeds } from "./basics.ts";
+import { chart } from "./chart.ts";
 import { loadGraph, type Graph } from "./data.ts";
 import { before } from "./home.ts";
 import { L, title } from "./i18n.ts";
@@ -29,21 +31,6 @@ function growth(g: Graph, learner: Learner): { t: number; n: number }[] {
   for (let t = from; t < Date.now(); t = monday(t + WEEK + DAY / 2).getTime()) out.push({ t, n: when.filter((x) => x < t + WEEK).length });
   return out;
 }
-/** A line through the weeks, with its first and last value written on it; the others on hover, touch or arrow keys. */
-function chart(p: { t: number; n: number }[], at: number, move: (i: number) => void) {
-  const lo = p[0].n, hi = p.at(-1)!.n, X = (i: number) => (i / (p.length - 1)) * 100, Y = (n: number) => 88 - ((n - lo) / Math.max(1, hi - lo)) * 76;
-  const pick = (e: PointerEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); move(Math.max(0, Math.min(p.length - 1, Math.round(((e.clientX - r.left) / r.width) * (p.length - 1))))); };
-  const i = at < 0 ? p.length - 1 : at;
-  return html`<figure class="chart" tabindex="0" role="img" aria-label=${p.map((x) => `${day(x.t)}: ${x.n}`).join(", ")}
-      @keydown=${(e: KeyboardEvent) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); move(Math.max(0, Math.min(p.length - 1, i + d))); } }}>
-    <div class="area" @pointermove=${pick} @pointerdown=${pick} @pointerleave=${() => move(-1)}>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${svgt`<path d=${"M" + p.map((x, k) => `${X(k)} ${Y(x.n)}`).join("L")}/>`}${at >= 0 ? svgt`<path class="at" d="M${X(i)} 0V100"/>` : nothing}</svg>
-      <i style="left:${X(i)}%;top:${Y(p[i].n)}%"></i>
-      ${at >= 0 ? html`<span class="tip body-s" style="left:clamp(40px, ${X(i)}%, calc(100% - 40px))"><b>${p[i].n}</b> ${day(Math.min(Date.now(), p[i].t + WEEK - DAY / 2))}</span>` : nothing}
-    </div>
-    <figcaption class="body-m"><span>${day(p[0].t)} · ${lo}</span><span>${L("Sekarang", "Now")} · ${hi}</span></figcaption></figure>`;
-}
-
 type Tab = "now" | "log";
 const PAGE = 20;
 export async function show(root: HTMLElement, arg: string) {
@@ -55,14 +42,14 @@ export async function show(root: HTMLElement, arg: string) {
   const now = () => {
     const can = g.nodes.filter((n) => learner.known(n.id)).length, due = learner.due(), p = growth(g, learner), probe = load();
     const strands = g.strands.map((s) => { const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.status(i)); return { s, ids, st, n: ids.filter((i) => learner.known(i)).length, any: st.some((x) => x !== "new" && x !== "unsure" && x !== "missing") }; });
-    const past = thenNow(learner);
+    const past = thenNow(learner), basic = basics(g, learner).map((x) => x.f.state), quick = basic.filter((x) => x === "fluent").length;
     const test = html`<ul class="group">${row(probe?.done ? { href: "#/hasil", start: icon("flag"), head: L("Hasil tes awal", "First test result"), end: icon("right") } : { href: "#/cek", start: icon("flag"), head: probe?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: minutes() })}</ul>`;
     if (!can && !learn.attempts().length) return html`<div class="pg blank"><h2 class="wide">${L("Belum ada latihan", "No practice yet")}</h2>${test}</div>`;
     return html`<div class="pg w2"><div class="col">
       ${due.length ? html`<section><h2 class="sec">${L("Perlu diulang", "Due for review")}<span class="aside">${due.length}</span></h2><ul class="group">${due.slice(0, 3).map((i) => skillRow(g, learner, i))}</ul>
         <md-filled-tonal-button class="mid full after" @click=${() => go({ t: "review" })}>${icon("refresh", "icon")}${due.length > 1 ? L("Ulang semua", "Review all") : L("Ulang sekarang", "Review now")}</md-filled-tonal-button></section>` : nothing}
       <section class="sum"><p><b class="wide">${can}</b><span class="title-l">${L("materi sudah bisa", can === 1 ? "skill you can do" : "skills you can do")}</span></p>
-        ${p.length > 2 && p.at(-1)!.n - p[0].n > 2 ? chart(p, at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}</section>
+        ${p.length > 2 && p.at(-1)!.n - p[0].n > 2 ? chart(p.map((x, i) => ({ v: x.n, value: `${x.n}`, when: i === p.length - 1 ? L("Sekarang", "Now") : day(x.t + WEEK - DAY / 2) })), at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}</section>
       ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(a, b))}</div></section>` : nothing}
     </div><div class="col">
       <section><h2 class="sec">${L("Per bidang", "By area")}</h2><ul class="group">${strands.map(({ s, ids, st, n, any }) => {
@@ -70,6 +57,7 @@ export async function show(root: HTMLElement, arg: string) {
         return html`${row({ click: () => flip(s.id), cls: on ? "on" : "", head: html`${title(s)}`, sub: any ? track(st) : undefined, end: html`${n ? html`<span class="n" aria-label=${ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : nothing}<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
           ${on ? html`<li class="in"><ul>${sorted(g, learner, ids).map((i) => html`<li><a class="mini" href="#/materi/${i}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${markOf(learner, i)}<span>${title(g.byId.get(i)!)}</span></a></li>`)}</ul></li>` : nothing}`;
       })}</ul></section>
+      ${basic.some((x) => x !== "no") ? html`<ul class="group">${row({ href: "#/dasar", start: icon("bolt"), head: L("Keterampilan dasar", "Basic skills"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}
       ${test}
     </div></div>`;
   };

@@ -5,9 +5,8 @@ import { readFileSync } from "node:fs";
 import { prepare, probeNodes } from "../src/data.ts";
 import { Engine, type Event } from "../src/engine.ts";
 import * as log from "../src/learn/log.ts";
-import { learner } from "../src/learn/model.ts";
+import { learner, ready } from "../src/learn/model.ts";
 import { startSession, today } from "../src/learn/plan.ts";
-import { current } from "../src/learning.ts";
 import type { Attempt } from "../src/learn/types.ts";
 const file = (p: string) => JSON.parse(readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8"));
 const g = prepare(file("graph.json"));
@@ -33,14 +32,12 @@ test("only what a miss is about can be called missing", () => {
 let probe: any = null, who = "";
 log.identity(() => who, () => probe);
 const person = async (name: string, events: Event[]) => { who = name; probe = { seed: 1, started: 1, done: true, calc: 1, events }; await log.start(); };
-const first = g.gates.filter((t) => t.course === "MA1101").sort((a, b) => a.week - b.week)[0].skills[0];
+const first = "c_fn";
 
-test("someone who knows the course does not start at week 1", async () => {
+test("someone who knows the foundations does not start with them", async () => {
   await person("strong", strong);
-  const l = await learner(g), [t] = (await today(g)).tasks;
-  assert.equal(t.kind, "lesson");
-  assert.ok(!l.known(t.skills[0]) && g.topic.get(t.topic!)!.week >= 9, `${t.skills[0]}, week ${g.topic.get(t.topic!)!.week}`);
-  assert.equal(current(g, l).id, t.topic);
+  const l = await learner(g), t = (await today(g)).tasks.find((t) => t.kind === "lesson")!;
+  assert.ok(!l.known(t.skills[0]) && "LTPIX".includes(g.topic.get(t.topic!)!.strand), t.skills[0]);
   assert.ok(l.status(first) === "placed" && l.state(first) === "new", "known, but not mastered yet");
 });
 test("a known skill is checked without the lesson, and a miss brings it back", async () => {
@@ -53,9 +50,17 @@ test("a known skill is checked without the lesson, and a miss brings it back", a
   const l = await learner(g);
   assert.ok(!l.known(first) && l.status(first) === "learning");
 });
-test("without a first test the course starts at its beginning", async () => {
+test("a right answer does not turn a known skill into one still being learnt", async () => {
+  await person("strong 4", strong);
+  const item = file(`q/${first}.json`)[0];
+  log.record({ id: "w1", t: Date.now(), q: item.id, v: 0, item: item.v[0], skills: [first], out: "right", first: "right", help: 0, tries: 1, ms: 9000, mode: "warm", labelled: false } as Attempt);
+  assert.equal((await learner(g)).status(first), "placed");
+});
+test("without a first test the plan starts with what most other skills build on", async () => {
   await person("nobody", []);
-  assert.equal((await today(g)).tasks.find((t) => t.kind === "lesson")!.skills[0], first);
+  const k = (await today(g)).tasks.find((t) => t.kind === "lesson")!.skills[0];
+  const l = await learner(g);
+  assert.ok(g.byId.get(k)!.req.every((r) => ready(l, r)) && g.opens.get(k)! > 300, k);
 });
 test("one model: test and practice give one status, and topics, gaps and starting points follow from it", async () => {
   await person("strong 3", strong);
