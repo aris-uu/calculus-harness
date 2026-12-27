@@ -201,3 +201,24 @@ def shell(axis, line, end):
          f'<path class="ax d" d="M{a} 16V146"/>', _lab(a - 6, 22, axis, "end"),
          _lab(_n(x0 + .55 * w + 6), _n(y0 - .5 * h - 4), line, "start"), _lab(x0 + w, y0 + 16, end), _lab(274, y0 + 4, "x")]
     return _svg(284, 152, o)
+
+
+def tank(depth, height):
+    """Upright tank with water, one thin layer at height y, and the outlet above. depth: of the water, height: of the outlet."""
+    o = ['<path class="fl" fill-opacity=".35" stroke-opacity="0" d="M70 60H190V140H70Z"/>',
+         '<path class="sh" d="M70 34V140H190V34"/><path class="sh" stroke-opacity=".5" d="M70 60H190"/>',
+         '<path class="fl" fill-opacity=".95" stroke-width="1.2" d="M70 102H190V110H70Z"/>',
+         '<path class="ax d" d="M56 14H246"/><path class="c1" d="M130 102V20M125 27L130 19L135 27"/>',
+         '<path class="ax" d="M44 60V140M40 60H48M40 140H48M216 14V140M212 14H220M212 140H220"/>',
+         _lab(36, 104, depth, "end"), _lab(224, 82, height, "start"), _lab(196, 110, "y", "start")]
+    return _svg(262, 150, o)
+
+
+def cone(radius, height):
+    """Tank shaped like a cone with its tip down, one thin layer at height y."""
+    o = ['<path class="fl" fill-opacity=".35" stroke-width="1.5" d="M60 32L125 142L190 32A65 11 0 0 0 60 32Z"/>',
+         '<ellipse class="em" cx="125" cy="32" rx="65" ry="11"/>',
+         '<ellipse class="fl" fill-opacity=".95" stroke-width="1.2" cx="125" cy="87" rx="32.5" ry="6"/>',
+         '<path class="c1" d="M125 32H190"/><path class="ax" d="M212 32V142M208 32H216M208 142H216"/>',
+         _lab(156, 18, radius), _lab(220, 92, height, "start"), _lab(164, 92, "y", "start")]
+    return _svg(262, 150, o)

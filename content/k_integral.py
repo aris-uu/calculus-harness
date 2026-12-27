@@ -1,6 +1,6 @@
 """MA1101, minggu 10–12. Integral tentu dan penggunaannya."""
 from dsl import *
-from figs import revolve, shell, slices
+from figs import cone, revolve, shell, slices, tank
 
 strand("I", "Integral", "Integrals")
 
@@ -8,135 +8,136 @@ strand("I", "Integral", "Integrals")
 # 4.1–4.2
 node("i_sigma_area", "Dari persegi panjang ke jumlah Riemann", "Rectangle sums",
      "f_sigma_f d_area c_fn_eval", 6.3, topic="riemann")
-lesson(r"Bagi selang menjadi $n$ bagian sama panjang. Untuk jumlah kanan, ambil tinggi di ujung kanan tiap bagian. Geser $n$ dan amati celah antara tangga dan kurva.",
-       r"\Delta x=\frac{b-a}{n},\quad R_n=\Delta x\sum_{i=1}^n f(a+i\Delta x)",
+lesson(r"Potong selangnya menjadi $n$ bagian yang sama lebar, lalu buat satu persegi panjang di tiap bagian. Untuk jumlah kanan, tingginya adalah nilai $f$ di ujung kanan bagian itu. Geser $n$: makin banyak persegi panjangnya, makin dekat jumlahnya ke luas di bawah kurva.",
+       r"\begin{gathered}\Delta x=\frac{b-a}{n}\\ R_n=\Delta x\sum_{i=1}^n f(a+i\Delta x)\end{gathered}",
        viz=dict(x=(-.5, 3.5), y=(-1, 6), fns=["1+x**2/2"], sliders=[("n", 2, 40, 1, 5)],
                 rects=dict(fn=0, lo=0, hi=3, n="n", at="r")),
-       trap=r"Jumlah tinggi saja belum memberi luas. Kalikan juga dengan lebar.")
-q(r"Untuk $f(x)=x^2+#b#$ pada $[0,#3*h#]$, hitung jumlah kanan dengan tiga bagian sama panjang.", "h*T",
-  {"T": ("d_area", r"Tingginya sudah dijumlahkan. Berapa lebar tiap persegi panjang?"),
-   "h*(T-9*h**2)": ("", r"Kamu memakai $0$. Ujung kanan bagian pertama ada di mana?")},
+       trap=r"Hanya menjumlahkan tingginya. Jumlah itu masih harus dikali lebarnya, $\Delta x$.")
+q(r"Hitung jumlah kanan untuk $f(x)=x^2+#b#$ pada $[0,#3*h#]$ dengan tiga persegi panjang yang sama lebar.", "h*T",
+  {"T": ("d_area", r"Itu jumlah ketiga tingginya. Berapa lebar tiap persegi panjang?"),
+   "h*(T-9*h**2)": ("", r"Kamu memakai tinggi di $x=0$, jadi itu jumlah kiri. Di mana ujung kanan bagian pertama?")},
   work=work({r"\Delta x": "h", "R_3": "h*T"}),
-  steps=[S("Cari lebar", l=r"\Delta x=", a="h", ask="Panjang selang dibagi berapa?", why="Ketiga bagian sama panjang."),
-         S("Tandai ujung kanan", r"x_1=#h#,\ x_2=#2*h#,\ x_3=#3*h#", ask="Di mana tiap bagian berakhir?", why=r"Mulai dari $0$, lalu maju satu lebar setiap kali."),
-         S("Jumlahkan tinggi", r"\sum f(x_i)=#h**2+b#+#4*h**2+b#+#9*h**2+b#=#T#", "c_fn_eval", a="T", l=r"\sum f(x_i)=", ask="Berapa jumlah ketiga nilai fungsi?", why=r"Kuadratkan tiap absis sebelum menambah $#b#$."),
-         S("Kalikan dengan lebar", l="R_3=", a="h*T", ask="Berapa jumlah luasnya?", why="Lebar sama, jadi bisa dikeluarkan dari jumlah.")],
+  steps=[S("Cari lebarnya", r"\Delta x=\frac{#3*h#}{3}=#h#", l=r"\Delta x=", a="h", ask=r"Selang sepanjang $#3*h#$ dibagi tiga. Berapa lebar tiap bagian?", why="Ketiga bagiannya sama lebar."),
+         S("Cari ujung kanannya", r"x=#h#,\quad x=#2*h#,\quad x=#3*h#", ask="Di mana tiap bagian berakhir?", why=r"Mulai dari $0$, lalu maju $#h#$ setiap kali."),
+         S("Cari tingginya", r"f(#h#)=#h**2+b#,\ \ f(#2*h#)=#4*h**2+b#,\ \ f(#3*h#)=#9*h**2+b#", "c_fn_eval", ask="Berapa nilai $f$ di ketiga ujung kanan itu?", why=r"Masukkan tiap nilai $x$ ke $x^2+#b#$."),
+         S("Jumlahkan tingginya", r"#h**2+b#+#4*h**2+b#+#9*h**2+b#=#T#", a="T", ask="Berapa jumlah ketiga tinggi itu?", why="Lebarnya sama semua, jadi tingginya boleh dijumlahkan dulu."),
+         S("Kalikan dengan lebarnya", r"R_3=#h#\cdot #T#=#h*T#", l="R_3=", a="h*T", skill="d_area", ask="Berapa jumlah luasnya?", why="Luas persegi panjang adalah lebar dikali tinggi.")],
   h=[2, 3, 4], b="2..7", let={"T": "14*h**2+3*b"})
-mc(r"Selang $[#a#,#a+b#]$ dibagi menjadi $n$ bagian sama panjang. Mana titik tengah bagian ke-$i$?",
+mc(r"Selang $[#a#,#a+b#]$ dibagi menjadi $n$ bagian yang sama lebar. Di mana titik tengah bagian ke-$i$?",
    r"$#a#+(i-\tfrac12)\dfrac{#b#}{n}$",
-   [(r"$#a#+i\dfrac{#b#}{n}$", "", r"Untuk $i=1$, ini sudah di ujung kanan bagian pertama."),
-    (r"$(i-\tfrac12)\dfrac{#b#}{n}$", "", r"Jaraknya sudah tepat. Dari absis berapa kamu mulai?"),
-    (r"$#a#+(i-1)\dfrac{#b#}{n}$", "", "Ini ujung kiri. Maju lagi setengah lebar.")],
-   steps=[S("Cari ujung kiri", r"x_{i-1}=#a#+(i-1)\frac{#b#}{n}", ask="Berapa bagian yang sudah dilewati?", why=r"Sebelum bagian ke-$i$ ada $i-1$ bagian."),
-          S("Maju setengah lebar", r"\bar x_i=#a#+(i-\tfrac12)\frac{#b#}{n}", ask="Seberapa jauh titik tengah dari ujung kiri?", why="Jaraknya ke kedua ujung sama.")],
+   [(r"$#a#+i\dfrac{#b#}{n}$", "", r"Itu ujung kanan bagian ke-$i$. Titik tengahnya setengah lebar lebih kiri."),
+    (r"$(i-\tfrac12)\dfrac{#b#}{n}$", "", r"Itu benar kalau selangnya mulai dari $0$. Di sini mulainya dari $#a#$."),
+    (r"$#a#+(i-1)\dfrac{#b#}{n}$", "", "Itu ujung kiri bagian ke-$i$. Titik tengahnya setengah lebar lebih kanan.")],
+   steps=[S("Cari ujung kirinya", r"#a#+(i-1)\frac{#b#}{n}", ask="Berapa bagian yang ada sebelum bagian ke-$i$?", why=r"Sebelum bagian ke-$i$ ada $i-1$ bagian, masing-masing selebar $\frac{#b#}{n}$."),
+          S("Tambah setengah lebar", r"#a#+(i-1)\frac{#b#}{n}+\frac12\cdot\frac{#b#}{n}=#a#+(i-\tfrac12)\frac{#b#}{n}", ask="Seberapa jauh titik tengah dari ujung kiri?", why=r"Lebar satu bagian $\frac{#b#}{n}$, jadi titik tengahnya berjarak setengah dari itu.")],
    a="1..4", b="3..8")
-mc(r"Untuk fungsi positif yang naik tegas, bagaimana letak jumlah kiri dan kanan terhadap luas $A$ pada selang yang sama?",
-   r"$L_n<A<R_n$", [(r"$R_n<A<L_n$", "c_read_inc", "Cek persegi panjang pertama. Ujung mana yang lebih tinggi?"),
-                    (r"$L_n=A=R_n$", "", "Perhatikan celah antara sisi atas persegi panjang dan kurva untuk jumlah bagian yang berhingga.")],
-   msg="Tinggi di kiri adalah nilai terkecil pada tiap bagian, sedangkan tinggi di kanan adalah nilai terbesar.")
+mc(r"Sebuah fungsi positif selalu naik. Bagaimana jumlah kiri $L_n$ dan jumlah kanan $R_n$ dibandingkan dengan luas sebenarnya, $A$?",
+   r"$L_n<A<R_n$", [(r"$R_n<A<L_n$", "c_read_inc", "Fungsinya naik. Di tiap bagian, mana yang lebih tinggi: ujung kiri atau ujung kanan?"),
+                    (r"$L_n=A=R_n$", "", "Itu hanya terjadi pada fungsi konstan. Kalau fungsinya naik, selalu ada celah antara persegi panjang dan kurva.")],
+   msg="Karena fungsinya naik, ujung kiri adalah titik terendah di tiap bagian, dan ujung kanan titik tertingginya.")
 
 
 node("i_def", "Integral sebagai limit jumlah Riemann", "Integral as a limit of Riemann sums",
      "i_sigma_area l_atinf", 6.5, topic="riemann")
-lesson(r"Lebar bagian boleh berbeda. Jika lebar terbesar mendekati nol dan semua pilihan titik sampel memberi limit yang sama, limit itu adalah integral tentu.",
+lesson(r"Makin tipis persegi panjangnya, makin dekat jumlah Riemann ke luas sebenarnya. Integral tentu adalah limit jumlah itu saat lebar terbesarnya, $\|P\|$, menuju nol. Lebarnya boleh berbeda-beda, dan titik contoh $\bar x_i$ boleh di mana saja dalam bagiannya.",
        r"\int_a^b f(x)\,dx=\lim_{\|P\|\to0}\sum_i f(\bar x_i)\,\Delta x_i",
-       trap=r"Menambah banyaknya bagian saja belum cukup jika satu bagian tetap lebar.")
-q(r"Gunakan jumlah kanan untuk menghitung $\int_0^{#b#}#a#x\,dx$. Pakai $\sum_{i=1}^n i=\dfrac{n(n+1)}2$.", "a*b**2/2",
-  {"a*b": ("c_fn_eval", "Ini tinggi terakhir. Berapa luas segitiga di bawah garis?"),
-   "a*b**2": ("d_area", "Ini luas persegi panjang setinggi ujung kanan. Bagian mana yang ada di atas garis?")},
-  work=work({r"\Delta x": "b/n", "R_n": "a*b**2*(n+1)/(2*n)", "I": "a*b**2/2"}),
-  steps=[S("Tentukan partisi", r"\Delta x=\frac{#b#}{n},\quad x_i=\frac{#b#i}{n}", "i_sigma_area", ask="Berapa lebar dan absis ujung kanan?", why=r"Selang mulai di $0$, jadi $x_i=i\Delta x$."),
-         S("Jumlahkan luas", r"R_n=\frac{#a*b*b#}{n^2}\sum_{i=1}^n i", "i_sigma_area", ask=r"Berapa $f(x_i)\Delta x$?", why=r"Ada dua faktor $1/n$, dari tinggi dan lebar."),
-         S("Pakai rumus jumlah", l="R_n=", a="a*b**2*(n+1)/(2*n)", skill="f_sigma_f", ask="Bagaimana menghilangkan tanda sigma?", why=r"Coret satu faktor $n$ dari pembilang dan penyebut."),
-         S("Ambil limit", r"I=\lim_{n\to\infty}R_n=#a*b**2/2#", l="I=", a="a*b**2/2", skill="l_atinf", ask=r"Apa limit $(n+1)/n$?", why=r"Suku $1/n$ menuju nol.")], a="2..6", b="3..7")
-mc(r"Limit $\lim_{n\to\infty}\sum_{i=1}^n (#a#+\tfrac{#b#i}{n})^2\tfrac{#b#}{n}$ menyatakan integral mana?",
+       trap=r"Hanya memperbanyak bagiannya. Kalau ada satu bagian yang tetap lebar, jumlahnya belum tentu menuju integral.")
+q(r"Hitung $\int_0^{#b#}#a#x\,dx$ sebagai limit jumlah kanan. Pakai $\sum_{i=1}^n i=\dfrac{n(n+1)}2$.", "a*b**2/2",
+  {"a*b": ("c_fn_eval", r"Itu tinggi garisnya di $x=#b#$. Berapa luas di bawah garis?"),
+   "a*b**2": ("d_area", "Itu luas persegi panjang penuh. Daerah di bawah garis hanya segitiga.")},
+  work=work({r"\Delta x": "b/n", "R_n": "a*b**2*(n+1)/(2*n)"}),
+  steps=[S("Cari lebar dan ujung kanannya", r"\Delta x=\frac{#b#}{n},\qquad x_i=\frac{#b#i}{n}", "i_sigma_area", ask=r"Selang $[0,#b#]$ dibagi $n$. Berapa lebar tiap bagian, dan di mana ujung kanan bagian ke-$i$?", why=r"Mulai dari $0$, ujung kanan bagian ke-$i$ sudah maju $i$ kali $\Delta x$."),
+         S("Cari luas satu persegi panjang", r"f(x_i)\,\Delta x=\frac{#a*b#i}{n}\cdot\frac{#b#}{n}=\frac{#a*b*b#i}{n^2}", "i_sigma_area", ask=r"Berapa $f(x_i)$ dikali $\Delta x$?", why=r"Tingginya $f(x_i)=#a#\cdot\frac{#b#i}{n}=\frac{#a*b#i}{n}$."),
+         S("Jumlahkan semuanya", r"R_n=\frac{#a*b*b#}{n^2}\sum_{i=1}^n i", "f_sigma_f", ask=r"Faktor mana yang bisa dikeluarkan dari $\sum$?", why=r"$\frac{#a*b*b#}{n^2}$ tidak memuat $i$, jadi boleh ditaruh di depan $\sum$."),
+         S("Pakai rumus jumlah", r"R_n=\frac{#a*b*b#}{n^2}\cdot\frac{n(n+1)}{2}=#a*b**2/2#\cdot\frac{n+1}{n}", l="R_n=", a="a*b**2*(n+1)/(2*n)", skill="f_sigma_f", ask=r"Ganti $\sum i$ dengan rumusnya. Apa hasilnya setelah disederhanakan?", why=r"Satu $n$ di atas dan satu $n$ di bawah dicoret."),
+         S("Ambil limitnya", r"\lim_{n\to\infty}#a*b**2/2#\cdot\frac{n+1}{n}=#a*b**2/2#", a="a*b**2/2", skill="l_atinf", ask=r"Berapa limit $\frac{n+1}{n}$?", why=r"$\frac{n+1}{n}=1+\frac1n$, dan $\frac1n$ menuju nol.")], a="2..6", b="3..7")
+mc(r"Integral mana yang sama dengan $\lim_{n\to\infty}\sum_{i=1}^n (#a#+\tfrac{#b#i}{n})^2\tfrac{#b#}{n}$?",
    r"$\int_{#a#}^{#a+b#}x^2\,dx$",
-   [(r"$\int_{#a#}^{#b#}x^2\,dx$", "", r"$#b#$ adalah panjang selang. Tambahkan ke titik awal."),
-    (r"$\int_0^{#b#}x^2\,dx$", "", r"Untuk $i=n$, apakah absis terakhir $#b#$ atau $#a+b#$?")],
-   steps=[S("Baca lebarnya", r"\Delta x=\frac{#b#}{n}", ask="Faktor mana yang mengalikan setiap kuadrat?", why=r"Panjang totalnya $n\Delta x=#b#$."),
-          S("Baca batasnya", r"x_0=#a#,\quad x_n=#a+b#", ask=r"Apa nilai $x_i$ untuk $i=0,n$?", why=r"Yang dikuadratkan adalah absis ujung kanan."),
-          S("Tulis integral", r"\int_{#a#}^{#a+b#}x^2\,dx", ask="Apa fungsi tinggi persegi panjang?", why=r"Limit jumlah dengan lebar menuju nol berlaku karena $x^2$ kontinu.")],
+   [(r"$\int_{#a#}^{#b#}x^2\,dx$", "", r"$#b#$ itu panjang selangnya. Kalau mulai dari $#a#$, selangnya berakhir di mana?"),
+    (r"$\int_0^{#b#}x^2\,dx$", "", r"Untuk integral itu, yang dikuadratkan $\frac{#b#i}{n}$ saja. Di soal masih ada tambahan $#a#$.")],
+   steps=[S("Baca lebarnya", r"\Delta x=\frac{#b#}{n}", ask="Tiap suku adalah tinggi dikali lebar. Mana lebarnya?", why=r"Kuadratnya adalah tinggi, dan faktor $\frac{#b#}{n}$ di belakangnya adalah lebar."),
+          S("Baca batasnya", r"x_0=#a#,\qquad x_n=#a+b#", ask=r"Berapa $#a#+\frac{#b#i}{n}$ untuk $i=0$, dan berapa untuk $i=n$?", why=r"$x_i=#a#+\frac{#b#i}{n}$. Untuk $i=0$ didapat ujung kiri, untuk $i=n$ ujung kanan."),
+          S("Tulis integralnya", r"\int_{#a#}^{#a+b#}x^2\,dx", ask="Tingginya $x_i^2$. Fungsi apa yang diintegralkan?", why=r"Tinggi persegi panjangnya $x_i^2$, jadi fungsinya $x^2$.")],
    a="1..3", b="4..8")
-mc(r"Selang $[0,1]$ dibiarkan utuh, sedangkan $[1,3]$ dibagi rata menjadi $n$ bagian. Mengapa definisi integral belum menjamin jumlah Riemann ini menuju $\int_0^3 f(x)\,dx$ untuk setiap $f$ kontinu?",
-   r"Lebar terbesar tetap $1$ untuk $n\ge2$.",
-   [("Semua bagian harus sama lebar.", "", "Lebar boleh berbeda asalkan yang terbesar pun menuju nol."),
-    ("Titik sampel wajib di tengah.", "", "Ujung kiri atau kanan juga boleh dipilih.")],
-   msg=r"Pilihan titik sampel di $[0,1]$ masih bisa mengubah jumlah meski $n$ sangat besar.")
+mc(r"Selang $[0,3]$ dibagi begini: $[0,1]$ dibiarkan utuh, dan $[1,3]$ dibagi rata menjadi $n$ bagian. Kenapa jumlah Riemann-nya belum tentu menuju $\int_0^3 f(x)\,dx$, walaupun $n\to\infty$?",
+   r"Lebar terbesarnya tetap $1$.",
+   [("Semua bagian harus sama lebar.", "", "Lebarnya boleh berbeda-beda, asal yang terbesar menuju nol."),
+    ("Titik contohnya harus di tengah.", "", "Titik contohnya boleh di mana saja: di kiri, di kanan, atau di tengah.")],
+   msg=r"Berapa pun besarnya $n$, bagian $[0,1]$ tetap diwakili satu persegi panjang. Hasilnya bergantung pada titik contoh yang dipilih di sana.")
 
 
 node("i_geom", "Integral dan luas bertanda", "Signed area", "i_def c_read_sign d_circ", 6.5, topic="riemann")
-lesson(r"Baca grafik dari kiri ke kanan. Daerah di atas sumbu-$x$ menambah nilai integral, sedangkan daerah di bawahnya mengurangi.",
+lesson(r"Integral menghitung luas dengan tanda: daerah di atas sumbu-$x$ positif, daerah di bawahnya negatif. Kalau bentuknya segitiga atau lingkaran, cari luasnya dengan rumus biasa, lalu beri tanda.",
        r"\int_a^b f(x)\,dx=A_{\text{atas}}-A_{\text{bawah}}\quad(a<b)",
        viz=dict(x=(-3, 3), y=(-3, 3), fns=["x"], fill_=dict(fn=0, lo=-2, hi=1)),
-       trap=r"Luas daerah selalu tak negatif. Integral tentu bisa negatif.")
-q(r"Gunakan luas dua segitiga untuk menentukan $\int_{-#a#}^{#b#}x\,dx$.", "(b**2-a**2)/2",
-  {"(b**2+a**2)/2": ("", r"Kedua luas sudah benar. Segitiga mana yang berada di bawah sumbu-$x$?"),
-   "(a**2-b**2)/2": ("c_read_sign", r"Cek tanda $x$ di sebelah kiri nol.")},
+       trap=r"Mengira integral selalu positif. Di gambar, $\int_{-2}^{1}x\,dx=-\frac32$, karena segitiga di bawah sumbu lebih besar.")
+q(r"Pakai luas dua segitiga untuk menghitung $\int_{-#a#}^{#b#}x\,dx$.", "(b**2-a**2)/2",
+  {"(b**2+a**2)/2": ("", r"Kedua luasnya benar. Segitiga yang di bawah sumbu-$x$ dihitung positif atau negatif?"),
+   "(a**2-b**2)/2": ("c_read_sign", r"Tandanya terbalik. Di kiri $0$, garis $y=x$ berada di atas atau di bawah sumbu-$x$?")},
   viz=dict(x=("-a-1", "b+1"), y=("-a-1", "b+1"), fns=["x"], fill_=dict(fn=0, lo="-a", hi="b")),
-  work=work({"A_1": "a**2/2", "A_2": "b**2/2", "I": "(b**2-a**2)/2"}),
-  steps=[S("Luas di kiri", l="A_1=", a="a**2/2", skill="d_area", ask="Berapa luas segitiga di kiri nol?", why=r"Alas dan tingginya masing-masing $#a#$."),
-         S("Luas di kanan", l="A_2=", a="b**2/2", skill="d_area", ask="Berapa luas segitiga di kanan nol?", why=r"Alas dan tingginya masing-masing $#b#$."),
-         S("Beri tanda", r"I=-A_1+A_2=#(b**2-a**2)/2#", a="(b**2-a**2)/2", l="I=", ask="Luas mana yang dikurangkan?", why="Di kiri nol, grafik berada di bawah sumbu mendatar.")],
+  work=work({"A_1": "a**2/2", "A_2": "b**2/2"}),
+  steps=[S("Cari luas segitiga kiri", r"A_1=\frac12\cdot #a#\cdot #a#=#a**2/2#", l="A_1=", a="a**2/2", skill="d_area", ask="Berapa luas segitiga di kiri $0$?", why=r"Alasnya $#a#$, dari $-#a#$ sampai $0$. Tingginya juga $#a#$."),
+         S("Cari luas segitiga kanan", r"A_2=\frac12\cdot #b#\cdot #b#=#b**2/2#", l="A_2=", a="b**2/2", skill="d_area", ask="Berapa luas segitiga di kanan $0$?", why=r"Alasnya $#b#$, dari $0$ sampai $#b#$. Tingginya juga $#b#$."),
+         S("Yang di bawah sumbu dikurangkan", r"\int_{-#a#}^{#b#}x\,dx=A_2-A_1=#(b**2-a**2)/2#", a="(b**2-a**2)/2", l=r"\int_{-#a#}^{#b#}x\,dx=", ask="Segitiga mana yang dihitung negatif?", why=r"Di kiri $0$, garis $y=x$ berada di bawah sumbu-$x$.")],
   a="1..5", b="1..5", where="a!=b")
-graph(r"Ketuk semua bagian yang menyumbang nilai negatif pada $\int_{-4}^4 f(x)\,dx$.",
+graph(r"Ketuk semua bagian yang dihitung negatif dalam $\int_{-4}^4 f(x)\,dx$.",
       dict(x=(-4, 4), y=(-4, 4), fns=["(4-x**2)/3"]),
       dict(t="region", cuts=[-4, -2, 2, 4], ok=[0, 2]),
-      msg=r"Di kiri $-2$ dan di kanan $2$, nilai $f$ negatif.")
-flaw(r"Grafik $f$ pada $[0,#a#]$ berupa seperempat lingkaran berpusat di $(0,0)$ dengan jari-jari $#a#$ di bawah sumbu-$x$. Ketuk baris pertama yang keliru.",
+      msg=r"Di kiri $-2$ dan di kanan $2$, grafiknya berada di bawah sumbu-$x$.")
+flaw(r"Grafik $f$ pada $[0,#a#]$ adalah seperempat lingkaran di bawah sumbu-$x$. Pusatnya $(0,0)$ dan jari-jarinya $#a#$. Ketuk baris pertama yang salah.",
      [r"A_{\text{lingkaran}}=#a*a#\pi", r"A_{\text{seperempat}}=#pi*a*a/4#", r"\int_0^{#a#}f(x)\,dx=#pi*a*a/4#"],
-     2, r"\int_0^{#a#}f(x)\,dx=#-pi*a*a/4#", msg="Luas seperempat lingkaran sudah benar. Grafiknya di bawah sumbu, jadi integralnya negatif.", a="2..9")
+     2, r"\int_0^{#a#}f(x)\,dx=#-pi*a*a/4#", msg="Luasnya benar. Grafiknya di bawah sumbu-$x$, jadi integralnya negatif.", a="2..9")
 
 
 node("i_prop", "Memecah dan membalik integral", "Properties of definite integrals", "i_geom a_fr_neg", 6.5, topic="riemann")
-lesson(r"Pecah selang integrasi di $c$ lalu jumlahkan kedua integral. Jika urutan batas dibalik, tanda integral berubah.",
-       r"\int_a^b f=\int_a^c f+\int_c^b f,\qquad \int_b^a f=-\int_a^b f",
-       trap="Saat mengintegralkan konstanta, kalikan dengan panjang selang bertanda.")
-q(r"Diketahui $\int_0^2 f(x)\,dx=#a#$ dan $\int_5^2 f(x)\,dx=#b#$. Tentukan $\int_0^5 f(x)\,dx$.", "a-b",
-  {"a+b": ("", r"Integral kedua berakhir di $2$. Kamu perlu mulai dari $2$."),
-   "b-a": ("", r"Integral pertama sudah searah dari $0$ ke $2$. Mana yang perlu dibalik?")},
-  work=work({"I_{2,5}": "-b", "I_{0,5}": "a-b"}),
-  steps=[S("Balik batas kedua", l=r"\int_2^5 f(x)\,dx=", a="-b", ask=r"Berapa integral dari $2$ ke $5$?", why="Menukar batas membalik tanda."),
-         S("Sambung selang", r"\int_0^5 f(x)\,dx=#a#-#b#=#a-b#", a="a-b", l=r"\int_0^5 f(x)\,dx=", ask="Berapa jumlah kedua integral yang searah?", why=r"Kedua selang bertemu di $2$.")],
+lesson(r"Integral boleh dipecah di titik mana pun, lalu dijumlahkan. Kalau kedua batasnya ditukar, tandanya berubah. Pengali konstan boleh dikeluarkan, dan integral konstanta $m$ adalah $m$ dikali panjang selangnya.",
+       r"\begin{aligned}\int_a^b f&=\int_a^c f+\int_c^b f\\ \int_b^a f&=-\int_a^b f\\ \int_a^b (kf+m)&=k\int_a^b f+m(b-a)\end{aligned}",
+       trap=r"Menulis $\int_1^5 3\,dx=3$. Konstantanya dikali panjang selang: $3\cdot(5-1)=12$.")
+q(r"Diketahui $\int_0^2 f(x)\,dx=#a#$ dan $\int_5^2 f(x)\,dx=#b#$. Berapa $\int_0^5 f(x)\,dx$?", "a-b",
+  {"a+b": ("", r"Integral kedua berjalan mundur, dari $5$ ke $2$. Tukar dulu batasnya."),
+   "b-a": ("", r"$\int_0^2$ sudah berjalan maju. Yang perlu ditukar batasnya hanya integral kedua.")},
+  steps=[S("Tukar batas integral kedua", l=r"\int_2^5 f(x)\,dx=", a="-b", ask=r"Berapa integral dari $2$ ke $5$?", why="Kalau batasnya ditukar, tandanya berubah."),
+         S("Sambung kedua selang", r"\int_0^5 f(x)\,dx=#a#+(-#b#)=#a-b#", a="a-b", l=r"\int_0^5 f(x)\,dx=", ask=r"Berapa integral dari $0$ ke $2$ ditambah integral dari $2$ ke $5$?", why=r"Selang pertama berakhir di $2$, dan selang kedua mulai dari $2$.")],
   a="2..8", b="2..8", where="a!=b")
 q(r"Jika $\int_1^{#h+1#} f(x)\,dx=#a#$, berapa $\int_1^{#h+1#}(#b#f(x)-3)\,dx$?", "b*a-3*h",
-  {"b*a-3": ("", r"Suku $-3$ berlaku di sepanjang selang. Berapa panjangnya?")},
-  work=work({"I_1": "a*b", "I_2": "3*h", "I": "a*b-3*h"}),
-  steps=[S("Keluarkan faktor", l=r"\int_1^{#h+1#}#b#f(x)\,dx=", a="a*b", ask=r"Apa pengaruh faktor $#b#$?", why="Setiap tinggi dikalikan dengan faktor yang sama."),
-         S("Integralkan konstanta", l=r"\int_1^{#h+1#}3\,dx=", a="3*h", skill="d_area", ask=r"Berapa luas persegi panjang setinggi $3$?", why=r"Lebarnya $#h+1#-1=#h#$."),
-         S("Kurangkan", l="I=", a="a*b-3*h", ask="Bagaimana menggabungkan kedua hasil?", why="Integral selisih sama dengan selisih integral.")],
+  {"b*a-3": ("", r"$\int_1^{#h+1#}3\,dx$ lebih besar dari $3$. Berapa panjang selangnya?")},
+  steps=[S("Pisahkan kedua suku", r"#b#\int_1^{#h+1#} f(x)\,dx-\int_1^{#h+1#}3\,dx", ask=r"Bagaimana integralnya dipecah menjadi dua?", why=r"Tiap suku boleh diintegralkan sendiri, dan pengali $#b#$ boleh dikeluarkan."),
+         S("Hitung bagian pertama", r"#b#\int_1^{#h+1#}f(x)\,dx=#b#\cdot #a#=#a*b#", l=r"#b#\int_1^{#h+1#}f(x)\,dx=", a="a*b", ask=r"Integral $f$ sudah diketahui. Berapa $#b#$ kalinya?", why=r"Dari soal, $\int_1^{#h+1#} f(x)\,dx=#a#$."),
+         S("Hitung bagian kedua", r"\int_1^{#h+1#}3\,dx=3\cdot #h#=#3*h#", l=r"\int_1^{#h+1#}3\,dx=", a="3*h", skill="d_area", ask=r"Berapa $3$ dikali panjang selangnya?", why=r"Panjang selangnya $#h+1#-1=#h#$."),
+         S("Kurangkan", r"#a*b#-#3*h#=#a*b-3*h#", a="a*b-3*h", ask="Berapa bagian pertama dikurangi bagian kedua?", why=r"Di soal, $3$ dikurangkan dari $#b#f(x)$.")],
   a="3..8", b="2..5", h="2..5", where="a*b!=3*h")
-mc(r"Jika $2\le f(x)\le5$ dan $f$ kontinu pada $[1,#b+1#]$, apa batas paling ketat yang dijamin untuk $I=\int_1^{#b+1#}f(x)\,dx$?",
-   r"$#2*b#\le I\le #5*b#$",
-   [(r"$2\le I\le5$", "", "Ini batas tinggi, berapa lebar daerahnya?"),
-    (r"$#2*(b+1)#\le I\le #5*(b+1)#$", "", r"Lebar diukur dari $1$, bukan dari $0$.")],
-   steps=[S("Cari lebar", r"#b+1#-1=#b#", ask="Berapa panjang selang?", why="Kedua persegi panjang memakai alas yang sama."),
-          S("Bandingkan luas", r"2\cdot #b#\le I\le5\cdot #b#", ask="Berapa luas terkecil dan terbesar?", why=r"Fungsi konstan $2$ dan $5$ mencapai kedua batas itu.")], b="2..7")
+mc(r"Fungsi $f$ kontinu dan $2\le f(x)\le5$ pada $[1,#b+1#]$. Di antara nilai berapa $\int_1^{#b+1#}f(x)\,dx$ pasti berada?",
+   r"Antara $#2*b#$ dan $#5*b#$",
+   [(r"Antara $2$ dan $5$", "", "Itu batas untuk tingginya. Kalikan dengan panjang selangnya."),
+    (r"Antara $#2*(b+1)#$ dan $#5*(b+1)#$", "", r"Selangnya mulai dari $1$, jadi panjangnya $#b+1#-1$.")],
+   steps=[S("Cari panjang selangnya", r"#b+1#-1=#b#", ask=r"Berapa panjang selang $[1,#b+1#]$?", why="Ujung kanan dikurangi ujung kiri."),
+          S("Kalikan dengan tinggi terkecil dan terbesar", r"2\cdot #b#\le\int_1^{#b+1#}f(x)\,dx\le5\cdot #b#", ask="Berapa luasnya kalau tingginya selalu $2$, dan berapa kalau selalu $5$?", why=r"Grafik $f$ berada di antara garis $y=2$ dan $y=5$, jadi luasnya juga di antara luas kedua persegi panjang.")], b="2..7")
 
 
 # 4.3–4.4
 node("i_ftc1", "Turunan fungsi akumulasi", "First fundamental theorem of calculus",
      "i_prop t_idea l_cont", 6.7, topic="ftc")
-lesson(r"Geser batas atas $x$ sedikit ke kanan. Luas bertanda yang bertambah kira-kira sama dengan $f(x)$ kali pergeserannya. Jika $f$ kontinu, laju perubahan akumulasi tepat $f(x)$.",
+lesson(r"$F(x)=\int_a^x f(t)\,dt$ adalah luas dari $a$ sampai $x$. Kalau $x$ digeser sedikit ke kanan, luasnya bertambah kira-kira $f(x)$ dikali lebar geserannya, jadi turunan $F$ adalah $f(x)$. Geser $b$, batas kanan daerahnya, untuk melihat luasnya berubah.",
        r"F(x)=\int_a^x f(t)\,dt\quad\Rightarrow\quad F'(x)=f(x)",
        viz=dict(x=(-3, 4), y=(-3, 4), fns=["x-1"], sliders=[("b", -2, 3, .1, 2)],
                 fill_=dict(fn=0, lo=-2, hi="b"), vlines=["b"]),
-       trap=r"$F(a)=0$ karena kedua batas sama, tetapi $F'(a)$ belum tentu nol.")
+       trap=r"Menurunkan $f$. Untuk $F(x)=\int_0^x t^2\,dt$, jawabannya $F'(x)=x^2$, bukan $2x$.")
 q(r"Jika $F(x)=\int_{#b#}^x \sqrt{t^2+#a#}\,dt$, tentukan $F'(x)$.", "sqrt(x**2+a)",
-  {"x/sqrt(x**2+a)": ("", "Kamu menurunkan integrannya. Perubahan luas per satuan lebar sudah diberikan oleh tinggi kurva."),
-   "sqrt(x**2+a)-sqrt(b**2+a)": ("", "Batas bawah tetap. Apakah ada pita baru di sana saat batas atas bergerak?")},
+  {"x/sqrt(x**2+a)": ("", "Kamu menurunkan akarnya. Turunan $F$ adalah fungsi di dalam integral itu sendiri."),
+   "sqrt(x**2+a)-sqrt(b**2+a)": ("", r"Batas bawahnya konstanta, jadi tidak ada yang perlu dikurangkan.")},
   labels=["$F'(x)=$"], work=work({"f(t)": "sqrt(t**2+a)", "F'(x)": "sqrt(x**2+a)"}),
-  steps=[S("Kenali integran", l="f(t)=", a="sqrt(t**2+a)", ask="Fungsi apa yang diakumulasikan?", why="Isi akar selalu positif, jadi fungsi ini kontinu."),
-         S("Masukkan batas atas", l="F'(x)=", a="sqrt(x**2+a)", ask=r"Berapa tinggi saat $t=x$?", why=r"Teorema dasar kalkulus memberi $F'(x)=f(x)$.")], a="2..8", b="1..5")
+  steps=[S("Lihat fungsi di dalam integral", l="f(t)=", a="sqrt(t**2+a)", ask="Fungsi apa yang diintegralkan?", why=r"Batas bawahnya konstanta dan batas atasnya $x$, jadi teorema dasar kalkulus bisa langsung dipakai."),
+         S("Ganti $t$ dengan $x$", l="F'(x)=", a="sqrt(x**2+a)", ask=r"Menurut teorema dasar kalkulus, $F'(x)=f(x)$. Berapa $f(x)$?", why=r"Teorema dasar kalkulus: $F'(x)=f(x)$.")], a="2..8", b="1..5")
 q(r"Untuk $G(x)=\int_x^{#b#}(t^2+#a#)\,dt$, berapa $G'(#c#)$?", "-c**2-a",
-  {"c**2+a": ("i_prop", "Tingginya benar. Jika batas bawah naik, apakah daerahnya bertambah?")},
+  {"c**2+a": ("i_prop", r"Angkanya benar, tandanya belum. Di sini $x$ ada di batas bawah.")},
   work=work({"G'(x)": "-x**2-a", "G'(#c#)": "-c**2-a"}),
-  steps=[S("Balik batas", r"G(x)=-\int_{#b#}^x(t^2+#a#)\,dt", "i_prop", ask=r"Bagaimana menaruh $x$ di atas?", why="Penukaran batas memberi tanda minus."),
-         S("Turunkan", l="G'(x)=", a="-x**2-a", ask=r"Berapa laju perubahan $G$?", why="Tanda minus berlaku untuk seluruh integran."),
-         S("Masukkan absis", l="G'(#c#)=", a="-c**2-a", skill="t_at", ask=r"Apa hasilnya di $x=#c#$?", why="Yang dievaluasi adalah fungsi turunan.")], a="2..7", b="5..8", c="1..4")
-graph(r"Grafik menunjukkan $f$. Jika $A(x)=\int_{-3}^x f(t)\,dt$, ketuk semua bagian tempat $A$ naik.",
+  steps=[S("Tukar batasnya", r"G(x)=-\int_{#b#}^x(t^2+#a#)\,dt", "i_prop", ask=r"Bagaimana supaya $x$ menjadi batas atas?", why="Kalau batasnya ditukar, tandanya berubah."),
+         S("Turunkan", r"G'(x)=-(x^2+#a#)", l="G'(x)=", a="-x**2-a", ask=r"Pakai teorema dasar kalkulus. Apa $G'(x)$?", why=r"Ganti $t$ dengan $x$. Tanda minus di depan tetap ada."),
+         S("Masukkan $x=#c#$", r"G'(#c#)=-(#c#^2+#a#)=#-c**2-a#", l="G'(#c#)=", a="-c**2-a", skill="t_at", ask=r"Berapa hasilnya di $x=#c#$?", why=r"$#c#^2+#a#=#c**2+a#$.")], a="2..7", b="5..8", c="1..4")
+graph(r"Ini grafik $f$. Ketuk semua bagian tempat $A(x)=\int_{-3}^x f(t)\,dt$ naik.",
       dict(x=(-3, 3), y=(-3, 3), fns=["x*(4-x**2)/5"]),
       dict(t="region", cuts=[-3, -2, 0, 2, 3], ok=[0, 2]),
-      msg=r"Karena $A'=f$, pilih bagian dengan grafik $f$ di atas sumbu-$x$, meski grafik itu sendiri sedang turun.")
+      msg=r"$A'=f$, jadi $A$ naik di bagian tempat grafik $f$ berada di atas sumbu-$x$. Tidak masalah kalau $f$ sendiri sedang turun.")
 
 
 node("i_ftc1_chain", "Batas integral berupa fungsi", "Differentiating moving bounds",
@@ -179,65 +180,67 @@ q(r"Misalkan $f$ kontinu pada $\mathbb R$, $f(0)=#a#$ dan $f(#b#)=#c#$. Jika $A(
 
 node("i_ftc2", "Menghitung integral dengan antiturunan", "Second fundamental theorem of calculus",
      "i_prop p_anti p_anti_trig", 6.9, topic="ftc")
-lesson(r"Jika $f$ kontinu, cari satu fungsi $F$ dengan $F'=f$. Integral tentu memberi perubahan nilai $F$ dari awal ke akhir.",
+lesson(r"Cari satu fungsi $F$ yang turunannya $f$. Masukkan batas atas, masukkan batas bawah, lalu kurangkan. Limit jumlah Riemann tidak perlu dihitung lagi.",
        r"\int_a^b f(x)\,dx=[F(x)]_a^b=F(b)-F(a)",
-       trap=r"Kurangkan seluruh nilai di batas bawah. Konstanta yang sama di kedua batas saling menghapus.")
+       trap=r"Lupa tanda kurung saat nilai di batas bawah negatif: $10-(-4)=14$, bukan $6$.")
 q(r"Hitung $\int_1^{#b#}(#3*a#x^2-#d#)\,dx$.", "B-A",
-  {"B": ("", "Ini baru nilai di batas atas. Berapa nilai di batas bawah?"),
-   "B-a-d": ("b_dist_neg", r"Di batas bawah nilainya $#a#-#d#$. Tulis tanda kurang di depan kurung.")},
-  work=work({"F(x)": "a*x**3-d*x", "F(#b#)": "B", "F(1)": "A", "I": "B-A"}, integral=("3*a*x**2-d", "x", 1, "b")),
-  steps=[S("Cari antiturunan", l="F(x)=", a="a*x**3-d*x", skill="p_anti", ask="Fungsi apa yang turunannya sama dengan integran?", why="Naikkan pangkat setiap suku satu tingkat, lalu bagi dengan pangkat baru."),
-         S("Nilai di atas", l="F(#b#)=", a="B", skill="c_fn_eval", ask=r"Berapa $F(#b#)$?", why=r"Kedua suku memuat $x$. Masukkan $#b#$ ke keduanya."),
-         S("Nilai di bawah", l="F(1)=", a="A", skill="c_fn_eval", ask=r"Berapa $F(1)$?", why=r"Karena $1^3=1$, tersisa selisih koefisien."),
-         S("Kurangkan", r"I=#B#-(#A#)=#B-A#", l="I=", a="B-A", ask="Berapa perubahan totalnya?", why="Mengurangi bilangan negatif sama dengan menambah lawannya.")],
+  {"B": ("", "Itu baru nilai di batas atas. Kurangi dengan nilai di batas bawah."),
+   "B-a-d": ("b_dist_neg", r"Di batas bawah nilainya $#a#-#d#$. Tulis dalam kurung sebelum dikurangkan.")},
+  work=work({"F(x)": "a*x**3-d*x", "F(#b#)": "B", "F(1)": "A"}, integral=("3*a*x**2-d", "x", 1, "b")),
+  steps=[S("Cari antiturunannya", r"F(x)=#a#x^3-#d#x", l="F(x)=", a="a*x**3-d*x", skill="p_anti", ask=r"Fungsi apa yang turunannya $#3*a#x^2-#d#$?", why=r"Cek dengan menurunkan: turunan $#a#x^3$ adalah $#3*a#x^2$, dan turunan $#d#x$ adalah $#d#$."),
+         S("Masukkan batas atas", r"F(#b#)=#a#\cdot #b#^3-#d#\cdot #b#=#B#", l="F(#b#)=", a="B", skill="c_fn_eval", ask=r"Berapa $F(#b#)$?", why=r"Ganti kedua $x$ dengan $#b#$."),
+         S("Masukkan batas bawah", r"F(1)=#a#\cdot1^3-#d#\cdot1=#A#", l="F(1)=", a="A", skill="c_fn_eval", ask=r"Berapa $F(1)$?", why=r"Ganti kedua $x$ dengan $1$."),
+         S("Kurangkan", r"F(#b#)-F(1)=#B#-(#A#)=#B-A#", a="B-A", ask=r"Berapa $F(#b#)-F(1)$?", why="Mengurangi bilangan negatif sama dengan menambah.")],
   a="2..4", b="2..4", d="5..8", where="a*b**2>d", let={"B": "a*b**3-d*b", "A": "a-d"})
-q(r"Tentukan $\int_{\pi/3}^{\pi/2}(#a#\sin x+#b#\cos x)\,dx$.", "b-D",
-  {"b": ("", r"Di $\pi/3$ kedua fungsi trigonometri bernilai tak nol. Periksa batas itu."),
-   "b-a/2-b*sqrt(3)/2": ("p_anti_trig", r"Turunan $\cos x$ adalah $-\sin x$. Tanda apa yang diperlukan di depan kosinus?")},
-  form="any", work=work({"F(x)": "-a*cos(x)+b*sin(x)", "I": "b-D"}, integral=("a*sin(x)+b*cos(x)", "x", "pi/3", "pi/2")),
-  steps=[S("Cari antiturunan", l="F(x)=", a="-a*cos(x)+b*sin(x)", skill="p_anti_trig", ask=r"Apa antiturunan sinus dan kosinus?", why="Turunkan kembali untuk memeriksa tanda."),
-         S("Masukkan batas atas", l=r"F(\pi/2)=", a="b", skill="d_special_r", ask=r"Suku mana yang nol di $\pi/2$?", why=r"Kosinusnya nol dan sinusnya satu."),
-         S("Masukkan batas bawah", l=r"F(\pi/3)=", a="D", skill="d_special_r", ask=r"Berapa $F(\pi/3)$?", why=r"Gunakan $\cos(\pi/3)=1/2$ dan $\sin(\pi/3)=\sqrt3/2$."),
-         S("Ambil selisih", l="I=", a="b-D", ask="Berapa nilai atas dikurangi nilai bawah?", why="Tanda kedua suku pada nilai bawah ikut berbalik.")],
+q(r"Hitung $\int_{\pi/3}^{\pi/2}(#a#\sin x+#b#\cos x)\,dx$.", "b-D",
+  {"b": ("", r"Itu baru nilai di batas atas. Nilai di $\pi/3$ tidak nol, jadi masih harus dikurangkan."),
+   "b-a/2-b*sqrt(3)/2": ("p_anti_trig", r"Tanda di depan $\cos x$ terbalik. Turunan $\cos x$ adalah $-\sin x$, jadi apa antiturunan $\sin x$?")},
+  form="any", work=work({"F(x)": "-a*cos(x)+b*sin(x)"}, integral=("a*sin(x)+b*cos(x)", "x", "pi/3", "pi/2")),
+  steps=[S("Cari antiturunannya", r"F(x)=-#a#\cos x+#b#\sin x", l="F(x)=", a="-a*cos(x)+b*sin(x)", skill="p_anti_trig", ask=r"Apa antiturunan $\sin x$, dan apa antiturunan $\cos x$?", why=r"Turunan $-\cos x$ adalah $\sin x$, dan turunan $\sin x$ adalah $\cos x$."),
+         S("Masukkan batas atas", r"F(\tfrac{\pi}{2})=-#a#\cdot0+#b#\cdot1=#b#", l=r"F(\tfrac{\pi}{2})=", a="b", skill="d_special_r", ask=r"Berapa $\cos\frac{\pi}{2}$ dan $\sin\frac{\pi}{2}$?", why=r"$\cos\frac{\pi}{2}=0$ dan $\sin\frac{\pi}{2}=1$."),
+         S("Masukkan batas bawah", r"F(\tfrac{\pi}{3})=-#a#\cdot\tfrac12+#b#\cdot\tfrac{\sqrt3}{2}=#D#", l=r"F(\tfrac{\pi}{3})=", a="D", skill="d_special_r", ask=r"Berapa $\cos\frac{\pi}{3}$ dan $\sin\frac{\pi}{3}$?", why=r"$\cos\frac{\pi}{3}=\frac12$ dan $\sin\frac{\pi}{3}=\frac{\sqrt3}{2}$."),
+         S("Kurangkan", r"#b#-\left(#D#\right)=#b-D#", a="b-D", ask="Berapa nilai atas dikurangi nilai bawah?", why="Tanda minus mengenai kedua suku di dalam kurung.")],
   a=[2, 4, 6, 8], b=[2, 4, 6, 8], let={"D": "-a/2+b*sqrt(3)/2"})
-mc(r"Jika $v$ adalah kecepatan bertanda sebuah benda pada garis lurus, apa arti $\int_1^5 v(t)\,dt$?",
+mc(r"Sebuah benda bergerak di garis lurus dengan kecepatan $v(t)$, yang negatif saat benda mundur. Apa arti $\int_1^5 v(t)\,dt$?",
    "Posisi akhir dikurangi posisi awal",
-   [("Jarak total yang ditempuh", "i_geom", r"Saat benda berbalik arah, jarak tetap bertambah. Untuk jarak, integralkan $|v|$."),
-    ("Kecepatan pada detik terakhir", "t_motion", r"Kecepatan akhir langsung diberikan oleh $v(5)$.")],
-   msg=r"Turunan posisi adalah kecepatan, sehingga integral ini memberi perpindahan $s(5)-s(1)$.")
+   [("Jarak total yang ditempuh", "i_geom", r"Saat benda mundur, $v$ negatif dan integralnya berkurang, padahal jarak tetap bertambah. Jarak total adalah $\int_1^5|v(t)|\,dt$."),
+    ("Kecepatan pada detik terakhir", "t_motion", r"Kecepatan pada detik ke-$5$ langsung didapat dari $v(5)$, tanpa integral.")],
+   msg=r"Turunan posisi $s$ adalah $v$, jadi integralnya $s(5)-s(1)$.")
 
 
 node("i_sub", "Substitusi pada integral tak tentu", "Indefinite integration by substitution",
      "p_anti_gen p_anti_trig t_diff c_decomp", 6.9, topic="subst")
-lesson(r"Cari bagian yang turunannya juga muncul sebagai faktor. Namai bagian itu $u$, ubah seluruh integral ke $u$, lalu kembalikan ke variabel semula.",
-       r"u=g(x),\quad du=g'(x)\,dx,\quad \int f(u)\,du=F(u)+C\quad(F'=f)",
-       trap=r"Periksa faktor konstanta dengan menurunkan hasilnya. Untuk semua antiturunan, sertakan $+C$.")
-q(r"Tentukan $\int x(x^2+#a#)^{#j#}\,dx$. Tulis dalam $x$ dan sertakan $+C$.", "U**(j+1)/(2*(j+1))+C",
-  {"U**(j+1)/(j+1)+C": ("", r"Turunkan jawabanmu. Faktor dari turunan $x^2+#a#$ membuat hasilnya berapa kali integran?"),
-   "U**(j+1)/(2*j)+C": ("p_anti", "Pangkatnya sudah naik. Pangkat mana yang menjadi pembagi?")},
-  form="any", work=work({"u": "U", "u'": "2*x", "F(x)": "U**(j+1)/(2*(j+1))+C"}, integral=("x*U**j", "x")),
-  steps=[S("Pilih substitusi", l="u=", a="U", skill="c_decomp", ask="Apa yang dipangkatkan?", why=r"Turunannya sebanding dengan faktor $x$ di luar kurung."),
-         S("Ubah diferensial", r"du=2x\,dx,\quad x\,dx=\tfrac12\,du", "t_diff", ask=r"Apa pengganti $x\,dx$?", why=r"Faktor $2$ berasal dari turunan $x^2$."),
-         S("Integralkan", r"\frac12\int u^{#j#}\,du=\frac{u^{#j+1#}}{#2*(j+1)#}+C", "p_anti", ask="Berapa pangkat dan penyebut baru?", why=r"Selain membagi dengan $#j+1#$, pertahankan faktor setengah."),
-         S("Kembalikan variabel", l="F(x)=", a="U**(j+1)/(2*(j+1))+C", ask=r"Apa hasilnya dalam $x$?", why="Substitusi hanya mengubah cara menulis fungsi.")],
+lesson(r"Cari bagian yang turunannya juga ada di dalam integral, lalu sebut bagian itu $u$. Ganti semuanya sampai hanya ada $u$ dan $du$. Setelah diintegralkan, tulis kembali dalam $x$.",
+       r"\begin{gathered}\int f(g(x))\,g'(x)\,dx=\int f(u)\,du\\ u=g(x)\end{gathered}",
+       trap=r"Lupa mengganti $dx$. Untuk $u=x^2$, $du=2x\,dx$, jadi $x\,dx=\frac12\,du$ dan ada faktor $\frac12$ di depan.")
+q(r"Tentukan $\int x(x^2+#a#)^{#j#}\,dx$. Sertakan $+C$.", "U**(j+1)/(2*(j+1))+C",
+  {"U**(j+1)/(j+1)+C": ("", r"Coba turunkan jawabanmu: hasilnya dua kali fungsi di soal. Faktor apa yang kurang?"),
+   "U**(j+1)/(2*j)+C": ("p_anti", r"Pangkatnya sekarang $#j+1#$. Baginya juga dengan pangkat yang baru.")},
+  form="any", work=work({"u": "U", "u'": "2*x"}, integral=("x*U**j", "x")),
+  steps=[S("Pilih $u$", l="u=", a="U", skill="c_decomp", ask="Bagian mana yang turunannya mirip dengan faktor $x$ di depan?", why=r"Turunan $x^2+#a#$ adalah $2x$, dan di soal ada faktor $x$."),
+         S("Cari pengganti $x\\,dx$", r"du=2x\,dx\ \Rightarrow\ x\,dx=\tfrac12\,du", "t_diff", ask=r"Berapa $du$? Lalu berapa $x\,dx$?", why=r"Bagi kedua ruas $du=2x\,dx$ dengan $2$."),
+         S("Tulis semuanya dalam $u$", r"\int x(x^2+#a#)^{#j#}\,dx=\frac12\int u^{#j#}\,du", ask=r"Menjadi apa $(x^2+#a#)^{#j#}$, dan menjadi apa $x\,dx$?", why=r"$(x^2+#a#)^{#j#}$ menjadi $u^{#j#}$, dan $x\,dx$ menjadi $\frac12\,du$."),
+         S("Cari antiturunannya", r"\frac12\cdot\frac{u^{#j+1#}}{#j+1#}+C=\frac{u^{#j+1#}}{#2*(j+1)#}+C", "p_anti", ask=r"Apa antiturunan $u^{#j#}$?", why=r"Pangkatnya naik menjadi $#j+1#$, lalu dibagi $#j+1#$."),
+         S("Tulis kembali dalam $x$", r"\frac{(x^2+#a#)^{#j+1#}}{#2*(j+1)#}+C", a="U**(j+1)/(2*(j+1))+C", ask=r"Ganti $u$ dengan bentuk semulanya. Apa hasilnya?", why=r"$u=x^2+#a#$.")],
   a="2..6", j="2..5", let={"U": "x**2+a"})
-q(r"Cari $\int #b#x\sin(#a#x^2)\,dx$ dalam $x$. Sertakan $+C$.", "-b*cos(a*x**2)/(2*a)+C",
-  {"b*cos(a*x**2)/(2*a)+C": ("p_anti_trig", r"Faktor konstanta sudah tepat. Cek tanda turunan $\cos u$."),
-   "-b*cos(a*x**2)+C": ("", r"Dari $du=#2*a#x\,dx$, berapa $x\,dx$?")},
-  form="any", work=work({"u": "a*x**2", "u'": "2*a*x", "F(x)": "-b*cos(a*x**2)/(2*a)+C"}, integral=("b*x*sin(a*x**2)", "x")),
-  steps=[S("Pilih sudut", l="u=", a="a*x**2", ask=r"Apa masukan $\sin$?", why=r"Turunan sudut memuat faktor $x$ yang diperlukan."),
-         S("Sesuaikan faktor", r"#b#x\,dx=#b/(2*a)#\,du", "t_diff", ask=r"Berapa pengali $du$?", why=r"Karena $du=#2*a#x\,dx$, bagi dengan $#2*a#$ lalu kalikan dengan $#b#$."),
-         S("Integralkan sinus", r"\int\sin u\,du=-\cos u+C", "p_anti_trig", ask="Fungsi apa yang turunannya sinus?", why="Tanda minus meniadakan minus dari turunan kosinus."),
-         S("Kembalikan sudut", l="F(x)=", a="-b*cos(a*x**2)/(2*a)+C", ask="Apa hasilnya dengan faktor tadi?", why=r"Masukkan sudut semula. Kelipatan tak nol dari konstanta bebas tetap konstanta bebas.")],
+q(r"Tentukan $\int #b#x\sin(#a#x^2)\,dx$. Sertakan $+C$.", "-b*cos(a*x**2)/(2*a)+C",
+  {"b*cos(a*x**2)/(2*a)+C": ("p_anti_trig", r"Tandanya terbalik. Turunan $\cos u$ adalah $-\sin u$."),
+   "-b*cos(a*x**2)+C": ("", r"Faktor dari $du$ belum masuk. Kalau $du=#2*a#x\,dx$, berapa $#b#x\,dx$?")},
+  form="any", work=work({"u": "a*x**2", "u'": "2*a*x"}, integral=("b*x*sin(a*x**2)", "x")),
+  steps=[S("Pilih $u$", l="u=", a="a*x**2", skill="c_decomp", ask=r"Apa isi $\sin$?", why=r"Turunan $#a#x^2$ adalah $#2*a#x$, dan di soal ada faktor $x$."),
+         S("Cari pengganti $#b#x\\,dx$", r"du=#2*a#x\,dx\ \Rightarrow\ #b#x\,dx=#b/(2*a)#\,du", "t_diff", ask=r"Berapa $du$? Lalu berapa $#b#x\,dx$?", why=r"Bagi $du=#2*a#x\,dx$ dengan $#2*a#$, lalu kalikan $#b#$."),
+         S("Tulis semuanya dalam $u$", r"\int #b#x\sin(#a#x^2)\,dx=#b/(2*a)#\int\sin u\,du", ask=r"Menjadi apa $\sin(#a#x^2)$, dan menjadi apa $#b#x\,dx$?", why=r"$\sin(#a#x^2)$ menjadi $\sin u$, dan $#b#x\,dx$ menjadi $#b/(2*a)#\,du$."),
+         S("Cari antiturunannya", r"-#b/(2*a)#\cos u+C", "p_anti_trig", ask=r"Apa antiturunan $\sin u$?", why=r"Turunan $-\cos u$ adalah $\sin u$."),
+         S("Tulis kembali dalam $x$", r"-#b/(2*a)#\cos(#a#x^2)+C", a="-b*cos(a*x**2)/(2*a)+C", ask=r"Ganti $u$ dengan bentuk semulanya. Apa hasilnya?", why=r"$u=#a#x^2$.")],
   a="2..6", b="2..7", where="b!=2*a")
-tap(r"Agar integral langsung menjadi $\int u^{#j#}\,du$, ketuk bagian yang dipilih sebagai $u$.",
+tap(r"Supaya integralnya menjadi $\int u^{#j#}\,du$, bagian mana yang dipilih sebagai $u$? Ketuk bagian itu.",
     r"\int <<factor:#3*a#x^2>>\left(<<inside:#a#x^3+#b#>>\right)^{<<power:#j#>>}\,dx", "inside",
-    {"factor": ("t_diff", r"Bagian ini bersama $dx$ justru menjadi $du$."),
-     "power": ("c_decomp", "Pangkat ini tetap. Turunan konstanta nol.")},
-    msg=r"Jika $u=#a#x^3+#b#$, maka $du=#3*a#x^2\,dx$.", a="2..5", b="1..5", j="2..4")
-flaw(r"Dicari semua antiturunan $f(x)=#a#\cos(#a#x)$. Ketuk baris pertama yang belum memenuhi permintaan.",
-     [r"u=#a#x", r"du=#a#\,dx", r"\int f(x)\,dx=\sin(#a#x)"], 2,
-     r"\int f(x)\,dx=\sin(#a#x)+C", tag="p_anti", msg=r"Turunannya sudah benar. Menambahkan sembarang konstanta juga memberi turunan yang sama.", a="2..9")
+    {"factor": ("t_diff", r"Bagian ini bersama $dx$ menjadi $du$."),
+     "power": ("c_decomp", "Ini tetap menjadi pangkat $u$. Yang dipilih adalah yang dipangkatkan.")},
+    msg=r"Turunan $#a#x^3+#b#$ adalah $#3*a#x^2$, dan faktor itu ada di depan. Jadi $du=#3*a#x^2\,dx$.", a="2..5", b="1..5", j="2..4")
+flaw(r"Dicari $\int #a#\cos(#a#x)\,dx$. Ketuk baris pertama yang salah atau belum lengkap.",
+     [r"u=#a#x", r"du=#a#\,dx", r"\int #a#\cos(#a#x)\,dx=\sin(#a#x)"], 2,
+     r"\int #a#\cos(#a#x)\,dx=\sin(#a#x)+C", tag="p_anti", msg=r"Masih kurang $+C$. Semua fungsi $\sin(#a#x)+C$ punya turunan yang sama.", a="2..9")
 
 
 node("i_sub_def", "Mengubah batas saat substitusi", "Substitution in definite integrals",
@@ -296,93 +299,96 @@ mc(r"Fungsi kontinu $f$ berperiode $#p#$, artinya grafiknya berulang setiap $#p#
 
 node("i_mvt", "Nilai rata-rata fungsi dan titik pencapaiannya", "Mean value theorem for integrals",
      "i_ftc2 l_ivt c_avg", 7.0, topic="mvtint")
-lesson(r"Ratakan tinggi grafik tanpa mengubah luas bertanda. Jika $f$ kontinu pada $[a,b]$ dengan $a<b$, grafik mencapai tinggi rata-rata itu di suatu titik $c$.",
-       r"f(c)=f_{\text{rata}}=\frac1{b-a}\int_a^b f(x)\,dx",
+lesson(r"Nilai rata-rata $f$ adalah integralnya dibagi panjang selangnya. Itu tinggi persegi panjang yang luasnya sama dengan daerah di bawah grafik. Kalau $f$ kontinu, ada titik $c$ di selang itu dengan $f(c)$ sama dengan rata-ratanya.",
+       r"\begin{gathered}f_{\text{rata}}=\frac1{b-a}\int_a^b f(x)\,dx\\ f(c)=f_{\text{rata}}\end{gathered}",
        viz=dict(x=(-.5, 3.5), y=(-1, 10), fns=["x**2"], hlines=[3], pts=[("sqrt(3)", 3)], fill_=dict(fn=0, lo=0, hi=3)),
-       trap=r"Bedakan absis $c$ dari tinggi $f(c)$. Titiknya tidak harus di tengah selang.")
-q(r"Tentukan nilai rata-rata $f(x)=#3*a#x^2+#d#$ pada $[0,#b#]$.", "a*b**2+d",
-  {"a*b**3+d*b": ("", "Integralnya benar. Berapa tinggi persegi panjang dengan luas itu?"),
-   "3*a*b": ("c_avg", r"Ini laju perubahan rata-rata. Yang diratakan di sini nilai $f$ sendiri.")},
-  work=work({"I": "a*b**3+d*b", r"\bar f": "a*b**2+d"}),
-  steps=[S("Hitung integral", r"I=[#a#x^3+#d#x]_0^{#b#}=#a*b**3+d*b#", "i_ftc2", a="a*b**3+d*b", l="I=", ask="Berapa luas di bawah grafik?", why="Nilai antiturunan di nol sama dengan nol."),
-         S("Bagi dengan lebar", r"\bar f=\frac{#a*b**3+d*b#}{#b#}=#a*b**2+d#", l=r"\bar f=", a="a*b**2+d", ask="Berapa tinggi yang seragam?", why="Tinggi kali lebar harus menghasilkan luas tadi.")], a="2..5", b="2..4", d="1..5")
-q(r"Di titik $c$ mana $f(x)=#a#x^2$ mencapai nilai rata-ratanya pada $[0,#b#]$?", "b/sqrt(3)",
-  {"a*b**2/3": ("", r"Itu tinggi rata-rata. Untuk $x$ berapa grafik mencapai tinggi itu?"),
-   "b/2": ("", "Ini titik tengah. Bandingkan tinggi di sana dengan tinggi rata-rata.")}, labels=["$c=$"], form="any",
-  work=work({r"\bar f": "a*b**2/3", "c^2": "b**2/3", "c": "b/sqrt(3)"}),
-  steps=[S("Cari tinggi rata-rata", r"\bar f=\frac{1}{#b#}\left[\frac{#a#x^3}{3}\right]_0^{#b#}=#a*b**2/3#", l=r"\bar f=", a="a*b**2/3", ask="Berapa integral dibagi panjang selang?", why="Fungsi kontinu sehingga rata-ratanya tercapai."),
-         S("Samakan tinggi", r"#a#c^2=#a*b**2/3#\ \Rightarrow\ c^2=#b**2/3#", l="c^2=", a="b**2/3", ask=r"Apa persamaan untuk $c^2$?", why=r"Bagi kedua ruas dengan $#a#$."),
-         S("Pilih akar", l="c=", a="b/sqrt(3)", skill="a_sqrt", ask="Akar mana yang masuk selang?", why="Akar negatif berada di luar selang.")], a="2..5", b="2..6")
-mc(r"Pada $[0,2]$, nilai $f$ adalah $0$ untuk $x<1$ dan $2$ untuk $x\ge1$. Mengapa tidak ada $c$ dengan $f(c)=1$ meski rata-ratanya $1$?",
-   r"Grafik meloncat dari $0$ ke $2$, jadi syarat kontinu gagal.",
-   [("Integral fungsi itu tidak ada.", "i_geom", "Kedua bagian berupa fungsi konstan dan luasnya bisa dijumlahkan."),
-    ("Teorema hanya berlaku untuk fungsi yang memiliki turunan.", "l_cont", "Teorema nilai rata-rata integral hanya memerlukan kekontinuan pada selang tertutup.")],
-   msg=r"Rata-ratanya $(0+2)/2=1$, tetapi fungsi hanya mengambil dua nilai, yaitu $0$ dan $2$.")
+       trap=r"Mengira $c$ selalu di tengah selang. Di gambar, $f(x)=x^2$ pada $[0,3]$ punya rata-rata $3$, dan $c=\sqrt3\approx1{,}73$.")
+q(r"Berapa nilai rata-rata $f(x)=#3*a#x^2+#d#$ pada $[0,#b#]$?", "a*b**2+d",
+  {"a*b**3+d*b": ("", r"Itu baru integralnya. Bagi dengan panjang selangnya, $#b#$."),
+   "3*a*b": ("c_avg", r"Itu rata-rata laju perubahan, $\frac{f(#b#)-f(0)}{#b#}$. Di sini yang dirata-ratakan nilai $f$.")},
+  work=work({"I": "a*b**3+d*b", r"f_{\text{rata}}": "a*b**2+d"}),
+  steps=[S("Tulis rumusnya", r"f_{\text{rata}}=\frac{1}{#b#}\int_0^{#b#}(#3*a#x^2+#d#)\,dx", ask="Integralnya dibagi berapa?", why=r"Panjang selangnya $#b#-0=#b#$."),
+         S("Cari antiturunannya", r"f_{\text{rata}}=\frac{1}{#b#}\left[#a#x^3+#d*x#\right]_0^{#b#}", "p_anti", ask=r"Apa antiturunan $#3*a#x^2+#d#$?", why="Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru."),
+         S("Masukkan batas", r"f_{\text{rata}}=\frac{#a#\cdot #b#^3+#d#\cdot #b#}{#b#}=\frac{#a*b**3+d*b#}{#b#}=#a*b**2+d#", l=r"f_{\text{rata}}=", a="a*b**2+d", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan, lalu dibagi $#b#$?", why="Di $x=0$ kedua sukunya nol.")], a="2..5", b="2..4", d="1..5")
+q(r"Di titik $c$ mana pada $[0,#b#]$ nilai $f(x)=#a#x^2$ sama dengan nilai rata-ratanya?", "b/sqrt(3)",
+  {"a*b**2/3": ("", r"Itu nilai rata-ratanya. Di $x$ berapa $f(x)$ sebesar itu?"),
+   "b/2": ("", r"Itu titik tengah selangnya. Di sana $f$ bernilai $#a*b**2/4#$, sedangkan rata-ratanya $#a*b**2/3#$.")}, labels=["$c=$"], form="any",
+  work=work({r"f_{\text{rata}}": "a*b**2/3", "c^2": "b**2/3", "c": "b/sqrt(3)"}),
+  steps=[S("Cari nilai rata-ratanya", r"f_{\text{rata}}=\frac{1}{#b#}\left[\frac{#a#x^3}{3}\right]_0^{#b#}=#a*b**2/3#", l=r"f_{\text{rata}}=", a="a*b**2/3", ask="Berapa integralnya dibagi panjang selangnya?", why=r"Di $x=#b#$ nilainya $\frac{#a#\cdot #b#^3}{3}$, lalu dibagi $#b#$. Di $x=0$ nol."),
+         S("Samakan dengan $f(c)$", r"#a#c^2=#a*b**2/3#", ask=r"Berapa $f(c)$? Samakan dengan rata-ratanya.", why=r"$c$ adalah titik tempat $f$ sama dengan rata-ratanya, dan $f(c)=#a#c^2$."),
+         S("Bagi kedua ruas", l="c^2=", a="b**2/3", ask=r"Berapa $c^2$?", why=r"Kedua ruas dibagi $#a#$."),
+         S("Ambil akarnya", r"c=\sqrt{#b**2/3#}=#b/sqrt(3)#", l="c=", a="b/sqrt(3)", skill="a_sqrt", ask=r"Akar mana yang ada di $[0,#b#]$?", why="Akar yang negatif berada di luar selang.")], a="2..5", b="2..6")
+mc(r"Pada $[0,2]$, nilai $f$ adalah $0$ untuk $x<1$ dan $2$ untuk $x\ge1$. Rata-ratanya $1$. Kenapa tidak ada $c$ dengan $f(c)=1$?",
+   r"Karena $f$ tidak kontinu: grafiknya meloncat dari $0$ ke $2$.",
+   [("Karena integralnya tidak ada.", "i_geom", r"Integralnya ada. Dari $0$ sampai $1$ luasnya $0$, dan dari $1$ sampai $2$ luasnya $2$."),
+    ("Karena teoremanya hanya untuk fungsi yang punya turunan.", "l_cont", r"Syaratnya hanya kontinu. $|x|$ tidak punya turunan di $0$, tetapi teoremanya tetap berlaku.")],
+   msg=r"$f$ hanya bernilai $0$ atau $2$. Fungsi yang kontinu harus melewati $1$ dulu.")
 
 
 node("i_trap", "Aturan trapesium", "Trapezoidal rule", "i_def", 6.7, topic="numint")
-lesson(r"Hubungkan titik-titik sampel yang berjarak sama dengan ruas garis. Setiap tinggi di bagian dalam dipakai oleh dua trapesium yang bersebelahan.",
-       r"T_n=\frac h2(y_0+2y_1+\cdots+2y_{n-1}+y_n),\quad h=\frac{b-a}{n}",
-       trap=r"Ada $n+1$ titik untuk $n$ trapesium. Hanya kedua ujung yang berbobot satu.")
-q(r"Pada $x=0,#h#,#2*h#,#3*h#$, nilai $f$ berturut-turut $#a#,4,#b#,3$. Taksir $\int_0^{#3*h#}f(x)\,dx$ dengan tiga trapesium.", "h*T/2",
-  {"T/2": ("", r"Bobot sudah benar. Jarak antartitiknya berapa?"),
-   "h*(a+4+b+3)/2": ("", "Dua tinggi di tengah dipakai oleh berapa trapesium?")},
-  work=work({"h": "h", "B": "T", "T_3": "h*T/2"}),
-  steps=[S("Cari lebar", l="h=", a="h", ask="Berapa selisih dua absis berurutan?", why="Lebar ketiga trapesium sama."),
-         S("Jumlahkan dengan bobot", r"B=#a#+2(4+#b#)+3=#T#", l="B=", a="T", ask="Tinggi mana yang dihitung dua kali?", why="Kedua ujung hanya muncul sekali."),
-         S("Kalikan faktor luas", r"T_3=\frac{#h#}{2}\cdot #T#=#h*T/2#", a="h*T/2", l="T_3=", ask="Dengan apa jumlah tadi dikalikan?", why="Luas tiap trapesium adalah lebar kali rata-rata kedua tingginya.")],
+lesson(r"Hubungkan titik-titik pada grafik dengan garis lurus, lalu jumlahkan luas trapesium di bawahnya. Tinggi yang di tengah dipakai dua trapesium, jadi dihitung dua kali. Tinggi di kedua ujung dihitung sekali.",
+       r"\begin{gathered}h=\frac{b-a}{n}\\ T_n=\frac h2(y_0+2y_1+\cdots+2y_{n-1}+y_n)\end{gathered}",
+       trap=r"Salah menghitung $n$. Empat titik hanya membentuk tiga trapesium.")
+q(r"Nilai $f$ di $x=0,#h#,#2*h#,#3*h#$ berturut-turut $#a#,4,#b#,3$. Taksir $\int_0^{#3*h#}f(x)\,dx$ dengan aturan trapesium.", "h*T/2",
+  {"T/2": ("", r"Jumlah tingginya benar, dan sudah dibagi $2$. Yang belum masuk $h$, jarak antartitiknya."),
+   "h*(a+4+b+3)/2": ("", r"Tinggi yang di tengah, $4$ dan $#b#$, dihitung dua kali.")},
+  work=work({"h": "h", "T_3": "h*T/2"}),
+  steps=[S("Cari jarak antartitik", l="h=", a="h", ask=r"Berapa jarak dari $x=0$ ke titik berikutnya?", why=r"Titik-titiknya $0,#h#,#2*h#,#3*h#$."),
+         S("Jumlahkan tingginya", r"#a#+2\cdot4+2\cdot #b#+3=#T#", a="T", ask="Tinggi mana yang dihitung dua kali?", why="Tinggi yang di tengah dipakai trapesium di kiri dan di kanannya."),
+         S(r"Kalikan dengan $\frac h2$", r"T_3=\frac{#h#}{2}\cdot #T#=#h*T/2#", a="h*T/2", l="T_3=", ask=r"Berapa jumlah tadi dikali $\frac{h}{2}$?", why=r"Luas satu trapesium adalah $\frac h2$ dikali jumlah kedua tingginya.")],
   h=[2, 3, 4], a="1..3", b="5..9", let={"T": "a+2*(4+b)+3"})
-mc(r"Pada grafik $y=x^2$, bagaimana hasil aturan trapesium dibandingkan dengan $\int_0^2 x^2\,dx$ untuk $n$ berhingga?",
-   "Lebih besar karena tali busur berada di atas kurva.",
-   [("Lebih kecil karena grafik naik.", "i_sigma_area", "Jumlah kiri memang lebih kecil. Trapesium memakai kedua ujung."),
-    ("Tepat karena jarak antartitik sama.", "", "Jarak sama belum membuat grafik berimpit dengan garis penghubung.")],
+mc(r"$\int_0^2 x^2\,dx$ ditaksir dengan aturan trapesium. Hasilnya lebih besar atau lebih kecil dari nilai sebenarnya?",
+   "Lebih besar, karena garis penghubungnya di atas kurva.",
+   [("Lebih kecil, karena grafiknya naik.", "i_sigma_area", "Itu berlaku untuk jumlah kiri. Trapesium memakai tinggi di kedua ujung tiap bagian."),
+    ("Tepat sama, karena jarak antartitiknya sama.", "", "Sisi atas trapesium lurus, sedangkan kurvanya melengkung. Selalu ada celah di antaranya.")],
    viz=dict(x=(-.25, 2.25), y=(-.5, 5), fns=["x**2", dict(e="x", lo=0, hi=1, c=2), dict(e="3*x-2", lo=1, hi=2, c=2)]),
-   msg="Grafik cekung ke atas. Di antara dua titik sampel selalu ada tambahan luas di bawah garis penghubung.")
-mc(r"Dengan partisi yang sama, bagaimana memperoleh $T_n$ dari jumlah kiri $L_n$ dan jumlah kanan $R_n$?",
-   r"$\dfrac{L_n+R_n}{2}$", [(r"$L_n+R_n$", "", "Persegi panjang dari kedua sisi sudah dijumlahkan. Berapa rata-ratanya?"),
-                           (r"$\dfrac{R_n-L_n}{2}$", "", "Coba fungsi konstan positif. Apakah taksirannya nol?")],
-   msg="Merata-ratakan tinggi kiri dan kanan pada setiap bagian sama dengan merata-ratakan kedua jumlah.")
+   msg=r"$x^2$ cekung ke atas, jadi garis lurus di antara dua titiknya selalu berada di atas kurva.")
+mc(r"Bagaimana mendapatkan taksiran trapesium $T_n$ dari jumlah kiri $L_n$ dan jumlah kanan $R_n$?",
+   r"$\dfrac{L_n+R_n}{2}$", [(r"$L_n+R_n$", "", r"$L_n$ dan $R_n$ masing-masing sudah menaksir seluruh luas, jadi jumlahnya kira-kira dua kali luas."),
+                           (r"$\dfrac{R_n-L_n}{2}$", "", "Coba fungsi konstan. $L_n$ dan $R_n$ sama besar, jadi hasilnya nol.")],
+   msg="Luas satu trapesium adalah lebarnya dikali rata-rata tinggi kiri dan tinggi kanan.")
 
 
 node("i_simpson", "Aturan Simpson", "Simpson’s rule", "i_trap", 6.9, topic="numint", conf="i_trap")
-lesson(r"Ganti dua ruas garis berurutan dengan satu busur parabola melalui tiga titik. Bagi selang menjadi sejumlah genap subselang yang sama panjang.",
-       r"S_n=\frac h3(y_0+4y_1+2y_2+\cdots+4y_{n-1}+y_n)",
-       trap=r"Bobot $4$ untuk indeks ganjil, bukan untuk nilai fungsi yang ganjil. Kedua ujung berbobot $1$.")
-q(r"Pada $x=0,#h#,#2*h#,#3*h#,#4*h#$ diperoleh nilai $f$ berturut-turut $2,#a#,5,#b#,4$. Taksir $\int_0^{#4*h#} f(x)\,dx$ dengan aturan Simpson.", "h*B/3",
-  {"h*(6+2*(a+b+5))/2": ("i_trap", "Bobot ini untuk trapesium. Di mana letak kedua titik tengah pasangan subselang?"),
-   "h*(6+2*(a+b)+20)/3": ("", r"Cek indeks pertama sesudah $0$. Berapa bobotnya?")},
-  work=work({"h": "h", "B": "B", "S_4": "h*B/3"}),
-  steps=[S("Cari lebar", l="h=", a="h", ask="Ada berapa subselang di antara lima titik?", why="Bagi panjang selang dengan empat."),
-         S("Pasang bobot", r"B=2+4(#a#+#b#)+2\cdot5+4=#B#", l="B=", a="B", ask="Nilai mana yang berbobot empat?", why="Titik kedua dan keempat adalah titik tengah tiap pasangan."),
-         S("Kalikan faktor Simpson", r"S_4=\frac{#h#}{3}\cdot #B#=#h*B/3#", a="h*B/3", l="S_4=", ask="Apa faktor di depan jumlah berbobot?", why="Dua subselang per parabola memberi faktor sepertiga lebar satu subselang.")],
+lesson(r"Aturan Simpson mengganti garis lurus pada trapesium dengan parabola. Satu parabola melewati tiga titik, jadi memakai dua bagian sekaligus dan $n$ harus genap. Bobot tingginya berselang-seling: $1,4,2,4,\dots,2,4,1$.",
+       r"\begin{gathered}h=\frac{b-a}{n}\\ S_n=\frac h3(y_0+4y_1+2y_2+\cdots\\ \qquad{}+4y_{n-1}+y_n)\end{gathered}",
+       trap=r"Bobot $4$ dan $2$ tertukar. Bobot $4$ untuk $y_1,y_3,y_5,\dots$, dan bobot $2$ untuk $y_2,y_4,\dots$ yang di tengah.")
+q(r"Nilai $f$ di $x=0,#h#,#2*h#,#3*h#,#4*h#$ berturut-turut $2,#a#,5,#b#,4$. Taksir $\int_0^{#4*h#} f(x)\,dx$ dengan aturan Simpson.", "h*B/3",
+  {"h*(6+2*(a+b+5))/2": ("i_trap", r"Itu aturan trapesium. Untuk Simpson, bobotnya $1,4,2,4,1$."),
+   "h*(6+2*(a+b)+20)/3": ("", r"Bobot $4$ dan $2$ tertukar. Titik kedua berbobot $4$.")},
+  work=work({"h": "h", "S_4": "h*B/3"}),
+  steps=[S("Cari jarak antartitik", l="h=", a="h", ask=r"Berapa jarak dari $x=0$ ke titik berikutnya?", why=r"Lima titik membentuk empat bagian, masing-masing selebar $\frac{#4*h#}{4}=#h#$."),
+         S("Jumlahkan dengan bobotnya", r"2+4\cdot #a#+2\cdot5+4\cdot #b#+4=#B#", a="B", ask=r"Pasang bobot $1,4,2,4,1$. Berapa jumlahnya?", why="Kedua ujung berbobot $1$. Yang di tengah berselang-seling, mulai dari $4$."),
+         S(r"Kalikan dengan $\frac h3$", r"S_4=\frac{#h#}{3}\cdot #B#=#h*B/3#", a="h*B/3", l="S_4=", ask=r"Berapa jumlah tadi dikali $\frac h3$?", why=r"Faktor di depan aturan Simpson adalah $\frac h3$.")],
   a="2..5", b="6..9", h="1..3", where="a+b!=8", let={"B": "16+4*(a+b)"})
-mc(r"Ada $#2*a#$ titik data berjarak sama, termasuk kedua ujung. Bisakah aturan Simpson $1/3$ majemuk dipakai pada semua subselang tanpa menambah titik?",
-   r"Tidak, ada $#2*a-1#$ subselang.",
-   [(r"Bisa, jumlah titiknya genap.", "", "Hitung celah di antara titik, bukan titiknya."),
-    ("Bisa, asal kedua ujung diberi bobot satu.", "", "Bobot ujung sudah benar. Apakah semua subselang bisa dipasangkan?")],
-   msg="Setiap parabola memerlukan sepasang subselang. Satu subselang akan tersisa.", a="3..8")
-mc(r"Pada partisi seragam untuk $S_{#2*a#}$, berapa bobot $y_{#2*b#}$ di dalam kurung?",
-   "$2$", [("$4$", "", "Indeks ini genap. Bobot empat untuk titik tengah tiap pasangan."),
-           ("$1$", "", "Titik ini bukan ujung seluruh selang.")],
-   msg="Titik itu menjadi ujung bersama dua parabola sehingga bobotnya satu ditambah satu.", a="3..7", b="1..6", where="b<a")
+mc(r"Ada $#2*a#$ titik data dengan jarak yang sama. Bisakah aturan Simpson dipakai untuk semuanya sekaligus?",
+   r"Tidak, karena ada $#2*a-1#$ bagian, jumlahnya ganjil.",
+   [(r"Bisa, karena jumlah titiknya genap.", "", r"Yang harus genap jumlah bagiannya. Dari $#2*a#$ titik, ada berapa bagian?"),
+    ("Bisa, asal kedua ujungnya berbobot satu.", "", "Bobot kedua ujungnya memang satu, tetapi bagiannya juga harus bisa dipasangkan dua-dua.")],
+   msg="Satu parabola memakai dua bagian. Di sini akan tersisa satu bagian tanpa pasangan.", a="3..8")
+mc(r"Pada aturan Simpson dengan $n=#2*a#$, berapa bobot $y_{#2*b#}$?",
+   "$2$", [("$4$", "", r"Bobot $4$ untuk indeks ganjil, sedangkan $#2*b#$ genap."),
+           ("$1$", "", r"Bobot $1$ hanya untuk kedua ujung, $y_0$ dan $y_{#2*a#}$.")],
+   msg=r"Titik ini ujung parabola di kirinya dan ujung parabola di kanannya, jadi bobotnya $1+1=2$.", a="3..7", b="1..6", where="b<a")
 
 
 node("i_error", "Batas galat integrasi numerik", "Quadrature error bounds", "i_simpson t_high", 7.1, topic="numint")
-lesson(r"Misalkan $f^{(j)}$ kontinu dan $|f^{(j)}|\le M_j$ di seluruh selang. Dengan $h=(b-a)/n$, batas galat menyatakan seberapa jauh taksiran bisa meleset.",
-       r"|I-T_n|\le\frac{M_2(b-a)h^2}{12},\quad |I-S_n|\le\frac{M_4(b-a)h^4}{180}",
-       trap="Batas atas galat bisa lebih besar daripada galat sebenarnya.")
-q(r"Pada $[0,#b#]$, turunan kedua kontinu dan $|f''|\le #12*a#$. Hitung batas galat trapesium dari rumus untuk $n=#b*k#$.", "a*b/k**2",
-  {"a*b/k": ("", r"Cek pangkat $h$ pada batas galat trapesium."),
-   "a/k**2": ("", "Lebar satu subselang sudah dipakai. Masih ada faktor panjang seluruh selang.")},
-  work=work({"h": "1/k", "B": "a*b/k**2"}),
-  steps=[S("Cari lebar", r"h=\frac{#b#}{#b*k#}=#1/k#", "i_trap", a="1/k", l="h=", ask="Berapa panjang satu subselang?", why="Bagi panjang total dengan banyaknya trapesium."),
-         S("Hitung batas", r"B=\frac{#12*a#\cdot #b#}{12}\left(#1/k#\right)^2=#a*b/k**2#", l="B=", a="a*b/k**2", ask="Berapa batas dengan lebar ini?", why="Pakai batas nilai mutlak turunan kedua, sehingga hasilnya tak negatif.")],
+lesson(r"Rumus ini memberi batas seberapa jauh taksiran bisa meleset dari integral $I$. $M_2$ adalah batas untuk $|f''|$ dan $M_4$ batas untuk $|f^{(4)}|$ di selang itu. $h=\frac{b-a}{n}$ adalah lebar satu bagian.",
+       r"\begin{gathered}|I-T_n|\le\frac{M_2(b-a)h^2}{12}\\ |I-S_n|\le\frac{M_4(b-a)h^4}{180}\end{gathered}",
+       trap="Mengira batas ini galat sebenarnya. Galatnya bisa jauh lebih kecil, tetapi tidak mungkin lebih besar.")
+q(r"Pada $[0,#b#]$, $f''$ kontinu dan $|f''(x)|\le #12*a#$. Integral $f$ ditaksir dengan $#b*k#$ trapesium. Menurut rumus, paling besar berapa galatnya?", "a*b/k**2",
+  {"a*b/k": ("", r"Di rumusnya $h$ dikuadratkan."),
+   "a/k**2": ("", r"Masih kurang satu faktor: panjang seluruh selang, $b-a=#b#$.")},
+  work=work({"h": "1/k"}),
+  steps=[S("Cari lebar satu bagian", r"h=\frac{#b#}{#b*k#}=#1/k#", "i_trap", a="1/k", l="h=", ask=r"Selang sepanjang $#b#$ dibagi $#b*k#$. Berapa lebarnya?", why=r"$h=\frac{b-a}{n}$, dengan $b-a=#b#$ dan $n=#b*k#$."),
+         S("Masukkan ke rumus", r"\frac{M_2(b-a)h^2}{12}=\frac{#12*a#\cdot #b#}{12}\cdot\left(#1/k#\right)^2", ask=r"Berapa $M_2$, $b-a$, dan $h$ di soal ini?", why=r"$M_2=#12*a#$ adalah batas untuk $|f''|$."),
+         S("Hitung", r"#a*b#\cdot #1/k**2#=#a*b/k**2#", a="a*b/k**2", ask="Berapa hasilnya setelah disederhanakan?", why=r"$\frac{#12*a#\cdot #b#}{12}=#a*b#$ dan $\left(#1/k#\right)^2=#1/k**2#$.")],
   a="1..4", b="2..5", k="2..4")
-mc(r"Selang dan batas $M_4>0$ tetap. Jika banyak subselang Simpson dilipatduakan, batas galat dari rumus menjadi berapa kali semula?",
-   r"$\dfrac1{16}$", [(r"$\dfrac14$", "", "Ini faktor untuk galat trapesium. Berapa pangkat lebar pada aturan Simpson?"),
-                     (r"$\dfrac12$", "", "Lebarnya memang menjadi setengah. Batas galat memuat pangkat dari lebar.")],
-   steps=[S("Bandingkan lebar", r"h_{2n}=h_n/2", ask="Apa yang terjadi pada lebar subselang?", why="Jumlah subselang menjadi dua kali lipat pada selang yang sama."),
-          S("Pangkatkan", r"(h_n/2)^4=h_n^4/16", ask="Faktor apa yang berubah dalam batas galat?", why="Semua faktor selain pangkat empat lebar tetap.")])
+mc(r"Jumlah bagian pada aturan Simpson dijadikan dua kali lipat. Batas galatnya menjadi berapa kali semula?",
+   r"$\dfrac1{16}$", [(r"$\dfrac14$", "", r"Itu untuk aturan trapesium, yang memakai $h^2$. Aturan Simpson memakai $h^4$."),
+                     (r"$\dfrac12$", "", r"Itu perubahan $h$. Di rumusnya, $h$ dipangkatkan empat.")],
+   steps=[S("Lihat perubahan $h$", r"h\ \to\ \frac h2", ask="Jumlah bagiannya dua kali lipat. Menjadi berapa lebarnya?", why="Selangnya tetap, jadi tiap bagian menjadi setengah lebar semula."),
+          S("Pangkatkan empat", r"\left(\frac h2\right)^4=\frac{h^4}{16}", ask=r"Menjadi berapa $h^4$?", why=r"$M_4$ dan $b-a$ tidak berubah, jadi hanya $h^4$ yang berpengaruh.")])
 
 
 # 5.1
@@ -416,53 +422,63 @@ mc(r"Pada $[0,#a#]$, daerah dibatasi $y=-x$ dan $y=-x-#b#$. Integral mana yang m
 
 
 node("i_area_split", "Luas saat grafik bersilangan", "Splitting areas at crossings", "i_area c_abs_pw", 7.1, topic="area")
-lesson(r"Tentukan di mana selisih kedua fungsi berubah tanda. Hitung luas tiap bagian dengan urutan atas dikurangi bawah, lalu jumlahkan.",
+lesson(r"Kalau kedua kurva berpotongan di tengah selang, kurva yang di atas berganti. Pecah integralnya di titik potong itu, hitung atas dikurangi bawah di tiap bagian, lalu jumlahkan.",
        r"A=\int_a^b |f(x)-g(x)|\,dx",
-       trap=r"Nilai mutlak setelah integrasi tidak bisa mengembalikan luas yang terhapus.")
-q(r"Cari luas antara $y=x^2$ dan $y=#a*a#$ pada $[0,#a+b#]$.", "2*a**3/3+R",
-  {"R-2*a**3/3": ("i_geom", "Bagian kiri masih dihitung negatif. Periksa grafik mana yang lebih tinggi di sana."),
-   "abs(2*a**3/3-R)": ("", "Nilai mutlak dari satu integral masih membiarkan dua bagian saling menghapus.")},
+       trap=r"Menghitung satu integral, lalu diberi nilai mutlak. Bagian positif dan negatifnya sudah telanjur saling mengurangi.")
+q(r"Berapa luas daerah di antara $y=x^2$ dan $y=#a*a#$, dari $x=0$ sampai $x=#a+b#$?", "2*a**3/3+R",
+  {"R-2*a**3/3": ("i_geom", r"Bagian kirinya terhitung negatif. Dari $x=0$ sampai $x=#a#$, mana yang di atas: garis atau parabola?"),
+   "abs(2*a**3/3-R)": ("", "Kedua bagiannya sudah saling mengurangi sebelum diberi nilai mutlak. Hitung satu per satu.")},
   work=work({"A_1": "2*a**3/3", "A_2": "R", "A": "2*a**3/3+R"}),
-  steps=[S("Pisahkan di perpotongan", r"x^2=#a*a#\ \Rightarrow\ x=#a#\text{ pada selang ini}", "c_meet", ask="Di mana urutan grafik berubah?", why="Akar negatif di luar selang."),
-         S("Garis di atas", r"A_1=\left[#a*a#x-\frac{x^3}3\right]_0^{#a#}=#2*a**3/3#", "i_area", l="A_1=", a="2*a**3/3", ask="Berapa luas di kiri perpotongan?", why=r"Pada bagian ini tingginya $#a*a#-x^2$."),
-         S("Parabola di atas", r"A_2=\left[\frac{x^3}3-#a*a#x\right]_{#a#}^{#a+b#}=#R#", "i_area", l="A_2=", a="R", ask="Apa yang berubah di kanan perpotongan?", why=r"Di sini tinggi menjadi $x^2-#a*a#$."),
-         S("Jumlahkan luas", l="A=", a="2*a**3/3+R", ask="Berapa luas gabungannya?", why="Kedua daerah hanya bertemu di satu titik.")],
+  steps=[S("Cari titik potongnya", r"x^2=#a*a#\ \Rightarrow\ x=#a#", "c_meet", ask="Di mana kedua kurva berpotongan?", why=r"$x=-#a#$ juga memenuhi, tetapi di luar selang."),
+         S("Bagian kiri: garis di atas", r"A_1=\int_0^{#a#}(#a*a#-x^2)\,dx", "i_area", ask=r"Dari $0$ sampai $#a#$, kurva mana yang di atas?", why=r"Coba $x=0$: garisnya di $#a*a#$, parabolanya di $0$."),
+         S("Hitung luas kiri", r"A_1=\left[#a*a#x-\frac{x^3}3\right]_0^{#a#}=#2*a**3/3#", l="A_1=", a="2*a**3/3", skill="i_ftc2", ask="Berapa luas bagian kiri?", why=r"Di $x=#a#$ nilainya $#a**3#-\frac{#a**3#}{3}$. Di $x=0$ nol."),
+         S("Bagian kanan: parabola di atas", r"A_2=\int_{#a#}^{#a+b#}(x^2-#a*a#)\,dx", "i_area", ask=r"Dari $#a#$ sampai $#a+b#$, kurva mana yang di atas?", why=r"Coba $x=#a+b#$: parabolanya di $#(a+b)**2#$, garisnya di $#a*a#$."),
+         S("Hitung luas kanan", r"A_2=\left[\frac{x^3}3-#a*a#x\right]_{#a#}^{#a+b#}=#R#", l="A_2=", a="R", skill="i_ftc2", ask="Berapa luas bagian kanan?", why=r"Di $x=#a+b#$ nilainya $#(a+b)**3/3-a*a*(a+b)#$. Di $x=#a#$ nilainya $#-2*a**3/3#$."),
+         S("Jumlahkan", r"A=#2*a**3/3#+#R#=#2*a**3/3+R#", l="A=", a="2*a**3/3+R", ask="Berapa jumlah kedua luas itu?", why="Kedua bagian sudah positif, jadi tinggal dijumlahkan.")],
   a="2..6", b="1..4", where="b*b*(3*a+b)<2*a**3", let={"R": "a*b**2+b**3/3"})
-mc(r"Benda bergerak di garis lurus dengan $v(t)=t-#a#$ m/s selama $0\le t\le #a+b#$ detik. Mana rumus jarak totalnya?",
+mc(r"Sebuah benda bergerak di garis lurus dengan kecepatan $v(t)=t-#a#$ m/s, dari $t=0$ sampai $t=#a+b#$ detik. Mana yang memberi jarak totalnya?",
    r"$-\int_0^{#a#}v(t)\,dt+\int_{#a#}^{#a+b#}v(t)\,dt$",
-   [(r"$\int_0^{#a+b#}v(t)\,dt$", "i_ftc2", "Ini perpindahan. Gerak ke arah negatif juga menambah jarak."),
-    (r"$\left|\int_0^{#a+b#}v(t)\,dt\right|$", "", "Gerak bolak-balik sudah saling mengurangi sebelum nilai mutlak diambil.")],
-   steps=[S("Cari saat berbalik", r"v(t)=0\ \Rightarrow\ t=#a#", "t_motion", ask="Kapan kecepatan berganti tanda?", why="Sebelum saat itu kecepatannya negatif, sesudahnya positif."),
-          S("Integralkan kelajuan", r"\int_0^{#a#}(-v(t))\,dt+\int_{#a#}^{#a+b#}v(t)\,dt", ask="Kapan kelajuan sama dengan negatif kecepatan?", why=r"Jarak menjumlahkan $|v(t)|\,dt$ sepanjang perjalanan.")], a="2..6", b="1..5", where="a>b")
+   [(r"$\int_0^{#a+b#}v(t)\,dt$", "i_ftc2", "Itu posisi akhir dikurangi posisi awal. Saat benda mundur, jaraknya tetap bertambah."),
+    (r"$\left|\int_0^{#a+b#}v(t)\,dt\right|$", "", "Gerak mundur dan majunya sudah saling mengurangi sebelum diberi nilai mutlak.")],
+   steps=[S("Cari kapan benda berbalik arah", r"t-#a#=0\ \Rightarrow\ t=#a#", "t_motion", ask="Kapan kecepatannya nol?", why=r"Sebelum $t=#a#$ kecepatannya negatif, sesudahnya positif."),
+          S("Balik tanda bagian yang mundur", r"-\int_0^{#a#}v(t)\,dt+\int_{#a#}^{#a+b#}v(t)\,dt", ask="Bagian mana yang integralnya negatif?", why=r"Jarak total adalah $\int|v(t)|\,dt$, dan $|v|=-v$ saat $v$ negatif.")], a="2..6", b="1..5", where="a>b")
 
 
 node("i_area_y", "Luas dengan irisan mendatar", "Area with horizontal slices", "i_area i_sym c_inv_f", 7.1, topic="area")
-lesson(r"Untuk pita mendatar, tulis kedua batas sebagai fungsi dari $y$. Panjang pita diukur dari kurva kiri ke kurva kanan.",
-       r"A=\int_c^d [x_{\text{kanan}}(y)-x_{\text{kiri}}(y)]\,dy",
-       trap=r"Gunakan ordinat titik potong sebagai batas integral terhadap $y$.")
-q(r"Cari luas daerah yang dibatasi $x=y^2+#a#$ dan $x=#a+b*b#$.", "4*b**3/3",
-  {"2*b**3/3": ("", r"Kamu sudah menghitung bagian di atas sumbu-$x$. Apakah daerahnya berhenti di sana?"),
-   "-4*b**3/3": ("", r"Cek saat $y=0$. Kurva mana yang lebih jauh ke kanan?")},
-  work=work({"w(y)": "b**2-y**2", "A": "4*b**3/3"}, solve=("y", ["-b", "b"]), integral=("b**2-y**2", "y", "-b", "b")),
-  steps=[S("Cari batas ordinat", r"y^2=#b*b#\ \Rightarrow\ y=\pm #b#", "c_meet", ask="Untuk ordinat berapa kedua absis sama?", why="Garis memotong kedua cabang parabola."),
-         S("Cari panjang pita", r"w(y)=#a+b*b#-(y^2+#a#)=#b*b#-y^2", l="w(y)=", a="b**2-y**2", ask="Apa selisih absis kanan dan kiri?", why="Garis tegak menjadi batas kanan sepanjang daerah."),
-         S("Pakai simetri", r"A=2\int_0^{#b#}(#b*b#-y^2)\,dy", "i_sym", ask="Bagaimana memanfaatkan bentuk genap?", why="Panjang pita sama di dua ketinggian yang berlawanan tanda."),
-         S("Hitung luas", r"A=2\left[#b*b#y-\frac{y^3}{3}\right]_0^{#b#}=#4*b**3/3#", "i_ftc2", a="4*b**3/3", l="A=", ask="Berapa dua kali luas separuh atas?", why="Faktor dua mengembalikan separuh bawah.")], a="1..5", b="2..5")
-mc(r"Daerah diapit $x=y^2$ dan $x=y+#a*(a+1)#$. Tanpa membagi daerah, mana integral luasnya?",
+lesson(r"Kalau kurvanya berbentuk $x=\dots$, iris daerahnya mendatar. Panjang tiap pita adalah kurva kanan dikurangi kurva kiri. Integralnya terhadap $y$, dari titik potong bawah sampai titik potong atas; geser $t$ untuk melihat pitanya.",
+       r"A=\int_c^d [x_{\text{kanan}}-x_{\text{kiri}}]\,dy",
+       viz=dict(x=(-1, 5), y=(-2, 3), fns=["sqrt(x)", dict(e="-sqrt(x)", c=1), dict(e="x-2", c=2)], sliders=[("t", -1, 2, .1, 1)],
+                hlines=["t"], pts=[("t**2", "t"), ("t+2", "t")]),
+       trap=r"Memakai nilai $x$ dari titik potong sebagai batas. Integralnya terhadap $y$, jadi batasnya nilai $y$.")
+q(r"Berapa luas daerah yang dibatasi parabola $x=y^2+#a#$ dan garis $x=#a+b*b#$?", "4*b**3/3",
+  {"2*b**3/3": ("", r"Itu baru bagian di atas sumbu-$x$. Di bawahnya ada bagian yang sama besar."),
+   "-4*b**3/3": ("", r"Luas tidak mungkin negatif. Di $y=0$, mana yang lebih kanan: garis atau parabola?")},
+  work=work({"A": "4*b**3/3"}, solve=("y", ["-b", "b"]), integral=("b**2-y**2", "y", "-b", "b")),
+  steps=[S("Cari titik potongnya", r"y^2+#a#=#a+b*b#\ \Rightarrow\ y=\pm #b#", "c_meet", ask=r"Di titik potong, nilai $x$ keduanya sama. Berapa $y$-nya?", why=r"Kurangi kedua ruas dengan $#a#$, jadi $y^2=#b*b#$."),
+         S("Kanan dikurangi kiri", r"#a+b*b#-(y^2+#a#)=#b*b#-y^2", a="b**2-y**2", ask="Kurva mana yang di kanan? Berapa selisihnya?", why=r"Coba $y=0$: garisnya di $x=#a+b*b#$, parabolanya di $x=#a#$. Jadi garisnya di kanan."),
+         S("Tulis integralnya", r"A=\int_{-#b#}^{#b#}(#b*b#-y^2)\,dy", ask="Dari $y$ berapa sampai $y$ berapa daerahnya?", why=r"Batasnya nilai $y$ di kedua titik potong."),
+         S("Pakai simetri", r"A=2\int_0^{#b#}(#b*b#-y^2)\,dy", "i_sym", ask=r"$#b*b#-y^2$ fungsi genap. Bagaimana menghitungnya dari satu sisi saja?", why=r"Bagian di atas dan di bawah sumbu-$x$ sama besar."),
+         S("Cari antiturunannya", r"A=2\left[#b*b#y-\frac{y^3}{3}\right]_0^{#b#}", "p_anti", ask=r"Apa antiturunan $#b*b#-y^2$ terhadap $y$?", why="Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru."),
+         S("Masukkan batas", r"A=2\left(#b**3#-\frac{#b**3#}{3}\right)=#4*b**3/3#", l="A=", a="4*b**3/3", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why=r"$#b*b#\cdot #b#=#b**3#$. Di $y=0$ kedua sukunya nol.")], a="1..5", b="2..5")
+mc(r"Daerah di antara parabola $x=y^2$ dan garis $x=y+#a*(a+1)#$ diiris mendatar. Integral mana yang memberi luasnya?",
    r"$\int_{-#a#}^{#a+1#}(y+#a*(a+1)#-y^2)\,dy$",
-   [(r"$\int_{-#a#}^{#a+1#}(y^2-y-#a*(a+1)#)\,dy$", "", r"Coba $y=0$. Harusnya panjang pita positif."),
-    (r"$\int_0^{#(a+1)**2#}2\sqrt{x}\,dx$", "i_area", "Irisan tegak ini memakai kedua cabang parabola hingga akhir, padahal sebagian dibatasi garis.")],
-   steps=[S("Samakan absis", r"(y+#a#)(y-#a+1#)=0", "c_meet", ask="Di mana kedua kurva bertemu?", why=r"Faktorkan $y^2-y-#a*(a+1)#$."),
-          S("Iris mendatar", r"A=\int_{-#a#}^{#a+1#}(y+#a*(a+1)#-y^2)\,dy", ask="Kurva mana yang selalu di sebelah kanan?", why="Garis menjadi batas kanan di antara kedua perpotongan.")], a="1..4")
+   [(r"$\int_{-#a#}^{#a+1#}(y^2-y-#a*(a+1)#)\,dy$", "", r"Urutannya terbalik. Di $y=0$, garisnya di $x=#a*(a+1)#$ dan parabolanya di $x=0$."),
+    (r"$\int_0^{#(a+1)**2#}2\sqrt{x}\,dx$", "i_area", "Itu irisan tegak yang hanya memakai parabola. Sisi kanan daerahnya dibatasi garis.")],
+   steps=[S("Samakan kedua kurva", r"y^2=y+#a*(a+1)#\ \Rightarrow\ y^2-y-#a*(a+1)#=0", "c_meet", ask=r"Di titik potong, nilai $x$ keduanya sama. Persamaan apa yang didapat?", why="Pindahkan semuanya ke satu ruas."),
+          S("Cari titik potongnya", r"(y+#a#)(y-#a+1#)=0\ \Rightarrow\ y=-#a#\ \text{atau}\ y=#a+1#", "b_poly_roots", ask="Faktorkan. Kapan hasilnya nol?", why="Kedua nilai $y$ ini menjadi batas integral."),
+          S("Tulis integralnya", r"A=\int_{-#a#}^{#a+1#}(y+#a*(a+1)#-y^2)\,dy", ask="Kurva mana yang di kanan?", why=r"Coba $y=0$: garisnya di $x=#a*(a+1)#$, parabolanya di $x=0$. Kanan dikurangi kiri.")], a="1..4")
 
 
-q(r"Hitung luas daerah di antara $x=y^2$ dan $x=#a#y$.", "a**3/6",
-  {"-a**3/6": ("", r"Uji di $y=1$. Absis mana yang lebih besar?"),
-   "a**3/2": ("", "Luas di bawah garis sudah dihitung. Bagian mana yang harus dibuang?")},
+q(r"Berapa luas daerah di antara parabola $x=y^2$ dan garis $x=#a#y$?", "a**3/6",
+  {"-a**3/6": ("", r"Luas tidak mungkin negatif. Di $y=1$, mana yang lebih kanan: garis atau parabola?"),
+   "a**3/2": ("", r"Itu luas antara sumbu-$y$ dan garisnya. Di sebelah kiri, daerahnya dibatasi parabola.")},
   work=work({"w(y)": "a*y-y**2", "A": "a**3/6"}, solve=("y", [0, "a"]), integral=("a*y-y**2", "y", 0, "a")),
-  steps=[S("Cari titik potong", r"y(y-#a#)=0\Rightarrow y=0,\ #a#", "c_meet", ask="Kapan kedua absis sama?", why="Keluarkan faktor bersama agar kedua akar terlihat."),
-         S("Ukur pita mendatar", l="w(y)=", a="a*y-y**2", ask="Kurva mana di kanan?", why=r"Untuk $0<y<#a#$ berlaku $y^2<#a#y$."),
-         S("Jumlahkan pita", r"A=\left[\frac{#a#y^2}{2}-\frac{y^3}{3}\right]_0^{#a#}=#a**3/6#", "i_ftc2", l="A=", a="a**3/6", ask="Berapa integral panjang pita?", why=r"Tebal pita adalah $dy$. Kedua suku bernilai nol di batas bawah.")],
+  steps=[S("Samakan kedua kurva", r"y^2=#a#y\ \Rightarrow\ y^2-#a#y=0", "c_meet", ask=r"Di titik potong, nilai $x$ keduanya sama. Persamaan apa yang didapat?", why=r"Pindahkan $#a#y$ ke kiri. Jangan dibagi $y$, karena $y=0$ akan hilang."),
+         S("Cari titik potongnya", r"y(y-#a#)=0\ \Rightarrow\ y=0\ \text{atau}\ y=#a#", "b_poly_roots", ask=r"Faktorkan $y^2-#a#y$. Kapan hasilnya nol?", why="Perkalian bernilai nol kalau salah satu faktornya nol."),
+         S("Kanan dikurangi kiri", r"#a#y-y^2", a="a*y-y**2", ask="Kurva mana yang di kanan? Berapa selisihnya?", why=r"Coba $y=1$: garisnya di $x=#a#$, parabolanya di $x=1$. Jadi garisnya di kanan."),
+         S("Tulis integralnya", r"A=\int_0^{#a#}(#a#y-y^2)\,dy", ask="Dari $y$ berapa sampai $y$ berapa daerahnya?", why=r"Batasnya nilai $y$ di kedua titik potong."),
+         S("Cari antiturunannya", r"A=\left[\frac{#a#y^2}{2}-\frac{y^3}{3}\right]_0^{#a#}", "p_anti", ask=r"Apa antiturunan $#a#y-y^2$ terhadap $y$?", why="Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru."),
+         S("Masukkan batas", r"A=\frac{#a**3#}{2}-\frac{#a**3#}{3}=#a**3/6#", l="A=", a="a**3/6", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#a#$ dan $0$ dimasukkan?", why=r"$\frac{#a#\cdot #a#^2}{2}=\frac{#a**3#}{2}$. Di $y=0$ kedua sukunya nol.")],
   a="2..8")
 
 
@@ -578,150 +594,163 @@ match(r"Daerah di bawah garis $y=x$, dari $x=1$ sampai $x=3$, diputar. Pasangkan
 
 # 5.4
 node("i_arclen", "Panjang busur grafik", "Arc length of a graph", "i_sub_def c_dist t_pow", 7.2, topic="arclen")
-lesson(r"Hampiri busur dengan ruas-ruas pendek. Teorema Pythagoras memberi $ds^2=dx^2+dy^2$. Untuk grafik dengan turunan kontinu, jumlah panjang ruas menuju panjang busur.",
+lesson(r"Potong kurvanya menjadi ruas-ruas kecil yang hampir lurus. Menurut Pythagoras, panjang tiap ruas $\sqrt{(dx)^2+(dy)^2}$, atau $\sqrt{1+(y')^2}\,dx$. Integral menjumlahkan semua ruas itu.",
        r"L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx",
-       trap=r"Yang dikuadratkan adalah kemiringan. Akar mencakup seluruh jumlah.")
-q(r"Cari panjang grafik $y=#2*a#x^{3/2}$ dari $x=0$ sampai $x=#b#$.", "2*(B**Rational(3,2)-1)/(3*k)",
-  {"2*B**Rational(3,2)/(3*k)": ("i_sub_def", r"Saat $x=0$, berapa nilai variabel baru di dalam akar?"),
-   "2*a*b**Rational(3,2)": ("", "Ini perubahan vertikal saja. Panjang juga memperhitungkan perubahan mendatar.")},
+       trap=r"Memasukkan $f(x)$ ke dalam akar. Yang dikuadratkan adalah turunannya, $f'(x)$.")
+q(r"Berapa panjang kurva $y=#2*a#x^{3/2}$ dari $x=0$ sampai $x=#b#$?", "2*(B**Rational(3,2)-1)/(3*k)",
+  {"2*B**Rational(3,2)/(3*k)": ("i_sub_def", r"Nilai di batas bawah belum dikurangkan. Saat $x=0$, isi akarnya $1$, jadi nilainya tidak nol."),
+   "2*a*b**Rational(3,2)": ("", r"Itu hanya kenaikan $y$-nya. Kurvanya juga bergerak ke kanan.")},
   form="any", work=work({"y": "2*a*x**Rational(3,2)", "y'": "3*a*sqrt(x)", "u": "1+k*x", "L": "2*(B**Rational(3,2)-1)/(3*k)"}, integral=("sqrt(1+k*x)", "x", 0, "b")),
-  steps=[S("Cari kemiringan", l="y'=", a="3*a*sqrt(x)", skill="t_pow", ask="Apa turunan fungsi ini?", why="Kalikan koefisien dengan $3/2$, lalu kurangi pangkat dengan satu."),
-         S("Bentuk integral", r"L=\int_0^{#b#}\sqrt{1+#k#x}\,dx", ask="Apa yang ada di bawah akar?", why=r"Kuadrat $#3*a#\sqrt{x}$ adalah $#k#x$."),
-         S("Ganti variabel", r"u=1+#k#x,\quad L=\frac1{#k#}\int_1^{#B#}\sqrt u\,du", "i_sub_def", ask="Apa batas untuk variabel baru?", why=r"Karena $du=#k#\,dx$, keluarkan faktor $1/#k#$."),
-         S("Hitung panjang", r"L=\frac{2}{#3*k#}[u^{3/2}]_1^{#B#}=#2*(B**Rational(3,2)-1)/(3*k)#", "i_ftc2", l="L=", a="2*(B**Rational(3,2)-1)/(3*k)", ask="Berapa hasil integral akar?", why=r"Pangkat $1/2$ naik menjadi $3/2$, sehingga pembaginya $3/2$.")],
+  steps=[S("Turunkan", r"y'=#2*a#\cdot\tfrac32x^{1/2}=#3*a#\sqrt x", l="y'=", a="3*a*sqrt(x)", skill="t_pow", ask=r"Berapa turunan $#2*a#x^{3/2}$?", why=r"Kalikan dengan pangkatnya, $\frac32$, lalu kurangi pangkatnya satu."),
+         S("Kuadratkan", r"(y')^2=\left(#3*a#\sqrt x\right)^2=#k#x", l="(y')^2=", a="k*x", ask=r"Berapa $\left(#3*a#\sqrt x\right)^2$?", why=r"$#3*a#^2=#k#$ dan $(\sqrt x)^2=x$."),
+         S("Tulis integralnya", r"L=\int_0^{#b#}\sqrt{1+#k#x}\,dx", ask="Masukkan ke rumus panjang kurva. Apa isi akarnya?", why=r"Rumusnya $\int\sqrt{1+(y')^2}\,dx$."),
+         S("Substitusi $u=1+#k#x$", r"L=\frac1{#k#}\int_1^{#B#}\sqrt u\,du", "i_sub_def", ask=r"Berapa $u$ di $x=0$ dan di $x=#b#$? Menjadi apa $dx$?", why=r"$du=#k#\,dx$, jadi $dx=\frac1{#k#}\,du$. Batasnya $u(0)=1$ dan $u(#b#)=#B#$."),
+         S("Cari antiturunannya", r"L=\frac1{#k#}\left[\tfrac23u^{3/2}\right]_1^{#B#}", "p_anti_gen", ask=r"Apa antiturunan $\sqrt u=u^{1/2}$?", why=r"Pangkatnya naik menjadi $\frac32$. Membagi dengan $\frac32$ sama dengan mengalikan $\frac23$."),
+         S("Masukkan batas", r"L=#Rational(2,3*k)#\left(#B#\sqrt{#B#}-1\right)", l="L=", a="2*(B**Rational(3,2)-1)/(3*k)", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#B#$ dan $1$ dimasukkan?", why=r"$\frac1{#k#}\cdot\frac23=#Rational(2,3*k)#$, $\ #B#^{3/2}=#B#\sqrt{#B#}$, dan $1^{3/2}=1$.")],
   a="1..3", b="1..4", let={"k": "9*a**2", "B": "1+k*b"})
-mc(r"Untuk busur $x=y^#j#+#a#$, $1\le y\le #b#$, pilih integral panjang tanpa mencari fungsi invers.",
+mc(r"Integral mana yang memberi panjang kurva $x=y^#j#+#a#$ dari $y=1$ sampai $y=#b#$?",
    r"$\int_1^{#b#}\sqrt{1+#j*j#y^{#2*j-2#}}\,dy$",
-   [(r"$\int_1^{#b#}\sqrt{1+(y^#j#+#a#)^2}\,dy$", "", "Ini memakai absis. Perubahan absis per satuan ordinat ditunjukkan oleh apa?"),
-    (r"$\int_1^{#b#}(1+#j#y^{#j-1#})\,dy$", "c_dist", "Menjumlahkan dua sisi siku-siku berbeda dari mengukur sisi miring.")],
-   steps=[S(r"Turunkan terhadap $y$", r"\frac{dx}{dy}=#j*y**(j-1)#", "t_pow", ask="Variabel apa yang bebas?", why=r"Absis sudah diberikan dalam $y$."),
-          S("Susun panjang", r"L=\int_1^{#b#}\sqrt{1+(#j*y**(j-1)#)^2}\,dy", ask="Apa rumus panjang jika peran $x$ dan $y$ ditukar?", why="Pada rumus Pythagoras kedua komponen dapat dipertukarkan.")], j="3..5", b="2..5", a="1..4")
+   [(r"$\int_1^{#b#}\sqrt{1+(y^#j#+#a#)^2}\,dy$", "", r"Yang dikuadratkan di sini $x$. Seharusnya turunannya, $\frac{dx}{dy}$."),
+    (r"$\int_1^{#b#}(1+#j#y^{#j-1#})\,dy$", "c_dist", "Itu menjumlahkan sisi tegak dan sisi datar. Panjang ruasnya adalah sisi miring, jadi pakai Pythagoras.")],
+   steps=[S(r"Turunkan terhadap $y$", r"\frac{dx}{dy}=#j*y**(j-1)#", "t_pow", ask=r"Di sini $x$ ditulis dalam $y$. Berapa $\frac{dx}{dy}$?", why=r"Kurvanya berbentuk $x=\dots$, jadi peran $x$ dan $y$ di rumusnya ditukar."),
+          S("Kuadratkan", r"\left(\frac{dx}{dy}\right)^2=#j*j#y^{#2*j-2#}", "b_exp_pow", ask=r"Berapa $\left(#j*y**(j-1)#\right)^2$?", why=r"$#j#^2=#j*j#$, dan pangkatnya dikali $2$."),
+          S("Tulis integralnya", r"L=\int_1^{#b#}\sqrt{1+#j*j#y^{#2*j-2#}}\,dy", ask="Masukkan ke rumus panjang kurva. Apa isi akarnya?", why=r"Rumusnya $\int\sqrt{1+\left(\frac{dx}{dy}\right)^2}\,dy$, dengan batas nilai $y$.")], j="3..5", b="2..5", a="1..4")
 
 
 node("i_arc_param", "Panjang lintasan parametrik", "Parametric arc length", "i_arclen f_param t_sincos", 7.3, topic="arclen")
-lesson(r"Jika kedua koordinat bergantung pada waktu, gabungkan laju mendatar dan tegak untuk mencari kelajuan. Integralkan kelajuan selama gerak berlangsung.",
+lesson(r"Kalau $x$ dan $y$ bergantung pada waktu $t$, kelajuan titiknya $\sqrt{[x'(t)]^2+[y'(t)]^2}$. Panjang lintasan adalah integral dari kelajuan itu. Bagian yang dilewati dua kali dihitung dua kali.",
        r"L=\int_a^b\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt",
-       trap="Bagian lintasan yang dilewati dua kali ikut terhitung dua kali.")
-q(r"Sebuah titik mengikuti $x=#a#\cos t$, $y=#a#\sin t$ pada $0\le t\le \pi/#b#$. Berapa panjang lintasannya?", "a*pi/b",
-  {"a**2*pi/b": ("", "Jumlah kuadrat sudah diperoleh. Bagaimana mengubah kuadrat kelajuan menjadi kelajuan?"),
-   "2*pi*a": ("d_arc", "Itu keliling satu putaran penuh. Berapa sudut yang ditempuh?")},
-  form="any", work=work({"x(t)": "a*cos(t)", "y(t)": "a*sin(t)", "x'": "-a*sin(t)", "y'": "a*cos(t)", "v": "a", "L": "a*pi/b"}),
-  steps=[S("Turunkan kedua koordinat", r"x'=-#a#\sin t,\quad y'=#a#\cos t", "t_sincos", ask="Apa kedua komponen kecepatan?", why="Turunan kosinus membawa tanda minus."),
-         S("Hitung kelajuan", r"v=\sqrt{#a*a#(\sin^2t+\cos^2t)}=#a#", "d_pyid", l="v=", a="a", ask="Bagaimana menyederhanakan akar jumlah kuadrat?", why="Jumlah kuadrat sinus dan kosinus sama dengan satu."),
-         S("Kalikan dengan durasi", r"L=#a#\cdot\frac{\pi}{#b#}=#a*pi/b#", l="L=", a="a*pi/b", ask="Berapa jauh titik bergerak?", why="Kelajuan konstan, jadi jaraknya sebanding dengan waktu.")], a="2..6", b="2..5", where="a!=2*b")
-mc(r"Sebuah titik mengelilingi lingkaran satu putaran, lalu menempuh satu putaran lagi dengan arah berlawanan. Jika jari-jarinya $r$, berapa integral kelajuan selama perjalanan?",
-   r"$4\pi r$", [(r"$2\pi r$", "", "Ini panjang satu putaran. Berapa kali tiap busur dilewati?"),
-                 ("$0$", "i_ftc2", "Perpindahannya nol. Kelajuan tetap positif saat bergerak kembali.")],
-   msg=r"Setiap putaran menambah jarak $2\pi r$ meski arah gerak dibalik.")
+       trap=r"Lupa mengambil akarnya. $[x'(t)]^2+[y'(t)]^2$ baru kuadrat kelajuannya.")
+q(r"Sebuah titik bergerak dengan $x=#a#\cos t$ dan $y=#a#\sin t$, dari $t=0$ sampai $t=\frac{\pi}{#b#}$. Berapa panjang lintasannya?", "a*pi/b",
+  {"a**2*pi/b": ("", r"Kuadrat kelajuannya $#a*a#$. Kelajuannya berapa?"),
+   "2*pi*a": ("d_arc", r"Itu keliling satu lingkaran penuh. Titiknya hanya bergerak sampai $t=\frac{\pi}{#b#}$.")},
+  form="any", work=work({"x'": "-a*sin(t)", "y'": "a*cos(t)", "v": "a", "y(t)": "a*sin(t)", "L": "a*pi/b"}),
+  steps=[S("Turunkan $x$ dan $y$", r"x'=-#a#\sin t,\qquad y'=#a#\cos t", "t_sincos", ask="Berapa turunan $x$ dan $y$ terhadap $t$?", why=r"Turunan $\cos t$ adalah $-\sin t$, dan turunan $\sin t$ adalah $\cos t$."),
+         S("Jumlahkan kuadratnya", r"#a*a#\sin^2t+#a*a#\cos^2t=#a*a#", "d_pyid", l="(x')^2+(y')^2=", a="a**2", ask=r"Berapa $(x')^2+(y')^2$?", why=r"$\sin^2t+\cos^2t=1$."),
+         S("Tulis integralnya", r"L=\int_0^{\pi/#b#}\sqrt{#a*a#}\,dt=\int_0^{\pi/#b#}#a#\,dt", ask="Berapa kelajuannya?", why=r"Kelajuannya $\sqrt{#a*a#}=#a#$, sama sepanjang gerak."),
+         S("Hitung", r"L=#a#\cdot\frac{\pi}{#b#}=#a*pi/b#", l="L=", a="a*pi/b", skill="i_prop", ask=r"Berapa integral konstanta $#a#$ dari $0$ sampai $\frac{\pi}{#b#}$?", why="Integral konstanta adalah konstanta dikali panjang selangnya.")], a="2..6", b="2..5", where="a!=2*b")
+mc(r"Sebuah titik mengelilingi lingkaran berjari-jari $r$ satu putaran, lalu kembali satu putaran ke arah sebaliknya. Berapa panjang lintasannya?",
+   r"$4\pi r$", [(r"$2\pi r$", "", "Itu satu putaran. Titiknya berputar berapa kali?"),
+                 ("$0$", "i_ftc2", "Titiknya memang kembali ke tempat semula, tetapi panjang lintasannya tetap bertambah saat ia berbalik arah.")],
+   msg=r"Tiap putaran panjangnya $2\pi r$, ke arah mana pun.")
 
 
 # 5.5
 node("i_work_spring", "Kerja untuk meregangkan pegas", "Work on a spring", "i_ftc2 a_proportion a_units", 7.1, topic="work")
-lesson(r"Menurut hukum Hooke, gaya tarik untuk menahan pegas sebanding dengan pertambahan panjang $x$. Saat pegas diregangkan perlahan, jumlahkan gaya kali perpindahan kecil.",
-       r"F(x)=kx,\qquad W=\int_a^b kx\,dx=\frac{k}{2}(b^2-a^2)",
-       trap=r"Ukur $x$ dari panjang alami pegas. Gunakan meter dan newton agar kerja dinyatakan dalam joule.")
-q(r"Pegas mengikuti hukum Hooke. Gaya $#k#$ N diperlukan untuk menahan pegas yang bertambah panjang $10$ cm. Berapa kerja (J) untuk meregangkan pegas perlahan dari pertambahan panjang $10$ cm menjadi $#10*b#$ cm?",
+lesson(r"Gaya untuk menarik pegas sebanding dengan pertambahan panjangnya: $F(x)=kx$ (hukum Hooke). Karena gayanya terus bertambah, kerjanya dihitung dengan integral. $x$ diukur dari panjang alami pegas, dalam meter.",
+       r"F(x)=kx,\qquad W=\int_a^b kx\,dx",
+       trap=r"Memakai panjang total pegas sebagai $x$. Pegas dengan panjang alami $0{,}5$ m yang ditarik sampai $0{,}7$ m punya $x=0{,}2$.")
+q(r"Untuk menahan sebuah pegas yang bertambah panjang $10$ cm, diperlukan gaya $#k#$ N. Berapa kerja (dalam J) untuk menariknya lagi, dari pertambahan $10$ cm sampai $#10*b#$ cm?",
   "k*(b*b-1)/20",
-  {"k*b*b/20": ("", "Ini kerja dari panjang alami. Pegas sudah diregangkan saat perhitungan dimulai."),
-   "k*b*(b-1)/10": ("", "Kamu menggunakan gaya akhir sepanjang perpindahan. Bagaimana gaya berubah saat pegas memanjang?")},
+  {"k*b*b/20": ("", r"Itu kerja mulai dari panjang alaminya. Di soal, pegasnya sudah bertambah $10$ cm."),
+   "k*b*(b-1)/10": ("", "Kamu memakai gaya akhir untuk seluruh tarikan. Gayanya bertambah sedikit demi sedikit, jadi perlu integral.")},
   work=work({"k": "10*k", "F(x)": "10*k*x", "W": "k*(b*b-1)/20"}, integral=("10*k*x", "x", "1/10", "b/10")),
-  steps=[S("Ubah ke meter", r"a=0{,}1,\quad b=#d:b/10#", "a_units", ask="Berapa kedua pertambahan panjang dalam meter?", why="Satu meter sama dengan seratus sentimeter."),
-         S("Cari konstanta pegas", r"k=\frac{#k#}{0{,}1}=#10*k#\ \mathrm{N/m}", "a_proportion", l="k=", a="10*k", ask="Berapa gaya dibagi pertambahan panjang?", why="Pada hukum Hooke, rasio ini tetap."),
-         S("Integralkan gaya", r"W=\int_{0{,}1}^{#d:b/10#}#10*k#x\,dx=[#5*k#x^2]_{0{,}1}^{#d:b/10#}", "i_ftc2", ask="Apa batas integral gaya?", why="Hanya bagian gerak dari regangan awal ke akhir yang dihitung."),
-         S("Hitung kerja", r"W=#5*k#\left((#d:b/10#)^2-(0{,}1)^2\right)=#k*(b*b-1)/20#\ \mathrm J", l="W=", a="k*(b*b-1)/20", ask="Berapa selisih nilai di kedua batas?", why="Kuadratkan kedua regangan sebelum mengambil selisih.")], k=[5, 10, 15, 20, 25], b="3..5")
-mc(r"Panjang alami pegas $#a#$ m. Pegas ditarik perlahan dari panjang $#a+1#$ m ke $#a+3#$ m. Jika $x$ adalah pertambahan panjang dan $k$ konstanta pegas, pilih integral kerja gaya tarik.",
+  steps=[S("Ubah ke meter", r"10\ \text{cm}=0{,}1\ \text{m},\qquad #10*b#\ \text{cm}=#d:b/10#\ \text{m}", "a_units", ask="Berapa kedua pertambahan panjang itu dalam meter?", why=r"$1$ m sama dengan $100$ cm. Joule memakai meter."),
+         S("Cari konstanta pegasnya", r"k=\frac{F}{x}=\frac{#k#}{0{,}1}=#10*k#", "a_proportion", l="k=", a="10*k", ask=r"$F=kx$. Berapa $k$ kalau $F=#k#$ dan $x=0{,}1$?", why=r"Dari $F=kx$, bagi kedua ruas dengan $x$. Satuannya N/m."),
+         S("Tulis integralnya", r"W=\int_{0{,}1}^{#d:b/10#}#10*k#x\,dx", ask=r"Dari $x$ berapa sampai $x$ berapa pegasnya ditarik?", why=r"Gayanya $F(x)=#10*k#x$. Tarikannya mulai saat $x$ sudah $0{,}1$."),
+         S("Cari antiturunannya", r"W=\left[#5*k#x^2\right]_{0{,}1}^{#d:b/10#}", "p_anti", ask=r"Apa antiturunan $#10*k#x$?", why=r"Pangkatnya naik menjadi $2$, lalu $#10*k#$ dibagi $2$."),
+         S("Masukkan batas", r"W=#5*k#\cdot #d:b*b/100#-#5*k#\cdot0{,}01=#k*(b*b-1)/20#", l="W=", a="k*(b*b-1)/20", skill="i_ftc2", ask="Berapa nilai di batas atas dikurangi nilai di batas bawah?", why=r"$#d:b/10#^2=#d:b*b/100#$ dan $0{,}1^2=0{,}01$. Satuannya joule.")], k=[5, 10, 15, 20, 25], b="3..5")
+mc(r"Panjang alami sebuah pegas $#a#$ m. Pegas itu ditarik dari panjang $#a+1#$ m sampai $#a+3#$ m. Kalau konstanta pegasnya $k$, integral mana yang memberi kerjanya?",
    r"$\int_1^3 kx\,dx$",
-   [(r"$\int_{#a+1#}^{#a+3#}kx\,dx$", "", "Ini panjang total. Berapa nilai $x$ saat pegas tidak ditarik?"),
-    (r"$\int_0^2 kx\,dx$", "", "Perpindahannya memang dua meter, tetapi gaya awal tidak nol.")],
-   steps=[S("Kurangi panjang alami", r"x_1=#a+1#-#a#=1,\quad x_2=#a+3#-#a#=3", ask="Apa dua nilai regangan?", why="Panjang alami menjadi acuan nol."),
-          S("Susun kerja", r"W=\int_1^3 kx\,dx", ask="Gaya apa yang bekerja untuk setiap regangan?", why="Gaya tarik perlahan mengimbangi besar gaya pemulih.")], a="2..5")
+   [(r"$\int_{#a+1#}^{#a+3#}kx\,dx$", "", r"Itu memakai panjang total pegas. $x$ diukur dari panjang alaminya, $#a#$ m."),
+    (r"$\int_0^2 kx\,dx$", "", r"Tarikannya memang $2$ m, tetapi mulainya saat pegas sudah bertambah $1$ m.")],
+   steps=[S("Cari pertambahan panjangnya", r"#a+1#-#a#=1,\qquad #a+3#-#a#=3", ask="Berapa pertambahan panjang di awal dan di akhir?", why=r"$x$ adalah panjang pegas dikurangi panjang alaminya."),
+          S("Tulis integralnya", r"W=\int_1^3 kx\,dx", ask="Gayanya $kx$. Dari $x$ berapa sampai $x$ berapa?", why="Kerja adalah integral gaya, dari pertambahan awal sampai pertambahan akhir.")], a="2..5")
 
 
 node("i_work_pump", "Kerja untuk memompa cairan", "Pumping work", "i_slice d_sim_var", 7.2, topic="work")
-lesson(r"Bagi cairan menjadi lapisan mendatar. Pada ketinggian $y$, kalikan berat lapisan dengan jarak angkat ke saluran keluar setinggi $H$. Abaikan gesekan.",
-       r"W=\int_a^b \gamma A(y)(H-y)\,dy,\qquad \gamma=\rho g",
-       trap=r"$\gamma$ adalah berat per satuan volume. Jika satuannya $\mathrm{N/m^3}$, jangan kalikan dengan $g$ lagi.")
-q(r"Bak berdinding tegak beralas $#a#$ m² berisi air sedalam $#b#$ m. Semua air dipompa ke saluran $#H#$ m di atas dasar. Dengan berat per satuan volume air $10$ kN/m³ dan tanpa gesekan, berapa kerja dalam kJ?",
+lesson(r"Bagi cairannya menjadi lapisan mendatar yang tipis. Lapisan di ketinggian $y$ beratnya $\gamma A(y)\,dy$, dengan $\gamma$ berat per m³ dan $A(y)$ luas lapisannya. Lapisan itu diangkat sejauh $H-y$, dengan $H$ tinggi saluran keluarnya.",
+       r"W=\int_a^b \gamma\,A(y)\,(H-y)\,dy",
+       fig=tank("b", "H"),
+       trap=r"Mengalikan dengan $g$ lagi. Kalau $\gamma$ dalam $\mathrm{N/m^3}$, $g$ sudah termasuk.")
+q(r"Sebuah bak berdinding tegak dengan luas alas $#a#$ m² berisi air sedalam $#b#$ m. Semua airnya dipompa ke saluran yang tingginya $#H#$ m dari dasar bak. Berat air $10$ kN/m³. Berapa kerjanya, dalam kJ?",
   "10*a*(H*b-b**2/2)",
-  {"10*a*H*b": ("", "Kamu mengangkat semua air dari dasar. Lapisan di dekat permukaan perlu diangkat sejauh apa?"),
-   "5*a*b**2": ("", "Ini baru sampai permukaan air semula. Saluran keluar masih lebih tinggi.")},
-  work=work({"D(y)": "H-y", "W": "10*a*(H*b-b**2/2)"}, integral=("10*a*(H-y)", "y", 0, "b")),
-  steps=[S("Timbang lapisan", r"dF=10\cdot #a#\,dy=#10*a#\,dy", "i_slice", ask="Berapa berat lapisan setebal $dy$?", why="Volume lapisan adalah luas alas kali tebal. Kalikan volume dengan berat per satuan volume."),
-         S("Cari jarak angkat", l="D(y)=", a="H-y", ask="Berapa jarak dari ketinggian $y$ ke saluran?", why="Tinggi lapisan dan saluran sama-sama diukur dari dasar."),
-         S("Susun kerja", r"W=#10*a#\int_0^{#b#}(#H#-y)\,dy", ask="Sampai ketinggian berapa ada air?", why="Batas atas integral adalah permukaan air semula."),
-         S("Evaluasi", r"W=#10*a#\left[#H#y-\frac{y^2}{2}\right]_0^{#b#}=#10*a*(H*b-b**2/2)#\ \mathrm{kJ}", "i_ftc2", a="10*a*(H*b-b**2/2)", l="W=", ask="Berapa jumlah kerja semua lapisan?", why="Satu kilonewton meter sama dengan satu kilojoule.")],
+  {"10*a*H*b": ("", r"Kamu mengangkat semua air setinggi $#H#$ m. Hanya air di dasar yang diangkat sejauh itu."),
+   "5*a*b**2": ("", r"Itu baru sampai permukaan air. Salurannya di ketinggian $#H#$ m.")},
+  fig=lambda e: tank(f"{e['b']} m", f"{e['H']} m"),
+  work=work({"W": "10*a*(H*b-b**2/2)"}, integral=("10*a*(H-y)", "y", 0, "b")),
+  steps=[S("Cari berat satu lapisan", r"10\cdot #a#\,dy=#10*a#\,dy", "i_slice", ask="Berapa volume lapisan setebal $dy$? Lalu berapa beratnya?", why=r"Volumenya luas alas dikali tebal, $#a#\,dy$. Tiap m³ beratnya $10$ kN."),
+         S("Cari jarak angkatnya", r"#H#-y", a="H-y", ask=r"Berapa jarak dari ketinggian $y$ ke saluran?", why=r"Salurannya di ketinggian $#H#$ dan lapisannya di ketinggian $y$."),
+         S("Tulis integralnya", r"W=\int_0^{#b#}#10*a#(#H#-y)\,dy", ask="Airnya ada dari $y$ berapa sampai $y$ berapa?", why=r"Kerja satu lapisan adalah berat dikali jarak angkat. Airnya ada dari $y=0$ sampai $y=#b#$."),
+         S("Cari antiturunannya", r"W=#10*a#\left[#H#y-\frac{y^2}{2}\right]_0^{#b#}", "p_anti", ask=r"Apa antiturunan $#H#-y$ terhadap $y$?", why=r"$#10*a#$ konstanta, jadi bisa ditaruh di depan."),
+         S("Masukkan batas", r"W=#10*a#\left(#H*b#-\frac{#b*b#}{2}\right)=#10*a*(H*b-b**2/2)#", l="W=", a="10*a*(H*b-b**2/2)", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why=r"$#H#\cdot #b#=#H*b#$ dan $#b#^2=#b*b#$. Satuannya kN·m, sama dengan kJ.")],
   a="2..5", b="2..4", c="1..3", let={"H": "b+c"})
-mc(r"Tangki kerucut penuh dengan puncak di bawah, tinggi $#2*a#$ m dan jari-jari atas $#a#$ m. Ketinggian $y$ diukur dari puncak. Pilih integral kerja untuk memompa cairan dengan berat per volume $\gamma$ sampai bibir tangki.",
+mc(r"Tangki berbentuk kerucut terbalik penuh cairan. Tingginya $#2*a#$ m dan jari-jari atasnya $#a#$ m. Cairannya, dengan berat $\gamma$ per m³, dipompa sampai bibir tangki. Kalau $y$ diukur dari ujung bawah, integral mana yang memberi kerjanya?",
    r"$\gamma\pi\int_0^{#2*a#}(y/2)^2(#2*a#-y)\,dy$",
-   [(r"$\gamma\pi\int_0^{#2*a#}#a*a#(#2*a#-y)\,dy$", "d_sim_var", "Luas ini tetap seperti pada tabung. Berapa jari-jari dekat puncak kerucut?"),
-    (r"$\gamma\pi\int_0^{#2*a#}(y/2)^2y\,dy$", "", r"$y$ diukur dari dasar. Ke mana lapisan harus diangkat?")],
-   steps=[S("Gunakan kesebangunan", r"r/y=#a#/#2*a#\ \Rightarrow\ r=y/2\quad(y>0)", "d_sim_var", ask="Bagaimana jari-jari berubah dengan ketinggian?", why="Perbandingan jari-jari dan tinggi sama di setiap kerucut sebangun."),
-          S("Kalikan dengan jarak", r"dW=\gamma\pi(y/2)^2(#2*a#-y)\,dy", ask="Berapa kerja untuk satu lapisan?", why="Tepat di bibir tangki jarak angkat nol. Jumlahkan dari puncak sampai bibir.")], a="2..5")
+   [(r"$\gamma\pi\int_0^{#2*a#}#a*a#(#2*a#-y)\,dy$", "d_sim_var", r"Itu menganggap semua lapisan berjari-jari $#a#$, seperti tabung. Di kerucut, lapisan bawah lebih kecil."),
+    (r"$\gamma\pi\int_0^{#2*a#}(y/2)^2y\,dy$", "", r"$y$ adalah ketinggian lapisan dari bawah. Berapa jaraknya ke bibir tangki?")],
+   fig=lambda e: cone(f"{e['a']} m", f"{2*e['a']} m"),
+   steps=[S("Cari jari-jari lapisannya", r"\frac ry=\frac{#a#}{#2*a#}\ \Rightarrow\ r=\frac y2", "d_sim_var", ask=r"Berapa jari-jari lapisan di ketinggian $y$?", why="Segitiga kecil dan segitiga besar di penampang kerucut sebangun."),
+          S("Cari luas lapisannya", r"A(y)=\pi r^2=\pi\left(\frac y2\right)^2", "d_circ", ask="Berapa luas lingkaran dengan jari-jari itu?", why="Tiap lapisan berbentuk lingkaran."),
+          S("Cari jarak angkatnya", r"#2*a#-y", ask=r"Berapa jarak dari ketinggian $y$ ke bibir tangki?", why=r"Bibir tangki di ketinggian $#2*a#$."),
+          S("Tulis integralnya", r"W=\int_0^{#2*a#}\gamma\pi\left(\frac y2\right)^2(#2*a#-y)\,dy", ask="Berapa berat satu lapisan dikali jarak angkatnya?", why=r"Beratnya $\gamma A(y)\,dy$. Tangkinya penuh, jadi $y$ dari $0$ sampai $#2*a#$.")], a="2..5")
 
 
 # 5.6
 node("i_mass1", "Pusat massa pada garis", "Point masses on a line", "a_fr_complex c_coord", 6.9, topic="mass")
-lesson(r"Pusat massa adalah titik tumpu yang membuat sistem seimbang. Kalikan setiap massa dengan koordinat bertanda untuk memperoleh momennya terhadap titik asal.",
+lesson(r"Pusat massa adalah titik tumpu yang membuat batang seimbang. Kalikan tiap massa dengan posisinya, jumlahkan, lalu bagi dengan massa total. Jumlah $M$ itu disebut momen.",
        r"M=\sum_i m_i x_i,\qquad \bar x=\frac{M}{\sum_i m_i}",
-       trap="Massa selalu positif, tetapi posisi di sisi kiri titik asal menyumbang momen negatif.")
-q(r"Pada batang yang massanya diabaikan, beban $2$ kg ada di $x=-#a#$ m dan beban $3$ kg di $x=#b#$ m. Tentukan absis pusat massa dalam meter.", "M/5",
-  {"(b-a)/2": ("", "Ini titik tengah kedua posisi. Ke arah mana titik tumpu bergeser jika satu beban lebih berat?"),
-   "(3*b+2*a)/5": ("", "Beban kiri dan kanan memutar batang ke arah berlawanan. Cek tanda momennya.")},
+       trap=r"Lupa tanda negatif. Beban $2$ kg di $x=-4$ memberi $2\cdot(-4)=-8$.")
+q(r"Dua beban diletakkan pada batang yang sangat ringan: $2$ kg di $x=-#a#$ m dan $3$ kg di $x=#b#$ m. Di mana pusat massanya, dalam meter?", "M/5",
+  {"(b-a)/2": ("", r"Itu titik tengah kedua beban. Beban $3$ kg lebih berat, jadi pusat massanya lebih dekat ke sana."),
+   "(3*b+2*a)/5": ("", r"Beban $2$ kg ada di kiri $0$, jadi posisinya $-#a#$.")},
   labels=[r"$\bar x=$"], work=work({"M": "M", "m": "5", r"\bar x": "M/5"}),
-  steps=[S("Jumlahkan momen", r"M=2(-#a#)+3(#b#)=#M#", l="M=", a="M", ask="Berapa jumlah hasil kali massa dan posisi?", why="Pertahankan tanda masing-masing koordinat."),
-         S("Jumlahkan massa", r"m=2+3=5", l="m=", a="5", ask="Berapa massa seluruh beban?", why="Posisi tidak memengaruhi penjumlahan massa."),
-         S("Bagi dengan massa", l=r"\bar x=", a="M/5", ask="Di mana satu beban setara memberi momen yang sama?", why=r"Harus berlaku $5\bar x=M$.")],
+  steps=[S("Kalikan massa dengan posisinya", r"M=2\cdot(-#a#)+3\cdot #b#=#M#", l="M=", a="M", ask="Berapa jumlah massa dikali posisi untuk kedua beban?", why=r"Beban di kiri $0$ punya posisi negatif."),
+         S("Jumlahkan massanya", r"m=2+3=5", l="m=", a="5", ask="Berapa massa totalnya?", why="Kedua beban dijumlahkan, di mana pun letaknya."),
+         S("Bagi", r"\bar x=\frac Mm=#M/5#", l=r"\bar x=", a="M/5", ask=r"Berapa $M$ dibagi massa total?", why=r"Rumusnya $\bar x=\frac Mm$.")],
   a="2..7", b="1..6", where="2*a!=3*b", let={"M": "3*b-2*a"})
-mc(r"Pusat massa dua beban positif di $x=0$ dan $x=#b#$ lebih dekat ke $0$ daripada ke $#b#$. Apa yang dapat disimpulkan?",
-   r"Beban di $0$ lebih berat.",
-   [(r"Beban di $#b#$ lebih berat.", "", "Beban yang lebih jauh dari titik tumpu memerlukan massa lebih kecil untuk menyeimbangkan batang."),
-    ("Kedua beban sama berat.", "", "Dua massa sama memberi titik tumpu tepat di tengah.")],
-   msg="Terhadap titik tumpu, hasil kali massa dan jarak di kedua sisi sama. Jarak lebih pendek mengharuskan massa lebih besar.", b="2..9")
+mc(r"Dua beban diletakkan di $x=0$ dan $x=#b#$. Pusat massanya lebih dekat ke $0$. Beban mana yang lebih berat?",
+   r"Beban di $x=0$",
+   [(r"Beban di $x=#b#$", "", "Pusat massa selalu lebih dekat ke beban yang lebih berat."),
+    ("Keduanya sama berat", "", "Kalau sama berat, pusat massanya tepat di tengah.")],
+   msg="Supaya seimbang, massa dikali jarak ke titik tumpu harus sama di kedua sisi. Yang jaraknya lebih pendek harus lebih berat.", b="2..9")
 
 
 node("i_rod", "Batang dengan massa jenis linear", "Continuous mass along a rod", "i_mass1 i_ftc2", 7.1, topic="mass")
-lesson(r"Pada batang tipis, massa tiap potongan sama dengan massa jenis linear kali panjang kecilnya. Ganti jumlah massa dan momen dengan integral.",
-       r"m=\int_a^b\rho(x)\,dx,\quad M=\int_a^b x\rho(x)\,dx,\quad\bar x=M/m",
-       trap=r"$\rho(x)$ bersatuan massa per panjang. Untuk momen, kalikan lagi dengan posisi $x$.")
-q(r"Batang pada $0\le x\le #b#$ m memiliki massa jenis linear $\rho(x)=#a#+2x$ kg/m. Tentukan absis pusat massanya dalam meter.", "M/m",
-  {"b/2": ("", "Ini titik tengah. Perhatikan ujung mana yang lebih besar massa jenisnya."),
-   "m/M": ("i_mass1", "Periksa satuan. Hasil pembagian harus berupa panjang.")},
+lesson(r"Kalau massanya tersebar di sepanjang batang, potong batangnya tipis-tipis. Massa satu potong adalah $\rho(x)\,dx$, dengan $\rho(x)$ massa per meter di titik $x$. Jumlah di rumus pusat massa berubah menjadi integral.",
+       r"\begin{gathered}m=\int_a^b\rho(x)\,dx\\ M=\int_a^b x\,\rho(x)\,dx\\ \bar x=\frac Mm\end{gathered}",
+       trap=r"Lupa faktor $x$ saat menghitung $M$. Tanpa $x$, integralnya hanya memberi massa.")
+q(r"Sebuah batang terletak dari $x=0$ sampai $x=#b#$ m. Massa per meternya $\rho(x)=#a#+2x$ kg/m. Di mana pusat massanya, dalam meter?", "M/m",
+  {"b/2": ("", "Itu titik tengahnya. Batang ini makin berat ke kanan, jadi pusat massanya lebih ke kanan."),
+   "m/M": ("i_mass1", r"Pembagiannya terbalik. $\bar x$ adalah $M$ dibagi $m$.")},
   labels=[r"$\bar x=$"], work=work({"m": "m", "M": "M", r"\bar x": "M/m"}),
-  steps=[S("Hitung massa", r"m=[#a#x+x^2]_0^{#b#}=#m#", "i_ftc2", l="m=", a="m", ask="Berapa integral massa jenis linear?", why=r"Setiap potongan menyumbang $\rho(x)\,dx$."),
-         S("Hitung momen", r"M=\left[\frac{#a#x^2}2+\frac{2x^3}3\right]_0^{#b#}=#M#", l="M=", a="M", ask="Apa hasil integral setelah menyertakan posisi?", why=r"Integrannya $x(#a#+2x)=#a#x+2x^2$."),
-         S("Cari titik tumpu", l=r"\bar x=", a="M/m", skill="i_mass1", ask="Berapa momen per satuan massa?", why="Hasilnya harus di kanan titik tengah karena massa jenis bertambah.")],
+  steps=[S("Tulis integral massanya", r"m=\int_0^{#b#}(#a#+2x)\,dx", ask="Bagaimana mencari massa total dari massa per meter?", why=r"Satu potong selebar $dx$ massanya $\rho(x)\,dx$."),
+         S("Hitung massanya", r"m=\left[#a#x+x^2\right]_0^{#b#}=#m#", l="m=", a="m", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why=r"$#a#\cdot #b#+#b#^2=#m#$. Di $x=0$ nol."),
+         S("Tulis integral momennya", r"M=\int_0^{#b#}x(#a#+2x)\,dx", ask=r"Kalikan $\rho(x)$ dengan posisinya. Apa yang diintegralkan?", why=r"Tiap potong dikali posisinya, $x$. Hasil kalinya $#a#x+2x^2$."),
+         S("Hitung momennya", r"M=\left[\frac{#a#x^2}2+\frac{2x^3}3\right]_0^{#b#}=#M#", l="M=", a="M", skill="i_ftc2", ask=r"Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?", why=r"$#a*b**2/2#+#2*b**3/3#=#M#$. Di $x=0$ nol."),
+         S("Bagi", r"\bar x=\frac Mm=#M/m#", l=r"\bar x=", a="M/m", skill="i_mass1", ask=r"Berapa $M$ dibagi $m$?", why=r"Hasilnya sedikit di kanan titik tengah, karena batangnya makin berat ke kanan.")],
   a="2..6", b="2..5", let={"m": "a*b+b**2", "M": "a*b**2/2+2*b**3/3"})
-mc(r"Massa jenis linear di setiap titik batang dikalikan $#a#$. Apa yang terjadi pada pusat massa?",
-   "Tetap di tempat semula.",
-   [(r"Absisnya menjadi $#a#$ kali semula.", "", "Momennya memang naik. Periksa juga massa totalnya."),
-    (r"Absisnya menjadi $1/#a#$ kali semula.", "", "Massa sudah dikalikan. Bagaimana dengan momen tiap potongan?")],
-   msg=r"Massa dan momen dikalikan faktor yang sama sehingga rasionya tetap.", a="2..8")
+mc(r"Massa per meter sebuah batang dijadikan $#a#$ kali lipat di semua titik. Apa yang terjadi pada pusat massanya?",
+   "Tetap di tempat semula",
+   [(r"Posisinya menjadi $#a#$ kali semula", "", r"$M$ memang menjadi $#a#$ kali lipat, tetapi massa totalnya juga."),
+    (r"Posisinya menjadi $\frac{1}{#a#}$ kali semula", "", r"Massa totalnya memang menjadi $#a#$ kali lipat, tetapi $M$ juga.")],
+   msg=r"$M$ dan $m$ sama-sama menjadi $#a#$ kali lipat, jadi $\frac Mm$ tidak berubah.", a="2..8")
 
 
 node("i_mass2", "Pusat massa lempeng homogen", "Centroid of a uniform lamina", "i_rod i_area", 7.3, topic="mass")
-lesson(r"Pada lempeng homogen, massa sebanding dengan luas. Untuk pita tegak antara $g$ dan $f$ dengan $f\ge g$, pusat pita berada di tengah tingginya. Rata-ratakan koordinat pusat pita dengan luas pita sebagai bobot.",
-       r"dA=(f-g)\,dx,\quad \bar x=\frac{\int x\,dA}{A},\quad \bar y=\frac{\int \frac{f+g}{2}\,dA}{A}",
-       trap=r"Momen terhadap sumbu-$y$ memakai jarak mendatar $x$. Momen inilah yang menentukan $\bar x$.")
-q(r"Lempeng homogen menempati $0\le y\le #a#x^2$, $0\le x\le #b#$. Cari kedua koordinat pusat massanya.", ["3*b/4", "3*a*b**2/10"],
-  {"b/2": ("", "Pita di kanan lebih tinggi. Apakah semua posisi mendatar berbobot sama?"),
-   "3*a*b**2/5": ("", "Berat tiap pita terkonsentrasi di tengah tingginya untuk perhitungan momen. Sudahkah tingginya dibagi dua?")},
-  labels=[r"$\bar x=$", r"$\bar y=$"], work=work({"A": "A", "M_y": "P", "M_x": "Q", r"\bar x": "3*b/4", r"\bar y": "3*a*b**2/10"}),
-  steps=[S("Cari luas", r"A=\int_0^{#b#}#a#x^2\,dx=#A#", "i_area", l="A=", a="A", ask="Berapa luas total sebagai pembagi?", why="Massa per satuan luas konstan, sehingga boleh diambil satu untuk menghitung pusat massa."),
-         S(r"Momen terhadap $y$", r"M_y=\int_0^{#b#}#a#x^3\,dx=#P#", l="M_y=", a="P", ask="Apa hasil integral luas pita kali absis?", why=r"Kalikan $#a#x^2\,dx$ dengan $x$."),
-         S("Cari absis", r"\bar x=M_y/A=#3*b/4#", l=r"\bar x=", a="3*b/4", ask="Berapa momen terhadap sumbu tegak dibagi luas?", why="Jarak pita ke sumbu tegak menentukan koordinat mendatar."),
-         S(r"Momen terhadap $x$", r"M_x=\frac12\int_0^{#b#}#a*a#x^4\,dx=#Q#", l="M_x=", a="Q", ask="Di ketinggian berapa pusat tiap pita?", why=r"Kalikan luas pita dengan setengah tinggi, yaitu $#a#x^2/2$."),
-         S("Cari ordinat", r"\bar y=M_x/A=#3*a*b**2/10#", l=r"\bar y=", a="3*a*b**2/10", ask="Berapa momen terhadap sumbu mendatar dibagi luas?", why="Pembaginya tetap luas seluruh lempeng.")],
+lesson(r"Pada lempeng homogen, massanya merata, jadi luas bisa dipakai sebagai pengganti massa. Iris lempengnya menjadi pita tegak di antara $f$ (atas) dan $g$ (bawah). Pusat tiap pita ada di $x$ dan di tengah tingginya, $\frac{f+g}{2}$.",
+       r"\begin{aligned}\bar x&=\frac1A\int_a^b x\,(f-g)\,dx\\ \bar y&=\frac1A\int_a^b \frac{f+g}{2}\,(f-g)\,dx\end{aligned}",
+       trap=r"Memakai tinggi penuh pita untuk $\bar y$. Pusat pita ada di tengahnya, jadi ada faktor $\frac12$.")
+q(r"Sebuah lempeng homogen berbentuk daerah di bawah kurva $y=#a#x^2$, dari $x=0$ sampai $x=#b#$. Tentukan koordinat pusat massanya.", ["3*b/4", "3*a*b**2/10"],
+  {"b/2": ("", "Itu titik tengahnya. Lempengnya makin tinggi ke kanan, jadi pusat massanya lebih ke kanan."),
+   "3*a*b**2/5": ("", r"Hasilmu dua kali yang benar. Pusat tiap pita ada di tengah tingginya, jadi ada faktor $\frac12$.")},
+  labels=[r"$\bar x=$", r"$\bar y=$"], work=work({"A": "A", r"\bar x": "3*b/4", r"\bar y": "3*a*b**2/10"}),
+  steps=[S("Cari luasnya", r"A=\int_0^{#b#}#a#x^2\,dx=\left[\frac{#a#x^3}{3}\right]_0^{#b#}=#A#", "i_area", l="A=", a="A", ask="Berapa luas lempengnya?", why=r"Di bawahnya sumbu-$x$, jadi tinggi pitanya $#a#x^2$."),
+         S(r"Hitung integral untuk $\bar x$", r"\int_0^{#b#}x\cdot #a#x^2\,dx=\left[\frac{#a#x^4}{4}\right]_0^{#b#}=#P#", "i_ftc2", l=r"\int_0^{#b#}x\cdot #a#x^2\,dx=", a="P", ask=r"Kalikan tinggi pita dengan $x$. Berapa integralnya?", why=r"$x\cdot #a#x^2=#a#x^3$."),
+         S("Bagi dengan luasnya", r"\bar x=\frac{1}{A}\cdot #P#=#3*b/4#", l=r"\bar x=", a="3*b/4", ask=r"Berapa $#P#$ dibagi luasnya?", why=r"Luasnya $A=#A#$."),
+         S(r"Hitung integral untuk $\bar y$", r"\int_0^{#b#}\frac{(#a#x^2)^2}{2}\,dx=\left[\frac{#a*a#x^5}{10}\right]_0^{#b#}=#Q#", "i_ftc2", l=r"\int_0^{#b#}\frac{(#a#x^2)^2}{2}\,dx=", a="Q", ask=r"Kalikan tinggi pita dengan setengah tingginya. Berapa integralnya?", why=r"Pusat pita ada di ketinggian $\frac{#a#x^2}{2}$, dan tinggi pitanya $#a#x^2$."),
+         S("Bagi dengan luasnya", r"\bar y=\frac{1}{A}\cdot #Q#=#3*a*b**2/10#", l=r"\bar y=", a="3*a*b**2/10", ask=r"Berapa $#Q#$ dibagi luasnya?", why=r"Luasnya tetap $A=#A#$.")],
   a="2..5", b="1..4", let={"A": "a*b**3/3", "P": "a*b**4/4", "Q": "a**2*b**5/10"})
-mc(r"Lempeng homogen seluas $A$ berada di antara $y=f(x)$ dan $y=g(x)$, dengan $f\ge g$ pada $[a,b]$. Pilih rumus $\bar y$.",
+mc(r"Lempeng homogen dengan luas $A$ berada di antara $y=f(x)$ (atas) dan $y=g(x)$ (bawah), dari $x=a$ sampai $x=b$. Rumus mana yang memberi $\bar y$?",
    r"$\dfrac1{2A}\int_a^b(f^2-g^2)\,dx$",
-   [(r"$\dfrac1{2A}\int_a^b(f-g)^2\,dx$", "", r"Jika kedua grafik dinaikkan satu satuan, rumus ini tidak berubah. Apakah $\bar y$ ikut naik?"),
-    (r"$\dfrac1A\int_a^b x(f-g)\,dx$", "", "Ini memakai absis pusat pita, jadi menghasilkan koordinat mendatar.")],
-   steps=[S("Tentukan pusat pita", r"y_*=\frac{f+g}{2}", "c_mid", ask="Berapa ordinat di tengah kedua batas?", why="Sebuah pita tipis dengan massa jenis seragam seimbang di titik tengahnya."),
-          S("Beri bobot luas", r"y_*\,dA=\frac{(f+g)(f-g)}2\,dx", ask="Berapa luas yang diwakili pusat pita?", why="Panjang pita adalah selisih kedua ordinat."),
-          S("Jumlahkan dan bagi", r"\bar y=\frac1{2A}\int_a^b(f^2-g^2)\,dx", ask="Apa hasil setelah membagi momen dengan luas?", why="Jumlah kali selisih menghasilkan selisih kuadrat.")])
-mc(r"Lempeng homogen dibatasi $y=#a#-x^2$ dan $y=0$. Tanpa menghitung integral, apa yang pasti benar?",
+   [(r"$\dfrac1{2A}\int_a^b(f-g)^2\,dx$", "", r"Itu benar hanya kalau $g=0$. Pusat pitanya di $\frac{f+g}{2}$, sedangkan tingginya $f-g$."),
+    (r"$\dfrac1A\int_a^b x(f-g)\,dx$", "", r"Itu $\bar x$, karena memakai posisi mendatar $x$.")],
+   steps=[S("Cari pusat satu pita", r"\frac{f+g}{2}", "c_mid", ask="Di ketinggian berapa titik tengah pitanya?", why=r"Pitanya membentang dari $g$ sampai $f$."),
+          S("Kalikan dengan luas pitanya", r"\frac{f+g}{2}\,(f-g)\,dx=\frac{f^2-g^2}{2}\,dx", "b_fac_ds", ask=r"Berapa $(f+g)(f-g)$?", why=r"$(f+g)(f-g)=f^2-g^2$."),
+          S("Integralkan, lalu bagi luasnya", r"\bar y=\frac1{2A}\int_a^b(f^2-g^2)\,dx", ask=r"Bagaimana mendapatkan $\bar y$ dari jumlah semua pita?", why=r"Jumlahnya dibagi luas total, $A$.")])
+mc(r"Lempeng homogen dibatasi $y=#a#-x^2$ dan sumbu-$x$. Tanpa menghitung integral, apa yang pasti benar?",
    r"$\bar x=0,\ \bar y>0$",
-   [(r"$\bar x>0,\ \bar y=0$", "c_even", "Tentukan sumbu simetrinya. Apakah ada bagian lempeng di bawah sumbu mendatar?"),
-    (r"$\bar x=\bar y=0$", "", "Sisi kiri dan kanan seimbang. Apakah bagian atas memiliki pasangan di bawah sumbu?")],
+   [(r"$\bar x>0,\ \bar y=0$", "c_even", r"Lempengnya simetris terhadap sumbu-$y$, dan seluruhnya di atas sumbu-$x$."),
+    (r"$\bar x=\bar y=0$", "", r"$\bar x$ memang $0$. Tetapi seluruh lempengnya di atas sumbu-$x$, jadi $\bar y$ tidak mungkin $0$.")],
    viz=dict(x=(-3, 3), y=(-1, 6), fns=["a-x**2"], fill_=dict(fn=0, lo="-sqrt(a)", hi="sqrt(a)")),
-   msg="Setiap pita di kiri berpasangan dengan pita di kanan yang sama tinggi. Keduanya menyumbang momen positif terhadap sumbu mendatar.", a="2..5")
+   msg=r"Sisi kiri dan kanannya sama, jadi $\bar x=0$. Seluruh lempengnya di atas sumbu-$x$, jadi $\bar y>0$.", a="2..5")
