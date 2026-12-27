@@ -9,8 +9,8 @@ import { loadGraph, type Graph } from "./data.ts";
 import { before } from "./home.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
-import type { Attempt, Learner, SkillState } from "./learn/types.ts";
-import { able, DAY, learn, midnight, monday, thenNow } from "./learning.ts";
+import type { Attempt, Learner, Status } from "./learn/types.ts";
+import { DAY, learn, midnight, monday, thenNow } from "./learning.ts";
 import { minutes } from "./length.ts";
 import { cap, day, go, markOf, ofTotal, row, skillRow, track } from "./parts.ts";
 import { load } from "./store.ts";
@@ -24,7 +24,7 @@ function growth(g: Graph, learner: Learner): { t: number; n: number }[] {
   if (!log.length) return [];
   const wins = new Map<string, number[]>();
   for (const a of log) if (a.first === "right" && a.help < 3) for (const s of a.skills) wins.set(s, [...(wins.get(s) ?? []), a.t]);
-  const when = g.nodes.filter((n) => able(learner.state(n.id))).map((n) => { const w = wins.get(n.id); return w ? w[Math.min(w.length, learner.mastery(n.id).need) - 1] : 0; });
+  const when = g.nodes.filter((n) => learner.known(n.id)).map((n) => { const w = wins.get(n.id); return w ? w[Math.min(w.length, learner.mastery(n.id).need) - 1] : 0; });
   const from = Math.max(monday(log[0].t).getTime(), monday().getTime() - 11 * WEEK), out: { t: number; n: number }[] = [];
   for (let t = from; t < Date.now(); t = monday(t + WEEK + DAY / 2).getTime()) out.push({ t, n: when.filter((x) => x < t + WEEK).length });
   return out;
@@ -53,8 +53,8 @@ export async function show(root: HTMLElement, arg: string) {
   const flip = (k: string) => { open.has(k) ? open.delete(k) : open.add(k); draw(); };
 
   const now = () => {
-    const can = g.nodes.filter((n) => able(learner.state(n.id))).length, due = learner.due(), p = growth(g, learner), probe = load();
-    const strands = g.strands.map((s) => { const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.state(i)); return { s, ids, st, n: st.filter(able).length, any: st.some((x) => x !== "new") }; });
+    const can = g.nodes.filter((n) => learner.known(n.id)).length, due = learner.due(), p = growth(g, learner), probe = load();
+    const strands = g.strands.map((s) => { const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.status(i)); return { s, ids, st, n: ids.filter((i) => learner.known(i)).length, any: st.some((x) => x !== "new" && x !== "unsure" && x !== "missing") }; });
     const past = thenNow(learner);
     const test = html`<ul class="group">${row(probe?.done ? { href: "#/hasil", start: icon("flag"), head: L("Hasil tes awal", "First test result"), end: icon("right") } : { href: "#/cek", start: icon("flag"), head: probe?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: minutes() })}</ul>`;
     if (!can && !learn.attempts().length) return html`<div class="pg blank"><h2 class="wide">${L("Belum ada latihan", "No practice yet")}</h2>${test}</div>`;
@@ -101,6 +101,6 @@ export async function show(root: HTMLElement, arg: string) {
   const stop = learn.changed(async () => { learner = await learn.learner(g); draw(); });
   return () => { alive = false; stop(); };
 }
-const RANK: SkillState[] = ["learning", "refresh", "can", "held", "new"];
+const RANK: Status[] = ["learning", "missing", "unsure", "refresh", "can", "held", "placed", "new"];
 /** In progress first, untouched last; otherwise in teaching order. */
-const sorted = (g: Graph, learner: Learner, ids: string[]) => [...ids].sort((a, b) => RANK.indexOf(learner.state(a)) - RANK.indexOf(learner.state(b)) || g.byId.get(a)!.lv - g.byId.get(b)!.lv);
+const sorted = (g: Graph, learner: Learner, ids: string[]) => [...ids].sort((a, b) => RANK.indexOf(learner.status(a)) - RANK.indexOf(learner.status(b)) || g.byId.get(a)!.lv - g.byId.get(b)!.lv);

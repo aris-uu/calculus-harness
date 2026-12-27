@@ -1,14 +1,14 @@
-import { probeNodes, type Graph } from "../data.ts";
+import { before, probeNodes, type Graph } from "../data.ts";
 import { Engine } from "../engine.ts";
 import { history, probe } from "./log.ts";
 import { interval, rating, retrievability, review, type Memory, type Rating } from "./fsrs.ts";
-import type { Attempt, Learner, SkillState } from "./types.ts";
+import type { Attempt, Learner, SkillState, Status, Verdict } from "./types.ts";
 
 const DAY = 86400000;
 export function independent(a: Attempt) {
   return a.mode !== "guided" && a.first === "right" && a.out === "right" && a.help <= 2;
 }
-export const demonstrated = (state: SkillState) => state === "can" || state === "held" || state === "refresh";
+export const demonstrated = (state: Status) => state === "can" || state === "held" || state === "refresh";
 const version = (a: Attempt) => a.q + "/" + a.v;
 interface Evidence {
   belief: number;
@@ -38,7 +38,8 @@ function initial(g: Graph, { key, s }: ReturnType<typeof prior>, log: readonly A
     const belief = ix !== undefined ? engine!.p[ix] : 0.05 + 0.8 / (1 + Math.exp(1.15 * (n.lv - 2.5)));
     data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false });
   }
-  return { key, log, data, count: 0, times: [] as number[], lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
+  const tested = new Set(engine?.nodes.map(n => n.id)), missed = engine?.missed() ?? new Set<string>();
+  return { key, log, data, tested, missed, count: 0, times: [] as number[], lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
 }
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
@@ -128,7 +129,7 @@ function apply(g: Graph, r: Replay, a: Attempt) {
 }
 
 export function ready(l: Learner, id: string) {
-  return demonstrated(l.state(id)) || l.placed(id) || (l.state(id) === "new" && l.p(id) > 0.7);
+  return l.known(id) || (l.status(id) === "new" && l.p(id) > 0.7);
 }
 
 /** Replay only the suffix unless sync inserted older evidence or the probe changed. */
@@ -153,9 +154,20 @@ export async function learner(g: Graph): Promise<Learner> {
   const then = [...r.recovered.values()].sort((a, b) => b.t - a.t);
   const state = (id: string) => skills.get(id)?.state ?? "new";
   const p = (id: string) => skills.get(id)?.p ?? 0;
+  const { tested, missed, data } = r;
+  // Practice goes first. The belief without forgetting: a skill nobody has practised cannot fall due.
+  const status = (id: string): Status => {
+    const s = state(id), b = data.get(id)?.belief ?? 0;
+    return s !== "new" || !tested.has(id) ? s : b > 0.7 ? "placed" : b < 0.3 && missed.has(id) ? "missing" : "unsure";
+  };
+  const known = (id: string) => { const s = status(id); return s === "placed" || demonstrated(s); };
+  const verdict = (id: string): Verdict | undefined => {
+    const s = status(id);
+    return known(id) ? "yes" : s === "missing" ? "no" : s === "new" ? undefined : "unsure";
+  };
   const l: Learner = {
     state, p,
-    placed: id => !!seed.key && state(id) === "new" && (r!.data.get(id)?.belief ?? 0) > 0.7,
+    status, known, verdict,
     mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: 3 }),
     due: () => [...skills.keys()].filter(id => state(id) === "refresh").sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
     topic(id) {
@@ -165,9 +177,25 @@ export async function learner(g: Graph): Promise<Learner> {
         : states.includes("refresh") ? "refresh" : states.every(s => s === "held") ? "held" : "can";
       return { can, total: ids.length, state: status };
     },
+    gate(id) {
+      const t = g.topic.get(id);
+      if (!t) return undefined;
+      if (t.skills.length && t.skills.every(known)) return "can";
+      const vs = before(g, t).map(verdict);
+      return vs.includes("no") ? "no" : vs.includes("unsure") ? "unsure" : vs.includes(undefined) ? undefined : "yes";
+    },
+    start() {
+      const open = g.nodes.filter(n => !known(n.id) && verdict(n.id));
+      const there = (k: string) => known(k) || p(k) >= 0.5;
+      const kids = new Map<string, string[]>();
+      for (const n of g.nodes) for (const q of n.req) kids.set(q, [...(kids.get(q) ?? []), n.id]);
+      const unlocks = (id: string) => { const seen = new Set<string>(), st = [id]; while (st.length) for (const c of kids.get(st.pop()!) ?? []) if (!seen.has(c)) { seen.add(c); st.push(c); } return seen.size; };
+      const first = open.filter(n => p(n.id) < 0.5 && n.req.every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + unlocks(n.id)) })).sort((a, b) => b.w - a.w);
+      return first.length ? first.map(x => x.id) : open.filter(n => n.req.every(known)).map(n => n.id).sort((a, b) => p(a) - p(b));
+    },
     gaps(id) {
       const t = g.topic.get(id);
-      const roots = t ? [...t.req, ...t.skills.flatMap(k => g.byId.get(k)?.req ?? [])] : g.byId.get(id)?.req ?? [];
+      const roots = t ? before(g, t) : g.byId.get(id)?.req ?? [];
       const lowest = new Set<string>(), visited = new Set<string>();
       function walk(k: string) {
         if (visited.has(k) || !g.byId.has(k) || ready(l, k)) return;

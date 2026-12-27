@@ -49,7 +49,7 @@ When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" wit
 | `src/kinds/index.ts` | all questions without typing: `mountKind(host, kind, v, opts): KindView` |
 | `src/plot.ts` | interactive plot: `mountPlot(host, spec, opts): PlotView` |
 | `src/learn/log.ts` | attempts, profile, day plan, session on this device (IndexedDB, loaded before the first screen); syncs through `src/sync.ts` |
-| `src/learn/model.ts` | `learner(g): Promise<Learner>`: pure function of probe and attempts |
+| `src/learn/model.ts` | `learner(g): Promise<Learner>`: pure function of probe and attempts, and the **only** source for what a student can do (decided 2026-12-27). Screens, plan, results and map read `status`, `known`, `verdict`, `gate`, `gaps` and `start` from it; none of them runs the engine or sets thresholds |
 | `src/learn/fsrs.ts` | FSRS-7 |
 | `src/learn/plan.ts` | `today()`, `startSession(goal)`, `advance(session, result)`, `detour(...)` |
 | `src/player.ts` + `src/problem.ts`, `src/lesson.ts` | runs a `Session`: learn, guided, problem, detour, end screen. Routes `latihan` (current session) and `soal/<qid>/<v>` (shared problem) |
@@ -109,7 +109,7 @@ Pure modules (`lines`, `math`, `learn/*` except `log`, `plot` maths, `kinds` che
 - **Held**: passed again after a delay chosen by FSRS-7. **Refresh**: due. FSRS memory is kept per skill; a success on a skill also counts, with a weight, for the skills it exercises (its solution steps), so that one good problem can clear several reviews.
 - One miss is a slip. A gap needs the same mistake in two different problems, or a miss on the skill by itself.
 - The probe gives the starting belief for every skill it covers, calculus included; practice overrides it.
-- A skill the probe is sure of (p > 0.7) and practice has not touched is **placed** (decided 2026-12-27): the plan goes past it to the first skill that is not, and comes back to placed ones last, as problems without the lesson or help. Placed is not mastered: that still takes three successes. A miss ends it.
+- A skill the probe is sure of (p > 0.7) and practice has not touched is **placed** (decided 2026-12-27): the plan goes past it to the first skill that is not, and comes back to placed ones last, as problems without the lesson or help. It counts as "sudah bisa" on every screen, with its own mark (a ring with a tick). Placed is not mastered: that still takes three successes. A miss ends it.
 - The results say "can't do yet" only for skills tied to a missed question (its skills, what they need, what builds on them). Anything else with a low chance is "not sure".
 
 ## Working on it

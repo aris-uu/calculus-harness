@@ -114,7 +114,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
   const hero = () => {
     const t = target(g), top_ = t ? undefined : g.topic.get(plan.tasks.find((x) => x.kind === "lesson")?.topic ?? "") ?? current(g, learner, learn.profile().hide);
     if (!t && !top_) return nothing;
-    const ids = t ? paperSkills(g, t.paper ?? t) : top_!.skills, ready = ids.filter((i) => able(learner.state(i))).length;
+    const ids = t ? paperSkills(g, t.paper ?? t) : top_!.skills, ready = ids.filter((i) => able(learner.state(i))).length, can = ids.filter((i) => learner.known(i)).length;
     const k = t ? t.href : top_!.id, days = t?.date ? daysTo(t.date) : undefined, pop = k in old.ready ? Math.max(0, ready - old.ready[k]) : 0;
     old.ready[k] = ready;
     const over = days !== undefined && days < 0, soon = days !== undefined && days >= 0 && days <= 2;
@@ -122,7 +122,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
       <a href=${t ? t.href : `#/topik/${top_!.id}`}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
         <span class="title-m what">${t ? t.title : L(`Minggu ${top_!.week}`, `Week ${top_!.week}`)}</span>
         <span class="wide when">${t ? (t.date ? left(t.date) : L("Tanggal belum diisi", "No date yet")) : title(top_!)}</span>
-        ${over ? nothing : html`${strip(learner, ids, 18, pop)}${ready ? html`<span class="title-m">${L("Sudah bisa", "Can do")} ${ofTotal(ready, ids.length)}</span>` : nothing}`}
+        ${over ? nothing : html`${strip(learner, ids, 18, pop)}${can ? html`<span class="title-m">${L("Sudah bisa", "Can do")} ${ofTotal(can, ids.length)}</span>` : nothing}`}
       </a>
       ${over && t?.paper ? html`<div class="acts"><md-filled-tonal-button class="mid" href="${t.href}/perbaiki">${icon("fix", "icon")}${L("Perbaiki yang salah", "Fix the wrong ones")}</md-filled-tonal-button></div>`
       : soon ? html`<div class="acts times" role="group" aria-labelledby="time"><span id="time" class="title-m">${L("Punya waktu berapa?", "How much time do you have?")}</span>${[20, 40, 90].map((m) => html`<md-filled-tonal-button @click=${() => go({ t: "cram", id: t!.paper?.id ?? t!.topics.join(","), minutes: m })}>${mins(m)}</md-filled-tonal-button>`)}</div>`
@@ -133,7 +133,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
   const today = () => {
     const s = learn.session(), tasks = (learn.day() ?? plan).tasks, all = tasks.length > 0 && tasks.every((t) => t.done), some = tasks.some((t) => t.done);
     const open = s && !s.ended && s.now ? s : null, own = open && open.goal.t !== "today" && open.goal.t !== "task", rest = tasks.filter((t) => !t.done).reduce((n, t) => n + t.minutes, 0), t = target(g);
-    const next = tasks.find((x) => !x.done), more = () => go(t?.paper ? { t: "paper", id: t.paper.id } : { t: "topic", id: t?.topics.find((x) => learner.topic(x).can < learner.topic(x).total) ?? current(g, learner, learn.profile().hide).id });
+    const next = tasks.find((x) => !x.done), more = () => go(t?.paper ? { t: "paper", id: t.paper.id } : { t: "topic", id: t?.topics.find((x) => learner.gate(x) !== "can") ?? current(g, learner, learn.profile().hide).id });
     const list = html`<ul class="group tasks">
       ${mocks(s).map((m) => row({ click: () => go(m.goal), start: html`<span class="disc">${icon("timer")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, m.goal))}`, `Continue ${lower(goalName(g, m.goal))}`), end: `${written(m)}/${m.mock!.items.length}` }))}
       ${own ? row({ cls: "now", href: "#/latihan", start: html`<span class="disc">${icon("play")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, open.goal))}`, `Continue ${lower(goalName(g, open.goal))}`) }) : nothing}

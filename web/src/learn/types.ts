@@ -28,6 +28,10 @@ export interface Attempt {
 }
 
 export type SkillState = "new" | "learning" | "can" | "held" | "refresh"; // held: also passed a delayed check. refresh: could do it, due again
+/** Where a skill stands, from everything there is: practice where there is any, else the first test. placed: the test is sure they can; missing: it points to a gap; unsure: neither; new: nothing known. */
+export type Status = SkillState | "placed" | "unsure" | "missing";
+/** The same in one word: can they do it? */
+export type Verdict = "yes" | "unsure" | "no";
 export type Goal =
   | { t: "today" }                                       // the tasks of the day, in order
   | { t: "task"; id: string }                            // one task of the day
@@ -92,17 +96,28 @@ export interface Profile {
   hide?: string[];    // topics the student has put aside
   share?: Record<string, boolean>; // class id: may the lecturer see me by name
 }
+/** The one source for what a student can do. Screens, plan and class summary read it from here and never work it out from the first test or the attempts themselves. */
 export interface Learner {
+  /** What to show for a skill. */
+  status(skill: string): Status;
+  /** Can do it, by practice or by the first test: what every "7 of 12" counts. */
+  known(skill: string): boolean;
+  /** undefined: nothing known about it. */
+  verdict(skill: string): Verdict | undefined;
+  /** Mastery by practice alone, for the plan and for reviews. */
   state(skill: string): SkillState;
   /** Chance that the skill is mastered, 0 to 1. */
   p(skill: string): number;
-  /** The first test says they can do it, and no answer since has spoken against it. Not mastery: it only comes later in the plan, and then without the lesson. */
-  placed(skill: string): boolean;
   /** Independent successes so far and needed. */
   mastery(skill: string): { wins: number; need: number };
   /** Skills due for review, most urgent first. */
   due(): string[];
+  /** Mastery by practice of a topic's skills. */
   topic(id: string): { can: number; total: number; state: SkillState };
+  /** Whether a topic can be started: is what comes before it there? "can": all of its own skills are known already. undefined: nothing known. */
+  gate(topic: string): Verdict | "can" | undefined;
+  /** Where to start: the skills most likely missing whose prerequisites are there, best first; if there are none, the least sure ones. */
+  start(): string[];
   /** The lowest missing skills under a topic or skill, best to start with first. */
   gaps(id: string): string[];
   /** Newly mastered in the last 7 days. */

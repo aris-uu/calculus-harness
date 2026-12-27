@@ -1,4 +1,4 @@
-// Results of the probe: where to start, which MA1101 topics are ready, mastery by strand, and the student's answers.
+// Results of the first test, with what practice has shown since; all of it comes from the learner model: where to start, which MA1101 topics are ready, mastery by strand, and the student's answers.
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import "@material/web/chips/assist-chip.js";
@@ -13,73 +13,24 @@ import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
 import { html, nothing, render } from "lit";
 import { key, values } from "./answers.ts";
-import { before, isChoice, loadGraph, loadQuestion, probeNodes, type Gate, type Graph, type Variant } from "./data.ts";
-import { Engine } from "./engine.ts";
+import { isChoice, loadGraph, loadQuestion, type Variant } from "./data.ts";
 import { L, title } from "./i18n.ts";
 import { icon, type IconName } from "./icon.ts";
+import type { Verdict } from "./learn/types.ts";
+import { learn } from "./learning.ts";
 import { row as line, top } from "./parts.ts";
 import { load, save, user, type Answered, type Session } from "./store.ts";
 import { rich, svg, text } from "./tex.ts";
 import "./results.css";
 
-// ---- what the session says about each skill (also used by the graph) ----
+// ---- how a verdict looks (also used by the graph) ----
 
-export type State = "yes" | "unsure" | "no";
-export const STATE: Record<State, { icon: IconName; label: string }> = {
+export const STATE: Record<Verdict, { icon: IconName; label: string }> = {
   yes: { icon: "check", label: L("Bisa", "Can do") },
   unsure: { icon: "unsure", label: L("Belum pasti", "Not sure yet") },
   no: { icon: "close", label: L("Belum bisa", "Can't do yet") },
 };
-export interface Estimate {
-  engine: Engine;
-  /** Skills to start with, best first. */
-  start: string[];
-  /** undefined: the probe does not cover this skill. */
-  state(id: string): State | undefined;
-  /** Whether a topic can be started. "can": all of its own skills are there already. */
-  gate(g: Gate): State | "can";
-  /** The lowest missing or uncertain skills under a topic. */
-  gaps(g: Gate): string[];
-}
-let memo: { key: string; est: Estimate } | undefined;
-const frame = () => new Promise((r) => setTimeout(r, 60)); // lets the progress indicator paint first
-
-export async function estimate(g: Graph, s: Session): Promise<Estimate> {
-  const key = `${s.seed}/${s.started}/${s.events.length}/${s.calc}`;
-  if (memo?.key === key) return memo.est;
-  await frame();
-  const engine = new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events });
-  const p = (id: string) => engine.p[engine.ix.get(id)!], missed = engine.missed();
-  const state = (id: string): State | undefined => {
-    if (!engine.ix.has(id)) return undefined;
-    const x = p(id);
-    return x > 0.7 ? "yes" : x < 0.3 && missed.has(id) ? "no" : "unsure";
-  };
-  // nothing likely missing: then what is least sure, of the skills whose prerequisites are there
-  const lowest = () => engine.nodes.filter((n) => state(n.id) !== "yes" && n.req.every((r) => state(r) === "yes")).map((n) => n.id).sort((a, b) => p(a) - p(b));
-  const first = engine.frontier().map((f) => f.id);
-  const est: Estimate = {
-    engine,
-    start: (first.length ? first : lowest()).slice(0, 5),
-    state,
-    gate: (t) => { if (t.skills.length && t.skills.every((k) => state(k) === "yes")) return "can"; const st = before(g, t).map(state); return st.includes("no") ? "no" : st.includes("unsure") ? "unsure" : "yes"; },
-    gaps: (t) => {
-      const out = new Set<string>(), seen = new Set<string>();
-      const walk = (id: string) => {
-        if (seen.has(id)) return;
-        seen.add(id);
-        const below = g.byId.get(id)!.req.filter((r) => p(r) < 0.5);
-        if (p(id) < 0.5 && below.length) below.forEach(walk);
-        else out.add(id);
-      };
-      before(g, t).filter((r) => engine.ix.has(r) && state(r) !== "yes").forEach(walk);
-      return [...out].sort((a, b) => p(a) - p(b));
-    },
-  };
-  memo = { key, est };
-  return est;
-}
-export const stateIcon = (s: State, slot?: string) => html`<span class="found-st ${s}" slot=${slot ?? nothing} role="img" aria-label=${STATE[s].label} title=${STATE[s].label}>${icon(STATE[s].icon)}</span>`;
+export const stateIcon = (s: Verdict, slot?: string) => html`<span class="found-st ${s}" slot=${slot ?? nothing} role="img" aria-label=${STATE[s].label} title=${STATE[s].label}>${icon(STATE[s].icon)}</span>`;
 
 // ---- the screen ----
 
@@ -92,21 +43,22 @@ export async function show(root: HTMLElement) {
   if (!s?.events.length) { location.replace("#/"); return; }
   render(html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Menghitung hasil", "Working out the result")}></md-circular-progress></div>`, root);
   const g = await loadGraph();
-  const [est, variants] = await Promise.all([
-    estimate(g, s),
+  await new Promise((ok) => setTimeout(ok, 60)); // lets the progress indicator paint first
+  const [learner, variants] = await Promise.all([
+    learn.learner(g),
     Promise.all(s.events.map((e) => e.item ?? loadQuestion(e.q).then((q) => q?.v[e.v], () => undefined))),
   ]);
   if (!root.isConnected) return;
 
+  const start = learner.start().slice(0, 5);
   const dialog = () => root.querySelector("md-dialog")!;
   const resume = () => { location.hash = s.done ? "#/cek/lagi" : "#/cek"; };
   const restart = () => { save(null); tab = "sum"; open.clear(); location.hash = "#/cek"; };
   const download = () => {
-    const { engine } = est;
     const out = {
-      name: user(), started: new Date(s.started).toISOString(), seed: s.seed, answers: s.events, start: est.start,
-      skills: Object.fromEntries(engine.nodes.map((n, i) => [n.id, +engine.p[i].toFixed(3)])),
-      topics: Object.fromEntries(g.gates.map((t) => [t.id, est.gate(t)])),
+      name: user(), started: new Date(s.started).toISOString(), seed: s.seed, answers: s.events, start,
+      skills: Object.fromEntries(g.nodes.filter((n) => learner.verdict(n.id)).map((n) => [n.id, +learner.p(n.id).toFixed(3)])),
+      topics: Object.fromEntries(g.gates.map((t) => [t.id, learner.gate(t.id) ?? "unsure"])),
     };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
@@ -120,16 +72,16 @@ export async function show(root: HTMLElement) {
     <div class="cols">
       <section>
         <h2 class="wide">${L("Mulai dari sini", "Start here")}</h2>
-        ${est.start.length
-          ? html`<ul class="group start">${est.start.map((id) => line({ href: `#/materi/${id}`, head: title(g.byId.get(id)!), end: icon("right") }))}</ul>`
+        ${start.length
+          ? html`<ul class="group start">${start.map((id) => line({ href: `#/materi/${id}`, head: title(g.byId.get(id)!), end: icon("right") }))}</ul>`
           : html`<p class="done title-m">${icon("check")}${s.calc ? L("Kamu sudah bisa semua materi", "You know everything here") : L("Kamu sudah bisa semua materi dasar", "You know all the basics")}</p>`}
         <md-filled-button class="big full" href="#/">${L("Lihat rencana hari ini", "See today's plan")}</md-filled-button>
       </section>
       <section>
         <h2 class="sec">${L("Per bidang", "By area")}</h2>
         <ul class="strands">${g.strands.map((d) => {
-          const of: Record<State, string[]> = { yes: [], unsure: [], no: [] }, on = open.has(d.id);
-          for (const k of g.nodes) if (k.strand === d.id) { const t = est.state(k.id); if (t) of[t].push(k.id); }
+          const of: Record<Verdict, string[]> = { yes: [], unsure: [], no: [] }, on = open.has(d.id);
+          for (const k of g.nodes) if (k.strand === d.id) { const t = learner.verdict(k.id); if (t) of[t].push(k.id); }
           if (!of.yes.length && !of.unsure.length && !of.no.length) return nothing;
           return html`<li>
             <h3><button class="area" aria-expanded=${on} @click=${() => toggle(d.id)}>
@@ -147,9 +99,9 @@ export async function show(root: HTMLElement) {
     </div>
     <ul class="group more">${line({ click: resume, start: icon("play"), head: s.done ? L("Jawab 8 soal lagi", "Answer 8 more questions") : L("Lanjutkan tes awal", "Continue the first test"), end: icon("right") })}</ul>`;
 
-  const GROUP: [State | "can", string][] = [["can", L("Sudah bisa", "Can do")], ["yes", L("Siap", "Ready")], ["unsure", L("Belum pasti", "Not sure yet")], ["no", L("Belum siap", "Not ready")]];
+  const GROUP: [Verdict | "can", string][] = [["can", L("Sudah bisa", "Can do")], ["yes", L("Siap", "Ready")], ["unsure", L("Belum pasti", "Not sure yet")], ["no", L("Belum siap", "Not ready")]];
   const topics = () => html`<div class="cols groups">${GROUP.map(([k, label]) => {
-    const ts = g.gates.filter((t) => t.req.length && est.gate(t) === k);
+    const ts = g.gates.filter((t) => t.req.length && (learner.gate(t.id) ?? "unsure") === k);
     const known = k === "can" || k === "yes";
     return ts.length ? html`<section>
       <h2 class="sec">${label}<span class="aside">${ts.length}</span></h2>
@@ -160,8 +112,8 @@ export async function show(root: HTMLElement) {
           ? html`<div><md-list-item type="link" href="#/topik/${t.id}">${ic}<div slot="headline">${title(t)}</div><span slot="end">${icon("right")}</span></md-list-item></div>`
           : html`<div><md-list-item type="button" aria-expanded=${on} @click=${() => toggle(t.id)}>
               ${ic}<div slot="headline">${title(t)}</div><span slot="end" class="turn ${on ? "on" : ""}">${icon("more")}</span></md-list-item>
-            ${on ? html`<div class="gaps"><md-chip-set aria-label=${title(t)}>${est.gaps(t).map((id) => html`<md-assist-chip href="#/materi/${id}" label=${title(g.byId.get(id)!)} title=${title(g.byId.get(id)!)}>
-                ${icon(STATE[est.state(id)!].icon, "icon")}</md-assist-chip>`)}</md-chip-set></div>` : nothing}</div>`;
+            ${on ? html`<div class="gaps"><md-chip-set aria-label=${title(t)}>${learner.gaps(t.id).map((id) => html`<md-assist-chip href="#/materi/${id}" label=${title(g.byId.get(id)!)} title=${title(g.byId.get(id)!)}>
+                ${icon(STATE[learner.verdict(id) ?? "unsure"].icon, "icon")}</md-assist-chip>`)}</md-chip-set></div>` : nothing}</div>`;
       })}</div>
     </section>` : nothing;
   })}</div>`;

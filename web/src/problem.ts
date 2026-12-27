@@ -134,7 +134,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (k !== null) return askLine(k);
     say({ t: "say", text: L("Belum tepat.", "Not quite.") });
   }
-  const offer = (sk: string, n: number) => a.mode !== "shared" && teachable(c.g, sk) && offerStop(sk, a.skills, n, model.state(sk), c.s.open.length, m.declined);
+  const offer = (sk: string, n: number) => a.mode !== "shared" && teachable(c.g, sk) && offerStop(sk, a.skills, n, model.status(sk), c.s.open.length, m.declined);
 
   // ---- one key line ----
   function askLine(step: number) {

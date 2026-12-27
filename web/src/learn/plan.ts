@@ -57,7 +57,7 @@ function compose(g: Graph, l: Learner, date: string): Day {
   const wanted = target && (!target.date || target.date >= date)
     ? scope(g, [...target.topics, ...(target.paper ? [target.paper] : [])]).ids : [];
   // what the first test found to be there already comes after what is still to be learnt
-  const later = (ids: string[]) => [...ids.filter(k => !l.placed(k)), ...ids.filter(k => l.placed(k))];
+  const later = (ids: string[]) => [...ids.filter(k => l.status(k) !== "placed"), ...ids.filter(k => l.status(k) === "placed")];
   const order = unique([...later(wanted), ...later([...ordered, ...g.nodes.filter(n => !n.topic && usable(g, n.id)).map(n => n.id)])]);
   const upcoming = order.filter(k => !demonstrated(l.state(k)));
   const lesson = upcoming[0] ?? order[0];
@@ -88,7 +88,7 @@ function compose(g: Graph, l: Learner, date: string): Day {
 }
 
 function lessons(g: Graph, l: Learner, ids: string[], minutes: number) {
-  const rank = (k: string) => demonstrated(l.state(k)) ? 2 : l.placed(k) ? 1 : 0;
+  const rank = (k: string) => demonstrated(l.state(k)) ? 2 : l.status(k) === "placed" ? 1 : 0;
   const order = [...ids].sort((a, b) => rank(a) - rank(b));
   const next = order.slice(0, Math.max(1, Math.floor(minutes / 8)));
   const repair = blockers(g, l, next).find(k => !next.includes(k)), tasks: Task[] = [];
@@ -324,7 +324,7 @@ function finish(l: Learner, t: Task) {
 async function onward(g: Graph, l: Learner, s: Session): Promise<Session> {
   s.draft = undefined;
   while (s.queue?.length) {
-    s.run ??= begin(l, s.queue[0], s.goal.t === "test" || (s.goal.t !== "skill" && s.queue[0].kind === "lesson" && l.placed(s.queue[0].skills[0])));
+    s.run ??= begin(l, s.queue[0], s.goal.t === "test" || (s.goal.t !== "skill" && s.queue[0].kind === "lesson" && l.status(s.queue[0].skills[0]) === "placed"));
     const now = await step(g, l, s);
     if (now) return { ...s, now };
     finish(l, s.queue[0]);

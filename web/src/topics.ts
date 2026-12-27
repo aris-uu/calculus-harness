@@ -23,7 +23,7 @@ function all(root: HTMLElement, g: Graph, learner: Learner) {
   const now = current(g, learner, learn.profile().hide), aim = new Set(target(g)?.topics);
   const norm = (s: string) => s.toLowerCase(), hit = (x: { title: string; en: string }) => norm(query).split(/\s+/).every((w) => norm(`${x.title} ${x.en}`).includes(w));
   const topic = (t: Gate) => {
-    const n = t.skills.filter((s) => able(learner.state(s))).length, away = learn.profile().hide?.includes(t.id);
+    const n = t.skills.filter((s) => learner.known(s)).length, away = learn.profile().hide?.includes(t.id);
     return row({ href: `#/topik/${t.id}`, cls: `${t.id === now.id ? "here" : ""} ${away ? "away" : ""}`, head: html`${title(t)}${aim.has(t.id) ? html`<span class="aim" role="img" aria-label=${L("Untuk kuis atau ujianmu", "For your quiz or exam")} title=${L("Untuk kuis atau ujianmu", "For your quiz or exam")}>${icon("flag")}</span>` : nothing}`,
       sub: !away && t.skills.length ? strip(learner, t.skills, 14) : undefined, end: away ? L("Di luar rencana", "Not in plan") : n ? html`<span class=${n === t.skills.length ? "all" : ""} aria-label=${ofTotal(n, t.skills.length)}>${n}/${t.skills.length}</span>` : undefined });
   };
@@ -53,14 +53,14 @@ function all(root: HTMLElement, g: Graph, learner: Learner) {
 }
 
 function one(root: HTMLElement, g: Graph, learner: Learner, t: Gate) {
-  const ready = t.skills.filter((s) => able(learner.state(s))).length, done = ready === t.skills.length, begun = t.skills.some((s) => learner.state(s) !== "new");
+  const ready = t.skills.filter((s) => learner.known(s)).length, done = ready === t.skills.length, begun = t.skills.some((s) => learner.state(s) !== "new");
   const seen = new Set(t.skills), open = new Set<string>();
   /** Each skill with the missing foundations that come first; a foundation is listed once, where it is first needed. */
-  const path = t.skills.map((s) => ({ s, under: able(learner.state(s)) ? [] : learner.gaps(s).filter((x) => !seen.has(x) && seen.add(x)) }));
-  const left = path.flatMap((p) => [...p.under, p.s]).filter((s) => !able(learner.state(s))), next = left.find((s) => !learner.placed(s)) ?? left[0];
+  const path = t.skills.map((s) => ({ s, under: learner.known(s) ? [] : learner.gaps(s).filter((x) => !seen.has(x) && seen.add(x)) }));
+  const left = path.flatMap((p) => [...p.under, p.s]).filter((s) => !able(learner.state(s))), next = left.find((s) => !learner.known(s)) ?? left[0];
   const node = (s: string, foot: boolean) => {
     const st = learner.state(s);
-    return html`<li class="${foot ? "foot" : ""} ${able(st) ? "ok" : ""} ${s === next ? "next" : ""}"><a href="#/materi/${s}" aria-current=${s === next ? "step" : "false"}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
+    return html`<li class="${foot ? "foot" : ""} ${learner.known(s) ? "ok" : ""} ${s === next ? "next" : ""}"><a href="#/materi/${s}" aria-current=${s === next ? "step" : "false"}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
       <span class="dot">${markOf(learner, s)}</span><span class="txt"><span class="head">${title(g.byId.get(s)!)}</span>${st === "refresh" ? html`<span class="sub">${L("Perlu diulang", "Due for review")}</span>` : nothing}</span></a></li>`;
   };
   const MANY = 3;

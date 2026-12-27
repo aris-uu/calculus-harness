@@ -14,14 +14,14 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/textfield/filled-text-field.js";
 import { html, nothing, render, svg as svgTpl } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import { before, isChoice, loadGraph, loadQuestions, type Gate, type Graph, type Question, type Skill } from "./data.ts";
+import { isChoice, loadGraph, loadQuestions, type Graph, type Question, type Skill } from "./data.ts";
 import { key } from "./answers.ts";
 import { L, title as named } from "./i18n.ts";
 import { icon } from "./icon.ts";
-import { able, learn } from "./learning.ts";
+import type { Verdict } from "./learn/types.ts";
+import { learn } from "./learning.ts";
 import { goBack } from "./parts.ts";
-import { estimate, STATE, stateIcon, type Estimate, type State } from "./results.ts";
-import { load } from "./store.ts";
+import { STATE, stateIcon } from "./results.ts";
 import { rich, svg, text } from "./tex.ts";
 import "./graph.css";
 
@@ -29,9 +29,9 @@ import "./graph.css";
 
 const W = 168, HGT = 40, COL = W + 44, ROW = HGT + 8, HEAD = 60, PAD = 20, GAP = 20;
 interface Box { x: number; y: number }
-interface Layout { at: Map<string, Box>; bands: { id: string; y: number; h: number }[]; w: number; h: number; gateX: number }
+interface Layout { at: Map<string, Box>; bands: { id: string; y: number; h: number }[]; w: number; h: number }
 
-function layout(g: Graph, ids: Set<string>, gates: Gate[]): Layout {
+function layout(g: Graph, ids: Set<string>): Layout {
   const depth = new Map<string, number>();
   const dep = (id: string): number => {
     let d = depth.get(id);
@@ -70,9 +70,7 @@ function layout(g: Graph, ids: Set<string>, gates: Gate[]): Layout {
   };
   for (let k = 0; k < 10; k++) for (const c of k % 2 ? [...cells].reverse() : cells) place(c.col.map((id) => [id, mean(near.get(id)!, at.get(id)!.y)]), undefined, c.top, c.rows);
 
-  const gateX = PAD * 3 + (last + 1) * COL, rows = Math.max(gates.length, Math.floor((y - HEAD) / ROW));
-  if (gates.length) place(gates.map((t) => [t.id, mean(t.req, 0)]), gateX, HEAD, rows);
-  return { at, bands, w: gates.length ? gateX + W + PAD : gateX - PAD * 2, h: Math.max(y - GAP, HEAD + (gates.length ? rows * ROW + PAD : 0)), gateX };
+  return { at, bands, w: PAD + (last + 1) * COL, h: Math.max(HEAD, y - GAP) };
 }
 
 // ---- the screen ----
@@ -89,7 +87,7 @@ const K0 = 0.12, K1 = 1.8, LABELS = 0.5;
 export async function show(root: HTMLElement, arg: string) {
   render(html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`, root);
   const [g, combos] = await Promise.all([loadGraph(), loadQuestions("_combo")]);
-  const learner = await learn.learner(g), begun = g.nodes.some((n) => learner.state(n.id) !== "new");
+  const learner = await learn.learner(g), begin = learner.start().slice(0, 5), known = g.nodes.some((n) => learner.verdict(n.id));
   if (!root.isConnected) return;
   render(nothing, root);
   view ??= wide.matches ? "map" : "list";
@@ -98,25 +96,19 @@ export async function show(root: HTMLElement, arg: string) {
   for (const n of g.nodes) for (const r of n.req) kids.get(r)!.push(n.id);
   const gate = new Map(g.gates.map((t) => [t.id, t])), combo = new Map(g.combos.map((c, i) => [c.id, { ...c, i }]));
   const comboQ = new Map(combos.map((q) => [q.id, q]));
-  const full = layout(g, new Set(g.nodes.map((n) => n.id)), g.gates);
+  const full = layout(g, new Set(g.nodes.map((n) => n.id)));
 
-  let est: Estimate | undefined, lay = full, only = false, query = "", dead = false;
-  const known = () => begun || !!est;
+  let lay = full, only = false, query = "", dead = false;
   let sel: string | undefined;
   let chain = new Set<string>();
   let qs: Question[] | undefined;
-  const filter = new Set<State | "start">();
+  const filter = new Set<Verdict | "start">();
   const pick = new Map<string, number>(); // question → version shown
   const has = (id: string) => g.byId.has(id) || gate.has(id) || combo.has(id);
   const title = (id: string) => { const n = g.byId.get(id) ?? gate.get(id); return n ? named(n) : `${L("Soal gabungan", "Combined problem")} ${combo.get(id)!.i + 1}`; };
-  /** What practice has shown goes first, then the first test. A topic: whether what comes before it is there. */
-  const skillState = (id: string): State | undefined => { const s = learner.state(id); return able(s) ? "yes" : s === "learning" ? "unsure" : est?.state(id); };
-  const stateOf = (id: string): State | undefined => {
-    if (!gate.has(id)) return skillState(id);
-    const st = before(g, gate.get(id)!).map(skillState);
-    return st.includes("no") ? "no" : st.includes("unsure") ? "unsure" : st.length && st.every((s) => s === "yes") ? "yes" : undefined;
-  };
-  const starts = (id: string) => !!est?.start.includes(id);
+  /** A topic: whether what comes before it is there. */
+  const stateOf = (id: string): Verdict | undefined => { if (!gate.has(id)) return learner.verdict(id); const x = learner.gate(id); return x === "can" ? "yes" : x; };
+  const starts = (id: string) => begin.includes(id);
 
   // ---- selection ----
 
@@ -130,12 +122,11 @@ export async function show(root: HTMLElement, arg: string) {
     sel = id; qs = undefined; pick.clear();
     chain = new Set();
     if (id) {
-      const base = gate.get(id)?.req ?? combo.get(id)?.uses;
+      const t = gate.get(id), base = t ? [...t.req, ...t.skills] : combo.get(id)?.uses;
       chain = walk(base ?? [id], (i) => g.byId.get(i)!.req);
       if (!base) {
         const up = walk([id], (i) => kids.get(i)!);
         up.forEach((i) => chain.add(i));
-        for (const t of g.gates) if (t.req.some((r) => up.has(r))) chain.add(t.id);
       }
       chain.add(id);
       if (g.byId.has(id)) loadQuestions(id).then((q) => { if (sel === id && !dead) { qs = q; update(); } });
@@ -148,7 +139,7 @@ export async function show(root: HTMLElement, arg: string) {
     if (id && move) requestAnimationFrame(() => reveal(id!));
   }
   function relayout(fitting = true) {
-    lay = only && sel ? layout(g, new Set([...chain].filter((i) => g.byId.has(i))), g.gates.filter((t) => chain.has(t.id))) : full;
+    lay = only && sel ? layout(g, new Set([...chain].filter((i) => g.byId.has(i)))) : full;
     if (fitting) update();
   }
 
@@ -168,7 +159,7 @@ export async function show(root: HTMLElement, arg: string) {
       const x = Math.max(12, cam!.x + +n.dataset.x! * cam!.k + 12);
       const y = cam!.y + +n.dataset.y! * cam!.k + 6;
       n.style.transform = `translate(${x}px,${y}px)`;
-      n.style.visibility = known() && y > h - 76 ? "hidden" : ""; // under the filter chips
+      n.style.visibility = known && y > h - 76 ? "hidden" : ""; // under the filter chips
     });
   }
   function fly(to: Cam) {
@@ -185,14 +176,16 @@ export async function show(root: HTMLElement, arg: string) {
   }
   /** The part of the canvas that the bottom sheet leaves free. */
   const free = () => { const el = port()!, s = !wide.matches && root.querySelector<HTMLElement>(".sheet"); return { w: el.clientWidth, h: s ? Math.max(160, s.getBoundingClientRect().top - el.getBoundingClientRect().top) : el.clientHeight }; };
+  /** Where something is on the map. A topic is not on it: its first skill. */
+  const spot = (id: string) => gate.get(id)?.skills[0] ?? id;
   function reveal(id: string) {
-    const b = lay.at.get(id);
+    const b = lay.at.get(spot(id));
     if (!port()?.clientWidth || !b) return;
     const { w, h } = free(), k = Math.max(cam?.k ?? 0, wide.matches ? 0.85 : 0.75);
     fly({ k, x: w / 2 - (b.x + W / 2) * k, y: h / 2 - (b.y + HGT / 2) * k });
   }
   function fit() {
-    const { w, h: h0 } = free(), h = known() && h0 === port()!.clientHeight ? h0 - 48 : h0, k = Math.max(K0, Math.min(1, (w - 32) / lay.w, (h - 32) / lay.h));
+    const { w, h: h0 } = free(), h = known && h0 === port()!.clientHeight ? h0 - 48 : h0, k = Math.max(K0, Math.min(1, (w - 32) / lay.w, (h - 32) / lay.h));
     fly({ k, x: (w - lay.w * k) / 2, y: (h - lay.h * k) / 2 });
   }
   function zoom(f: number, cx?: number, cy?: number, smooth = false) {
@@ -203,7 +196,7 @@ export async function show(root: HTMLElement, arg: string) {
   }
   function home() {
     if (cam) return apply();
-    const first = sel && lay.at.has(sel) ? sel : est?.start[0];
+    const first = sel && lay.at.has(spot(sel)) ? spot(sel) : begin[0];
     cam = { k: wide.matches ? 0.85 : 0.75, x: 8, y: 8 };
     if (first) { const b = lay.at.get(first)!, { w, h } = free(); cam.x = w / 2 - (b.x + W / 2) * cam.k; cam.y = h / 2 - (b.y + HGT / 2) * cam.k; }
     apply();
@@ -242,25 +235,24 @@ export async function show(root: HTMLElement, arg: string) {
 
   const cls = (id: string) => {
     const s = stateOf(id), hit = !filter.size || (s && filter.has(s)) || (filter.has("start") && starts(id));
-    const dim = !hit || (sel && lay.at.has(sel) || combo.has(sel ?? "") ? !chain.has(id) : false);
-    return `node ${gate.has(id) ? "gate" : ""} ${s ?? ""} ${starts(id) ? "start" : ""} ${id === sel ? "sel" : ""} ${dim ? "dim" : ""}`;
+    const dim = !hit || (sel && (lay.at.has(sel) || combo.has(sel) || gate.has(sel)) ? !chain.has(id) : false);
+    return `node ${s ?? ""} ${starts(id) ? "start" : ""} ${id === sel ? "sel" : ""} ${dim ? "dim" : ""}`;
   };
   const line = (a: string, b: string) => {
     const p = lay.at.get(a)!, q = lay.at.get(b)!, x = p.x + W, y = p.y + HGT / 2, Y = q.y + HGT / 2, c = Math.min(90, (q.x - x) / 2 + 10);
     return `M${x} ${y}C${x + c} ${y} ${q.x - c} ${Y} ${q.x} ${Y}`;
   };
   function lines() {
-    let direct = "", rest = "", all = "";
+    let direct = "", rest = "", all = "", across = ""; // across: between two areas, the faintest
     const add = (a: string, b: string) => {
       if (!lay.at.has(a) || !lay.at.has(b)) return;
-      if (!sel) all += line(a, b);
-      else if (a === sel || b === sel) direct += line(a, b);
-      else if (chain.has(a) && chain.has(b)) rest += line(a, b);
-      else all += line(a, b);
+      if (sel && (a === sel || b === sel)) direct += line(a, b);
+      else if (sel && chain.has(a) && chain.has(b)) rest += line(a, b);
+      else if (g.byId.get(a)!.strand === g.byId.get(b)!.strand) all += line(a, b);
+      else across += line(a, b);
     };
     for (const n of g.nodes) for (const r of n.req) add(r, n.id);
-    for (const t of g.gates) for (const r of t.req) add(r, t.id);
-    return svgTpl`<path class=${sel ? "all back" : "all"} d=${all}/><path class="rest" d=${rest}/><path class="direct" d=${direct}/>`;
+    return svgTpl`<path class=${sel ? "across back" : "across"} d=${across}/><path class=${sel ? "all back" : "all"} d=${all}/><path class="rest" d=${rest}/><path class="direct" d=${direct}/>`;
   }
   /** Arrow keys: along the prerequisites, or up and down a column. */
   function arrow(e: KeyboardEvent) {
@@ -268,8 +260,8 @@ export async function show(root: HTMLElement, arg: string) {
     if (!id) return;
     const a = lay.at.get(id)!, ids = [...lay.at.keys()];
     const near = (v: string[]) => v.filter((i) => lay.at.has(i)).sort((x, y) => Math.abs(lay.at.get(x)!.y - a.y) - Math.abs(lay.at.get(y)!.y - a.y))[0];
-    const to = e.key === "ArrowLeft" ? near(gate.get(id)?.req ?? g.byId.get(id)!.req)
-      : e.key === "ArrowRight" ? near([...(kids.get(id) ?? []), ...g.gates.filter((t) => t.req.includes(id)).map((t) => t.id)])
+    const to = e.key === "ArrowLeft" ? near(g.byId.get(id)!.req)
+      : e.key === "ArrowRight" ? near(kids.get(id)!)
       : e.key === "ArrowUp" ? near(ids.filter((i) => lay.at.get(i)!.x === a.x && lay.at.get(i)!.y < a.y))
       : e.key === "ArrowDown" ? near(ids.filter((i) => lay.at.get(i)!.x === a.x && lay.at.get(i)!.y > a.y)) : undefined;
     if (!to) return;
@@ -286,17 +278,16 @@ export async function show(root: HTMLElement, arg: string) {
           if (id) select(id, cam!.k < LABELS || !wide.matches); else if (sel) select(undefined);
         }}>
       <div class="layer" style="width:${lay.w}px;height:${lay.h}px">
-        ${lay.bands.map((b) => html`<div class="band" style="top:${b.y}px;height:${b.h}px;width:${lay.gateX - PAD * 2}px"></div>`)}
+        ${lay.bands.map((b) => html`<div class="band" style="top:${b.y}px;height:${b.h}px;width:${lay.w}px"></div>`)}
         <svg class="lines" width=${lay.w} height=${lay.h} aria-hidden="true">${lines()}</svg>
         ${repeat(ids, (i) => i, (id) => {
           const b = lay.at.get(id)!, s = stateOf(id);
           return html`<button class=${cls(id)} data-id=${id} title=${title(id)} style="transform:translate(${b.x}px,${b.y}px)" tabindex=${id === tabbable ? 0 : -1}
               aria-pressed=${id === sel} aria-label=${s ? `${title(id)}, ${STATE[s].label}` : title(id)}>
-            ${starts(id) ? icon("flag") : s ? icon(gate.has(id) && s === "no" ? "lock" : STATE[s].icon) : nothing}<span>${title(id)}</span></button>`;
+            ${starts(id) ? icon("flag") : s ? icon(STATE[s].icon) : nothing}<span>${title(id)}</span></button>`;
         })}
       </div>
       ${lay.bands.map((b) => html`<div class="band-name title-s" data-x="0" data-y=${b.y}>${named(g.strands.find((s) => s.id === b.id)!)}</div>`)}
-      ${lay.w > lay.gateX ? html`<div class="band-name title-s" data-x=${lay.gateX - 12} data-y="0">${L("Topik", "Topics")}</div>` : nothing}
     </div>
     <div class="tools">
       ${sel && !combo.has(sel) ? html`<md-filled-tonal-icon-button toggle ?selected=${only} aria-label=${L("Tampilkan yang terkait saja", "Show related only")} title=${L("Tampilkan yang terkait saja", "Show related only")}
@@ -344,9 +335,9 @@ export async function show(root: HTMLElement, arg: string) {
   const listing = () => html`
     <md-tabs aria-label=${L("Isi", "Contents")} @change=${(e: Event) => { const t = TABS[(e.target as any).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; update(); root.querySelector(".rows")?.scrollTo(0, 0); } }}>
       ${TABS.map(([id, label]) => html`<md-primary-tab id="tab-${id}" aria-controls="rows" ?active=${tab === id}>${label}</md-primary-tab>`)}</md-tabs>
-    ${known() && tab !== "combos" ? html`<div class="filters">${chips()}</div>` : nothing}
+    ${known && tab !== "combos" ? html`<div class="filters">${chips()}</div>` : nothing}
     <div class="rows" id="rows" role="tabpanel" aria-labelledby="tab-${tab}">${lists[tab]()}</div>`;
-  const chips = () => html`<md-chip-set aria-label=${L("Penguasaan", "State")}>${(["start", "yes", "unsure", "no"] as const).filter((k) => k !== "start" || est).map((k) => html`
+  const chips = () => html`<md-chip-set aria-label=${L("Penguasaan", "State")}>${(["start", "yes", "unsure", "no"] as const).filter((k) => k !== "start" || begin.length).map((k) => html`
     <md-filter-chip class=${k} label=${k === "start" ? L("Mulai dari sini", "Start here") : STATE[k].label} ?selected=${filter.has(k)}
       @click=${(e: Event) => { const on = (e.currentTarget as any).selected; queueMicrotask(() => { on ? filter.add(k) : filter.delete(k); update(); }); }}>${icon(k === "start" ? "flag" : STATE[k].icon, "icon")}</md-filter-chip>`)}</md-chip-set>`;
   const results = () => {
@@ -380,10 +371,10 @@ export async function show(root: HTMLElement, arg: string) {
       <button class="handle" aria-label=${L("Ubah tinggi", "Change the height")} @pointerdown=${grab} @click=${tall}></button>
       <header><h2 class="title-l">${title(id)}</h2><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => select(undefined)}>${icon("close")}</md-icon-button></header>
       <div class="body">
-        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="found-st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
+        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="found-st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: learner.gate(id) === "can" ? L("Sudah bisa", "Can do") : L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
           ${starts(id) ? html`<span class="found-st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
         ${c ? nothing : html`<md-filled-tonal-button href=${t ? `#/topik/${id}` : `#/materi/${id}`}>${t ? L("Buka topik", "Open the topic") : L("Buka materi", "Open the skill")}</md-filled-tonal-button>`}
-        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.req.includes(id)).map((x) => x.id))}` : nothing}
+        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), g.gates.filter((x) => x.skills.includes(id) || x.req.includes(id)).map((x) => x.id))}` : nothing}
         ${t ? chipRow(L("Pelajari dulu", "Learn first"), t.req) : nothing}
         ${c ? chipRow(L("Materi", "Skills"), c.uses) : nothing}
         ${t ? nothing : qs ? html`<div class="qs">${qs.map(question)}</div>` : html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`}
@@ -414,7 +405,7 @@ export async function show(root: HTMLElement, arg: string) {
 
   function update() {
     if (dead) return;
-    render(html`<div class="graf ${view} ${known() ? "known" : ""}">
+    render(html`<div class="graf ${view} ${known ? "known" : ""}">
       <div class="bar">
         <md-icon-button aria-label=${L("Kembali", "Back")} title=${L("Kembali", "Back")} @click=${() => goBack("#/topik")}>${icon("back")}</md-icon-button>
         <div class="search">
@@ -429,7 +420,7 @@ export async function show(root: HTMLElement, arg: string) {
           @click=${() => { view = view === "map" ? "list" : "map"; query = ""; update(); if (view === "map") { if (sel) requestAnimationFrame(() => reveal(sel!)); } }}>${icon(view === "map" ? "list" : "graph")}</md-icon-button>
       </div>
       <div class="main">
-        <div class="stage">${view === "map" ? html`${known() ? html`<div class="filters over">${chips()}</div>` : nothing}${canvas()}` : listing()}</div>
+        <div class="stage">${view === "map" ? html`${known ? html`<div class="filters over">${chips()}</div>` : nothing}${canvas()}` : listing()}</div>
         ${sheet()}
       </div>
     </div>`, root);
@@ -439,9 +430,7 @@ export async function show(root: HTMLElement, arg: string) {
   const resize = () => update();
   addEventListener("keydown", esc); addEventListener("resize", resize);
 
-  const session = load();
   if (arg && has(arg)) { if (g.byId.has(arg)) opened.add(g.byId.get(arg)!.strand); if (combo.has(arg)) { tab = "combos"; } select(arg, !!cam); }
   else update();
-  if (session?.events.length) estimate(g, session).then((x) => { if (dead) return; est = x; if (!arg && !sel) cam = undefined; update(); });
   return () => { dead = true; cancelAnimationFrame(anim); removeEventListener("keydown", esc); removeEventListener("resize", resize); };
 }

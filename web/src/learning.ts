@@ -4,7 +4,7 @@ import { loadGraph, type Gate, type Graph, type Paper } from "./data.ts";
 import * as log from "./learn/log.ts";
 import * as model from "./learn/model.ts";
 import * as plan from "./learn/plan.ts";
-import type { Attempt, Day, Goal, Learner, Profile, Session, SkillState } from "./learn/types.ts";
+import type { Attempt, Day, Goal, Learner, Profile, Session, Status } from "./learn/types.ts";
 
 export interface Learning {
   start(): Promise<void>;
@@ -43,8 +43,8 @@ export const monday = (t: number | Date = Date.now()) => { const d = midnight(t)
 
 // ---- progress ----
 
-/** Shown that they can: what every "7 of 12" counts. Due again still counts, so that the number never drops by waiting. */
-export const able = (s: SkillState) => s === "can" || s === "held" || s === "refresh";
+/** Shown in practice that they can. Due again still counts, so that the number never drops by waiting. */
+export const able = (s: Status) => s === "can" || s === "held" || s === "refresh";
 const uniq = <T>(v: T[]) => [...new Set(v)];
 /** What a paper asks for; without its problems, everything taught in its topics. */
 export const paperSkills = (g: Graph, p: Pick<Paper, "topics"> & Partial<Pick<Paper, "items">>) => {
@@ -58,7 +58,7 @@ export const course = (g: Graph, c = "MA1101"): Gate[] => g.gates.map((t, i) => 
 /** Where the student is in the course: the topic after the last one they have worked on or can do. */
 export function current(g: Graph, L: Learner, hide: string[] = []): Gate {
   const ts = course(g).filter((t) => t.skills.length && !hide.includes(t.id));
-  const done = (t: Gate) => t.skills.every((s) => able(L.state(s)) || L.placed(s));
+  const done = (t: Gate) => t.skills.every((s) => L.known(s));
   const last = Math.max(0, ...ts.map((t, i) => (t.skills.some((s) => L.state(s) !== "new") ? i : 0)));
   return ts.slice(last).find((t) => !done(t)) ?? ts.find((t) => !done(t)) ?? ts.find((t) => t.skills.some((s) => !able(L.state(s)))) ?? ts[0];
 }

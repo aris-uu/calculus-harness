@@ -35,7 +35,7 @@ function last(g: Graph, p: Paper): Map<string, Attempt> | null {
   const of = learn.attempts().filter((a) => a.mode === "mock" && p.items.includes(examOf(a.q))), end = of.at(-1);
   return end ? new Map(of.filter((a) => (a.ctx ? a.ctx === end.ctx : end.t - a.t < DAY / 4)).map((a) => [examOf(a.q), a])) : null;
 }
-const ready = (learner: Learner, ids: string[]) => ids.filter((s) => able(learner.state(s))).length;
+const ready = (learner: Learner, ids: string[]) => ids.filter((s) => learner.known(s)).length;
 
 // ---- all papers ----
 
@@ -59,7 +59,7 @@ function list(root: HTMLElement, g: Graph, learner: Learner) {
 function paper(root: HTMLElement, g: Graph, learner: Learner, p: Paper) {
   const own = target(g), mine = p.id === "lain" || (!!own?.paper && own.paper.id === p.id), ids = paperSkills(g, p), n = ready(learner, ids), mock = last(g, p), study = p.id === "lain" ? { t: "today" } as const : { t: "paper", id: p.id } as const;
   const held = mocks().find((m) => m.goal.t === "mock" && m.goal.id === p.id);
-  const yes = ids.filter((s) => able(learner.state(s))), no = ids.filter((s) => !able(learner.state(s)));
+  const yes = ids.filter((s) => learner.known(s)), no = ids.filter((s) => !learner.known(s));
   render(html`<div class="papers">${top({ cls: "w2", back: "#/kuis" })}<div class="pg w2">
     <div class="col">
       <header class="aim-at"><h1 class="wide">${title(p)}</h1>
@@ -83,7 +83,7 @@ function paper(root: HTMLElement, g: Graph, learner: Learner, p: Paper) {
 async function outcome(root: HTMLElement, g: Graph, learner: Learner, p: Paper) {
   const mock = last(g, p)!, items = p.items.filter((i) => mock.has(i)), lost = items.filter((i) => mock.get(i)!.first !== "right");
   const seen = [...new Set(items.flatMap((i) => mock.get(i)!.failed ?? (lost.includes(i) ? g.exam.get(i)!.uses : [])))].filter((s) => g.byId.has(s) && !able(learner.state(s)));
-  const yes = [...new Set(items.filter((i) => !lost.includes(i)).flatMap((i) => g.exam.get(i)!.uses))].filter((s) => g.byId.has(s) && able(learner.state(s)));
+  const yes = [...new Set(items.filter((i) => !lost.includes(i)).flatMap((i) => g.exam.get(i)!.uses))].filter((s) => g.byId.has(s) && learner.known(s));
   const answers = html`<ol class="marked">${items.map((i) => { const a = mock.get(i)!, ok = a.first === "right"; return html`<li class=${ok ? "right" : "wrong"}>
     <span class="no" role="img" aria-label="${p.items.indexOf(i) + 1}, ${ok ? L("benar", "right") : L("belum tepat", "not right")}">${ok ? icon("check") : icon("close")}</span>
     <div><p class="ask">${text(a.item.p)}</p>${a.item.f ? svg(a.item.f) : nothing}${ok ? nothing : html`<div class="mine scroll"><span class="label-l">${L("Jawabanmu", "Your answer")}</span>${given(a)}</div>`}<div class="key scroll"><span class="label-l">${L("Kunci", "Solution")}</span>${key(a.item)}</div></div></li>`; })}</ol>`;

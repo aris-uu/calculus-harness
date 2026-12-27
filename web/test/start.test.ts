@@ -39,9 +39,9 @@ test("someone who knows the course does not start at week 1", async () => {
   await person("strong", strong);
   const l = await learner(g), [t] = (await today(g)).tasks;
   assert.equal(t.kind, "lesson");
-  assert.ok(!l.placed(t.skills[0]) && g.topic.get(t.topic!)!.week >= 9, `${t.skills[0]}, week ${g.topic.get(t.topic!)!.week}`);
+  assert.ok(!l.known(t.skills[0]) && g.topic.get(t.topic!)!.week >= 9, `${t.skills[0]}, week ${g.topic.get(t.topic!)!.week}`);
   assert.equal(current(g, l).id, t.topic);
-  assert.ok(l.placed(first) && l.state(first) === "new", "known, but not mastered yet");
+  assert.ok(l.status(first) === "placed" && l.state(first) === "new", "known, but not mastered yet");
 });
 test("a known skill is checked without the lesson, and a miss brings it back", async () => {
   await person("strong 2", strong);
@@ -51,9 +51,24 @@ test("a known skill is checked without the lesson, and a miss brings it back", a
   const item = file(`q/${first}.json`)[0];
   log.record({ id: "m1", t: Date.now(), q: item.id, v: 0, item: item.v[0], skills: [first], out: "wrong", first: "wrong", help: 0, tries: 1, ms: 9000, mode: "practice", labelled: true } as Attempt);
   const l = await learner(g);
-  assert.ok(!l.placed(first) && l.state(first) === "learning");
+  assert.ok(!l.known(first) && l.status(first) === "learning");
 });
 test("without a first test the course starts at its beginning", async () => {
   await person("nobody", []);
   assert.equal((await today(g)).tasks.find((t) => t.kind === "lesson")!.skills[0], first);
+});
+test("one model: test and practice give one status, and topics, gaps and starting points follow from it", async () => {
+  await person("strong 3", strong);
+  const l = await learner(g);
+  for (const n of g.nodes) {
+    assert.equal(l.known(n.id), l.verdict(n.id) === "yes", n.id);
+    assert.equal(l.verdict(n.id) === undefined, l.status(n.id) === "new", n.id);
+  }
+  const start = l.start();
+  assert.ok(start.length && start.every((k) => !l.known(k)));
+  for (const t of g.gates.filter((t) => t.skills.length)) assert.equal(l.gate(t.id) === "can", t.skills.every(l.known), t.id);
+  assert.ok(l.gaps(g.byId.get(start[0])!.topic!).every((k) => !l.known(k)));
+});
+test("no screen works the first test out for itself", () => {
+  for (const f of ["results", "graph", "progress", "topics", "skill", "papers", "home", "parts", "learning"]) assert.doesNotMatch(readFileSync(new URL(`../src/${f}.ts`, import.meta.url), "utf8"), /new Engine|engine\.ts/, f);
 });

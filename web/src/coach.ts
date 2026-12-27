@@ -1,7 +1,7 @@
 // What the player says and records, without any of the drawing: where someone is in the solution, which hint comes next,
 // which line to ask for, where an answer departs from the key, and the Attempt that is kept. Runs in Node for the tests.
 import type { Graph, Step, Variant } from "./data.ts";
-import type { Activity, Attempt, Draft, Help, Line, Mode, Session, SkillState } from "./learn/types.ts";
+import type { Activity, Attempt, Draft, Help, Line, Mode, Session, Status } from "./learn/types.ts";
 import { check, equal, parse, vars, type InputVariant } from "./math.ts";
 
 export type Problem = Extract<Activity, { t: "problem" }>;
@@ -67,8 +67,8 @@ export function stepQuestion(v: Variant, st: Step[], i: number): InputVariant {
 export const checkStep = (q: InputVariant, typed: string[]) => check(q, typed);
 
 /** Offer to stop for a lower skill? One miss is a slip: only when it happens again here, or when the skill is new. */
-export const offerStop = (skill: string, own: string[], missed: number, state: SkillState, depth: number, declined: string[] = []) =>
-  !!skill && !own.includes(skill) && depth < 2 && !declined.includes(skill) && (missed >= 2 || state === "new" || state === "learning" && missed >= 1);
+export const offerStop = (skill: string, own: string[], missed: number, state: Status, depth: number, declined: string[] = []) =>
+  !!skill && !own.includes(skill) && depth < 2 && !declined.includes(skill) && (missed >= 2 || state === "new" || state === "unsure" || state === "missing" || state === "learning" && missed >= 1);
 
 /** The step from which someone's work departs from the key: what they marked, the first wrong line, or the step of a recognised mistake. null: not known, and then not said. worked: the lines are working, not several answers. */
 export function departs(st: Step[], d: Draft, own: string, worked = false): number | null {
