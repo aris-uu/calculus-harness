@@ -2,11 +2,13 @@
 const root = self.registration.scope;
 const prefix = "kalkulus:" + root + ":";
 const cacheName = prefix + version;
+const packCache = prefix + "packs";
+const packUrls = new Set(Object.keys(content).filter(f => f.startsWith("packs/")).map(f => new URL(f, root).href));
 const url = file => new URL(file, root).href;
 const entries = new Map(Object.entries({ ...shell, ...content }).map(([file, hash]) => [url(file), hash]));
 
 async function cached(href, background = false) {
-  const cache = await caches.open(cacheName);
+  const cache = await caches.open(packUrls.has(href) ? packCache : cacheName);
   const hit = await cache.match(href);
   if (hit) return hit;
   const response = await fetch(href === url("index.html") ? root : href, {
@@ -26,7 +28,13 @@ async function fill(files, concurrency) {
 }
 self.addEventListener("install", event => event.waitUntil(fill(Object.keys(shell), 6).then(() => self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil((async () => {
-  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== cacheName) await caches.delete(key);
+  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== cacheName) {
+    if (key !== packCache || !packUrls.size) await caches.delete(key);
+    else {
+      const cache = await caches.open(key);
+      for (const request of await cache.keys()) if (!packUrls.has(request.url)) await cache.delete(request);
+    }
+  }
   await self.clients.claim();
 })()));
 self.addEventListener("fetch", event => {

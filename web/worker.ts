@@ -1,8 +1,9 @@
 // Cloudflare: serves the site (static files, see wrangler.jsonc), signs people in (auth.ts) and stores runs in a D1 database (migrations/).
 // People can read back only their own runs. Everyone's are open to the accounts in the ADMINS secret (server/admin.ts), and to `npm run results`, using your own Cloudflare login.
 import { authFor, isOpen, providers, type Env } from "./auth.ts";
-import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, readDraft, fields, size, valid } from "./results-format.ts";
+import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readDraft, fields, size, valid } from "./results-format.ts";
 import { admin, edits, isAdmin } from "./server/admin.ts";
+import { extend, readUpload } from "./server/delta.ts";
 import { classes } from "./server/classes.ts";
 
 // both never replace a run with a shorter copy of it, and do nothing when nothing changed
@@ -42,9 +43,9 @@ async function me(req: Request, env: Env) {
 async function save(req: Request, env: Env) {
   // only this app's own pages
   if (req.method !== "POST" || req.headers.get("content-type")?.split(";")[0].trim() !== "application/json" || req.headers.get("origin") !== new URL(req.url).origin) return end(403);
-  let run, claimed: unknown;
-  try { const x = JSON.parse(await text(req)); run = readRun(x); claimed = x.user; } catch { return end(400); }
-  const { name, session: s } = run, auth = authFor(env);
+  let upload;
+  try { upload = readUpload(JSON.parse(await text(req))); } catch { return end(400); }
+  const { run, base, claimed } = upload, { name, session: s } = run, auth = authFor(env);
   try {
     let who = name;
     if (!auth && claimed != null) return end(403);
@@ -53,6 +54,23 @@ async function save(req: Request, env: Env) {
       if (!now) return end(401);
       if (claimed !== now.user.id) return end(403); // a run left on this device by someone else must not land in this account
       who = now.user.id;
+    }
+    if (base) {
+      const table = auth ? "run" : "runs", owner = auth ? "user_id" : "name";
+      const row = await env.DB.prepare(`SELECT session,n,done FROM ${table} WHERE ${owner}=? AND started=? AND seed=?`)
+        .bind(who, s.started, s.seed).first();
+      if (!row) return end(409);
+      let merged;
+      try { merged = await extend(run, JSON.parse(row.session), base); } catch { return end(400); }
+      if (!merged) return end(409);
+      const n = size(merged);
+      if (n < row.n || (n === row.n && +merged.done <= row.done)) return end(204);
+      // All writers advance (n, done) monotonically. A simultaneous update
+      // between the read and write requires a fresh full-session comparison.
+      const changed = await env.DB.prepare(`UPDATE ${table} SET session=?, n=?, done=?, saved=?
+        WHERE ${owner}=? AND started=? AND seed=? AND n=? AND done=?`)
+        .bind(JSON.stringify(merged), n, +merged.done, Date.now(), who, s.started, s.seed, row.n, row.done).run();
+      return end(changed.meta.changes ? 204 : 409);
     }
     await env.DB.prepare(auth ? SAVE_USER : SAVE_NAME).bind(who, s.started, s.seed, size(s), +s.done, Date.now(), JSON.stringify(s)).run();
   } catch { return end(503); } // the phone keeps it and tries again
@@ -133,11 +151,16 @@ async function practice(req: Request, env: Env, path: string) {
     return new Response(`{"attempts":[${results.map((r: any) => r.body).join(",")}],"since":${results.at(-1)?.seq ?? since},"more":${results.length === 40}}`,
       { headers: { "content-type": "application/json", "cache-control": "no-store" } });
   }
-  const attempts = readAttempts(x);
+  // Hash the actual item, including translated text and steps. Never trust a
+  // client-supplied version or substitute today's content for an old answer.
+  const attempts = await Promise.all(readAttempts(x).map(async a => {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(a.item)));
+    return { a, version: btoa(String.fromCharCode(...new Uint8Array(digest))) };
+  }));
   await db.batch([
     db.prepare("INSERT OR IGNORE INTO practice(owner,account,name) VALUES (?,?,?)").bind(owner, id, name),
-    db.prepare(`INSERT INTO attempt(owner,id,body) SELECT ?,value->>'id',value FROM json_each(?) WHERE true
-       ON CONFLICT(owner,id) DO NOTHING`).bind(owner, JSON.stringify(attempts)),
+    db.prepare(`INSERT INTO incoming_attempt(owner,id,body,version)
+      SELECT ?,value->>'$.a.id',value->'a',value->>'version' FROM json_each(?)`).bind(owner, JSON.stringify(attempts)),
   ]);
   return end(204);
 }

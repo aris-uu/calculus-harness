@@ -70,7 +70,21 @@ export const isChoice = (v: Variant): v is ChoiceVariant => "o" in v;
 export const isInput = (v: Variant): v is InputVariant => "a" in v;
 
 const qm = ([id, kind, n, opts, st]: [string, QKind, number, number, 1?]): QMeta => ({ id, kind, n, opts, ...(st ? { steps: true } : {}) });
-const json = async (path: string) => { const r = await fetch(path); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
+// Production groups lessons and topic banks by content hash. The editor
+// and dev server keep using the individual, readable source files.
+const manifest = /* bank manifest */ undefined as undefined | { paths: Record<string,string>; integrity: Record<string,string> };
+const packs = new Map<string, Promise<Record<string, any>>>();
+async function json(path: string) {
+  const file = manifest?.paths[path] ?? path;
+  const read = async () => {
+    if (manifest && !manifest.integrity[file]) throw new Error("Missing translation");
+    const r = await fetch(file, manifest ? { integrity: manifest.integrity[file], cache: "no-cache" } : undefined);
+    if (!r.ok) throw new Error(`${file}: ${r.status}`);
+    return r.json();
+  };
+  if (file === path) return read();
+  return structuredClone((await kept(packs, file, read))[path]);
+}
 /** Texts in the chosen language; Indonesian where a file has no translation. */
 const local = (path: string) => (lang === "en" ? json(`en/${path}`).catch(() => json(path)) : json(path));
 /** Titles changed on the admin page. */

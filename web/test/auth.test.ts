@@ -13,7 +13,8 @@ function d1() {
   const db = new DatabaseSync(":memory:"); db.exec("PRAGMA foreign_keys = ON"); db.exec(readFileSync(new URL("../migrations/0001_accounts.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0002_practice.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0003_draft.sql", import.meta.url), "utf8"));
-  db.exec(readFileSync(new URL("../migrations/0004_edit.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0004_question_versions.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0006_edit.sql", import.meta.url), "utf8"));
   const st = (sql: string, args: any[] = []): any => {
     const go = () => { const s = db.prepare(sql), a = /\?\d/.test(sql) ? [Object.fromEntries(args.map((v, i) => [`?${i + 1}`, v]))] : args; if (s.columns().length) return { results: s.all(...a), meta: { changes: 0 } }; const r = s.run(...a); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
     return { bind: (...x: any[]) => st(sql, x), run: async () => go(), all: async () => go(), first: async () => go().results[0] ?? null };
@@ -300,4 +301,33 @@ test("edited texts: everyone reads them, faulty ones are refused, the original c
   assert.deepEqual(await copy(), [{ at: "t_pow", was: "Turunkan $#a#x$.", now: "Cari turunan $#a#x$." }]);
   assert.equal((await no.go("/api/copy", { method: "POST" })).status, 405);
   assert.equal(await send({ now: null }), 204); assert.deepEqual(await copy(), []);
+});
+test("D1 shares only immutable items and deletes the last unreferenced version", async () => {
+  const env = site(), a = await student(env,1), b = await student(env,2);
+  const changed = { ...sample, id:"changed", item:{ ...sample.item, p:"edited" } };
+  await a.write("attempts",{ attempts:[sample,changed] });
+  await b.write("attempts",{ attempts:[sample] });
+  const db = env.DB.raw, count = () => db.prepare("SELECT count(*) n FROM question_version").get().n;
+  assert.equal(count(),2);
+  assert.equal(db.prepare("SELECT count(*) n FROM attempt_record WHERE json_type(body,'$.item') IS NULL").get().n,3);
+  assert.deepEqual((await (await a.b.go("/api/attempts")).json() as any).attempts,[sample,changed]);
+  await a.write("wipe",{});
+  assert.equal(count(),1);
+  await b.write("wipe",{});
+  assert.equal(count(),0);
+});
+
+test("diagnostic suffixes require the matching prior events and support a completion-only update", async () => {
+  const { prefix } = await import("../server/delta.ts");
+  const env = site(), a = await student(env,1);
+  const s = { seed:1, started:1.7e12, events:[{q:"a"}], done:false };
+  assert.equal(await a.b.save(a.user,1),204);
+  const send = (events: unknown[], base:string, done=false) => a.write("results",
+    {name:"A",session:{...s,events,done},base});
+  const base = await prefix(s);
+  assert.equal((await send([{q:"b"}],base)).status,204);
+  assert.equal((await send([{q:"c"}],base)).status,409);
+  const full = {...s, events:[{q:"a"},{q:"b"}]};
+  assert.equal((await send([],await prefix(full),true)).status,204);
+  assert.deepEqual((await a.b.me()).run,{...full,done:true});
 });

@@ -1,6 +1,6 @@
 import { before, probeNodes, type Graph } from "../data.ts";
 import { Engine } from "../engine.ts";
-import { history, probe } from "./log.ts";
+import { history, probe, saveCheckpoint, takeCheckpoint } from "./log.ts";
 import { allowed, LOST, measured, type Timed } from "../speed.ts";
 import { interval, rating, retrievability, review, type Memory, type Rating } from "./fsrs.ts";
 import type { Attempt, Fluency, Learner, SkillState, Status, Verdict } from "./types.ts";
@@ -52,6 +52,29 @@ function begin(g: Graph, key: string, s: ReturnType<typeof probe>, speed: string
 }
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
+const intervalSize = 128;
+// Bump when the evidence rules change. A new graph, probe, timezone, or
+// out-of-order import invalidates the prefix. Attempt ids are immutable.
+const stamp = (g: Graph) => JSON.stringify([1, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
+function pack(g: Graph, r: Replay) {
+  const { log, data, lost, recovered, ...rest } = r;
+  const index = new Map(log.map((a, i) => [a.id, i]));
+  const ref = (a: Attempt) => index.get(a.id)!;
+  const refs = (m: Map<string, Attempt>) => Array.from(m, ([q, a]) => [q, ref(a)] as const);
+  return { ...rest, stamp: stamp(g), ids: log.map(a => a.id), lost: refs(lost), recovered: refs(recovered),
+    data: Array.from(data, ([id, e]) => [id, { ...e, seen: e.seen.map(ref) }] as const) };
+}
+function restore(g: Graph, seed: ReturnType<typeof prior>, log: readonly Attempt[]): Replay | undefined {
+  const saved = takeCheckpoint() as ReturnType<typeof pack> | undefined;
+  try {
+    if (!saved || saved.key !== seed.key || saved.speed !== seed.speed || saved.stamp !== stamp(g) ||
+        saved.count !== saved.ids.length || saved.ids.some((id, i) => log[i]?.id !== id)) return;
+    const { ids, stamp: _, data, lost, recovered, ...rest } = saved;
+    const expand = (pairs: typeof lost) => new Map(pairs.map(([q, i]) => [q, log[i]]));
+    return { ...rest, log, lost: expand(lost), recovered: expand(recovered),
+      data: new Map(data.map(([id, e]) => [id, { ...e, seen: e.seen.map(i => log[i]) }])) };
+  } catch { return; }
+}
 
 /** Due from the start of a day, never the day it was practised: the plan is made once a day, so an hour in the afternoon would come a day late. */
 function dueDay(t: number, days: number) {
@@ -198,10 +221,12 @@ export async function learner(g: Graph, now = Date.now()): Promise<Learner> {
   const log = history(), seed = prior();
   let r = cache.get(g);
   if (!r || r.log !== log || r.key !== seed.key || r.speed !== seed.speed) {
-    r = initial(g, seed, log);
+    r = restore(g, seed, log) ?? initial(g, seed, log);
     cache.set(g, r);
   }
+  const previous = r.count;
   while (r.count < log.length) apply(g, r, log[r.count++]);
+  if (Math.floor(previous / intervalSize) !== Math.floor(r.count / intervalSize)) saveCheckpoint(pack(g, r));
   return view(g, r, now);
 }
 /** Someone else, for the admin page: worked out from their first test and answers (oldest first), without touching what is kept for the student on this device. */

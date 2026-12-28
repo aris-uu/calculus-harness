@@ -1,14 +1,35 @@
 // Sends a copy of each run to where the app is served from: this PC (results-server.ts) or Cloudflare (worker.ts). The copy on the device stays the main one.
 import type { Session } from "./store.ts";
+import { prefix } from "../server/delta.ts";
 
 /** user: the account it belongs to; the server refuses it when someone else is signed in by now. */
 interface Item { name: string; session: Session; user?: string }
-const post = (x: Item) => fetch("./api/results", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(x) });
+
+// Only retain lengths. Recomputing the prefix on the current run detects
+// edits and stale acknowledgements without keeping another copy of events.
+const offsets = new Map<string, [number, number]>();
+const runKey = (x: Item) => JSON.stringify([x.user ?? null, x.name, x.session.started, x.session.seed]);
+async function post(x: Item) {
+  const k = runKey(x), offset = offsets.get(k), s = x.session;
+  const send = (session: Session, base?: string) => fetch("./api/results", { method: "POST",
+    headers: { "content-type": "application/json" }, body: JSON.stringify({ ...x, session, base }) });
+  let result: Response | undefined;
+  if (offset && globalThis.crypto?.subtle && s.events.length >= offset[0] && (s.quick?.length ?? 0) >= offset[1]) {
+    result = await send({ ...s, events: s.events.slice(offset[0]), quick: s.quick?.slice(offset[1]) },
+      await prefix(s, ...offset));
+  }
+  if (!result || result.status === 409 || result.status === 400) result = await send(s);
+  if (result.status === 204) {
+    if (s.done) offsets.delete(k);
+    else offsets.set(k, [s.events.length, s.quick?.length ?? 0]);
+  }
+  return result;
+}
 const waiting = new Map<string, Item>();
 let timer = 0, busy = false, off = false, wait = 15e3;
 export function push(name: string, session: Session, user?: string, delay = 400) {
   if (off || deleting || !session.events.length) return;
-  waiting.set(`${user ?? name}/${session.started}/${session.seed}`, { name, session, user });
+  waiting.set(runKey({ user, name, session }), { name, session, user });
   clearTimeout(timer); timer = window.setTimeout(send, delay);
 }
 /** Sends one run now. True once the server has it. */
@@ -57,7 +78,7 @@ export async function mySummary() {
 
 let retry = 0, pause = 5000, running: Promise<void> | undefined, dirty = false;
 let deleting = false, draftAt = 0;
-let current = "", cursor = 0, sentAt = 0, joined: boolean | undefined, previous = "";
+let current = "", sentAt = 0, joined: boolean | undefined, previous = "";
 export function membershipChanged() { joined = undefined; previous = ""; schedule(); }
 function schedule(delay = 1200) {
   clearTimeout(retry);
@@ -69,7 +90,7 @@ async function transfer(pull: boolean) {
   if (!name || deleting) return;
   const who = id ? { user: id } : { name }, key = JSON.stringify(who);
   if (current !== key) {
-    current = key; cursor = draftAt = sentAt = 0; joined = undefined; previous = ""; pull = true;
+    current = key; draftAt = sentAt = 0; joined = undefined; previous = ""; pull = true;
   }
   const check = () => {
     if (deleting || id !== account()?.id || user() !== name) throw new Error("account changed");
@@ -97,10 +118,13 @@ async function transfer(pull: boolean) {
     draftAt = d.at;
     if (d.at) log.mergeSession(d.session,d.at);
     for (;;) {
-      const page = await request("attempts?since=" + cursor);
+      const since = log.cursor();
+      const page = await request("attempts?since=" + since);
       check();
-      if (page.attempts.length) log.merge(page.attempts);
-      cursor = page.since;
+      if (!page.attempts.length) break;
+      if (page.since <= since) throw new Error("Non-advancing attempt page");
+      await log.importPage(page.attempts, page.since);
+      check();
       if (!page.more) break;
     }
   }
@@ -110,8 +134,19 @@ async function transfer(pull: boolean) {
     await request("profile", { profile: log.profile(), profileAt: at });
     check(); sentAt = at; log.markSent([], at);
   }
-  await drain(log.pending(), async attempts => { await request("attempts", { attempts }); },
-    ids => { check(); log.markSent(ids); });
+  if (Date.now() >= log.capacityPause()) {
+    try {
+      await drain(log.pending(), async attempts => { await request("attempts", { attempts }); },
+        ids => { check(); log.markSent(ids); });
+      if (log.capacityPause()) log.pauseUploads(0);
+    } catch (e) {
+      check();
+      if (!(e instanceof Error) || e.message !== "409") throw e;
+      log.pauseUploads(Date.now() + 86400000);
+      alert(L("Penyimpanan latihan di server penuh. Jawaban baru hanya tersimpan di perangkat ini. Jangan hapus data situs. Hubungi pengelola.",
+        "Practice storage is full. New answers are only on this device. Keep your site data and contact the administrator."));
+    }
+  }
   if (!id) return;
   check();
   const stamp = log.sessionAt();
@@ -179,13 +214,14 @@ export async function wipe(): Promise<boolean> {
       localStorage.removeItem(key + ".cleared");
       localStorage.removeItem("calc-trainer.account.v1");
     }
+    offsets.clear();
     current = "";
     return true;
   } catch { return false; }
   finally { deleting = false; }
 }
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+if (import.meta.env?.PROD && "serviceWorker" in navigator) {
   let controlled = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (controlled) { log.flush(); location.reload(); }

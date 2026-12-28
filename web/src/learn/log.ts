@@ -5,13 +5,27 @@ import type { Attempt, Day, Profile, Session } from "./types.ts";
 
 interface Meta {
   profile: Profile; at: number; sent: number;
-  day: Day | null; later: string[];
+  day: Day | null; later: string[]; cursor?: number; fullUntil?: number;
 }
 interface Entry { a: Attempt; sent: boolean }
+// IndexedDB v1 rows have an inline item. New rows refer to an immutable
+// position in the owner's (question, variant) bucket, even after edits.
+type StoredEntry = Entry | { a: Omit<Attempt, "item">; version: number; sent: boolean };
+interface Bucket { q: string; v: number; items: Attempt["item"][] }
+const bucketId = (a: Pick<Attempt, "q" | "v">) => JSON.stringify([a.q, a.v]);
+function expand(rows: StoredEntry[], items: Bucket[]): Entry[] {
+  const buckets = new Map(items.map(b => [bucketId(b), b.items]));
+  return rows.map(row => {
+    if (!("version" in row)) return row;
+    const item = buckets.get(bucketId(row.a))?.[row.version];
+    if (!item) throw new Error("Missing practice snapshot");
+    return { a: { ...row.a, item }, sent: row.sent };
+  });
+}
 interface DraftRow { at: number; tab: string; session: Session | null }
 function empty() {
   const meta: Meta = { profile: {}, at: 0, sent: 0, day: null, later: [] };
-  return { meta, list: [] as Attempt[], rows: new Map<string, Entry>(), session: null as Session | null, at: 0 };
+  return { meta, cursor: 0, checkpoint: undefined as unknown, pending: new Set<string>(), list: [] as Attempt[], rows: new Map<string, Entry>(), session: null as Session | null, at: 0 };
 }
 type Copy = ReturnType<typeof empty>;
 const people = new Map<string, Copy>();
@@ -29,7 +43,26 @@ function notify() { for (const f of listeners) f(); }
 export const attempts = () => current.list.slice();
 /** Append-only in time order. Replaced on a switch or an out-of-order import, for incremental replay. */
 export const history = (): readonly Attempt[] => current.list;
-export const pending = () => [...current.rows.values()].filter(x => !x.sent).map(x => x.a);
+export const pending = () => Array.from(current.pending, id => current.rows.get(id)!.a);
+// Only a cold read or pages actually received by this tab can advance it.
+// A profile update from another tab may carry a newer durable cursor.
+export const cursor = () => current.cursor;
+export const capacityPause = () => current.meta.fullUntil ?? 0;
+export function pauseUploads(until: number) {
+  write([], m => ({ ...m, fullUntil: until }));
+}
+
+// A separate key keeps the replay cache out of ordinary profile updates.
+export function takeCheckpoint() {
+  const value = current.checkpoint;
+  current.checkpoint = undefined;
+  return value;
+}
+export function saveCheckpoint(value: unknown) {
+  if (!db || !person) return;
+  try { db.transaction("meta", "readwrite").objectStore("meta").put(value, [person, "replay"]); }
+  catch { /* optional cache */ }
+}
 export const profile = () => current.meta.profile;
 export const profileAt = () => current.meta.at;
 export const day = () => current.meta.day;
@@ -45,8 +78,11 @@ const range = (key: string) => IDBKeyRange.bound([key], [key, []]);
 function connect() {
   return new Promise<void>((resolve) => {
     try {
-      const req = indexedDB.open(name, 1);
-      req.onupgradeneeded = () => { for (const store of ["meta", "entries", "drafts"]) req.result.createObjectStore(store); };
+      const req = indexedDB.open(name, 2);
+      req.onupgradeneeded = () => {
+        for (const store of ["meta", "entries", "drafts", "items"])
+          if (!req.result.objectStoreNames.contains(store)) req.result.createObjectStore(store);
+      };
       req.onerror = req.onblocked = () => resolve();
       req.onsuccess = () => {
         db = req.result;
@@ -82,7 +118,9 @@ function append(copy: Copy, rows: Entry[]) {
   let sort = false;
   for (const row of rows) {
     const a = row.a, old = copy.rows.get(a.id);
+    if (row.sent) copy.pending.delete(a.id);
     if (old) { old.sent ||= row.sent; continue; }
+    if (!row.sent) copy.pending.add(a.id);
     copy.rows.set(a.id, row);
     if (copy.list.length && compare(copy.list.at(-1)!, a) > 0) sort = true;
     copy.list.push(a);
@@ -108,12 +146,15 @@ async function read(key: string, copy: Copy) {
   if (!db) return;
   return new Promise<void>(resolve => {
     try {
-      const tx = db!.transaction(["entries", "meta", "drafts"]);
+      const tx = db!.transaction(["entries", "meta", "drafts", "items"]);
       const rows = tx.objectStore("entries").getAll(range(key)), meta = tx.objectStore("meta").get(key);
+      const items = tx.objectStore("items").getAll(range(key));
       const drafts = tx.objectStore("drafts").getAll(range(key));
+      const checkpoint = tx.objectStore("meta").get([key, "replay"]);
       tx.oncomplete = () => {
-        append(copy, rows.result);
-        if (meta.result) copy.meta = meta.result;
+        try { append(copy, expand(rows.result, items.result)); } catch { resolve(); return; }
+        copy.checkpoint = checkpoint.result;
+        if (meta.result) { copy.meta = meta.result; copy.cursor = copy.meta.cursor ?? 0; }
         const saved = (drafts.result as DraftRow[]).sort((a, b) => b.at - a.at);
         const mine = saved.find(d => d.tab === tabKey()) ?? saved[0];
         if (mine) { copy.session = mine.session; copy.at = mine.at; }
@@ -144,20 +185,41 @@ type Edit = (m: Meta) => Meta;
 let revision = 0;
 // Persist just the change. A stale tab cannot replace another tab's log, settings,
 // or completed tasks with an earlier snapshot.
-function write(rows: Entry[], edit?: Edit) {
+function write(rows: Entry[], edit?: Edit, committed?: (ok: boolean) => void) {
   const key = person, copy = current, rev = edit ? ++revision : revision;
   append(copy, rows);
   if (edit) copy.meta = edit(copy.meta);
   if (key && db) {
     try {
-      const tx = db.transaction(["entries", "meta"], "readwrite");
+      const tx = db.transaction(["entries", "meta", "items"], "readwrite");
       const entries = tx.objectStore("entries"), meta = tx.objectStore("meta");
       const change: Change = { key, rows };
+      tx.onabort = () => committed?.(false);
+      const items = tx.objectStore("items"), groups = new Map<string, Entry[]>();
       for (const row of rows) {
         const k = [key, row.a.id], get = entries.get(k);
         get.onsuccess = () => {
-          if (!get.result) entries.put(row, k);
-          else if (row.sent && !get.result.sent) entries.put({ ...get.result, sent: true }, k);
+          if (get.result) {
+            if (row.sent && !get.result.sent) entries.put({ ...get.result, sent: true }, k);
+            return;
+          }
+          const { q, v } = row.a, id = bucketId(row.a);
+          // All entry reads precede the bucket read in this transaction.
+          if (groups.has(id)) { groups.get(id)!.push(row); return; }
+          const group = [row], bucketKey = [key, q, v];
+          groups.set(id, group);
+          const request = items.get(bucketKey);
+          request.onsuccess = () => {
+            const bucket: Bucket = request.result ?? { q, v, items: [] };
+            const before = bucket.items.length;
+            for (const { a: { item, ...a }, sent } of group) {
+              const snapshot = JSON.stringify(item);
+              let version = bucket.items.findIndex(x => JSON.stringify(x) === snapshot);
+              if (version < 0) version = bucket.items.push(item) - 1;
+              entries.put({ a, version, sent }, [key, a.id]);
+            }
+            if (bucket.items.length !== before) items.put(bucket, bucketKey);
+          };
         };
       }
       if (edit) {
@@ -166,9 +228,12 @@ function write(rows: Entry[], edit?: Edit) {
       }
       tx.oncomplete = () => {
         if (change.meta && rev === revision && current === copy) copy.meta = change.meta;
+        committed?.(true);
         channel?.postMessage(change);
       };
-    } catch { /* keep working in memory */ }
+    } catch { committed?.(false); }
+  } else {
+    committed?.(true); // memory-only session
   }
   notify();
 }
@@ -189,6 +254,19 @@ export function merge(items: Attempt[], p?: Profile | null, at = 0) {
   const rows = items.filter(a => !current.rows.get(a.id)?.sent).map(a => ({ a, sent: true }));
   const newer = p && at > current.meta.sent && at >= profileAt();
   if (rows.length || newer) write(rows, newer ? m => at >= m.at ? { ...m, at, sent: at, profile: p! } : m : undefined);
+}
+/** Advance the durable cursor in the very transaction that saves its rows.
+ * Retry all rows (even in-memory hits) after a failed IndexedDB transaction. */
+export function importPage(items: Attempt[], since: number) {
+  if (!Number.isSafeInteger(since) || since < 1) throw new Error("Invalid attempt page");
+  if (since <= cursor()) return Promise.resolve();
+  const copy = current;
+  return new Promise<void>((resolve, reject) => {
+    write(items.map(a => ({ a, sent: true })), m => ({ ...m, cursor: Math.max(m.cursor ?? 0, since) }), ok => {
+      if (ok) { copy.cursor = Math.max(copy.cursor, since); resolve(); }
+      else reject(new Error("Could not store attempt page"));
+    });
+  });
 }
 export function setProfile(p: Partial<Profile>) {
   const at = Date.now();
@@ -245,13 +323,13 @@ async function erase(key: string, ok: (m: Meta | undefined, rows: Entry[]) => bo
   if (db) {
     const cleared = await new Promise<boolean>(resolve => {
       try {
-        const tx = db!.transaction(["entries", "meta", "drafts"], "readwrite");
+        const tx = db!.transaction(["entries", "meta", "drafts", "items"], "readwrite");
         const entries = tx.objectStore("entries"), meta = tx.objectStore("meta");
         const get = meta.get(key), rows = entries.getAll(range(key));
         let done = false;
         rows.onsuccess = () => {
           if (!ok(get.result, rows.result)) return;
-          entries.delete(range(key)); meta.delete(key); tx.objectStore("drafts").delete(range(key));
+          entries.delete(range(key)); tx.objectStore("items").delete(range(key)); meta.delete(key); meta.delete([key, "replay"]); tx.objectStore("drafts").delete(range(key));
           done = true;
         };
         tx.oncomplete = () => resolve(done);

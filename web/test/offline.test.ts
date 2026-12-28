@@ -16,10 +16,11 @@ test("a new worker needs a complete shell, ignores private responses and serves 
       open(k: string) {
         if (!stores.has(k)) stores.set(k,new Map());
         const store = stores.get(k)!;
-        return { match: (url: string) => store.get(url)?.clone(), put: (url: string,r: Response) => store.set(url,r) };
+        return { keys: () => [...store.keys()].map(url => ({ url })), delete: (r: {url:string}) => store.delete(r.url),
+          match: (url: string) => store.get(url)?.clone(), put: (url: string,r: Response) => store.set(url,r) };
       },
     };
-    runInNewContext(script,{ version, self, URL, caches, shell: { "index.html":"a", "app.js":"b" }, content: { "q/x.json":"c" },
+    runInNewContext(script,{ version, self, URL, caches, shell: { "index.html":"a", "app.js":"b" }, content: { "q/x.json":"c", "packs/stable.json":"x", ["packs/"+version+".json"]:"y" },
       fetch(url: string, opts: RequestInit) {
         assert.ok(opts.integrity);
         assert.equal(opts.credentials,"omit");
@@ -44,6 +45,10 @@ test("a new worker needs a complete shell, ignores private responses and serves 
   offline = false;
   await fire("install"); await fire("activate");
   assert.equal(active,"2");
-  assert.equal(stores.size,1);
+  assert.equal(stores.size,2);
+  offline = true;
+  assert.equal(await (await fire("fetch","packs/stable.json","cors")).text(),"1"+root+"packs/stable.json");
+  assert.equal([...stores.values()].some(s => s.has(root+"packs/1.json")),false);
+  offline = false;
   assert.equal(await (await fire("fetch")).text(),"2"+root);
 });

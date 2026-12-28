@@ -5,11 +5,11 @@ export const size = (s: { events: unknown[]; quick?: unknown[]; paced?: 1 }) => 
 export const MAX_BYTES = 1.5e6; // a full run is around 0.1 MB; a D1 row holds at most 2 MB
 const int = (x: unknown): x is number => Number.isSafeInteger(x);
 /** Returns only the known fields; throws on anything that is not a run. */
-export function readRun(x: any): Run {
+export function readRun(x: any, suffix = false): Run {
   valid(fields(x,"user name session") && (x.user === undefined || key(x.user)) &&
     fields(x.session,"seed started done calc events quick paced") && (x.session.calc === undefined || x.session.calc === 1) && (x.session.paced === undefined || x.session.paced === 1) && str(x.name,256));
   const s = x?.session, name = typeof x?.name === "string" ? x.name.trim().slice(0, 40) : "";
-  if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || !s.events.length || s.events.length > 500) throw new Error("bad result");
+  if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || (!suffix && !s.events.length) || s.events.length > 500) throw new Error("bad result");
   valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag ms think v item typed choice") &&
     key(e.q) && safe(e) && (e.uses === undefined || list(e.uses,key)) && (e.out === undefined || outcome(e.out)) &&
     (e.guess === undefined || Number.isFinite(e.guess) && e.guess >= 0 && e.guess <= 1) &&

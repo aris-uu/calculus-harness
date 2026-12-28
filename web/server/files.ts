@@ -14,13 +14,28 @@ export function savePractice(path: string, name: string, attempts: Attempt[], pr
   try {
     db.exec(`BEGIN IMMEDIATE;
       CREATE TABLE IF NOT EXISTS person (id INTEGER PRIMARY KEY, name TEXT, account TEXT, profile TEXT, profile_at INTEGER);
-      CREATE TABLE IF NOT EXISTS attempt (id TEXT PRIMARY KEY, body TEXT NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS question_version (version TEXT PRIMARY KEY, item TEXT NOT NULL) WITHOUT ROWID;`);
+    if (!db.prepare("SELECT 1 FROM sqlite_master WHERE name='attempt_record'").get()) {
+      db.exec(`CREATE TABLE IF NOT EXISTS attempt (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+        ALTER TABLE attempt RENAME TO attempt_record;
+        ALTER TABLE attempt_record ADD COLUMN version TEXT REFERENCES question_version(version);
+        CREATE VIEW attempt AS SELECT a.id, CASE WHEN a.version IS NULL THEN a.body
+          ELSE json_set(a.body,'$.item',json(q.item)) END AS body
+          FROM attempt_record a LEFT JOIN question_version q ON q.version=a.version;`);
+    }
     db.prepare(`INSERT INTO person VALUES(1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET profile=excluded.profile,
       profile_at=excluded.profile_at WHERE person.profile_at < excluded.profile_at`)
       .run(name, account ?? null, profile ? JSON.stringify(profile) : null, profileAt);
-    const insert = db.prepare("INSERT OR IGNORE INTO attempt VALUES (?,?)");
-    for (const a of attempts) insert.run(a.id, JSON.stringify(a));
-    if (Number(db.prepare("SELECT count(*) n FROM attempt").get()!.n) > MAX_ATTEMPTS) throw new Error("full");
+    const snapshot = db.prepare("INSERT OR IGNORE INTO question_version VALUES (?,?)");
+    const insert = db.prepare("INSERT INTO attempt_record VALUES (?,?,?)");
+    const exists = db.prepare("SELECT 1 FROM attempt_record WHERE id=?");
+    for (const { item, ...a } of attempts) {
+      if (exists.get(a.id)) continue;
+      const body = JSON.stringify(item), version = createHash("sha256").update(body).digest("base64");
+      snapshot.run(version, body);
+      insert.run(a.id, JSON.stringify(a), version);
+    }
+    if (Number(db.prepare("SELECT count(*) n FROM attempt_record").get()!.n) > MAX_ATTEMPTS) throw new Error("full");
     db.exec("COMMIT");
   } finally { db.close(); }
 }
