@@ -1,0 +1,208 @@
+{
+  "owner": "a_ns_cancel_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + #b# - #a#$",
+      "ans": "b",
+      "bad": {
+        "a+b": [
+          "",
+          "$#a+b#$ adalah $#a#+#b#$. Masih ada $-#a#$ di belakang."
+        ],
+        "2*a+b": [
+          "",
+          "Cek tanda di depan $#a#$ yang kedua. Itu dikurangkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari suku berlawanan",
+          "line": "#a#-#a#=#0#",
+          "why": "$+#a#$ dan $-#a#$ saling menghapus, walaupun tidak bersebelahan.",
+          "ask": "Dua suku mana yang jumlahnya nol?",
+          "a": "0",
+          "l": "#a#-#a# ="
+        },
+        {
+          "do": "Tulis yang tersisa",
+          "line": "0+#b#=#b#",
+          "why": "Menambah nol tidak mengubah nilainya.",
+          "ask": "Suku mana yang belum dipakai?",
+          "a": "b",
+          "l": "0+#b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#-#a#": "0",
+          "0+#b#": "b"
+        }
+      },
+      "params": {
+        "a": [
+          28,
+          36,
+          47,
+          59,
+          64,
+          78,
+          87,
+          96
+        ],
+        "b": [
+          35,
+          49,
+          53,
+          68,
+          74,
+          86
+        ]
+      },
+      "first": {
+        "a": 47,
+        "b": 68
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b# + #c#$",
+      "ans": "a+e",
+      "bad": {
+        "a-b-c": [
+          "",
+          "Hanya $#b#$ yang dikurangkan. Tanda di depan $#c#$ adalah plus."
+        ],
+        "a-e": [
+          "",
+          "Bandingkan $#b#$ dengan $#c#$. Yang dikurangkan lebih banyak atau lebih sedikit daripada yang ditambahkan?"
+        ]
+      },
+      "let": {
+        "c": "b+e"
+      },
+      "steps": [
+        {
+          "do": "Gabungkan yang berdekatan",
+          "line": "-#b#+#c#=#e#",
+          "why": "$#b#$ dan $#c#$ hampir sama, jadi hanya selisihnya yang tersisa.",
+          "ask": "Kurangi $#b#$, lalu tambah $#c#$. Berapa perubahan totalnya?",
+          "a": "e",
+          "l": "-#b#+#c# ="
+        },
+        {
+          "do": "Terapkan pada bilangan pertama",
+          "line": "#a##+e#=#a+e#",
+          "why": "Pasangan $-#b#+#c#$ sudah diganti dengan $#+e#$.",
+          "ask": "Berapa hasilnya setelah perubahan itu?",
+          "a": "a+e",
+          "l": "#a##+e# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "-#b#+#c#": "e",
+          "#a##+e#": "a+e"
+        }
+      },
+      "params": {
+        "a": [
+          123,
+          134,
+          145,
+          156,
+          167,
+          178
+        ],
+        "b": [
+          36,
+          47,
+          58,
+          64
+        ],
+        "e": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ]
+      },
+      "first": {
+        "a": 123,
+        "b": 58,
+        "e": 1
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b# + #c#$",
+      "ans": "p-b",
+      "bad": {
+        "a-b-c": [
+          "",
+          "Hanya $#b#$ yang dikurangkan. Tanda di depan $#c#$ adalah plus."
+        ],
+        "p-b+10": [
+          "a_sub",
+          "Tambahkan $#b#$ kembali ke hasilmu. Apakah kamu dapat $#p#$?"
+        ]
+      },
+      "where": "(a-b)%10!=0",
+      "let": {
+        "c": "p-a"
+      },
+      "steps": [
+        {
+          "do": "Pasangkan jadi bulat",
+          "line": "#a#+#c#=#p#",
+          "why": "Suku $+#c#$ boleh dipindah ke dekat $#a#$ bersama tandanya.",
+          "ask": "Dua suku bertanda plus mana yang berjumlah bulat?",
+          "a": "p",
+          "l": "#a#+#c# ="
+        },
+        {
+          "do": "Kurangkan sisanya",
+          "line": "#p#-#b#=#p-b#",
+          "skill": "a_sub",
+          "why": "$-#b#$ belum dipakai dan tandanya tetap minus.",
+          "ask": "Berapa hasilnya setelah $#b#$ dikurangkan?",
+          "a": "p-b",
+          "l": "#p#-#b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#+#c#": "p",
+          "#p#-#b#": "p-b"
+        }
+      },
+      "params": {
+        "a": [
+          63,
+          72,
+          74,
+          85,
+          86,
+          88
+        ],
+        "b": [
+          27,
+          36,
+          39,
+          48,
+          53
+        ],
+        "p": [
+          100,
+          110
+        ]
+      },
+      "first": {
+        "a": 85,
+        "b": 39,
+        "p": 100
+      }
+    }
+  ]
+}

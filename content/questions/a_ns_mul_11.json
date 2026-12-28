@@ -1,0 +1,145 @@
+{
+  "owner": "a_ns_mul_11",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $11 \\times #n#$",
+      "ans": "11*n",
+      "bad": {
+        "10*n+1": [
+          "",
+          "Satu kelompok lagi berisi $#n#$. Kamu baru menambah $1$."
+        ],
+        "10*n": [
+          "",
+          "Itu baru $10$ kelompok. Masih kurang satu kelompok."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung sepuluh kelompok",
+          "line": "10\\times#n#=#10*n#",
+          "skill": "a_place",
+          "why": "$11=10+1$.",
+          "ask": "Berapa isi $10$ kelompok?",
+          "a": "10*n",
+          "l": "10\\times#n# ="
+        },
+        {
+          "do": "Tambah satu kelompok",
+          "line": "#10*n#+#n#=#11*n#",
+          "skill": "a_add",
+          "why": "Kelompok kesebelas juga berisi $#n#$.",
+          "ask": "Berapa hasilnya setelah kelompok kesebelas ditambahkan?",
+          "a": "11*n",
+          "l": "#10*n#+#n# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "10\\times#n#": "10*n",
+          "#10*n#+#n#": "11*n"
+        }
+      },
+      "params": {
+        "n": [
+          17,
+          23,
+          26,
+          34,
+          35,
+          38,
+          43,
+          45,
+          47,
+          52,
+          56,
+          58,
+          63,
+          67,
+          69,
+          74,
+          78,
+          85,
+          86
+        ]
+      },
+      "first": {
+        "n": 47
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $12 \\times #n#$",
+      "ans": "12*n",
+      "bad": {
+        "10*n+2": [
+          "",
+          "Dua kelompok lagi berisi $#2*n#$. Kamu baru menambah $2$."
+        ],
+        "11*n": [
+          "",
+          "Itu $11$ kelompok. $12$ berarti dua kelompok di atas $10$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung sepuluh kelompok",
+          "line": "10\\times#n#=#10*n#",
+          "skill": "a_place",
+          "why": "$12=10+2$.",
+          "ask": "Berapa isi $10$ kelompok?",
+          "a": "10*n",
+          "l": "10\\times#n# ="
+        },
+        {
+          "do": "Hitung dua kelompok",
+          "line": "2\\times#n#=#2*n#",
+          "why": "Dari $12$ kelompok, $10$ sudah dihitung.",
+          "ask": "Berapa isi dua kelompok yang tersisa?",
+          "a": "2*n",
+          "l": "2\\times#n# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#10*n#+#2*n#=#12*n#",
+          "skill": "a_add",
+          "why": "$10$ kelompok dan $2$ kelompok menjadi $12$ kelompok.",
+          "ask": "Berapa isi semua kelompok?",
+          "a": "12*n",
+          "l": "#10*n#+#2*n# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "10\\times#n#": "10*n",
+          "2\\times#n#": "2*n",
+          "#10*n#+#2*n#": "12*n"
+        }
+      },
+      "params": {
+        "n": [
+          13,
+          14,
+          16,
+          17,
+          18,
+          23,
+          24,
+          26,
+          27,
+          32,
+          34,
+          35,
+          37,
+          41,
+          43,
+          45
+        ]
+      },
+      "first": {
+        "n": 23
+      }
+    }
+  ]
+}

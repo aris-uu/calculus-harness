@@ -1,0 +1,157 @@
+{
+  "owner": "a_ns_comp_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + #b#$",
+      "ans": "a+b",
+      "bad": {
+        "t+b": [
+          "",
+          "Itu $#t#+#b#$. Kamu sudah menambah $#d#$ pada $#a#$, jadi $#d#$ itu perlu diambil dari $#b#$."
+        ],
+        "t+b+d": [
+          "",
+          "Kamu menambah $#d#$ pada kedua bilangan. Supaya jumlahnya tetap, $#b#$ harus berkurang."
+        ]
+      },
+      "let": {
+        "a": "t-d"
+      },
+      "steps": [
+        {
+          "do": "Bulatkan yang dekat",
+          "line": "#a#+#d#=#t#",
+          "why": "$#a#$ hanya kurang $#d#$ dari $#t#$.",
+          "ask": "Bilangan berakhiran $0$ mana yang paling dekat dengan $#a#$?",
+          "a": "t",
+          "l": "#a#+#d# ="
+        },
+        {
+          "do": "Ambil dari yang lain",
+          "line": "#b#-#d#=#b-d#",
+          "why": "Yang ditambahkan pada $#a#$ diambil dari $#b#$, jadi jumlahnya tetap.",
+          "ask": "Berapa sisa $#b#$ setelah diambil $#d#$?",
+          "a": "b-d",
+          "l": "#b#-#d# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#t#+#b-d#=#a+b#",
+          "skill": "a_add",
+          "why": "$#a#+#b#$ dan $#t#+#b-d#$ sama nilainya.",
+          "ask": "Berapa jumlahnya sekarang?",
+          "a": "a+b",
+          "l": "#t#+#b-d# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#+#d#": "t",
+          "#b#-#d#": "b-d",
+          "#t#+#b-d#": "a+b"
+        }
+      },
+      "params": {
+        "t": [
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          200
+        ],
+        "d": "1..2",
+        "b": [
+          24,
+          27,
+          35,
+          36,
+          43,
+          46,
+          47,
+          54,
+          58,
+          64,
+          67
+        ]
+      },
+      "first": {
+        "t": 50,
+        "d": 1,
+        "b": 36
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#b# + #a#$",
+      "ans": "a+b",
+      "bad": {
+        "t+b": [
+          "",
+          "$#a#$ kurang dari $#t#$, jadi $#b#+#t#$ kelebihan. Kelebihan berapa?"
+        ],
+        "t+b+d": [
+          "",
+          "Menambah $#t#$ sudah lebih banyak daripada menambah $#a#$. Selisih $#d#$ perlu dikurangi."
+        ]
+      },
+      "let": {
+        "a": "t-d"
+      },
+      "steps": [
+        {
+          "do": "Tambah yang bulat",
+          "line": "#b#+#t#=#b+t#",
+          "skill": "a_place",
+          "why": "$#a#=#t#-#d#$. Menambah $#t#$ lebih mudah.",
+          "ask": "Berapa hasilnya kalau $#a#$ diganti $#t#$?",
+          "a": "b+t",
+          "l": "#b#+#t# ="
+        },
+        {
+          "do": "Kurangi kelebihannya",
+          "line": "#b+t#-#d#=#a+b#",
+          "why": "$#t#$ lebih besar $#d#$ daripada $#a#$.",
+          "ask": "Berapa yang harus dikurangi, dan berapa hasilnya?",
+          "a": "a+b",
+          "l": "#b+t#-#d# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#+#t#": "b+t",
+          "#b+t#-#d#": "a+b"
+        }
+      },
+      "params": {
+        "t": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "d": "1..3",
+        "b": [
+          36,
+          45,
+          47,
+          58,
+          64,
+          67,
+          76,
+          85
+        ]
+      },
+      "first": {
+        "t": 100,
+        "d": 2,
+        "b": 47
+      }
+    }
+  ]
+}

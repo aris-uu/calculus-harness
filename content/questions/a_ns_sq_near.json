@@ -1,0 +1,137 @@
+{
+  "owner": "a_ns_sq_near",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#t+1#^2$",
+      "ans": "(t+1)**2",
+      "bad": {
+        "t*t+1": [
+          "",
+          "Suku $2\\times#t#$ belum masuk. Bandingkan dengan $#t#^2$: sisi persegi yang bertambah $1$ menambah lebih dari satu petak."
+        ],
+        "t*t+t+1": [
+          "",
+          "Ada dua bagian berisi $#t#$, yaitu dari $1\\times#t#$ dan $#t#\\times1$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan yang bulat",
+          "line": "#t#^2=#t*t#",
+          "skill": "a_sqrt",
+          "why": "$#t+1#=#t#+1$.",
+          "ask": "Kelipatan $10$ mana yang paling dekat, dan berapa kuadratnya?",
+          "a": "t*t",
+          "l": "#t#^2 ="
+        },
+        {
+          "do": "Hitung dua kalinya",
+          "line": "2\\times#t#=#2*t#",
+          "why": "$(#t#+1)(#t#+1)$ memuat $#t#\\times1$ sebanyak dua kali.",
+          "ask": "Berapa dua kali $#t#$?",
+          "a": "2*t",
+          "l": "2\\times#t# ="
+        },
+        {
+          "do": "Gabungkan",
+          "line": "#t*t#+#2*t#+1=#(t+1)**2#",
+          "skill": "a_add",
+          "why": "Kedua suku $#t#$ ditambahkan, dan $1^2=1$ juga ditambahkan.",
+          "ask": "Berapa hasil $#t#^2$ setelah kedua suku lainnya digabungkan?",
+          "a": "(t+1)**2",
+          "l": "#t*t#+#2*t#+1 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#t#^2": "t*t",
+          "2\\times#t#": "2*t",
+          "#t*t#+#2*t#+1": "(t+1)**2"
+        }
+      },
+      "params": {
+        "t": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ]
+      },
+      "first": {
+        "t": 20
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#t-1#^2$",
+      "ans": "(t-1)**2",
+      "bad": {
+        "t*t-1": [
+          "",
+          "Suku $2\\times#t#$ belum masuk. Bandingkan dengan $#t#^2$: sisi persegi yang berkurang $1$ membuang lebih dari satu petak."
+        ],
+        "t*t-t+1": [
+          "",
+          "Ada dua bagian berisi $#t#$, yaitu dari $1\\times#t#$ dan $#t#\\times1$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan yang bulat",
+          "line": "#t#^2=#t*t#",
+          "skill": "a_sqrt",
+          "why": "$#t-1#=#t#-1$.",
+          "ask": "Kelipatan $10$ mana yang paling dekat, dan berapa kuadratnya?",
+          "a": "t*t",
+          "l": "#t#^2 ="
+        },
+        {
+          "do": "Hitung dua kalinya",
+          "line": "2\\times#t#=#2*t#",
+          "why": "$(#t#-1)(#t#-1)$ memuat $#t#\\times1$ sebanyak dua kali.",
+          "ask": "Berapa dua kali $#t#$?",
+          "a": "2*t",
+          "l": "2\\times#t# ="
+        },
+        {
+          "do": "Gabungkan",
+          "line": "#t*t#-#2*t#+1=#(t-1)**2#",
+          "skill": "a_sub",
+          "why": "Kedua suku $#t#$ dikurangkan. Suku terakhir $(-1)\\times(-1)=1$ ditambahkan.",
+          "ask": "Berapa hasil $#t#^2$ setelah kedua suku lainnya digabungkan?",
+          "a": "(t-1)**2",
+          "l": "#t*t#-#2*t#+1 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#t#^2": "t*t",
+          "2\\times#t#": "2*t",
+          "#t*t#-#2*t#+1": "(t-1)**2"
+        }
+      },
+      "params": {
+        "t": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ]
+      },
+      "first": {
+        "t": 30
+      }
+    }
+  ]
+}

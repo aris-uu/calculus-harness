@@ -1,0 +1,156 @@
+{
+  "owner": "a_ns_pair10",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + #b# + #c#$",
+      "ans": "p+b",
+      "bad": {
+        "p+b-10": [
+          "a_add",
+          "Cek lagi $#a#+#c#$. Satuannya berjumlah $10$, jadi puluhannya bertambah satu."
+        ],
+        "p": [
+          "",
+          "$#p#$ baru jumlah $#a#$ dan $#c#$. Masih ada $#b#$ di tengah."
+        ]
+      },
+      "where": "a%10!=0 and p-a>10 and p!=2*a and (a+b)%10!=0 and (p-a+b)%10!=0",
+      "let": {
+        "c": "p-a"
+      },
+      "steps": [
+        {
+          "do": "Pasangkan jadi bulat",
+          "line": "#a#+#c#=#p#",
+          "why": "Satuan $#a%10#$ dan $#c%10#$ berjumlah $10$. Urutan penjumlahan boleh diubah, jadi keduanya boleh dihitung lebih dulu.",
+          "ask": "Dua bilangan mana yang satuannya berjumlah $10$, dan berapa jumlahnya?",
+          "a": "p",
+          "l": "#a#+#c# ="
+        },
+        {
+          "do": "Tambahkan sisanya",
+          "line": "#p#+#b#=#p+b#",
+          "skill": "a_add",
+          "why": "Menambah ke kelipatan $10$ tidak mengubah satuan $#b#$.",
+          "ask": "Berapa hasilnya setelah $#b#$ ditambahkan?",
+          "a": "p+b",
+          "l": "#p#+#b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#+#c#": "p",
+          "#p#+#b#": "p+b"
+        }
+      },
+      "params": {
+        "a": "13..58",
+        "b": [
+          16,
+          17,
+          18,
+          24,
+          26,
+          29,
+          35,
+          37,
+          38,
+          43,
+          46,
+          49
+        ],
+        "p": [
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ]
+      },
+      "first": {
+        "a": 27,
+        "b": 38,
+        "p": 40
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + #b# + #c# + #d#$",
+      "ans": "100+q",
+      "bad": {
+        "90+q": [
+          "a_add",
+          "Coba hitung lagi $#a#+#c#$. Satuannya sudah berjumlah $10$, berapa puluhannya?"
+        ],
+        "100+b": [
+          "",
+          "Pasangan $#a#+#c#$ sudah dihitung dan $#b#$ sudah masuk. Masih ada $#d#$."
+        ]
+      },
+      "where": "a%10!=0 and a!=50 and a%10!=b%10 and (a+b)%10!=0 and q!=2*b",
+      "let": {
+        "c": "100-a",
+        "d": "q-b"
+      },
+      "steps": [
+        {
+          "do": "Pasangan pertama",
+          "line": "#a#+#c#=#100#",
+          "why": "Satuannya berjumlah $10$ dan puluhannya berjumlah $90$.",
+          "ask": "Bilangan mana yang melengkapi $#a#$ menjadi $100$?",
+          "a": "100",
+          "l": "#a#+#c# ="
+        },
+        {
+          "do": "Pasangan kedua",
+          "line": "#b#+#d#=#q#",
+          "why": "Satuan $#b%10#$ dan $#d%10#$ juga berjumlah $10$.",
+          "ask": "Berapa jumlah dua bilangan yang tersisa?",
+          "a": "q",
+          "l": "#b#+#d# ="
+        },
+        {
+          "do": "Jumlahkan pasangannya",
+          "line": "100+#q#=#100+q#",
+          "skill": "a_add",
+          "why": "Setiap bilangan sudah masuk tepat satu pasangan.",
+          "ask": "Berapa jumlah kedua pasangan?",
+          "a": "100+q",
+          "l": "100+#q# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#+#c#": "100",
+          "#b#+#d#": "q",
+          "100+#q#": "100+q"
+        }
+      },
+      "params": {
+        "a": "22..78",
+        "b": [
+          13,
+          16,
+          18,
+          24,
+          27,
+          29
+        ],
+        "q": [
+          40,
+          50,
+          60,
+          70
+        ]
+      },
+      "first": {
+        "a": 46,
+        "b": 29,
+        "q": 60
+      }
+    }
+  ]
+}

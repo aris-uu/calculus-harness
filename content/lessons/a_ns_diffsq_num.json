@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_diffsq_num",
+  "idea": "Kalau dua faktor sama jauh dari satu bilangan berakhiran $0$, kuadratkan bilangan tengah itu. Lalu kurangi dengan kuadrat jaraknya.",
+  "rule": "(c-d)(c+d)=c^2-d^2 \\qquad 28\\times32=30^2-2^2",
+  "trap": "$28\\times32$ kurang $4$ dari $30^2$, karena $2^2=4$. Mengurangi $2$ saja belum benar.",
+  "ex": 1
+}

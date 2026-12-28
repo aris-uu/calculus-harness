@@ -1,0 +1,193 @@
+{
+  "owner": "a_ns_div_factor",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#N# \\div #m#$",
+      "ans": "k",
+      "bad": {
+        "N/p": [
+          "",
+          "Itu $#N#\\div#p#$. $#m#=#p#\\times#q#$, jadi masih perlu dibagi $#q#$."
+        ],
+        "N/p*q": [
+          "",
+          "Setelah $#N#\\div#p#=#N/p#$, langkah berikutnya juga pembagian."
+        ]
+      },
+      "let": {
+        "m": "r[0]",
+        "p": "r[1]",
+        "q": "r[2]",
+        "N": "k*m"
+      },
+      "steps": [
+        {
+          "do": "Bagi faktor pertama",
+          "line": "#N#\\div#p#=#N/p#",
+          "skill": "a_divfact",
+          "why": "Membagi $#m#$ sama dengan membagi $#p#$, lalu membagi $#q#$.",
+          "ask": "$#m#=#p#\\times#q#$. Berapa hasilnya kalau dibagi $#p#$ dulu?",
+          "a": "N/p",
+          "l": "#N#\\div#p# ="
+        },
+        {
+          "do": "Bagi faktor kedua",
+          "line": "#N/p#\\div#q#=#k#",
+          "skill": "a_divfact",
+          "why": "Cek dengan mengalikan kembali: $#k#\\times#m#=#N#$.",
+          "ask": "Berapa hasilnya setelah dibagi faktor yang tersisa?",
+          "a": "k",
+          "l": "#N/p#\\div#q# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#N#\\div#p#": "N/p",
+          "#N/p#\\div#q#": "k"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            12,
+            2,
+            6
+          ],
+          [
+            14,
+            2,
+            7
+          ],
+          [
+            15,
+            3,
+            5
+          ],
+          [
+            16,
+            2,
+            8
+          ],
+          [
+            18,
+            2,
+            9
+          ]
+        ],
+        "k": [
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "first": {
+        "r": [
+          12,
+          2,
+          6
+        ],
+        "k": 12
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#N# \\div #m#$",
+      "ans": "k",
+      "bad": {
+        "N/p": [
+          "",
+          "Itu $#N#\\div#p#$. $#m#=#p#\\times#q#$, jadi masih perlu dibagi $#q#$."
+        ],
+        "N/p*q": [
+          "",
+          "Setelah $#N#\\div#p#=#N/p#$, langkah berikutnya juga pembagian."
+        ]
+      },
+      "let": {
+        "m": "r[0]",
+        "p": "r[1]",
+        "q": "r[2]",
+        "N": "k*m"
+      },
+      "steps": [
+        {
+          "do": "Bagi faktor pertama",
+          "line": "#N#\\div#p#=#N/p#",
+          "skill": "a_divfact",
+          "why": "Membagi $#m#$ sama dengan membagi $#p#$, lalu membagi $#q#$.",
+          "ask": "$#m#=#p#\\times#q#$. Berapa hasilnya kalau dibagi $#p#$ dulu?",
+          "a": "N/p",
+          "l": "#N#\\div#p# ="
+        },
+        {
+          "do": "Bagi faktor kedua",
+          "line": "#N/p#\\div#q#=#k#",
+          "skill": "a_divfact",
+          "why": "Cek dengan mengalikan kembali: $#k#\\times#m#=#N#$.",
+          "ask": "Berapa hasilnya setelah dibagi faktor yang tersisa?",
+          "a": "k",
+          "l": "#N/p#\\div#q# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#N#\\div#p#": "N/p",
+          "#N/p#\\div#q#": "k"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            24,
+            4,
+            6
+          ],
+          [
+            28,
+            4,
+            7
+          ],
+          [
+            35,
+            5,
+            7
+          ],
+          [
+            36,
+            4,
+            9
+          ],
+          [
+            45,
+            5,
+            9
+          ]
+        ],
+        "k": [
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ]
+      },
+      "first": {
+        "r": [
+          36,
+          4,
+          9
+        ],
+        "k": 7
+      }
+    }
+  ]
+}

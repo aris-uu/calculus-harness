@@ -1,0 +1,64 @@
+{
+  "owner": "a_ns_sq_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n#^2$",
+      "ans": "n*n",
+      "bad": {
+        "100*t*t+25": [
+          "",
+          "Dua angka terakhirnya cocok. Depannya $#t#$ dikali bilangan sesudahnya, bukan $#t#\\times#t#$."
+        ],
+        "10*t*(t+1)+25": [
+          "a_place",
+          "$#t*(t+1)#$ sudah tepat dan menempati ratusan. Tulis $25$ utuh di belakangnya."
+        ]
+      },
+      "let": {
+        "n": "10*t+5"
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan berikutnya",
+          "line": "#t#\\times#t+1#=#t*(t+1)#",
+          "skill": "a_mulfact",
+          "why": "$#n#\\times#n#$ sama dengan $#10*t#\\times#10*t+10#+25$.",
+          "ask": "Angka puluhannya $#t#$. Bilangan sesudahnya berapa, dan berapa hasil kalinya?",
+          "a": "t*(t+1)",
+          "l": "#t#\\times#t+1# ="
+        },
+        {
+          "do": "Jadikan ratusan",
+          "line": "#t*(t+1)#\\times100=#100*t*(t+1)#",
+          "skill": "a_place",
+          "why": "$#10*t#\\times#10*t+10#$ punya dua faktor $10$.",
+          "ask": "Berapa nilainya kalau hasil kali itu menempati ratusan?",
+          "a": "100*t*(t+1)",
+          "l": "#t*(t+1)#\\times100 ="
+        },
+        {
+          "do": "Tambahkan 25",
+          "line": "#100*t*(t+1)#+25=#n*n#",
+          "why": "$5\\times5=25$ mengisi dua angka terakhir.",
+          "ask": "Berapa kuadrat angka satuannya, dan berapa hasil akhirnya?",
+          "a": "n*n",
+          "l": "#100*t*(t+1)#+25 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#t#\\times#t+1#": "t*(t+1)",
+          "#t*(t+1)#\\times100": "100*t*(t+1)",
+          "#100*t*(t+1)#+25": "n*n"
+        }
+      },
+      "params": {
+        "t": "1..9"
+      },
+      "first": {
+        "t": 3
+      }
+    }
+  ]
+}

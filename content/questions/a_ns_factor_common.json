@@ -1,0 +1,163 @@
+{
+  "owner": "a_ns_factor_common",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #b# + #a# \\times #c#$",
+      "ans": "a*p",
+      "bad": {
+        "2*a*p": [
+          "",
+          "Itu $#2*a#\\times#p#$. Ada $#b#$ kelompok dan $#c#$ kelompok, dan isi tiap kelompok tetap $#a#$."
+        ],
+        "(a*b+a)*c": [
+          "a_order",
+          "Hitung kedua perkalian sebagai suku terpisah. Penjumlahannya dilakukan setelah itu."
+        ]
+      },
+      "where": "p-b>10 and p!=2*b",
+      "let": {
+        "c": "p-b"
+      },
+      "steps": [
+        {
+          "do": "Keluarkan faktor yang sama",
+          "line": "#a#\\times(#b#+#c#)",
+          "why": "$#b#$ kelompok ditambah $#c#$ kelompok, masing-masing berisi $#a#$.",
+          "ask": "Faktor apa yang ada di kedua suku?"
+        },
+        {
+          "do": "Jumlahkan isi kurung",
+          "line": "#b#+#c#=#p#",
+          "skill": "a_add",
+          "why": "Satuannya berjumlah $10$, jadi hasilnya bulat.",
+          "ask": "Berapa jumlah di dalam kurung?",
+          "a": "p",
+          "l": "#b#+#c# ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "#a#\\times#p#=#a*p#",
+          "skill": "a_mulfact",
+          "why": "Sekarang hanya ada satu perkalian, dan salah satu faktornya berakhiran $0$.",
+          "ask": "Berapa hasil kali akhirnya?",
+          "a": "a*p",
+          "l": "#a#\\times#p# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#+#c#": "p",
+          "#a#\\times#p#": "a*p"
+        }
+      },
+      "params": {
+        "a": [
+          6,
+          7,
+          8,
+          9,
+          12,
+          13
+        ],
+        "b": [
+          13,
+          16,
+          18,
+          24,
+          27,
+          36
+        ],
+        "p": [
+          30,
+          40,
+          50,
+          100
+        ]
+      },
+      "first": {
+        "a": 7,
+        "b": 18,
+        "p": 30
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #b# - #a# \\times #c#$",
+      "ans": "a*s",
+      "bad": {
+        "s": [
+          "",
+          "$#s#$ adalah selisih banyak kelompoknya. Tiap kelompok masih berisi $#a#$."
+        ],
+        "a*(b+c)": [
+          "",
+          "Tanda di antara kedua suku adalah minus. Berapa isi kurungnya?"
+        ]
+      },
+      "let": {
+        "b": "c+s"
+      },
+      "steps": [
+        {
+          "do": "Keluarkan faktor yang sama",
+          "line": "#a#\\times(#b#-#c#)",
+          "why": "$#b#$ kelompok diambil $#c#$ kelompok, masing-masing berisi $#a#$.",
+          "ask": "Faktor apa yang ada di kedua suku?"
+        },
+        {
+          "do": "Kurangkan isi kurung",
+          "line": "#b#-#c#=#s#",
+          "skill": "a_sub",
+          "why": "Satuan keduanya sama, jadi selisihnya bulat.",
+          "ask": "Berapa selisih di dalam kurung?",
+          "a": "s",
+          "l": "#b#-#c# ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "#a#\\times#s#=#a*s#",
+          "skill": "a_place",
+          "why": "Sekarang hanya ada satu perkalian, dan salah satu faktornya berakhiran $0$.",
+          "ask": "Berapa hasil kali akhirnya?",
+          "a": "a*s",
+          "l": "#a#\\times#s# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#-#c#": "s",
+          "#a#\\times#s#": "a*s"
+        }
+      },
+      "params": {
+        "a": [
+          7,
+          8,
+          12,
+          13,
+          14,
+          17,
+          23
+        ],
+        "c": [
+          16,
+          23,
+          37,
+          48,
+          59
+        ],
+        "s": [
+          10,
+          20,
+          100
+        ]
+      },
+      "first": {
+        "a": 13,
+        "c": 37,
+        "s": 10
+      }
+    }
+  ]
+}

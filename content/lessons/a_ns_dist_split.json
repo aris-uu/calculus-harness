@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_dist_split",
+  "idea": "Pecah satu faktor menjadi puluhan ditambah atau dikurangi bilangan kecil. Kalikan kedua bagiannya, lalu gabungkan. Pilih puluhan yang paling dekat.",
+  "rule": "7\\times23=7\\times20+7\\times3 \\qquad 6\\times48=6\\times50-6\\times2",
+  "trap": "Pada $6\\times48$, yang dikurangi $6\\times2=12$. Mengurangi $2$ saja belum cukup.",
+  "ex": 1
+}

@@ -1,0 +1,140 @@
+{
+  "owner": "a_ns_div_5_25",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#5*k# \\div 5$",
+      "ans": "k",
+      "bad": {
+        "10*k": [
+          "",
+          "$#10*k#$ adalah $2\\times#5*k#$. Pembaginya sudah menjadi $10$, jadi masih perlu dibagi $10$."
+        ],
+        "k/2": [
+          "",
+          "Itu $#5*k#\\div10$. Pembaginya dikali dua, jadi $#5*k#$ juga dikali dua."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dua",
+          "line": "#5*k#\\times2=#10*k#",
+          "why": "Kedua bilangan dikali $2$, jadi hasil baginya tetap.",
+          "ask": "Pembagi $5$ akan dijadikan $10$. Bilangan yang dibagi menjadi berapa?",
+          "a": "10*k",
+          "l": "#5*k#\\times2 ="
+        },
+        {
+          "do": "Bagi sepuluh",
+          "line": "#10*k#\\div10=#k#",
+          "skill": "a_place",
+          "why": "$5\\times2=10$, dan membagi $10$ cukup menghapus satu nol.",
+          "ask": "Berapa hasilnya setelah dibagi $10$?",
+          "a": "k",
+          "l": "#10*k#\\div10 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#5*k#\\times2": "10*k",
+          "#10*k#\\div10": "k"
+        }
+      },
+      "params": {
+        "k": [
+          17,
+          19,
+          23,
+          27,
+          29,
+          33,
+          37,
+          43,
+          46,
+          47,
+          53,
+          57,
+          62,
+          64,
+          68,
+          73,
+          78,
+          84,
+          86,
+          92
+        ]
+      },
+      "first": {
+        "k": 27
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#25*k# \\div 25$",
+      "ans": "k",
+      "bad": {
+        "10*k": [
+          "",
+          "Itu $#100*k#\\div10$. Dari $25\\times4$, pembagi barunya berapa?"
+        ],
+        "k/4": [
+          "",
+          "Itu $#25*k#\\div100$. Pembaginya dikali $4$, jadi $#25*k#$ juga dikali $4$."
+        ],
+        "k/2": [
+          "",
+          "$#50*k#\\div100$ baru mengalikan $#25*k#$ dengan $2$. Supaya $25$ menjadi $100$, dikali berapa?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan empat",
+          "line": "#25*k#\\times4=#100*k#",
+          "why": "Kalikan dua sebanyak dua kali: $#25*k#$, $#50*k#$, $#100*k#$.",
+          "ask": "Pembagi $25$ akan dijadikan $100$. Bilangan yang dibagi menjadi berapa?",
+          "a": "100*k",
+          "l": "#25*k#\\times4 ="
+        },
+        {
+          "do": "Bagi seratus",
+          "line": "#100*k#\\div100=#k#",
+          "skill": "a_place",
+          "why": "$25\\times4=100$, dan membagi $100$ cukup menghapus dua nol.",
+          "ask": "Berapa hasilnya setelah dibagi $100$?",
+          "a": "k",
+          "l": "#100*k#\\div100 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#25*k#\\times4": "100*k",
+          "#100*k#\\div100": "k"
+        }
+      },
+      "params": {
+        "k": [
+          7,
+          9,
+          11,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          26,
+          27,
+          31,
+          33,
+          34
+        ]
+      },
+      "first": {
+        "k": 13
+      }
+    }
+  ]
+}

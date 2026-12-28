@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_pair10",
+  "idea": "Urutan penjumlahan boleh diubah. Cari dulu dua bilangan yang satuannya berjumlah $10$, jumlahkan keduanya, lalu tambahkan sisanya.",
+  "rule": "27+38+13=(27+13)+38=40+38 \\qquad 46+29+54=(46+54)+29=100+29",
+  "trap": "$27+13$ hasilnya $40$. Satuan $7+3$ memberi satu puluhan lagi di atas $20+10$.",
+  "ex": 1
+}

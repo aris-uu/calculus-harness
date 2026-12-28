@@ -1,0 +1,144 @@
+{
+  "owner": "a_ns_dist_split",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #t+u#$",
+      "ans": "a*(t+u)",
+      "bad": {
+        "a*t+u": [
+          "a_props",
+          "$#a#\\times#t#$ sudah masuk. $#u#$ juga harus dikali $#a#$."
+        ],
+        "a*t": [
+          "",
+          "Itu $#a#\\times#t#$. Bagian $#u#$ belum dihitung."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan puluhannya",
+          "line": "#a#\\times#t#=#a*t#",
+          "skill": "a_mulfact",
+          "why": "$#t+u#=#t#+#u#$.",
+          "ask": "$#t+u#$ dipecah menjadi puluhan dan satuan. Berapa hasil kali puluhannya?",
+          "a": "a*t",
+          "l": "#a#\\times#t# ="
+        },
+        {
+          "do": "Kalikan satuannya",
+          "line": "#a#\\times#u#=#a*u#",
+          "skill": "a_mulfact",
+          "why": "Setiap kelompok berisi $#t#$ dan $#u#$, jadi satuannya juga dihitung $#a#$ kali.",
+          "ask": "Berapa hasil kali satuannya?",
+          "a": "a*u",
+          "l": "#a#\\times#u# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#a*t#+#a*u#=#a*(t+u)#",
+          "skill": "a_add",
+          "why": "Kedua bagian bersama-sama mencakup seluruh $#t+u#$.",
+          "ask": "Berapa jumlah kedua bagian?",
+          "a": "a*(t+u)",
+          "l": "#a*t#+#a*u# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#\\times#t#": "a*t",
+          "#a#\\times#u#": "a*u",
+          "#a*t#+#a*u#": "a*(t+u)"
+        }
+      },
+      "params": {
+        "a": "4..9",
+        "t": [
+          20,
+          30,
+          40,
+          60,
+          70
+        ],
+        "u": "2..4"
+      },
+      "first": {
+        "a": 7,
+        "t": 20,
+        "u": 3
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #t-d#$",
+      "ans": "a*(t-d)",
+      "bad": {
+        "a*t-d": [
+          "a_props",
+          "Setiap kelompok kelebihan $#d#$, dan ada $#a#$ kelompok. Berapa kelebihan seluruhnya?"
+        ],
+        "a*t+a*d": [
+          "",
+          "Itu $#a#\\times#t+d#$. $#t-d#$ lebih kecil dari $#t#$, jadi kelebihannya dikurangi."
+        ],
+        "a*t": [
+          "",
+          "Itu $#a#\\times#t#$. Kelebihannya belum dikurangi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan puluhan terdekat",
+          "line": "#a#\\times#t#=#a*t#",
+          "skill": "a_mulfact",
+          "why": "$#t-d#=#t#-#d#$.",
+          "ask": "Puluhan mana yang paling dekat dengan $#t-d#$, dan berapa hasil kalinya?",
+          "a": "a*t",
+          "l": "#a#\\times#t# ="
+        },
+        {
+          "do": "Hitung kelebihannya",
+          "line": "#a#\\times#d#=#a*d#",
+          "skill": "a_mulfact",
+          "why": "Setiap kelompok kelebihan $#d#$, dan ada $#a#$ kelompok.",
+          "ask": "Berapa kelebihan dari semua kelompok?",
+          "a": "a*d",
+          "l": "#a#\\times#d# ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#a*t#-#a*d#=#a*(t-d)#",
+          "skill": "a_sub",
+          "why": "$#t-d#$ lebih kecil dari $#t#$, jadi bagian kedua dikurangkan.",
+          "ask": "Berapa hasilnya tanpa kelebihan itu?",
+          "a": "a*(t-d)",
+          "l": "#a*t#-#a*d# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#\\times#t#": "a*t",
+          "#a#\\times#d#": "a*d",
+          "#a*t#-#a*d#": "a*(t-d)"
+        }
+      },
+      "params": {
+        "a": "4..9",
+        "t": [
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "d": "1..2"
+      },
+      "first": {
+        "a": 6,
+        "t": 50,
+        "d": 2
+      }
+    }
+  ]
+}

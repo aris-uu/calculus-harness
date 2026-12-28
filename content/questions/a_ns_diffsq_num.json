@@ -1,0 +1,148 @@
+{
+  "owner": "a_ns_diffsq_num",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#c-d# \\times #c+d#$",
+      "ans": "c*c-d*d",
+      "bad": {
+        "c*c": [
+          "",
+          "Itu $#c#^2$. Masih ada kuadrat jaraknya yang harus dikurangkan."
+        ],
+        "c*c+d*d": [
+          "",
+          "Kedua kuadratnya cocok. Coba dengan bilangan kecil: $9\\times11$ lebih besar atau lebih kecil dari $10^2$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari bilangan tengah",
+          "line": "(#c#-#d#)\\times(#c#+#d#)",
+          "why": "Kedua faktor berjarak $#d#$ dari $#c#$.",
+          "ask": "Bilangan berakhiran $0$ mana yang tepat di tengah kedua faktor?"
+        },
+        {
+          "do": "Kuadratkan yang tengah",
+          "line": "#c#^2=#c*c#",
+          "skill": "a_sqrt",
+          "why": "$#c#\\times#c#$ mudah karena $#c#$ berakhiran $0$.",
+          "ask": "Berapa kuadrat bilangan tengahnya?",
+          "a": "c*c",
+          "l": "#c#^2 ="
+        },
+        {
+          "do": "Kuadratkan jaraknya",
+          "line": "#d#^2=#d*d#",
+          "why": "Bagian $-#d#\\times#c#$ dan $+#d#\\times#c#$ saling menghapus. Yang tersisa hanya $-#d#^2$.",
+          "ask": "Berapa kuadrat jarak dari tengah?",
+          "a": "d*d",
+          "l": "#d#^2 ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#c*c#-#d*d#=#c*c-d*d#",
+          "skill": "a_sub",
+          "why": "$(#c#-#d#)(#c#+#d#)=#c#^2-#d#^2$.",
+          "ask": "Berapa selisih kedua kuadrat?",
+          "a": "c*c-d*d",
+          "l": "#c*c#-#d*d# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#c#^2": "c*c",
+          "#d#^2": "d*d",
+          "#c*c#-#d*d#": "c*c-d*d"
+        }
+      },
+      "params": {
+        "c": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90
+        ],
+        "d": "1..3"
+      },
+      "first": {
+        "c": 20,
+        "d": 1
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#c+d# \\times #c-d#$",
+      "ans": "c*c-d*d",
+      "bad": {
+        "c*c": [
+          "",
+          "Itu $#c#^2$. Masih ada kuadrat jaraknya yang harus dikurangkan."
+        ],
+        "c*c-d": [
+          "",
+          "Yang dikurangkan kuadrat jaraknya. Berapa $#d#^2$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari bilangan tengah",
+          "line": "(#c#-#d#)\\times(#c#+#d#)",
+          "why": "Kedua faktor berjarak $#d#$ dari $#c#$.",
+          "ask": "Bilangan berakhiran $0$ mana yang tepat di tengah kedua faktor?"
+        },
+        {
+          "do": "Kuadratkan yang tengah",
+          "line": "#c#^2=#c*c#",
+          "skill": "a_sqrt",
+          "why": "$#c#\\times#c#$ mudah karena $#c#$ berakhiran $0$.",
+          "ask": "Berapa kuadrat bilangan tengahnya?",
+          "a": "c*c",
+          "l": "#c#^2 ="
+        },
+        {
+          "do": "Kuadratkan jaraknya",
+          "line": "#d#^2=#d*d#",
+          "why": "Bagian $-#d#\\times#c#$ dan $+#d#\\times#c#$ saling menghapus. Yang tersisa hanya $-#d#^2$.",
+          "ask": "Berapa kuadrat jarak dari tengah?",
+          "a": "d*d",
+          "l": "#d#^2 ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#c*c#-#d*d#=#c*c-d*d#",
+          "skill": "a_sub",
+          "why": "$(#c#-#d#)(#c#+#d#)=#c#^2-#d#^2$.",
+          "ask": "Berapa selisih kedua kuadrat?",
+          "a": "c*c-d*d",
+          "l": "#c*c#-#d*d# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#c#^2": "c*c",
+          "#d#^2": "d*d",
+          "#c*c#-#d*d#": "c*c-d*d"
+        }
+      },
+      "params": {
+        "c": [
+          40,
+          50,
+          60,
+          100,
+          200
+        ],
+        "d": "2..5"
+      },
+      "first": {
+        "c": 100,
+        "d": 2
+      }
+    }
+  ]
+}

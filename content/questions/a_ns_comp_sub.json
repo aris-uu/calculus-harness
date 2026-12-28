@@ -1,0 +1,169 @@
+{
+  "owner": "a_ns_comp_sub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b#$",
+      "ans": "k+d",
+      "bad": {
+        "k": [
+          "",
+          "Itu $#a#-#t#$. Pengurangnya $#d#$ lebih besar dari $#b#$, jadi hasilnya terlalu kecil."
+        ],
+        "k-d": [
+          "",
+          "Pengurangnya naik $#d#$ menjadi $#t#$. Supaya selisihnya tetap, $#a#$ juga naik $#d#$."
+        ]
+      },
+      "where": "t!=20 or k>20",
+      "let": {
+        "a": "t+k",
+        "b": "t-d"
+      },
+      "steps": [
+        {
+          "do": "Bulatkan pengurangnya",
+          "line": "#b#+#d#=#t#",
+          "why": "Mengurangi bilangan berakhiran $0$ tidak perlu menukar puluhan.",
+          "ask": "Bilangan berakhiran $0$ mana yang sedikit di atas $#b#$?",
+          "a": "t",
+          "l": "#b#+#d# ="
+        },
+        {
+          "do": "Geser yang satu lagi",
+          "line": "#a#+#d#=#a+d#",
+          "why": "Kedua bilangan bergeser sama jauh, jadi jarak di antara keduanya tetap.",
+          "ask": "Bilangan pertama harus menjadi berapa supaya selisihnya tetap?",
+          "a": "a+d",
+          "l": "#a#+#d# ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#a+d#-#t#=#k+d#",
+          "skill": "a_sub",
+          "why": "Selisih ini sama dengan $#a#-#b#$.",
+          "ask": "Berapa selisihnya sekarang?",
+          "a": "k+d",
+          "l": "#a+d#-#t# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#+#d#": "t",
+          "#a#+#d#": "a+d",
+          "#a+d#-#t#": "k+d"
+        }
+      },
+      "params": {
+        "t": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          100,
+          200
+        ],
+        "d": "1..2",
+        "k": [
+          13,
+          15,
+          22,
+          24,
+          33,
+          35,
+          42,
+          46,
+          53,
+          54
+        ]
+      },
+      "first": {
+        "t": 30,
+        "d": 1,
+        "k": 53
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b#$",
+      "ans": "k-d",
+      "bad": {
+        "k": [
+          "",
+          "Itu $#a#-#t#$. Pengurangnya $#b#$, jadi masih ada $#d#$ yang belum dikurangkan."
+        ],
+        "k+d": [
+          "",
+          "Dari $#b#$ ke $#t#$ bilangannya turun $#d#$. Bilangan pertama juga harus turun."
+        ]
+      },
+      "where": "k%10<d",
+      "let": {
+        "a": "t+k",
+        "b": "t+d"
+      },
+      "steps": [
+        {
+          "do": "Bulatkan pengurangnya",
+          "line": "#b#-#d#=#t#",
+          "why": "$#b#$ hanya lebih $#d#$ dari $#t#$.",
+          "ask": "Bilangan berakhiran $0$ mana yang sedikit di bawah $#b#$?",
+          "a": "t",
+          "l": "#b#-#d# ="
+        },
+        {
+          "do": "Geser yang satu lagi",
+          "line": "#a#-#d#=#a-d#",
+          "why": "Kalau keduanya dikurangi $#d#$, jaraknya tidak berubah.",
+          "ask": "Bilangan pertama harus menjadi berapa supaya selisihnya tetap?",
+          "a": "a-d",
+          "l": "#a#-#d# ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#a-d#-#t#=#k-d#",
+          "skill": "a_sub",
+          "why": "Selisih ini sama dengan $#a#-#b#$.",
+          "ask": "Berapa selisihnya sekarang?",
+          "a": "k-d",
+          "l": "#a-d#-#t# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#-#d#": "t",
+          "#a#-#d#": "a-d",
+          "#a-d#-#t#": "k-d"
+        }
+      },
+      "params": {
+        "t": [
+          30,
+          40,
+          50,
+          60,
+          100,
+          200,
+          300
+        ],
+        "d": "2..4",
+        "k": [
+          21,
+          31,
+          32,
+          41,
+          42,
+          43,
+          51,
+          52
+        ]
+      },
+      "first": {
+        "t": 100,
+        "d": 3,
+        "k": 42
+      }
+    }
+  ]
+}

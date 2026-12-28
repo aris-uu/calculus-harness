@@ -1,0 +1,139 @@
+{
+  "owner": "a_ns_double_half",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #b#$",
+      "ans": "a*b",
+      "bad": {
+        "2*a*b": [
+          "",
+          "Itu $#2*a#\\times#b#$. $#a#$ sudah dikali dua, jadi $#b#$ harus dibagi dua."
+        ],
+        "a*b/2": [
+          "",
+          "Itu $#a#\\times#b/2#$. $#b#$ sudah dibagi dua. Faktor satunya harus diapakan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gandakan yang berakhiran 5",
+          "line": "2\\times#a#=#2*a#",
+          "why": "Dua kali bilangan berakhiran $5$ selalu berakhiran $0$.",
+          "ask": "Faktor mana yang menjadi bulat kalau dikali dua, dan berapa hasilnya?",
+          "a": "2*a",
+          "l": "2\\times#a# ="
+        },
+        {
+          "do": "Bagi dua yang genap",
+          "line": "#b#\\div2=#b/2#",
+          "skill": "a_divfact",
+          "why": "Satu faktor dikali dua, jadi faktor lainnya dibagi dua supaya hasil kalinya tetap.",
+          "ask": "Berapa separuh dari $#b#$?",
+          "a": "b/2",
+          "l": "#b#\\div2 ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "#2*a#\\times#b/2#=#a*b#",
+          "skill": "a_mulfact",
+          "why": "Hitung $#2*a/10#\\times#b/2#$, lalu tambahkan satu nol di belakangnya.",
+          "ask": "Berapa hasil kali kedua faktor baru?",
+          "a": "a*b",
+          "l": "#2*a#\\times#b/2# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "2\\times#a#": "2*a",
+          "#b#\\div2": "b/2",
+          "#2*a#\\times#b/2#": "a*b"
+        }
+      },
+      "params": {
+        "a": [
+          15,
+          25,
+          35,
+          45
+        ],
+        "b": [
+          12,
+          14,
+          16,
+          18
+        ]
+      },
+      "first": {
+        "a": 15,
+        "b": 14
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $5 \\times #n#$",
+      "ans": "5*n",
+      "bad": {
+        "10*n": [
+          "",
+          "Itu $10\\times#n#$. $5$ sudah dikali dua, jadi $#n#$ harus dibagi dua."
+        ],
+        "n/2": [
+          "",
+          "$#n/2#$ adalah separuh $#n#$. Masih harus dikali $10$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi dua yang genap",
+          "line": "#n#\\div2=#n/2#",
+          "why": "$5$ akan digandakan menjadi $10$, jadi $#n#$ dibagi dua.",
+          "ask": "Berapa separuh dari $#n#$?",
+          "a": "n/2",
+          "l": "#n#\\div2 ="
+        },
+        {
+          "do": "Kalikan sepuluh",
+          "line": "10\\times#n/2#=#5*n#",
+          "skill": "a_place",
+          "why": "$5\\times#n#$ dan $10\\times#n/2#$ sama nilainya.",
+          "ask": "Berapa hasilnya setelah $5$ menjadi $10$?",
+          "a": "5*n",
+          "l": "10\\times#n/2# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#n#\\div2": "n/2",
+          "10\\times#n/2#": "5*n"
+        }
+      },
+      "params": {
+        "n": [
+          24,
+          26,
+          28,
+          34,
+          36,
+          38,
+          42,
+          46,
+          48,
+          52,
+          56,
+          58,
+          64,
+          68,
+          72,
+          76,
+          82,
+          84,
+          86
+        ]
+      },
+      "first": {
+        "n": 48
+      }
+    }
+  ]
+}

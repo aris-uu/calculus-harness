@@ -1,0 +1,217 @@
+{
+  "owner": "a_ns_mul_pair",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #n# \\times #c#$",
+      "ans": "P*n",
+      "bad": {
+        "P*n/10": [
+          "",
+          "Coba hitung nol pada $#a#\\times#c#=#P#$. Semuanya ikut ke hasil akhir."
+        ],
+        "P+n": [
+          "",
+          "$#P#$ dan $#n#$ sudah kamu temukan. Tanda di antara keduanya $\\times$."
+        ],
+        "a*n": [
+          "",
+          "Itu $#a#\\times#n#$. Faktor $#c#$ belum dipakai."
+        ]
+      },
+      "let": {
+        "a": "r[0]",
+        "c": "r[1]",
+        "P": "a*c"
+      },
+      "steps": [
+        {
+          "do": "Pasangkan jadi bulat",
+          "line": "#a#\\times#c#=#P#",
+          "why": "Urutan perkalian boleh diubah, jadi kedua faktor ini boleh dihitung lebih dulu.",
+          "ask": "Dua faktor mana yang hasil kalinya $10$, $100$, atau $1000$?",
+          "a": "P",
+          "l": "#a#\\times#c# ="
+        },
+        {
+          "do": "Kalikan sisanya",
+          "line": "#P#\\times#n#=#P*n#",
+          "skill": "a_place",
+          "why": "Mengalikan dengan $#P#$ cukup menambah nol di belakang $#n#$.",
+          "ask": "Berapa hasilnya setelah dikalikan $#n#$?",
+          "a": "P*n",
+          "l": "#P#\\times#n# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#\\times#c#": "P",
+          "#P#\\times#n#": "P*n"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            4,
+            25
+          ],
+          [
+            25,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            50,
+            2
+          ],
+          [
+            8,
+            125
+          ],
+          [
+            125,
+            8
+          ]
+        ],
+        "n": [
+          13,
+          17,
+          19,
+          23,
+          27,
+          29,
+          31,
+          37,
+          43
+        ]
+      },
+      "first": {
+        "r": [
+          4,
+          25
+        ],
+        "n": 17
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #n# \\times #c# \\times #m#$",
+      "ans": "P*n*m",
+      "bad": {
+        "P*(n+m)": [
+          "",
+          "$#n#$ dan $#m#$ juga dihubungkan tanda $\\times$. Berapa $#n#\\times#m#$?"
+        ],
+        "P*n*m/10": [
+          "",
+          "Cek banyak nol pada $#a#\\times#c#=#P#$."
+        ],
+        "P*n": [
+          "",
+          "Hampir selesai. Faktor $#m#$ belum dikalikan."
+        ]
+      },
+      "where": "n!=m",
+      "let": {
+        "a": "r[0]",
+        "c": "r[1]",
+        "P": "a*c"
+      },
+      "steps": [
+        {
+          "do": "Pasangkan jadi bulat",
+          "line": "#a#\\times#c#=#P#",
+          "why": "Keempat faktor boleh dikalikan dalam urutan apa pun.",
+          "ask": "Dua faktor mana yang hasil kalinya $10$ atau $100$?",
+          "a": "P",
+          "l": "#a#\\times#c# ="
+        },
+        {
+          "do": "Kalikan dua sisanya",
+          "line": "#n#\\times#m#=#n*m#",
+          "skill": "a_mulfact",
+          "why": "Kedua faktor ini kecil, jadi hasilnya ada di perkalian dasar.",
+          "ask": "Berapa hasil kali dua faktor yang tersisa?",
+          "a": "n*m",
+          "l": "#n#\\times#m# ="
+        },
+        {
+          "do": "Gabungkan",
+          "line": "#P#\\times#n*m#=#P*n*m#",
+          "skill": "a_place",
+          "why": "Setiap faktor sudah masuk tepat satu pasangan.",
+          "ask": "Berapa hasil kali kedua pasangan?",
+          "a": "P*n*m",
+          "l": "#P#\\times#n*m# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#\\times#c#": "P",
+          "#n#\\times#m#": "n*m",
+          "#P#\\times#n*m#": "P*n*m"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            5,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            25,
+            4
+          ],
+          [
+            4,
+            25
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            50,
+            2
+          ]
+        ],
+        "n": [
+          3,
+          6,
+          7,
+          8,
+          9
+        ],
+        "m": [
+          3,
+          7,
+          8,
+          9
+        ]
+      },
+      "first": {
+        "r": [
+          5,
+          2
+        ],
+        "n": 7,
+        "m": 9
+      }
+    }
+  ]
+}

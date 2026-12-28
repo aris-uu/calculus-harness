@@ -1,0 +1,149 @@
+{
+  "owner": "a_ns_mul_5_25",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\times 5$",
+      "ans": "5*n",
+      "bad": {
+        "10*n": [
+          "",
+          "Itu $#n#\\times10$. $5$ adalah separuh dari $10$."
+        ],
+        "5*n-5": [
+          "",
+          "Cek pembagian duanya. $2\\times#5*n-5#=#10*n-10#$, kurang $10$ dari $#10*n#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan sepuluh",
+          "line": "#n#\\times10=#10*n#",
+          "skill": "a_place",
+          "why": "$5=10\\div2$, jadi kalikan $10$ dulu.",
+          "ask": "Berapa hasilnya kalau $5$ diganti $10$?",
+          "a": "10*n",
+          "l": "#n#\\times10 ="
+        },
+        {
+          "do": "Bagi dua",
+          "line": "#10*n#\\div2=#5*n#",
+          "why": "Mengalikan $10$ memberi dua kali hasil yang dicari.",
+          "ask": "Berapa separuhnya?",
+          "a": "5*n",
+          "l": "#10*n#\\div2 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#n#\\times10": "10*n",
+          "#10*n#\\div2": "5*n"
+        }
+      },
+      "params": {
+        "n": [
+          13,
+          17,
+          19,
+          23,
+          27,
+          29,
+          31,
+          37,
+          39,
+          43,
+          47,
+          53,
+          57,
+          59,
+          63,
+          67,
+          73,
+          79
+        ]
+      },
+      "first": {
+        "n": 37
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\times #m#$",
+      "ans": "q*P",
+      "bad": {
+        "q*P/10": [
+          "",
+          "Cek banyak nolnya. $#m#=#P#\\div#k#$, jadi kalikan dengan $#P#$."
+        ],
+        "n*P": [
+          "",
+          "Itu $#n#\\times#P#$. $#m#$ adalah $#P#$ dibagi $#k#$, jadi masih perlu dibagi."
+        ]
+      },
+      "let": {
+        "m": "r[0]",
+        "P": "r[1]",
+        "k": "r[2]",
+        "n": "q*k"
+      },
+      "steps": [
+        {
+          "do": "Bagi dulu",
+          "line": "#n#\\div#k#=#q#",
+          "skill": "a_divfact",
+          "why": "$#m#\\times#k#=#P#$. $#n#$ habis dibagi $#k#$, jadi membagi dulu lebih ringan.",
+          "ask": "$#m#=#P#\\div k$. Berapa $k$, dan berapa $#n#$ dibagi $k$?",
+          "a": "q",
+          "l": "#n#\\div#k# ="
+        },
+        {
+          "do": "Kalikan yang bulat",
+          "line": "#q#\\times#P#=#q*P#",
+          "skill": "a_place",
+          "why": "Membagi $#k#$ lalu mengalikan $#P#$ sama dengan mengalikan $#m#$.",
+          "ask": "Setelah dibagi, dikali bilangan berakhiran $0$ mana, dan berapa hasilnya?",
+          "a": "q*P",
+          "l": "#q#\\times#P# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#n#\\div#k#": "q",
+          "#q#\\times#P#": "q*P"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            25,
+            100,
+            4
+          ],
+          [
+            125,
+            1000,
+            8
+          ]
+        ],
+        "q": [
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ]
+      },
+      "first": {
+        "r": [
+          25,
+          100,
+          4
+        ],
+        "q": 9
+      }
+    }
+  ]
+}

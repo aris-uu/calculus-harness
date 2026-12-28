@@ -1,0 +1,146 @@
+{
+  "owner": "a_ns_mul_9_99",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#P-1# \\times #n#$",
+      "ans": "P*n-n",
+      "bad": {
+        "P*n": [
+          "",
+          "Itu $#P#\\times#n#$, yaitu $#P#$ kelompok. Yang diminta $#P-1#$ kelompok."
+        ],
+        "P*n-1": [
+          "",
+          "Yang dikurangi satu kelompok penuh. Berapa isi satu kelompoknya?"
+        ],
+        "P*n+n": [
+          "",
+          "Itu $#P+1#\\times#n#$. $#P-1#$ satu kurangnya dari $#P#$, jadi $#n#$ dikurangkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan yang bulat",
+          "line": "#P#\\times#n#=#P*n#",
+          "skill": "a_place",
+          "why": "$#P-1#=#P#-1$. Mengalikan $#P#$ lebih mudah.",
+          "ask": "Bilangan berakhiran $0$ mana yang satu lebihnya dari $#P-1#$, dan berapa hasil kalinya?",
+          "a": "P*n",
+          "l": "#P#\\times#n# ="
+        },
+        {
+          "do": "Kurangi satu kelompok",
+          "line": "#P*n#-#n#=#P*n-n#",
+          "skill": "a_sub",
+          "why": "$#P#$ kelompok lebih satu dari $#P-1#$ kelompok, dan tiap kelompok berisi $#n#$.",
+          "ask": "Berapa hasilnya setelah kelebihan satu kelompok dikurangi?",
+          "a": "P*n-n",
+          "l": "#P*n#-#n# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#P#\\times#n#": "P*n",
+          "#P*n#-#n#": "P*n-n"
+        }
+      },
+      "params": {
+        "P": [
+          10,
+          20
+        ],
+        "n": [
+          13,
+          14,
+          16,
+          23,
+          24,
+          27,
+          32,
+          34,
+          36,
+          43,
+          45,
+          47
+        ]
+      },
+      "first": {
+        "P": 10,
+        "n": 47
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#P-1# \\times #n#$",
+      "ans": "P*n-n",
+      "bad": {
+        "P*n": [
+          "",
+          "Itu $#P#\\times#n#$, yaitu $#P#$ kelompok. Yang diminta $#P-1#$ kelompok."
+        ],
+        "P*n-1": [
+          "",
+          "Yang dikurangi satu kelompok penuh. Berapa isi satu kelompoknya?"
+        ],
+        "P*n+n": [
+          "",
+          "Itu $#P+1#\\times#n#$. $#P-1#$ satu kurangnya dari $#P#$, jadi $#n#$ dikurangkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan yang bulat",
+          "line": "#P#\\times#n#=#P*n#",
+          "skill": "a_place",
+          "why": "$#P-1#=#P#-1$. Mengalikan $#P#$ lebih mudah.",
+          "ask": "Bilangan berakhiran $0$ mana yang satu lebihnya dari $#P-1#$, dan berapa hasil kalinya?",
+          "a": "P*n",
+          "l": "#P#\\times#n# ="
+        },
+        {
+          "do": "Kurangi satu kelompok",
+          "line": "#P*n#-#n#=#P*n-n#",
+          "skill": "a_sub",
+          "why": "$#P#$ kelompok lebih satu dari $#P-1#$ kelompok, dan tiap kelompok berisi $#n#$.",
+          "ask": "Berapa hasilnya setelah kelebihan satu kelompok dikurangi?",
+          "a": "P*n-n",
+          "l": "#P*n#-#n# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#P#\\times#n#": "P*n",
+          "#P*n#-#n#": "P*n-n"
+        }
+      },
+      "params": {
+        "P": [
+          100
+        ],
+        "n": [
+          12,
+          17,
+          23,
+          26,
+          34,
+          38,
+          45,
+          47,
+          53,
+          56,
+          62,
+          68,
+          74,
+          79,
+          85,
+          87
+        ]
+      },
+      "first": {
+        "P": 100,
+        "n": 34
+      }
+    }
+  ]
+}
