@@ -1,0 +1,7 @@
+{
+  "skill": "a_neg_sub_neg",
+  "idea": "Saat kamu mengurangi suatu bilangan, tambahkan lawannya. Lawan bilangan negatif adalah bilangan positif.",
+  "rule": "a-(-b)=a+b",
+  "trap": "Perubahan tanda berlaku pada bilangan yang dikurangkan.",
+  "ex": 1
+}

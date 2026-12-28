@@ -90,8 +90,8 @@ def refs(entries, known, path, minimum=0):
 
 
 def validate_curriculum(c):
-    fields(c, "$", "version strands gates basics nodes combos exams quizzes")
-    require(type(c["version"]) is int and c["version"] == 1, "version", "expected version 1")
+    fields(c, "$", "version strands gates nodes combos exams quizzes")
+    require(type(c["version"]) is int and c["version"] == 2, "version", "expected version 2")
     ids, owners = {}, set()
     for group in ("strands", "gates", *GROUPS, "quizzes"):
         ids[group] = set()
@@ -109,10 +109,27 @@ def validate_curriculum(c):
                     require(string(row.get(key)), f"{path}.{key}", "expected nonempty title")
             if group in ("strands", "gates"):
                 fields(row, path, "id title en")
-    levels = {}
+    levels, groups = {}, {}
     for i, n in enumerate(c["nodes"]):
         path = f"nodes[{i}]"
-        fields(n, path, "id strand title en req lv conf topic", "description")
+        fields(n, path, "id strand title en req lv conf topic kind", "description auto")
+        require(n["kind"] in ("concept", "skill"), path + ".kind", "expected concept or skill")
+        if n["kind"] == "concept":
+            require("auto" not in n, path + ".auto", "concepts cannot have automaticity settings")
+        else:
+            auto = n.get("auto")
+            fields(auto, path + ".auto", "secs", "qs group grid probe")
+            require(positive(auto["secs"]), path + ".auto.secs", "expected positive seconds")
+            if auto.get("qs") is not None:
+                strings(auto["qs"], path + ".auto.qs", 1)
+            if "group" in auto:
+                refs([auto["group"]], ids["nodes"], path + ".auto.group")
+                groups[n["id"]] = [auto["group"]]
+            if "grid" in auto:
+                grid = array(auto["grid"], path + ".auto.grid")
+                require(len(grid) == 2 and all(type(v) is int and v >= 1 for v in grid),
+                        path + ".auto.grid", "expected two positive integers")
+            require(type(auto.get("probe", True)) is bool, path + ".auto.probe", "expected boolean")
         require(isinstance(n.get("description", ""), str), path + ".description", "expected text")
         require(positive(n["lv"]), path + ".lv", "invalid level")
         levels[n["id"]] = n["lv"]
@@ -129,16 +146,10 @@ def validate_curriculum(c):
     for i, n in enumerate(c["nodes"]):
         for other in n["req"]:
             require(levels[other] <= n["lv"], f"nodes[{i}].req", f"{n['id']} requires harder skill {other}")
-    basics = set()
-    for i, basic in enumerate(array(c["basics"], "basics")):
-        path = f"basics[{i}]"
-        fields(basic, path, "skill qs secs")
-        k = basic["skill"]
-        refs([k], ids["nodes"], path + ".skill")
-        require(k not in basics and positive(basic["secs"]), path, "duplicate basic or invalid time")
-        basics.add(k)
-        if basic["qs"] is not None:
-            strings(basic["qs"], path + ".qs", 1)
+    try:
+        TopologicalSorter(groups).prepare()
+    except CycleError as exc:
+        raise Invalid("nodes", "auto.group cycle: " + " > ".join(exc.args[1])) from exc
     for group in ("combos", "exams"):
         for i, row in enumerate(c[group]):
             path = f"{group}[{i}]"
@@ -344,7 +355,7 @@ class Sources:
         self.errors = []
         self.questions = {}
         self.lessons = {}
-        self.basics = {}
+        self.auto = {}
         self.curriculum = {}
         self.ids = {}
         try:
@@ -389,15 +400,18 @@ class Sources:
                     self.issue(file, k, "", exc)
         if self.errors:
             return
-        for i, basic in enumerate(self.curriculum["basics"]):
-            k, qs = basic["skill"], basic["qs"]
-            if k not in self.questions:
+        for i, node in enumerate(self.curriculum["nodes"]):
+            k = node["id"]
+            if node["kind"] != "skill" or k not in self.questions:
                 continue
+            auto = node["auto"]
+            qs = auto.get("qs")
             quick = [f"{k}.{j}" for j, q in enumerate(self.questions[k], 1)
                      if q["kind"] in ("input", "mc") and (qs is None or f"{k}.{j}" in qs)]
             if not quick or (qs is not None and len(quick) != len(qs)):
-                self.issue("curriculum.json", k, f"basics[{i}].qs", "expected input or choice questions")
-            self.basics[k] = dict(q=quick, s=basic["secs"])
+                self.issue("curriculum.json", k, f"nodes[{i}].auto.qs", "expected input or choice questions")
+            self.auto[k] = dict(q=quick, s=auto["secs"],
+                                **{key: auto[key] for key in ("group", "grid", "probe") if key in auto})
 
     def issue(self, file, owner, path, exc):
         if isinstance(exc, Invalid):
@@ -407,11 +421,15 @@ class Sources:
 
     def report(self, compiled):
         c = self.curriculum if self.ids else {}
-        missing = [n["id"] for n in c.get("nodes", []) if n["id"] not in self.lessons]
+        nodes = c.get("nodes", [])
+        targets = [n["id"] for n in nodes if not n.get("auto", {}).get("group")]
+        missing = [k for k in targets if k not in self.lessons]
         variants = [v for owner in compiled.values() for q in owner["qs"] for v in q["v"]]
-        stats = {k: len(c.get(k, [])) for k in ("strands", "combos", "exams", "quizzes", "basics")}
-        stats.update(topics=len(c.get("gates", [])), skills=len(c.get("nodes", [])),
+        stats = {k: len(c.get(k, [])) for k in ("strands", "combos", "exams", "quizzes")}
+        skills = sum(n["kind"] == "skill" for n in nodes)
+        stats.update(topics=len(c.get("gates", [])), concepts=len(nodes) - skills,
+                     skills=skills, atomicSkills=len(nodes) - len(targets),
                      lessons=len(self.lessons), templates=sum(map(len, self.questions.values())), variants=len(variants))
-        coverage = dict(lessons=stats["lessons"], skills=stats["skills"], missingLessons=missing,
+        coverage = dict(lessons=stats["lessons"], skills=skills, lessonTargets=len(targets), missingLessons=missing,
                         variantsWithSteps=sum(bool(v.get("st")) for v in variants), totalVariants=len(variants))
         return dict(ok=not self.errors, errors=self.errors, warnings=[], stats=stats, coverage=coverage)

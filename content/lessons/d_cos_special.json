@@ -1,0 +1,7 @@
+{
+  "skill": "d_cos_special",
+  "idea": "Pada lingkaran satuan, baca koordinat $x$ untuk mencari kosinus. Kamu bisa mengubah radian ke derajat dulu.",
+  "rule": "\\cos 0=1,\\quad\\cos\\frac{\\pi}{3}=\\frac12,\\quad\\cos\\frac{\\pi}{2}=0",
+  "trap": "Periksa sumbunya. Nilai kosinus mengikuti koordinat $x$.",
+  "ex": 1
+}

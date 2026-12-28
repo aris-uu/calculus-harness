@@ -1,0 +1,87 @@
+{
+  "owner": "p_anti_exp_inv",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Hitung $\\int #a#e^x\\,dx$.",
+      "right": "$#a#e^x+C$",
+      "wrongs": [
+        [
+          "$#a#xe^x+C$",
+          "x_exp_d",
+          "Turunan $xe^x$ memuat suku tambahan."
+        ],
+        [
+          "$e^x+C$",
+          "p_anti",
+          "Pertahankan faktor konstanta."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cek turunan eksponen",
+          "line": "(e^x)'=e^x",
+          "skill": "x_exp_d"
+        },
+        {
+          "do": "Pertahankan koefisien dan tambah konstanta",
+          "line": "\\int #a#e^x\\,dx=#a#e^x+C",
+          "skill": "p_anti"
+        }
+      ],
+      "params": {
+        "a": [
+          -7,
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Hitung $\\int\\frac{#a#}{x}\\,dx$ untuk $x\\ne0$.",
+      "right": "$#a#\\ln|x|+C$",
+      "wrongs": [
+        [
+          "$#a#\\ln x+C$",
+          "x_ln_int",
+          "Logaritma ini hanya terdefinisi untuk $x>0$. Gunakan nilai mutlak agar berlaku juga saat $x<0$."
+        ],
+        [
+          "$\\frac{#-a#}{x^2}+C$",
+          "p_anti",
+          "Kamu menghitung turunan. Cari fungsi yang turunannya sama dengan integran."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Kenali turunan logaritma",
+          "line": "(\\ln|x|)'=\\frac1x\\quad(x\\ne0)",
+          "skill": "x_ln_int"
+        },
+        {
+          "do": "Kalikan dengan pembilang dan tambah konstanta",
+          "line": "\\int\\frac{#a#}{x}\\,dx=#a#\\ln|x|+C",
+          "skill": "p_anti"
+        }
+      ],
+      "params": {
+        "a": [
+          -7,
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "owner": "b_exp_neg_flip",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Ubah $\\left(#a/b#\\right)^{-#n#}$ ke pangkat positif.",
+      "right": "$\\left(#b/a#\\right)^#n#$",
+      "wrongs": [
+        [
+          "$\\left(#a/b#\\right)^#n#$",
+          "b_exp_neg",
+          "Balik juga pecahannya."
+        ],
+        [
+          "$-\\left(#b/a#\\right)^#n#$",
+          "b_exp_neg",
+          "Tanda minus pada pangkat hilang saat pecahan dibalik."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Ambil kebalikan pecahan",
+          "line": "\\left(#a/b#\\right)^{-1}=#b/a#",
+          "skill": "a_fr_recip"
+        },
+        {
+          "do": "Pakai pangkat positif",
+          "line": "\\left(#a/b#\\right)^{-#n#}=\\left(#b/a#\\right)^#n#",
+          "skill": "b_exp_neg"
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4
+        ],
+        "b": [
+          5,
+          7
+        ],
+        "n": [
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

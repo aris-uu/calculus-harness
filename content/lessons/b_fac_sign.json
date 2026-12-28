@@ -1,0 +1,7 @@
+{
+  "skill": "b_fac_sign",
+  "idea": "Pada $(x+p)(x+q)$, konstanta adalah $pq$ dan koefisien $x$ adalah $p+q$. Gunakan keduanya untuk memilih tanda.",
+  "rule": "(x-2)(x+5)=x^2+3x-10",
+  "trap": "Jika hasil kalinya negatif, tanda jumlah mengikuti bilangan yang nilai mutlaknya lebih besar.",
+  "ex": 1
+}

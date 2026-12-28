@@ -1,0 +1,87 @@
+{
+  "owner": "p_anti_trig_basic",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Hitung $\\int #a#\\sin x\\,dx$.",
+      "right": "$#-a#\\cos x+C$",
+      "wrongs": [
+        [
+          "$#a#\\cos x+C$",
+          "t_sincos",
+          "Cek tanda setelah kamu menurunkan jawabannya."
+        ],
+        [
+          "$#a#\\sin x+C$",
+          "p_anti_trig",
+          "Turunan sinus melibatkan kosinus dan sebaliknya."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari fungsi asal",
+          "line": "(-\\cos x)'=\\sin x",
+          "skill": "t_sincos"
+        },
+        {
+          "do": "Kalikan dengan koefisien dan tambah konstanta",
+          "line": "\\int #a#\\sin x\\,dx=#-a#\\cos x+C",
+          "skill": "p_anti"
+        }
+      ],
+      "params": {
+        "a": [
+          -6,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Hitung $\\int #a#\\cos x\\,dx$.",
+      "right": "$#a#\\sin x+C$",
+      "wrongs": [
+        [
+          "$#-a#\\sin x+C$",
+          "t_sincos",
+          "Cek tanda setelah kamu menurunkan jawabannya."
+        ],
+        [
+          "$#a#\\cos x+C$",
+          "p_anti_trig",
+          "Turunan sinus melibatkan kosinus dan sebaliknya."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari fungsi asal",
+          "line": "(\\sin x)'=\\cos x",
+          "skill": "t_sincos"
+        },
+        {
+          "do": "Kalikan dengan koefisien dan tambah konstanta",
+          "line": "\\int #a#\\cos x\\,dx=#a#\\sin x+C",
+          "skill": "p_anti"
+        }
+      ],
+      "params": {
+        "a": [
+          -6,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}

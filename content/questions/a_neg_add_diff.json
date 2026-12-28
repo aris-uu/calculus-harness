@@ -1,0 +1,38 @@
+{
+  "owner": "a_neg_add_diff",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$-#a# + #b#$",
+      "ans": "b-a",
+      "bad": {
+        "a-b": [
+          "a_neg_add",
+          "Gunakan tanda bilangan yang nilai mutlaknya lebih besar."
+        ],
+        "a+b": [
+          "a_neg_add",
+          "Kedua bilangan bertanda berbeda. Cari selisih jaraknya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari selisih jarak",
+          "line": "#max(a,b)#-#min(a,b)#=#abs(a-b)#",
+          "skill": "a_sub"
+        },
+        {
+          "do": "Pilih tanda dari jarak yang lebih besar",
+          "line": "-#a#+#b#=#b-a#",
+          "skill": "a_neg_add",
+          "why": "Jarak yang lebih besar berasal dari $#-a if a>b else b#$."
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..9"
+      },
+      "where": "a!=b"
+    }
+  ]
+}

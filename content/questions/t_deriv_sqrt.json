@@ -1,0 +1,48 @@
+{
+  "owner": "t_deriv_sqrt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $#a#\\sqrt{x}$ terhadap $x$.",
+      "ans": "a/(2*sqrt(x))",
+      "bad": {
+        "a/sqrt(x)": [
+          "t_pow",
+          "Kalikan koefisien dengan setengah."
+        ],
+        "a*sqrt(x)/2": [
+          "b_exp_neg",
+          "Pangkat baru negatif. Letakkan akar di penyebut."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah akar menjadi pangkat",
+          "line": "#a#\\sqrt{x}=#a#x^{1/2}",
+          "skill": "b_exp_fr"
+        },
+        {
+          "do": "Gunakan aturan pangkat",
+          "line": "#a#\\cdot\\frac12 x^{1/2-1}=#a/(2*sqrt(x))#",
+          "skill": "t_powfr"
+        }
+      ],
+      "params": {
+        "a": [
+          -8,
+          -6,
+          -4,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ]
+      }
+    }
+  ]
+}

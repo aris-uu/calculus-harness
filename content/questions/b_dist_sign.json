@@ -1,0 +1,50 @@
+{
+  "owner": "b_dist_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Buka kurung pada $-(#a#x#+b#)$.",
+      "right": "$#-a*x-b#$",
+      "wrongs": [
+        [
+          "$#-a*x+b#$",
+          "b_dist_neg",
+          "Kalikan suku kedua juga dengan $-1$."
+        ],
+        [
+          "$#a*x-b#$",
+          "b_dist_neg",
+          "Tanda minus juga berlaku untuk suku pertama."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Kalikan tiap suku dengan $-1$",
+          "line": "-(#a#x#+b#)=(-1)(#a#x)+(-1)(#b#)",
+          "skill": "b_dist_neg"
+        },
+        {
+          "do": "Balik kedua tanda",
+          "line": "-(#a#x#+b#)=#-a*x-b#",
+          "skill": "a_neg_mul"
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "b": [
+          -6,
+          -4,
+          -3,
+          3,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}

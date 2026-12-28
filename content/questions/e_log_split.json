@@ -1,0 +1,61 @@
+{
+  "owner": "e_log_split",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x>0$, uraikan $\\ln (x\\cdot #a#)$.",
+      "right": "$\\ln x+\\ln #a#$",
+      "wrongs": [
+        [
+          "$\\ln x-\\ln #a#$",
+          "e_log_prod",
+          "Gunakan tambah untuk hasil kali dan kurang untuk hasil bagi."
+        ],
+        [
+          "$(\\ln x)(\\ln #a#)$",
+          "e_log_prod",
+          "Dua logaritma itu dijumlahkan atau dikurangkan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih aturan logaritma",
+          "line": "\\ln (x\\cdot #a#)=\\ln x+\\ln #a#",
+          "skill": "e_log_prod",
+          "why": "Hasil kali menjadi jumlah."
+        }
+      ],
+      "params": {
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x>0$, uraikan $\\ln \\frac{x}{#a#}$.",
+      "right": "$\\ln x-\\ln #a#$",
+      "wrongs": [
+        [
+          "$\\ln x+\\ln #a#$",
+          "e_log_prod",
+          "Gunakan tambah untuk hasil kali dan kurang untuk hasil bagi."
+        ],
+        [
+          "$(\\ln x)(\\ln #a#)$",
+          "e_log_prod",
+          "Dua logaritma itu dijumlahkan atau dikurangkan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih aturan logaritma",
+          "line": "\\ln \\frac{x}{#a#}=\\ln x-\\ln #a#",
+          "skill": "e_log_prod",
+          "why": "Hasil bagi menjadi selisih."
+        }
+      ],
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

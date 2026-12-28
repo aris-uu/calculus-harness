@@ -1,0 +1,23 @@
+{
+  "owner": "a_sq_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^2$",
+      "ans": "4",
+      "bad": {
+        "1": "a_sqrt",
+        "9": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{4}$",
+      "ans": "2",
+      "bad": {
+        "1": "a_sqrt",
+        "3": "a_sqrt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "owner": "a_mul_7x9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$7 \\times 9$",
+      "ans": "63",
+      "bad": {
+        "54": "a_mulfact",
+        "72": "a_mulfact",
+        "16": "a_mulfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$9 \\times 7$",
+      "ans": "63",
+      "bad": {
+        "54": "a_mulfact",
+        "72": "a_mulfact",
+        "16": "a_mulfact"
+      }
+    }
+  ]
+}

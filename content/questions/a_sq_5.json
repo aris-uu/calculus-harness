@@ -1,0 +1,24 @@
+{
+  "owner": "a_sq_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$5^2$",
+      "ans": "25",
+      "bad": {
+        "10": "a_sqrt",
+        "16": "a_sqrt",
+        "36": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{25}$",
+      "ans": "5",
+      "bad": {
+        "4": "a_sqrt",
+        "6": "a_sqrt"
+      }
+    }
+  ]
+}

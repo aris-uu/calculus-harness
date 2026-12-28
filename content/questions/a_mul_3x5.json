@@ -1,0 +1,25 @@
+{
+  "owner": "a_mul_3x5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$3 \\times 5$",
+      "ans": "15",
+      "bad": {
+        "10": "a_mulfact",
+        "20": "a_mulfact",
+        "8": "a_mulfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$5 \\times 3$",
+      "ans": "15",
+      "bad": {
+        "10": "a_mulfact",
+        "20": "a_mulfact",
+        "8": "a_mulfact"
+      }
+    }
+  ]
+}

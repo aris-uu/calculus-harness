@@ -1,0 +1,7 @@
+{
+  "skill": "b_exp_zero_one",
+  "idea": "Pangkat satu mempertahankan bilangan pokok. Pangkat nol memberi satu untuk setiap bilangan pokok tak nol.",
+  "rule": "a^1=a,\\quad a^0=1\\quad(a\\ne0)",
+  "trap": "Baca pangkatnya sebelum menghitung.",
+  "ex": 1
+}

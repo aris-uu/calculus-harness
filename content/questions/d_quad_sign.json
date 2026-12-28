@@ -1,0 +1,63 @@
+{
+  "owner": "d_quad_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $\\theta$ di kuadran #s:quad#, apa tanda $#s:fn[0]#\\theta$?",
+      "right": "#s:'Positif' if quad in fn[1] else 'Negatif'#",
+      "wrongs": [
+        [
+          "#s:'Negatif' if quad in fn[1] else 'Positif'#",
+          "d_quad",
+          "Cek tanda $x$ dan $y$ pada kuadran #s:quad#."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa kedua koordinat",
+          "line": "x#s:'>' if quad in ('I','IV') else '<'#0,\\quad y#s:'>' if quad in ('I','II') else '<'#0",
+          "skill": "d_uc"
+        },
+        {
+          "do": "Tentukan tanda dari koordinat",
+          "line": "#s:fn[0]#\\theta=#s:fn[2]##s:'>' if quad in fn[1] else '<'#0",
+          "skill": "d_quad"
+        }
+      ],
+      "params": {
+        "quad": [
+          "I",
+          "II",
+          "III",
+          "IV"
+        ],
+        "fn": [
+          [
+            "\\sin",
+            [
+              "I",
+              "II"
+            ],
+            "y"
+          ],
+          [
+            "\\cos",
+            [
+              "I",
+              "IV"
+            ],
+            "x"
+          ],
+          [
+            "\\tan",
+            [
+              "I",
+              "III"
+            ],
+            "\\frac{y}{x}"
+          ]
+        ]
+      }
+    }
+  ]
+}

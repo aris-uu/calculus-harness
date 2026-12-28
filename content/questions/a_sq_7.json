@@ -1,0 +1,24 @@
+{
+  "owner": "a_sq_7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$7^2$",
+      "ans": "49",
+      "bad": {
+        "14": "a_sqrt",
+        "36": "a_sqrt",
+        "64": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{49}$",
+      "ans": "7",
+      "bad": {
+        "6": "a_sqrt",
+        "8": "a_sqrt"
+      }
+    }
+  ]
+}

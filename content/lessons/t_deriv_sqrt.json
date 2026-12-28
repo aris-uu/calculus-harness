@@ -1,0 +1,7 @@
+{
+  "skill": "t_deriv_sqrt",
+  "idea": "Untuk $x>0$, tulis akar sebagai pangkat setengah. Kalikan koefisien dengan setengah dan kurangi pangkat dengan satu.",
+  "rule": "\\frac{d}{dx}\\sqrt{x}=\\frac12x^{-1/2}=\\frac{1}{2\\sqrt{x}}",
+  "trap": "Pangkat baru $-1/2$ menempatkan akar di penyebut.",
+  "ex": 1
+}

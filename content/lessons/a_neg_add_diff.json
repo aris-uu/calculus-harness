@@ -1,0 +1,7 @@
+{
+  "skill": "a_neg_add_diff",
+  "idea": "Cari selisih kedua nilai mutlak. Gunakan tanda bilangan yang lebih jauh dari nol.",
+  "rule": "-8+5=-(8-5)=-3",
+  "trap": "Bandingkan jarak dari nol sebelum menentukan tanda.",
+  "ex": 1
+}

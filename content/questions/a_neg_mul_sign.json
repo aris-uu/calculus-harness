@@ -1,0 +1,42 @@
+{
+  "owner": "a_neg_mul_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Apa tanda hasil $(-#a#)\\times(#b#)$?",
+      "right": "#s:'Positif' if b<0 else 'Negatif'#",
+      "wrongs": [
+        [
+          "#s:'Negatif' if b<0 else 'Positif'#",
+          "a_neg_mul",
+          "Hitung banyaknya faktor negatif. Dua tanda minus saling meniadakan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan tanda kedua faktor",
+          "line": "(-)\\times(#s:'-' if b<0 else '+'#)=#s:'+' if b<0 else '-'#",
+          "skill": "a_neg_mul"
+        },
+        {
+          "do": "Cek hasil kali",
+          "line": "(-#a#)\\times(#b#)=#-a*b#",
+          "skill": "a_mulfact"
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          6,
+          8
+        ],
+        "b": [
+          -7,
+          -4,
+          4,
+          7
+        ]
+      }
+    }
+  ]
+}

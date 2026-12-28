@@ -1,0 +1,7 @@
+{
+  "skill": "a_neg_add_same",
+  "idea": "Dua bilangan negatif sama-sama menggeser kamu ke kiri pada garis bilangan. Jumlahkan jaraknya lalu beri tanda minus.",
+  "rule": "(-a)+(-b)=-(a+b)",
+  "trap": "Dua tanda minus pada penjumlahan tetap menghasilkan bilangan negatif.",
+  "ex": 1
+}
