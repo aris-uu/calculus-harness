@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "$p + q = #s#$ dan $p \\times q = #m#$. Berapa $p$ dan $q$?",
+      "prompt": "$p + q = #s#$ dan $p \\times q = #m#$",
       "ans": [
         "g*a",
         "g*b"
@@ -72,7 +72,7 @@
     },
     {
       "kind": "input",
-      "prompt": "$p + q = #s#$ dan $p \\times q = #m#$. Berapa $p$ dan $q$?",
+      "prompt": "$p + q = #s#$ dan $p \\times q = #m#$",
       "ans": [
         "g*b",
         "-g*a"

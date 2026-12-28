@@ -482,6 +482,8 @@ const content = (a: Ast): number => { const p = poly(a); if (!p) return 1; const
 const sharedVar = (a: Ast): boolean => { const p = poly(a); if (!p || a.t !== "add") return false; const ks = [...p].filter(([, v]) => v).map(([k]) => k); return !!ks.length && [...ks[0]].some((c) => ks.every((k) => k.includes(c))); };
 const squarefree = (n: number) => { if (n > 1e10) return false; for (let i = 2; i * i <= n; i++) if (n % (i * i) === 0) return false; return true; };
 
+const isPrime = (n: number) => { if (!Number.isInteger(n) || n < 2 || n > 1e10) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+
 /** null: fine. "wrong": right value, but the form is what was being tested. Otherwise the code of a nudge; not an attempt. */
 export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string | null {
   const lit = isLit(ans);
@@ -503,6 +505,10 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
     }
     case "single":
       return some(inp, (a) => a.t === "add" && a.s.some((s) => some(s, (b) => b.t === "div"))) || some(inp, (a) => a.t === "div" && (some(a.a, (b) => b.t === "div") || some(a.b, (b) => b.t === "div"))) ? "single" : size(inp) > 2 * size(ans) + 4 ? "finish" : null;
+    case "primes": { // a product of prime numbers, powers allowed
+      const all = (a: Ast): boolean => a.t === "mul" ? a.s.every(all) : a.t === "pow" ? a.b.t === "num" && Number.isInteger(a.b.v) && a.b.v > 0 && all(a.a) : a.t === "num" && isPrime(a.v);
+      return all(inp) ? null : "primes";
+    }
     case "surd":
       return inp.t === "add" || some(inp, (a) => a.t === "root" && a.a.t === "num" && !squarefree(a.a.v)) ? "finish" : null;
     case "ratden":

@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_prime",
+  "idea": "Untuk bilangan di bawah $121$, cukup coba bagi dengan $2$, $3$, $5$, dan $7$. Kalau tidak ada yang membagi, bilangan itu prima.",
+  "rule": "91=7\\times13\\qquad51=3\\times17\\qquad57=3\\times19",
+  "ex": 1,
+  "trap": "$51$, $57$, $87$, dan $91$ terlihat seperti prima, padahal bukan."
+}

@@ -17,11 +17,13 @@ function task(kind: Task["kind"], skills: string[], minutes: number, why: Why): 
 }
 function sum(tasks: Task[]) { return tasks.reduce((s, t) => s + t.minutes, 0); }
 const hidden = (g: Graph, k: string) => !!log.profile().hide?.includes(g.byId.get(k)?.topic ?? "");
+/** A speed strategy the first test never asks about: nothing says it is missing, so it does not come before the rest. */
+const extra = (n: Skill) => n.auto?.probe === false;
 /** Every skill, in the order to learn them. The graph alone decides: the more builds on a skill, the earlier it comes, so that what it needs is always before it. But a topic that was begun is finished first, as far as its foundations allow. */
 function route(g: Graph, l: Learner, begun?: string) {
   const all = g.nodes.filter(n => !isAtomic(n) && usable(g, n.id) && !hidden(g, n.id));
   const here = all.filter(n => n.topic === begun && !l.gaps(n.id).some(k => doubted(l, k)));
-  return unique([...here, ...all.slice().sort((a, b) => g.opens.get(b.id)! - g.opens.get(a.id)! || a.lv - b.lv)].map(n => n.id));
+  return unique([...here, ...all.slice().sort((a, b) => Number(extra(a)) - Number(extra(b)) || g.opens.get(b.id)! - g.opens.get(a.id)! || a.lv - b.lv)].map(n => n.id));
 }
 function scope(g: Graph, target: string[]) {
   const papers = g.quizzes.filter(p => target.includes(p.id));
@@ -262,7 +264,8 @@ async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, 
   const ex = (await lessonOf(x))?.ex; // its first version is the example of the lesson
   const v = force ?? pick(s, x.qs, undefined, ex ? [{ q: ex, v: 0 }, ...reserved] : reserved);
   if (!v) return null;
-  const labelled = mode === "detour" || (mode === "practice" && Math.max(s.run?.wins.length ?? 0, l.mastery(x.id).wins) < 2);
+  const m = l.mastery(x.id);
+  const labelled = mode === "detour" || (mode === "practice" && Math.max(s.run?.wins.length ?? 0, m.wins) < m.need - 1);
   return { t: "problem", ...v, skills: uses(x), mode, labelled, why, ...supply(g, l, uses(x)) };
 }
 /** A worked problem with steps left blank: a few late ones first (stage 1), then most. */
@@ -450,8 +453,9 @@ function ahead(g: Graph, l: Learner, s: Session): number {
       if (t.kind === "mix") { const left = t.skills.filter(k => !seen.has(k) && (l.state(k) !== "new" || ready(l, k))); return COST.problem * reviews(g, l, left, left.length).length; }
       if (t.kind === "fix") return COST.problem + (r.stage === "step" ? COST.guided : r.stage === "repair" ? (r.learnt ? 0 : COST.learn) + (r.guided ? 0 : COST.guided) : 0);
       if (!x || !usable(g, k)) return 0;
-      const wins = r.known || r.test ? r.wins.length : Math.max(r.wins.length, l.mastery(k).wins);
-      const own = COST.problem * Math.max(1, Math.min(3 - wins, ALONE - r.count));
+      const m = l.mastery(k);
+      const wins = r.known || r.test ? r.wins.length : Math.max(r.wins.length, m.wins);
+      const own = COST.problem * Math.max(1, Math.min(m.need - wins, ALONE - r.count));
       return r.test ? own : own + (r.learnt || !x.les ? 0 : COST.learn) + COST.guided * Math.max(0, r.need - r.guided);
     };
     return { ...t, minutes: minutes() };

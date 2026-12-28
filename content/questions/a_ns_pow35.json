@@ -1,0 +1,162 @@
+{
+  "owner": "a_ns_pow35",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#b#^{#n#}$",
+      "ans": "b**n",
+      "let": {
+        "b": "r[0]",
+        "n": "r[1]"
+      },
+      "bad": {
+        "b*n": [
+          "a_pow",
+          "Itu $#b#\\times#n#$. Pangkat $#n#$ berarti ada $#n#$ faktor $#b#$ yang dikalikan."
+        ],
+        "b**(n-1)": [
+          "",
+          "Itu $#b#^{#n-1#}$. Kalikan $#b#$ sekali lagi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Mulai dari pangkat sebelumnya",
+          "skill": "a_pow",
+          "a": "b**(n-1)",
+          "l": "#b#^{#n-1#} ="
+        },
+        {
+          "do": "Kalikan sekali lagi",
+          "line": "#b**(n-1)#\\times#b#=#b**n#",
+          "skill": "a_mulmulti",
+          "a": "b**n",
+          "l": "#b#^{#n#} ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#b#^n = #b**k#$",
+      "ans": "k",
+      "labels": [
+        "$n =$"
+      ],
+      "let": {
+        "b": "r[0]",
+        "k": "r[1]"
+      },
+      "bad": {
+        "k+1": [
+          "",
+          "$#b#^{#k+1#}=#b**(k+1)#$, sudah terlalu besar."
+        ],
+        "k-1": [
+          "",
+          "$#b#^{#k-1#}=#b**(k-1)#$, masih kurang satu faktor $#b#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung banyaknya faktor",
+          "line": "#b**k#=#b#^{#k#}",
+          "skill": "a_pow",
+          "why": "Bagi terus dengan $#b#$ sampai tersisa $1$, lalu hitung berapa kali."
+        },
+        {
+          "do": "Baca pangkatnya",
+          "a": "k",
+          "l": "n ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      }
+    }
+  ]
+}

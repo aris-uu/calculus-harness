@@ -11,6 +11,8 @@ Content: limits, derivatives and integrals complete as a first version, 420 less
 
 Admin page (2026-12-28): student list, one student, and the text editor played in a browser on made-up students (`dev/play-admin.mjs`).
 
+Speed drills (2026-12-28): one-minute rounds at `#/latih/<id>`, `#/latih/campur` (known skills) and `#/latih/campur/<area>` (everything in the area); the number sense strategies, division facts and ten more skills. A few questions seen in a browser at 390 px, no whole round played by a script. `node dev/typed-check.mjs` checks that every drill question accepts its answer; `dev/drill.html` is a test bench.
+
 ## Missing
 - Lessons for `e_explog.py` (21 skills) and `f_more.py` (29).
 - Later calculus: only the topics (`content/_gates2.py`) and skill ids (`docs/SKILLS.md`).

@@ -2,11 +2,12 @@
 import "@material/web/button/filled-tonal-button.js";
 import { html, nothing, render } from "lit";
 import { isAtomic, isSkill, loadGraph, type Graph } from "./data.ts";
+import { pool } from "./learn/drill.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Fluency, Learner } from "./learn/types.ts";
 import { learn } from "./learning.ts";
-import { fluencyGrid, fluencyMark, fluencyName, go, gridSummary, ofTotal, row, seconds, top } from "./parts.ts";
+import { fluencyGrid, fluencyMark, fluencyName, gridSummary, ofTotal, row, seconds, top } from "./parts.ts";
 import { quickMinutes } from "./length.ts";
 import { MOST } from "./speed.ts";
 import { load } from "./store.ts";
@@ -35,6 +36,7 @@ export async function show(root: HTMLElement) {
         <section class="total"><p><b class="wide">${n("fluent")}</b><span class="title-l">${L(`dari ${all.length} lancar`, `of ${all.length} fluent`)}</span></p>
           ${speeds(all.map((x) => x.f.state))}<p class="body-m muted">${L(`${n("can")} bisa, ${n("no")} belum`, `${n("can")} can do, ${n("no")} not yet`)}</p></section>
         ${test?.done && !test.paced ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (test.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (test.quick?.length ?? 0))} min`) })}</ul>` : nothing}
+        ${pool(g, learner).length ? html`<ul class="group">${row({ href: "#/latih/campur", start: icon("shuffle"), head: L("Latihan campuran · 1 menit", "Mixed drill · 1 min"), sub: L(`Hanya dari ${pool(g, learner).length} yang sudah kamu bisa`, `Only from the ${pool(g, learner).length} you already know`) })}</ul>` : nothing}
         ${group ? html`<section class="grids"><h2 class="sec">${L("Grid kefasihan", "Fluency grids")}</h2>
           <div class="chips" role="group" aria-label=${L("Kelompok fakta", "Fact families")}>${groups.map(n => html`
             <button type="button" class="chip label-l" aria-pressed=${group === n} @click=${() => { group = n; selected = undefined; draw(); }}>
@@ -42,13 +44,13 @@ export async function show(root: HTMLElement) {
             </button>`)}</div>
           <ul class="group">${row({ href: `#/materi/${group.id}`, head: title(group), sub: gridSummary(g, learner, group.id), end: icon("right") })}</ul>
           ${fluencyGrid(g, learner, group.id, selected, id => { selected = id; draw(); })}
-          <md-filled-tonal-button @click=${() => go({ t: "warm", id: group.id })}>${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
+          <md-filled-tonal-button href="#/latih/${group.id}">${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
         </section>` : nothing}
-        ${next.length ? html`<section><h2 class="sec">${L("Dilatih berikutnya", "Coming up")}</h2><ul class="group">${next.map(({ n, f }) => row({ href: `#/materi/${n.id}`, start: fluencyMark(f.state), head: title(n), sub: slower(f) ? L("Melambat", "Slowing down") : fluencyName(f.state), end: pace(f) }))}</ul></section>` : nothing}
+        ${next.length ? html`<section><h2 class="sec">${L("Dilatih berikutnya", "Coming up")}</h2><ul class="group">${next.map(({ n, f }) => row({ href: `#/latih/${n.id}`, start: fluencyMark(f.state), head: title(n), sub: slower(f) ? L("Melambat", "Slowing down") : fluencyName(f.state), end: pace(f) }))}</ul></section>` : nothing}
       </div><div class="col"><section><h2 class="sec">${L("Lancar per bidang", "Fluent by area")}</h2><ul class="group">${areas.map(({ s, xs }) => {
         const on = open.has(s.id), k = xs.filter((x) => x.f.state === "fluent").length;
         return html`${row({ click: () => { on ? open.delete(s.id) : open.add(s.id); draw(); }, cls: on ? "on" : "", head: title(s), sub: speeds(xs.map((x) => x.f.state)), end: html`<span class="n">${ofTotal(k, xs.length)}</span><span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
-          ${on ? html`<li class="in"><ul>${xs.map(({ n, f }) => html`<li><a class="mini" href="#/materi/${n.id}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${fluencyMark(f.state)}<span>${title(n)}</span></a></li>`)}</ul></li>` : nothing}`;
+          ${on ? html`<li class="in"><md-filled-tonal-button class="area" href="#/latih/campur/${s.id}">${icon("bolt", "icon")}${L("Latih campuran bidang ini · 1 menit", "Mixed drill of this area · 1 min")}</md-filled-tonal-button><ul>${xs.map(({ n, f }) => html`<li class="pair"><a class="mini" href="#/materi/${n.id}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${fluencyMark(f.state)}<span>${title(n)}</span></a><md-icon-button href="#/latih/${n.id}" aria-label=${L(`Latih 1 menit: ${title(n)}`, `Drill for 1 minute: ${title(n)}`)} title=${L("Latih 1 menit", "Drill for 1 minute")}>${icon("bolt")}</md-icon-button></li>`)}</ul></li>` : nothing}`;
       })}</ul></section></div></div></div>`, root);
   };
   draw();

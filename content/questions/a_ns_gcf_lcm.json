@@ -1,0 +1,75 @@
+{
+  "owner": "a_ns_gcf_lcm",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan FPB dari $#k*m#$ dan $#k*n#$.",
+      "ans": "k",
+      "where": "gcd(m,n)==1 and m<n and k*n<=72",
+      "bad": {
+        "k*m*n": [
+          "a_lcm",
+          "Itu KPK-nya. Yang dicari bilangan terbesar yang membagi keduanya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pecah keduanya",
+          "line": "#k*m#=#k#\\times#m#,\\quad#k*n#=#k#\\times#n#",
+          "skill": "a_factors",
+          "why": "$#m#$ dan $#n#$ tidak punya faktor bersama lagi selain $1$.",
+          "ask": "Bilangan terbesar mana yang membagi keduanya?"
+        },
+        {
+          "do": "Ambil faktor bersamanya",
+          "skill": "a_gcf",
+          "a": "k",
+          "l": "\\text{FPB} ="
+        }
+      ],
+      "params": {
+        "k": "2..12",
+        "m": "1..5",
+        "n": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan KPK dari $#k*m#$ dan $#k*n#$.",
+      "ans": "k*m*n",
+      "where": "gcd(m,n)==1 and 1<m<n and k*m*n<=120",
+      "bad": {
+        "k": [
+          "a_gcf",
+          "Itu FPB-nya. Yang dicari kelipatan terkecil dari keduanya."
+        ],
+        "k*m*k*n": [
+          "a_lcm",
+          "Itu kelipatan keduanya, tetapi belum yang terkecil. Bagi dengan FPB-nya, $#k#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari FPB-nya",
+          "skill": "a_gcf",
+          "ask": "Bilangan terbesar mana yang membagi keduanya?",
+          "a": "k",
+          "l": "\\text{FPB} ="
+        },
+        {
+          "do": "Kalikan dengan sisa faktornya",
+          "line": "#k*m#\\times#n#=#k*m*n#",
+          "skill": "a_lcm",
+          "why": "$#k*n#=#k#\\times#n#$, dan $#k#$ sudah ada di $#k*m#$.",
+          "a": "k*m*n",
+          "l": "\\text{KPK} ="
+        }
+      ],
+      "params": {
+        "k": "2..12",
+        "m": "2..5",
+        "n": "3..7"
+      }
+    }
+  ]
+}

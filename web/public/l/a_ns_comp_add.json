@@ -1,0 +1,1 @@
+{"idea":"Kalau satu bilangan hampir bulat, pindahkan sedikit dari bilangan lain supaya ia menjadi bulat. Jumlahnya tetap. Kamu juga boleh menambah bilangan berakhiran $0$ itu dulu, lalu mengurangi kelebihannya.","ex":"a_ns_comp_add.1","rule":"49+36=50+35 \\qquad 47+98=47+100-2","trap":"Dari $49+36$ ke $50+36$, jumlahnya bertambah $1$. Kelebihan itu harus dikurangi lagi."}

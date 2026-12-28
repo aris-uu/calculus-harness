@@ -1,0 +1,1 @@
+{"idea":"Mulai dari kuadrat kelipatan $10$ terdekat. Kalau bilangannya satu lebihnya, tambah dua kali kelipatan itu dan $1$. Kalau satu kurangnya, kurangi dua kali kelipatan itu, lalu tambah $1$.","ex":"a_ns_sq_near.1","rule":"(a+1)^2=a^2+2a+1 \\qquad (a-1)^2=a^2-2a+1","trap":"$29^2$ tidak sama dengan $30^2-1$. Yang benar $900-60+1=841$."}

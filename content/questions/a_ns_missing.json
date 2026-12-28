@@ -1,0 +1,81 @@
+{
+  "owner": "a_ns_missing",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$#a# \\times p = #a*b#$",
+      "ans": "b",
+      "labels": [
+        "$p =$"
+      ],
+      "where": "a*b>=24 and a!=10 and b!=10",
+      "bad": {
+        "b+1": [
+          "a_divfact",
+          "$#a#\\times#b+1#=#a*(b+1)#$, kelebihan $#a#$."
+        ],
+        "b-1": [
+          "a_divfact",
+          "$#a#\\times#b-1#=#a*(b-1)#$, masih kurang $#a#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Balik jadi pembagian",
+          "line": "p=#a*b#\\div#a#",
+          "skill": "a_divfact",
+          "why": "Pembagian membatalkan perkalian.",
+          "ask": "Operasi apa yang membatalkan kali $#a#$?"
+        },
+        {
+          "do": "Hitung",
+          "ask": "$#a#$ kali berapa sama dengan $#a*b#$?",
+          "a": "b",
+          "l": "p ="
+        }
+      ],
+      "params": {
+        "a": "3..12",
+        "b": "3..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#a*b# = p \\times #a#$",
+      "ans": "b",
+      "labels": [
+        "$p =$"
+      ],
+      "where": "a*b>=24 and a!=10 and b!=10",
+      "bad": {
+        "b+1": [
+          "a_divfact",
+          "$#a#\\times#b+1#=#a*(b+1)#$, kelebihan $#a#$."
+        ],
+        "b-1": [
+          "a_divfact",
+          "$#a#\\times#b-1#=#a*(b-1)#$, masih kurang $#a#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Balik jadi pembagian",
+          "line": "p=#a*b#\\div#a#",
+          "skill": "a_divfact",
+          "why": "Pembagian membatalkan perkalian.",
+          "ask": "Operasi apa yang membatalkan kali $#a#$?"
+        },
+        {
+          "do": "Hitung",
+          "ask": "$#a#$ kali berapa sama dengan $#a*b#$?",
+          "a": "b",
+          "l": "p ="
+        }
+      ],
+      "params": {
+        "a": "3..12",
+        "b": "3..15"
+      }
+    }
+  ]
+}

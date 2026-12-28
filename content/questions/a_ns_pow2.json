@@ -47,7 +47,7 @@
     },
     {
       "kind": "input",
-      "prompt": "$2^n = #2**n#$. Berapa $n$?",
+      "prompt": "$2^n = #2**n#$",
       "ans": "n",
       "bad": {
         "Piecewise((2**n/2,n>3),(nan,True))": [

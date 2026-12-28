@@ -45,8 +45,11 @@ export function padFor(v: InputVariant, topic = "", worksheet = false): Pad {
   const shown = [...math(v.p), ...(v.l ?? []).flatMap(math)], all = shown.join(" ");
   // "x =" asks for x, so x itself is no part of the answer
   const asked = new Set((v.l ?? []).flatMap(math).map((l) => l.match(/^\s*([a-zA-Z])(_\{?\w\}?)?\s*=\s*$/)?.[1]).filter(Boolean));
+  // "in the form m√n": m and n stand for the numbers to find, unless the question uses them elsewhere too
+  const form = math(v.p.match(/bentuk (\$[^$]+\$)/)?.[1] ?? ""), rest = shown.filter((s) => !form.includes(s));
+  const blanks = new Set(letters(form).filter((c) => !"xy".includes(c) && !letters(rest).includes(c)));
   const line = asked.has("y") && /garis/i.test(v.p); // a line is written in x
-  const vars = [...new Set([...letters(shown), ...(line ? ["x"] : [])])].filter((c) => !asked.has(c)).sort((a, b) => "xy".includes(b) ? ("xy".includes(a) ? a.localeCompare(b) : 1) : "xy".includes(a) ? -1 : a.localeCompare(b));
+  const vars = [...new Set([...letters(shown), ...(line ? ["x"] : [])])].filter((c) => !asked.has(c) && !blanks.has(c)).sort((a, b) => "xy".includes(b) ? ("xy".includes(a) ? a.localeCompare(b) : 1) : "xy".includes(a) ? -1 : a.localeCompare(b));
   const trig = /\\(sin|cos|tan|sec|csc|cot|arc\w+|theta)|\^\{?\\circ|radian/.test(all + v.p);
   const log = /\\(ln|log|exp)|(^|[^a-zA-Z\\])e(?![a-zA-Z])/.test(all) || /waktu paruh|half-life/i.test(v.p);
   const context = [
@@ -57,7 +60,7 @@ export function padFor(v: InputVariant, topic = "", worksheet = false): Pad {
     ...(log ? ["e", "ln"] : []),
   ];
   const lengths = /jarak|\bsisi|panjang|segitiga|Cartesius/i.test(v.p); // may need a root
-  const simple = !context.length && !lengths && !/\\sqrt|\|/.test(all) && !/[a-zA-Z)]\^/.test(all.replace(/\\[a-zA-Z]+/g, " ")) && !["surd", "ratden", "factored"].includes(v.form ?? "");
+  const simple = !context.length && !lengths && !/\\sqrt|\|/.test(all) && !/[a-zA-Z)]\^/.test(all.replace(/\\[a-zA-Z]+/g, " ")) && !["surd", "ratden", "factored", "primes"].includes(v.form ?? "");
   const mixed = /mixed|mock|campur/i.test(topic);
   const row = mixed ? ["x","y","=","sin","ln"]
     : /limit|^lim/i.test(topic) || /\\lim|limit/i.test(v.p) ? ["x","lim","infty","DNE","sin"]

@@ -60,7 +60,7 @@
     },
     {
       "kind": "input",
-      "prompt": "$\\displaystyle #f# = #M# #s:'-' if g==-1 else '+'# \\theta$. Berapa $\\theta$?",
+      "prompt": "$\\displaystyle #f# = #M# #s:'-' if g==-1 else '+'# \\theta$",
       "ans": "th",
       "bad": {
         "-th": [

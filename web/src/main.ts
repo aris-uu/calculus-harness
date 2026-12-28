@@ -24,6 +24,7 @@ const screens: Record<string, { load: () => Promise<{ show: Screen }>; name?: st
   cek: { load: () => import("./probe.ts"), name: L("Tes awal", "First test"), frame: "none", free: 1 },
   topik: { load: () => import("./topics.ts"), name: L("Topik", "Topics") },
   materi: { load: () => import("./skill.ts"), name: L("Materi", "Skill"), frame: "wide" },
+  latih: { load: () => import("./drill.ts"), name: L("Latihan cepat", "Drill"), frame: "none" },
   latihan: { load: () => import("./player.ts"), name: L("Latihan", "Practice"), frame: "none" },
   soal: { load: () => import("./player.ts"), name: L("Soal", "Problem"), frame: "none", open: 1 },
   kuis: { load: () => import("./papers.ts"), name: L("Kuis", "Quizzes") },

@@ -532,7 +532,7 @@ test("facts that were practised long ago come back with their family, not in the
   assert.deepEqual(l.due(), ["family"]);
 });
 
-test("replay checkpoints use version 2 for the unified graph", async () => {
+test("replay checkpoints use version 3 for the unified graph", async () => {
   const g = await student();
   for (let i = 0; i < 128; i++) log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"] }));
   await learner(g);
@@ -543,5 +543,5 @@ test("replay checkpoints use version 2 for the unified graph", async () => {
   const db = await result(indexedDB.open("calc-trainer.practice.v1"));
   const saved = await result(db.transaction("meta").objectStore("meta").get([`s${person}`, "replay"]));
   db.close();
-  assert.equal(JSON.parse(saved.stamp)[0], 2);
+  assert.equal(JSON.parse(saved.stamp)[0], 3);
 });

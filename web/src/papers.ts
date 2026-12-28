@@ -15,7 +15,7 @@ import { icon } from "./icon.ts";
 import type { Attempt, Learner, Profile } from "./learn/types.ts";
 import { mocks, written } from "./learn/plan.ts";
 import { able, date, DAY, iso, learn, paperSkills, replan, target } from "./learning.ts";
-import { day, go, left, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
+import { swap, day, go, left, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { svg, text } from "./tex.ts";
 import "./papers.css";
 
@@ -135,8 +135,8 @@ function choose(root: HTMLElement, g: Graph, pre?: string) {
     <section class="date"><h2 class="sec">${L("Kapan?", "When?")}</h2><div class="chips">
       ${([[1, L("Besok", "Tomorrow")], [2, L("Lusa", "In 2 days")], [7, L("Minggu depan", "Next week")]] as const).map(([n, l]) => html`<button class="chip label-l" aria-pressed=${when === soon(n)} @click=${() => { when = when === soon(n) ? "" : soon(n); draw(); }}><md-ripple></md-ripple><span>${l}</span></button>`)}</div>
       <md-outlined-text-field type="date" label=${L("Tanggal", "Date")} min=${soon(0)} .value=${when} @input=${(e: Event) => { when = (e.target as MdOutlinedTextField).value; draw(); }}></md-outlined-text-field></section>
-    ${now ? html`<md-text-button class="drop" @click=${() => { learn.setProfile({ target: undefined }); replan(); location.hash = "#/kuis"; }}>${L("Hapus dari rencana", "Remove from my plan")}</md-text-button>` : nothing}</div>
-    <div class="dock"><md-text-button class="mid" ?disabled=${!ok()} @click=${() => { save(); location.hash = "#/"; }}>${L("Simpan", "Save")}</md-text-button>
+    ${now ? html`<md-text-button class="drop" @click=${() => { learn.setProfile({ target: undefined }); replan(); swap("#/kuis"); }}>${L("Hapus dari rencana", "Remove from my plan")}</md-text-button>` : nothing}</div>
+    <div class="dock"><md-text-button class="mid" ?disabled=${!ok()} @click=${() => { save(); swap("#/"); }}>${L("Simpan", "Save")}</md-text-button>
       <md-filled-button class="mid" ?disabled=${!ok()} @click=${() => { save(); go(pick === "lain" ? { t: "today" } : { t: "paper", id: pick }); }}>${icon("play", "icon")}${L("Mulai belajar", "Start studying")}</md-filled-button></div></div>`, root);
   draw();
 }

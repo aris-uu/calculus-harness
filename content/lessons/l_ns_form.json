@@ -1,0 +1,7 @@
+{
+  "skill": "l_ns_form",
+  "idea": "Bayangkan nilai $x$ masuk ke pembilang dan penyebut. Bentuk yang muncul menentukan langkah berikutnya.",
+  "rule": "\\frac00\\qquad\\frac{\\infty}{\\infty}\\qquad\\frac{k}{0}",
+  "ex": 1,
+  "trap": "$\\frac{0}{5}$ bukan bentuk tak tentu. Nilainya $0$."
+}

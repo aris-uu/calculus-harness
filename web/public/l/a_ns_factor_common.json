@@ -1,0 +1,1 @@
+{"idea":"Kalau dua hasil kali punya faktor yang sama, gabungkan dulu faktor lainnya. Sering kali jumlah atau selisihnya bulat.","ex":"a_ns_factor_common.1","rule":"ab+ac=a(b+c) \\qquad ab-ac=a(b-c)","trap":"$7\\times18+7\\times12=7\\times30$. Faktor $7$ ditulis sekali, jangan menjadi $14\\times30$."}

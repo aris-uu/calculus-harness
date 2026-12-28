@@ -1,0 +1,47 @@
+{
+  "owner": "a_ns_sqfactor",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Apa faktor kuadrat sempurna terbesar dari $#s**2*f#$?",
+      "ans": "s**2",
+      "where": "s**2*f<=250",
+      "bad": {
+        "s": [
+          "a_sqrt",
+          "Itu akarnya. Yang dicari kuadratnya."
+        ],
+        "f": [
+          "a_factors",
+          "Itu sisanya, bukan bilangan kuadrat."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan kuadratnya",
+          "line": "#s**2*f#=#s**2#\\times#f#",
+          "skill": "a_factors",
+          "why": "$#f#$ tidak punya faktor kuadrat lagi selain $1$.",
+          "ask": "Kuadrat mana yang membagi $#s**2*f#$?"
+        },
+        {
+          "do": "Ambil kuadratnya",
+          "a": "s**2",
+          "l": "\\text{faktor kuadrat} ="
+        }
+      ],
+      "params": {
+        "s": "2..9",
+        "f": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          10,
+          11
+        ]
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { warmth } from "./learn/plan.ts";
 import type { Activity, Attempt, Draft } from "./learn/types.ts";
 import { check } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
-import { cookieShape, fluencyMark, mark, row, seconds } from "./parts.ts";
+import { cookieShape, fluencyMark, goBack, mark, row, seconds } from "./parts.ts";
 import { bar, dock, dropBoard, fit, focusMain, lower, nameOf, onEnter, onHide, pauses, snack, stopwatch, type Ctx, type View } from "./playerui.ts";
 import { sizeOf } from "./problem.ts";
 import { svg, text } from "./tex.ts";
@@ -96,11 +96,11 @@ export async function mountWarmed(page: HTMLElement, a: Extract<Activity, { t: "
   const line = (k: string) => {
     const own = all.filter((x) => x.skills[0] === k), out = own.filter((x) => x.first !== "right").length > 1, f = l.fluency(k)!;
     const today = f.days.at(-1), last = f.days.at(-2), first = f.state === "fluent" && f.days.filter((d) => d.quick).length === 2 && today?.quick;
-    return row({ start: out ? mark("learning", l.mastery(k)) : fluencyMark(f.state), head: nameOf(c.g, k), sub: out ? L("Dipelajari lagi besok", "Learn again tomorrow") : first ? L("Sekarang lancar", "Fluent now") : f.state === "fluent" ? L("Lancar", "Fluent") : L("Bisa", "Can do"),
+    return row({ start: out ? mark("learning", l.mastery(k)) : fluencyMark(f.state), head: nameOf(c.g, k), sub: out ? L("Dipelajari lagi besok", "Learn again tomorrow") : first ? L("Sekarang lancar", "Fluent now") : f.state === "fluent" ? L("Lancar", "Fluent") : f.slow ? L("Masih lambat", "Still slow") : today?.quick ? L("Cepat · 1/2 hari menuju lancar", "Quick · 1/2 days to fluent") : L("Bisa", "Can do"),
       end: out || !today ? undefined : seconds(today.ms, last?.ms) });
   };
   let busy = false;
-  const on = async () => { if (busy) return; busy = true; const goal = c.s.goal; await c.pass(0); if (goal.t === "warm") location.hash = `#/materi/${goal.id}`; else c.next(); };
+  const on = async () => { if (busy) return; busy = true; const goal = c.s.goal; await c.pass(0); if (goal.t === "warm") goBack(`#/materi/${goal.id}`); else c.next(); };
   const name = to && to.length <= 26 ? L(`Lanjut ke ${lower(to)}`, `On to ${lower(to)}`) : next ? L("Lanjut", "Continue") : L("Selesai", "Done");
   const timed = a.skills.filter((k) => all.some((x) => x.skills[0] === k));
   render(html`${bar({ ...c, progress: () => 1 } as Ctx, { title: label() })}

@@ -1,0 +1,210 @@
+{
+  "owner": "a_ns_primefac",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tulis $#n#$ sebagai hasil kali bilangan prima.",
+      "ans": "n",
+      "form": "primes",
+      "let": {
+        "n": "r[0]",
+        "p": "r[1]"
+      },
+      "steps": [
+        {
+          "do": "Keluarkan satu faktor prima",
+          "line": "#n#=#p#\\times#n/p#",
+          "skill": "a_divis",
+          "why": "Mulai dari prima kecil yang jelas membagi $#n#$.",
+          "ask": "Prima kecil mana yang membagi $#n#$?"
+        },
+        {
+          "do": "Lanjutkan sampai semuanya prima",
+          "line": "#n#=#s:r[2]#",
+          "skill": "a_primefac",
+          "why": "Setiap faktor yang belum prima masih bisa dipecah.",
+          "ask": "Faktor mana yang belum prima?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            12,
+            2,
+            "2^{2} \\times 3"
+          ],
+          [
+            18,
+            2,
+            "2 \\times 3^{2}"
+          ],
+          [
+            20,
+            2,
+            "2^{2} \\times 5"
+          ],
+          [
+            24,
+            2,
+            "2^{3} \\times 3"
+          ],
+          [
+            28,
+            2,
+            "2^{2} \\times 7"
+          ],
+          [
+            30,
+            2,
+            "2 \\times 3 \\times 5"
+          ],
+          [
+            36,
+            2,
+            "2^{2} \\times 3^{2}"
+          ],
+          [
+            40,
+            2,
+            "2^{3} \\times 5"
+          ],
+          [
+            42,
+            2,
+            "2 \\times 3 \\times 7"
+          ],
+          [
+            45,
+            3,
+            "3^{2} \\times 5"
+          ],
+          [
+            48,
+            2,
+            "2^{4} \\times 3"
+          ],
+          [
+            50,
+            2,
+            "2 \\times 5^{2}"
+          ],
+          [
+            54,
+            2,
+            "2 \\times 3^{3}"
+          ],
+          [
+            56,
+            2,
+            "2^{3} \\times 7"
+          ],
+          [
+            60,
+            2,
+            "2^{2} \\times 3 \\times 5"
+          ],
+          [
+            63,
+            3,
+            "3^{2} \\times 7"
+          ],
+          [
+            66,
+            2,
+            "2 \\times 3 \\times 11"
+          ],
+          [
+            70,
+            2,
+            "2 \\times 5 \\times 7"
+          ],
+          [
+            72,
+            2,
+            "2^{3} \\times 3^{2}"
+          ],
+          [
+            75,
+            3,
+            "3 \\times 5^{2}"
+          ],
+          [
+            80,
+            2,
+            "2^{4} \\times 5"
+          ],
+          [
+            84,
+            2,
+            "2^{2} \\times 3 \\times 7"
+          ],
+          [
+            90,
+            2,
+            "2 \\times 3^{2} \\times 5"
+          ],
+          [
+            96,
+            2,
+            "2^{5} \\times 3"
+          ],
+          [
+            98,
+            2,
+            "2 \\times 7^{2}"
+          ],
+          [
+            100,
+            2,
+            "2^{2} \\times 5^{2}"
+          ],
+          [
+            105,
+            3,
+            "3 \\times 5 \\times 7"
+          ],
+          [
+            108,
+            2,
+            "2^{2} \\times 3^{3}"
+          ],
+          [
+            120,
+            2,
+            "2^{3} \\times 3 \\times 5"
+          ],
+          [
+            126,
+            2,
+            "2 \\times 3^{2} \\times 7"
+          ],
+          [
+            132,
+            2,
+            "2^{2} \\times 3 \\times 11"
+          ],
+          [
+            140,
+            2,
+            "2^{2} \\times 5 \\times 7"
+          ],
+          [
+            144,
+            2,
+            "2^{4} \\times 3^{2}"
+          ],
+          [
+            150,
+            2,
+            "2 \\times 3 \\times 5^{2}"
+          ],
+          [
+            180,
+            2,
+            "2^{2} \\times 3^{2} \\times 5"
+          ]
+        ]
+      }
+    }
+  ]
+}

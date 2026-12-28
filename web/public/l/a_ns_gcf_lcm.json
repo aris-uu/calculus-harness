@@ -1,0 +1,1 @@
+{"idea":"Cari FPB dulu. KPK didapat dari salah satu bilangan dikali sisa faktor bilangan yang lain. Untuk $12$ dan $18$: FPB $6$, KPK $12\\times3=36$.","ex":"a_ns_gcf_lcm.1","rule":"\\text{FPB}\\times\\text{KPK}=a\\times b","trap":"FPB tidak pernah lebih besar dari bilangan terkecil. KPK tidak pernah lebih kecil dari bilangan terbesar."}

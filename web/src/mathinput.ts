@@ -48,6 +48,7 @@ export const NUDGE: Record<string, string> = {
   fraction: L("Tulis sebagai pecahan", "Write it as a fraction"),
   decimal: L("Tulis sebagai desimal", "Write it as a decimal"),
   single: L("Jadikan satu pecahan", "Combine into one fraction"),
+  primes: L("Pecah lagi sampai semua faktornya prima", "Keep splitting until every factor is prime"),
   ratden: L("Hilangkan akar di penyebut", "Remove the root from the denominator"),
 };
 const ARIA: Record<KeyId, string> = {
@@ -97,11 +98,12 @@ const REPEAT = new Set(["backspace", "left", "right"]);
 let lastDestroyed = -Infinity;
 let ids = 0;
 
-export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean }): MathInput {
+/** instant: the caller takes a right answer by itself, so there is no key to confirm. */
+export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean; instant?: boolean }): MathInput {
   const pad = padFor(variant,opts.topic,opts.worksheet), uid = `mi${ids++}`;
   const root = document.createElement("div"), board = document.createElement("div");
   root.className = "mi";
-  board.className = `mi-board${pad.simple ? " simple" : ""}${performance.now() - lastDestroyed < 1000 ? "" : " enter"}`;
+  board.className = `mi-board${pad.simple ? " simple" : ""}${opts.instant ? " instant" : ""}${performance.now() - lastDestroyed < 1000 ? "" : " enter"}`;
   board.setAttribute("role", "group");
   board.setAttribute("aria-label", L("Papan tik matematika","Math keyboard"));
   let active = 0, disabled = false;

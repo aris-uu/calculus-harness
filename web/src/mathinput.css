@@ -89,3 +89,6 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
   .mi-key { height:48px; }
 }
 
+
+.mi-board.instant .mi-key[data-k="submit"] { display: none; }
+.simple.instant .mi-key[data-k="0"] { grid-column: span 8; }

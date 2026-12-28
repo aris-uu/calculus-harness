@@ -1,0 +1,119 @@
+{
+  "owner": "i_ns_method",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Cara mana yang paling singkat untuk $\\displaystyle\\int #s:f#\\,dx$?",
+      "right": "Langsung",
+      "wrongs": [
+        [
+          "Substitusi",
+          "",
+          "Bentuknya sudah ada di daftar antiturunan dasar."
+        ],
+        [
+          "Jabarkan dulu",
+          "",
+          "Bentuknya sudah ada di daftar antiturunan dasar."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Kenali bentuknya",
+          "line": "\\int #s:f#\\,dx",
+          "skill": "p_anti",
+          "why": "Bentuknya sudah ada di daftar antiturunan dasar.",
+          "ask": "Sudah ada di daftar dasar, atau ada fungsi dalam?"
+        }
+      ],
+      "params": {
+        "f": [
+          "x^4",
+          "3\\cos x",
+          "\\sec^2x",
+          "\\sqrt{x}",
+          "(5x^2-\\sin x)",
+          "\\dfrac{1}{x^3}",
+          "\\sec x\\tan x",
+          "(6x+4)"
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Cara mana yang paling singkat untuk $\\displaystyle\\int #s:f#\\,dx$?",
+      "right": "Substitusi",
+      "wrongs": [
+        [
+          "Langsung",
+          "",
+          "Ada fungsi dalam yang turunannya muncul sebagai faktor."
+        ],
+        [
+          "Jabarkan dulu",
+          "",
+          "Ada fungsi dalam yang turunannya muncul sebagai faktor."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Kenali bentuknya",
+          "line": "\\int #s:f#\\,dx",
+          "skill": "i_sub",
+          "why": "Ada fungsi dalam yang turunannya muncul sebagai faktor.",
+          "ask": "Sudah ada di daftar dasar, atau ada fungsi dalam?"
+        }
+      ],
+      "params": {
+        "f": [
+          "x(x^2+3)^7",
+          "\\cos(4x)",
+          "\\sin^2x\\cos x",
+          "\\dfrac{x}{(x^2+1)^2}",
+          "(3x-1)^9",
+          "x\\sqrt{x^2+5}",
+          "x^2\\sin(x^3)",
+          "\\sqrt{2x+7}"
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Cara mana yang paling singkat untuk $\\displaystyle\\int #s:f#\\,dx$?",
+      "right": "Jabarkan dulu",
+      "wrongs": [
+        [
+          "Langsung",
+          "",
+          "Setelah dijabarkan atau dibagi per suku, setiap suku cukup memakai aturan pangkat."
+        ],
+        [
+          "Substitusi",
+          "",
+          "Setelah dijabarkan atau dibagi per suku, setiap suku cukup memakai aturan pangkat."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Kenali bentuknya",
+          "line": "\\int #s:f#\\,dx",
+          "skill": "p_anti",
+          "why": "Setelah dijabarkan atau dibagi per suku, setiap suku cukup memakai aturan pangkat.",
+          "ask": "Sudah ada di daftar dasar, atau ada fungsi dalam?"
+        }
+      ],
+      "params": {
+        "f": [
+          "(x+1)(x-3)",
+          "x^2(x+4)",
+          "\\dfrac{x^3+2x}{x}",
+          "(x^2+2)^2",
+          "\\sqrt{x}\\,(x+1)",
+          "\\dfrac{x^4-1}{x^2}",
+          "x(1-x)^2",
+          "\\dfrac{x+3}{\\sqrt{x}}"
+        ]
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "$p \\times q = #a*b#$ dan $p + q = #a+b#$. Berapa $p$ dan $q$?",
+      "prompt": "$p \\times q = #a*b#$ dan $p + q = #a+b#$",
       "ans": [
         "a",
         "b"
@@ -267,7 +267,7 @@
     },
     {
       "kind": "input",
-      "prompt": "$p$ dan $q$ positif, $p \\times q = #a*b#$, dan selisih keduanya $#b-a#$. Berapa $p$ dan $q$?",
+      "prompt": "$p$ dan $q$ positif, $p \\times q = #a*b#$, dan selisih keduanya $#b-a#$",
       "ans": [
         "a",
         "b"

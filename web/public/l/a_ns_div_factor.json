@@ -1,0 +1,1 @@
+{"idea":"Uraikan pembaginya menjadi dua faktor kecil, lalu bagi satu per satu. Mulai dari faktor yang paling mudah.","ex":"a_ns_div_factor.1","rule":"n\\div(pq)=(n\\div p)\\div q \\qquad 144\\div12=(144\\div2)\\div6","trap":"$12=10+2$ tidak bisa dipakai di sini. Membagi $10$ lalu membagi $2$ sama dengan membagi $20$."}

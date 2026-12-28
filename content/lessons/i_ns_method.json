@@ -1,0 +1,6 @@
+{
+  "skill": "i_ns_method",
+  "idea": "Tanyakan berurutan: sudah ada di daftar dasar? Ada fungsi dalam dengan turunannya? Kalau tidak, bisakah dijabarkan jadi suku-suku pangkat?",
+  "ex": 1,
+  "trap": "$x(x^2+3)^7$ bisa dijabarkan, tetapi substitusi jauh lebih singkat."
+}

@@ -1,0 +1,1 @@
+{"idea":"Yang sering muncul: $3^3=27$, $3^4=81$, $3^5=243$, $5^3=125$, $5^4=625$, $4^3=64$, dan $6^3=216$.","ex":"a_ns_pow35.1","rule":"3^4=81\\qquad5^3=125\\qquad4^3=64","trap":"$3^4$ adalah $81$. Jangan tertukar dengan $3\\times4=12$."}

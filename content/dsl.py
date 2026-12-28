@@ -303,6 +303,10 @@ def _variant(q, env):
         # a decimal question shows a decimal key
         as_dec = form == "decimal" or (not form and "{,}" in r["p"])
         r["a"] = [dec(v) if as_dec and v.is_Rational and not v.is_Integer and _is_terminating(v.q) else tex(v) for v in vals]
+        if form == "primes":  # the key is the product itself
+            if not all(v.is_Integer and 1 < v <= 10000 for v in vals):
+                raise Content("form primes needs a whole number from 2 to 10000")
+            r["a"] = [r" \times ".join(f"{p}^{{{k}}}" if k > 1 else str(p) for p, k in sorted(sp.factorint(int(v)).items())) for v in vals]
         if labels:
             r["l"] = [fill(s, env) for s in labels]
         if un:

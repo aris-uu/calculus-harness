@@ -1,0 +1,119 @@
+{
+  "owner": "i_ns_usub",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Substitusi mana yang cocok untuk $\\displaystyle\\int #s:r[0]#\\,dx$?",
+      "right": "$u=#s:r[1]#$",
+      "wrongs": [
+        [
+          "$u=#s:r[2]#$",
+          "",
+          "Turunan pilihan ini tidak menyederhanakan sisanya."
+        ],
+        [
+          "$u=#s:r[3]#$",
+          "",
+          "Pilih fungsi yang turunannya sudah ada di integran."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari fungsi dalam",
+          "line": "u=#s:r[1]#",
+          "skill": "i_sub",
+          "why": "Turunannya, sampai konstanta, sudah ada di integran.",
+          "ask": "Fungsi mana yang turunannya juga muncul?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "2x(x^2+1)^5",
+            "x^2+1",
+            "2x",
+            "(x^2+1)^5"
+          ],
+          [
+            "x\\cos(x^2)",
+            "x^2",
+            "\\cos(x^2)",
+            "x"
+          ],
+          [
+            "\\sin^3x\\cos x",
+            "\\sin x",
+            "\\cos x",
+            "\\sin^3x"
+          ],
+          [
+            "\\dfrac{x}{\\sqrt{x^2+4}}",
+            "x^2+4",
+            "x",
+            "\\dfrac{1}{x}"
+          ],
+          [
+            "\\cos^4x\\sin x",
+            "\\cos x",
+            "\\sin x",
+            "\\cos^4x"
+          ],
+          [
+            "\\tan x\\sec^2x",
+            "\\tan x",
+            "\\sec^2x",
+            "x"
+          ],
+          [
+            "\\sqrt{3x+1}",
+            "3x+1",
+            "3x",
+            "x"
+          ],
+          [
+            "x^2(x^3-2)^4",
+            "x^3-2",
+            "x^2",
+            "(x^3-2)^4"
+          ],
+          [
+            "\\dfrac{\\cos\\sqrt{x}}{\\sqrt{x}}",
+            "\\sqrt{x}",
+            "\\cos\\sqrt{x}",
+            "\\dfrac{1}{\\sqrt{x}}"
+          ],
+          [
+            "(2x+1)(x^2+x)^3",
+            "x^2+x",
+            "2x+1",
+            "(x^2+x)^3"
+          ],
+          [
+            "\\dfrac{1}{x^2}\\sin\\dfrac{1}{x}",
+            "\\dfrac{1}{x}",
+            "\\dfrac{1}{x^2}",
+            "\\sin\\dfrac{1}{x}"
+          ],
+          [
+            "\\sin(5x-2)",
+            "5x-2",
+            "5x",
+            "\\sin(5x-2)"
+          ],
+          [
+            "x^3\\sqrt{x^4+1}",
+            "x^4+1",
+            "x^3",
+            "\\sqrt{x^4+1}"
+          ],
+          [
+            "\\dfrac{2x+3}{(x^2+3x)^2}",
+            "x^2+3x",
+            "2x+3",
+            "(x^2+3x)^2"
+          ]
+        ]
+      }
+    }
+  ]
+}

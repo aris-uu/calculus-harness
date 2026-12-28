@@ -1,0 +1,131 @@
+{
+  "owner": "b_ns_samebase",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#b**k#^{#m#/#k#}$",
+      "ans": "b**m",
+      "where": "gcd(m,k)==1 and b**k<=256 and b**m<=256",
+      "bad": {
+        "b**k*m/k": [
+          "b_exp_fr_eval",
+          "Itu $#b**k#\\times\\frac{#m#}{#k#}$. Pangkat pecahan berarti akar, lalu pangkat."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Samakan basisnya",
+          "line": "#b**k#=#b#^{#k#}",
+          "skill": "a_pow",
+          "ask": "$#b**k#$ itu pangkat dari berapa?"
+        },
+        {
+          "do": "Kalikan pangkatnya",
+          "line": "(#b#^{#k#})^{#m#/#k#}=#b#^{#m#}",
+          "skill": "b_exp_pow"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_pow",
+          "a": "b**m",
+          "l": "#b#^{#m#} ="
+        }
+      ],
+      "params": {
+        "b": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": "2..5",
+        "m": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#b**k#^x = #b**m#$",
+      "ans": "Rational(m,k)",
+      "labels": [
+        "$x =$"
+      ],
+      "where": "gcd(m,k)==1 and b**k<=256 and b**m<=256",
+      "bad": {
+        "Rational(k,m)": [
+          "b_exp_pow",
+          "Terbalik. $#b#^{#k#x}=#b#^{#m#}$, jadi $#k#x=#m#$."
+        ],
+        "b**(m-k)": [
+          "b_exp_pow",
+          "Itu hasil bagi kedua bilangan. Samakan basisnya, lalu bandingkan pangkatnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Samakan basisnya",
+          "line": "#b#^{#k#x}=#b#^{#m#}",
+          "skill": "b_exp_pow",
+          "ask": "Keduanya pangkat dari bilangan berapa?"
+        },
+        {
+          "do": "Samakan pangkatnya",
+          "line": "#k#x=#m#",
+          "skill": "b_eq1"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "a": "Rational(m,k)",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "b": [
+          2,
+          3,
+          5
+        ],
+        "k": "2..5",
+        "m": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#b**k#^{#j#} = #b#^n$",
+      "ans": "k*j",
+      "labels": [
+        "$n =$"
+      ],
+      "where": "b**k<=128",
+      "bad": {
+        "k+j": [
+          "b_exp_pow",
+          "Pangkat dari pangkat dikalikan, bukan dijumlahkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Samakan basisnya",
+          "line": "(#b#^{#k#})^{#j#}=#b#^n",
+          "skill": "a_pow",
+          "ask": "$#b**k#$ itu $#b#$ pangkat berapa?"
+        },
+        {
+          "do": "Kalikan pangkatnya",
+          "skill": "b_exp_pow",
+          "a": "k*j",
+          "l": "n ="
+        }
+      ],
+      "params": {
+        "b": [
+          2,
+          3,
+          5
+        ],
+        "k": "2..6",
+        "j": "2..7"
+      }
+    }
+  ]
+}

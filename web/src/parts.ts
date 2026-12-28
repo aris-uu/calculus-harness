@@ -46,11 +46,25 @@ export const kindFilters = (active: NodeKind | undefined, select: (kind?: NodeKi
 export function gridSummary(g: Graph, learner: Learner, id: string) {
   const ids = g.children.get(id);
   if (!ids?.length) return "";
-  const count = ids.filter(k => learner.fluency(k)?.state === "fluent").length;
-  return L(`${count}/${ids.length} fakta lancar`, `${count}/${ids.length} facts fluent`);
+  const fs = ids.map(k => learner.fluency(k));
+  const fluent = fs.filter(f => f?.state === "fluent").length;
+  const quick1 = fs.filter(f => f?.state === "can" && !f.slow && f.days.some(d => d.quick)).length;
+  const base = L(`${fluent}/${ids.length} fakta lancar`, `${fluent}/${ids.length} facts fluent`);
+  return quick1 ? `${base} · ${L(`${quick1} cepat (1/2 hari)`, `${quick1} quick (1/2 days)`)}` : base;
 }
 const slowLabel = () => L("Lambat", "Slow");
-const fluencyLabel = (f: Fluency) => f.slow ? `${fluencyName(f.state)} · ${slowLabel()}` : fluencyName(f.state);
+const isUntimed = (f: Fluency) => f.state === "can" && !f.days.length;
+const isQuickOne = (f: Fluency) => f.state === "can" && !f.slow && f.days.some(d => d.quick);
+const factStatus = (f: Fluency) => {
+  const last = f.days.at(-1);
+  if (f.state === "fluent") return last ? `${L("Lancar", "Fluent")} · ${secs(last.ms)}` : L("Lancar", "Fluent");
+  if (f.state === "no") return L("Belum", "Not yet");
+  if (f.slow) return last ? `${L("Bisa · lambat", "Can do · slow")} · ${secs(last.ms)}` : L("Bisa · lambat", "Can do · slow");
+  if (isQuickOne(f)) return `${L("Cepat · 1/2 hari", "Quick · 1/2 days")}${last ? ` · ${secs(last.ms)}` : ""}`;
+  if (isUntimed(f)) return L("Bisa · belum diukur", "Can do · not timed yet");
+  return last ? `${L("Bisa", "Can do")} · ${secs(last.ms)}` : L("Bisa", "Can do");
+};
+const quickOneMark = () => html`<svg class="mark quick" viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="12" cy="12" r="10"/><path class="tick" d=${CHECK}/></svg>`;
 
 /** The coordinates set the order. Operand labels come from the localized fact, even for offset grids. */
 export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selected: string | undefined, onSelect: (id: string) => void) {
@@ -67,12 +81,13 @@ export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selecte
     rows.get(r)!.set(c, n);
     labels.set(r, operands?.[1] ?? String(r));
     columns.set(c, operands?.[3] ?? String(c));
-    operation ||= operands?.[2] ?? "";
+    operation ||= operands?.[2] ?? (title(n).includes("÷") ? "÷" : "");
   }
   const cols = [...columns.keys()].sort((a, b) => a - b);
   const cell = (n: Skill, showTitle = false) => {
-    const f = learner.fluency(n.id)!, label = `${title(n)}: ${fluencyLabel(f)}`;
-    return html`<button type="button" class="fact ${f.state} label-l" aria-pressed=${selected === n.id} aria-label=${label} title=${label} @click=${() => onSelect(n.id)}>
+    const f = learner.fluency(n.id)!, label = `${title(n)}: ${factStatus(f)}`;
+    const cls = `fact ${f.state}${isUntimed(f) ? " untimed" : isQuickOne(f) ? " quick" : ""} label-l`;
+    return html`<button type="button" class=${cls} aria-pressed=${selected === n.id} aria-label=${label} title=${label} @click=${() => onSelect(n.id)}>
       <md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${showTitle ? title(n) : nothing}
       ${f.state === "fluent" ? icon("bolt") : f.state === "can" ? icon("check") : nothing}
       ${f.slow ? html`<span class="slow">${icon("warn")}</span>` : nothing}</button>`;
@@ -80,7 +95,10 @@ export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selecte
   const chosen = selected && ids.includes(selected) ? g.byId.get(selected) : undefined;
   const facts = rows.size > 1 ? strip : ids.map(id => g.byId.get(id)!);
   return html`<div class="fluency-grid">
-    <div class="legend body-m">${(["fluent", "can", "no"] as const).map(s => html`<span>${fluencyMark(s)}${fluencyName(s)}</span>`)}
+    <div class="legend body-m"><span>${fluencyMark("fluent")}${fluencyName("fluent")}</span>
+      <span>${quickOneMark()}${L("Cepat 1/2", "Quick 1/2")}</span>
+      <span>${fluencyMark("can")}${fluencyName("can")}</span>
+      <span>${fluencyMark("no")}${fluencyName("no")}</span>
       <span>${icon("warn")}${slowLabel()}</span></div>
     ${rows.size > 1 ? html`<div class="matrix"><table class="label-l" aria-label=${title(g.byId.get(groupId)!)}>
       <thead><tr><th>${operation}</th>${cols.map(c => html`<th scope="col">${columns.get(c)}</th>`)}</tr></thead>
@@ -89,8 +107,8 @@ export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selecte
     </table></div>` : nothing}
     ${facts.length ? html`<div class="facts">${facts.map(n => cell(n, true))}</div>` : nothing}
     ${chosen ? html`<div class="fact-actions">
-      <div aria-live="polite"><b class="title-m">${title(chosen)}</b><p class="body-m">${fluencyLabel(learner.fluency(chosen.id)!)}</p></div>
-      <md-filled-tonal-button @click=${() => go({ t: "warm", id: chosen.id })}>${L("Latih fakta ini", "Practise this fact")}</md-filled-tonal-button>
+      <div aria-live="polite"><b class="title-m">${title(chosen)}</b><p class="body-m">${factStatus(learner.fluency(chosen.id)!)}</p></div>
+      <md-filled-tonal-button href="#/latih/${chosen.id}">${L("Latih fakta ini", "Practise this fact")}</md-filled-tonal-button>
       <md-icon-button href="#/materi/${chosen.id}" aria-label=${L("Buka materi", "Open skill")} title=${L("Buka materi", "Open skill")}>${icon("right")}</md-icon-button>
     </div>` : nothing}
   </div>`;
@@ -127,7 +145,10 @@ export const skillRow = (g: Graph, learner: Learner, id: string, sub?: unknown) 
 
 /** Set by the router: whether there is a screen of ours to go back to. */
 export const trail = { depth: 0 };
-export const goBack = (up: string) => { if (trail.depth > 0) history.back(); else location.replace(up); };
+/** Goes to another screen in place of this one, so that "back" never returns here: for screens that are over, like results. */
+export const swap = (to: string) => { history.replaceState({ n: trail.depth }, "", to); dispatchEvent(new HashChangeEvent("hashchange")); };
+/** To the screen before this one, whichever it was; up: where to go when there is none. */
+export const goBack = (up: string) => { if (trail.depth > 0) history.back(); else swap(up); };
 export const top = (o: { cls?: string; back?: string; title?: unknown; end?: unknown }) => html`<div class="bar ${o.cls ?? "w1"}">
   ${o.back ? html`<md-icon-button aria-label=${L("Kembali", "Back")} title=${L("Kembali", "Back")} @click=${() => goBack(o.back!)}>${icon("back")}</md-icon-button>` : nothing}
   ${o.title ? html`<div class="bar-title title-l">${o.title}</div>` : nothing}<span class="sp"></span>${o.end ?? nothing}</div>`;

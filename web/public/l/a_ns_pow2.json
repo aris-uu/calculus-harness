@@ -1,0 +1,1 @@
+{"idea":"Hafalkan $2^3=8$, $2^5=32$, dan $2^{10}=1024$. Pangkat lain didapat dengan menggandakan atau membagi dua dari patokan terdekat.","ex":"a_ns_pow2.1","rule":"2^3=8\\qquad2^5=32\\qquad2^{10}=1024","trap":"$2^5$ adalah $2\\times2\\times2\\times2\\times2=32$. Jangan tertukar dengan $2\\times5=10$."}

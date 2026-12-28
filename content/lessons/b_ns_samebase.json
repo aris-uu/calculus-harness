@@ -1,0 +1,7 @@
+{
+  "skill": "b_ns_samebase",
+  "idea": "Tulis kedua bilangan sebagai pangkat dari bilangan kecil yang sama, lalu olah pangkatnya saja. $27=3^3$, jadi $27^{2/3}=3^2=9$.",
+  "rule": "(b^k)^{m/k}=b^m",
+  "ex": 1,
+  "trap": "$4^x=32$ bukan berarti $x=8$. Tulis $2^{2x}=2^5$, jadi $x=\\frac52$."
+}

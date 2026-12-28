@@ -9,3 +9,7 @@
 .basics .grids { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .basics .grids .sec { margin-bottom: -12px; }
 .basics .grids md-filled-tonal-button { justify-self: start; }
+
+.basics .in .pair { display: flex; align-items: center; }
+.basics .in .pair .mini { flex: 1; min-width: 0; }
+.basics .in .area { margin: 8px 16px; }

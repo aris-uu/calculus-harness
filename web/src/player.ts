@@ -9,11 +9,13 @@ import { learner } from "./learn/model.ts";
 import { advance, back, detour, startSession, today } from "./learn/plan.ts";
 import type { Activity, Goal, Session, Task } from "./learn/types.ts";
 import { dock, fit, focusMain, move, nameOf, onEnter, ring, slide, type Ctx, type Moved, type View } from "./playerui.ts";
+import { goBack, swap } from "./parts.ts";
 import { text } from "./tex.ts";
 import "@material/web/progress/circular-progress.js";
 
 const SHARED = "calc-trainer.soal";
-const go = (h: string) => { location.hash = h; };
+/** Out of the session, to the screen it was started from. With a card open, "back" would only close the card. */
+const go = (h: string) => { if (history.state?.pv) swap(h); else goBack(h); };
 type Way = "first" | "next" | "over" | "back";
 
 export async function show(root: HTMLElement, arg: string) {

@@ -94,6 +94,11 @@
       "en": "Powers and roots of numbers"
     },
     {
+      "id": "sense",
+      "title": "Strategi berhitung cepat",
+      "en": "Mental arithmetic strategies"
+    },
+    {
       "id": "expr",
       "title": "Bentuk aljabar",
       "en": "Algebraic expressions"
@@ -10995,6 +11000,1607 @@
       "kind": "skill",
       "auto": {
         "secs": 5
+      }
+    },
+    {
+      "id": "a_ns_pair10",
+      "strand": "A",
+      "title": "Memasangkan jadi 10 atau 100",
+      "en": "Making tens and hundreds",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_cancel_add",
+      "strand": "A",
+      "title": "Mencoret suku yang saling menghapus",
+      "en": "Cancelling in sums",
+      "req": [
+        "a_add",
+        "a_sub"
+      ],
+      "lv": 1.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_comp_add",
+      "strand": "A",
+      "title": "Menjumlah lewat bilangan bulat terdekat",
+      "en": "Adding by rounding and adjusting",
+      "req": [
+        "a_add",
+        "a_sub"
+      ],
+      "lv": 1.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_comp_sub",
+      "strand": "A",
+      "title": "Mengurang lewat bilangan bulat terdekat",
+      "en": "Subtracting by rounding and adjusting",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 1.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_mul_pair",
+      "strand": "A",
+      "title": "Memasangkan faktor jadi 10, 100, 1000",
+      "en": "Pairing factors to 10, 100, 1000",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 1.2,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_double_half",
+      "strand": "A",
+      "title": "Gandakan dan belah dua",
+      "en": "Doubling and halving",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 1.2,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_mul_5_25",
+      "strand": "A",
+      "title": "Kali 5, 25, dan 50",
+      "en": "Multiplying by 5, 25 and 50",
+      "req": [
+        "a_mulfact",
+        "a_divfact"
+      ],
+      "lv": 1.3,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_div_5_25",
+      "strand": "A",
+      "title": "Bagi 5 dan 25",
+      "en": "Dividing by 5 and 25",
+      "req": [
+        "a_mulfact",
+        "a_divfact"
+      ],
+      "lv": 1.3,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_mul_9_99",
+      "strand": "A",
+      "title": "Kali 9 dan 99",
+      "en": "Multiplying by 9 and 99",
+      "req": [
+        "a_mulfact",
+        "a_sub"
+      ],
+      "lv": 1.3,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_mul_11",
+      "strand": "A",
+      "title": "Kali 11 dan 12",
+      "en": "Multiplying by 11 and 12",
+      "req": [
+        "a_mulfact",
+        "a_add"
+      ],
+      "lv": 1.3,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_dist_split",
+      "strand": "A",
+      "title": "Memecah faktor",
+      "en": "Splitting a factor",
+      "req": [
+        "a_mulfact",
+        "a_props"
+      ],
+      "lv": 1.4,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_factor_common",
+      "strand": "A",
+      "title": "Mengeluarkan faktor yang sama",
+      "en": "Taking out a common factor",
+      "req": [
+        "a_mulfact",
+        "a_props"
+      ],
+      "lv": 1.4,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_div_factor",
+      "strand": "A",
+      "title": "Membagi bertahap",
+      "en": "Dividing in steps",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 1.4,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_sq_5",
+      "strand": "A",
+      "title": "Kuadrat bilangan berakhiran 5",
+      "en": "Squares ending in 5",
+      "req": [
+        "a_pow"
+      ],
+      "lv": 1.6,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_sq_near",
+      "strand": "A",
+      "title": "Kuadrat dekat bilangan bulat puluhan",
+      "en": "Squares near a multiple of ten",
+      "req": [
+        "a_pow"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_diffsq_num",
+      "strand": "A",
+      "title": "Hasil kali seperti 19 × 21",
+      "en": "Products like 19 × 21",
+      "req": [
+        "a_pow",
+        "a_mulfact"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_pow2",
+      "strand": "A",
+      "title": "Pangkat dari 2",
+      "en": "Powers of 2",
+      "req": [
+        "a_pow"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_cubes",
+      "strand": "A",
+      "title": "Pangkat tiga dan akarnya",
+      "en": "Cubes and cube roots",
+      "req": [
+        "a_pow"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_divis_fast",
+      "strand": "A",
+      "title": "Mengenali kelipatan 3, 6, dan 9",
+      "en": "Spotting multiples of 3, 6 and 9",
+      "req": [
+        "a_divis"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_factor_pairs",
+      "strand": "A",
+      "title": "Pasangan faktor dari jumlah atau selisih",
+      "en": "Factor pairs from a sum or difference",
+      "req": [
+        "a_factors"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_frac_dec",
+      "strand": "A",
+      "title": "Pecahan dan desimal yang sering muncul",
+      "en": "Common fractions and decimals",
+      "req": [
+        "a_dec_fr"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_pct_bench",
+      "strand": "A",
+      "title": "Persen patokan",
+      "en": "Benchmark percentages",
+      "req": [
+        "a_pct_of"
+      ],
+      "lv": 2.1,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_frac_comp",
+      "strand": "A",
+      "title": "Selisih pecahan dengan 1",
+      "en": "Fractions and their distance from 1",
+      "req": [
+        "a_fr_add1"
+      ],
+      "lv": 1.8,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_frac_cancel_prod",
+      "strand": "A",
+      "title": "Mencoret sebelum mengalikan",
+      "en": "Cancelling before multiplying",
+      "req": [
+        "a_fr_mul",
+        "a_fr_cancel"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9,
+        "probe": false
+      }
+    },
+    {
+      "id": "b_ns_diffsq_fast",
+      "strand": "B",
+      "title": "Selisih kuadrat dua arah",
+      "en": "Difference of squares both ways",
+      "req": [
+        "b_diffsq",
+        "b_fac_ds"
+      ],
+      "lv": 3.2,
+      "conf": [],
+      "topic": "factoring",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "b_ns_psq_fast",
+      "strand": "B",
+      "title": "Mengenali kuadrat sempurna",
+      "en": "Spotting perfect squares",
+      "req": [
+        "b_sq"
+      ],
+      "lv": 3.1,
+      "conf": [],
+      "topic": "factoring",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "b_ns_vieta_pairs",
+      "strand": "B",
+      "title": "Dua bilangan dari jumlah dan hasil kali",
+      "en": "Two numbers from sum and product",
+      "req": [
+        "b_fac_tri"
+      ],
+      "lv": 3.2,
+      "conf": [],
+      "topic": "factoring",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7,
+        "probe": false
+      }
+    },
+    {
+      "id": "b_ns_rat_fast",
+      "strand": "B",
+      "title": "Merasionalkan penyebut dengan cepat",
+      "en": "Rationalising quickly",
+      "req": [
+        "b_rad_simp"
+      ],
+      "lv": 3.0,
+      "conf": [],
+      "topic": "radicals",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7,
+        "probe": false
+      }
+    },
+    {
+      "id": "d_ns_pyth_prim",
+      "strand": "D",
+      "title": "Tripel Pythagoras dasar",
+      "en": "Primitive Pythagorean triples",
+      "req": [
+        "d_pyth"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "d_ns_pyth_scaled",
+      "strand": "D",
+      "title": "Kelipatan tripel Pythagoras",
+      "en": "Scaled Pythagorean triples",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.8,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8,
+        "probe": false
+      }
+    },
+    {
+      "id": "d_ns_special_tri",
+      "strand": "D",
+      "title": "Sisi segitiga istimewa",
+      "en": "Sides of special triangles",
+      "req": [
+        "d_special_r"
+      ],
+      "lv": 3.6,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8,
+        "probe": false
+      }
+    },
+    {
+      "id": "d_ns_rad_sym",
+      "strand": "D",
+      "title": "Sudut simetris dalam radian",
+      "en": "Symmetric angles in radians",
+      "req": [
+        "d_rad"
+      ],
+      "lv": 3.6,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x2",
+      "strand": "A",
+      "title": "4 ÷ 2",
+      "en": "4 ÷ 2",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x3",
+      "strand": "A",
+      "title": "6 ÷ 2 · 6 ÷ 3",
+      "en": "6 ÷ 2 · 6 ÷ 3",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x4",
+      "strand": "A",
+      "title": "8 ÷ 2 · 8 ÷ 4",
+      "en": "8 ÷ 2 · 8 ÷ 4",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x5",
+      "strand": "A",
+      "title": "10 ÷ 2 · 10 ÷ 5",
+      "en": "10 ÷ 2 · 10 ÷ 5",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x6",
+      "strand": "A",
+      "title": "12 ÷ 2 · 12 ÷ 6",
+      "en": "12 ÷ 2 · 12 ÷ 6",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x7",
+      "strand": "A",
+      "title": "14 ÷ 2 · 14 ÷ 7",
+      "en": "14 ÷ 2 · 14 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x8",
+      "strand": "A",
+      "title": "16 ÷ 2 · 16 ÷ 8",
+      "en": "16 ÷ 2 · 16 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x9",
+      "strand": "A",
+      "title": "18 ÷ 2 · 18 ÷ 9",
+      "en": "18 ÷ 2 · 18 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x3",
+      "strand": "A",
+      "title": "9 ÷ 3",
+      "en": "9 ÷ 3",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x4",
+      "strand": "A",
+      "title": "12 ÷ 3 · 12 ÷ 4",
+      "en": "12 ÷ 3 · 12 ÷ 4",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x5",
+      "strand": "A",
+      "title": "15 ÷ 3 · 15 ÷ 5",
+      "en": "15 ÷ 3 · 15 ÷ 5",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x6",
+      "strand": "A",
+      "title": "18 ÷ 3 · 18 ÷ 6",
+      "en": "18 ÷ 3 · 18 ÷ 6",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x7",
+      "strand": "A",
+      "title": "21 ÷ 3 · 21 ÷ 7",
+      "en": "21 ÷ 3 · 21 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x8",
+      "strand": "A",
+      "title": "24 ÷ 3 · 24 ÷ 8",
+      "en": "24 ÷ 3 · 24 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x9",
+      "strand": "A",
+      "title": "27 ÷ 3 · 27 ÷ 9",
+      "en": "27 ÷ 3 · 27 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x4",
+      "strand": "A",
+      "title": "16 ÷ 4",
+      "en": "16 ÷ 4",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x5",
+      "strand": "A",
+      "title": "20 ÷ 4 · 20 ÷ 5",
+      "en": "20 ÷ 4 · 20 ÷ 5",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x6",
+      "strand": "A",
+      "title": "24 ÷ 4 · 24 ÷ 6",
+      "en": "24 ÷ 4 · 24 ÷ 6",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x7",
+      "strand": "A",
+      "title": "28 ÷ 4 · 28 ÷ 7",
+      "en": "28 ÷ 4 · 28 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x8",
+      "strand": "A",
+      "title": "32 ÷ 4 · 32 ÷ 8",
+      "en": "32 ÷ 4 · 32 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x9",
+      "strand": "A",
+      "title": "36 ÷ 4 · 36 ÷ 9",
+      "en": "36 ÷ 4 · 36 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x5",
+      "strand": "A",
+      "title": "25 ÷ 5",
+      "en": "25 ÷ 5",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x6",
+      "strand": "A",
+      "title": "30 ÷ 5 · 30 ÷ 6",
+      "en": "30 ÷ 5 · 30 ÷ 6",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x7",
+      "strand": "A",
+      "title": "35 ÷ 5 · 35 ÷ 7",
+      "en": "35 ÷ 5 · 35 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x8",
+      "strand": "A",
+      "title": "40 ÷ 5 · 40 ÷ 8",
+      "en": "40 ÷ 5 · 40 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x9",
+      "strand": "A",
+      "title": "45 ÷ 5 · 45 ÷ 9",
+      "en": "45 ÷ 5 · 45 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x6",
+      "strand": "A",
+      "title": "36 ÷ 6",
+      "en": "36 ÷ 6",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x7",
+      "strand": "A",
+      "title": "42 ÷ 6 · 42 ÷ 7",
+      "en": "42 ÷ 6 · 42 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x8",
+      "strand": "A",
+      "title": "48 ÷ 6 · 48 ÷ 8",
+      "en": "48 ÷ 6 · 48 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x9",
+      "strand": "A",
+      "title": "54 ÷ 6 · 54 ÷ 9",
+      "en": "54 ÷ 6 · 54 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_7x7",
+      "strand": "A",
+      "title": "49 ÷ 7",
+      "en": "49 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          7,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_7x8",
+      "strand": "A",
+      "title": "56 ÷ 7 · 56 ÷ 8",
+      "en": "56 ÷ 7 · 56 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          7,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_7x9",
+      "strand": "A",
+      "title": "63 ÷ 7 · 63 ÷ 9",
+      "en": "63 ÷ 7 · 63 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          7,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_8x8",
+      "strand": "A",
+      "title": "64 ÷ 8",
+      "en": "64 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          8,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_8x9",
+      "strand": "A",
+      "title": "72 ÷ 8 · 72 ÷ 9",
+      "en": "72 ÷ 8 · 72 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          8,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_9x9",
+      "strand": "A",
+      "title": "81 ÷ 9",
+      "en": "81 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          9,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_primefac",
+      "strand": "A",
+      "title": "Faktorisasi prima cepat",
+      "en": "Quick prime factorisation",
+      "req": [
+        "a_primefac"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "factors",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_prime",
+      "strand": "A",
+      "title": "Prima atau bukan",
+      "en": "Prime or not",
+      "req": [
+        "a_prime",
+        "a_divis"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "factors",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_missing",
+      "strand": "A",
+      "title": "Faktor yang hilang",
+      "en": "Missing factor",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 1.2,
+      "conf": [],
+      "topic": "factors",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_gcf_lcm",
+      "strand": "A",
+      "title": "FPB dan KPK cepat",
+      "en": "Quick GCF and LCM",
+      "req": [
+        "a_gcf",
+        "a_lcm"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "factors",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_sqfactor",
+      "strand": "A",
+      "title": "Faktor kuadrat terbesar",
+      "en": "Largest square factor",
+      "req": [
+        "a_factors",
+        "a_sqrt"
+      ],
+      "lv": 1.9,
+      "conf": [],
+      "topic": "factors",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "a_ns_pow35",
+      "strand": "A",
+      "title": "Pangkat dari 3, 4, 5, dan 6",
+      "en": "Powers of 3, 4, 5 and 6",
+      "req": [
+        "a_pow"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "probe": false
+      }
+    },
+    {
+      "id": "b_ns_samebase",
+      "strand": "B",
+      "title": "Menyamakan basis",
+      "en": "Same base",
+      "req": [
+        "b_exp_pow",
+        "b_exp_fr_eval"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "exponents",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7,
+        "probe": false
+      }
+    },
+    {
+      "id": "i_ns_usub",
+      "strand": "I",
+      "title": "Memilih substitusi",
+      "en": "Choosing the substitution",
+      "req": [
+        "i_sub"
+      ],
+      "lv": 6.9,
+      "conf": [],
+      "topic": "subst",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "i_ns_method",
+      "strand": "I",
+      "title": "Memilih cara mengintegralkan",
+      "en": "Choosing how to integrate",
+      "req": [
+        "i_sub",
+        "p_anti"
+      ],
+      "lv": 7.0,
+      "conf": [],
+      "topic": "subst",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
+      }
+    },
+    {
+      "id": "l_ns_form",
+      "strand": "L",
+      "title": "Mengenali bentuk limit",
+      "en": "Spotting the form of a limit",
+      "req": [
+        "l_form",
+        "l_atinf"
+      ],
+      "lv": 5.7,
+      "conf": [],
+      "topic": "limit_inf",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "probe": false
       }
     }
   ],

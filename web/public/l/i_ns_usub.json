@@ -1,0 +1,1 @@
+{"idea":"Cari fungsi dalam yang turunannya juga muncul sebagai faktor, boleh beda konstanta. Fungsi dalam itulah $u$.","ex":"i_ns_usub.1","rule":"\\int f(g(x))\\,g'(x)\\,dx\\ \\Rightarrow\\ u=g(x)","trap":"Jangan memilih seluruh pangkat atau akarnya. Pilih yang ada di dalamnya."}

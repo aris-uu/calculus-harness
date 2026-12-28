@@ -10,6 +10,10 @@ export function independent(a: Attempt) {
   return a.mode !== "guided" && a.first === "right" && a.out === "right" && a.help <= 2;
 }
 export const demonstrated = (state: Status) => state === "can" || state === "held" || state === "refresh";
+const needOf = (g: Graph, id: string) => {
+  const n = g.byId.get(id)?.qs.reduce((sum, q) => sum + q.n, 0) ?? 0;
+  return n > 0 ? Math.min(3, n) : 3;
+};
 const version = (a: Attempt) => a.q + "/" + a.v;
 interface Evidence {
   belief: number;
@@ -55,7 +59,7 @@ const cache = new WeakMap<Graph, Replay>();
 const intervalSize = 128;
 // Bump when the evidence rules change. A new graph, probe, timezone, or
 // out-of-order import invalidates the prefix. Attempt ids are immutable.
-const stamp = (g: Graph) => JSON.stringify([2, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
+const stamp = (g: Graph) => JSON.stringify([3, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
 function pack(g: Graph, r: Replay) {
   const { log, data, lost, recovered, ...rest } = r;
   const index = new Map(log.map((a, i) => [a.id, i]));
@@ -120,6 +124,9 @@ export function fast(g: Graph, a: Attempt) {
 
 // ---- quickness ----
 
+/** How long the next answer to a basic skill may take to think of and still be quick, in ms. As of the last replay. */
+export const allowance = (g: Graph, id: string) => allowed(cache.get(g)?.pace ?? [], g.byId.get(id)?.auto?.s ?? 5);
+
 /** Notes how long an answer to a basic skill took to think of. */
 function time(g: Graph, r: Replay, a: Attempt) {
   const own = a.skills.length === 1 ? g.byId.get(a.skills[0]) : undefined;
@@ -135,8 +142,9 @@ function time(g: Graph, r: Replay, a: Attempt) {
   }
 }
 const FLUENT = 2; // quick days
-/** Quick in the first test counts at once, as a skill known from it does, until practice shows it slow. */
-function fluency(known: boolean, entries: Timed[] = []): Fluency {
+/** Quick in the first test counts at once, as a skill known from it does, until practice shows it slow.
+ * fact: a single fact can't be guessed quickly, so once is enough for a day, as long as most answers were quick. */
+function fluency(known: boolean, entries: Timed[] = [], fact = false): Fluency {
   const timed = entries.filter(x => !x.part).sort((a, b) => a.t - b.t), tests = timed.filter(x => x.test);
   const tested = tests.length ? tests.at(-1)!.quick : entries.some(x => x.part);
   const by = new Map<string, Timed[]>();
@@ -145,7 +153,7 @@ function fluency(known: boolean, entries: Timed[] = []): Fluency {
   const days = [...by.values()].flatMap(xs => {
     const right = xs.filter(x => x.ok), ms = right.map(x => x.ms).sort((a, b) => a - b), n = right.filter(x => x.quick).length;
     if (ms.length) dull = n < right.length / 2;
-    return ms.length ? [{ t: xs.at(-1)!.t, ms: ms[ms.length >> 1], quick: (n > 1 || right.some(x => x.test)) && n >= 0.75 * xs.length }] : [];
+    return ms.length ? [{ t: xs.at(-1)!.t, ms: ms[ms.length >> 1], quick: fact ? n > xs.length / 2 : (n > 1 || right.some(x => x.test)) && n >= 0.75 * xs.length }] : [];
   });
   const last = timed.at(-1), late = !!last?.step && !last.quick, quick = days.filter(d => d.quick).length;
   const slow = late || dull;
@@ -204,7 +212,7 @@ function apply(g: Graph, r: Replay, a: Attempt) {
       e.wins.add(version(a));
       e.mixed ||= !a.labelled || a.mode === "check" || a.mode === "mock";
       if (e.passed !== undefined && a.t >= e.due!) e.held = true;
-      if (e.wins.size >= 3 && e.mixed && e.passed === undefined) {
+      if (e.wins.size >= needOf(g, id) && e.mixed && e.passed === undefined) {
         e.passed = a.t; e.gap = false;
       }
     }
@@ -244,7 +252,8 @@ function view(g: Graph, r: Replay, now: number): Learner {
     const recall = e.memory ? retrievability(e.memory, (now - e.last!) / DAY) : 1;
     const state = e.passed !== undefined ? now >= e.due! ? "refresh" : e.held ? "held" : "can"
       : e.wins.size || e.gap ? "learning" : "new";
-    skills.set(id, { state, p: e.belief * recall, wins: Math.min(e.mixed ? 3 : 2, e.wins.size),
+    const need = needOf(g, id);
+    skills.set(id, { state, p: e.belief * recall, wins: Math.min(e.mixed ? need : Math.max(0, need - 1), e.wins.size),
       passed: e.passed, due: e.due, n: e.seen.length, seen: e.seen, gap: e.gap });
   }
   const then = [...r.recovered.values()].sort((a, b) => b.t - a.t);
@@ -268,7 +277,10 @@ function view(g: Graph, r: Replay, now: number): Learner {
     const group = inherits(id);
     if (group) return known(group);
     const s = status(id);
-    return s === "placed" || demonstrated(s);
+    if (s === "placed" || demonstrated(s)) return true;
+    // a fact is known once it went right: there is nothing more to it, whatever its family's state
+    const e = data.get(id);
+    return !!g.byId.get(id)?.auto?.group && !e?.gap && (e?.wins.size ?? 0) > 0;
   };
   const verdict = (id: string): Verdict | undefined => {
     const s = status(id);
@@ -277,7 +289,7 @@ function view(g: Graph, r: Replay, now: number): Learner {
   const l: Learner = {
     state, p,
     status, known, verdict,
-    mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: 3 }),
+    mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: needOf(g, id) }),
     // facts come back in the warm-ups of their family, not one by one
     due: () => [...skills.keys()].filter(id => state(id) === "refresh" && !isAtomic(g.byId.get(id)!)).sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
     topic(id) {
@@ -319,7 +331,7 @@ function view(g: Graph, r: Replay, now: number): Learner {
       const node = g.byId.get(id);
       if (!node || !isSkill(node)) return undefined;
       const group = inherits(id);
-      return group ? { state: known(group) ? "can" : "no", days: [], slow: false } : fluency(known(id), data.get(id)?.timed);
+      return group ? { state: known(group) ? "can" : "no", days: [], slow: false } : fluency(known(id), data.get(id)?.timed, !!g.byId.get(id)?.auto?.group);
     },
     fixed: () => [...skills.keys()].filter(id => (skills.get(id)!.passed ?? -Infinity) >= now - 7 * DAY)
       .sort((a, b) => skills.get(b)!.passed! - skills.get(a)!.passed!),

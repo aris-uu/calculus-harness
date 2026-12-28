@@ -1,0 +1,1 @@
+{"idea":"Urutan perkalian boleh diubah. Cari dulu dua faktor yang hasil kalinya $10$, $100$, atau $1000$, lalu kalikan dengan faktor lainnya.","ex":"a_ns_mul_pair.1","rule":"2\\times5=10 \\qquad 4\\times25=100 \\qquad 8\\times125=1000","trap":"Setelah $4\\times25=100$, faktor $17$ tetap dikalikan: $100\\times17=1700$. Jangan dijumlahkan menjadi $117$."}

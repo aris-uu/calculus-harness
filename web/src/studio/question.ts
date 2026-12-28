@@ -25,7 +25,7 @@ import {
 } from "./api.ts";
 
 const ALL_KINDS: QKind[] = ["input", "mc", "tap", "flaw", "order", "match", "signs", "numline", "graph"];
-const INPUT_FORMS = ["", "any", "decimal", "fraction", "lowest", "expanded", "factored", "single", "surd", "ratden"];
+const INPUT_FORMS = ["", "any", "decimal", "fraction", "lowest", "expanded", "factored", "single", "surd", "ratden", "primes"];
 
 export interface QuestionEditorState {
   owner: string;

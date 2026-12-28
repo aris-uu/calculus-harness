@@ -51,7 +51,7 @@ export async function show(root: HTMLElement, id: string) {
       ${p.length > 2 ? chart(p.map((d) => ({ v: d.ms, value: secs(d.ms), when: day(d.t) })), at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}
       ${f.state === "can" && quick ? html`<p class="body-l">${L(`Cepat dan benar di ${quick} hari`, `Quick and right on ${quick} ${quick === 1 ? "day" : "days"}`)}</p>` : nothing}</section>`;
   };
-  const acts = f && !summary ? html`<md-text-button class="mid" @click=${() => go({ t: "skill", id })}>${L("Latihan lagi", "Practise again")}</md-text-button><md-filled-button class="mid" @click=${() => go({ t: "warm", id })}>${icon("bolt", "icon")}${L("Latih 1 menit", "Practise 1 minute")}</md-filled-button>` : html`${ready ? html`<md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise again")}</md-filled-button>`
+  const acts = (f || parent) && !summary ? html`<md-text-button class="mid" @click=${() => go({ t: "skill", id })}>${L("Latihan lagi", "Practise again")}</md-text-button><md-filled-button class="mid" href="#/latih/${id}">${icon("bolt", "icon")}${L("Latih 1 menit", "Practise 1 minute")}</md-filled-button>` : html`${ready ? html`<md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise again")}</md-filled-button>`
     : html`<md-text-button class="mid" @click=${() => go({ t: "test", id })}>${L("Aku sudah bisa", "I can do this")}</md-text-button><md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan", "Practise")}</md-filled-button>`}`;
   const draw = () => {
     if (!alive) return;
@@ -63,7 +63,7 @@ export async function show(root: HTMLElement, id: string) {
         ${summary ? html`<section class="family"><h2 class="sec">${L("Grid kefasihan", "Fluency grid")}</h2>
           <p class="body-m muted">${summary}</p>
           ${fluencyGrid(g, learner, id, selected, k => { selected = k; draw(); })}
-          <md-filled-tonal-button @click=${() => go({ t: "warm", id })}>${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
+          <md-filled-tonal-button href="#/latih/${id}">${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
         </section>` : nothing}
         ${lesson ? html`<section class="lesson"><p class="idea">${text(lesson.idea)}</p>
           ${lesson.rule ? html`<div class="rule scroll">${tex(lesson.rule, true)}</div>` : nothing}

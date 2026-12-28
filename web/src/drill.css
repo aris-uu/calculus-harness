@@ -1,0 +1,37 @@
+/* a drill: everything keeps its place from one question to the next */
+.drill { display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; width: 100%; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: 8px 16px 16px; }
+.drill header { display: flex; align-items: center; gap: 12px; min-height: 48px; font-variant-numeric: tabular-nums; }
+.drill .clock { flex: 1; height: 8px; border-radius: 4px; background: var(--md-sys-color-secondary-container); overflow: hidden; }
+.drill .clock i { display: block; height: 100%; background: var(--md-sys-color-primary); transform-origin: left; }
+.drill .ask { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.drill .p { font-size: 32px; line-height: 48px; max-width: 100%; }
+.drill .work { width: 100%; }
+.drill .x { display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-width: 200px; padding: 0 16px; height: 72px; border-radius: 16px; background: var(--md-sys-color-surface-container-high); font-size: 40px; font-variant-numeric: tabular-nums; }
+.drill .right .x { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.drill .wrong .x { box-shadow: inset 0 0 0 2px var(--md-sys-color-error); }
+.drill .fix { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 88px; }
+.drill .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.drill .pad button { display: grid; place-items: center; height: 56px; border: 0; border-radius: 16px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font-family: inherit; touch-action: manipulation; cursor: pointer; }
+.drill .pad button:active { background: var(--md-sys-color-secondary-container); }
+.drill footer { display: flex; justify-content: center; gap: 8px; min-height: 48px; }
+.drill .muted { color: var(--md-sys-color-on-surface-variant); }
+.drill .sum { flex: 1; display: grid; align-content: start; gap: 16px; min-width: 0; }
+.drill .sum h1, .drill .sum p { margin: 0; }
+.drill .sum ul { list-style: none; margin: 0; padding: 0; }
+.drill .sum li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.drill .names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.drill .names button { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; border: 0; border-radius: 16px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font-family: inherit; text-align: left; touch-action: manipulation; cursor: pointer; }
+.drill .names button.ok { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.drill .names kbd { font: inherit; opacity: .6; }
+/* a figure takes the height that is left, so that the keypad stays on the screen */
+.drill .p > svg { display: block; max-width: 100%; max-height: clamp(128px, 100dvh - 600px, 280px); margin: 8px auto 0; }
+.drill .wrong .p > svg { max-height: clamp(88px, 100dvh - 704px, 280px); }
+.drill .p:has(> svg) { font-size: 20px; line-height: 28px; }
+.drill .ask:has(.p > svg) .fix { min-height: 0; }
+.drill .x .l { font-size: 32px; color: var(--md-sys-color-on-surface-variant); }
+@media (max-height: 740px) {
+  .drill { gap: 8px; }
+  .drill .ask { gap: 8px; }
+  .drill .pad button { height: 48px; }
+  .drill .x { height: 56px; }
+}

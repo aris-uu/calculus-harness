@@ -1,0 +1,152 @@
+{
+  "owner": "a_ns_prime",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Apakah $#n#$ bilangan prima?",
+      "right": "Prima",
+      "wrongs": [
+        [
+          "Bukan prima",
+          "a_prime",
+          "$2$, $3$, $5$, dan $7$ tidak membagi $#n#$, dan $11^2=121$ sudah lebih besar."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Coba prima kecil",
+          "line": "2,\\ 3,\\ 5,\\ 7\\nmid#n#",
+          "skill": "a_divis",
+          "why": "Kalau $#n#$ punya faktor, salah satunya kurang dari $11$.",
+          "ask": "Apakah $2$, $3$, $5$, atau $7$ membagi $#n#$?"
+        }
+      ],
+      "params": {
+        "n": [
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89,
+          97
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apakah $#n#$ bilangan prima?",
+      "right": "Bukan prima",
+      "wrongs": [
+        [
+          "Prima",
+          "a_prime",
+          "$#n#=#f#\\times#n/f#$."
+        ]
+      ],
+      "let": {
+        "n": "r[0]",
+        "f": "r[1]"
+      },
+      "steps": [
+        {
+          "do": "Coba prima kecil",
+          "line": "#n#=#f#\\times#n/f#",
+          "skill": "a_divis",
+          "why": "$#f#$ membagi $#n#$, jadi ada faktor selain $1$ dan $#n#$.",
+          "ask": "Prima kecil mana yang membagi $#n#$?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            21,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            33,
+            3
+          ],
+          [
+            39,
+            3
+          ],
+          [
+            49,
+            7
+          ],
+          [
+            51,
+            3
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            69,
+            3
+          ],
+          [
+            77,
+            7
+          ],
+          [
+            81,
+            3
+          ],
+          [
+            87,
+            3
+          ],
+          [
+            91,
+            7
+          ],
+          [
+            93,
+            3
+          ],
+          [
+            99,
+            3
+          ],
+          [
+            119,
+            7
+          ],
+          [
+            121,
+            11
+          ],
+          [
+            133,
+            7
+          ]
+        ]
+      }
+    }
+  ]
+}
