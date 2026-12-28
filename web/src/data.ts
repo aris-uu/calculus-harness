@@ -1,14 +1,12 @@
 // The built content: public/graph.json (skills, compound questions, topics, papers), public/q/<skill>.json (question versions), public/l/<skill>.json (lessons).
 // English texts are the same files under public/en/. The shapes below are written by content/dsl.py.
 import type { ComboMeta, NodeMeta, QKind, QMeta } from "./engine.ts";
-import { apply, reword } from "./copy.ts";
-import { edits } from "./edits.ts";
 import { lang } from "./i18n.ts";
 import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
 /** topic: the group it stands in; every skill has one. basic: it has to become automatic; its short questions, the seconds a fluent student thinks at most, and the other basic skills inside each question (u). drill: the basic skills its steps use, the most used first. */
-export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; conf: string[]; topic: string; les?: 1; basic?: { q: string[]; s: number; u?: Record<string, string[]> }; drill?: string[] }
+export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; description?: string; conf: string[]; topic: string; les?: 1; basic?: { q: string[]; s: number; u?: Record<string, string[]> }; drill?: string[] }
 /** A topic: a group of skills. skills and strand (the area it is listed under) follow from the skills themselves. */
 export interface Gate { id: string; title: string; en: string; strand: string; skills: string[] }
 /** An exam-style problem over several skills. Ids start with "x_". */
@@ -43,7 +41,7 @@ export interface PlotSpec {
   vlines?: string[]; hlines?: string[];
 }
 /** p: prompt, text with $LaTeX$. f: an SVG figure. g: an interactive plot. msg: why the right answer is right. */
-interface Common { p: string; f?: string; g?: PlotSpec; st?: Step[]; msg?: string }
+interface Common { p: string; f?: string; g?: PlotSpec; st?: Step[]; hints?: string[]; msg?: string }
 export interface InputVariant extends MathVariant, Omit<Common, "p" | "f"> { w?: Work }
 /** Choice question: o[0] is right (shuffle before showing); t[i] is the skill that option i points to, m[i] the response to it. Options may be SVG strings. */
 export interface ChoiceVariant extends Common { o: string[]; t?: string[]; m?: string[] }
@@ -70,8 +68,7 @@ export const isChoice = (v: Variant): v is ChoiceVariant => "o" in v;
 export const isInput = (v: Variant): v is InputVariant => "a" in v;
 
 const qm = ([id, kind, n, opts, st]: [string, QKind, number, number, 1?]): QMeta => ({ id, kind, n, opts, ...(st ? { steps: true } : {}) });
-// Production groups lessons and topic banks by content hash. The editor
-// and dev server keep using the individual, readable source files.
+// Production groups lessons and topic banks by content hash. The dev server keeps using the individual, readable source files.
 const manifest = /* bank manifest */ undefined as undefined | { paths: Record<string,string>; integrity: Record<string,string> };
 const packs = new Map<string, Promise<Record<string, any>>>();
 async function json(path: string) {
@@ -87,13 +84,6 @@ async function json(path: string) {
 }
 /** Texts in the chosen language; Indonesian where a file has no translation. */
 const local = (path: string) => (lang === "en" ? json(`en/${path}`).catch(() => json(path)) : json(path));
-/** Titles changed on the admin page. */
-async function retitle(g: any) {
-  const all = await edits();
-  if (all.length) for (const [xs, mark] of [[g.nodes, ""], [g.strands, "s:"], [g.gates, "g:"], [g.quizzes, "z:"]] as const)
-    for (const x of xs ?? []) { const mine = all.filter((e) => e.at === mark + x.id); if (mine.length) x.title = reword(x.title, mine); }
-  return g;
-}
 const kept = <T>(m: Map<string, Promise<T>>, k: string, get: () => Promise<T>) => { let p = m.get(k); if (!p) { p = get(); m.set(k, p); p.catch(() => m.delete(k)); } return p; };
 
 let graph: Promise<Graph> | undefined;
@@ -110,7 +100,7 @@ export function prepare(g: any): Graph {
   return g as Graph;
 }
 export function loadGraph(): Promise<Graph> {
-  if (!graph) { graph = json("graph.json").then(retitle).then(prepare); graph.catch(() => { graph = undefined; }); }
+  if (!graph) { graph = json("graph.json").then(prepare); graph.catch(() => { graph = undefined; }); }
   return graph;
 }
 /** What has to be there before a topic: what its skills build on from other topics. */
@@ -126,17 +116,11 @@ export function full(qs: (Question & { st?: Partial<Step>[] })[]): Question[] {
 }
 const questions = new Map<string, Promise<Question[]>>(), lessons = new Map<string, Promise<Lesson>>();
 /** Questions of one skill or exam problem, or of all compound questions ("_combo"). */
-export const loadQuestions = (id: string) => kept(questions, id, () => local(`q/${id}.json`).then(full).then(async (qs) => apply(qs, await edits())));
+export const loadQuestions = (id: string) => kept(questions, id, () => local(`q/${id}.json`).then(full));
 /** Question ids are "<skill or exam problem>.<n>"; compound ones start with "m_". */
 export async function loadQuestion(qid: string): Promise<Question> {
   const f = qid.startsWith("m_") ? "_combo" : qid.split(".")[0];
   return (await loadQuestions(f)).find((q) => q.id === qid)!;
 }
-/** For the editor: as built, without the changes made there. */
-export const built = {
-  texts: () => json("texts.json") as Promise<Record<string, [n: number, role: string, text: string][]>>,
-  questions: async (at: string) => (full(await json(`q/${at.startsWith("m_") ? "_combo" : at}.json`)) as Question[]).filter((q) => q.id.split(".")[0] === at),
-  lesson: (at: string) => json(`l/${at}.json`) as Promise<Lesson>,
-};
 /** Only for skills with `les`. */
-export const loadLesson = (id: string) => kept(lessons, id, () => local(`l/${id}.json`).then(async (l) => apply(l, await edits(), id)));
+export const loadLesson = (id: string) => kept(lessons, id, () => local(`l/${id}.json`));

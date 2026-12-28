@@ -178,12 +178,24 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   function backToWork(x?: Card) { m.card = x; draw(); mountWork(); c.save({ ...d, ms: time.ms() }); draw(); show(); }
 
   // ---- help ----
+  // Question-wide hints precede the first step. Keep the count on the card
+  // so a restored draft can continue without advancing the step's own levels.
+  const hints = v.hints?.filter(h => h.trim()) ?? [];
+  type HintCard = Extract<Card, { t: "hint" }> & { authored?: number };
+  let authored = m.card?.t === "hint" ? (m.card as HintCard).authored ?? 0 : 0;
+  const moreHints = (step: number) => step === 0 && !m.reached && authored < hints.length;
   const has = (step: number) => levels(st, step, { rule: rules.has(skillAt(st, step, own)), alike: !!alike });
   const refocus = () => { if (phase === "work") { input?.focus(); ws?.focus(); } };
   function hint(least: number = 0) {
     if (m.card?.t === "ask") { const s = m.card.step; backToWork(); d.at = s; }
     const { step, other } = where();
     if (m.hintAt !== step) { m.hintAt = step; m.reached = 0; m.shown = []; }
+    if (moreHints(step)) {
+      const level = ++authored === 1 ? 1 : 2;
+      d.help = more(d.help, level);
+      const card: HintCard = { t: "hint", step, level, authored };
+      say(card); refocus(); return;
+    }
     const free = st?.[step]?.k && given.includes(st[step].k!), lv = free ? 5 : nextLevel(has(step), Math.max(m.reached ?? 0, least));
     if (!lv || (lv === 5 && m.reached === 5)) return void openTheKey();
     give(lv, step, other);
@@ -192,7 +204,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (m.hintAt !== step) m.shown = [];
     m.shown = [...new Set([...(m.shown ?? []), level])]; d.help = more(d.help, level); m.reached = Math.max(level, m.hintAt === step ? m.reached ?? 0 : 0); m.hintAt = step;
     if (level === 5 && st) { d.steps = Math.max(d.steps, step + 1); d.at = Math.min(step + 1, st.length - 1); }
-    say({ t: "hint", level, step, ...(other ? { other } : {}) });
+    say({ t: "hint", level, step, ...(other ? { other } : {}), ...(step === 0 && authored ? { authored } : {}) });
     if (level === 4) openExample(); else refocus();
   }
   const openExample = () => { if (alike) over = openAlike(c.g, alike, own, refocus); };
@@ -268,6 +280,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     const s = st?.[step], on = new Set(m.shown ?? [lv]), sk = skillAt(st, step, own), r = rules.get(sk), n = accepted().length, next = upNext();
     const links = [on.has(3) && r?.rule ? html`<md-text-button @click=${() => void lesson(sk)}>${L("Buka penjelasan", "Open the explanation")}</md-text-button>` : nothing, on.has(4) ? html`<md-text-button @click=${openExample}>${L("Contoh serupa", "Similar example")}</md-text-button>` : nothing, next ? nothing : stepsLink()];
     return html`<div class="card hint">
+      ${step === 0 ? hints.slice(0, authored).map(h => html`<p class="body-l">${text(h)}</p>`) : nothing}
       ${other ? html`<p class="body-m">${L("Petunjuk ini memakai cara yang berbeda dari caramu.", "This hint uses a different method from yours.")}</p>` : nothing}
       ${on.has(1) && s ? html`<p class="body-l">${n && !other ? (n === 1 ? L("Baris 1 benar. ", "Line 1 is right. ") : L(`Baris 1 sampai ${n} benar. `, `Lines 1 to ${n} are right. `)) : nothing}${step || n ? L("Berikutnya: ", "Next: ") : L("Mulai dari: ", "Start with: ")}${text(lower(s.d))}.</p>` : nothing}
       ${on.has(2) && s?.q ? html`<p class="body-l">${text(s.q)}</p>` : nothing}
@@ -279,6 +292,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   /** The name of the next hint for the same step; empty when there is none, or the student has moved on. */
   function upNext(): string {
     const x = m.card; if (x?.t !== "hint" || where().step !== x.step) return "";
+    if (moreHints(x.step)) return L("Petunjuk lagi", "Another hint");
     const lv = nextLevel(has(x.step), m.reached ?? 0);
     return lv === null ? L("Lihat kunci", "See the solution") : { 1: L("Petunjuk", "Hint"), 2: L("Petunjuk lagi", "Another hint"), 3: L("Lihat aturannya", "See the rule"), 4: L("Lihat contoh serupa", "See a similar example"), 5: L("Lihat jawaban langkah ini", "See the answer to this step") }[lv];
   }
@@ -301,7 +315,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     if (dead) return;
     const menu: Item[] = [{ icon: "link", label: L("Salin tautan soal", "Copy link to the problem"), run: () => void copyLink(a.q, n) }];
     if (phase === "work" && !quiet) menu.push({ icon: "skip", label: L("Lewati soal ini", "Skip this problem"), run: () => void skip() });
-    const helps = !quiet && (st || rules.has(own) || alike), title = a.labelled ? nameOf(c.g, own) : quietTitle[a.mode]?.() ?? "";
+    const helps = !quiet && (hints.length || st || rules.has(own) || alike), title = a.labelled ? nameOf(c.g, own) : quietTitle[a.mode]?.() ?? "";
     const tools = html`<div class="pv-tools">${quiet
       ? html`<md-text-button @click=${() => void skip()}>${L("Belum tahu", "I don't know yet")}</md-text-button><span class="sp"></span>`
       : html`${helps ? html`<md-text-button ?disabled=${m.card?.t === "hint" && !!upNext()} @click=${() => hint()}>${icon("bulb", "icon")}${L("Petunjuk", "Hint")}</md-text-button>` : nothing}<md-text-button @click=${stuck}>${L("Aku bingung", "I'm stuck")}</md-text-button><span class="sp"></span>${d.tries ? html`<md-text-button @click=${openTheKey}>${L("Kunci", "Solution")}</md-text-button>` : nothing}`}</div>`;

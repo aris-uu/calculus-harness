@@ -19,7 +19,10 @@ export const screens = (id) => [
   ["hasil", "#/hasil", (p) => p.locator(".area").nth(1).click()],
   ["hasil topik", "#/hasil", (p) => p.locator("md-primary-tab").nth(1).click()], ["hasil jawaban", "#/hasil", (p) => p.locator("md-primary-tab").nth(2).click()],
   ["kelola", "#/kelola"], ["kelola orang", "#/kelola/orang/a", (p) => p.locator(".group button.row").first().click()], ["kelola latihan", "#/kelola/orang/a", async (p) => { await p.locator("#tab-log").click(); await p.locator(".log button.row").first().click(); }],
-  ["kelola teks", "#/kelola/teks", (p) => p.locator(".area button.row").first().click()], ["kelola ubah", `#/kelola/teks/${id.skill}`, (p) => p.locator("section:last-of-type button.row").first().click()],
+  ["kelola analitik", "#/kelola/analitik", p => p.locator(".activity").waitFor()],
+  ["kelola kelas", "#/kelola/kelas", p => p.locator(".remove button").first().waitFor()],
+  ["kelola basis-data", "#/kelola/basis-data", p => p.locator(".reports").waitFor()],
+  ["kelola tes", "#/kelola/orang/a", async p => { await p.locator("#tab-test").click(); await p.locator(".log button.row").first().click(); }],
   ["setelan", "#/setelan"], ["cetak", "#/cetak"], ["kelas", "#/kelas"], ["graf", "#/graf"],
   ["tes", "#/cek/lagi"], ["cepat", "#/cek/cepat"], ["masuk", "#/", async (p) => { await p.evaluate(() => { localStorage.clear(); localStorage["calc-trainer.users.v1"] = '{"on":true,"names":["Uji"]}'; }); await p.reload({ waitUntil: "networkidle" }); }],
   ...id.kinds.map(([kind, q]) => [`soal ${kind}`, "", (p) => p.evaluate(async ([kind, q]) => { // as it looks while answering, then with the answer shown
@@ -48,7 +51,25 @@ export async function open(browser, url, id, [name, hash, act], w, o = {}) {
     const attempts = run.events.slice(0, 8).map((e, i) => ({ id: `x${i}`, t: now - (8 - i) * 36e5, q: e.q, v: 0, item: e.item, skills: e.uses, out: e.out, first: e.out, help: 0, tries: 1, ms: 2e4, mode: "practice", labelled: true, ...("choice" in e ? { pick: e.choice } : { typed: e.typed }) }));
     await c.route("**/api/admin/people", json({ people: [["a", "Uji", run, 8], ["b", "Uji Dua", null, 0]].map(([id, name, run, answers]) => ({ id, name, email: `${id}@contoh.test`, way: "google", answers, last: run ? now : 0, run })) }));
     await c.route("**/api/admin/answers?*", json({ attempts, since: 8, more: false }));
-    await c.route("**/api/admin/edits", json([{ at: "ui", was: "Keterampilan dasar", now: "Dasar" }, { at: "ui", was: "Tidak ada lagi", now: "x" }]));
+    const skill = id.skill, person = { account: "a", name: "Uji", email: "uji.mahasiswa.panjang@contoh.test", attempts: 8 };
+    await c.route("**/api/admin/analytics", json({
+      summary: { students: 2, active7d: 1, active30d: 1, diagnosticDone: 1, attempts: 86, accuracy: 0.734, firstTryAccuracy: 0.52 },
+      daily: Array.from({ length: 14 }, (_, i) => ({ day: new Date(now - (13 - i) * 864e5).toISOString().slice(0, 10), attempts: i, right: Math.floor(i * .8), firstRight: Math.floor(i * .6) })),
+      hardestSkills: [{ skill, attempts: 8, firstRight: 2, helped: 3, flagged: 1 }], mostHelped: [{ skill, attempts: 8, helped: 3, avgHelp: 2.5 }],
+      flagged: [{ skill, q: attempts[0].q, count: 1 }],
+    }));
+    const room = { code: "ABCDEFGH23", title: "Kalkulus untuk mahasiswa tingkat pertama", teacherId: "a", teacherName: person.name, teacherEmail: person.email };
+    await c.route("**/api/admin/classes", json({ classes: [
+      { ...room, members: 24, activeSummaries: 18, topGaps: [{ skill, n: 12 }] },
+      { ...room, code: "ABCDEFGH24", title: "Kalkulus II", members: 0, activeSummaries: 0, topGaps: [] },
+    ] }));
+    await c.route("**/api/admin/db", json({
+      tables: [{ name: "user", rows: 2, bytes: null }, { name: "question_version", rows: 5, bytes: 2500 }, { name: "attempt_record", rows: 8, bytes: 1200 }],
+      dedup: { totalAttempts: 8, inlineAttempts: 1, versionedAttempts: 7, uniqueVersions: 5, attemptRecordBytes: 1200, questionVersionBytes: 2500,
+        estimatedInlineBytes: 5000, estimatedSavedBytes: 1300, dedupRatio: .26 },
+      rateLimits: [{ ...person, refillAt: Math.floor(now / 1000) + 218, secondsLeft: 218, throttled: true }],
+      anonymousNearCap: [{ owner: "n:uji", name: "Uji", attempts: 19000 }], topAccounts: [person],
+    }));
   }
   const p = await c.newPage(); p.setDefaultTimeout(15000);
   try {

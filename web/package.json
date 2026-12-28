@@ -10,8 +10,7 @@
     "cloud": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
     "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "shot": "node dev/shot.mjs",
-    "results": "node results-download.ts",
-    "copy": "node copy-download.ts"
+    "results": "node results-download.ts"
   },
   "dependencies": {
     "@fontsource-variable/roboto-flex": "^6.0.0",

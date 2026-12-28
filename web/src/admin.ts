@@ -1,10 +1,13 @@
-// Kelola: everyone's progress, one student in detail, and the texts (editor.ts). The server gives data only to the accounts in the ADMINS secret.
+// Production student administration. Every request requires an admin session.
+import "@material/web/button/text-button.js";
+import "@material/web/dialog/dialog.js";
+import type { MdDialog } from "@material/web/dialog/dialog.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
 import { html, nothing, render } from "lit";
 import { basics, speeds } from "./basics.ts";
-import { loadGraph, loadQuestion } from "./data.ts";
+import { loadGraph, loadQuestion, type Graph } from "./data.ts";
 import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
 import { learnerOf } from "./learn/model.ts";
@@ -16,8 +19,8 @@ import { account, type Session } from "./store.ts";
 import "./admin.css";
 
 interface Person { id: string; name: string; email: string; way: string | null; answers: number; last: number; run: Session | null }
-export class Refused extends Error {}
-export async function call<T>(path: string, body?: object): Promise<T> {
+class Refused extends Error {}
+async function call<T>(path: string, body?: object): Promise<T> {
   const r = await fetch(`./api/admin/${path}`, { cache: "no-store", ...(body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, user: account()?.id }) } : {}) });
   if ([401, 403, 404].includes(r.status) || (r.ok && !body && !r.headers.get("content-type")?.startsWith("application/json"))) throw new Refused();
   if (!r.ok) throw new Error(String(r.status));
@@ -45,17 +48,33 @@ export async function show(root: HTMLElement, arg: string): Promise<void | (() =
   const [place, ...rest] = arg.split("/"), id = rest.join("/");
   try {
     if (place === "orang" && id) return await person(root, id);
-    if (place === "teks") return await (await import("./editor.ts")).show(root, id);
+    if (place === "analitik") return await analytics(root);
+    if (place === "kelas") return await classes(root);
+    if (place === "basis-data") return await database(root);
     return await people(root);
   } catch (e) {
     if (!(e instanceof Refused)) throw e;
     render(html`${top({ back: "#/setelan" })}<div class="pg trouble" role="alert"><p class="title-m">${L("Halaman ini hanya untuk pengelola.", "This page is only for the people who run the app.")}</p></div>`, root);
   }
 }
-/** The two halves of the page. */
-export const tabs = (on: 0 | 1) => html`${top({ cls: "w2", back: "#/setelan", title: L("Kelola", "Admin") })}
-  <md-tabs class="adm-tabs" aria-label=${L("Kelola", "Admin")} .activeTabIndex=${on} @change=${(e: Event) => { const i = (e.target as unknown as { activeTabIndex: number }).activeTabIndex; if (i >= 0 && i !== on) location.replace(i ? "#/kelola/teks" : "#/kelola"); }}>
-    ${[L("Mahasiswa", "Students"), L("Teks", "Texts")].map((l, i) => html`<md-primary-tab ?active=${i === on}>${l}</md-primary-tab>`)}</md-tabs>`;
+const sections = [
+  ["", L("Mahasiswa", "Students")], ["/analitik", L("Analitik", "Analytics")],
+  ["/kelas", L("Kelas", "Classes")], ["/basis-data", L("Basis data", "Database")],
+] as const;
+const tabs = (on: number) => html`${top({ cls: "w2", back: "#/setelan", title: L("Kelola", "Admin") })}
+  <md-tabs class="adm-tabs" aria-label=${L("Kelola", "Admin")} .activeTabIndex=${on} @change=${(e: Event) => {
+    const i = (e.target as unknown as { activeTabIndex: number }).activeTabIndex;
+    if (sections[i] && i !== on) location.replace("#/kelola" + sections[i][0]);
+  }}>${sections.map(([, label], i) => html`<md-primary-tab ?active=${i === on}>${label}</md-primary-tab>`)}</md-tabs>`;
+
+const sums = (items: [string, number | string][]) => html`<dl class="sums">${items.map(([k, n]) => html`<div><dt class="body-m">${k}</dt><dd class="wide">${n}</dd></div>`)}</dl>`;
+const group = (heading: string, rows: unknown[], empty = L("Belum ada data", "No data yet")) => html`<section>
+  <h2 class="sec">${heading}</h2>${rows.length ? html`<ul class="group">${rows}</ul>` : html`<p class="body-m muted">${empty}</p>`}</section>`;
+const skillName = (g: Graph, k: string) => { const s = g.byId.get(k); return s ? title(s) : k; };
+const number = (n: number) => n.toLocaleString(L("id-ID", "en-GB"), { maximumFractionDigits: 1 });
+const percent = (r: number | null) => r == null ? "–" : `${number(100 * r)}%`;
+const count = (n: number) => L(`${number(n)} jawaban`, `${number(n)} answers`);
+const personLink = (id: string) => `#/kelola/orang/${encodeURIComponent(id)}`;
 
 const when = (t: number) => { const n = -daysTo(iso(new Date(t))); return !t ? L("Belum pernah", "Never") : n <= 0 ? L("Hari ini", "Today") : n === 1 ? L("Kemarin", "Yesterday") : n < 14 ? L(`${n} hari lalu`, `${n} days ago`) : day(t); };
 const test = (r: Session | null) => (r?.done ? L("Selesai", "Done") : r?.events.length ? L(`${r.events.length} soal`, `${r.events.length} questions`) : L("Belum", "Not yet"));
@@ -73,11 +92,11 @@ async function people(root: HTMLElement) {
     for (const p of all) { const l = begun(p) ? got(p) : undefined; if (l) for (const k of l.start()) if (l.p(k) < 0.5) missing.set(k, (missing.get(k) ?? 0) + 1); }
     const most = [...missing].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || g.byId.get(a[0])!.lv - g.byId.get(b[0])!.lv).slice(0, 6);
     render(html`<div class="adm">${tabs(0)}<div class="pg w1200">
-      <dl class="sums">${([[L("Mahasiswa", "Students"), all.length], [L("Selesai tes awal", "Finished the first test"), done], [L("Aktif 7 hari ini", "Active in the last 7 days"), active]] as const).map(([k, n]) => html`<div><dt class="body-m">${k}</dt><dd class="wide">${n}</dd></div>`)}</dl>
+      ${sums([[L("Mahasiswa", "Students"), all.length], [L("Selesai tes awal", "Finished the first test"), done], [L("Aktif 7 hari ini", "Active in the last 7 days"), active]])}
       ${all.length ? html`<section><div class="who cols label-l" aria-hidden="true"><span>${L("Nama", "Name")}</span><span>${L("Materi bisa", "Skills")}</span><span>${L("Tes awal", "First test")}</span><span>${L("Jawaban latihan", "Practice answers")}</span><span>${L("Terakhir aktif", "Last active")}</span></div>
         <ul class="group">${all.map((p) => {
           const l = got(p), st = l && g.nodes.map((n) => l.status(n.id)), n = l ? g.nodes.filter((x) => l.known(x.id)).length : 0;
-          return html`<li><a class="row who" href="#/kelola/orang/${encodeURIComponent(p.id)}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
+          return html`<li><a class="row who" href=${personLink(p.id)}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
             <span class="name"><span class="head">${p.name}</span><span class="sub">${p.email}</span></span>
             <span class="can">${!begun(p) ? "–" : st ? html`<b>${n}</b><i>${L("materi bisa", "skills")}</i>${track(st)}` : failed.has(p.id) ? L("Gagal dimuat", "Didn't load") : "…"}</span>
             <span class="cell"><i>${L("Tes awal", "First test")}</i>${test(p.run)}</span><span class="cell"><i>${L("Jawaban latihan", "Practice answers")}</i>${p.answers}</span><span class="cell"><i>${L("Terakhir aktif", "Last active")}</i>${when(p.last)}</span></a></li>`;
@@ -129,4 +148,145 @@ async function person(root: HTMLElement, id: string) {
     <md-tabs aria-label=${p.name} @change=${(e: Event) => { const t = TABS[(e.target as unknown as { activeTabIndex: number }).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; upto = PAGE; draw(); } }}>${TABS.map(([k, l]) => html`<md-primary-tab id="tab-${k}" aria-controls="panel" ?active=${tab === k}>${l}</md-primary-tab>`)}</md-tabs>
     <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}">${tab === "now" ? now() : tab === "log" ? list(log.slice().reverse()) : list(first)}</div></div>`, root);
   draw();
+}
+
+interface Analytics {
+  summary: { students: number; active7d: number; active30d: number; diagnosticDone: number; attempts: number; accuracy: number | null; firstTryAccuracy: number | null };
+  daily: { day: string; attempts: number; right: number; firstRight: number }[];
+  hardestSkills: { skill: string; attempts: number; firstRight: number; helped: number; flagged: number }[];
+  mostHelped: { skill: string; attempts: number; helped: number; avgHelp: number }[];
+  flagged: { skill: string; q: string; count: number }[];
+}
+async function analytics(root: HTMLElement) {
+  const [g, { summary: s, daily, hardestSkills, mostHelped, flagged }] = await Promise.all([loadGraph(), call<Analytics>("analytics")]);
+  const peak = Math.max(1, ...daily.map(d => d.attempts));
+  const date = (d: string) => day(new Date(d), { timeZone: "UTC", day: "numeric", month: "short" });
+  let expanded = false;
+  const draw = () => render(html`<div class="adm">${tabs(1)}<div class="pg w1200">
+    ${sums([[L("Aktif 7 hari", "Active in the last 7 days"), s.active7d], [L("Aktif 30 hari", "Active in the last 30 days"), s.active30d],
+      [L("Selesai tes awal", "First test complete"), L(`${s.diagnosticDone} dari ${s.students}`, `${s.diagnosticDone} of ${s.students}`)],
+      [L("Jawaban latihan", "Practice answers"), number(s.attempts)], [L("Benar", "Correct"), percent(s.accuracy)],
+      [L("Benar sejak awal", "Correct on first try"), percent(s.firstTryAccuracy)]])}
+    <section>
+      <h2 class="sec">${L("Latihan 14 hari terakhir", "Practice over 14 days")}<span class="aside">${date(daily[0].day)} – ${date(daily.at(-1)!.day)} UTC</span></h2>
+      <div class="activity">${daily.map(({ day: d, attempts: n, right, firstRight }) => {
+        const label = L(`${date(d)}, ${n} jawaban, ${right} benar, ${firstRight} benar sejak awal`, `${date(d)}, ${n} answers, ${right} correct, ${firstRight} correct on first try`);
+        return html`<div role="img" aria-label=${label} title=${label}>
+          <div class="bars"><i style="height:${100 * n / peak}%"></i><i style="height:${100 * right / peak}%"></i><i style="height:${100 * firstRight / peak}%"></i></div>
+          <span>${Number(d.slice(-2))}</span></div>`;
+      })}</div>
+      <p class="legend body-m"><span>${L("Semua jawaban", "All answers")}</span><span>${L("Benar", "Correct")}</span><span>${L("Benar sejak awal", "Correct on first try")}</span></p>
+      <p class="body-m muted">${L("Jumlah jawaban termasuk latihan tanpa akun.", "Answer counts include practice without an account.")}</p>
+      <md-text-button aria-expanded=${String(expanded)} @click=${() => { expanded = !expanded; draw(); }}>
+        ${expanded ? L("Sembunyikan rincian", "Hide daily totals") : L("Lihat rincian harian", "Show daily totals")}
+      </md-text-button>
+      ${expanded ? html`<ul class="group">${daily.map(d => row({
+        head: date(d.day), end: count(d.attempts),
+        sub: L(`${d.right} benar · ${d.firstRight} benar sejak awal`, `${d.right} correct · ${d.firstRight} correct on first try`),
+      }))}</ul>` : nothing}
+    </section>
+    <div class="reports">
+      ${group(L("Paling jarang benar sejak awal", "Lowest first-try accuracy"), hardestSkills.map(x => row({
+        head: skillName(g, x.skill), end: percent(x.firstRight / x.attempts),
+        sub: L(`${count(x.attempts)} · ${x.helped} dibantu · ${x.flagged} dilaporkan`, `${count(x.attempts)} · ${x.helped} with help · ${x.flagged} flagged`),
+      })), L("Belum ada materi dengan tiga jawaban.", "No skill has three answers yet."))}
+      <div class="report-column">
+        ${group(L("Paling sering dibantu", "Most help used"), mostHelped.map(x => row({
+          head: skillName(g, x.skill), sub: L(`Rata-rata tingkat bantuan ${number(x.avgHelp)} dari 6`, `Average help level ${number(x.avgHelp)} of 6`),
+          end: L(`${x.helped} dari ${x.attempts}`, `${x.helped} of ${x.attempts}`),
+        })))}
+        ${group(L("Soal yang dilaporkan", "Flagged questions"), flagged.map(x => row({
+          head: skillName(g, x.skill), sub: x.q, end: L(`${x.count} laporan`, `${x.count} reports`),
+        })), L("Belum ada laporan", "No reports yet"))}
+      </div>
+    </div>
+  </div></div>`, root);
+  draw();
+}
+
+interface Classroom {
+  code: string; title: string; teacherId: string; teacherName: string; teacherEmail: string;
+  members: number; activeSummaries: number; topGaps: { skill: string; n: number }[];
+}
+async function classes(root: HTMLElement) {
+  const [g, data] = await Promise.all([loadGraph(), call<{ classes: Classroom[] }>("classes")]);
+  let rooms = data.classes, selected: Classroom | undefined, busy = false, failed = false, alive = true;
+  const dialog = () => root.querySelector<MdDialog>("md-dialog")!;
+  const ask = (room: Classroom) => { selected = room; failed = false; draw(); void dialog().show(); };
+  const remove = async () => {
+    if (busy || !selected) return;
+    const { code } = selected;
+    busy = true; draw();
+    try {
+      await call("class/delete", { code });
+      if (!alive) return;
+      rooms = rooms.filter(c => c.code !== code);
+      await dialog().close();
+    } catch { failed = true; }
+    finally { busy = false; if (alive) draw(); }
+  };
+  const draw = () => render(html`<div class="adm">${tabs(2)}<div class="pg w1200">
+    ${sums([[L("Kelas", "Classes"), rooms.length], [L("Pengajar", "Teachers"), new Set(rooms.map(c => c.teacherId)).size],
+      [L("Keanggotaan", "Enrollments"), rooms.reduce((n, c) => n + c.members, 0)]])}
+    ${rooms.length ? html`<div class="reports">${rooms.map(c => html`<section>
+      <h2 class="sec">${c.title}<span class="aside">${c.code}</span></h2>
+      <ul class="group">
+        ${row({ head: c.teacherName, sub: c.teacherEmail, href: personLink(c.teacherId) })}
+        ${row({ head: L(`${c.members} anggota`, `${c.members} members`), sub: L(`${c.activeSummaries} ringkasan minggu ini`, `${c.activeSummaries} summaries this week`) })}
+        ${c.topGaps.length ? row({ head: L("Perlu dipelajari minggu ini", "Gaps this week"), sub: c.topGaps.map(x => html`<span class="class-gap">${skillName(g, x.skill)} <b>${x.n}</b></span>`) }) : nothing}
+        ${row({ head: L("Hapus kelas", "Delete class"), label: L(`Hapus kelas ${c.title}`, `Delete class ${c.title}`), click: () => ask(c), cls: "remove" })}
+      </ul></section>`)}</div>` : html`<p class="body-l muted">${L("Belum ada kelas", "No classes yet")}</p>`}
+    <md-dialog @cancel=${(e: Event) => { if (busy) e.preventDefault(); }}>
+      <div slot="headline">${L("Hapus kelas?", "Delete class?")}</div>
+      <div slot="content"><p>${selected?.title} · ${selected?.code}</p>
+        <p>${L("Kelas akan dihapus untuk semua anggota. Riwayat latihan mereka tetap ada.", "This removes the class for all members. Their practice history stays.")}</p>
+        ${failed ? html`<p role="alert">${L("Kelas gagal dihapus. Muat ulang dan coba lagi.", "Could not delete the class. Reload and try again.")}</p>` : nothing}</div>
+      <div slot="actions"><md-text-button ?disabled=${busy} @click=${() => dialog().close()}>${L("Batal", "Cancel")}</md-text-button>
+        <md-text-button class="remove" ?disabled=${busy} @click=${remove}>${busy ? L("Menghapus", "Deleting") : L("Hapus", "Delete")}</md-text-button></div>
+    </md-dialog>
+  </div></div>`, root);
+  draw();
+  return () => { alive = false; };
+}
+
+interface AccountTotal { account: string; name: string; email: string; attempts: number }
+interface Database {
+  tables: { name: string; rows: number; bytes: number | null }[];
+  dedup: { totalAttempts: number; inlineAttempts: number; versionedAttempts: number; uniqueVersions: number;
+    attemptRecordBytes: number; questionVersionBytes: number; estimatedInlineBytes: number; estimatedSavedBytes: number; dedupRatio: number };
+  rateLimits: (AccountTotal & { refillAt: number; secondsLeft: number; throttled: boolean })[];
+  anonymousNearCap: { owner: string; name: string; attempts: number }[];
+  topAccounts: AccountTotal[];
+}
+function bytes(n: number) {
+  const i = n < 1024 ? 0 : n < 1024 ** 2 ? 1 : n < 1024 ** 3 ? 2 : 3;
+  return `${number(n / 1024 ** i)} ${["B", "KiB", "MiB", "GiB"][i]}`;
+}
+async function database(root: HTMLElement) {
+  const { tables, dedup: d, rateLimits, anonymousNearCap, topAccounts } = await call<Database>("db");
+  const accountRow = (x: AccountTotal, end: string) => row({ head: x.name, sub: x.email, href: personLink(x.account), end });
+  render(html`<div class="adm">${tabs(3)}<div class="pg w1200">
+    ${sums([[L("Jawaban latihan", "Practice answers"), number(d.totalAttempts)], [L("Versi soal", "Question versions"), number(d.uniqueVersions)],
+      [L("Ruang dihemat", "Space saved"), percent(d.dedupRatio)]])}
+    <div class="reports"><div class="report-column">
+      ${group(L("Penyimpanan jawaban", "Answer storage"), [
+        row({ head: L("Soal tersimpan bersama jawaban", "Inline questions"), end: number(d.inlineAttempts) }),
+        row({ head: L("Soal memakai versi bersama", "Versioned questions"), end: number(d.versionedAttempts) }),
+        row({ head: L("Ukuran saat ini", "Current size"), end: bytes(d.attemptRecordBytes + d.questionVersionBytes) }),
+        row({ head: L("Perkiraan tanpa berbagi versi", "Estimated without sharing"), end: bytes(d.estimatedInlineBytes) }),
+        row({ head: L("Perkiraan penghematan", "Estimated savings"), end: bytes(d.estimatedSavedBytes) }),
+      ])}
+      ${group(L("Tabel dan ukuran data", "Tables and payload sizes"), tables.map(t => row({
+        head: t.name, sub: L(`${number(t.rows)} baris`, `${number(t.rows)} rows`), end: t.bytes === null ? "–" : bytes(t.bytes),
+      })))}
+    </div><div class="report-column">
+      ${group(L("Kuota unggahan sedang diisi", "Upload allowance refilling"), rateLimits.map(x => accountRow(x,
+        L(`${x.throttled ? "Dibatasi · " : ""}${x.secondsLeft} dtk`, `${x.throttled ? "Limited · " : ""}${x.secondsLeft} s`))),
+        L("Semua kuota penuh", "All allowances are full"))}
+      ${group(L("Tanpa akun, mendekati batas", "Guests near the limit"), anonymousNearCap.map(x => row({
+        head: x.name, end: `${number(x.attempts)} / ${number(20000)}`,
+      })), L("Belum ada yang mencapai 15.000 jawaban", "No guest has reached 15,000 answers"))}
+      ${group(L("Jawaban terbanyak", "Most answers"), topAccounts.map(x => accountRow(x, count(x.attempts))))}
+    </div></div>
+  </div></div>`, root);
 }

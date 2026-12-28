@@ -13,7 +13,7 @@ const bank = /^(?:en\/)?(?:graph|[ql]\/[\w.-]+)\.json$/;
 /** Pin content even for the first, uncontrolled page and for a tab that
  * outlives a deployment. A new question file must never enter an old lesson. */
 export function offline(): Plugin {
-  let output = "", root = "";
+  let output = "";
   const integrity: Record<string,string> = {}, paths: Record<string,string> = {};
   const packs = new Map<string,string>();
   return {
@@ -21,12 +21,10 @@ export function offline(): Plugin {
     apply: "build",
     enforce: "pre",
     configResolved(c) {
-      root = c.publicDir;
       output = join(c.root, c.build.outDir);
       const read = (f: string) => readFileSync(join(c.publicDir, f), "utf8");
       const graph = read("graph.json");
       integrity["graph.json"] = hash(graph);
-      integrity["texts.json"] = hash(readFileSync(join(root, "texts.json")));
       const topics = new Map<string,string>(JSON.parse(graph).nodes.map((n: any) => [n.id, n.topic]));
       const groups = new Map<string, Record<string, unknown>>();
       for (const file of files(c.publicDir).filter(f => bank.test(f)).sort()) {

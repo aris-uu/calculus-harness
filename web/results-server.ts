@@ -43,7 +43,6 @@ async function practice(x: any, profile: boolean) {
 let queue: Promise<unknown> = Promise.resolve(); // one at a time: two sends of the same run must not cross
 export const handle: Connect.NextHandleFunction = async (req: IncomingMessage, res: ServerResponse, next) => {
   const path = req.url?.split("?")[0];
-  if (path === "/api/copy") { res.setHeader("content-type", "application/json"); res.end("[]"); return; } // texts are only edited on Cloudflare
   if (path === "/api/me" || path === "/api/classes" || path === "/api/draft" || path === "/api/wipe") {
     res.setHeader("cache-control","no-store");
     if (path !== "/api/me" || req.method !== "GET") { res.statusCode = path === "/api/me" ? 405 : 404; res.end(); return; }

@@ -15,29 +15,21 @@ try {
   await p.getByText("Citra Maharani").click(); await p.locator(".adm .sum").waitFor(); await p.locator(".prog .group button.row").first().click(); await shot("satu");
   await p.locator("#tab-log").click(); await p.locator(".log button.row").first().waitFor(); await p.locator(".log .row:has(.got:not(.ok))").first().click(); await shot("latihan", false);
   await p.locator("#tab-test").click(); await p.locator(".log .row:has(.got:not(.ok))").first().click(); await shot("tes", false);
-  if (process.argv.includes("--edit")) {
-    // left over from a run that stopped halfway
-    await p.evaluate(async () => { for (const e of await (await fetch("/api/copy")).json()) await fetch("/api/admin/edit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ user: "u0", at: e.at, was: e.was, now: null }) }); });
-    await go("#/kelola/teks"); await shot("teks", false);
-    await go("#/kelola/teks/t_chain"); await p.locator('.edit section:nth-of-type(2) button.row').first().click(); await p.locator(".edit .form .seen").first().waitFor(); await p.waitForTimeout(800); await shot("materi", false);
-    const field = p.locator(".edit .form textarea"), publish = p.locator(".edit .form md-filled-button"), was = await field.inputValue(); assert.match(was, /#a\*x\*\*n#/);
-    await field.fill(was.replace("Turunkan", "Uji: turunkan") + " $"); await publish.click(); await p.waitForTimeout(300); await shot("salah", false); assert.equal(await p.locator(".edit .did").count(), 0);
-    await field.fill(was.replace("Turunkan", "Uji: turunkan").replace("#a*", "#b*")); await publish.click(); await p.waitForTimeout(300); assert.equal(await p.locator(".edit .did").count(), 0);
-    await field.fill(was.replace("Turunkan", "Uji: turunkan \\frak")); await field.fill("Uji: turunkan $\\frac{#a*x**n#$"); await publish.click(); await p.waitForTimeout(500); assert.equal(await p.locator(".edit .did").count(), 0);
-    await field.fill(was.replace("Turunkan", "Uji: turunkan")); await publish.click(); await p.locator(".edit .did").first().waitFor(); await shot("terbit", false);
-    // what a student sees, without signing in
-    const s = await open(false); await s.goto(`${url}/#/soal/t_chain.1/0`); await s.getByText("Uji: turunkan").first().waitFor(); assert.ok(!(await s.locator("main").innerText()).includes("#")); await s.screenshot({ path: join(out, `${tag}-mahasiswa.png`) });
-    // interface text: seen from the second visit on
-    await go("#/kelola/teks/ui"); await p.locator(".edit input[type=search]").fill("Keterampilan dasar"); await p.locator(".edit .row").first().click(); await field.fill("Dasar cepat"); await publish.click(); await p.locator(".edit .did").first().waitFor();
-    await s.reload(); await s.waitForLoadState("networkidle"); assert.ok((await s.evaluate(() => localStorage["calc-trainer.edits.v1"])).includes("Dasar cepat"));
-    await go("#/kelola/teks"); await p.locator(".edit .did").nth(1).waitFor(); await shot("diubah", false);
-    await p.locator(".edit input[type=search]").fill("rantai"); await p.waitForTimeout(300); await shot("cari", false); await p.locator(".edit input[type=search]").fill("");
-    for (let i = 0; i < 2; i++) { await p.locator(".edit .row:has(.did)").first().click(); await p.getByText("Kembalikan teks asli").click(); await p.waitForTimeout(600); }
-    assert.equal(await p.locator(".edit .did").count(), 0);
-    await s.reload(); await s.locator("main").getByText("Turunkan").first().waitFor();
-    // someone who is not signed in gets nothing
-    await s.goto(`${url}/#/kelola`); await s.waitForTimeout(1500); assert.equal(await s.locator(".who").count(), 0);
-  }
+  await go("#/kelola");
+  await p.locator(".adm-tabs md-primary-tab").nth(1).click();
+  await p.locator(".activity").waitFor(); await shot("analitik");
+  await p.locator(".adm-tabs md-primary-tab").nth(2).click();
+  const remove = p.locator(".reports .remove button").first();
+  await remove.waitFor(); await shot("kelas");
+  await remove.click(); await p.locator("md-dialog[open]").waitFor(); await shot("hapus", false);
+  await p.locator("md-dialog md-text-button").first().click(); await p.locator("md-dialog[open]").waitFor({ state: "detached" });
+  assert.equal(await p.locator(".reports .remove button").count(), 2);
+  await p.locator(".adm-tabs md-primary-tab").nth(3).click();
+  await p.getByText("attempt_record").waitFor(); await shot("basis-data");
+  const guest = await open(false);
+  await guest.goto(`${url}/#/kelola`, { waitUntil: "networkidle" });
+  assert.equal(await guest.locator(".who").count(), 0);
+  assert.equal((await guest.request.get(`${url}/api/admin/people`)).status(), 401);
   console.log("ok", tag);
 } catch (e) { console.log("FAILED", e.message.slice(0, 700)); await p.screenshot({ path: join(out, `${tag}-gagal.png`) }); process.exitCode = 1; }
 await browser.close();
