@@ -1,0 +1,82 @@
+{
+  "owner": "a_ns_cubes",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#^3$",
+      "ans": "a**3",
+      "bad": {
+        "Piecewise((3*a,Ne(a,3)),(nan,True))": [
+          "a_pow",
+          "Itu $3\\times#a#$. Yang diminta $#a#\\times#a#\\times#a#$."
+        ],
+        "a**2": [
+          "",
+          "Itu $#a#^2$, baru dua faktor. Kalikan dengan $#a#$ sekali lagi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan dulu",
+          "skill": "a_pow",
+          "why": "Kuadratnya biasanya sudah kamu hafal.",
+          "ask": "Berapa $#a#\\times#a#$?",
+          "a": "a*a",
+          "l": "#a#^2 ="
+        },
+        {
+          "do": "Kalikan sekali lagi",
+          "line": "#a#^3=#a*a#\\times#a#=#a**3#",
+          "skill": "a_mulmulti",
+          "why": "$#a#^3=#a#^2\\times#a#$.",
+          "ask": "Berapa $#a*a#\\times#a#$?",
+          "a": "a**3",
+          "l": "#a#^3 ="
+        }
+      ],
+      "params": {
+        "a": "2..10"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sqrt[3]{#a**3#}$",
+      "ans": "a",
+      "bad": {
+        "Rational(a**3,3)": [
+          "a_cbrt",
+          "Itu $#a**3#\\div3$. Cari bilangan yang dikalikan tiga kali dengan dirinya sendiri menjadi $#a**3#$."
+        ],
+        "a+1": [
+          "",
+          "Coba cek: $#a+1#^3=#(a+1)**3#$. Itu lebih besar dari $#a**3#$."
+        ],
+        "a-1": [
+          "",
+          "Coba cek: $#a-1#^3=#(a-1)**3#$. Itu lebih kecil dari $#a**3#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Lihat satuannya",
+          "skill": "a_place",
+          "why": "Dari $2^3$ sampai $10^3$, angka satuannya berbeda semua, jadi satuan saja cukup untuk mengenali akarnya.",
+          "ask": "Berapa angka satuan dari $#a**3#$?",
+          "a": "Mod(a**3,10)",
+          "l": "\\text{Satuan} ="
+        },
+        {
+          "do": "Cocokkan akarnya",
+          "skill": "a_cbrt",
+          "why": "$#a#\\times#a#=#a*a#$, lalu $#a*a#\\times#a#=#a**3#$.",
+          "ask": "Bilangan dari $2$ sampai $10$ mana yang pangkat tiganya bersatuan $#Mod(a**3,10)#$?",
+          "a": "a",
+          "l": "\\sqrt[3]{#a**3#} ="
+        }
+      ],
+      "params": {
+        "a": "2..10"
+      }
+    }
+  ]
+}

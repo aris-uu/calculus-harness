@@ -1,0 +1,105 @@
+{
+  "owner": "a_ns_pow2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $2^{#n#}$",
+      "ans": "2**n",
+      "bad": {
+        "Piecewise((2*n,n>4),(nan,True))": [
+          "a_pow",
+          "Itu $2\\times#n#$. Pangkat $#n#$ berarti ada $#n#$ faktor $2$ yang dikalikan."
+        ],
+        "2**(n-1)": [
+          "",
+          "Itu $2^{#n-1#}$. Gandakan sekali lagi."
+        ],
+        "2**(n+1)": [
+          "",
+          "Itu $2^{#n+1#}$. Kamu menggandakan sekali terlalu banyak."
+        ]
+      },
+      "let": {
+        "k": "5 if n>5 else 3 if n>3 else n-1"
+      },
+      "steps": [
+        {
+          "do": "Ingat patokan",
+          "skill": "a_pow",
+          "why": "Dengan hafal $2^3=8$ dan $2^5=32$, pangkat lainnya tinggal digandakan sedikit.",
+          "ask": "Berapa $2^{#k#}$?",
+          "a": "2**k",
+          "l": "2^{#k#} ="
+        },
+        {
+          "do": "Gandakan sisanya",
+          "line": "2^{#n#}=#2**k#\\times#2**(n-k)#=#2**n#",
+          "skill": "b_exp_prod",
+          "why": "$2^{#n#}=2^{#k#}\\times2^{#n-k#}$, karena $#k#+#n-k#=#n#$.",
+          "ask": "Berapa hasilnya setelah dikalikan $2^{#n-k#}$?",
+          "a": "2**n",
+          "l": "2^{#n#} ="
+        }
+      ],
+      "params": {
+        "n": "1..10"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = #2**n#$. Berapa $n$?",
+      "ans": "n",
+      "bad": {
+        "Piecewise((2**n/2,n>3),(nan,True))": [
+          "a_pow",
+          "Itu $#2**n#\\div2$. Yang dicari banyaknya faktor $2$ di dalam $#2**n#$."
+        ],
+        "n-1": [
+          "",
+          "$2^{#n-1#}=#2**(n-1)#$, baru setengah dari $#2**n#$."
+        ],
+        "n+1": [
+          "",
+          "$2^{#n+1#}=#2**(n+1)#$, dua kali $#2**n#$."
+        ]
+      },
+      "labels": [
+        "$n =$"
+      ],
+      "let": {
+        "k": "5 if n>5 else 3 if n>3 else n-1"
+      },
+      "steps": [
+        {
+          "do": "Ingat patokan",
+          "skill": "a_pow",
+          "why": "$2^3=8$, $2^5=32$, dan $2^{10}=1024$ cukup untuk menemukan pangkat lainnya.",
+          "ask": "Berapa $2^{#k#}$?",
+          "a": "2**k",
+          "l": "2^{#k#} ="
+        },
+        {
+          "do": "Bandingkan dengan patokan",
+          "line": "#2**n#\\div#2**k#=#2**(n-k)#=2^{#n-k#}",
+          "skill": "a_divfact",
+          "why": "Hasil baginya menunjukkan berapa kali lagi patokan digandakan.",
+          "ask": "Berapa kali lipat $#2**n#$ dari $#2**k#$?",
+          "a": "2**(n-k)",
+          "l": "#2**n#\\div#2**k# ="
+        },
+        {
+          "do": "Jumlahkan pangkatnya",
+          "line": "n=#k#+#n-k#=#n#",
+          "skill": "b_exp_prod",
+          "why": "$2^{#k#}\\times2^{#n-k#}=2^{#k#+#n-k#}$.",
+          "ask": "Jadi berapa pangkat seluruhnya?",
+          "a": "n",
+          "l": "n ="
+        }
+      ],
+      "params": {
+        "n": "1..10"
+      }
+    }
+  ]
+}

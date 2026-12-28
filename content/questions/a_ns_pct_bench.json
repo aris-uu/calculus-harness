@@ -1,0 +1,126 @@
+{
+  "owner": "a_ns_pct_bench",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $#p#\\%$ dari $#n#$?",
+      "ans": "Rational(p*n,100)",
+      "bad": {
+        "n/10": [
+          "",
+          "Itu $10\\%$ dari $#n#$. Dari situ, bagaimana mendapatkan $#p#\\%$?"
+        ],
+        "Rational(n,p)": [
+          "a_pct",
+          "Membagi dengan $#p#$ memberi $\\frac{1}{#p#}$ bagian. $#p#\\%$ adalah $\\frac{#p#}{100}$ bagian."
+        ],
+        "n-p": [
+          "a_pct_of",
+          "Itu $#n#$ dikurangi $#p#$. Yang ditanya besar bagiannya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil 10 persen",
+          "line": "10\\%\\text{ dari }#n#=#n/10#",
+          "skill": "a_pct_of",
+          "why": "$10\\%=\\frac{1}{10}$, jadi cukup bagi dengan $10$.",
+          "ask": "Berapa $10\\%$ dari $#n#$?",
+          "a": "n/10",
+          "l": "10\\%\\text{ dari }#n# ="
+        },
+        {
+          "do": "Ubah ke persen yang diminta",
+          "line": "#p#\\%\\text{ dari }#n#=#d:p/10#\\times#n/10#=#p*n/100#",
+          "skill": "a_dec_mul",
+          "why": "$5\\%$ setengah dari $10\\%$, $15\\%$ adalah $10\\%$ ditambah setengahnya, dan $20\\%$ dua kali $10\\%$.",
+          "ask": "$#p#\\%$ itu berapa kali $10\\%$?",
+          "a": "Rational(p*n,100)",
+          "l": "#p#\\%\\text{ dari }#n# ="
+        }
+      ],
+      "params": {
+        "p": [
+          5,
+          15,
+          20
+        ],
+        "n": [
+          40,
+          60,
+          80,
+          120,
+          140,
+          160,
+          180,
+          200,
+          240,
+          300,
+          360
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $#p#\\%$ dari $#n#$?",
+      "ans": "Rational(p*n,100)",
+      "bad": {
+        "Piecewise((n-Rational(p*n,100),Ne(p,50)),(nan,True))": [
+          "",
+          "Itu sisanya, yaitu $#100-p#\\%$ dari $#n#$."
+        ],
+        "Rational(n,100)": [
+          "a_pct",
+          "Itu baru $1\\%$ dari $#n#$. Kamu butuh $#p#$ kali sebanyak itu."
+        ],
+        "Piecewise((Rational(n,p),Ne(p,10)),(nan,True))": [
+          "a_pct",
+          "Membagi dengan $#p#$ memberi $\\frac{1}{#p#}$ bagian. $#p#\\%$ adalah $\\frac{#p#}{100}$ bagian."
+        ]
+      },
+      "let": {
+        "b": "10 if p==10 else 2 if p==50 else 4"
+      },
+      "steps": [
+        {
+          "do": "Tulis sebagai pecahan",
+          "line": "#p#\\%=\\frac{#p#}{100}=#p/100#",
+          "skill": "a_pct",
+          "why": "$\\frac{1}{10}$, $\\frac14$, $\\frac12$, dan $\\frac34$ lebih cepat dihitung daripada perseratus.",
+          "ask": "Pecahan sederhana apa yang sama dengan $#p#\\%$?",
+          "a": "Rational(p,100)",
+          "l": "#p#\\% ="
+        },
+        {
+          "do": "Kalikan pecahannya",
+          "line": "#p/100#\\times#n#=#p*n/100#",
+          "skill": "a_fr_of",
+          "why": "Bagi dengan penyebut dulu: $#n#\\div#b#=#n/b#$. Lalu kalikan dengan pembilangnya, $#p*b/100#$.",
+          "ask": "Berapa $#p/100#$ dari $#n#$?",
+          "a": "Rational(p*n,100)",
+          "l": "#p#\\%\\text{ dari }#n# ="
+        }
+      ],
+      "params": {
+        "p": [
+          10,
+          25,
+          50,
+          75
+        ],
+        "n": [
+          40,
+          60,
+          80,
+          120,
+          160,
+          200,
+          240,
+          280,
+          360,
+          400
+        ]
+      }
+    }
+  ]
+}

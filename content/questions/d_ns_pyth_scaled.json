@@ -1,0 +1,191 @@
+{
+  "owner": "d_ns_pyth_scaled",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sisi siku-siku sebuah segitiga siku-siku panjangnya $#k*a#$ dan $#k*b#$. Berapa panjang sisi miringnya?",
+      "ans": "k*c",
+      "bad": {
+        "c": [
+          "d_sim",
+          "Itu sisi miring segitiga $(#Min(a,b)#,#Max(a,b)#,#c#)$. Segitiga di soal $#k#$ kali lebih besar."
+        ],
+        "k*(a+b)": [
+          "d_pyth",
+          "Itu $#k*a#+#k*b#$. Sisi miring harus lebih pendek dari jumlah kedua sisi lainnya."
+        ]
+      },
+      "let": {
+        "a": "r[0]",
+        "b": "r[1]",
+        "c": "r[2]"
+      },
+      "where": "r[2]*k<=100",
+      "steps": [
+        {
+          "do": "Keluarkan faktornya",
+          "line": "\\operatorname{FPB}(#k*a#,#k*b#)=#k#",
+          "skill": "a_gcf",
+          "why": "$#k*a#=#k#\\times#a#$ dan $#k*b#=#k#\\times#b#$.",
+          "ask": "Berapa faktor bersama terbesar $#k*a#$ dan $#k*b#$?",
+          "a": "k",
+          "l": "\\operatorname{FPB}(#k*a#,#k*b#) ="
+        },
+        {
+          "do": "Kenali tripelnya",
+          "line": "(#Min(a,b)#,\\ #Max(a,b)#,\\ #c#)",
+          "skill": "d_pyth",
+          "why": "$#a#^2+#b#^2=#c*c#=#c#^2$.",
+          "ask": "Tripel mana yang memuat $#a#$ dan $#b#$ sebagai sisi siku-siku?"
+        },
+        {
+          "do": "Kembalikan skalanya",
+          "line": "c=#k#\\times#c#=#k*c#",
+          "skill": "d_sim",
+          "why": "Kalau dua sisi menjadi $#k#$ kali, sisi ketiga juga menjadi $#k#$ kali.",
+          "ask": "Berapa sisi miringnya setelah dikalikan $#k#$ lagi?",
+          "a": "k*c",
+          "l": "c ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            15,
+            8,
+            17
+          ],
+          [
+            7,
+            24,
+            25
+          ],
+          [
+            24,
+            7,
+            25
+          ]
+        ],
+        "k": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sisi miring sebuah segitiga siku-siku panjangnya $#k*c#$ dan salah satu sisi siku-sikunya $#k*b#$. Berapa panjang sisi siku-siku yang lain?",
+      "ans": "k*a",
+      "bad": {
+        "a": [
+          "d_sim",
+          "Itu sisi pada segitiga $(#Min(a,b)#,#Max(a,b)#,#c#)$. Segitiga di soal $#k#$ kali lebih besar."
+        ],
+        "Piecewise((k*(c-b),Ne(k*(c-b),a)),(nan,True))": [
+          "d_pyth",
+          "Itu $#k*c#-#k*b#$. Yang dikurangkan adalah kuadrat kedua sisi."
+        ]
+      },
+      "let": {
+        "a": "r[0]",
+        "b": "r[1]",
+        "c": "r[2]"
+      },
+      "where": "r[2]*k<=100",
+      "steps": [
+        {
+          "do": "Keluarkan faktornya",
+          "line": "\\operatorname{FPB}(#k*c#,#k*b#)=#k#",
+          "skill": "a_gcf",
+          "why": "$#k*c#=#k#\\times#c#$ dan $#k*b#=#k#\\times#b#$.",
+          "ask": "Berapa faktor bersama terbesar $#k*c#$ dan $#k*b#$?",
+          "a": "k",
+          "l": "\\operatorname{FPB}(#k*c#,#k*b#) ="
+        },
+        {
+          "do": "Kenali tripelnya",
+          "line": "(#Min(a,b)#,\\ #Max(a,b)#,\\ #c#)",
+          "skill": "d_pyth",
+          "why": "$#c#^2-#b#^2=#a*a#=#a#^2$.",
+          "ask": "Tripel mana yang sisi miringnya $#c#$ dan memuat $#b#$?"
+        },
+        {
+          "do": "Kembalikan skalanya",
+          "line": "a=#k#\\times#a#=#k*a#",
+          "skill": "d_sim",
+          "why": "Ketiga sisi diperbesar dengan faktor yang sama, yaitu $#k#$.",
+          "ask": "Berapa sisi yang dicari setelah dikalikan $#k#$ lagi?",
+          "a": "k*a",
+          "l": "a ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            15,
+            8,
+            17
+          ],
+          [
+            7,
+            24,
+            25
+          ],
+          [
+            24,
+            7,
+            25
+          ]
+        ],
+        "k": "2..12"
+      }
+    }
+  ]
+}

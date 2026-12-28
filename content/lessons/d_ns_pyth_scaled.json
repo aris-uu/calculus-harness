@@ -1,0 +1,7 @@
+{
+  "skill": "d_ns_pyth_scaled",
+  "idea": "Bagi kedua sisi yang diketahui dengan faktor bersamanya. Kalau hasilnya cocok dengan tripel yang kamu hafal, ambil sisi ketiganya, lalu kalikan lagi dengan faktor itu.",
+  "rule": "(18,24)=6\\times(3,4)\\qquad6\\times5=30",
+  "ex": 1,
+  "trap": "Jangan berhenti di tripel dasarnya. Untuk $18$ dan $24$, sisi miringnya $6\\times5=30$. Angka $5$ milik segitiga $(3,4,5)$."
+}

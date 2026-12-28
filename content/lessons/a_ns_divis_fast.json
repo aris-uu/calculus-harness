@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_divis_fast",
+  "idea": "Untuk $3$ dan $9$, jumlahkan angkanya. Untuk $6$, bilangannya harus genap dan habis dibagi $3$. Untuk $4$ dan $8$, buang kelipatan $100$ atau $200$ lalu periksa sisanya.",
+  "rule": "3,\\,9:\\ \\text{jumlah angka}\\qquad6:\\ \\text{genap dan habis dibagi }3\\qquad4:\\ 100=4\\times25\\qquad8:\\ 200=8\\times25",
+  "ex": 1,
+  "trap": "Angka satuan bisa menipu. $314$ berakhir dengan $4$, tetapi sisanya setelah $300$ dibuang adalah $14$, dan $14$ tidak habis dibagi $4$."
+}

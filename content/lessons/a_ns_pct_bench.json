@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_pct_bench",
+  "idea": "Mulai dari $10\\%$, yang didapat dengan membagi $10$. Dari sana, $5\\%$ setengahnya dan $20\\%$ dua kalinya. Untuk $25\\%$, $50\\%$, dan $75\\%$, pakai seperempat, setengah, dan tiga perempat.",
+  "rule": "10\\%=\\frac{1}{10}\\qquad25\\%=\\frac14\\qquad50\\%=\\frac12\\qquad75\\%=\\frac34\\qquad15\\%=10\\%+5\\%",
+  "ex": 1,
+  "trap": "$20\\%$ dari $80$ adalah $\\frac15$ dari $80$, yaitu $16$. Membagi $80$ dengan $20$ memberi $4$, dan itu hanya $5\\%$."
+}

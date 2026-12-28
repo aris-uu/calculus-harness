@@ -1,0 +1,147 @@
+{
+  "owner": "b_ns_vieta_pairs",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$p + q = #s#$ dan $p \\times q = #m#$. Berapa $p$ dan $q$?",
+      "ans": [
+        "g*a",
+        "g*b"
+      ],
+      "bad": {
+        "-g*a": [
+          "a_neg_add",
+          "Hasil kali $(#-g*a#)\\times(#-g*b#)$ memang $#m#$. Tetapi jumlahnya $#-s#$."
+        ],
+        "m": [
+          "a_factors",
+          "Pasangan $1$ dan $#m#$ jumlahnya $#m+1#$. Coba pasangan faktor yang lebih berdekatan."
+        ]
+      },
+      "labels": [
+        "$p =$",
+        "$q =$"
+      ],
+      "un": true,
+      "let": {
+        "s": "g*(a+b)",
+        "m": "a*b"
+      },
+      "where": "a<b and a*b<=72",
+      "steps": [
+        {
+          "do": "Baca tandanya",
+          "line": "#m#>0\\ \\Rightarrow\\ \\text{tandanya sama}",
+          "skill": "a_neg_mul",
+          "why": "Dua bilangan bertanda sama hasil kalinya positif. Jumlahnya $#s#$, jadi keduanya #s:'positif' if g==1 else 'negatif'#.",
+          "ask": "Kalau hasil kalinya positif, bagaimana tanda kedua bilangan?"
+        },
+        {
+          "do": "Pasangkan besarnya",
+          "line": "#a#\\times#b#=#m#,\\quad #a#+#b#=#a+b#",
+          "skill": "a_factors",
+          "why": "Tanpa tanda dulu. Karena tandanya sama, besarnya tinggal dijumlahkan.",
+          "ask": "Pasangan faktor $#m#$ mana yang jumlahnya $#a+b#$?"
+        },
+        {
+          "do": "Tulis bilangan pertama",
+          "skill": "b_fac_tri",
+          "why": "$p$ dan $q$ boleh ditukar.",
+          "ask": "Berapa bilangan yang pertama, dengan tandanya?",
+          "a": "g*a",
+          "l": "p ="
+        },
+        {
+          "do": "Tulis bilangan kedua",
+          "line": "q=#s#-(#g*a#)=#g*b#",
+          "skill": "a_neg_sub",
+          "why": "Jumlah keduanya harus $#s#$.",
+          "ask": "Berapa $#s#-(#g*a#)$?",
+          "a": "g*b",
+          "l": "q ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "3..12",
+        "g": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$p + q = #s#$ dan $p \\times q = #m#$. Berapa $p$ dan $q$?",
+      "ans": [
+        "g*b",
+        "-g*a"
+      ],
+      "bad": {
+        "-g*b": [
+          "a_neg_add_diff",
+          "Tanda jumlah ikut bilangan yang lebih jauh dari nol. Jumlahnya $#s#$, jadi $#b#$ harus bertanda apa?"
+        ],
+        "g*a": [
+          "a_neg_mul",
+          "Hasil kalinya $#m#$, jadi salah satu negatif. Cek tanda $#a#$ lewat jumlahnya, $#s#$."
+        ],
+        "g*(a+b)": [
+          "a_neg_add_diff",
+          "Tandanya berlawanan, jadi pada penjumlahan besarnya saling mengurangi."
+        ]
+      },
+      "labels": [
+        "$p =$",
+        "$q =$"
+      ],
+      "un": true,
+      "let": {
+        "s": "g*(b-a)",
+        "m": "-a*b"
+      },
+      "where": "a<b and a*b<=72",
+      "steps": [
+        {
+          "do": "Baca tandanya",
+          "line": "#m#<0\\ \\Rightarrow\\ \\text{tandanya berlawanan}",
+          "skill": "a_neg_mul",
+          "why": "Hasil kali negatif hanya muncul dari satu bilangan positif dan satu negatif.",
+          "ask": "Kalau hasil kalinya negatif, bagaimana tanda kedua bilangan?"
+        },
+        {
+          "do": "Pasangkan besarnya",
+          "line": "#b#\\times#a#=#a*b#,\\quad #b#-#a#=#b-a#",
+          "skill": "a_factors",
+          "why": "Tandanya berlawanan, jadi jumlahnya didapat dari selisih besar kedua bilangan.",
+          "ask": "Pasangan faktor $#a*b#$ mana yang selisihnya $#b-a#$?"
+        },
+        {
+          "do": "Beri tanda yang besar",
+          "skill": "a_neg_add_diff",
+          "why": "Jumlahnya #s:'positif' if g==1 else 'negatif'#, jadi $#b#$ juga #s:'positif' if g==1 else 'negatif'#.",
+          "ask": "Apa tanda $#b#$ supaya jumlahnya $#s#$?",
+          "a": "g*b",
+          "l": "p ="
+        },
+        {
+          "do": "Tulis pasangannya",
+          "line": "q=#s#-(#g*b#)=#-g*a#",
+          "skill": "a_neg_sub",
+          "why": "Jumlah keduanya harus $#s#$.",
+          "ask": "Berapa $#s#-(#g*b#)$?",
+          "a": "-g*a",
+          "l": "q ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "3..12",
+        "g": [
+          -1,
+          1
+        ]
+      }
+    }
+  ]
+}

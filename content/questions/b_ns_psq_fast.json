@@ -1,0 +1,138 @@
+{
+  "owner": "b_ns_psq_fast",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $c$ supaya $x^2 #+2*h#x + c$ menjadi kuadrat sempurna?",
+      "ans": "h*h",
+      "bad": {
+        "4*h*h": [
+          "b_q_csq",
+          "Itu kuadrat dari $#2*h#$. Koefisien $x$ dibagi dua dulu, baru dikuadratkan."
+        ],
+        "abs(h)": [
+          "b_q_csq",
+          "$#abs(h)#$ sudah separuh dari $#abs(2*h)#$. Langkah berikutnya apa?"
+        ],
+        "Piecewise((-h*h,h<0),(nan,True))": [
+          "a_pow_neg",
+          "Besarnya sudah tepat. Apa tanda dari $(#h#)^2$?"
+        ]
+      },
+      "labels": [
+        "$c =$"
+      ],
+      "steps": [
+        {
+          "do": "Ambil separuhnya",
+          "line": "#2*h#\\div2=#h#",
+          "skill": "a_divfact",
+          "why": "Pada $(x#+h#)^2$, suku tengahnya $2\\cdot(#h#)x=#2*h#x$.",
+          "ask": "Berapa separuh dari koefisien $x$?",
+          "a": "h",
+          "l": "#2*h#\\div2 ="
+        },
+        {
+          "do": "Kuadratkan",
+          "line": "c=(#h#)^2=#h*h#",
+          "skill": "a_pow",
+          "why": "$x^2#+2*h#x+#h*h#=(x#+h#)^2$.",
+          "ask": "Berapa kuadrat dari bilangan itu?",
+          "a": "h*h",
+          "l": "c ="
+        }
+      ],
+      "params": {
+        "h": [
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $x^2 #+2*h#x + #h*h#$",
+      "ans": "(x+h)**2",
+      "bad": {
+        "(x-h)**2": [
+          "b_sq",
+          "Bilangannya sudah tepat. Kalau dijabarkan, suku tengahnya $#-2*h#x$, sedangkan di soal $#2*h#x$."
+        ],
+        "(x-h)*(x+h)": [
+          "b_fac_ds",
+          "Itu $x^2-#h*h#$, tanpa suku tengah."
+        ]
+      },
+      "form": "factored",
+      "steps": [
+        {
+          "do": "Akarkan konstantanya",
+          "line": "#h*h#=#abs(h)#^2",
+          "skill": "a_sqrt",
+          "why": "Suku pertamanya $x^2$, jadi kurungnya berawal dengan $x$.",
+          "ask": "Kuadrat dari bilangan berapa $#h*h#$?"
+        },
+        {
+          "do": "Cocokkan suku tengahnya",
+          "line": "2\\cdot(#h#)=#2*h#",
+          "skill": "b_sq",
+          "why": "Tanda suku tengah menjadi tanda di dalam kurung.",
+          "ask": "Apakah dua kali bilangan itu sama dengan koefisien $x$, dan apa tandanya?"
+        },
+        {
+          "do": "Tulis kuadratnya",
+          "skill": "b_fac_ps",
+          "why": "$(x#+h#)^2=x^2#+2*h#x+#h*h#$.",
+          "ask": "Seperti apa bentuk kuadratnya?",
+          "a": "(x+h)**2"
+        }
+      ],
+      "params": {
+        "h": [
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  ]
+}

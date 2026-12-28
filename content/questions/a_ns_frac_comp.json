@@ -1,0 +1,91 @@
+{
+  "owner": "a_ns_frac_comp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $1 - \\dfrac{#a#}{#b#}$",
+      "ans": "Rational(b-a,b)",
+      "bad": {
+        "Rational(a-b,b)": [
+          "a_neg_sub",
+          "Besarnya sudah tepat. $\\frac{#a#}{#b#}$ kurang dari $1$, jadi hasilnya positif atau negatif?"
+        ],
+        "Piecewise((Rational(1-a,b),And(a>1,Ne(2*a,b+1))),(nan,True))": [
+          "a_fr_addint",
+          "Kamu menghitung $1-#a#$ di pembilang. Angka $1$ itu senilai $\\frac{#b#}{#b#}$."
+        ],
+        "Rational(b-a,1)": [
+          "",
+          "Itu pembilangnya. Potongannya masih per $#b#$."
+        ]
+      },
+      "form": "lowest",
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Tulis 1 senama",
+          "line": "1=\\frac{#b#}{#b#}",
+          "skill": "a_fr_int",
+          "why": "Satu utuh terdiri dari $#b#$ potong yang masing-masing $\\frac{1}{#b#}$.",
+          "ask": "Berapa per $#b#$ yang sama dengan $1$?"
+        },
+        {
+          "do": "Kurangkan pembilangnya",
+          "line": "1-\\frac{#a#}{#b#}=\\frac{#b#-#a#}{#b#}=\\frac{#b-a#}{#b#}",
+          "skill": "a_fr_add1",
+          "why": "Penyebutnya sudah sama, jadi tetap.",
+          "ask": "Berapa yang kurang dari $#a#$ supaya menjadi $#b#$?",
+          "a": "Rational(b-a,b)",
+          "l": "1-\\frac{#a#}{#b#} ="
+        }
+      ],
+      "params": {
+        "a": "1..11",
+        "b": "3..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#b#} - 1$",
+      "ans": "Rational(a-b,b)",
+      "bad": {
+        "Rational(b-a,b)": [
+          "a_neg_sub",
+          "Itu $1-\\frac{#a#}{#b#}$. Di soal, $1$ yang dikurangkan."
+        ],
+        "Piecewise((Rational(a-1,b),And(And(a>1,Ne(2*a,b+1)),Ne(a-1,b*(a-b)))),(nan,True))": [
+          "a_fr_addint",
+          "Kamu mengurangkan $1$ dari pembilang. Angka $1$ itu senilai $\\frac{#b#}{#b#}$."
+        ],
+        "Rational(a-b,1)": [
+          "",
+          "Itu pembilangnya. Penyebut $#b#$ masih perlu ditulis."
+        ]
+      },
+      "form": "lowest",
+      "where": "gcd(a,b)==1 and a<2*b",
+      "steps": [
+        {
+          "do": "Tulis 1 senama",
+          "line": "1=\\frac{#b#}{#b#}",
+          "skill": "a_fr_int",
+          "why": "Dengan penyebut yang sama, tinggal pembilangnya yang dikurangkan.",
+          "ask": "Berapa per $#b#$ yang sama dengan $1$?"
+        },
+        {
+          "do": "Kurangkan penyebut dari pembilang",
+          "line": "\\frac{#a#}{#b#}-1=\\frac{#a#-#b#}{#b#}=#Rational(a-b,b)#",
+          "skill": "a_fr_add1",
+          "why": "Kalau pecahannya lebih dari $1$ hasilnya positif, dan kalau kurang dari $1$ hasilnya negatif.",
+          "ask": "Berapa $#a#-#b#$, lalu per berapa?",
+          "a": "Rational(a-b,b)",
+          "l": "\\frac{#a#}{#b#}-1 ="
+        }
+      ],
+      "params": {
+        "a": "1..13",
+        "b": "2..8"
+      }
+    }
+  ]
+}

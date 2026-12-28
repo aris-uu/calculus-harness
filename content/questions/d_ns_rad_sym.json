@@ -1,0 +1,121 @@
+{
+  "owner": "d_ns_rad_sym",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle #M# #+g*th#$",
+      "ans": "f",
+      "bad": {
+        "M-g*th": [
+          "",
+          "Itu $#M##+-g*th#$. Cek lagi tanda di soal."
+        ],
+        "Piecewise((pi*(m+g)/n,And(m+g>0,Ne(m+g,m*n-g))),(nan,True))": [
+          "a_fr_addint",
+          "$#M#$ belum disamakan penyebutnya. Tulis dulu sebagai per $#n#$."
+        ]
+      },
+      "let": {
+        "m": "h/2",
+        "M": "m*pi",
+        "th": "pi/n",
+        "D": "6 if h==1 and n==3 else n",
+        "f": "M+g*th"
+      },
+      "where": "g==-1 or h==2",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "line": "#M#=\\frac{#m*D*pi#}{#D#}",
+          "skill": "a_fr_int",
+          "why": "Pembilang dan penyebutnya dikalikan bilangan yang sama.",
+          "ask": "Berapa $#M#$ kalau ditulis per $#D#$?"
+        },
+        {
+          "do": "Gabungkan pembilangnya",
+          "line": "\\frac{#m*D*pi##+g*D/n*pi#}{#D#}=#f#",
+          "skill": "a_fr_add1",
+          "why": "Penyebutnya tetap $#D#$. Yang digabung hanya $#m*D*pi#$ dan $#D/n*pi#$ di pembilang.",
+          "ask": "Berapa $\\pi$ di pembilangnya sekarang?",
+          "a": "f",
+          "l": "#M##+g*th# ="
+        }
+      ],
+      "params": {
+        "h": [
+          1,
+          2,
+          4
+        ],
+        "g": [
+          -1,
+          1
+        ],
+        "n": [
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\displaystyle #f# = #M# #s:'-' if g==-1 else '+'# \\theta$. Berapa $\\theta$?",
+      "ans": "th",
+      "bad": {
+        "-th": [
+          "a_neg_sub",
+          "Besarnya sudah tepat. Coba masukkan kembali ke ruas kanan dan cek tandanya."
+        ],
+        "Piecewise((f,Ne(f,th)),(nan,True))": [
+          "",
+          "Itu sudut di ruas kiri. $\\theta$ adalah jaraknya ke $#M#$."
+        ]
+      },
+      "labels": [
+        "$\\theta =$"
+      ],
+      "let": {
+        "m": "h/2",
+        "M": "m*pi",
+        "th": "pi/n",
+        "D": "6 if h==1 and n==3 else n",
+        "f": "M+g*th"
+      },
+      "where": "g==-1 or h==2",
+      "steps": [
+        {
+          "do": "Baca sebagai jarak",
+          "line": "\\theta=#Max(M,f)#-#Min(M,f)#",
+          "skill": "b_eq1",
+          "why": "Sudut itu didapat dengan bergerak sejauh $\\theta$ dari $#M#$.",
+          "ask": "Pengurangan apa yang memberi jarak $#f#$ ke $#M#$?"
+        },
+        {
+          "do": "Kurangkan",
+          "skill": "a_fr_add",
+          "why": "Tulis keduanya dengan penyebut yang sama, lalu kurangkan pembilangnya.",
+          "ask": "Berapa selisih kedua sudut itu?",
+          "a": "th",
+          "l": "\\theta ="
+        }
+      ],
+      "params": {
+        "h": [
+          1,
+          2,
+          4
+        ],
+        "g": [
+          -1,
+          1
+        ],
+        "n": [
+          3,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}
