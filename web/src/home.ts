@@ -34,7 +34,7 @@ export async function show(root: HTMLElement): Promise<(() => void) | void> {
   if (!user()) return signin(root);
   const after = sessionStorage.getItem(AFTER);
   sessionStorage.removeItem(AFTER);
-  if (after && after !== location.hash) { location.replace(after); return; }
+  if (after && after.startsWith("#/") && after !== location.hash) { location.replace(after); return; }
   if (needsTest()) return first(root);
   const g = await loadGraph();
   return dashboard(root, g);

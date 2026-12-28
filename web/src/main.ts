@@ -41,7 +41,12 @@ const app = document.getElementById("app")!;
 let leave: void | (() => void), turn = 0;
 /** Screens can ask for another frame than their usual one (a form inside a tab, say). */
 addEventListener("frame", (e) => shell(app, here().name, (e as CustomEvent<Frame>).detail));
-const here = () => { const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("/"); return { name: name in screens ? name : "", arg: decodeURIComponent(rest.join("/")) }; };
+const here = () => {
+  const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("/");
+  let arg = "";
+  try { arg = decodeURIComponent(rest.join("/")); } catch { arg = ""; }
+  return { name: Object.hasOwn(screens, name) ? name : "", arg };
+};
 
 async function route() {
   const mine = ++turn, { name, arg } = here(), s = screens[name], toHome = !s.open && (!user() || (!s.free && needsTest())); // signing in, then the first test, come before the other screens

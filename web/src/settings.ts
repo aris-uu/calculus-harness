@@ -18,12 +18,30 @@ import "./settings.css";
 
 const DAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"], REMIND = "calc-trainer.remind";
 const file = (name: string, type: string, body: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+const icsText = (s: string) => s.replace(/[\r\n\p{Cc}]/gu, "").replace(/([\\;,])/g, "\\$1");
+function icsUrl(link: string): string | null {
+  const clean = link.replace(/[\r\n\p{Cc}\p{Cf}]/gu, "").trim();
+  if (!/^https?:\/\//i.test(clean)) return null;
+  try {
+    const u = new URL(clean);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    return clean.replace(/([\\;,])/g, "\\$1");
+  } catch { return null; }
+}
 /** A weekly event in the student's own time zone, with an alarm; the calendar does the reminding. */
 export function calendar(days: number[], time: string, minutes: number, link: string, now = new Date()) {
-  const first = [0, 1, 2, 3, 4, 5, 6].map((i) => new Date(midnight(now).getTime() + i * DAY + DAY / 2)).find((d) => days.includes((d.getDay() + 6) % 7))!, at = time.replace(":", "");
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//calc-trainer//ID", "BEGIN:VEVENT", `UID:calc-trainer-${now.getTime()}`, `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, "")}`,
-    `DTSTART:${iso(first).replace(/-/g, "")}T${at}00`, `DURATION:PT${minutes}M`, `RRULE:FREQ=WEEKLY;BYDAY=${days.map((d) => DAYS[d]).join(",")}`, `SUMMARY:${L("Latihan kalkulus", "Calculus practice")}`, `URL:${link}`,
-    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${L("Latihan kalkulus", "Calculus practice")}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const validDays = [...new Set(days.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))];
+  const useDays = validDays.length ? validDays : [1, 3];
+  const safeNow = Number.isFinite(now.getTime()) ? now : new Date();
+  const first = [0, 1, 2, 3, 4, 5, 6].map((i) => new Date(midnight(safeNow).getTime() + i * DAY + DAY / 2)).find((d) => useDays.includes((d.getDay() + 6) % 7))!;
+  const tm = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
+  const at = tm ? `${tm[1]}${tm[2]}` : "1900";
+  const mins = Number.isFinite(minutes) ? Math.max(1, Math.min(1440, Math.round(minutes))) : 25;
+  const label = icsText(L("Latihan kalkulus", "Calculus practice"));
+  const safeLink = icsUrl(link);
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//calc-trainer//ID", "BEGIN:VEVENT", `UID:calc-trainer-${safeNow.getTime()}`, `DTSTAMP:${safeNow.toISOString().replace(/[-:]|\.\d+/g, "")}`,
+    `DTSTART:${iso(first).replace(/-/g, "")}T${at}00`, `DURATION:PT${mins}M`, `RRULE:FREQ=WEEKLY;BYDAY=${useDays.map((d) => DAYS[d]).join(",")}`, `SUMMARY:${label}`, ...(safeLink ? [`URL:${safeLink}`] : []),
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${label}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
 }
 
 export async function show(root: HTMLElement) {

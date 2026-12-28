@@ -87,7 +87,9 @@ export async function show(root: HTMLElement, arg: string) {
       [0,1,2,3].includes(stored.level) && Number.isInteger(stored.count) && stored.count > 0 && stored.count <= 24 &&
       Number.isSafeInteger(stored.seed) && stored.seed > 0 && typeof stored.key === "boolean" &&
       Array.isArray(stored.edits) && stored.edits.length === 2 && stored.edits.every((xs: unknown) =>
-        Array.isArray(xs) && xs.length <= 24 && xs.every(n => n === null || Number.isSafeInteger(n) && n >= 0))) d = stored;
+        Array.isArray(xs) && xs.length <= 24 && xs.every(n => n === null || Number.isSafeInteger(n) && n >= 0))) {
+      d = { ids: [...stored.ids], count: stored.count, level: stored.level, seed: stored.seed, edits: stored.edits.map((xs: (number | null)[]) => xs.map(n => n ?? 0)), version: stored.version, key: stored.key };
+    }
   } catch { /* optional session storage */ }
   let rows: Awaited<ReturnType<typeof bank>> = [], error = false, loading = false, request = 0;
   const selected = () => [...new Set(d.ids.flatMap(id => skills(g,id)))];

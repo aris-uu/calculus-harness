@@ -1,10 +1,10 @@
 // worker.ts checks membership in ADMINS on every request.
 import type { Env } from "../auth.ts";
-import { fields, integer, str, valid } from "../results-format.ts";
+import { fields, integer, key, str, valid } from "../results-format.ts";
 import { codePattern, weekStart } from "../src/class-data.ts";
 
 /** Account ids, not emails: ids are ours and never change hands. */
-export const isAdmin = (env: Env, id: string | null | undefined) => !!id && (env.ADMINS ?? "").split(/[\s,]+/).includes(id);
+export const isAdmin = (env: Env, id: string | null | undefined) => !!id && (env.ADMINS ?? "").split(/[\s,]+/).filter(Boolean).includes(id);
 const PAGE = 200;
 const DAY = 86400000;
 
@@ -120,7 +120,7 @@ export async function admin(db: Env["DB"], path: string, method: string, url: UR
   if (path === "/api/admin/answers") {
     if (method !== "GET") return 405;
     const id = url.searchParams.get("id"), raw = url.searchParams.get("since") ?? "0", since = Number(raw);
-    valid(str(id, 100) && /^\d+$/.test(raw) && integer(since, Number.MAX_SAFE_INTEGER));
+    valid(key(id) && /^\d+$/.test(raw) && integer(since, Number.MAX_SAFE_INTEGER));
     const select = url.searchParams.has("full") ? "SELECT a.seq,a.body FROM attempt a" : LIGHT;
     const { results } = await sql(`${select} WHERE a.owner=? AND a.seq>? ORDER BY a.seq LIMIT ${PAGE}`, "u:" + id, since).all();
     return `{"attempts":[${results.map((r: any) => r.body).join(",")}],"since":${results.at(-1)?.seq ?? since},"more":${results.length === PAGE}}`;

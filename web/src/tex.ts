@@ -4,11 +4,31 @@ import "katex/dist/katex.min.css";
 import { html, type TemplateResult } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 
+const TAP_NAME = /^[a-zA-Z0-9_-]{1,40}$/;
+const BAD_SVG = /<(?:script|foreignObject|iframe|object|embed|style|link|meta|form|base|a)\b|\bon[a-z]+\s*=|javascript:|data:|xlink:href|\bhref\s*=/i;
+
 /** \\htmlData marks the parts of a formula that can be tapped (kinds/tap.ts); nothing else that could touch the page is allowed. */
-const trust = (c: { command: string }) => c.command === "\\htmlData";
-export const tex = (s: string, display = false) => unsafeHTML(katex.renderToString(s, { throwOnError: false, displayMode: display, strict: false, trust }));
+export function trustHtmlData(c: { command: string; attributes?: Record<string, unknown> }): boolean {
+  if (c.command !== "\\htmlData" || !c.attributes || typeof c.attributes !== "object") return false;
+  const keys = Object.keys(c.attributes);
+  if (keys.length !== 1 || keys[0] !== "data-tap") return false;
+  const val = c.attributes["data-tap"];
+  return typeof val === "string" && TAP_NAME.test(val);
+}
+export const isSafeSvg = (s: unknown): s is string =>
+  typeof s === "string" && s.startsWith("<svg") && s.endsWith("</svg>") && !BAD_SVG.test(s);
+
+export const tex = (s: string, display = false) =>
+  unsafeHTML(katex.renderToString(s, {
+    throwOnError: false,
+    displayMode: display,
+    strict: false,
+    maxExpand: 1000,
+    maxSize: 10,
+    trust: (c) => trustHtmlData(c as { command: string; attributes?: Record<string, unknown> }),
+  }));
 export const text = (s: string): TemplateResult => html`${s.split("$").map((t, i) => (i % 2 ? tex(t) : t))}`;
 /** SVG figures and options come from our own build, never from users. */
-export const svg = (s: string) => unsafeHTML(s);
+export const svg = (s: string) => (isSafeSvg(s) ? unsafeHTML(s) : html``);
 /** A question option or figure: SVG or text. */
-export const rich = (s: string) => (s.startsWith("<svg") ? svg(s) : text(s));
+export const rich = (s: string) => (s.startsWith("<svg") ? (isSafeSvg(s) ? unsafeHTML(s) : text(s)) : text(s));
