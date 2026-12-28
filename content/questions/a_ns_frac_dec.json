@@ -1,0 +1,119 @@
+{
+  "owner": "a_ns_frac_dec",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah $\\dfrac{#a#}{#b#}$ menjadi desimal.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "Piecewise((Rational(a,10)+Rational(b,100),b<10),(nan,True))": [
+          "",
+          "Garis pecahan berarti pembagian, $#a#\\div#b#$. Pembilang dan penyebut tidak bisa langsung ditulis di belakang koma."
+        ],
+        "Rational(10*a,b)": [
+          "a_dec_place",
+          "Coba kalikan $#d:10*a/b#$ dengan $#b#$. Hasilnya $#10*a#$, padahal pembilangnya $#a#$."
+        ],
+        "Rational(a,10*b)": [
+          "a_dec_place",
+          "Angkanya sudah tepat. Komanya bergeser satu tempat terlalu jauh."
+        ]
+      },
+      "form": "decimal",
+      "let": {
+        "D": "10 if b==2 or b==5 else 1000 if b==8 else 100",
+        "N": "a*D/b"
+      },
+      "where": "gcd(a,b)==1 and a<b and (a==1 or b in (4,5,8))",
+      "steps": [
+        {
+          "do": "Ubah penyebutnya",
+          "line": "\\frac{#a#}{#b#}=\\frac{#a#\\times#D/b#}{#b#\\times#D/b#}=\\frac{#N#}{#D#}",
+          "skill": "a_fr_equiv",
+          "why": "$\\frac{1}{#b#}=\\frac{#D/b#}{#D#}$, dan di sini ada $#a#$ bagian seperti itu.",
+          "ask": "Berapa pembilangnya kalau penyebutnya dijadikan $#D#$?",
+          "a": "N",
+          "l": "\\text{Pembilang baru} ="
+        },
+        {
+          "do": "Baca desimalnya",
+          "line": "\\frac{#N#}{#D#}=#d:a/b#",
+          "skill": "a_dec_place",
+          "why": "Patokannya $\\frac{1}{#b#}=#d:1/b#$.",
+          "ask": "Berapa $#N#$ per $#D#$ dalam desimal?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#a#}{#b#} ="
+        }
+      ],
+      "params": {
+        "a": "1..7",
+        "b": [
+          2,
+          4,
+          5,
+          8,
+          20,
+          25,
+          50
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#d:a/b#$ menjadi pecahan paling sederhana.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "1/N": [
+          "a_dec_place",
+          "Angka $#N#$ di belakang koma itu pembilang. Dari letak komanya, penyebutnya $#D#$."
+        ],
+        "Rational(10*a,b)": [
+          "a_dec_place",
+          "Pecahanmu bernilai $#d:10*a/b#$, sepuluh kali lebih besar dari soal."
+        ],
+        "Rational(a,10*b)": [
+          "a_dec_place",
+          "Pecahanmu bernilai $#d:a/(10*b)#$, sepuluh kali lebih kecil dari soal."
+        ]
+      },
+      "form": "lowest",
+      "let": {
+        "D": "10 if b==2 or b==5 else 1000 if b==8 else 100",
+        "N": "a*D/b"
+      },
+      "where": "gcd(a,b)==1 and a<b and (a==1 or b in (4,5,8))",
+      "steps": [
+        {
+          "do": "Baca tempat desimalnya",
+          "line": "#d:a/b#=\\frac{#N#}{#D#}",
+          "skill": "a_dec_place",
+          "why": "Letak angka terakhir di belakang koma menentukan penyebutnya.",
+          "ask": "Berapa per $#D#$ nilai desimal itu?",
+          "a": "N",
+          "l": "\\text{Pembilang} ="
+        },
+        {
+          "do": "Bagi dengan patokannya",
+          "line": "\\frac{#N#\\div#D/b#}{#D#\\div#D/b#}=\\frac{#a#}{#b#}",
+          "skill": "a_fr_simp",
+          "why": "$#d:1/b#=\\frac{1}{#b#}$ sudah dihafal, jadi $#D/b#$ adalah pembagi yang tepat.",
+          "ask": "Berapa hasilnya setelah pembilang dan penyebut dibagi $#D/b#$?",
+          "a": "Rational(a,b)",
+          "l": "#d:a/b# ="
+        }
+      ],
+      "params": {
+        "a": "1..7",
+        "b": [
+          2,
+          4,
+          5,
+          8,
+          20,
+          25,
+          50
+        ]
+      }
+    }
+  ]
+}

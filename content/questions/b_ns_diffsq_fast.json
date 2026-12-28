@@ -1,0 +1,89 @@
+{
+  "owner": "b_ns_diffsq_fast",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#p*p#x^2 - #a*a#$",
+      "ans": "(p*x-a)*(p*x+a)",
+      "bad": {
+        "(p*x-a)**2": [
+          "b_sq",
+          "Kalau $(#p#x-#a#)^2$ dijabarkan, muncul suku $-#2*a*p#x$. Di soal tidak ada suku $x$."
+        ],
+        "(p**2*x-a)*(p**2*x+a)": [
+          "b_coef_pow",
+          "Kalikan suku pertamanya: $#p*p#x\\cdot#p*p#x=#p**4#x^2$. Akar dari $#p*p#$ berapa?"
+        ],
+        "Piecewise(((p*x-a**2)*(p*x+a**2),a>1),(nan,True))": [
+          "a_sqrt",
+          "Suku pertamanya sudah benar. Konstantanya masih perlu diakarkan, dari $#a*a#$ menjadi berapa?"
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a,p)==1",
+      "steps": [
+        {
+          "do": "Akarkan kedua suku",
+          "line": "(#p#x)^2-#a#^2",
+          "skill": "a_sqrt",
+          "why": "Dua kuadrat yang dipisah tanda kurang selalu bisa difaktorkan dengan pola ini.",
+          "ask": "Apa yang kuadratnya $#p*p#x^2$, dan apa yang kuadratnya $#a*a#$?"
+        },
+        {
+          "do": "Tulis selisih kali jumlah",
+          "skill": "b_fac_ds",
+          "why": "Suku silang $+#a*p#x$ dan $-#a*p#x$ saling menghapus, jadi tidak ada suku $x$.",
+          "ask": "Apa kedua kurungnya?",
+          "a": "(p*x-a)*(p*x+a)"
+        }
+      ],
+      "params": {
+        "p": "2..9",
+        "a": "1..11"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(#p#x - #a#)(#p#x + #a#)$",
+      "ans": "p**2*x**2-a**2",
+      "bad": {
+        "p**2*x**2+a**2": [
+          "a_neg_mul",
+          "Suku pertamanya sudah benar. Apa tanda dari $-#a#$ kali $+#a#$?"
+        ],
+        "p*x**2-a**2": [
+          "b_coef_pow",
+          "Berapa $#p#x\\cdot#p#x$? Koefisiennya juga dikalikan."
+        ],
+        "p**2*x**2-2*a*p*x-a**2": [
+          "b_diffsq",
+          "Suku silangnya $+#a*p#x$ dan $-#a*p#x$. Berapa jumlahnya?"
+        ]
+      },
+      "form": "expanded",
+      "where": "gcd(a,p)==1",
+      "steps": [
+        {
+          "do": "Kuadratkan masing-masing",
+          "line": "(#p#x)^2=#p*p#x^2,\\quad #a#^2=#a*a#",
+          "skill": "b_coef_pow",
+          "why": "Kedua kurung berisi suku yang sama dan hanya beda tanda, jadi suku silangnya habis.",
+          "ask": "Berapa kuadrat $#p#x$ dan kuadrat $#a#$?"
+        },
+        {
+          "do": "Kurangkan",
+          "line": "(#p#x-#a#)(#p#x+#a#)=#p*p#x^2-#a*a#",
+          "skill": "b_diffsq",
+          "why": "$-#a#\\cdot#a#=-#a*a#$, jadi konstantanya negatif.",
+          "ask": "Kuadrat mana yang dikurangi kuadrat mana?",
+          "a": "p**2*x**2-a**2",
+          "l": "(#p#x-#a#)(#p#x+#a#) ="
+        }
+      ],
+      "params": {
+        "p": "2..9",
+        "a": "1..11"
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "owner": "d_ns_special_tri",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pada segitiga $30^\\circ$-$60^\\circ$-$90^\\circ$, sisi di depan $#A#^\\circ$ panjangnya $#L#$. Berapa panjang sisi di depan $#B#^\\circ$?",
+      "ans": "s*v",
+      "bad": {
+        "s*w": [
+          "",
+          "Itu sisi di depan $#180-A-B#^\\circ$. Urutan perbandingannya $1:\\sqrt3:2$ untuk $30^\\circ$, $60^\\circ$, $90^\\circ$."
+        ],
+        "Piecewise((L*v,And(Ne(A,30),Ne(B,30))),(nan,True))": [
+          "d_special_tri",
+          "Kamu mengalikan $#L#$ langsung. Bagi dulu dengan $#u#$ untuk mendapat sisi di depan $30^\\circ$."
+        ]
+      },
+      "let": {
+        "u": "1 if A==30 else sqrt(3) if A==60 else 2",
+        "v": "1 if B==30 else sqrt(3) if B==60 else 2",
+        "w": "3+sqrt(3)-u-v",
+        "s": "m*sqrt(3) if e==1 else m",
+        "L": "s*u"
+      },
+      "where": "A!=B and (e==0 or A==60)",
+      "steps": [
+        {
+          "do": "Ingat perbandingannya",
+          "line": "30^\\circ:60^\\circ:90^\\circ\\ \\to\\ 1:\\sqrt3:2",
+          "skill": "d_special_tri",
+          "why": "Segitiga ini separuh segitiga sama sisi, jadi sisi terpendeknya setengah sisi miring.",
+          "ask": "Berapa perbandingan sisi di depan $30^\\circ$, $60^\\circ$, dan $90^\\circ$?"
+        },
+        {
+          "do": "Cari sisi terpendek",
+          "line": "s:#L#=1:#u#\\ \\Rightarrow\\ s=#s#",
+          "skill": "b_rat_den",
+          "why": "Sisi di depan $#A#^\\circ$ adalah $#u#$ kali sisi terpendek.",
+          "ask": "Berapa sisi di depan $30^\\circ$?",
+          "a": "s",
+          "l": "s ="
+        },
+        {
+          "do": "Kalikan sesuai sudutnya",
+          "line": "x=#s#\\cdot#v#=#s*v#",
+          "skill": "b_rad_mul",
+          "why": "Bagian perbandingan untuk $#B#^\\circ$ adalah $#v#$.",
+          "ask": "Berapa kali sisi terpendek sisi di depan $#B#^\\circ$?",
+          "a": "s*v",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "A": [
+          30,
+          60,
+          90
+        ],
+        "B": [
+          30,
+          60,
+          90
+        ],
+        "m": "2..9",
+        "e": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada segitiga $45^\\circ$-$45^\\circ$-$90^\\circ$, sisi di depan $#A#^\\circ$ panjangnya $#L#$. Berapa panjang sisi di depan $#135-A#^\\circ$?",
+      "ans": "x",
+      "bad": {
+        "2*L if A==45 else L/2": [
+          "d_special_tri",
+          "Faktor $2$ dipakai di segitiga $30^\\circ$-$60^\\circ$-$90^\\circ$. Di sini perbandingannya $1:1:\\sqrt2$."
+        ],
+        "L/sqrt(2) if A==45 else L*sqrt(2)": [
+          "",
+          "Sisi di depan $90^\\circ$ harus yang terpanjang. Cek lagi, faktor $\\sqrt2$ dikalikan atau dibagi?"
+        ]
+      },
+      "let": {
+        "u": "1 if A==45 else sqrt(2)",
+        "s": "m*sqrt(2) if e==1 else m",
+        "L": "s*u",
+        "x": "s*sqrt(2) if A==45 else s"
+      },
+      "where": "e==0 or A==90",
+      "steps": [
+        {
+          "do": "Ingat perbandingannya",
+          "line": "45^\\circ:45^\\circ:90^\\circ\\ \\to\\ 1:1:\\sqrt2",
+          "skill": "d_special_tri",
+          "why": "Segitiga ini separuh persegi, dan sisi miringnya diagonal persegi itu.",
+          "ask": "Berapa perbandingan ketiga sisinya?"
+        },
+        {
+          "do": "Kalikan atau bagi",
+          "line": "x=#L#\\cdot#x/L#=#x#",
+          "skill": "b_rad_mul",
+          "why": "Ke sisi miring dikali $\\sqrt2$. Ke sisi siku-siku dibagi $\\sqrt2$, sama dengan dikali $\\frac{\\sqrt2}{2}$.",
+          "ask": "Sisi yang dicari lebih panjang atau lebih pendek, jadi $\\sqrt2$ dikalikan atau dibagi?",
+          "a": "x",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "A": [
+          45,
+          90
+        ],
+        "m": "2..12",
+        "e": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

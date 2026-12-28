@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_frac_comp",
+  "idea": "Anggap $1$ sebagai $\\frac bb$. Jadi untuk $1-\\frac ab$ cukup cari $b-a$, dan untuk $\\frac ab-1$ cukup cari $a-b$. Penyebutnya tidak berubah.",
+  "rule": "1-\\frac ab=\\frac{b-a}{b}\\qquad\\frac ab-1=\\frac{a-b}{b}",
+  "ex": 1,
+  "trap": "$\\frac13-1$ hasilnya $-\\frac23$. Kalau pecahannya kurang dari $1$, hasil pengurangannya negatif."
+}

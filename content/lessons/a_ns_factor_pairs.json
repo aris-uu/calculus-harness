@@ -1,0 +1,7 @@
+{
+  "skill": "a_ns_factor_pairs",
+  "idea": "Hafalkan pasangan faktor bilangan yang sering muncul, seperti $24$, $36$, dan $60$. Lalu pilih pasangan yang jumlah atau selisihnya cocok. Jumlah yang kecil berarti kedua faktornya berdekatan.",
+  "rule": "24=2\\times12=3\\times8=4\\times6\\qquad3+8=11,\\quad8-3=5",
+  "ex": 1,
+  "trap": "Untuk hasil kali $24$ dan jumlah $10$, pasangan $5$ dan $5$ jumlahnya cocok, tetapi hasil kalinya $25$. Periksa kedua syarat."
+}

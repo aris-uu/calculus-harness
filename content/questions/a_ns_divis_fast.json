@@ -1,0 +1,497 @@
+{
+  "owner": "a_ns_divis_fast",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $#d#$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#u#$",
+          "a_divis",
+          "Jumlah angkanya $#tu#$. Apakah $#tu#$ kelipatan $#d#$?"
+        ],
+        [
+          "$#v#$",
+          "a_divis",
+          "Angka satuan tidak menentukan di sini. Jumlah semua angkanya $#tv#$, tidak habis dibagi $#d#$."
+        ],
+        [
+          "$#w#$",
+          "a_divis",
+          "Coba jumlahkan angkanya. Hasilnya $#tw#$, bersisa $#Mod(tw,d)#$ kalau dibagi $#d#$."
+        ]
+      ],
+      "let": {
+        "d": "r[0]",
+        "n": "r[1]",
+        "u": "r[2]",
+        "v": "r[3]",
+        "w": "r[4]",
+        "t": "floor(n/100)+Mod(floor(n/10),10)+Mod(n,10)",
+        "tu": "floor(u/100)+Mod(floor(u/10),10)+Mod(u,10)",
+        "tv": "floor(v/100)+Mod(floor(v/10),10)+Mod(v,10)",
+        "tw": "floor(w/100)+Mod(floor(w/10),10)+Mod(w,10)"
+      },
+      "steps": [
+        {
+          "do": "Jumlahkan angkanya",
+          "line": "#floor(n/100)#+#Mod(floor(n/10),10)#+#Mod(n,10)#=#t#",
+          "skill": "a_add",
+          "why": "$10$ dan $100$ bersisa $1$ kalau dibagi $#d#$, jadi sisa sebuah bilangan sama dengan sisa jumlah angkanya.",
+          "ask": "Berapa jumlah angka pada $#n#$?",
+          "a": "t",
+          "l": "#floor(n/100)#+#Mod(floor(n/10),10)#+#Mod(n,10)# ="
+        },
+        {
+          "do": "Uji jumlahnya",
+          "line": "#t#=#d#\\times#t/d#",
+          "skill": "a_divis",
+          "why": "Jumlah angkanya habis dibagi $#d#$, jadi $#n#$ juga. Jumlah angka ketiga pilihan lain bukan kelipatan $#d#$.",
+          "ask": "Apakah $#t#$ kelipatan $#d#$?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            3,
+            435,
+            253,
+            496,
+            739
+          ],
+          [
+            3,
+            168,
+            173,
+            916,
+            629
+          ],
+          [
+            3,
+            222,
+            493,
+            686,
+            169
+          ],
+          [
+            3,
+            624,
+            343,
+            146,
+            209
+          ],
+          [
+            3,
+            555,
+            563,
+            196,
+            379
+          ],
+          [
+            3,
+            204,
+            713,
+            566,
+            179
+          ],
+          [
+            3,
+            951,
+            743,
+            256,
+            389
+          ],
+          [
+            3,
+            768,
+            823,
+            766,
+            199
+          ],
+          [
+            3,
+            714,
+            773,
+            556,
+            229
+          ],
+          [
+            9,
+            324,
+            177,
+            779,
+            285
+          ],
+          [
+            9,
+            405,
+            690,
+            329,
+            786
+          ],
+          [
+            9,
+            225,
+            906,
+            529,
+            813
+          ],
+          [
+            9,
+            945,
+            372,
+            289,
+            843
+          ],
+          [
+            9,
+            702,
+            384,
+            619,
+            240
+          ],
+          [
+            9,
+            684,
+            210,
+            869,
+            192
+          ],
+          [
+            9,
+            774,
+            426,
+            799,
+            807
+          ],
+          [
+            9,
+            567,
+            582,
+            749,
+            885
+          ],
+          [
+            9,
+            612,
+            651,
+            559,
+            453
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $#d#$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#u#$",
+          "a_divis",
+          "Buang kelipatan $#25*d#$. Tersisa $#Mod(u,25*d)#$. Apakah itu kelipatan $#d#$?"
+        ],
+        [
+          "$#v#$",
+          "a_divis",
+          "Satuannya genap, tetapi itu baru menjamin habis dibagi $2$. Sisanya kalau dibagi $#d#$ adalah $#Mod(v,d)#$."
+        ],
+        [
+          "$#w#$",
+          "a_divis",
+          "Kelipatan $#d#$ terdekat di bawahnya $#w-Mod(w,d)#$. Bilangan ini lebih $#Mod(w,d)#$."
+        ]
+      ],
+      "let": {
+        "d": "r[0]",
+        "n": "r[1]",
+        "u": "r[2]",
+        "v": "r[3]",
+        "w": "r[4]",
+        "t": "Mod(n,25*d)"
+      },
+      "steps": [
+        {
+          "do": "Buang bagian yang pasti habis",
+          "line": "#n#-#n-t#=#t#",
+          "skill": "a_sub",
+          "why": "$#25*d#=25\\times#d#$, jadi kelipatan $#25*d#$ pasti habis dibagi $#d#$.",
+          "ask": "Berapa sisa $#n#$ setelah kelipatan $#25*d#$ dibuang?",
+          "a": "t",
+          "l": "#n#-#n-t# ="
+        },
+        {
+          "do": "Uji sisanya",
+          "line": "#t#=#d#\\times#t/d#",
+          "skill": "a_divfact",
+          "why": "Kedua bagian habis dibagi $#d#$, jadi $#n#$ juga habis dibagi $#d#$.",
+          "ask": "Apakah $#t#$ kelipatan $#d#$?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            4,
+            376,
+            414,
+            218,
+            986
+          ],
+          [
+            4,
+            552,
+            834,
+            758,
+            606
+          ],
+          [
+            4,
+            772,
+            494,
+            918,
+            226
+          ],
+          [
+            4,
+            292,
+            854,
+            658,
+            366
+          ],
+          [
+            4,
+            636,
+            294,
+            798,
+            826
+          ],
+          [
+            4,
+            156,
+            194,
+            898,
+            646
+          ],
+          [
+            4,
+            656,
+            634,
+            818,
+            586
+          ],
+          [
+            4,
+            832,
+            214,
+            238,
+            326
+          ],
+          [
+            4,
+            856,
+            234,
+            178,
+            846
+          ],
+          [
+            8,
+            912,
+            588,
+            678,
+            868
+          ],
+          [
+            8,
+            904,
+            828,
+            438,
+            660
+          ],
+          [
+            8,
+            896,
+            708,
+            258,
+            764
+          ],
+          [
+            8,
+            576,
+            428,
+            718,
+            340
+          ],
+          [
+            8,
+            736,
+            228,
+            398,
+            548
+          ],
+          [
+            8,
+            336,
+            948,
+            458,
+            724
+          ],
+          [
+            8,
+            664,
+            668,
+            318,
+            420
+          ],
+          [
+            8,
+            712,
+            628,
+            778,
+            564
+          ],
+          [
+            8,
+            344,
+            748,
+            838,
+            572
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $6$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#u#$",
+          "a_divis",
+          "Jumlah angkanya $#tu#$, jadi habis dibagi $3$. Bagaimana dengan syarat habis dibagi $2$?"
+        ],
+        [
+          "$#v#$",
+          "a_divis",
+          "Berakhir dengan $6$ belum cukup. Jumlah angkanya $#tv#$. Apakah itu kelipatan $3$?"
+        ],
+        [
+          "$#w#$",
+          "a_divis",
+          "Bilangan ini genap. Jumlah angkanya $#tw#$, jadi belum habis dibagi $3$."
+        ]
+      ],
+      "let": {
+        "n": "r[0]",
+        "u": "r[1]",
+        "v": "r[2]",
+        "w": "r[3]",
+        "t": "floor(n/100)+Mod(floor(n/10),10)+Mod(n,10)",
+        "tu": "floor(u/100)+Mod(floor(u/10),10)+Mod(u,10)",
+        "tv": "floor(v/100)+Mod(floor(v/10),10)+Mod(v,10)",
+        "tw": "floor(w/100)+Mod(floor(w/10),10)+Mod(w,10)"
+      },
+      "steps": [
+        {
+          "do": "Sisihkan yang ganjil",
+          "line": "#n#=2\\times#n/2#",
+          "skill": "a_divis",
+          "why": "$6=2\\times3$, jadi bilangannya harus genap dan juga habis dibagi $3$.",
+          "ask": "Pilihan mana saja yang satuannya genap?"
+        },
+        {
+          "do": "Jumlahkan angkanya",
+          "line": "#floor(n/100)#+#Mod(floor(n/10),10)#+#Mod(n,10)#=#t#",
+          "skill": "a_add",
+          "why": "Untuk syarat habis dibagi $3$, cukup jumlah angkanya yang diperiksa.",
+          "ask": "Berapa jumlah angka pada $#n#$?",
+          "a": "t",
+          "l": "#floor(n/100)#+#Mod(floor(n/10),10)#+#Mod(n,10)# ="
+        },
+        {
+          "do": "Uji jumlahnya",
+          "line": "#t#=3\\times#t/3#",
+          "skill": "a_divis",
+          "why": "$#n#$ genap dan habis dibagi $3$, jadi habis dibagi $6$.",
+          "ask": "Apakah $#t#$ kelipatan $3$?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            864,
+            819,
+            596,
+            884
+          ],
+          [
+            498,
+            507,
+            316,
+            200
+          ],
+          [
+            312,
+            363,
+            436,
+            862
+          ],
+          [
+            378,
+            135,
+            886,
+            782
+          ],
+          [
+            342,
+            339,
+            526,
+            118
+          ],
+          [
+            282,
+            489,
+            716,
+            812
+          ],
+          [
+            804,
+            393,
+            296,
+            922
+          ],
+          [
+            738,
+            975,
+            176,
+            608
+          ],
+          [
+            954,
+            837,
+            616,
+            542
+          ],
+          [
+            594,
+            483,
+            446,
+            232
+          ],
+          [
+            732,
+            699,
+            466,
+            172
+          ],
+          [
+            402,
+            171,
+            286,
+            604
+          ]
+        ]
+      }
+    }
+  ]
+}

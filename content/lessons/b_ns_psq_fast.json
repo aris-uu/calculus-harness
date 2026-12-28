@@ -1,0 +1,7 @@
+{
+  "skill": "b_ns_psq_fast",
+  "idea": "Ambil separuh koefisien $x$, lalu kuadratkan. Kalau hasilnya sama dengan konstanta, bentuknya kuadrat sempurna, dan separuh tadi langsung masuk ke dalam kurung.",
+  "rule": "x^2+bx+\\left(\\frac b2\\right)^2=\\left(x+\\frac b2\\right)^2\\qquad x^2-14x+49=(x-7)^2",
+  "ex": 1,
+  "trap": "Untuk $x^2+10x+c$, nilai $c$ adalah $5^2=25$. Mengkuadratkan $10$ tanpa membaginya dulu memberi $100$."
+}

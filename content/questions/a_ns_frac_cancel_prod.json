@@ -1,0 +1,63 @@
+{
+  "owner": "a_ns_frac_cancel_prod",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a*k# \\times #c*m#}{#b*k# \\times #d*m#}$",
+      "ans": "Rational(a*c,b*d)",
+      "bad": {
+        "Rational(b*d,a*c)": [
+          "a_fr_simp",
+          "Faktor yang dicoret sudah tepat. Cek lagi mana yang pembilang dan mana yang penyebut."
+        ],
+        "Rational(a*c*m,b*d)": [
+          "a_fr_cancel",
+          "Faktor $#m#$ sudah hilang dari penyebut. Di pembilang, $#c*m#$ juga harus dibagi $#m#$."
+        ],
+        "Rational(a*c,b*d*m)": [
+          "a_fr_cancel",
+          "Faktor $#m#$ sudah hilang dari pembilang. Di penyebut, $#d*m#$ juga harus dibagi $#m#$."
+        ]
+      },
+      "form": "lowest",
+      "where": "gcd(a,b)==1 and gcd(c,d)==1 and k!=m and gcd(a*c,b*d)>1 and a*c!=b*d and max(a*k,b*k,c*m,d*m)<=36 and a*a*c*c*m!=b*b*d*d and a*a*c*c!=b*b*d*d*m",
+      "steps": [
+        {
+          "do": "Coret pasangan pertama",
+          "line": "\\frac{#a*k#}{#b*k#}=\\frac{#a#}{#b#}",
+          "skill": "a_fr_cancel",
+          "why": "$#a*k#$ dan $#b*k#$ sama-sama habis dibagi $#k#$.",
+          "ask": "Berapa $\\frac{#a*k#}{#b*k#}$ setelah disederhanakan?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#a*k#}{#b*k#} ="
+        },
+        {
+          "do": "Coret pasangan kedua",
+          "line": "\\frac{#c*m#}{#d*m#}=\\frac{#c#}{#d#}",
+          "skill": "a_fr_cancel",
+          "why": "$#c*m#$ dan $#d*m#$ sama-sama habis dibagi $#m#$.",
+          "ask": "Berapa $\\frac{#c*m#}{#d*m#}$ setelah disederhanakan?",
+          "a": "Rational(c,d)",
+          "l": "\\frac{#c*m#}{#d*m#} ="
+        },
+        {
+          "do": "Kalikan yang tersisa",
+          "line": "\\frac{#a#\\times#c#}{#b#\\times#d#}=#Rational(a*c,b*d)#",
+          "skill": "a_fr_mul",
+          "why": "Coret sampai habis sebelum mengalikan, supaya angkanya tetap kecil.",
+          "ask": "Masih adakah faktor yang sama, termasuk secara menyilang?",
+          "a": "Rational(a*c,b*d)",
+          "l": "\\frac{#a#\\times#c#}{#b#\\times#d#} ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": "2..5",
+        "d": "2..7",
+        "k": "3..9",
+        "m": "3..8"
+      }
+    }
+  ]
+}
