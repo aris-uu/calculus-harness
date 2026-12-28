@@ -1,0 +1,7 @@
+{
+  "skill": "x_logdiff",
+  "idea": "Untuk hasil kali, hasil bagi, dan akar yang panjang, ambil $\\ln$ kedua ruas supaya semuanya menjadi jumlah. Turunkan, lalu kalikan kembali dengan $y$.",
+  "rule": "\\frac{y'}{y} = \\frac{d}{dx}\\ln y \\quad\\Rightarrow\\quad y' = y\\cdot\\frac{d}{dx}\\ln y",
+  "ex": 2,
+  "trap": "Berhenti di $\\frac{y'}{y}$, padahal yang diminta $y'$."
+}

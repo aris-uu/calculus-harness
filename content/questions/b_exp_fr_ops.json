@@ -1,0 +1,150 @@
+{
+  "owner": "b_exp_fr_ops",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tulis sebagai satu pangkat: $x^{#r[0]#/#r[1]#} \\cdot #x**n#$. Isi pangkatnya: $x^{\\ldots}$",
+      "ans": "Rational(r[0],r[1])+n",
+      "bad": {
+        "Piecewise((Rational(r[0],r[1])*n, Ne(r[0]*n,r[0]+n)),(nan,True))": [
+          "b_exp_prod",
+          "Pangkatnya kamu kalikan. Untuk perkalian dengan bilangan pokok sama, apa yang dilakukan pada pangkat?"
+        ],
+        "Piecewise((Rational(r[0]+n,r[1]), Eq(r[0]*n,r[0]+n)),(nan,True))": [
+          "a_fr_addint",
+          "Kedua pangkatnya dijumlahkan: $\\frac{#r[0]#}{#r[1]#}+#n#$. Berapa $#n#$ kalau ditulis per $#r[1]#$?"
+        ],
+        "Piecewise((Rational(r[0]+n,r[1]), Ne(r[0]*n,r[0]+n)),(nan,True))": [
+          "a_fr_addint",
+          "Kamu menambahkan $#n#$ ke pembilang. Berapa $#n#$ kalau ditulis per $#r[1]#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Jumlahkan pangkatnya",
+          "line": "\\frac{#r[0]#}{#r[1]#}+#n#",
+          "skill": "b_exp_prod",
+          "why": "Pangkat menghitung faktor, termasuk yang pecahan.",
+          "ask": "Apa yang terjadi pada pangkat saat $x$ dikalikan?"
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "\\frac{#r[0]#}{#r[1]#}+\\frac{#n*r[1]#}{#r[1]#}=#Rational(r[0],r[1])+n#",
+          "skill": "a_fr_addint",
+          "why": "$#n#$ satuan berisi $#n*r[1]#$ potong berukuran $\\frac{1}{#r[1]#}$.",
+          "ask": "Bagaimana menulis $#n#$ dengan penyebut $#r[1]#$?",
+          "a": "Rational(r[0],r[1])+n"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "n": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tulis sebagai satu pangkat: $\\dfrac{x^{#n#}}{\\sqrt{x}}$. Isi pangkatnya: $x^{\\ldots}$",
+      "ans": "n-Rational(1,2)",
+      "bad": {
+        "2*n": [
+          "b_exp_quot",
+          "Pangkatnya kamu bagi dengan $\\frac12$. Pembagian $x$ mengurangkan pangkat."
+        ],
+        "n+Rational(1,2)": [
+          "b_exp_quot",
+          "$\\sqrt x=x^{1/2}$ sudah benar. Akarnya ada di penyebut. Pangkatnya ditambah atau dikurang?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis akarnya sebagai pangkat",
+          "line": "\\frac{x^{#n#}}{x^{1/2}}",
+          "skill": "b_exp_fr",
+          "why": "Setelah semuanya berupa pangkat, aturan pembagian bisa dipakai.",
+          "ask": "Pangkat berapa yang sama dengan $\\sqrt x$?"
+        },
+        {
+          "do": "Kurangkan pangkatnya",
+          "line": "#n#-\\frac12=\\frac{#2*n#}{2}-\\frac12=#n-Rational(1,2)#",
+          "skill": "b_exp_quot",
+          "why": "Faktor di penyebut menghapus faktor di pembilang.",
+          "ask": "Berapa selisih kedua pangkatnya?",
+          "a": "n-Rational(1,2)"
+        }
+      ],
+      "params": {
+        "n": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\dfrac{#a#}{#b#} - 1$? (Dipakai saat menurunkan $x^{#a#/#b#}$.)",
+      "ans": "Rational(a,b)-1",
+      "bad": {
+        "Rational(a-1,b)": [
+          "a_fr_addint",
+          "Kamu mengurangi pembilangnya saja dengan $1$. Itu sama dengan mengurangi $\\frac{1}{#b#}$. Berapa $1$ kalau ditulis per $#b#$?"
+        ],
+        "Piecewise((1-Rational(a,b), Ne(2*a,b+1)),(nan,True))": [
+          "a_neg_sub",
+          "Besarnya sudah benar, urutannya terbalik. Kamu mulai dari $\\frac{#a#}{#b#}$."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a!=b",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "line": "\\frac{#a#}{#b#}-\\frac{#b#}{#b#}",
+          "skill": "a_fr_addint",
+          "why": "Satu utuh terdiri dari $#b#$ potong.",
+          "ask": "Bagaimana menulis $1$ dengan penyebut $#b#$?"
+        },
+        {
+          "do": "Kurangkan",
+          "line": "\\frac{#a#-#b#}{#b#}=#Rational(a-b,b)#",
+          "skill": "a_fr_neg",
+          "why": "Ukuran potongannya sudah sama, jadi cukup menghitung banyaknya.",
+          "ask": "Berapa selisih pembilangnya?",
+          "a": "Rational(a-b,b)"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..7"
+      }
+    }
+  ]
+}

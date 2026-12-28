@@ -1,0 +1,110 @@
+{
+  "owner": "b_conj",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(\\sqrt{x + #a#} - #b#)(\\sqrt{x + #a#} + #b#)$",
+      "ans": "x+a-b**2",
+      "bad": {
+        "x+a+b**2": [
+          "",
+          "Suku akarnya sudah habis. Apa tanda $-#b#$ kali $#b#$?"
+        ],
+        "x+a-b": [
+          "",
+          "Suku pertama sudah benar. Suku terakhirnya $-#b#$ kali $#b#$. Berapa itu?"
+        ]
+      },
+      "where": "a!=b*b",
+      "steps": [
+        {
+          "do": "Pakai selisih kuadrat",
+          "line": "(\\sqrt{x+#a#})^2-#b#^2",
+          "skill": "b_diffsq",
+          "why": "Suku $+#b#\\sqrt{x+#a#}$ dan $-#b#\\sqrt{x+#a#}$ saling menghapus.",
+          "ask": "Pola perkalian apa yang cocok dengan jumlah kali selisih?"
+        },
+        {
+          "do": "Hitung kuadrat akarnya",
+          "skill": "b_rad_mul",
+          "why": "Kuadrat membatalkan akar, dan seluruh isinya keluar.",
+          "ask": "Berapa akar yang dikuadratkan?",
+          "a": "x+a",
+          "l": "(\\sqrt{x+#a#})^2 ="
+        },
+        {
+          "do": "Gabungkan",
+          "line": "x+#a#-#b*b#=#x+a-b*b#",
+          "skill": "b_like",
+          "why": "$#a#$ dan $-#b*b#$ sejenis.",
+          "ask": "Berapa sisa konstantanya?",
+          "a": "x+a-b**2"
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Rasionalkan penyebut $\\dfrac{1}{\\sqrt{#a#} - #b#}$",
+      "ans": "(sqrt(a)+b)/(a-b**2)",
+      "bad": {
+        "(sqrt(a)-b)/(a-b**2)": [
+          "",
+          "Penyebutnya sudah benar. Pembilang dikali dengan bentuk sekawannya. Apa tandanya?"
+        ],
+        "(sqrt(a)+b)/(a+b**2)": [
+          "b_diffsq",
+          "Pembilangnya sudah benar. Di penyebut, $-#b#$ dikali $+#b#$. Apa tandanya?"
+        ]
+      },
+      "form": "ratden",
+      "where": "a>b*b",
+      "steps": [
+        {
+          "do": "Pilih bentuk sekawan",
+          "line": "\\frac{1}{\\sqrt{#a#}-#b#}\\cdot\\frac{\\sqrt{#a#}+#b#}{\\sqrt{#a#}+#b#}",
+          "skill": "b_rat_den",
+          "why": "Pembilang dan penyebut dikali hal yang sama, jadi nilainya tetap.",
+          "ask": "Apa yang harus dikalikan supaya akarnya hilang dari penyebut?"
+        },
+        {
+          "do": "Hitung penyebutnya",
+          "skill": "b_diffsq",
+          "why": "$#a#-#b#^2$, tanpa suku akar.",
+          "ask": "Berapa penyebutnya sekarang?",
+          "a": "a-b*b",
+          "l": "(\\sqrt{#a#}-#b#)(\\sqrt{#a#}+#b#) ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "$1$ dikali bentuk sekawan adalah bentuk sekawan itu sendiri.",
+          "ask": "Apa pembilangnya?",
+          "a": "(sqrt(a)+b)/(a-b**2)",
+          "l": "\\frac{1}{\\sqrt{#a#}-#b#} ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "b": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "owner": "x_ode1_mix",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tangki berisi $#V#$ liter larutan garam. Larutan dengan $#c#$ gram garam per liter masuk dengan debit $#r#$ liter per menit, diaduk rata, dan keluar dengan debit yang sama. Kalau $y$ adalah banyak garam (gram) di tangki, nyatakan $\\dfrac{dy}{dt}$ dalam $y$.",
+      "ans": "r*c-Rational(r,V)*y",
+      "bad": {
+        "r*c-r*y": [
+          "x_ode1_mix",
+          "Garam masuknya benar. Yang keluar tiap menit $#r#$ liter, dan tiap liter hanya memuat $\\frac{y}{#V#}$ gram."
+        ],
+        "r*c": [
+          "x_ode1_mix",
+          "Itu garam yang masuk. Larutan yang keluar juga membawa garam."
+        ],
+        "c-Rational(1,V)*y": [
+          "a_rate",
+          "Itu selisih konsentrasi. Kalikan dengan debit supaya menjadi gram per menit."
+        ],
+        "r*c+Rational(r,V)*y": [
+          "b_words",
+          "Besarnya benar. Garam yang keluar mengurangi $y$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{dy}{dt} =$"
+      ],
+      "steps": [
+        {
+          "do": "Garam masuk",
+          "line": "#r#\\cdot #c# = #r*c#",
+          "skill": "a_rate",
+          "why": "$\\frac{\\text{liter}}{\\text{menit}}\\times\\frac{\\text{gram}}{\\text{liter}} = \\frac{\\text{gram}}{\\text{menit}}$.",
+          "ask": "Berapa gram garam masuk tiap menit?"
+        },
+        {
+          "do": "Konsentrasi di tangki",
+          "line": "\\frac{y}{#V#}",
+          "skill": "a_rate",
+          "why": "Volumenya tetap, karena debit masuk dan keluar sama.",
+          "ask": "Berapa gram garam di tiap liter larutan di tangki?"
+        },
+        {
+          "do": "Garam keluar",
+          "line": "#r#\\cdot\\frac{y}{#V#} = #y*r/V#",
+          "skill": "a_fr_mul",
+          "why": "Debit keluar kali konsentrasi di tangki.",
+          "ask": "Berapa gram garam keluar tiap menit?"
+        },
+        {
+          "do": "Susun lajunya",
+          "why": "Laju perubahan = masuk dikurangi keluar.",
+          "ask": "Bagaimana kedua laju digabung?",
+          "a": "r*c-Rational(r,V)*y",
+          "l": "\\frac{dy}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "r_{\\mathrm{masuk}}": "r*c",
+          "r_{\\mathrm{keluar}}": "r*y/V",
+          "\\frac{dy}{dt}": "r*c-Rational(r,V)*y"
+        }
+      },
+      "params": {
+        "V": [
+          50,
+          100,
+          200,
+          400
+        ],
+        "c": [
+          2,
+          3,
+          5,
+          10
+        ],
+        "r": [
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Banyak garam di suatu tangki memenuhi $\\dfrac{dy}{dt} = #c*w# - \\dfrac{y}{#w#}$, dengan $y$ dalam gram dan $t$ dalam menit. Awalnya ada $#s#$ gram. Tentukan $y(t)$.",
+      "ans": "c*w*w+(s-c*w*w)*exp(-t/w)",
+      "bad": {
+        "c*w*w+s*exp(-t/w)": [
+          "p_ivp",
+          "Isi $t = 0$ ke jawabanmu. Apakah hasilnya $#s#$?"
+        ],
+        "c*w*w+(s-c*w*w)*exp(t/w)": [
+          "x_ode1",
+          "Menurut rumusmu garamnya berubah tanpa batas. Periksa tanda pangkatnya setelah dibagi $e^{t/#w#}$."
+        ],
+        "c+(s-c)*exp(-t/w)": [
+          "x_exp_int",
+          "$\\int e^{t/#w#}\\,dt = #w#e^{t/#w#}$. Dikali atau dibagi $#w#$?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y(t) =$"
+      ],
+      "where": "s!=c*w*w",
+      "steps": [
+        {
+          "do": "Bentuk baku",
+          "line": "y' + \\frac{1}{#w#}y = #c*w#",
+          "skill": "b_formula",
+          "why": "Semua yang memuat $y$ berada di kiri.",
+          "ask": "Suku mana yang pindah ke kiri?"
+        },
+        {
+          "do": "Faktor integrasi",
+          "skill": "x_ode1_mu",
+          "why": "$P = \\frac{1}{#w#}$.",
+          "ask": "Berapa $e^{\\int P\\,dt}$?",
+          "a": "exp(t/w)",
+          "l": "\\mu ="
+        },
+        {
+          "do": "Integralkan",
+          "line": "e^{t/#w#}y = #c*w*w#e^{t/#w#} + C",
+          "skill": "x_exp_int",
+          "why": "Membagi dengan $\\frac{1}{#w#}$ sama dengan mengalikan dengan $#w#$.",
+          "ask": "Berapa $\\int #c*w#e^{t/#w#}\\,dt$?"
+        },
+        {
+          "do": "Pakai syarat awal",
+          "line": "#s# = #c*w*w# + C \\;\\Rightarrow\\; C = #s-c*w*w#",
+          "skill": "p_ivp",
+          "why": "$e^0 = 1$.",
+          "ask": "Berapa $C$ di $t = 0$?",
+          "a": "s-c*w*w",
+          "l": "C ="
+        },
+        {
+          "do": "Tulis solusinya",
+          "skill": "x_ode1",
+          "why": "Untuk $t \\to \\infty$ banyak garam mendekati $#c*w*w#$ gram.",
+          "ask": "Berapa $y(t)$ setelah dibagi $\\mu$?",
+          "a": "c*w*w+(s-c*w*w)*exp(-t/w)",
+          "l": "y(t) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\mu": "exp(t/w)",
+          "y(t)": "c*w*w+(s-c*w*w)*exp(-t/w)",
+          "C": "s-c*w*w"
+        }
+      },
+      "params": {
+        "c": [
+          2,
+          3,
+          5
+        ],
+        "w": [
+          10,
+          20
+        ],
+        "s": [
+          50,
+          100,
+          150,
+          250
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tangki berisi $#V#$ liter air murni. Larutan dengan $#c#$ gram garam per liter terus masuk dan campurannya keluar dengan debit yang sama. Setelah sangat lama, banyak garam di tangki mendekati berapa gram?",
+      "ans": "c*V",
+      "bad": {
+        "c*1": [
+          "a_rate",
+          "Itu konsentrasinya, gram per liter. Berapa gram di seluruh tangki?"
+        ],
+        "0": [
+          "x_ode1_mix",
+          "Air murninya perlahan digantikan larutan yang masuk. Garam terus datang."
+        ]
+      },
+      "labels": [
+        "$\\displaystyle\\lim_{t \\to \\infty} y =$"
+      ],
+      "steps": [
+        {
+          "do": "Kapan berhenti berubah",
+          "line": "\\frac{dy}{dt} = 0",
+          "skill": "p_mono",
+          "why": "Garam masuk dan garam keluar menjadi seimbang.",
+          "ask": "Apa yang benar tentang laju saat banyak garam hampir tetap?"
+        },
+        {
+          "do": "Samakan konsentrasi",
+          "line": "\\frac{y}{#V#} = #c#",
+          "skill": "x_ode1_mix",
+          "why": "Debitnya sama, jadi yang masuk dan yang keluar seimbang tepat saat konsentrasinya sama.",
+          "ask": "Konsentrasi di tangki harus sama dengan apa?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "b_eq1",
+          "why": "Debitnya tidak berpengaruh pada nilai akhir, hanya pada cepatnya.",
+          "ask": "Berapa gram di seluruh tangki?",
+          "a": "c*V",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y_{\\infty}": "c*V"
+        }
+      },
+      "params": {
+        "V": [
+          50,
+          100,
+          200,
+          250,
+          400
+        ],
+        "c": "2..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "owner": "b_coef_pow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#x^2$ untuk $x = #v#$.",
+      "ans": "a*v**2",
+      "bad": {
+        "(a*v)**2": [
+          "",
+          "Kamu mengkuadratkan $#a#\\cdot#v#$. Apakah angka $#a#$ juga di bawah pangkat?"
+        ],
+        "a*2*v": [
+          "a_pow",
+          "$#v#^2$ kamu hitung sebagai $2\\times#v#$. Apa arti pangkat dua?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan x",
+          "skill": "a_pow",
+          "why": "Tidak ada kurung, jadi $#a#$ menunggu di luar.",
+          "ask": "Apa yang langsung ditempeli pangkat dua?",
+          "a": "v**2",
+          "l": "x^2 ="
+        },
+        {
+          "do": "Kalikan koefisiennya",
+          "skill": "b_var",
+          "why": "Koefisien menghitung ada berapa buah $x^2$.",
+          "ask": "Berapa hasilnya setelah dikali $#a#$?",
+          "a": "a*v**2",
+          "l": "#a#x^2 ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "v": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$(#a#x)^2$ sama dengan",
+      "right": "$#a**2#x^2$",
+      "wrongs": [
+        [
+          "$#a#x^2$",
+          "",
+          "Tulis panjangnya: $(#a#x)(#a#x)$. Ada berapa faktor $#a#$?"
+        ],
+        [
+          "$#2*a#x$",
+          "",
+          "Itu $#a#x+#a#x$. Kuadrat meminta perkalian."
+        ],
+        [
+          "$#2*a#x^2$",
+          "",
+          "Bagian $x^2$ sudah benar. Koefisiennya $#a#\\times#a#$, sedangkan $#2*a#$ adalah $#a#+#a#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis sebagai perkalian",
+          "line": "(#a#x)^2=#a#x\\cdot#a#x",
+          "skill": "a_pow",
+          "why": "Kurung membuat seluruh $#a#x$ menjadi bilangan pokoknya.",
+          "ask": "Apa yang dikalikan dengan dirinya sendiri?"
+        },
+        {
+          "do": "Kelompokkan",
+          "line": "(#a#\\cdot#a#)(x\\cdot x)=#a*a#x^2",
+          "skill": "a_props",
+          "why": "Urutan perkalian boleh ditukar, jadi angka bisa dikumpulkan dengan angka.",
+          "ask": "Berapa hasil kali angkanya, dan berapa hasil kali hurufnya?"
+        }
+      ],
+      "params": {
+        "a": "3..12"
+      }
+    }
+  ]
+}

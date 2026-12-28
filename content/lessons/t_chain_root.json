@@ -1,0 +1,7 @@
+{
+  "skill": "t_chain_root",
+  "idea": "Tulis akar sebagai pangkat $\\frac{1}{2}$ dan $\\frac{1}{u^n}$ sebagai $u^{-n}$. Setelah itu yang diturunkan adalah pangkat dari $u$, dikali turunan $u$.",
+  "rule": "\\frac{d}{dx}\\sqrt{u} = \\frac{1}{2\\sqrt{u}} \\cdot u' \\qquad \\frac{d}{dx}\\,\\frac{1}{u^n} = -\\frac{n}{u^{n+1}} \\cdot u'",
+  "trap": "$\\sqrt{x^2 + 9}$ bukan $x + 3$. Coba $x = 4$: $\\sqrt{25} = 5$, padahal $4 + 3 = 7$.",
+  "ex": 1
+}

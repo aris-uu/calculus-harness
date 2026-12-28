@@ -1,0 +1,66 @@
+{
+  "owner": "a_pct",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tulis $#p#\\%$ sebagai desimal.",
+      "ans": "Rational(p,100)",
+      "bad": {
+        "Rational(p,10)": [
+          "",
+          "Itu hasil bagi sepuluh. Berapa pembagi yang ditunjukkan oleh tanda persen?"
+        ],
+        "p": [
+          "",
+          "Bandingkan dengan $100\\%=1$. Apakah tanda persen bisa langsung dihapus?"
+        ]
+      },
+      "form": "decimal",
+      "steps": [
+        {
+          "do": "Tulis pecahan",
+          "line": "#p#\\%=\\frac{#p#}{100}",
+          "why": "Satu persen menyatakan satu dari seratus bagian.",
+          "ask": "Apa penyebut yang dinyatakan oleh tanda persen?",
+          "a": "p/100",
+          "l": "#p#\\% ="
+        },
+        {
+          "do": "Ubah ke desimal",
+          "line": "\\frac{#p#}{100}=#d:p/100#",
+          "skill": "a_dec_fr",
+          "why": "Dua kali pembagian dengan sepuluh menggeser koma dua tempat ke kiri.",
+          "ask": "Di mana letak koma setelah dibagi seratus?",
+          "a": "Rational(p,100)",
+          "l": "\\frac{#p#}{100} ="
+        }
+      ],
+      "params": {
+        "p": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          18,
+          24,
+          35,
+          45,
+          60,
+          72,
+          80,
+          110,
+          125,
+          150,
+          175,
+          250
+        ]
+      }
+    }
+  ]
+}

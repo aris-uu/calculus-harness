@@ -1,0 +1,135 @@
+{
+  "owner": "i_mvt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai rata-rata $f(x)=#3*a#x^2+#d#$ pada $[0,#b#]$?",
+      "ans": "a*b**2+d",
+      "bad": {
+        "a*b**3+d*b": [
+          "",
+          "Itu baru integralnya. Bagi dengan panjang selangnya, $#b#$."
+        ],
+        "3*a*b": [
+          "c_avg",
+          "Itu rata-rata laju perubahan, $\\frac{f(#b#)-f(0)}{#b#}$. Di sini yang dirata-ratakan nilai $f$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis rumusnya",
+          "line": "f_{\\text{rata}}=\\frac{1}{#b#}\\int_0^{#b#}(#3*a#x^2+#d#)\\,dx",
+          "why": "Panjang selangnya $#b#-0=#b#$.",
+          "ask": "Integralnya dibagi berapa?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "f_{\\text{rata}}=\\frac{1}{#b#}\\left[#a#x^3+#d*x#\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru.",
+          "ask": "Apa antiturunan $#3*a#x^2+#d#$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "f_{\\text{rata}}=\\frac{#a#\\cdot #b#^3+#d#\\cdot #b#}{#b#}=\\frac{#a*b**3+d*b#}{#b#}=#a*b**2+d#",
+          "skill": "i_ftc2",
+          "why": "Di $x=0$ kedua sukunya nol.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan, lalu dibagi $#b#$?",
+          "a": "a*b**2+d",
+          "l": "f_{\\text{rata}}="
+        }
+      ],
+      "work": {
+        "vals": {
+          "I": "a*b**3+d*b",
+          "f_{\\text{rata}}": "a*b**2+d"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4",
+        "d": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di titik $c$ mana pada $[0,#b#]$ nilai $f(x)=#a#x^2$ sama dengan nilai rata-ratanya?",
+      "ans": "b/sqrt(3)",
+      "bad": {
+        "a*b**2/3": [
+          "",
+          "Itu nilai rata-ratanya. Di $x$ berapa $f(x)$ sebesar itu?"
+        ],
+        "b/2": [
+          "",
+          "Itu titik tengah selangnya. Di sana $f$ bernilai $#a*b**2/4#$, sedangkan rata-ratanya $#a*b**2/3#$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$c=$"
+      ],
+      "steps": [
+        {
+          "do": "Cari nilai rata-ratanya",
+          "line": "f_{\\text{rata}}=\\frac{1}{#b#}\\left[\\frac{#a#x^3}{3}\\right]_0^{#b#}=#a*b**2/3#",
+          "why": "Di $x=#b#$ nilainya $\\frac{#a#\\cdot #b#^3}{3}$, lalu dibagi $#b#$. Di $x=0$ nol.",
+          "ask": "Berapa integralnya dibagi panjang selangnya?",
+          "a": "a*b**2/3",
+          "l": "f_{\\text{rata}}="
+        },
+        {
+          "do": "Samakan dengan $f(c)$",
+          "line": "#a#c^2=#a*b**2/3#",
+          "why": "$c$ adalah titik tempat $f$ sama dengan rata-ratanya, dan $f(c)=#a#c^2$.",
+          "ask": "Berapa $f(c)$? Samakan dengan rata-ratanya."
+        },
+        {
+          "do": "Bagi kedua ruas",
+          "why": "Kedua ruas dibagi $#a#$.",
+          "ask": "Berapa $c^2$?",
+          "a": "b**2/3",
+          "l": "c^2="
+        },
+        {
+          "do": "Ambil akarnya",
+          "line": "c=\\sqrt{#b**2/3#}=#b/sqrt(3)#",
+          "skill": "a_sqrt",
+          "why": "Akar yang negatif berada di luar selang.",
+          "ask": "Akar mana yang ada di $[0,#b#]$?",
+          "a": "b/sqrt(3)",
+          "l": "c="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f_{\\text{rata}}": "a*b**2/3",
+          "c^2": "b**2/3",
+          "c": "b/sqrt(3)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $[0,2]$, nilai $f$ adalah $0$ untuk $x<1$ dan $2$ untuk $x\\ge1$. Rata-ratanya $1$. Kenapa tidak ada $c$ dengan $f(c)=1$?",
+      "right": "Karena $f$ tidak kontinu: grafiknya meloncat dari $0$ ke $2$.",
+      "wrongs": [
+        [
+          "Karena integralnya tidak ada.",
+          "i_geom",
+          "Integralnya ada. Dari $0$ sampai $1$ luasnya $0$, dan dari $1$ sampai $2$ luasnya $2$."
+        ],
+        [
+          "Karena teoremanya hanya untuk fungsi yang punya turunan.",
+          "l_cont",
+          "Syaratnya hanya kontinu. $|x|$ tidak punya turunan di $0$, tetapi teoremanya tetap berlaku."
+        ]
+      ],
+      "msg": "$f$ hanya bernilai $0$ atau $2$. Fungsi yang kontinu harus melewati $1$ dulu."
+    }
+  ]
+}

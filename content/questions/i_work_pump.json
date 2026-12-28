@@ -1,0 +1,133 @@
+{
+  "owner": "i_work_pump",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah bak berdinding tegak dengan luas alas $#a#$ m² berisi air sedalam $#b#$ m. Semua airnya dipompa ke saluran yang tingginya $#H#$ m dari dasar bak. Berat air $10$ kN/m³. Berapa kerjanya, dalam kJ?",
+      "ans": "10*a*(H*b-b**2/2)",
+      "bad": {
+        "10*a*H*b": [
+          "",
+          "Kamu mengangkat semua air setinggi $#H#$ m. Hanya air di dasar yang diangkat sejauh itu."
+        ],
+        "5*a*b**2": [
+          "",
+          "Itu baru sampai permukaan air. Salurannya di ketinggian $#H#$ m."
+        ]
+      },
+      "fig": {
+        "$gen": "water_tank",
+        "args": {}
+      },
+      "let": {
+        "H": "b+c"
+      },
+      "steps": [
+        {
+          "do": "Cari berat satu lapisan",
+          "line": "10\\cdot #a#\\,dy=#10*a#\\,dy",
+          "skill": "i_slice",
+          "why": "Volumenya luas alas dikali tebal, $#a#\\,dy$. Tiap m³ beratnya $10$ kN.",
+          "ask": "Berapa volume lapisan setebal $dy$? Lalu berapa beratnya?"
+        },
+        {
+          "do": "Cari jarak angkatnya",
+          "line": "#H#-y",
+          "why": "Salurannya di ketinggian $#H#$ dan lapisannya di ketinggian $y$.",
+          "ask": "Berapa jarak dari ketinggian $y$ ke saluran?",
+          "a": "H-y"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "W=\\int_0^{#b#}#10*a#(#H#-y)\\,dy",
+          "why": "Kerja satu lapisan adalah berat dikali jarak angkat. Airnya ada dari $y=0$ sampai $y=#b#$.",
+          "ask": "Airnya ada dari $y$ berapa sampai $y$ berapa?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "W=#10*a#\\left[#H#y-\\frac{y^2}{2}\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "$#10*a#$ konstanta, jadi bisa ditaruh di depan.",
+          "ask": "Apa antiturunan $#H#-y$ terhadap $y$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "W=#10*a#\\left(#H*b#-\\frac{#b*b#}{2}\\right)=#10*a*(H*b-b**2/2)#",
+          "skill": "i_ftc2",
+          "why": "$#H#\\cdot #b#=#H*b#$ dan $#b#^2=#b*b#$. Satuannya kN·m, sama dengan kJ.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "10*a*(H*b-b**2/2)",
+          "l": "W="
+        }
+      ],
+      "work": {
+        "vals": {
+          "W": "10*a*(H*b-b**2/2)"
+        },
+        "integral": [
+          "10*a*(H-y)",
+          "y",
+          0,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4",
+        "c": "1..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tangki berbentuk kerucut terbalik penuh cairan. Tingginya $#2*a#$ m dan jari-jari atasnya $#a#$ m. Cairannya, dengan berat $\\gamma$ per m³, dipompa sampai bibir tangki. Kalau $y$ diukur dari ujung bawah, integral mana yang memberi kerjanya?",
+      "right": "$\\gamma\\pi\\int_0^{#2*a#}(y/2)^2(#2*a#-y)\\,dy$",
+      "wrongs": [
+        [
+          "$\\gamma\\pi\\int_0^{#2*a#}#a*a#(#2*a#-y)\\,dy$",
+          "d_sim_var",
+          "Itu menganggap semua lapisan berjari-jari $#a#$, seperti tabung. Di kerucut, lapisan bawah lebih kecil."
+        ],
+        [
+          "$\\gamma\\pi\\int_0^{#2*a#}(y/2)^2y\\,dy$",
+          "",
+          "$y$ adalah ketinggian lapisan dari bawah. Berapa jaraknya ke bibir tangki?"
+        ]
+      ],
+      "fig": {
+        "$gen": "conical_tank",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Cari jari-jari lapisannya",
+          "line": "\\frac ry=\\frac{#a#}{#2*a#}\\ \\Rightarrow\\ r=\\frac y2",
+          "skill": "d_sim_var",
+          "why": "Segitiga kecil dan segitiga besar di penampang kerucut sebangun.",
+          "ask": "Berapa jari-jari lapisan di ketinggian $y$?"
+        },
+        {
+          "do": "Cari luas lapisannya",
+          "line": "A(y)=\\pi r^2=\\pi\\left(\\frac y2\\right)^2",
+          "skill": "d_circ",
+          "why": "Tiap lapisan berbentuk lingkaran.",
+          "ask": "Berapa luas lingkaran dengan jari-jari itu?"
+        },
+        {
+          "do": "Cari jarak angkatnya",
+          "line": "#2*a#-y",
+          "why": "Bibir tangki di ketinggian $#2*a#$.",
+          "ask": "Berapa jarak dari ketinggian $y$ ke bibir tangki?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "W=\\int_0^{#2*a#}\\gamma\\pi\\left(\\frac y2\\right)^2(#2*a#-y)\\,dy",
+          "why": "Beratnya $\\gamma A(y)\\,dy$. Tangkinya penuh, jadi $y$ dari $0$ sampai $#2*a#$.",
+          "ask": "Berapa berat satu lapisan dikali jarak angkatnya?"
+        }
+      ],
+      "params": {
+        "a": "2..5"
+      }
+    }
+  ]
+}

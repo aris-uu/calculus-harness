@@ -1,0 +1,95 @@
+{
+  "owner": "b_formula2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Nyatakan $m$ dari $#a#ym + #b#m = #c#x$.",
+      "ans": "c*x/(a*y+b)",
+      "bad": {
+        "c*x/(a*y)-b": [
+          "",
+          "Kamu memperlakukan $#b#$ seperti konstanta. Di soal $#b#$ mengalikan $m$. Kumpulkan kedua suku $m$ dulu."
+        ],
+        "c*x/((a+b)*y)": [
+          "b_unlike",
+          "$#a#y$ dan $#b#$ kamu gabung menjadi $#a+b#y$. Apakah keduanya sejenis?"
+        ],
+        "(c*x-b*m)/(a*y)": [
+          "",
+          "Jawabanmu masih memuat $m$. Supaya $m$ tinggal muncul sekali, keluarkan dulu sebagai faktor."
+        ]
+      },
+      "labels": [
+        "$m =$"
+      ],
+      "where": "gcd(gcd(a,b),c)==1",
+      "steps": [
+        {
+          "do": "Keluarkan m",
+          "line": "m(#a#y+#b#)=#c#x",
+          "skill": "b_fac_gcf",
+          "why": "Dengan difaktorkan, $m$ tinggal muncul satu kali.",
+          "ask": "Faktor apa yang ada di kedua suku kiri?"
+        },
+        {
+          "do": "Bagi dengan isi kurung",
+          "skill": "b_formula",
+          "why": "Seluruh isi kurung adalah satu pengali, jadi dibagikan sekaligus.",
+          "ask": "Apa yang mengalikan $m$ sekarang?",
+          "a": "c*x/(a*y+b)",
+          "l": "m ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Nyatakan $m$ dari $xm + y = #a#m$.",
+      "ans": "y/(a-x)",
+      "bad": {
+        "y/(x-a)": [
+          "a_neg_div",
+          "Faktornya sudah benar, tandanya terbalik. Kalau $xm$ dikurangkan dari kedua ruas, apa yang tersisa di kanan?"
+        ],
+        "(a*m-y)/x": [
+          "",
+          "Jawabanmu masih memuat $m$. Kumpulkan dulu kedua suku $m$ di satu ruas."
+        ]
+      },
+      "labels": [
+        "$m =$"
+      ],
+      "steps": [
+        {
+          "do": "Kumpulkan suku m",
+          "line": "y=#a#m-xm",
+          "skill": "b_eq_both",
+          "why": "Kurangi kedua ruas dengan $xm$.",
+          "ask": "Bagaimana supaya kedua suku $m$ berada di ruas yang sama?"
+        },
+        {
+          "do": "Keluarkan m",
+          "line": "y=m(#a#-x)",
+          "skill": "b_fac_gcf",
+          "why": "$#a#m$ berarti $#a#$ buah $m$, dan $xm$ berarti $x$ buah $m$.",
+          "ask": "Faktor apa yang ada di kedua suku itu?"
+        },
+        {
+          "do": "Bagi dengan isi kurung",
+          "skill": "b_formula",
+          "why": "Ini berlaku kalau $x\\ne#a#$.",
+          "ask": "Apa yang mengalikan $m$ sekarang?",
+          "a": "y/(a-x)",
+          "l": "m ="
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

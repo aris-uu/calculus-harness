@@ -1,0 +1,98 @@
+{
+  "owner": "a_equals",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $#a# + #b# = \\ldots + #c#$",
+      "ans": "a+b-c",
+      "bad": {
+        "a+b": [
+          "",
+          "Itu nilai ruas kiri. Kalau masih ditambah $#c#$, apakah nilainya tetap sama?"
+        ],
+        "a+b+c": [
+          "",
+          "Coba masukkan jawabanmu ke ruas kanan. Apakah jumlahnya sama dengan $#a+b#$?"
+        ]
+      },
+      "where": "c!=b and c!=a",
+      "steps": [
+        {
+          "do": "Hitung ruas kiri",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Tanda sama dengan menetapkan nilai yang sama untuk kedua ruas.",
+          "ask": "Berapa nilai yang harus dicapai ruas kanan?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Cari yang kurang",
+          "line": "#a+b#-#c#=#a+b-c#",
+          "skill": "a_sub",
+          "why": "Kurangi jumlah dengan bagian yang sudah diketahui. Cek dengan menjumlahkan keduanya kembali.",
+          "ask": "Bilangan apa yang ditambah $#c#$ menghasilkan $#a+b#$?",
+          "a": "a+b-c",
+          "l": "#a+b#-#c# ="
+        }
+      ],
+      "params": {
+        "a": "6..9",
+        "b": "4..8",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Seseorang menulis $#a# + #b# = #a+b# \\times 2 = #2*(a+b)#$. Apakah penulisan ini benar?",
+      "right": "Salah, karena $#a# + #b#$ tidak sama dengan $#2*(a+b)#$",
+      "wrongs": [
+        [
+          "Benar, karena hasil akhirnya tepat",
+          "",
+          "Perkalian terakhir memang benar. Coba periksa tanda sama dengan yang pertama."
+        ],
+        [
+          "Benar, karena $=$ berarti langkah berikutnya",
+          "",
+          "Kalau semua tanda $=$ benar, apakah bagian pertama dan terakhir senilai?"
+        ],
+        [
+          "Salah, karena seharusnya $#a+b+2#$",
+          "",
+          "Mengalikan dengan $2$ berarti menggandakan nilai. Apakah itu sama dengan menambah $2$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hitung bagian pertama",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Nilai ini harus tetap sama di sepanjang rangkaian.",
+          "ask": "Berapa nilai sebelum tanda sama dengan pertama?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Periksa bagian tengah",
+          "line": "#a+b#\\times2=#2*(a+b)#",
+          "skill": "a_mulfact",
+          "why": "Faktor $2$ membuat nilainya dua kali jumlah semula.",
+          "ask": "Berapa nilai di antara kedua tanda sama dengan?",
+          "a": "2*(a+b)",
+          "l": "#a+b#\\times2 ="
+        },
+        {
+          "do": "Bandingkan",
+          "line": "#a+b#\\ne#2*(a+b)#",
+          "why": "Hitungan kedua bisa ditulis di baris tersendiri agar kedua nilai berbeda ini tidak dihubungkan dengan tanda $=$.",
+          "ask": "Apakah tanda sama dengan pertama berlaku?"
+        }
+      ],
+      "params": {
+        "a": "3..7",
+        "b": "4..8"
+      }
+    }
+  ]
+}

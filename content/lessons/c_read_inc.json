@@ -1,0 +1,7 @@
+{
+  "skill": "c_read_inc",
+  "idea": "Baca grafik dari kiri ke kanan. Pada bagian yang turun, masukan yang lebih besar memberi keluaran yang lebih kecil.",
+  "rule": "x_1<x_2\\Rightarrow f(x_1)>f(x_2)",
+  "trap": "Grafik bisa turun sambil tetap di atas sumbu-$x$.",
+  "ex": 1
+}

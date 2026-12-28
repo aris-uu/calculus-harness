@@ -1,0 +1,140 @@
+{
+  "owner": "x_uas2_7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\sinh x = #Rational(r[0],r[1])#$. Tentukan nilai eksak $\\cosh x$ dan $x$.",
+      "ans": [
+        "Rational(r[2],r[1])",
+        "log(Rational(r[0]+r[2],r[1]))"
+      ],
+      "bad": {
+        "1+Rational(r[0],r[1])": [
+          "b_rad_sum",
+          "$\\sqrt{1 + \\sinh^2 x}$ tidak sama dengan $1 + \\sinh x$."
+        ],
+        "log(Rational(r[0],r[1]))": [
+          "x_hyp_inv",
+          "$\\ln$ membatalkan $e^x$, bukan $\\sinh x$. Cari dulu nilai $e^x$."
+        ],
+        "log(Rational(r[2]-r[0],r[1]))": [
+          "x_hyp",
+          "$\\cosh x - \\sinh x = e^{-x}$, jadi itu memberi $-x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\cosh x =$",
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Pakai identitasnya",
+          "line": "\\cosh^2 x = 1 + \\sinh^2 x = 1 + #Rational(r[0]**2,r[1]**2)# = #Rational(r[2]**2,r[1]**2)#",
+          "skill": "x_hyp",
+          "why": "$\\cosh^2 x - \\sinh^2 x = 1$. Tandanya berbeda dari identitas $\\sin$ dan $\\cos$.",
+          "ask": "Apa hubungan $\\cosh$ dan $\\sinh$?"
+        },
+        {
+          "do": "Ambil akar positif",
+          "skill": "a_sqrt",
+          "why": "$\\cosh x = \\frac{e^x + e^{-x}}{2}$ selalu positif.",
+          "ask": "Mengapa bukan akar negatif?",
+          "a": "Rational(r[2],r[1])",
+          "l": "\\cosh x ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "e^x = \\cosh x + \\sinh x = #Rational(r[2],r[1])# + #Rational(r[0],r[1])# = #Rational(r[0]+r[2],r[1])#",
+          "skill": "x_hyp_inv",
+          "why": "Suku $e^{-x}$ saling menghapus.",
+          "ask": "Bagaimana mendapatkan $e^x$ dari keduanya?"
+        },
+        {
+          "do": "Ambil ln",
+          "skill": "e_inv",
+          "why": "$\\ln e^x = x$.",
+          "ask": "Berapa $x$?",
+          "a": "log(Rational(r[0]+r[2],r[1]))",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\cosh x": "Rational(r[2],r[1])",
+          "e^x": "Rational(r[0]+r[2],r[1])"
+        },
+        "solve": [
+          "x",
+          [
+            "log(Rational(r[0]+r[2],r[1]))"
+          ]
+        ]
+      },
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            15,
+            8,
+            17
+          ],
+          [
+            7,
+            24,
+            25
+          ],
+          [
+            24,
+            7,
+            25
+          ],
+          [
+            20,
+            21,
+            29
+          ],
+          [
+            21,
+            20,
+            29
+          ],
+          [
+            9,
+            40,
+            41
+          ],
+          [
+            40,
+            9,
+            41
+          ]
+        ]
+      }
+    }
+  ]
+}

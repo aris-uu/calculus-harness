@@ -1,0 +1,80 @@
+{
+  "owner": "b_remainder",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa sisa pembagian $x^3 - #a#x + #b#$ oleh $x + #c#$?",
+      "ans": "-c**3+a*c+b",
+      "bad": {
+        "c**3-a*c+b": [
+          "",
+          "Kamu memasukkan $x=#c#$. Nilai mana yang membuat $x+#c#$ nol?"
+        ],
+        "c**3+a*c+b": [
+          "a_pow_neg",
+          "Dua suku terakhir sudah benar. Apa tanda $(-#c#)^3$?"
+        ],
+        "-c**3-a*c+b": [
+          "a_neg_mul",
+          "Pangkat tiganya sudah benar. Apa tanda $-#a#$ kali $-#c#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Nolkan pembaginya",
+          "skill": "b_zero",
+          "why": "Di sana bagian yang memuat hasil bagi hilang.",
+          "ask": "Nilai $x$ mana yang membuat pembaginya nol?",
+          "a": "-c",
+          "l": "x ="
+        },
+        {
+          "do": "Masukkan ke polinomnya",
+          "line": "p(-#c#)=(-#c#)^3-#a#(-#c#)+#b#",
+          "skill": "b_eval_neg",
+          "why": "Pakai kurung untuk bilangan negatif.",
+          "ask": "Bagaimana polinomnya setelah $x$ diganti?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_order_neg",
+          "why": "$-#c**3#+#a*c#+#b#$.",
+          "ask": "Berapa nilainya?",
+          "a": "-c**3+a*c+b",
+          "l": "p(-#c#) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..9",
+        "c": "1..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $p(#a#) = 0$ untuk polinom $p$, maka faktor dari $p(x)$ adalah",
+      "right": "$x - #a#$",
+      "wrongs": [
+        [
+          "$x + #a#$",
+          "b_zero",
+          "Faktornya harus nol saat $x=#a#$. Berapa $x+#a#$ di sana?"
+        ],
+        [
+          "$#a#x$",
+          "",
+          "Faktornya harus nol saat $x=#a#$. Berapa $#a#x$ di sana?"
+        ],
+        [
+          "$x^{#a#}$",
+          "",
+          "$x^{#a#}$ hanya nol di $x=0$. Di mana faktor yang dicari harus nol?"
+        ]
+      ],
+      "msg": "Sisa pembagian oleh $x-#a#$ adalah $p(#a#)=0$, jadi pembagiannya habis.",
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

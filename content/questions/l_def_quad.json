@@ -1,0 +1,207 @@
+{
+  "owner": "l_def_quad",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $|x - #c#| < 1$, maka $|x + #a#| < K$. Berapa nilai terkecil $K$ agar ketaksamaan ini selalu berlaku?",
+      "ans": "c+a+1",
+      "bad": {
+        "c+a": [
+          "b_abs_ineq",
+          "Itu nilai $x + #a#$ tepat di $x = #c#$. Karena $|x - #c#| < 1$, $x$ bisa sampai mendekati berapa?"
+        ],
+        "c+a-1": [
+          "b_abs_ineq",
+          "Itu batas bawahnya. Untuk $K$ kita perlu nilai $x + #a#$ yang paling besar."
+        ],
+        "a+1": [
+          "b_abs_ineq",
+          "$|x - #c#| < 1$ tidak berarti $x < 1$. Uraikan menjadi pertidaksamaan ganda."
+        ]
+      },
+      "labels": [
+        "$K =$"
+      ],
+      "steps": [
+        {
+          "do": "Buka nilai mutlaknya",
+          "line": "#c-1# < x < #c+1#",
+          "skill": "b_abs_ineq",
+          "why": "Jarak $x$ ke $#c#$ kurang dari $1$.",
+          "ask": "Di antara bilangan apa $x$ berada?"
+        },
+        {
+          "do": "Tambahkan $#a#$",
+          "line": "#c+a-1# < x + #a# < #c+a+1#",
+          "skill": "b_ineq_comp",
+          "why": "Tambahkan bilangan yang sama di ketiga ruas.",
+          "ask": "Sekarang $x + #a#$ berada di antara bilangan apa?"
+        },
+        {
+          "do": "Ambil batasnya",
+          "skill": "a_abs",
+          "why": "Semua nilainya positif, jadi nilai mutlaknya sama dengan $x + #a#$ sendiri.",
+          "ask": "Berapa batas atas untuk $|x + #a#|$?",
+          "a": "c+a+1",
+          "l": "K ="
+        }
+      ],
+      "params": {
+        "c": "1..6",
+        "a": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk membuktikan $\\lim\\limits_{x\\to #c#} \\left(#x**2+a*x#\\right) = #c*c+a*c#$, selisih $|f(x) - L|$ difaktorkan menjadi $|x - #c#|$ dikali satu faktor lain. Kalau $|x - #c#| < 1$, faktor lain itu selalu kurang dari $K$. Berapa $K$ terkecil?",
+      "ans": "2*c+a+1",
+      "bad": {
+        "2*c+a": [
+          "l_def_quad",
+          "Itu nilai $|x + #c+a#|$ tepat di $x = #c#$. Dengan $|x - #c#| < 1$, $x$ bisa mendekati $#c+1#$."
+        ],
+        "c+a+1": [
+          "b_fac_tri",
+          "Periksa pemfaktoranmu: $#x**2+a*x# - #c*c+a*c# = (x - #c#)(x + \\ldots)$. Kalikan lagi untuk memeriksanya."
+        ]
+      },
+      "labels": [
+        "$K =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis selisihnya",
+          "line": "|#x**2+a*x# - #c*c+a*c#|",
+          "skill": "b_poly_add",
+          "why": "Ini $|f(x) - L|$.",
+          "ask": "Apa yang harus dibuat lebih kecil dari $\\varepsilon$?"
+        },
+        {
+          "do": "Faktorkan",
+          "skill": "b_fac_tri",
+          "why": "Selisihnya $0$ di $x = #c#$. Faktor lainnya $x + #c+a#$.",
+          "ask": "Satu faktornya pasti $x - #c#$. Yang lain apa?",
+          "a": "(x-c)*(x+c+a)",
+          "l": "#x**2+a*x# - #c*c+a*c# ="
+        },
+        {
+          "do": "Batasi faktor lainnya",
+          "line": "#c-1# < x < #c+1# \\ \\Rightarrow\\ |x + #c+a#| < #2*c+a+1#",
+          "skill": "b_ineq_comp",
+          "why": "$x$ kurang dari $#c+1#$, jadi $x + #c+a#$ kurang dari $#2*c+a+1#$.",
+          "ask": "Kalau $|x - #c#| < 1$, seberapa besar $|x + #c+a#|$?"
+        },
+        {
+          "do": "Tentukan $K$",
+          "why": "$|f(x) - L| < #2*c+a+1#\\,|x - #c#|$, jadi $\\delta \\leq \\dfrac{\\varepsilon}{#2*c+a+1#}$ cukup.",
+          "ask": "Bilangan mana yang mengalikan $|x - #c#|$?",
+          "a": "2*c+a+1",
+          "l": "K ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)-L": "(x-c)*(x+c+a)",
+          "K": "2*c+a+1"
+        }
+      },
+      "params": {
+        "c": "1..5",
+        "a": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Dalam sebuah bukti, $\\delta = \\min\\left\\{1, \\dfrac{\\varepsilon}{#K#}\\right\\}$. Berapa $\\delta$ untuk $\\varepsilon = #d:K*Rational(u,10)#$?",
+      "ans": "Min(1,Rational(u,10))",
+      "bad": {
+        "Max(1,Rational(u,10))": [
+          "l_def_quad",
+          "Itu yang lebih besar. $\\min$ mengambil yang lebih kecil, supaya kedua syarat terpenuhi sekaligus."
+        ]
+      },
+      "labels": [
+        "$\\delta =$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung $\\varepsilon$ dibagi $#K#$",
+          "line": "\\dfrac{\\varepsilon}{#K#} = #d:Rational(u,10)#",
+          "skill": "a_dec_div",
+          "why": "Ini calon kedua.",
+          "ask": "Berapa $#d:K*Rational(u,10)#$ dibagi $#K#$?",
+          "a": "Rational(u,10)",
+          "l": "\\dfrac{\\varepsilon}{#K#} ="
+        },
+        {
+          "do": "Ambil yang lebih kecil",
+          "line": "\\delta = #d:Min(1,Rational(u,10))#",
+          "skill": "a_dec_place",
+          "why": "$\\delta \\leq 1$ menjaga batas $#K#$ tetap berlaku, dan $\\delta \\leq \\dfrac{\\varepsilon}{#K#}$ menjaga hasilnya di bawah $\\varepsilon$.",
+          "ask": "Mana yang lebih kecil, $1$ atau $#d:Rational(u,10)#$?",
+          "a": "Min(1,Rational(u,10))",
+          "l": "\\delta ="
+        }
+      ],
+      "params": {
+        "K": [
+          5,
+          7,
+          9,
+          11
+        ],
+        "u": [
+          1,
+          2,
+          5,
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun bukti bahwa $\\lim\\limits_{x\\to #c#} x^2 = #c*c#$.",
+      "items": [
+        "Ambil sembarang $\\varepsilon > 0$.",
+        "Pilih $\\delta = \\min\\left\\{1, \\dfrac{\\varepsilon}{#2*c+1#}\\right\\}$.",
+        "Misalkan $0 < |x - #c#| < \\delta$.",
+        "Karena $\\delta \\leq 1$, berlaku $#c-1# < x < #c+1#$, sehingga $|x + #c#| < #2*c+1#$.",
+        "Maka $|x^2 - #c*c#| = |x + #c#|\\,|x - #c#| < #2*c+1#\\,\\delta \\leq \\varepsilon$."
+      ],
+      "extra": [
+        "Pilih $\\delta = \\dfrac{\\varepsilon}{|x + #c#|}$."
+      ],
+      "msg": "$|x + #c#|$ baru bisa dibatasi setelah diketahui $|x - #c#| < 1$. $\\delta$ tidak boleh memuat $x$.",
+      "params": {
+        "c": "1..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk membuktikan $\\lim_{x\\to #c#}x^2=#c**2#$, Rani memilih $\\delta=\\dfrac{\\varepsilon}{|x+#c#|}$ setelah melihat nilai $x$. Mengapa pilihan ini tidak sah?",
+      "right": "Satu $\\delta$ harus berlaku untuk semua $x$ yang memenuhi $0<|x-#c#|<\\delta$.",
+      "wrongs": [
+        [
+          "$\\delta$ tidak boleh bergantung pada $\\varepsilon$.",
+          "l_def",
+          "Toleransi $\\varepsilon$ diberikan lebih dahulu. Kita boleh menyesuaikan $\\delta$ dengannya."
+        ],
+        [
+          "$\\delta$ harus selalu sama dengan $\\varepsilon$.",
+          "l_def_lin",
+          "Untuk $f(x)=2x$, jarak keluaran dua kali jarak masukan. Apakah $\\delta=\\varepsilon$ cukup?"
+        ],
+        [
+          "Faktorisasi $x^2-#c**2#=(x-#c#)(x+#c#)$ hanya berlaku untuk $x>0$.",
+          "l_factor",
+          "Kalikan kedua faktor. Identitas ini berlaku untuk semua bilangan real."
+        ]
+      ],
+      "msg": "Batasi dulu $|x-#c#|<1$ sehingga $|x+#c#|<#2*c+1#$. Pilihan $\\delta=\\min\\{1,\\varepsilon/#2*c+1#\\}$ kini berlaku serentak untuk semua $x$ dalam lingkungan itu.",
+      "params": {
+        "c": "1..9"
+      }
+    }
+  ]
+}

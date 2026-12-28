@@ -1,0 +1,44 @@
+{
+  "owner": "m_tr12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\theta$ sudut lancip dengan $\\tan\\theta = \\dfrac{#a#}{#b#}$. Berapa $\\sin\\theta + \\cos\\theta$?",
+      "ans": "Rational(a+b,c)",
+      "bad": {
+        "1": "b_rad_sum",
+        "Rational(a*b,c)": "a_fr_add",
+        "a+b": "d_ratio"
+      },
+      "where": "a*a+b*b==c*c",
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          12,
+          8,
+          15,
+          7,
+          24
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          12,
+          8,
+          15,
+          7,
+          24
+        ],
+        "c": [
+          5,
+          13,
+          17,
+          25
+        ]
+      }
+    }
+  ]
+}

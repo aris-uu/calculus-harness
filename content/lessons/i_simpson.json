@@ -1,0 +1,7 @@
+{
+  "skill": "i_simpson",
+  "idea": "Aturan Simpson mengganti garis lurus pada trapesium dengan parabola. Satu parabola melewati tiga titik, jadi memakai dua bagian sekaligus dan $n$ harus genap. Bobot tingginya berselang-seling: $1,4,2,4,\\dots,2,4,1$.",
+  "rule": "\\begin{gathered}h=\\frac{b-a}{n}\\\\ S_n=\\frac h3(y_0+4y_1+2y_2+\\cdots\\\\ \\qquad{}+4y_{n-1}+y_n)\\end{gathered}",
+  "trap": "Bobot $4$ dan $2$ tertukar. Bobot $4$ untuk $y_1,y_3,y_5,\\dots$, dan bobot $2$ untuk $y_2,y_4,\\dots$ yang di tengah.",
+  "ex": 1
+}

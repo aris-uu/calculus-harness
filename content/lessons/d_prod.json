@@ -1,0 +1,7 @@
+{
+  "skill": "d_prod",
+  "idea": "Tulis rumus $\\sin(A+B)$ dan $\\sin(A-B)$, lalu jumlahkan. Satu suku habis dan yang lain muncul dua kali. Cara yang sama pada rumus $\\cos$ memberi dua rumus lainnya.",
+  "rule": "\\begin{aligned}2\\sin A\\cos B&=\\sin(A+B)+\\sin(A-B)\\\\2\\cos A\\cos B&=\\cos(A-B)+\\cos(A+B)\\\\2\\sin A\\sin B&=\\cos(A-B)-\\cos(A+B)\\end{aligned}",
+  "trap": "Kalau di soal tidak ada faktor $2$, bagi hasilnya dengan $2$.",
+  "ex": 1
+}

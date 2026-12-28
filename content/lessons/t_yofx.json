@@ -1,0 +1,7 @@
+{
+  "skill": "t_yofx",
+  "idea": "Pada bagian kurva yang dapat ditulis sebagai $y=f(x)$, kita bisa menurunkan $y^3$ sebagai komposisi meski rumus $f$ belum diketahui. Setiap kali $y$ diturunkan terhadap $x$, aturan rantai memunculkan $\\dfrac{dy}{dx}$.",
+  "rule": "\\frac{d}{dx}\\,x^3 = 3x^2 \\qquad \\frac{d}{dx}\\,y^3 = 3y^2\\,\\frac{dy}{dx} \\qquad \\frac{d}{dx}(xy) = y + x\\,\\frac{dy}{dx}",
+  "ex": 3,
+  "trap": "Menulis $\\dfrac{d}{dx}y^3 = 3y^2$. Itu turunan terhadap $y$, padahal yang diminta terhadap $x$."
+}

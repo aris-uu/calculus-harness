@@ -1,0 +1,23 @@
+{
+  "owner": "f_arith",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Barisan $#a#, #a+d#, #a+2*d#, \\ldots$ Berapa suku ke-$#n#$?",
+      "ans": "a+(n-1)*d",
+      "bad": {
+        "a+n*d": "",
+        "n*d": ""
+      },
+      "params": {
+        "a": "2..9",
+        "d": "3..7",
+        "n": [
+          10,
+          12,
+          20
+        ]
+      }
+    }
+  ]
+}

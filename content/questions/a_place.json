@@ -1,0 +1,94 @@
+{
+  "owner": "a_place",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pada bilangan $#n#$, berapa nilai angka $#d#$?",
+      "ans": "d*100",
+      "bad": {
+        "d": [
+          "",
+          "Itu angkanya. Berapa nilainya kalau ada dua angka di sebelah kanannya?"
+        ],
+        "d*10": [
+          "",
+          "Puluhan ada di posisi kedua dari kanan. Di posisi keberapa angka $#d#$?"
+        ],
+        "d*1000": [
+          "",
+          "Angka ribuan ada di ujung kiri. Cek lagi posisi $#d#$."
+        ]
+      },
+      "let": {
+        "n": "r + d*100"
+      },
+      "where": "str(d) not in str(r)",
+      "steps": [
+        {
+          "do": "Tentukan tempat",
+          "line": "#n#=#1000*floor(n/1000)#+#d#\\times100+#n%100#",
+          "why": "Dua tempat di kanan $#d#$ sudah ditempati puluhan dan satuan.",
+          "ask": "Ada berapa angka di kanan $#d#$?"
+        },
+        {
+          "do": "Hitung nilainya",
+          "line": "#d#\\times100=#100*d#",
+          "why": "Setiap ratusan bernilai sepuluh puluhan.",
+          "ask": "Berapa nilai $#d#$ ratusan?",
+          "a": "d*100",
+          "l": "#d#\\times100 ="
+        }
+      ],
+      "params": {
+        "d": "2..9",
+        "r": [
+          1042,
+          2015,
+          5061,
+          8020,
+          1007,
+          3049,
+          6018,
+          4073,
+          9056
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $#a# \\times 100$?",
+      "ans": "a*100",
+      "bad": {
+        "a*10": [
+          "",
+          "Itu hasil kali dengan $10$. Masih perlu dikali berapa lagi?"
+        ],
+        "a*1000": [
+          "",
+          "Ada tiga nol pada $1\\,000$. Berapa nol pada pengalinya di sini?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kali sepuluh",
+          "line": "#a#\\times10=#a*10#",
+          "why": "Setiap angka bergeser satu tempat ke kiri saat nilainya menjadi sepuluh kali lipat.",
+          "ask": "Berapa hasilnya jika dikali sepuluh dulu?",
+          "a": "a*10",
+          "l": "#a#\\times10 ="
+        },
+        {
+          "do": "Ulangi sekali",
+          "line": "#a*10#\\times10=#a*100#",
+          "why": "Dua kali mengalikan dengan $10$ sama dengan mengalikan dengan $100$.",
+          "ask": "Masih perlu dikali berapa?",
+          "a": "a*100",
+          "l": "#a*10#\\times10 ="
+        }
+      ],
+      "params": {
+        "a": "13..480"
+      }
+    }
+  ]
+}

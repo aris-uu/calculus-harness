@@ -1,0 +1,7 @@
+{
+  "skill": "i_arc_param",
+  "idea": "Kalau $x$ dan $y$ bergantung pada waktu $t$, kelajuan titiknya $\\sqrt{[x'(t)]^2+[y'(t)]^2}$. Panjang lintasan adalah integral dari kelajuan itu. Bagian yang dilewati dua kali dihitung dua kali.",
+  "rule": "L=\\int_a^b\\sqrt{[x'(t)]^2+[y'(t)]^2}\\,dt",
+  "trap": "Lupa mengambil akarnya. $[x'(t)]^2+[y'(t)]^2$ baru kuadrat kelajuannya.",
+  "ex": 1
+}

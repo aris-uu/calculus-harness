@@ -1,0 +1,22 @@
+{
+  "owner": "m_tr6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kerucut bertinggi $#k*r#$ dan berjari-jari $#r#$ berisi air setinggi $h$ (ujungnya di bawah). Nyatakan volume air dalam $h$.",
+      "ans": "pi*h**3/(3*k*k)",
+      "bad": {
+        "pi*h**3/(3*k)": "b_exp_dist",
+        "pi*r*r*h/3": "d_sim_var",
+        "pi*h**3/(k*k)": "d_vol_cyl"
+      },
+      "labels": [
+        "$V =$"
+      ],
+      "params": {
+        "k": "2..5",
+        "r": "2..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "owner": "m_tr9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai terkecil $y = #a# - #b#\\cos(#c#x)$?",
+      "ans": "a-b",
+      "bad": {
+        "a+b": "d_amp",
+        "-b": "c_sh_v",
+        "a": "d_g_sin"
+      },
+      "params": {
+        "a": "1..6",
+        "b": "2..8",
+        "c": "2..5"
+      }
+    }
+  ]
+}

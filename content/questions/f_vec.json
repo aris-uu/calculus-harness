@@ -1,0 +1,62 @@
+{
+  "owner": "f_vec",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang vektor $\\langle #a#, -#b# \\rangle$?",
+      "ans": "sqrt(a*a+b*b)",
+      "bad": {
+        "a-b": "",
+        "a+b": "b_rad_sum"
+      },
+      "where": "(a*a+b*b)**0.5%1==0",
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          24
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          24
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $2\\langle #a#, #b# \\rangle - \\langle #c#, -#d# \\rangle$.",
+      "ans": [
+        "2*a-c",
+        "2*b+d"
+      ],
+      "bad": {
+        "2*a+c": ""
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5",
+        "c": "1..5",
+        "d": "1..5"
+      }
+    }
+  ]
+}

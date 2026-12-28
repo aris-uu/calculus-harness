@@ -1,0 +1,25 @@
+{
+  "skill": "i_sym",
+  "idea": "Kalau $f$ ganjil, luas di kiri dan di kanan $0$ saling menghapus, jadi integralnya nol. Kalau $f$ genap, kedua sisinya sama, jadi hitung satu sisi lalu kalikan dua. Ini hanya berlaku pada selang simetris, dari $-a$ sampai $a$.",
+  "rule": "\\begin{aligned}f\\text{ ganjil:}\\quad&\\int_{-a}^a f(x)\\,dx=0\\\\ f\\text{ genap:}\\quad&\\int_{-a}^a f(x)\\,dx=2\\int_0^a f(x)\\,dx\\end{aligned}",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -3,
+      3
+    ],
+    "fns": [
+      "x**3/4-x/2"
+    ],
+    "fill_": {
+      "fn": 0,
+      "lo": -2,
+      "hi": 2
+    }
+  },
+  "trap": "Menjawab nol tanpa melihat batasnya. $\\int_{-1}^2 x^3\\,dx$ tidak nol, karena selangnya tidak simetris.",
+  "ex": 1
+}

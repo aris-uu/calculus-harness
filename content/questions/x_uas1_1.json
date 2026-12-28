@@ -1,0 +1,82 @@
+{
+  "owner": "x_uas1_1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selang $[0, #b#]$ dibagi menjadi $n$ bagian sama panjang. Tentukan jumlah Riemann $S_n$ untuk $f(x) = #k*x**2#$ dengan titik ujung kanan, tanpa notasi sigma, lalu $\\displaystyle\\lim_{n \\to \\infty} S_n$.",
+      "ans": [
+        "Rational(k*b**3,6)*(n+1)*(2*n+1)/n**2",
+        "Rational(k*b**3,3)"
+      ],
+      "bad": {
+        "Rational(k*b**2,6)*(n+1)*(2*n+1)/n": [
+          "i_sigma_area",
+          "Itu jumlah tinggi persegi panjangnya. Kalikan dengan lebarnya, $\\frac{#b#}{n}$."
+        ],
+        "Rational(k*b**3,6)": [
+          "l_atinf",
+          "$(n + 1)(2n + 1)$ dimulai dengan $2n^2$, bukan $n^2$."
+        ],
+        "Rational(k*b**3,6)*(n-1)*(2*n-1)/n**2": [
+          "i_sigma_area",
+          "Itu dengan titik ujung kiri. Untuk ujung kanan, $i$ berjalan dari $1$ sampai $n$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$S_n =$",
+        "limit $=$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis lebar dan titiknya",
+          "line": "\\Delta x = \\frac{#b#}{n}, \\quad x_i = #b*i/n#",
+          "skill": "i_sigma_area",
+          "why": "$i$ langkah sepanjang $\\Delta x$ dari $0$.",
+          "ask": "Di mana titik ujung kanan ke-$i$?"
+        },
+        {
+          "do": "Tulis jumlahnya",
+          "line": "S_n = \\sum_{i=1}^{n} #k#\\left(#b*i/n#\\right)^2\\cdot\\frac{#b#}{n}",
+          "skill": "i_sigma_area",
+          "why": "Tinggi kali lebar, lalu dijumlahkan.",
+          "ask": "Berapa luas semua persegi panjangnya?"
+        },
+        {
+          "do": "Keluarkan yang tetap",
+          "line": "S_n = \\frac{#k*b**3#}{n^3}\\sum_{i=1}^{n} i^2",
+          "skill": "f_sigma_p",
+          "why": "$n$ tetap selama $i$ berjalan.",
+          "ask": "Bagian mana yang tidak bergantung pada $i$?"
+        },
+        {
+          "do": "Pakai rumus jumlah kuadrat",
+          "line": "S_n = \\frac{#k*b**3#}{n^3}\\cdot\\frac{n(n + 1)(2n + 1)}{6}",
+          "skill": "f_sigma_f",
+          "why": "Satu $n$ tercoret, tersisa $n^2$ di penyebut.",
+          "ask": "Berapa $1^2 + 2^2 + \\cdots + n^2$?",
+          "a": "Rational(k*b**3,6)*(n+1)*(2*n+1)/n**2",
+          "l": "S_n ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "line": "\\lim_{n \\to \\infty} S_n = \\frac{#k*b**3#}{6}\\cdot 2",
+          "skill": "l_atinf",
+          "why": "Suku terbesarnya $\\frac{2n^2}{n^2}$. Hasilnya sama dengan $\\int_0^{#b#} #k*x**2#\\,dx$.",
+          "ask": "Ke mana $\\frac{(n + 1)(2n + 1)}{n^2}$ menuju?",
+          "a": "Rational(k*b**3,3)",
+          "l": "\\lim_{n \\to \\infty} S_n ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "S_n": "Rational(k*b**3,6)*(n+1)*(2*n+1)/n**2"
+        }
+      },
+      "params": {
+        "b": "1..4",
+        "k": "2..6"
+      }
+    }
+  ]
+}

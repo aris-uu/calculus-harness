@@ -1,0 +1,7 @@
+{
+  "skill": "c_oblique",
+  "idea": "Pisahkan hasil bagi polinom dari suku sisa. Jika selisih kurva dengan garis menuju nol saat $x$ membesar, garis itu asimtot miringnya untuk gradien tak nol.",
+  "rule": "f(x)=mx+b+\\frac{c}{x}\\Rightarrow y=mx+b",
+  "trap": "Suku tetap tidak hilang meskipun $x$ sangat besar.",
+  "ex": 1
+}

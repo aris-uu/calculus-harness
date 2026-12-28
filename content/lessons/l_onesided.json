@@ -1,0 +1,51 @@
+{
+  "skill": "l_onesided",
+  "idea": "$x \\to c^-$ berarti $x$ mendekati $c$ dari kiri ($x < c$), dan $x \\to c^+$ dari kanan ($x > c$). Limit di $c$ ada hanya kalau kedua sisi menuju bilangan yang sama.",
+  "rule": "\\lim_{x\\to c} f(x) = L \\iff \\lim_{x\\to c^-} f(x) = L \\text{ dan } \\lim_{x\\to c^+} f(x) = L",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -3,
+      5
+    ],
+    "y": [
+      -2,
+      6
+    ],
+    "fns": [
+      {
+        "e": "x/2+1/2",
+        "hi": 1
+      },
+      {
+        "e": "x/2+5/2",
+        "lo": 1
+      }
+    ],
+    "pts": [
+      [
+        1,
+        1,
+        "open"
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        "t",
+        "t/2+3/2+abs(t-1)/(t-1)"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        -1.95,
+        3.95,
+        0.1,
+        -0.45
+      ]
+    ]
+  },
+  "trap": "Tanda $-$ pada $c^-$ bukan bilangan negatif. $x \\to 2^-$ berarti $x = 1{,}9;\\ 1{,}99;\\ 1{,}999;\\ \\ldots$"
+}

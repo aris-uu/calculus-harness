@@ -1,0 +1,137 @@
+{
+  "owner": "b_q_sub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa banyak penyelesaian real dari $#expand((x**2-a)*(x**2-b))# = 0$?",
+      "ans": "n",
+      "bad": {
+        "Piecewise((2,n>3),(nan,True))": [
+          "b_q_sqrt",
+          "Itu banyaknya nilai $u=x^2$. Setiap $u$ yang positif memberi berapa $x$?"
+        ],
+        "Piecewise((4,n<4),(nan,True))": [
+          "",
+          "Kamu menghitung dua $x$ untuk setiap $u$. Salah satu $u$ negatif. Adakah $x$ real yang kuadratnya negatif?"
+        ],
+        "Piecewise((2,Eq(n,0)),(nan,True))": [
+          "",
+          "Itu banyaknya nilai $u$. Keduanya negatif. Adakah $x$ real yang kuadratnya negatif?"
+        ],
+        "Piecewise((1,Eq(n,2)),(nan,True))": [
+          "b_q_sqrt",
+          "Memang hanya satu nilai $u$ yang bisa dipakai. $x^2=#b#$ punya berapa penyelesaian?"
+        ]
+      },
+      "let": {
+        "n": "2+sign(a)+sign(b)",
+        "w": "Piecewise((2,n>3),(4,True))"
+      },
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Misalkan u",
+          "line": "u=x^2:\\quad #expand((u-a)*(u-b))#=0",
+          "skill": "b_exp_pow",
+          "why": "$x^4=(x^2)^2=u^2$.",
+          "ask": "Apa yang bisa diberi nama supaya persamaannya kuadrat?"
+        },
+        {
+          "do": "Selesaikan untuk u",
+          "line": "(u#+-a#)(u#+-b#)=0\\ \\Rightarrow\\ u=#a#\\text{ atau }u=#b#",
+          "skill": "b_q_fac",
+          "why": "Kuadrat dalam $u$ difaktorkan seperti biasa.",
+          "ask": "Berapa saja nilai $u$?"
+        },
+        {
+          "do": "Hitung x untuk setiap u",
+          "line": "\\text{banyaknya }x=#n#",
+          "skill": "b_q_sqrt",
+          "why": "$u$ positif memberi dua $x$, dan $u$ negatif tidak memberi satu pun.",
+          "ask": "Setiap nilai $u$ memberi berapa $x$ real?",
+          "a": "n"
+        }
+      ],
+      "params": {
+        "a": [
+          -9,
+          -4,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          9
+        ],
+        "b": [
+          -5,
+          -3,
+          1,
+          2,
+          4,
+          5,
+          7,
+          9,
+          16,
+          25
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $u^2 - #a+b#u + #a*b# = 0$ dengan $u = x^2$. Berapa $x$ positif yang terbesar?",
+      "ans": "sqrt(b)",
+      "bad": {
+        "b": [
+          "",
+          "Itu nilai $u$ yang terbesar. Yang ditanya $x$, dan $u=x^2$."
+        ],
+        "sqrt(a)": [
+          "",
+          "Itu $x$ positif dari $u=#a#$. Nilai $u$ yang satunya memberi $x$ yang lebih besar."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Selesaikan untuk u",
+          "line": "(u-#a#)(u-#b#)=0\\ \\Rightarrow\\ u=#a#\\text{ atau }u=#b#",
+          "skill": "b_q_fac",
+          "why": "Dua bilangan dengan hasil kali $#a*b#$ dan jumlah $#a+b#$.",
+          "ask": "Berapa saja nilai $u$?"
+        },
+        {
+          "do": "Ambil u terbesar",
+          "why": "Untuk $x$ positif, $x$ yang lebih besar punya kuadrat yang lebih besar.",
+          "ask": "Nilai $u$ mana yang memberi $x$ terbesar?",
+          "a": "b",
+          "l": "x^2 ="
+        },
+        {
+          "do": "Kembali ke x",
+          "skill": "b_q_sqrt",
+          "why": "Penyelesaian lengkapnya masih memuat lawan setiap $x$.",
+          "ask": "Berapa $x$ yang positif?",
+          "a": "sqrt(b)",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          9,
+          16,
+          25,
+          36,
+          49
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "owner": "t_linapprox",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan hampiran linear $L(x)$ untuk $f(x) = \\sqrt{x}$ di $a = #r*r#$.",
+      "ans": "r+(x-r*r)/(2*r)",
+      "bad": {
+        "(x-r*r)/(2*r)": [
+          "c_line_pt",
+          "Kemiringannya benar. Coba $x = #r*r#$: $L$ harus memberi $\\sqrt{#r*r#} = #r#$."
+        ],
+        "r+x/(2*r)": [
+          "c_line_pt",
+          "Yang dikalikan kemiringan adalah pergeseran $x - #r*r#$, bukan $x$."
+        ],
+        "r+(x-r*r)/r": [
+          "t_powfr",
+          "Bentuknya benar. Turunan $\\sqrt{x}$ adalah $\\dfrac{1}{2\\sqrt{x}}$: angka $2$-nya hilang."
+        ],
+        "r+(x-r*r)/(2*sqrt(x))": [
+          "t_at",
+          "Kemiringannya masih memuat $x$, jadi ini bukan garis lurus. Masukkan $x = #r*r#$ ke $f'$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$L(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tinggi di a",
+          "skill": "a_sqrt",
+          "why": "$a = #r*r#$ dipilih karena akarnya bulat.",
+          "ask": "Berapa $\\sqrt{#r*r#}$?",
+          "a": "r",
+          "l": "f(#r*r#) ="
+        },
+        {
+          "do": "Turunan",
+          "skill": "t_powfr",
+          "why": "$\\sqrt{x} = x^{1/2}$.",
+          "ask": "Berapa turunan $\\sqrt{x}$?",
+          "a": "1/(2*sqrt(x))",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Kemiringan di a",
+          "skill": "t_at",
+          "why": "$2\\sqrt{#r*r#} = #2*r#$.",
+          "ask": "Berapa $f'(#r*r#)$?",
+          "a": "Rational(1,2*r)",
+          "l": "f'(#r*r#) ="
+        },
+        {
+          "do": "Tulis garisnya",
+          "line": "L(x) = #r# + #Rational(1,2*r)#(x - #r*r#)",
+          "skill": "t_tangent",
+          "why": "Ini persamaan garis singgung, dengan nama baru.",
+          "ask": "Garis lewat $(#r*r#, #r#)$ dengan kemiringan $#Rational(1,2*r)#$: apa rumusnya?",
+          "a": "r+(x-r*r)/(2*r)",
+          "l": "L(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(#r*r#)": "r",
+          "f'(x)": "1/(2*sqrt(x))",
+          "f'(#r*r#)": "Rational(1,2*r)",
+          "L(x)": "r+(x-r*r)/(2*r)"
+        }
+      },
+      "first": {
+        "r": 3
+      },
+      "params": {
+        "r": "2..13"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hampiri $\\sqrt{#d:r*r+Rational(e,10)#}$ dengan hampiran linear $f(x) = \\sqrt{x}$ di $a = #r*r#$. Tulis sebagai desimal.",
+      "ans": "r+Rational(e,20*r)",
+      "bad": {
+        "r+Rational(e,10)": [
+          "t_linapprox",
+          "Pergeserannya $#d:Rational(e,10)#$ ditambahkan utuh. Berapa kemiringan $\\sqrt{x}$ di $#r*r#$? Kalikan dulu."
+        ],
+        "r+Rational(e,10*r)": [
+          "t_powfr",
+          "Hampir. Turunan $\\sqrt{x}$ adalah $\\dfrac{1}{2\\sqrt{x}}$: angka $2$-nya hilang."
+        ],
+        "r": [
+          "t_linapprox",
+          "Itu $\\sqrt{#r*r#}$. Perbaiki dengan menambahkan kemiringan kali pergeserannya."
+        ],
+        "r-Rational(e,20*r)": [
+          "a_neg_sub",
+          "Ukurannya benar. $#d:r*r+Rational(e,10)#$ lebih besar atau lebih kecil dari $#r*r#$? Akarnya mengikuti."
+        ]
+      },
+      "form": "decimal",
+      "steps": [
+        {
+          "do": "Pilih a",
+          "line": "a = #r*r#, \\quad f(#r*r#) = #r#",
+          "skill": "a_sqrt_est",
+          "why": "Kuadrat terdekat yang akarnya bulat.",
+          "ask": "Bilangan kuadrat apa yang dekat dengan $#d:r*r+Rational(e,10)#$?"
+        },
+        {
+          "do": "Kemiringan di a",
+          "line": "f'(#r*r#) = \\dfrac{1}{2\\sqrt{#r*r#}} = #Rational(1,2*r)#",
+          "skill": "t_powfr",
+          "why": "$f'(x) = \\dfrac{1}{2\\sqrt{x}}$.",
+          "ask": "Berapa kemiringan $\\sqrt{x}$ di $#r*r#$?"
+        },
+        {
+          "do": "Pergeserannya",
+          "line": "x - a = #d:Rational(e,10)#",
+          "skill": "a_dec_add",
+          "why": "$#d:r*r+Rational(e,10)# - #r*r#$.",
+          "ask": "Berapa jauh $x$ dari $#r*r#$, dengan tandanya?"
+        },
+        {
+          "do": "Hitung",
+          "line": "L = #r# + #Rational(1,2*r)# \\cdot (#d:Rational(e,10)#) = #d:r+Rational(e,20*r)#",
+          "skill": "a_dec_mul",
+          "why": "Tinggi awal ditambah kemiringan kali pergeseran.",
+          "ask": "Berapa $f(a) + f'(a)(x - a)$?",
+          "a": "r+Rational(e,20*r)",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "dx": "e/10",
+          "dy": "e/(20*r)",
+          "L": "r+e/(20*r)"
+        }
+      },
+      "first": {
+        "r": 5,
+        "e": 4
+      },
+      "params": {
+        "r": [
+          2,
+          4,
+          5,
+          10
+        ],
+        "e": [
+          -8,
+          -6,
+          -4,
+          -2,
+          2,
+          4,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Gambar ini bentuk grafik $y = #s:u[0]#$ untuk $x > 0$ dan garis singgungnya di $x = a$. Nilai hampiran linear di dekat $a$ (selain di $a$) selalu",
+      "right": "#s:u[2]# dari nilai sebenarnya",
+      "wrongs": [
+        [
+          "#s:u[3]# dari nilai sebenarnya",
+          "",
+          "Bandingkan tingginya: di sekitar titik singgung, apakah garisnya di atas atau di bawah kurva?"
+        ],
+        [
+          "sama dengan nilai sebenarnya",
+          "",
+          "Itu hanya terjadi tepat di titik singgungnya. Di sebelahnya, apakah garis dan kurva masih berimpit?"
+        ],
+        [
+          "kadang lebih besar, kadang lebih kecil",
+          "",
+          "Lihat kedua sisi titik singgung: apakah garisnya berpindah dari atas ke bawah kurva?"
+        ]
+      ],
+      "fig": {
+        "$gen": "linear_approximation",
+        "args": {}
+      },
+      "msg": "Grafiknya ada #s:u[1]# garis singgungnya, di kiri maupun di kanan titik itu.",
+      "params": {
+        "u": [
+          [
+            "\\sqrt{x}",
+            "di bawah",
+            "lebih besar",
+            "lebih kecil"
+          ],
+          [
+            "x^2",
+            "di atas",
+            "lebih kecil",
+            "lebih besar"
+          ],
+          [
+            "\\dfrac{1}{x}",
+            "di atas",
+            "lebih kecil",
+            "lebih besar"
+          ],
+          [
+            "\\sqrt[3]{x}",
+            "di bawah",
+            "lebih besar",
+            "lebih kecil"
+          ],
+          [
+            "x^3",
+            "di atas",
+            "lebih kecil",
+            "lebih besar"
+          ]
+        ]
+      }
+    }
+  ]
+}

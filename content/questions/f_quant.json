@@ -1,0 +1,47 @@
+{
+  "owner": "f_quant",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Ingkaran dari “#s:r[0]#” adalah",
+      "right": "#s:r[1]#",
+      "wrongs": [
+        "#s:r[2]#",
+        "#s:r[3]#",
+        "#s:r[4]#"
+      ],
+      "params": {
+        "r": [
+          [
+            "semua fungsi kontinu",
+            "ada fungsi yang tidak kontinu",
+            "semua fungsi tidak kontinu",
+            "tidak ada fungsi yang tidak kontinu",
+            "ada fungsi yang kontinu"
+          ],
+          [
+            "semua bilangan prima ganjil",
+            "ada bilangan prima yang genap",
+            "semua bilangan prima genap",
+            "tidak ada bilangan prima yang genap",
+            "ada bilangan prima yang ganjil"
+          ],
+          [
+            "ada siswa yang terlambat",
+            "tidak ada siswa yang terlambat",
+            "ada siswa yang tidak terlambat",
+            "semua siswa terlambat",
+            "tidak semua siswa terlambat"
+          ],
+          [
+            "untuk semua $x$, $f(x) > 0$",
+            "ada $x$ dengan $f(x) \\leq 0$",
+            "untuk semua $x$, $f(x) \\leq 0$",
+            "untuk semua $x$, $f(x) < 0$",
+            "ada $x$ dengan $f(x) > 0$"
+          ]
+        ]
+      }
+    }
+  ]
+}

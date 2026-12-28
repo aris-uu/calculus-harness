@@ -1,0 +1,166 @@
+{
+  "owner": "l_cos1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{1 - \\cos #a*x#}{#b*x**2#}$.",
+      "ans": "Rational(a**2,2*b)",
+      "bad": {
+        "0": [
+          "l_cos1",
+          "$0$ adalah limitnya kalau penyebutnya $x$. Di sini $x^2$. Kalikan dengan $1 + \\cos #a*x#$ dan lihat apa yang tersisa."
+        ],
+        "Rational(a**2,b)": [
+          "l_cos1",
+          "Bagian sinusnya benar. Masih ada $1 + \\cos #a*x#$ di penyebut. Menuju berapa?"
+        ],
+        "Rational(a,2*b)": [
+          "l_trig2",
+          "Ada dua faktor $\\sin #a*x#$, jadi $#a#$ muncul dua kali."
+        ],
+        "Rational(1,2*b)": [
+          "l_cos1",
+          "$\\dfrac12$ berlaku untuk $\\dfrac{1 - \\cos u}{u^2}$. Di sini $u = #a*x#$, jadi $u^2 = #a**2#x^2$."
+        ]
+      },
+      "where": "b!=a",
+      "steps": [
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "d_pyid",
+          "why": "$1 - \\cos^2 u = \\sin^2 u$.",
+          "ask": "Kalikan pembilang dengan $1 + \\cos #a*x#$. Hasilnya apa?",
+          "a": "sin(a*x)**2",
+          "l": "(1 - \\cos #a*x#)(1 + \\cos #a*x#) ="
+        },
+        {
+          "do": "Pisahkan",
+          "line": "\\dfrac{1 - \\cos #a*x#}{#b*x**2#} = \\dfrac{1}{#b#} \\cdot \\dfrac{\\sin^2 #a*x#}{x^2} \\cdot \\dfrac{1}{1 + \\cos #a*x#}",
+          "skill": "b_rat_mul",
+          "why": "Penyebutnya sekarang $#b*x**2#(1 + \\cos #a*x#)$.",
+          "ask": "Pisahkan bagian sinus dari sisanya."
+        },
+        {
+          "do": "Limit bagian sinus",
+          "skill": "l_trig2",
+          "why": "$\\dfrac{\\sin #a*x#}{x} \\to #a#$, lalu dikuadratkan.",
+          "ask": "Menuju berapa $\\left(\\dfrac{\\sin #a*x#}{x}\\right)^2$?",
+          "a": "a**2",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin^2 #a*x#}{x^2} ="
+        },
+        {
+          "do": "Limit sisanya",
+          "skill": "d_axis",
+          "why": "$\\cos 0 = 1$, jadi $1 + 1 = 2$.",
+          "ask": "Menuju berapa $1 + \\cos #a*x#$?",
+          "a": "Rational(1,2)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{1}{1 + \\cos #a*x#} ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "l_laws",
+          "why": "$\\dfrac{1}{#b#} \\cdot #a**2# \\cdot \\dfrac12$.",
+          "ask": "Gabungkan ketiganya.",
+          "a": "Rational(a**2,2*b)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{1 - \\cos #a*x#}{#b*x**2#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(1-cos(a*x))/(b*x**2)",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{1 - \\cos #a*x#}{#s:g# #b*x#}$.",
+      "ans": "0",
+      "bad": {
+        "Rational(a,b)": [
+          "l_cos1",
+          "$1 - \\cos u$ tidak bersifat seperti $\\sin u$. Untuk $u$ kecil, $1 - \\cos u$ jauh lebih kecil daripada $u$."
+        ],
+        "Rational(a**2,2*b)": [
+          "l_cos1",
+          "Itu untuk penyebut yang menuju $0$ secepat $x^2$. Di sini penyebutnya hanya secepat $x$."
+        ],
+        "1": [
+          "l_cos1",
+          "$\\dfrac{\\sin u}{u} \\to 1$ adalah limit sinus. Untuk $\\dfrac{1 - \\cos u}{u}$ hasilnya lain."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Kalikan dengan sekawan",
+          "line": "\\dfrac{1 - \\cos #a*x#}{#s:g# #b*x#} = \\dfrac{\\sin^2 #a*x#}{(#s:g# #b*x#)(1 + \\cos #a*x#)}",
+          "skill": "d_pyid",
+          "why": "$1 - \\cos^2 #a*x# = \\sin^2 #a*x#$.",
+          "ask": "Kalikan pembilang dan penyebut dengan $1 + \\cos #a*x#$."
+        },
+        {
+          "do": "Pasangkan satu sinus",
+          "skill": "l_trig2",
+          "why": "Keduanya mengecil sebanding, jadi hasil baginya bilangan.",
+          "ask": "Pasangkan satu $\\sin #a*x#$ dengan $#s:g# #b*x#$. Menuju berapa?",
+          "a": "Rational(a,b)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#s:g# #b*x#} ="
+        },
+        {
+          "do": "Limit sisanya",
+          "skill": "l_subst",
+          "why": "$\\dfrac{0}{1 + 1} = 0$.",
+          "ask": "Menuju berapa faktor yang tersisa?",
+          "a": "0",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{1 + \\cos #a*x#} ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "l_laws",
+          "why": "$#Rational(a,b)# \\cdot 0 = 0$.",
+          "ask": "Berapa hasil kalinya?",
+          "a": "0",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{1 - \\cos #a*x#}{#s:g# #b*x#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\lim_{x\\to0}\\frac{\\sin(#a#x)}{#s:g#(#b#x)}": "a/b",
+          "L": "0"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5",
+        "g": [
+          " ",
+          "\\sin"
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun langkah menghitung $\\lim\\limits_{x\\to 0} \\dfrac{1 - \\cos #a#x}{x^2}$.",
+      "items": [
+        "$\\lim\\limits_{x\\to 0} \\dfrac{(1 - \\cos #a#x)(1 + \\cos #a#x)}{x^2(1 + \\cos #a#x)}$",
+        "$\\lim\\limits_{x\\to 0} \\dfrac{1 - \\cos^2 #a#x}{x^2(1 + \\cos #a#x)}$",
+        "$\\lim\\limits_{x\\to 0} \\dfrac{\\sin^2 #a#x}{x^2(1 + \\cos #a#x)}$",
+        "$\\lim\\limits_{x\\to 0} \\left(\\dfrac{\\sin #a#x}{x}\\right)^2 \\cdot \\dfrac{1}{1 + \\cos #a#x}$",
+        "$#a**2# \\cdot \\dfrac12$"
+      ],
+      "extra": [
+        "$\\lim\\limits_{x\\to 0} \\dfrac{(1 - \\cos #a#x)^2}{x^2(1 + \\cos #a#x)}$"
+      ],
+      "msg": "$(1 - \\cos u)(1 + \\cos u) = 1 - \\cos^2 u = \\sin^2 u$, bukan $(1 - \\cos u)^2$.",
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

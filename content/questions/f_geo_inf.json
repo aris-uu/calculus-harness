@@ -1,0 +1,19 @@
+{
+  "owner": "f_geo_inf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + \\dfrac{#a#}{#r#} + \\dfrac{#a#}{#r**2#} + \\cdots$",
+      "ans": "Rational(a*r,r-1)",
+      "bad": {
+        "Rational(a,r-1)": "",
+        "a+Rational(a,r)": ""
+      },
+      "where": "gcd(a,r)==1",
+      "params": {
+        "a": "1..5",
+        "r": "2..10"
+      }
+    }
+  ]
+}

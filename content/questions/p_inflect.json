@@ -1,0 +1,128 @@
+{
+  "owner": "p_inflect",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan ordinat titik belok $f(x)=#x**3-3*a*x*x+b#$.",
+      "ans": "b-2*a**3",
+      "bad": {
+        "a": [
+          "",
+          "Itu absisnya. Untuk memperoleh ordinat, masukkan absis ke $f$."
+        ],
+        "-3*a*a": [
+          "t_notation",
+          "Itu kemiringan di titik belok. Fungsi mana yang memberikan tinggi?"
+        ]
+      },
+      "labels": [
+        "$y=$"
+      ],
+      "where": "b!=2*a**3",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Suku konstan hilang.",
+          "ask": "Berapa turunan pertama?",
+          "a": "3*x*x-6*a*x",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Turunkan lagi",
+          "line": "f''(x)=6(x-#a#)",
+          "skill": "t_high",
+          "why": "Keluarkan faktor $6$ agar tandanya mudah dibaca.",
+          "ask": "Turunan mana yang menguji kecekungan?",
+          "a": "6*(x-a)",
+          "l": "f''(x)="
+        },
+        {
+          "do": "Uji perubahan tanda",
+          "line": "x<#a#:\\ f''<0,\\quad x>#a#:\\ f''>0",
+          "skill": "p_concave",
+          "why": "Polinom kontinu dan grafik berubah dari cekung ke bawah menjadi cekung ke atas di $x=#a#$.",
+          "ask": "Apakah kecekungannya berubah?"
+        },
+        {
+          "do": "Cari ordinat",
+          "skill": "c_fn_eval",
+          "why": "Dua suku pertama memberi $#a**3#-#3*a**3#$, lalu tambahkan $#b#$.",
+          "ask": "Berapa tinggi titik itu?",
+          "a": "b-2*a**3",
+          "l": "f(#a#)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x**3-3*a*x*x+b",
+          "f'(x)": "3*x*x-6*a*x",
+          "f''(x)": "6*(x-a)",
+          "f(#a#)": "b-2*a**3",
+          "y": "b-2*a**3"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..3",
+        "b": "3..9"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk titik belok grafik $f$.",
+      "plot": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          "(x-a)**3-3*(x-a)+b"
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "a"
+        ],
+        "tol": 0.3
+      },
+      "msg": "Di $(#a#, #b#)$ kemiringan berhenti berkurang lalu mulai bertambah. Di sana grafik paling curam saat turun.",
+      "params": {
+        "a": "-1..1",
+        "b": "-2..2"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $f''(x)=#b#(x-#a#)^2$ di seluruh garis real, apakah $(#a#, f(#a#))$ titik belok?",
+      "right": "Tidak, kecekungannya tetap.",
+      "wrongs": [
+        [
+          "Ya, karena $f''(#a#)=0$.",
+          "",
+          "Nol memberi calon. Bandingkan tanda $f''$ di $#a-1#$ dan $#a+1#$."
+        ],
+        [
+          "Belum bisa diputuskan tanpa $f'(#a#)$.",
+          "p_concave",
+          "Untuk menguji perubahan kecekungan, cukup cek tanda $f''$ di kedua sisi."
+        ]
+      ],
+      "msg": "Di kedua sisi $#a#$, kuadratnya positif sehingga grafik tetap cekung ke atas.",
+      "params": {
+        "a": "1..5",
+        "b": "2..6"
+      }
+    }
+  ]
+}

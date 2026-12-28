@@ -1,0 +1,185 @@
+{
+  "owner": "c_g_basic",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik fungsi",
+      "right": "$y = x^2$",
+      "wrongs": [
+        [
+          "$y = x^3$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva naik melewati titik asal, mendatar sesaat di sana, lalu naik lagi."
+        ],
+        [
+          "$y = \\sqrt{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva mulai di titik asal dan mencapai tinggi satu saat $x=1$, lalu makin landai."
+        ],
+        [
+          "$y = \\dfrac{1}{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kedua cabang mendekati sumbu tanpa menyentuhnya dan melalui $(1,1)$ serta $(-1,-1)$."
+        ]
+      ],
+      "fig": {
+        "$gen": "curve",
+        "args": {
+          "name": 0
+        }
+      },
+      "msg": "Parabola ini simetris terhadap sumbu-$y$ dan melalui $(2,4)$."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik fungsi",
+      "right": "$y = x^3$",
+      "wrongs": [
+        [
+          "$y = x^2$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Parabola ini simetris terhadap sumbu-$y$ dan melalui $(2,4)$."
+        ],
+        [
+          "$y = \\sqrt{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva mulai di titik asal dan mencapai tinggi satu saat $x=1$, lalu makin landai."
+        ],
+        [
+          "$y = \\dfrac{1}{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kedua cabang mendekati sumbu tanpa menyentuhnya dan melalui $(1,1)$ serta $(-1,-1)$."
+        ]
+      ],
+      "fig": {
+        "$gen": "curve",
+        "args": {
+          "name": 1
+        }
+      },
+      "msg": "Kurva naik melewati titik asal, mendatar sesaat di sana, lalu naik lagi."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik fungsi",
+      "right": "$y = \\sqrt{x}$",
+      "wrongs": [
+        [
+          "$y = x^2$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Parabola ini simetris terhadap sumbu-$y$ dan melalui $(2,4)$."
+        ],
+        [
+          "$y = x^3$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva naik melewati titik asal, mendatar sesaat di sana, lalu naik lagi."
+        ],
+        [
+          "$y = \\dfrac{1}{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kedua cabang mendekati sumbu tanpa menyentuhnya dan melalui $(1,1)$ serta $(-1,-1)$."
+        ]
+      ],
+      "fig": {
+        "$gen": "curve",
+        "args": {
+          "name": 2
+        }
+      },
+      "msg": "Kurva mulai di titik asal dan mencapai tinggi satu saat $x=1$, lalu makin landai."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik fungsi",
+      "right": "$y = \\dfrac{1}{x}$",
+      "wrongs": [
+        [
+          "$y = x^2$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Parabola ini simetris terhadap sumbu-$y$ dan melalui $(2,4)$."
+        ],
+        [
+          "$y = x^3$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva naik melewati titik asal, mendatar sesaat di sana, lalu naik lagi."
+        ],
+        [
+          "$y = \\sqrt{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva mulai di titik asal dan mencapai tinggi satu saat $x=1$, lalu makin landai."
+        ]
+      ],
+      "fig": {
+        "$gen": "curve",
+        "args": {
+          "name": 3
+        }
+      },
+      "msg": "Kedua cabang mendekati sumbu tanpa menyentuhnya dan melalui $(1,1)$ serta $(-1,-1)$."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik fungsi",
+      "right": "$y = |x|$",
+      "wrongs": [
+        [
+          "$y = x^2$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Parabola ini simetris terhadap sumbu-$y$ dan melalui $(2,4)$."
+        ],
+        [
+          "$y = x^3$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva naik melewati titik asal, mendatar sesaat di sana, lalu naik lagi."
+        ],
+        [
+          "$y = \\sqrt{x}$",
+          "",
+          "Ciri pilihan ini berbeda dari gambar. Kurva mulai di titik asal dan mencapai tinggi satu saat $x=1$, lalu makin landai."
+        ]
+      ],
+      "fig": {
+        "$gen": "curve",
+        "args": {
+          "name": 4
+        }
+      },
+      "msg": "Dua ruas lurus membentuk sudut di titik asal dan tingginya selalu tak negatif."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana grafik $y = \\sqrt{x}$?",
+      "right": {
+        "$gen": "sqrt",
+        "args": {}
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "square",
+            "args": {}
+          },
+          "",
+          "Grafik ini juga punya titik untuk $x<0$."
+        ],
+        [
+          {
+            "$gen": "reciprocal",
+            "args": {}
+          },
+          "",
+          "Grafik ini tidak melalui titik asal."
+        ],
+        [
+          {
+            "$gen": "absolute_value",
+            "args": {}
+          },
+          "",
+          "Perhatikan cabang di sebelah kiri sumbu-$y$. Apakah akar real ada di sana?"
+        ]
+      ],
+      "msg": "Grafik $\\sqrt{x}$ mulai di $(0,0)$ dan naik makin landai untuk $x>0$."
+    }
+  ]
+}

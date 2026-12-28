@@ -1,0 +1,7 @@
+{
+  "skill": "a_equals",
+  "idea": "Tanda $=$ menyatakan bahwa kedua ruas bernilai sama. Kalau ada beberapa tanda $=$ berurutan, semua bentuk yang dihubungkan harus senilai.",
+  "rule": "8+5=10+3=13",
+  "trap": "Untuk memulai hitungan baru yang mengubah nilai, tulis di baris baru.",
+  "ex": 1
+}

@@ -1,0 +1,39 @@
+{
+  "skill": "x_exp_d",
+  "idea": "Di setiap titik, kemiringan grafik $e^x$ sama dengan tingginya, jadi turunannya $e^x$ juga. Untuk $e^u$, salin $e^u$ lalu kalikan dengan turunan pangkatnya.",
+  "rule": "\\frac{d}{dx}e^{u} = e^{u}\\cdot u'",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -4,
+      3
+    ],
+    "y": [
+      -1,
+      6
+    ],
+    "fns": [
+      "exp(x)"
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "exp(a)"
+      ]
+    ],
+    "sliders": [
+      [
+        "a",
+        -3,
+        1.7,
+        0.1,
+        0
+      ]
+    ]
+  },
+  "trap": "Memakai aturan pangkat. Turunan $e^x$ bukan $xe^{x-1}$, karena variabelnya ada di pangkat."
+}

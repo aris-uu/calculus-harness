@@ -1,0 +1,21 @@
+{
+  "skill": "a_fr_line",
+  "idea": "Hitung selang dari $0$ ke $1$ untuk menentukan ukuran satu langkah. Lalu hitung langkah dari $0$ sampai titik tujuan.",
+  "rule": "3\\times\\frac14=\\frac34",
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "lo": 0,
+      "hi": 1,
+      "pts": [
+        [
+          0.75,
+          "P"
+        ]
+      ],
+      "step": 0.25
+    }
+  },
+  "trap": "Kalau garis berlanjut sampai $2$, tetap pakai panjang dari $0$ ke $1$ sebagai satu utuh.",
+  "ex": 1
+}

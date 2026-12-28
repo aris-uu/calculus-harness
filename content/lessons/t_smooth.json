@@ -1,0 +1,42 @@
+{
+  "skill": "t_smooth",
+  "idea": "Supaya sambungan dua rumus di $x = c$ mulus, dua syarat harus dipenuhi: tingginya sama, supaya tidak putus, dan kemiringannya sama, supaya tidak patah.",
+  "rule": "\\text{tinggi kiri} = \\text{tinggi kanan}, \\qquad \\text{kemiringan kiri} = \\text{kemiringan kanan}",
+  "viz": {
+    "x": [
+      -2,
+      4
+    ],
+    "y": [
+      -3,
+      8
+    ],
+    "fns": [
+      {
+        "e": "x**2",
+        "hi": "1"
+      },
+      {
+        "e": "m*(x-1)+1",
+        "lo": "1"
+      }
+    ],
+    "sliders": [
+      [
+        "m",
+        -1,
+        4,
+        ".5",
+        0
+      ]
+    ],
+    "pts": [
+      [
+        "1",
+        "1"
+      ]
+    ]
+  },
+  "trap": "Hanya menyamakan kemiringannya. Kalau tingginya berbeda, grafiknya putus dan turunannya tidak ada.",
+  "ex": 1
+}

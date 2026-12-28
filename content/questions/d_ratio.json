@@ -1,0 +1,147 @@
+{
+  "owner": "d_ratio",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\sin\\theta$?",
+      "ans": "Rational(b,c)",
+      "bad": {
+        "Rational(a,c)": [
+          "",
+          "Itu $\\cos\\theta$. Sisi mana yang berhadapan dengan $\\theta$?"
+        ],
+        "Rational(b,a)": [
+          "",
+          "Itu $\\tan\\theta$. Penyebut sinus adalah sisi miring."
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#a#",
+          "height": "#b#",
+          "hyp": "#c#",
+          "angle": "θ"
+        }
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Kenali sisinya",
+          "line": "\\text{depan}=#b#,\\quad\\text{miring}=#c#",
+          "why": "Sisi depan ada di seberang $\\theta$. Sisi miring ada di seberang sudut siku-siku.",
+          "ask": "Sisi mana yang tidak menyentuh $\\theta$, dan mana yang terpanjang?"
+        },
+        {
+          "do": "Bentuk perbandingan",
+          "why": "Sisi miring paling panjang, jadi hasilnya selalu kurang dari $1$.",
+          "ask": "Mana yang menjadi pembilang?",
+          "a": "Rational(b,c)",
+          "l": "\\sin\\theta ="
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          24
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          24
+        ],
+        "c": [
+          5,
+          10,
+          13,
+          17,
+          25
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\tan\\theta$?",
+      "ans": "Rational(b,a)",
+      "bad": {
+        "Rational(a,b)": [
+          "",
+          "Pecahannya terbalik. Sisi depan yang menjadi pembilang."
+        ],
+        "Rational(b,c)": [
+          "",
+          "Itu $\\sin\\theta$. Tangen tidak memakai sisi miring."
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#a#",
+          "height": "#b#",
+          "hyp": "#c#",
+          "angle": "θ"
+        }
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Kenali sisinya",
+          "line": "\\text{depan}=#b#,\\quad\\text{samping}=#a#",
+          "why": "Sisi samping menyentuh $\\theta$ tetapi bukan sisi miring.",
+          "ask": "Dua sisi mana yang mengapit sudut siku-siku?"
+        },
+        {
+          "do": "Bentuk perbandingan",
+          "why": "Tangen mengukur kemiringan: naik dibagi mendatar.",
+          "ask": "Mana yang menjadi pembilang?",
+          "a": "Rational(b,a)",
+          "l": "\\tan\\theta ="
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          24
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          24
+        ],
+        "c": [
+          5,
+          10,
+          13,
+          17,
+          25
+        ]
+      }
+    }
+  ]
+}

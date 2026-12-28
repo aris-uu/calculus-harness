@@ -1,0 +1,82 @@
+{
+  "owner": "c_circle",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Pusat dan jari-jari lingkaran $(x - #a#)^2 + (y + #b#)^2 = #r*r#$ adalah",
+      "right": "$(#a#, -#b#)$, $r = #r#$",
+      "wrongs": [
+        [
+          "$(-#a#, #b#)$, $r = #r#$",
+          "",
+          "Masukkan pusat pilihanmu. Apakah kedua isi kurung nol?"
+        ],
+        [
+          "$(#a#, -#b#)$, $r = #r*r#$",
+          "",
+          "Pusat sudah cocok. Bilangan di kanan adalah $r^2$."
+        ],
+        [
+          "$(-#a#, #b#)$, $r = #r*r#$",
+          "",
+          "Cari nilai yang menolkan kedua kurung, lalu periksa apakah $r$ masih dikuadratkan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Temukan pusat",
+          "line": "x-#a#=y+#b#=0\\Rightarrow (#a#,-#b#)",
+          "why": "Selisih di dalam kurung diukur dari pusat.",
+          "ask": "Di titik mana kedua selisih koordinat nol?"
+        },
+        {
+          "do": "Ambil akar",
+          "line": "r=\\sqrt{#r*r#}=#r#",
+          "skill": "a_sqrt",
+          "why": "Ruas kanan adalah kuadrat jarak ke pusat.",
+          "ask": "Berapa jari-jarinya?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5",
+        "r": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Separuh atas lingkaran $x^2 + y^2 = #r*r#$ adalah grafik fungsi apa?",
+      "ans": "sqrt(r*r-x*x)",
+      "bad": {
+        "r-x": [
+          "b_rad_sum",
+          "Coba kuadratkan $#r#-x$. Apakah hasilnya $#r*r#-x^2$?"
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan kuadrat",
+          "line": "y^2=#r*r#-x^2",
+          "skill": "b_formula",
+          "why": "Kurangi kedua ruas dengan $x^2$.",
+          "ask": "Berapa $y^2$ dalam $x$?",
+          "a": "r*r-x*x",
+          "l": "y^2 ="
+        },
+        {
+          "do": "Pilih cabang atas",
+          "why": "Titik di separuh atas memenuhi $y\\ge0$ dan $-#r#\\le x\\le #r#$.",
+          "ask": "Tanda akar mana yang sesuai?",
+          "a": "sqrt(r*r-x*x)",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "r": "2..10"
+      }
+    }
+  ]
+}

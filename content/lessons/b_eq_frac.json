@@ -1,0 +1,7 @@
+{
+  "skill": "b_eq_frac",
+  "idea": "Kalikan kedua ruas dengan KPK semua penyebut. Setiap penyebut habis dibagi, dan yang tersisa persamaan tanpa pecahan.",
+  "rule": "\\frac x2+\\frac x3=5\\ \\xrightarrow{\\ \\times6\\ }\\ 3x+2x=30",
+  "trap": "Ruas kanan juga harus dikali KPK itu, walaupun tidak memuat pecahan.",
+  "ex": 1
+}

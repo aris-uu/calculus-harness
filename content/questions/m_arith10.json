@@ -1,0 +1,33 @@
+{
+  "owner": "m_arith10",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dari $#k*(a+b)#$ siswa, perbandingan laki-laki dan perempuan $#a#:#b#$. Sebanyak $#p#\\%$ siswa perempuan berkacamata. Berapa siswa perempuan yang berkacamata?",
+      "ans": "Rational(k*b*p,100)",
+      "bad": {
+        "Rational(k*a*p,100)": "a_ratio",
+        "Rational(k*(a+b)*p,100)": "a_ratio",
+        "k*b-Rational(k*b*p,100)": "a_pct_of"
+      },
+      "where": "gcd(a,b)==1 and k*b*p%100==0 and k*a*p%100==0 and k*(a+b)<=200",
+      "params": {
+        "a": "2..5",
+        "b": "2..7",
+        "k": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "p": [
+          10,
+          20,
+          25,
+          30,
+          50
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "owner": "m_fn9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kotak tertutup beralas persegi bersisi $x$ bervolume $#v#$. Nyatakan luas permukaannya hanya dalam $x$.",
+      "ans": "2*x**2+4*v/x",
+      "bad": {
+        "x**2+4*v/x": "d_surf",
+        "2*x**2+4*v*x": "b_formula",
+        "2*x**2+v/x": "d_surf"
+      },
+      "form": "any",
+      "labels": [
+        "$L =$"
+      ],
+      "params": {
+        "v": [
+          8,
+          12,
+          20,
+          27,
+          32,
+          48,
+          54,
+          64
+        ]
+      }
+    }
+  ]
+}

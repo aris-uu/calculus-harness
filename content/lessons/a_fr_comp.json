@@ -1,0 +1,7 @@
+{
+  "skill": "a_fr_comp",
+  "idea": "Jika penyebut sama, bandingkan banyaknya potongan. Jika pembilang sama dan positif, penyebut lebih kecil memberi potongan lebih besar. Kamu juga bisa membandingkan keduanya dengan setengah.",
+  "rule": "\\frac ab>\\frac12\\iff 2a>b\\quad(b>0)",
+  "ex": 2,
+  "trap": "Penyebut lebih besar berarti satu utuh dibagi menjadi lebih banyak potongan yang lebih kecil."
+}

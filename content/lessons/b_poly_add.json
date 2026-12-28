@@ -1,0 +1,7 @@
+{
+  "skill": "b_poly_add",
+  "idea": "Buka kurungnya, lalu gabungkan suku dengan pangkat yang sama. Pada pengurangan, setiap suku di kurung kedua berganti tanda.",
+  "rule": "(3x^2-x)-(x^2-4x)=3x^2-x-x^2+4x=2x^2+3x",
+  "trap": "Suku kedua dan ketiga di kurung yang dikurangkan juga berganti tanda.",
+  "ex": 1
+}

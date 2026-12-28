@@ -1,0 +1,102 @@
+{
+  "owner": "a_order_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b# \\times (-#c#)$",
+      "ans": "a+b*c",
+      "bad": {
+        "a-b*c": [
+          "a_neg_mul",
+          "Cek tanda hasil kali dulu. Bilangan bertanda apa yang dikurangkan dari $#a#$?"
+        ],
+        "(a-b)*(-c)": [
+          "a_order",
+          "Kalau pengurangan dikerjakan dulu, di mana seharusnya ada kurung?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Kalikan",
+          "line": "#b#\\times(-#c#)=-#b*c#",
+          "skill": "a_neg_mul",
+          "why": "Perkalian didahulukan, dan hanya satu faktornya negatif.",
+          "ask": "Apa nilai seluruh suku setelah tanda kurang?",
+          "a": "-b*c",
+          "l": "#b#\\times(-#c#) ="
+        },
+        {
+          "do": "Kurangi hasil kali",
+          "line": "#a#-(-#b*c#)=#a#+#b*c#=#a+b*c#",
+          "skill": "a_neg_sub",
+          "why": "Mengurangi bilangan negatif membatalkan gerakan ke kiri.",
+          "ask": "Ke arah mana kamu bergerak saat mengurangi hasil kali tadi?",
+          "a": "a+b*c",
+          "l": "#a#-(-#b*c#) ="
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "b": "2..5",
+        "c": "3..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a# - (#b# - #c#)$",
+      "ans": "-a-b+c",
+      "bad": {
+        "-a-b-c": [
+          "",
+          "Saat kurung dibuka, tanda kurang di luar juga berlaku pada $-#c#$."
+        ],
+        "-a+b-c": [
+          "",
+          "Itu hasil menambahkan isi kurung. Periksa operasi di depannya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung isi kurung",
+          "line": "#b#-#c#=#b-c#",
+          "skill": "a_neg_sub",
+          "why": "Yang dikurangkan lebih besar dari bilangan awal, jadi hasilnya di kiri nol.",
+          "ask": "Apa tanda selisih di dalam kurung?",
+          "a": "b-c",
+          "l": "#b#-#c# ="
+        },
+        {
+          "do": "Balik tanda",
+          "line": "-(#b-c#)=#c-b#",
+          "skill": "a_neg_sub",
+          "why": "Mengurangi seluruh isi kurung sama dengan menambahkan lawannya.",
+          "ask": "Apa lawan dari hasil tadi?",
+          "a": "c-b",
+          "l": "-(#b-c#) ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "-#a#+#c-b#=#c-b-a#",
+          "skill": "a_neg_add",
+          "why": "Dari $-#a#$, maju $#c-b#$ satuan ke kanan. Berhenti di nol jika kedua jarak sama.",
+          "ask": "Di mana posisi akhir setelah bergerak ke kanan?",
+          "a": "-a-b+c",
+          "l": "-#a#+#c-b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#-#c#": "b-c",
+          "-(#b-c#)": "c-b",
+          "-#a#+#c-b#": "-a-b+c"
+        }
+      },
+      "params": {
+        "a": "3..8",
+        "b": "2..5",
+        "c": "6..9"
+      }
+    }
+  ]
+}

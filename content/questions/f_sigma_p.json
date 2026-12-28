@@ -1,0 +1,18 @@
+{
+  "owner": "f_sigma_p",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\displaystyle\\sum_{k=1}^{n} (#a#a_k + b_k)$ sama dengan",
+      "right": "$#a#\\displaystyle\\sum_{k=1}^{n} a_k + \\sum_{k=1}^{n} b_k$",
+      "wrongs": [
+        "$#a#n\\displaystyle\\sum_{k=1}^{n} (a_k + b_k)$",
+        "$#a#\\displaystyle\\sum_{k=1}^{n} a_k \\cdot \\sum_{k=1}^{n} b_k$",
+        "$#a#\\displaystyle\\sum_{k=1}^{n} (a_k + b_k)$"
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

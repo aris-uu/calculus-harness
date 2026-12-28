@@ -1,0 +1,110 @@
+{
+  "owner": "p_opt_model",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kebun persegi panjang menempel pada tembok. Pagar $#n#$ m menutup tepat tiga sisi, dua sisi masing-masing $x$ m dan satu sisi $y$ m. Nyatakan luas dalam m$^2$ sebagai fungsi $x$ saja.",
+      "ans": "x*(n-2*x)",
+      "bad": {
+        "x*(n-x)": [
+          "p_opt_constraint",
+          "Setelah menyisihkan $x$ meter untuk satu sisi, masih ada satu sisi lagi sepanjang $x$."
+        ],
+        "n-2*x": [
+          "p_opt_objective",
+          "Itu panjang sisi ketiga. Berapa luas kebunnya?"
+        ]
+      },
+      "labels": [
+        "$A(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Pakai kendala",
+          "skill": "p_opt_constraint",
+          "why": "Dari $#n#$ meter, dua sisi memakai $2x$ meter.",
+          "ask": "Berapa sisa pagar untuk sisi ketiga?",
+          "a": "n-2*x",
+          "l": "y="
+        },
+        {
+          "do": "Ganti panjang",
+          "why": "Kalikan panjang yang tersisa dengan lebar $x$.",
+          "ask": "Bagaimana menulis $xy$ tanpa $y$?",
+          "a": "x*(n-2*x)",
+          "l": "A(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "n-2*x",
+          "A(x)": "x*(n-2*x)"
+        }
+      },
+      "params": {
+        "n": "12..32"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun langkah dari kendala volume sampai rumus luas bahan satu variabel untuk kotak tanpa tutup. Sisi alas persegi $x$ dm, tinggi $h$ dm, volume $#v#$ liter.",
+      "items": [
+        "$x^2h=#v#$",
+        "$h=\\dfrac{#v#}{x^2}$",
+        "$A=x^2+4x\\left(\\dfrac{#v#}{x^2}\\right)$",
+        "$A=x^2+\\dfrac{#4*v#}{x}$"
+      ],
+      "extra": [
+        "$A=2x^2+\\dfrac{#4*v#}{x}$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan tinggi",
+          "line": "x^2h=#v#\\Rightarrow h=\\frac{#v#}{x^2}",
+          "skill": "p_opt_constraint",
+          "why": "Volume dibagi luas alas menghasilkan tinggi.",
+          "ask": "Bagaimana menghilangkan tinggi dari rumus luas?"
+        },
+        {
+          "do": "Ganti tinggi",
+          "line": "A=x^2+4x\\left(\\frac{#v#}{x^2}\\right)",
+          "skill": "p_opt_objective",
+          "why": "Hanya keempat dinding yang luasnya memuat $h$.",
+          "ask": "Di bagian mana tinggi dipakai?"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "A=x^2+\\frac{#4*v#}{x}",
+          "skill": "b_rat_simp",
+          "why": "Satu faktor $x$ pada pembilang dan penyebut bisa dicoret karena $x>0$.",
+          "ask": "Berapa sisa faktor $x$ di penyebut?"
+        }
+      ],
+      "params": {
+        "v": "3..16"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Titik $(x,y)$ pada garis $y=#a#x-#b#$ dicari agar jaraknya ke titik asal minimum. Mana rumus kuadrat jaraknya dalam $x$ saja?",
+      "right": "$x^2+(#a#x-#b#)^2$",
+      "wrongs": [
+        [
+          "$x^2+#a#x-#b#$",
+          "c_dist",
+          "Setelah mengganti $y$, apakah seluruh penggantinya sudah dikuadratkan?"
+        ],
+        [
+          "$(#a#x-#b#)^2$",
+          "c_dist",
+          "Itu baru kuadrat jarak vertikal. Berapa sumbangan arah mendatar?"
+        ]
+      ],
+      "msg": "Dari $D^2=x^2+y^2$, ganti $y$ dengan persamaan garis. Karena $D\\ge0$, meminimumkan $D^2$ juga meminimumkan $D$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..7"
+      }
+    }
+  ]
+}

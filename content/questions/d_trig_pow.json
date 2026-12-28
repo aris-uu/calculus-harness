@@ -1,0 +1,107 @@
+{
+  "owner": "d_trig_pow",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:f#^{#n#} x$ artinya",
+      "right": "$(#s:f# x)^{#n#}$",
+      "wrongs": [
+        [
+          "$#s:f#(x^{#n#})$",
+          "",
+          "Di situ sudutnya yang dipangkatkan. Pada soal, pangkatnya menempel di mana?"
+        ],
+        [
+          "$#n##s:f# x$",
+          "a_pow",
+          "Itu perkalian dengan $#n#$. Apa arti pangkat?"
+        ],
+        [
+          "$#s:f#(#n#x)$",
+          "",
+          "Itu mengubah sudutnya menjadi $#n#$ kali. Apakah pangkat mengubah masukan?"
+        ]
+      ],
+      "msg": "Hitung $#s:f# x$ dulu, lalu pangkatkan hasilnya. Penulisan $#s:f#^{#n#}x$ dipakai agar tidak tertukar dengan $#s:f#(x^{#n#})$.",
+      "params": {
+        "n": "2..7",
+        "f": [
+          "\\sin",
+          "\\cos",
+          "\\tan"
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:f[0]#^2 \\dfrac{\\pi}{#b#}$",
+      "ans": "f[1](pi/b)**2",
+      "bad": {
+        "f[1](pi/b)": [
+          "",
+          "Itu nilai $#s:f[0]#\\frac{\\pi}{#b#}$. Masih ada pangkat dua."
+        ],
+        "2*f[1](pi/b)": [
+          "a_pow",
+          "Itu dua kali nilainya. Kuadrat berarti nilai itu dikali dirinya sendiri."
+        ],
+        "m": [
+          "a_sqrt",
+          "Cek kuadrat akarnya. $\\sqrt{#rr#}\\times\\sqrt{#rr#}$ hasilnya $#rr#$ atau $#rr**2#$?"
+        ]
+      },
+      "let": {
+        "v": "f[1](pi/b)",
+        "rr": "Piecewise((2,Eq(b,4)),(3,True))",
+        "m": "Piecewise((nan,Eq(v,Rational(1,2))),(1,Eq(v,sqrt(3)/3)),(9,Eq(v,sqrt(3))),(4*v**4,True))"
+      },
+      "where": "not (b==4 and f[0]=='\\\\tan')",
+      "steps": [
+        {
+          "do": "Hitung nilai fungsinya",
+          "skill": "d_special_r",
+          "why": "Pangkatnya berlaku untuk hasil fungsi, jadi fungsinya dihitung lebih dulu.",
+          "ask": "Berapa $#s:f[0]#$ di sudut $#180/b#^\\circ$?",
+          "a": "f[1](pi/b)",
+          "l": "#s:f[0]#\\frac{\\pi}{#b#} ="
+        },
+        {
+          "do": "Kuadratkan",
+          "line": "#s:f[0]#^2\\frac{\\pi}{#b#}=\\left(#f[1](pi/b)#\\right)^2=#f[1](pi/b)**2#",
+          "skill": "a_pow_frac",
+          "why": "Pembilang dan penyebut sama-sama dikuadratkan. Kalau ada akar, $(\\sqrt a)^2=a$.",
+          "ask": "Berapa nilai itu dikali dirinya sendiri?",
+          "a": "f[1](pi/b)**2",
+          "l": "#s:f[0]#^2\\frac{\\pi}{#b#} ="
+        }
+      ],
+      "params": {
+        "b": [
+          3,
+          4,
+          6
+        ],
+        "f": [
+          [
+            "\\sin",
+            {
+              "$fn": "sin"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$fn": "cos"
+            }
+          ],
+          [
+            "\\tan",
+            {
+              "$fn": "tan"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

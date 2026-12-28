@@ -1,0 +1,22 @@
+{
+  "owner": "m_alg4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{(#a#x^{#m#})^2}{#a#x^{#n#}}$",
+      "ans": "a*x**(2*m-n)",
+      "bad": {
+        "x**(2*m-n)": "b_exp_dist",
+        "a*x**(m+2-n)": "b_exp_pow",
+        "a*x**(m*m-n)": "b_exp_pow",
+        "a*x**(2*m+n)": "b_exp_quot"
+      },
+      "where": "m+2!=n",
+      "params": {
+        "a": "2..9",
+        "m": "3..6",
+        "n": "2..5"
+      }
+    }
+  ]
+}

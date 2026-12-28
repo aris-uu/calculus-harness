@@ -1,0 +1,61 @@
+{
+  "owner": "a_sqrt_est",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\sqrt{#n#}$ terletak di antara",
+      "right": "$#a#$ dan $#a+1#$",
+      "wrongs": [
+        [
+          "$#a-1#$ dan $#a#$",
+          "",
+          "Kuadrat batas atasmu $#a*a#$. Apakah sudah melebihi $#n#$?"
+        ],
+        [
+          "$#a+1#$ dan $#a+2#$",
+          "",
+          "Kuadrat batas bawahmu $#(a+1)**2#$. Apakah masih lebih kecil dari $#n#$?"
+        ],
+        [
+          "$#floor(n/2)-1#$ dan $#floor(n/2)#$",
+          "",
+          "Coba kuadratkan batas bawah pilihan ini. Apakah intervalnya masih mengapit akar?"
+        ]
+      ],
+      "let": {
+        "a": "floor(sqrt(n))"
+      },
+      "where": "n**0.5%1!=0",
+      "steps": [
+        {
+          "do": "Cari batas bawah",
+          "line": "#a#^2=#a*a#<#n#",
+          "skill": "a_pow",
+          "why": "Untuk bilangan positif, sisi persegi yang lebih pendek memberi luas lebih kecil.",
+          "ask": "Kuadrat sempurna mana yang tepat di bawah $#n#$?",
+          "a": "a*a",
+          "l": "#a#^2 ="
+        },
+        {
+          "do": "Uji tetangganya",
+          "line": "#a+1#^2=#(a+1)**2#>#n#",
+          "skill": "a_pow",
+          "why": "Kuadrat ini sudah melampaui bilangan di dalam akar.",
+          "ask": "Berapa kuadrat bilangan bulat berikutnya?",
+          "a": "(a+1)**2",
+          "l": "#a+1#^2 ="
+        },
+        {
+          "do": "Apit akar",
+          "line": "#a#<\\sqrt{#n#}<#a+1#",
+          "skill": "a_sqrt",
+          "why": "Pada bilangan tak negatif, mengambil akar kuadrat mempertahankan urutan.",
+          "ask": "Di antara bilangan bulat mana akarnya berada?"
+        }
+      ],
+      "params": {
+        "n": "12..140"
+      }
+    }
+  ]
+}

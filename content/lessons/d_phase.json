@@ -1,0 +1,40 @@
+{
+  "skill": "d_phase",
+  "idea": "Keluarkan dulu pengali $x$ dari kurung. Bentuk $\\sin(b(x-c))$ menunjukkan bahwa gelombang yang semula mulai di $0$ sekarang mulai di $x=c$. Geser $c$ dan ikuti titik awalnya.",
+  "rule": "\\sin(bx-d)=\\sin\\left(b\\left(x-\\frac db\\right)\\right)",
+  "viz": {
+    "x": [
+      0,
+      "2*pi"
+    ],
+    "y": [
+      -2,
+      2
+    ],
+    "pi": true,
+    "fns": [
+      "sin(2*(x-c))",
+      {
+        "e": "sin(2*x)",
+        "dash": 1
+      }
+    ],
+    "pts": [
+      [
+        "c",
+        0
+      ]
+    ],
+    "sliders": [
+      [
+        "c",
+        0,
+        "pi",
+        "pi/12",
+        "pi/4"
+      ]
+    ]
+  },
+  "trap": "$d$ belum menunjukkan besar pergeseran. Cari $x$ yang membuat isi kurung nol.",
+  "ex": 1
+}

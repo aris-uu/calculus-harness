@@ -1,0 +1,49 @@
+{
+  "owner": "b_rat_undef",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x$ berapa $\\dfrac{x + #a#}{x - #b#}$ tidak terdefinisi?",
+      "ans": "b",
+      "bad": {
+        "-a": [
+          "",
+          "Di sana pembilangnya nol, jadi pecahannya bernilai $0$. Bagian mana yang tidak boleh nol?"
+        ],
+        "-b": [
+          "b_eq1",
+          "Penyebutnya sudah kamu lihat. Masukkan $x=-#b#$: hasilnya $-#2*b#$, bukan nol."
+        ],
+        "0": [
+          "",
+          "Coba masukkan $x=0$: pecahannya $\\frac{#a#}{-#b#}$, dan itu ada nilainya."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Nolkan penyebutnya",
+          "line": "x-#b#=0",
+          "skill": "a_zero",
+          "why": "Tidak ada bilangan yang dikali $0$ menghasilkan pembilang yang bukan nol.",
+          "ask": "Bagian mana yang tidak boleh bernilai nol?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Pembilangnya di sana $#a+b#$, jadi pecahannya memang tidak punya nilai.",
+          "ask": "Berapa $x$ yang membuat penyebutnya nol?",
+          "a": "b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "1..8"
+      }
+    }
+  ]
+}

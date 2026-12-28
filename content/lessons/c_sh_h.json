@@ -1,0 +1,31 @@
+{
+  "skill": "c_sh_h",
+  "idea": "Untuk menemukan posisi baru, cari $x$ yang memberi masukan lama. Geser $h$ dan amati di mana isi kuadrat menjadi nol.",
+  "rule": "y=f(x-h):\\quad(a,b)\\mapsto(a+h,b)",
+  "viz": {
+    "fns": [
+      {
+        "e": "x**2",
+        "dash": 1
+      },
+      "(x-h)**2"
+    ],
+    "pts": [
+      [
+        "h",
+        0
+      ]
+    ],
+    "sliders": [
+      [
+        "h",
+        -4,
+        4,
+        1,
+        2
+      ]
+    ]
+  },
+  "trap": "Pada $f(x+3)$, masukan nol tercapai di $x=-3$.",
+  "ex": 1
+}

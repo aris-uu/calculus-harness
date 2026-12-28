@@ -1,0 +1,173 @@
+{
+  "owner": "t_slopeat",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Di mana garis singgung $y = #x**3-Rational(3*(p+r),2)*x**2+3*p*r*x#$ mendatar?",
+      "ans": [
+        "p",
+        "r"
+      ],
+      "bad": {
+        "0": [
+          "t_notation",
+          "Di $x = 0$ memang $y = 0$, tetapi yang dicari tempat turunannya $0$."
+        ],
+        "-p": [
+          "b_q_fac",
+          "Periksa tandanya. Kalau faktornya $(x #+-p#)$, berapa $x$ supaya faktor itu $0$?"
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$x =$"
+      ],
+      "un": true,
+      "where": "p<r and (p+r)%2==0 and p+r!=0",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Kemiringan di setiap titik.",
+          "ask": "Berapa $y'$?",
+          "a": "3*x**2-3*(p+r)*x+3*p*r",
+          "l": "y' ="
+        },
+        {
+          "do": "Samakan dengan 0",
+          "line": "#3*x**2-3*(p+r)*x+3*p*r# = 0",
+          "skill": "c_hv",
+          "why": "Garis mendatar kemiringannya $0$.",
+          "ask": "Berapa kemiringan garis mendatar?"
+        },
+        {
+          "do": "Bagi 3 lalu faktorkan",
+          "line": "(x #+-p#)(x #+-r#) = 0",
+          "skill": "b_q_fac",
+          "why": "Dua bilangan yang hasil kalinya $#p*r#$ dan jumlahnya $#-p-r#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $#p*r#$ dan jumlahnya $#-p-r#$?"
+        },
+        {
+          "do": "Baca x-nya",
+          "line": "x = #p# \\;\\text{atau}\\; x = #r#",
+          "skill": "b_zero",
+          "why": "Salah satu faktornya harus $0$.",
+          "ask": "Nilai $x$ mana yang membuat salah satu faktor $0$?"
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "p",
+            "r"
+          ]
+        ]
+      },
+      "first": {
+        "p": 1,
+        "r": 3
+      },
+      "params": {
+        "p": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "r": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Titik mana pada $y = #x**2+b*x#$ yang garis singgungnya sejajar dengan garis $y = #m#x + #d#$?",
+      "ans": [
+        "Rational(m-b,2)",
+        "Rational(m-b,2)**2+b*Rational(m-b,2)"
+      ],
+      "bad": {
+        "Rational(-b,2)": [
+          "c_par",
+          "Di sana garis singgungnya mendatar. Garis sejajar punya kemiringan sama, yaitu $#m#$."
+        ],
+        "Rational(m,2)": [
+          "t_lin",
+          "Turunannya $#2*x+b#$, bukan $2x$ saja."
+        ],
+        "m-b": [
+          "b_eq2",
+          "Persamaannya $#2*x+b# = #m#$. Masih harus dibagi $2$."
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "where": "m!=b and m+b!=0",
+      "steps": [
+        {
+          "do": "Kemiringan yang diminta",
+          "line": "m = #m#",
+          "skill": "c_par",
+          "why": "Garis sejajar punya kemiringan sama. $+ #d#$ tidak berpengaruh.",
+          "ask": "Berapa kemiringan garis $y = #m#x + #d#$?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Kemiringan kurva di setiap titik.",
+          "ask": "Berapa $y'$?",
+          "a": "2*x+b",
+          "l": "y' ="
+        },
+        {
+          "do": "Samakan",
+          "line": "#2*x+b# = #m# \\;\\Rightarrow\\; x = #Rational(m-b,2)#",
+          "skill": "b_eq2",
+          "why": "Kurangi $#b#$ dari kedua ruas, lalu bagi $2$.",
+          "ask": "Nilai $x$ mana yang membuat $#2*x+b# = #m#$?"
+        },
+        {
+          "do": "Cari tingginya",
+          "skill": "c_fn_eval",
+          "why": "Masukkan $x$ itu ke rumus $y$, bukan ke $y'$.",
+          "ask": "Ke rumus mana $x$ dimasukkan untuk mendapat tinggi titiknya?",
+          "a": "Rational(m-b,2)**2+b*Rational(m-b,2)",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "Rational(m-b,2)"
+          ]
+        ]
+      },
+      "first": {
+        "b": -4,
+        "m": 2,
+        "d": 1
+      },
+      "params": {
+        "b": [
+          -6,
+          -4,
+          -2,
+          2,
+          4
+        ],
+        "m": [
+          -2,
+          2,
+          4,
+          6,
+          8
+        ],
+        "d": "1..3"
+      }
+    }
+  ]
+}

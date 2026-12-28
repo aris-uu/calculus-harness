@@ -1,0 +1,7 @@
+{
+  "skill": "c_dom_rt",
+  "idea": "Kuadrat bilangan real selalu tak negatif. Jadi, isi akar kuadrat harus nol atau positif.",
+  "rule": "\\sqrt{u}\\ \\text{real}\\iff u\\ge0",
+  "trap": "Uji batasnya. Akar dari nol terdefinisi.",
+  "ex": 1
+}

@@ -1,0 +1,240 @@
+{
+  "owner": "x_ln_d",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\ln(#a#x^2 + #b#)$.",
+      "ans": "2*a*x/(a*x**2+b)",
+      "bad": {
+        "1/(a*x**2+b)": [
+          "t_chain",
+          "Turunan luarnya sudah benar. Kalikan juga dengan turunan $#a#x^2 + #b#$."
+        ],
+        "2*a*x": [
+          "x_ln_d",
+          "Itu turunan isinya saja. Turunan $\\ln u$ terhadap $u$ adalah $\\frac{1}{u}$."
+        ],
+        "1/(2*a*x)": [
+          "x_ln_d",
+          "Yang berada di penyebut adalah isi $\\ln$, bukan turunan isinya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "c_decomp",
+          "why": "$\\ln$ diterapkan paling akhir, jadi ia fungsi luar.",
+          "ask": "Apa isi $\\ln$?",
+          "a": "a*x**2+b",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_pow",
+          "why": "Aturan pangkat. Turunan $#b#$ adalah $0$.",
+          "ask": "Berapa turunan isinya?",
+          "a": "2*a*x",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\frac{1}{u} = \\frac{1}{#a#x^2 + #b#}",
+          "why": "Isi $\\ln$ tidak berubah saat luarnya diturunkan.",
+          "ask": "Berapa turunan $\\ln u$ terhadap $u$?"
+        },
+        {
+          "do": "Kalikan",
+          "skill": "t_chain",
+          "why": "Aturan rantai: $\\frac{1}{u}\\cdot u'$.",
+          "ask": "Bagaimana kedua turunan digabung?",
+          "a": "2*a*x/(a*x**2+b)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "log(a*x**2+b)",
+          "y'": "2*a*x/(a*x**2+b)"
+        }
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x > 0$, turunkan $y = \\ln\\left(x^{#n#}\\sqrt{#a#x + #b#}\\right)$.",
+      "ans": "n/x+a/(2*(a*x+b))",
+      "bad": {
+        "n/x*a/(2*(a*x+b))": [
+          "e_log_prod",
+          "Kedua turunannya benar, tetapi $\\ln$ dari hasil kali menjadi jumlah. Turunan jumlah juga jumlah."
+        ],
+        "n/x+1/(2*(a*x+b))": [
+          "t_chain",
+          "Suku pertama benar. Di $\\ln(#a#x + #b#)$ masih ada fungsi dalam yang turunannya bukan $1$."
+        ],
+        "n/x+a/(a*x+b)": [
+          "e_log_pow",
+          "Akar adalah pangkat $\\frac{1}{2}$. Ke mana $\\frac{1}{2}$ itu saat $\\ln$ diurai?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Urai logaritmanya",
+          "line": "y = #n#\\ln x + \\frac{1}{2}\\ln(#a#x + #b#)",
+          "skill": "e_log_exp",
+          "why": "Mengurai dulu menggantikan aturan hasil kali dan aturan rantai yang panjang.",
+          "ask": "Bagaimana $\\ln$ dari hasil kali dan akar bisa dipecah?",
+          "a": "n*log(x)+log(a*x+b)/2",
+          "l": "y ="
+        },
+        {
+          "do": "Turunkan suku pertama",
+          "line": "\\frac{d}{dx}\\,#n#\\ln x = \\frac{#n#}{x}",
+          "why": "Konstanta pengali tetap di depan.",
+          "ask": "Berapa turunan $#n#\\ln x$?"
+        },
+        {
+          "do": "Turunkan suku kedua",
+          "line": "\\frac{d}{dx}\\,\\frac{1}{2}\\ln(#a#x + #b#) = \\frac{1}{2}\\cdot\\frac{#a#}{#a#x + #b#}",
+          "skill": "t_chain",
+          "why": "Turunan isinya $#a#$ menjadi pembilang.",
+          "ask": "Berapa turunan $\\ln(#a#x + #b#)$?"
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "t_lin",
+          "why": "Turunan jumlah adalah jumlah turunannya.",
+          "ask": "Bagaimana kedua suku digabung?",
+          "a": "n/x+a/(2*(a*x+b))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "n*log(x)+log(a*x+b)/2",
+          "y'": "n/x+a/(2*(a*x+b))"
+        }
+      },
+      "params": {
+        "n": "2..5",
+        "a": "3..7",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #a#x^{#n#}\\ln x$. Berapa $f'(e)$?",
+      "ans": "a*(n+1)*E**(n-1)",
+      "bad": {
+        "a*n*E**(n-2)": [
+          "t_prod",
+          "Kamu mengalikan kedua turunan. Coba cara itu pada $x\\cdot x$: apakah hasilnya $2x$?"
+        ],
+        "a*E**n": [
+          "t_at",
+          "Itu $f(e)$. Turunkan dulu, baru isi $x = e$."
+        ],
+        "a*n*E**(n-1)": [
+          "t_prod",
+          "Itu suku pertama aturan hasil kali. Suku keduanya $x^{#n#}\\cdot\\frac{1}{x}$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$f'(e) =$"
+      ],
+      "steps": [
+        {
+          "do": "Aturan hasil kali",
+          "line": "f'(x) = #a*n*x**(n-1)#\\ln x + #a#x^{#n#}\\cdot\\frac{1}{x}",
+          "skill": "t_prod",
+          "why": "Kedua faktor memuat $x$.",
+          "ask": "Aturan apa untuk $#a#x^{#n#}$ dikali $\\ln x$?",
+          "a": "a*n*x**(n-1)*log(x)+a*x**(n-1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "f'(x) = #a*n*x**(n-1)#\\ln x + #a*x**(n-1)#",
+          "skill": "b_exp_quot",
+          "why": "Pangkatnya berkurang satu.",
+          "ask": "Berapa $x^{#n#}\\cdot\\frac{1}{x}$?",
+          "a": "a*n*x**(n-1)*log(x)+a*x**(n-1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Isi $x = e$",
+          "skill": "e_ln",
+          "why": "$\\ln e = 1$, jadi kedua suku sejenis: $#a*n# + #a# = #a*n+a#$.",
+          "ask": "Berapa $\\ln e$?",
+          "a": "a*(n+1)*E**(n-1)",
+          "l": "f'(e) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "a*n*x**(n-1)*log(x)+a*x**(n-1)",
+          "f'(e)": "a*(n+1)*E**(n-1)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x > 0$, bandingkan turunan $\\ln(#a#x)$ dengan turunan $\\ln x$.",
+      "right": "Sama, karena $\\ln(#a#x) = \\ln #a# + \\ln x$ dan $\\ln #a#$ konstanta",
+      "wrongs": [
+        [
+          "Turunan $\\ln(#a#x)$ adalah $\\frac{#a#}{x}$",
+          "x_ln_d",
+          "Pembilangnya memang $#a#$, tetapi penyebutnya isi $\\ln$, yaitu $#a#x$."
+        ],
+        [
+          "Turunan $\\ln(#a#x)$ adalah $\\frac{1}{#a#x}$",
+          "t_chain",
+          "Itu $\\frac{1}{u}$. Turunan $u = #a#x$ belum dikalikan."
+        ],
+        [
+          "Sama, karena konstanta pengali $x$ selalu boleh dibuang sebelum menurunkan",
+          "x_ln_d",
+          "Coba pada $\\sin$: apakah turunan $\\sin(#a#x)$ sama dengan turunan $\\sin x$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Aturan rantai",
+          "line": "\\frac{d}{dx}\\ln(#a#x) = \\frac{#a#}{#a#x}",
+          "skill": "t_chain",
+          "why": "Turunan isinya $#a#$.",
+          "ask": "Berapa $\\frac{u'}{u}$ untuk $u = #a#x$?"
+        },
+        {
+          "do": "Coret",
+          "line": "\\frac{#a#}{#a#x} = \\frac{1}{x}",
+          "skill": "a_fr_simp",
+          "why": "Hasilnya sama untuk setiap konstanta positif: $\\ln #a#$ hanya menggeser grafik ke atas.",
+          "ask": "Bisakah pecahannya disederhanakan?"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

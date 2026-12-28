@@ -1,0 +1,7 @@
+{
+  "skill": "c_poly_g",
+  "idea": "Tandai akar dari faktor polinom. Periksa apakah grafik melintasi sumbu di setiap akar, lalu cocokkan arah ujung kanan dengan tanda koefisien utama.",
+  "rule": "p(x)=ax(x-r)(x+r),\\quad a\\ne0",
+  "trap": "Grafik $p$ dan $-p$ punya akar yang sama.",
+  "ex": 1
+}

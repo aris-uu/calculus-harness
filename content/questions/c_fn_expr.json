@@ -1,0 +1,75 @@
+{
+  "owner": "c_fn_expr",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^2 + #a#$, berapa $f(#b#x)$?",
+      "ans": "b**2*x**2+a",
+      "bad": {
+        "b*x**2+a": [
+          "b_coef_pow",
+          "Tuliskan $(#b#x)(#b#x)$. Berapa kali faktor $#b#$ muncul?"
+        ],
+        "b*x**2+a*b": [
+          "c_fn_notmul",
+          "Itu $#b#f(x)$. Coba $x=0$ dan perhatikan suku tetap."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Masukkan ekspresi",
+          "line": "f(#b#x)=(#b#x)^2+#a#",
+          "why": "Aturan menguadratkan seluruh masukannya, lalu menambah $#a#$.",
+          "ask": "Bagian mana yang menggantikan $x$?",
+          "a": "b**2*x**2+a",
+          "l": "f(#b#x) ="
+        },
+        {
+          "do": "Kuadratkan hasil kali",
+          "line": "f(#b#x)=#b#^2x^2+#a#=#b*b#x^2+#a#",
+          "skill": "b_exp_dist",
+          "why": "Mengalikan dua salinan $#b#x$ menghasilkan dua faktor $#b#$ dan dua faktor $x$.",
+          "ask": "Faktor apa saja yang muncul dua kali?",
+          "a": "b**2*x**2+a",
+          "l": "f(#b#x) ="
+        }
+      ],
+      "params": {
+        "a": "1..7",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #a#x - #b#$, berapa $f(x^2)$?",
+      "ans": "a*x**2-b",
+      "bad": {
+        "(a*x-b)**2": [
+          "",
+          "Itu kuadrat keluaran $f(x)$. Apakah pangkat dua berada di dalam atau di luar kurung fungsi?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kenali aturan",
+          "line": "f(u)=#a#u-#b#",
+          "skill": "c_fn",
+          "why": "Nama variabel boleh berubah tanpa mengubah aturan.",
+          "ask": "Operasi apa yang dilakukan pada masukan $u$?"
+        },
+        {
+          "do": "Ganti masukan",
+          "line": "f(x^2)=#a#(x^2)-#b#",
+          "why": "Hanya tempat masukan yang diganti. Suku $-#b#$ tidak berubah.",
+          "ask": "Apa hasilnya jika $u=x^2$?",
+          "a": "a*x**2-b",
+          "l": "f(x^2) ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "1..7"
+      }
+    }
+  ]
+}

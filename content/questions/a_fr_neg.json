@@ -1,0 +1,98 @@
+{
+  "owner": "a_fr_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $-\\dfrac{1}{#a#} - \\dfrac{1}{#b#}$",
+      "ans": "-Rational(1,a)-Rational(1,b)",
+      "bad": {
+        "-Rational(1,a)+Rational(1,b)": [
+          "a_neg_sub",
+          "Itu hasil menambahkan pecahan kedua. Di sini kamu harus bergerak ke arah mana dari $-1/#a#$?"
+        ],
+        "-Rational(2,a+b)": [
+          "a_fr_add",
+          "Tanda negatif sudah sesuai. Apakah ukuran potongannya sudah sama saat pembilang digabung?"
+        ]
+      },
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "line": "-\\frac1{#a#}-\\frac1{#b#}=\\frac{-#b#}{#a*b#}-\\frac{#a#}{#a*b#}",
+          "skill": "a_fr_add",
+          "why": "Kalikan pecahan pertama dengan $#b#/#b#$ dan kedua dengan $#a#/#a#$. Keduanya bernilai satu.",
+          "ask": "Apa penyebut yang bisa dipakai bersama?",
+          "a": "a*b",
+          "l": "\\text{Penyebut bersama} ="
+        },
+        {
+          "do": "Kurangi pembilang",
+          "line": "-#b#-#a#=-#b+a#",
+          "skill": "a_neg_sub",
+          "why": "Mulai di kiri nol lalu bergerak makin ke kiri.",
+          "ask": "Berapa hasil mengurangi $-#b#$ dengan $#a#$?",
+          "a": "-b-a",
+          "l": "-#b#-#a# ="
+        },
+        {
+          "do": "Tulis hasil",
+          "line": "\\frac{-#b+a#}{#a*b#}=#-(b+a)/(a*b)#",
+          "skill": "a_fr_sign",
+          "why": "Penyebut positif, jadi tanda negatif pembilang menjadi tanda pecahan.",
+          "ask": "Berapa nilai seluruh selisih?",
+          "a": "-Rational(1,a)-Rational(1,b)",
+          "l": "\\frac{-#b+a#}{#a*b#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Penyebut bersama}": "a*b",
+          "-#b#-#a#": "-b-a",
+          "\\frac{-#b+a#}{#a*b#}": "-Rational(1,a)-Rational(1,b)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\left(-\\dfrac{#a#}{#b#}\\right) \\times #b*k#$",
+      "ans": "-a*k",
+      "bad": {
+        "a*k": [
+          "a_neg_mul",
+          "Besar hasilnya sudah sesuai. Ada berapa faktor negatif?"
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Bagi dengan penyebut",
+          "line": "#b*k#\\div#b#=#k#",
+          "skill": "a_divfact",
+          "why": "Faktor $#b#$ pada bilangan bulat bisa dibagi habis oleh penyebut.",
+          "ask": "Berapa nilai satu bagian dari $#b*k#$?",
+          "a": "k",
+          "l": "#b*k#\\div#b# ="
+        },
+        {
+          "do": "Kalikan dengan pembilang",
+          "line": "(-#a#)\\times#k#=-#a*k#",
+          "skill": "a_neg_mul",
+          "why": "Hanya satu faktor yang negatif, jadi hasilnya negatif.",
+          "ask": "Apa hasil kali satu bagian dengan pembilang bertanda negatif?",
+          "a": "-a*k",
+          "l": "(-#a#)\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "k": "2..4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "owner": "c_mult",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Di $x = #a#$, grafik $y = (x - #a#)^2(x + #b#)$",
+      "right": "menyinggung sumbu-$x$ lalu berbalik",
+      "wrongs": [
+        [
+          "memotong sumbu-$x$",
+          "",
+          "Apakah kuadrat berubah tanda saat melewati nol?"
+        ],
+        [
+          "tidak menyentuh sumbu-$x$",
+          "",
+          "Masukkan $x=#a#$. Berapa nilai fungsi?"
+        ],
+        [
+          "punya asimtot tegak",
+          "",
+          "Polinom ini terdefinisi di $x=#a#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa faktor",
+          "line": "(x-#a#)^2\\ge0,\\quad x+#b#>0\\ \\text{di dekat }#a#",
+          "skill": "b_sign",
+          "why": "Faktor kuadrat bernilai positif di kedua sisi akar.",
+          "ask": "Faktor mana yang nol di $#a#$?"
+        },
+        {
+          "do": "Baca perilaku",
+          "line": "+\\ \\longrightarrow\\ 0\\ \\longrightarrow\\ +",
+          "why": "Grafik mencapai nol lalu kembali ke sisi atas karena kedua faktor tetap positif di kiri dan kanan dekat akar.",
+          "ask": "Apakah grafik menyeberangi sumbu?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5"
+      }
+    }
+  ]
+}

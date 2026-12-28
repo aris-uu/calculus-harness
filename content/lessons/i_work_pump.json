@@ -1,0 +1,14 @@
+{
+  "skill": "i_work_pump",
+  "idea": "Bagi cairannya menjadi lapisan mendatar yang tipis. Lapisan di ketinggian $y$ beratnya $\\gamma A(y)\\,dy$, dengan $\\gamma$ berat per m³ dan $A(y)$ luas lapisannya. Lapisan itu diangkat sejauh $H-y$, dengan $H$ tinggi saluran keluarnya.",
+  "rule": "W=\\int_a^b \\gamma\\,A(y)\\,(H-y)\\,dy",
+  "fig": {
+    "$gen": "tank",
+    "args": {
+      "depth": "b",
+      "height": "H"
+    }
+  },
+  "trap": "Mengalikan dengan $g$ lagi. Kalau $\\gamma$ dalam $\\mathrm{N/m^3}$, $g$ sudah termasuk.",
+  "ex": 1
+}

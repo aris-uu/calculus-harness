@@ -1,0 +1,53 @@
+{
+  "owner": "c_circle_csq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jari-jari lingkaran $x^2 + y^2 - #2*a#x + #2*b#y + #a*a+b*b-r*r# = 0$?",
+      "ans": "r",
+      "bad": {
+        "r*r": [
+          "",
+          "Itu kuadrat jari-jari. Panjang berapa yang kuadratnya sebesar itu?"
+        ]
+      },
+      "where": "a*a+b*b-r*r>0",
+      "steps": [
+        {
+          "do": "Lengkapi kedua kuadrat",
+          "line": "(x-#a#)^2+(y+#b#)^2=#a#^2+#b#^2-#a*a+b*b-r*r#",
+          "skill": "b_q_csq",
+          "why": "Kuadrat dari setengah koefisien linear melengkapi masing-masing kuadrat.",
+          "ask": "Berapa yang perlu ditambahkan untuk tiap variabel?"
+        },
+        {
+          "do": "Hitung ruas kanan",
+          "skill": "c_circle",
+          "why": "Tambahan dari dua kuadrat dikurangi konstanta awal menghasilkan $r^2$.",
+          "ask": "Berapa kuadrat jarak ke pusat?",
+          "a": "r*r",
+          "l": "r^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "a_sqrt",
+          "why": "Jari-jari menyatakan jarak, jadi ambil akar positif.",
+          "ask": "Berapa panjang jari-jarinya?",
+          "a": "r",
+          "l": "r ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "r^2": "r*r",
+          "r": "r"
+        }
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5",
+        "r": "2..4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "c_intercept",
+  "idea": "Di sumbu mendatar, tinggi nol. Di sumbu tegak, posisi mendatar nol.",
+  "rule": "(x,0)\\ \\text{atau}\\ (0,y)",
+  "trap": "Koordinat yang dibuat nol adalah koordinat yang lain.",
+  "ex": 1
+}

@@ -1,0 +1,23 @@
+{
+  "owner": "m_alg23",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai $k$ agar $x^2 - #2*a#x + (k + #b#) = 0$ punya tepat satu akar real?",
+      "ans": "a*a-b",
+      "bad": {
+        "-a*a-b": "a_pow_neg",
+        "a*a+b": "b_eq1",
+        "4*a*a-b": "b_q_disc"
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "where": "a*a!=b",
+      "params": {
+        "a": "2..8",
+        "b": "1..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "owner": "b_exp_fr_eval",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#b**n#^{#m#/#n#}$",
+      "ans": "b**m",
+      "bad": {
+        "Rational(b**n*m,n)": [
+          "",
+          "Kamu mengalikan $#b**n#$ dengan $\\frac{#m#}{#n#}$. Penyebut $#n#$ pada pangkat berarti akar."
+        ],
+        "b**n*m": [
+          "",
+          "Coba akarnya dulu. Bilangan apa yang dipangkatkan $#n#$ menjadi $#b**n#$?"
+        ],
+        "b": [
+          "",
+          "Akarnya sudah benar. Pembilang pangkatnya, $#m#$, belum dipakai."
+        ]
+      },
+      "where": "gcd(m,n)==1 and b**m<=125 and b**n<=125",
+      "steps": [
+        {
+          "do": "Tarik akarnya",
+          "skill": "b_exp_fr",
+          "why": "Penyebut pangkat menentukan jenis akarnya.",
+          "ask": "Bilangan apa yang dipangkatkan $#n#$ menjadi $#b**n#$?",
+          "a": "b",
+          "l": "#b**n#^{1/#n#} ="
+        },
+        {
+          "do": "Pangkatkan",
+          "skill": "a_pow",
+          "why": "Urutan boleh dibalik, tetapi memangkatkan $#b**n#$ dulu memberi bilangan besar.",
+          "ask": "Berapa hasil tadi dipangkatkan $#m#$?",
+          "a": "b**m",
+          "l": "#b**n#^{#m#/#n#} ="
+        }
+      ],
+      "params": {
+        "b": "2..5",
+        "m": "2..5",
+        "n": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#b**k#^{-1/#k#}$",
+      "ans": "Rational(1,b)",
+      "bad": {
+        "-b": [
+          "b_exp_neg",
+          "Akarnya sudah benar. Tanda minus pada pangkat berarti kebalikan, bukan lawan."
+        ],
+        "-Rational(b**k,k)": [
+          "b_exp_fr",
+          "Kamu mengalikan dengan $-\\frac{1}{#k#}$. Pangkat $\\frac{1}{#k#}$ berarti akar, dan tanda minusnya berarti kebalikan."
+        ],
+        "b": [
+          "b_exp_neg",
+          "Akarnya sudah benar. Tanda minus pada pangkat belum dipakai."
+        ]
+      },
+      "where": "b**k<=144",
+      "steps": [
+        {
+          "do": "Tarik akarnya",
+          "skill": "b_exp_fr",
+          "why": "$#b#^{#k#}=#b**k#$.",
+          "ask": "Berapa nilainya kalau tanda minusnya diabaikan dulu?",
+          "a": "b",
+          "l": "#b**k#^{1/#k#} ="
+        },
+        {
+          "do": "Ambil kebalikannya",
+          "skill": "b_exp_neg",
+          "why": "Pangkat negatif berarti $1$ dibagi pangkat positifnya.",
+          "ask": "Apa pengaruh tanda minus pada pangkat?",
+          "a": "Rational(1,b)",
+          "l": "#b**k#^{-1/#k#} ="
+        }
+      ],
+      "params": {
+        "b": "2..12",
+        "k": [
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

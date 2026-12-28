@@ -1,0 +1,182 @@
+{
+  "owner": "t_err",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sisi kubus diukur $#s#$ cm dengan galat paling besar $#d:Rational(e,100)#$ cm. Perkirakan galat paling besar volumenya (cm³) dengan diferensial.",
+      "ans": "Rational(3*s*s*e,100)",
+      "bad": {
+        "Rational(e**3,1000000)": [
+          "",
+          "Itu volume kubus kecil bersisi galatnya. Yang ditanya perubahan $V$: $dV = V'(s)\\,ds$."
+        ],
+        "3*s*s": [
+          "t_diff",
+          "Itu $\\dfrac{dV}{ds}$. Masih harus dikali $ds = #d:Rational(e,100)#$."
+        ],
+        "Rational(s*s*e,100)": [
+          "t_pow",
+          "Turunan $s^3$ adalah $3s^2$: pengali $3$-nya hilang."
+        ],
+        "Rational(s**3*e,100)": [
+          "t_diff",
+          "Yang mengalikan $ds$ adalah turunan volumenya, bukan volumenya sendiri."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis rumusnya",
+          "line": "V = s^3, \\quad ds = #d:Rational(e,100)#",
+          "skill": "d_vol",
+          "why": "Galat pengukuran berperan sebagai $ds$.",
+          "ask": "Apa rumus volume, dan bilangan mana yang menjadi $ds$?"
+        },
+        {
+          "do": "Diferensialnya",
+          "line": "dV = 3s^2\\,ds",
+          "skill": "t_diff",
+          "why": "$dV = V'(s)\\,ds$.",
+          "ask": "Berapa $dV$, dinyatakan dalam $s$ dan $ds$?"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "line": "dV = 3 \\cdot #s*s# \\cdot #d:Rational(e,100)# = #d:Rational(3*s*s*e,100)#",
+          "skill": "a_dec_mul",
+          "why": "Jadi volumenya $#s**3#$ cm³, meleset paling banyak sekitar $#d:Rational(3*s*s*e,100)#$ cm³.",
+          "ask": "Berapa $3 \\cdot #s#^2 \\cdot #d:Rational(e,100)#$?",
+          "a": "Rational(3*s*s*e,100)",
+          "l": "dV ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "ds": "e/100",
+          "dV/ds": "3*s**2",
+          "dV": "3*s**2*e/100"
+        }
+      },
+      "first": {
+        "s": 10,
+        "e": 5
+      },
+      "params": {
+        "s": [
+          2,
+          4,
+          5,
+          6,
+          10,
+          20
+        ],
+        "e": [
+          1,
+          2,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pengukuran #s:u[0]# meleset $#p#\\%$. Gunakan diferensial untuk memperkirakan persentase galat pada #s:u[1]#.",
+      "ans": "p*u[2]",
+      "bad": {
+        "p": [
+          "",
+          "$#s:u[3]#$ memuat ukuran itu dengan pangkat $#u[2]#$. Coba dengan ukuran $1$ menjadi $1{,}01$: berapa pangkat $#u[2]#$-nya?"
+        ],
+        "p**u[2]": [
+          "a_pct_of",
+          "Persennya tidak dipangkatkan. Dari $\\dfrac{dy}{y} = n\\dfrac{dx}{x}$, pangkatnya menjadi pengali."
+        ]
+      },
+      "where": "p!=u[2] or p>9",
+      "steps": [
+        {
+          "do": "Tulis rumusnya",
+          "line": "#s:u[3]#",
+          "skill": "d_circ",
+          "why": "Yang penting pangkat ukurannya, yaitu $#u[2]#$. Pengali seperti $\\pi$ akan habis.",
+          "ask": "Ukuran itu muncul dengan pangkat berapa?"
+        },
+        {
+          "do": "Bagi dy dengan y",
+          "line": "\\dfrac{dy}{y} = \\dfrac{k \\cdot #u[2]#x^{#u[2]-1#}\\,dx}{k\\,x^{#u[2]#}} = #u[2]# \\cdot \\dfrac{dx}{x}",
+          "skill": "t_diff",
+          "why": "Untuk $y = k\\,x^{#u[2]#}$. Hampir semua faktornya habis dicoret.",
+          "ask": "Apa yang tersisa dari $\\dfrac{dy}{y}$?"
+        },
+        {
+          "do": "Hitung persennya",
+          "line": "#u[2]# \\cdot #p#\\% = #p*u[2]#\\%",
+          "skill": "a_pct_of",
+          "why": "Untuk galat kecil, pangkat menjadi pengali galat relatif.",
+          "ask": "Berapa $#u[2]# \\cdot #p#$?",
+          "a": "p*u[2]",
+          "l": "\\dfrac{dy}{y} \\text{ (dalam \\%)} ="
+        }
+      ],
+      "first": {
+        "p": 2,
+        "u": [
+          "sisi kubus",
+          "volumenya",
+          {
+            "$expr": "3"
+          },
+          "V = s^3"
+        ]
+      },
+      "params": {
+        "p": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "u": [
+          [
+            "sisi persegi",
+            "luasnya",
+            {
+              "$expr": "2"
+            },
+            "A = s^2"
+          ],
+          [
+            "sisi kubus",
+            "volumenya",
+            {
+              "$expr": "3"
+            },
+            "V = s^3"
+          ],
+          [
+            "jari-jari lingkaran",
+            "luasnya",
+            {
+              "$expr": "2"
+            },
+            "A = \\pi r^2"
+          ],
+          [
+            "jari-jari bola",
+            "volumenya",
+            {
+              "$expr": "3"
+            },
+            "V = \\frac{4}{3}\\pi r^3"
+          ],
+          [
+            "jari-jari bola",
+            "luas permukaannya",
+            {
+              "$expr": "2"
+            },
+            "A = 4\\pi r^2"
+          ]
+        ]
+      }
+    }
+  ]
+}

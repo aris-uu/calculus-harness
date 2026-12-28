@@ -1,0 +1,42 @@
+{
+  "skill": "b_foil",
+  "idea": "Setiap suku di kurung pertama dikali setiap suku di kurung kedua, jadi ada empat hasil kali. Pada gambar, keempatnya adalah potongan dari satu persegi panjang.",
+  "rule": "(x+a)(x+b)=x^2+(a+b)x+ab",
+  "fig": {
+    "$gen": "area",
+    "args": {
+      "cols": [
+        [
+          "x",
+          3
+        ],
+        [
+          "3",
+          2
+        ]
+      ],
+      "rows": [
+        [
+          "x",
+          3
+        ],
+        [
+          "2",
+          1.4
+        ]
+      ],
+      "cells": [
+        [
+          "x²",
+          "3x"
+        ],
+        [
+          "2x",
+          "6"
+        ]
+      ]
+    }
+  },
+  "trap": "Dua hasil kali silang menjadi suku $x$. Kalau suku itu tidak ada di jawabanmu, periksa lagi.",
+  "ex": 1
+}

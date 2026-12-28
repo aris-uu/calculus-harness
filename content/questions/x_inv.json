@@ -1,0 +1,200 @@
+{
+  "owner": "x_inv",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Fungsi mana yang punya invers pada seluruh $\\mathbb{R}$?",
+      "right": "$f(x) = x^3 + #a#x$",
+      "wrongs": [
+        [
+          "$f(x) = x^3 - #a#x$",
+          "p_mono",
+          "$f'(x) = 3x^2 - #a#$ negatif di dekat $0$ dan positif jauh dari $0$. Berapa kali $f$ bernilai $0$?"
+        ],
+        [
+          "$f(x) = x^2 + #a#x$",
+          "c_one",
+          "Hitung $f(0)$ dan $f(-#a#)$. Apa yang terjadi kalau dibalik?"
+        ],
+        [
+          "$f(x) = x + #a#\\sin x$",
+          "p_mono",
+          "$f'(x) = 1 + #a#\\cos x$ berganti tanda, jadi $f$ naik dan turun bergantian."
+        ]
+      ],
+      "msg": "$f'(x) = 3x^2 + #a# > 0$ untuk semua $x$, jadi $f$ selalu naik.",
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f(x) = x^3 + #a#x + #b#$ selalu naik. Berapa $f^{-1}(#p**3+a*p+b#)$?",
+      "ans": "p",
+      "bad": {
+        "(p**3+a*p+b)**3+a*(p**3+a*p+b)+b": [
+          "c_inv",
+          "Itu $f(#p**3+a*p+b#)$. Yang ditanya: $x$ berapa yang memberi $f(x) = #p**3+a*p+b#$?"
+        ],
+        "1/((p**3+a*p+b)**3+a*(p**3+a*p+b)+b)": [
+          "c_inv",
+          "$f^{-1}$ adalah fungsi yang membalik $f$, bukan $\\frac{1}{f}$."
+        ],
+        "Rational(1,p**3+a*p+b)": [
+          "c_inv",
+          "$f^{-1}$ adalah fungsi yang membalik $f$, bukan seper sesuatu."
+        ]
+      },
+      "labels": [
+        "$f^{-1}(#p**3+a*p+b#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis artinya",
+          "line": "x^3 + #a#x + #b# = #p**3+a*p+b#",
+          "skill": "c_inv",
+          "why": "Keluaran $f$ menjadi masukan inversnya.",
+          "ask": "$f^{-1}(#p**3+a*p+b#)$ adalah $x$ yang memenuhi persamaan apa?"
+        },
+        {
+          "do": "Coba bilangan kecil",
+          "skill": "b_eq_sol",
+          "why": "$#p**3# + #a*p# + #b# = #p**3+a*p+b#$. Karena $f$ selalu naik, tidak ada $x$ lain.",
+          "ask": "Bilangan bulat kecil mana yang memenuhi?",
+          "a": "p",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "p"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..5",
+        "p": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan rumus invers dari $f(x) = e^{#a#x} + #b#$ untuk masukan invers $x>#b#$.",
+      "ans": "log(x-b)/a",
+      "bad": {
+        "(log(x)-b)/a": [
+          "b_formula",
+          "Yang terakhir dilakukan $f$ adalah menambah $#b#$. Batalkan itu dulu, sebelum memakai $\\ln$."
+        ],
+        "log(x)/a-b": [
+          "b_formula",
+          "Yang terakhir dilakukan $f$ adalah menambah $#b#$. Batalkan itu dulu, sebelum memakai $\\ln$."
+        ],
+        "log(x-b)-log(a)": [
+          "e_inv",
+          "Setelah $\\ln$ diambil, $#a#x$ tinggal dibagi $#a#$. Tidak ada $\\ln #a#$ di sana."
+        ],
+        "1/(exp(a*x)+b)": [
+          "c_inv",
+          "Itu $\\frac{1}{f(x)}$. Inversnya harus mengembalikan $f(x)$ menjadi $x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$f^{-1}(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis $y = f(x)$",
+          "line": "y = e^{#a#x} + #b#",
+          "skill": "c_inv_f",
+          "why": "Invers menjawab: diketahui $y$, berapa $x$-nya?",
+          "ask": "Persamaan apa yang harus diselesaikan untuk $x$?"
+        },
+        {
+          "do": "Pindahkan $#b#$",
+          "line": "e^{#a#x} = y - #b#",
+          "skill": "b_formula",
+          "why": "Yang terakhir dikerjakan dibatalkan lebih dulu.",
+          "ask": "Operasi mana yang dibatalkan pertama?"
+        },
+        {
+          "do": "Ambil ln",
+          "line": "#a#x = \\ln(y - #b#)",
+          "skill": "e_inv",
+          "why": "$\\ln e^{#a#x} = #a#x$.",
+          "ask": "Apa yang membatalkan $e$?"
+        },
+        {
+          "do": "Bagi, lalu ganti nama",
+          "skill": "c_inv_f",
+          "why": "Huruf masukannya bebas. Daerah asalnya $x > #b#$.",
+          "ask": "Bagaimana menuliskannya sebagai fungsi dari $x$?",
+          "a": "log(x-b)/a",
+          "l": "f^{-1}(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f^{-1}(x)": "log(x-b)/a"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f(x) = x^2 - #2*a#x + #b#$ punya invers kalau daerah asalnya dibatasi menjadi $x \\geq k$. Berapa $k$ terkecil?",
+      "ans": "a",
+      "bad": {
+        "0": [
+          "p_mono",
+          "Bandingkan $f(0)$ dan $f(#2*a#)$. Keduanya masih termasuk $x \\geq 0$."
+        ],
+        "2*a": [
+          "p_mono",
+          "$x \\geq #2*a#$ memang cukup, tetapi $k$ masih bisa lebih kecil. Di mana grafiknya berbalik?"
+        ],
+        "-a": [
+          "b_eq2",
+          "$f'(x) = 2x - #2*a#$. Periksa tanda saat menyelesaikan $f'(x) = 0$."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Fungsi yang hanya naik pasti punya invers.",
+          "ask": "Bagaimana mengetahui di mana $f$ naik?",
+          "a": "2*x-2*a",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Cari titik baliknya",
+          "skill": "p_mono",
+          "why": "Untuk $x > #a#$, $f' > 0$. Kalau $k$ lebih kecil, sebagian grafik turun ikut masuk dan ada nilai yang dicapai dua kali.",
+          "ask": "Di mana tanda $f'$ berganti?",
+          "a": "a",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "2*x-2*a",
+          "k": "a"
+        }
+      },
+      "params": {
+        "a": "1..7",
+        "b": "1..9"
+      }
+    }
+  ]
+}

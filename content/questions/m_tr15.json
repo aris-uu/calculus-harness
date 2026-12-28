@@ -1,0 +1,31 @@
+{
+  "owner": "m_tr15",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#2*p#\\sin x #+q# = #p+q#$ untuk $\\dfrac{\\pi}{2} < x < \\pi$.",
+      "ans": "5*pi/6",
+      "bad": {
+        "pi/6": "d_quad",
+        "2*pi/3": "d_special_r"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "p+q!=0",
+      "params": {
+        "p": "1..6",
+        "q": [
+          -7,
+          -5,
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

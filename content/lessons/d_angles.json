@@ -1,0 +1,7 @@
+{
+  "skill": "d_angles",
+  "idea": "Kalau ketiga sudut segitiga dipotong dan dijejerkan, hasilnya membentuk garis lurus. Jadi jumlahnya setengah putaran.",
+  "rule": "\\alpha+\\beta+\\gamma=180^\\circ",
+  "trap": "$360^\\circ$ adalah satu putaran penuh. Itu jumlah sudut segi empat.",
+  "ex": 1
+}

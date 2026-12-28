@@ -1,0 +1,14 @@
+{
+  "skill": "i_slice",
+  "idea": "Bayangkan benda diiris tipis-tipis seperti roti tawar. Volume satu irisan adalah luas permukaannya, $A(x)$, dikali tebalnya, $dx$. Integral menjumlahkan semua irisan.",
+  "rule": "V=\\int_a^b A(x)\\,dx",
+  "fig": {
+    "$gen": "slices",
+    "args": {
+      "line": "y = 2x",
+      "end": "3"
+    }
+  },
+  "trap": "Mengintegralkan panjang sisinya. Kalau irisannya persegi bersisi $2x$, yang diintegralkan adalah luasnya, $4x^2$.",
+  "ex": 1
+}

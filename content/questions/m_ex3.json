@@ -1,0 +1,30 @@
+{
+  "owner": "m_ex3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#e^{#k#x} - #b# = #a*c-b#$",
+      "ans": "log(c)/k",
+      "bad": {
+        "Rational(c,k)": "e_inv",
+        "log(a*c)/k": "b_eq2",
+        "log(c)-k": "b_eq2"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a*c!=b",
+      "params": {
+        "a": "2..6",
+        "k": "2..5",
+        "b": "1..9",
+        "c": [
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    }
+  ]
+}

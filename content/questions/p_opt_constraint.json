@@ -1,0 +1,91 @@
+{
+  "owner": "p_opt_constraint",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Bak beralas persegi dengan sisi $x$ dm harus berkapasitas tepat $#v#$ liter. Nyatakan tinggi $h$ dalam dm sebagai fungsi $x$.",
+      "ans": "v/x**2",
+      "bad": {
+        "v/x": [
+          "d_vol",
+          "Kamu baru membagi dengan satu panjang. Berapa luas alasnya?"
+        ],
+        "v/(4*x)": [
+          "d_vol",
+          "$4x$ adalah keliling alas. Untuk volume, tinggi dikalikan dengan apa?"
+        ]
+      },
+      "labels": [
+        "$h=$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis volume",
+          "line": "x^2h=#v#",
+          "skill": "d_vol",
+          "why": "Alasnya persegi dan $#v#$ liter sama dengan $#v#$ dm$^3$.",
+          "ask": "Apa hasil kali luas alas dengan tinggi?"
+        },
+        {
+          "do": "Pisahkan tinggi",
+          "skill": "b_formula",
+          "why": "Bagi kedua ruas dengan luas alas $x^2$.",
+          "ask": "Bagaimana menyisakan $h$ di kiri?",
+          "a": "v/x**2",
+          "l": "h="
+        }
+      ],
+      "work": {
+        "vals": {
+          "V": "x**2*h",
+          "h": "v/x**2"
+        }
+      },
+      "params": {
+        "v": "4..24"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pagar sepanjang $#n#$ m dipakai seluruhnya untuk tiga sisi kebun persegi panjang di tepi tembok. Lebar tegak lurus tembok $x$ m dan panjang sejajar tembok $y$ m. Apa kendalanya?",
+      "right": "$2x+y=#n#$",
+      "wrongs": [
+        [
+          "$2x+2y=#n#$",
+          "d_perim",
+          "Sisi yang menempel pada tembok tidak perlu pagar."
+        ],
+        [
+          "$xy=#n#$",
+          "d_area",
+          "$xy$ bersatuan m$^2$. Berapa satuan panjang pagar?"
+        ],
+        [
+          "$x+2y=#n#$",
+          "",
+          "Coba telusuri pagar dari tembok sampai kembali ke tembok. Sisi mana yang dilalui dua kali?"
+        ]
+      ],
+      "msg": "Pagar terdiri dari dua sisi tegak lurus tembok dan satu sisi sejajar tembok.",
+      "params": {
+        "n": "12..32"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Bak beralas persegi harus menampung tepat $#2*v#$ dm$^3$. Temukan baris pertama yang melanggar syarat.",
+      "lines": [
+        "V=x^2h=#2*v#",
+        "A=x^2+4xh\\quad\\text{(tanpa tutup)}",
+        "V=#v#\\quad\\text{agar bahan lebih hemat}",
+        "h=\\frac{#v#}{x^2}"
+      ],
+      "wrong": 2,
+      "fix": "V=#2*v#\\Rightarrow h=\\frac{#2*v#}{x^2}",
+      "msg": "Yang boleh diubah adalah ukuran alas dan tinggi. Kapasitasnya tetap $#2*v#$ dm$^3$.",
+      "params": {
+        "v": "3..10"
+      }
+    }
+  ]
+}

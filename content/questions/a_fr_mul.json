@@ -1,0 +1,95 @@
+{
+  "owner": "a_fr_mul",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#b#} \\times \\dfrac{#c#}{#d#}$",
+      "ans": "Rational(a*c,b*d)",
+      "bad": {
+        "Rational(a*d,b*c)": [
+          "a_fr_div",
+          "Kamu memakai kebalikan pecahan kedua. Periksa apakah soal meminta kali atau bagi."
+        ]
+      },
+      "where": "a!=b and c!=d and gcd(a,b)==1 and gcd(c,d)==1",
+      "steps": [
+        {
+          "do": "Kalikan penyebut",
+          "line": "#b#\\times#d#=#b*d#",
+          "skill": "a_mulfact",
+          "why": "Setiap bagian baru bernilai $1/(#b#\\times#d#)$ dari satu utuh.",
+          "ask": "Berapa bagian per satuan jika tiap bagian berukuran $1/#d#$ dibagi $#b#$ lagi?",
+          "a": "b*d",
+          "l": "#b#\\times#d# ="
+        },
+        {
+          "do": "Kalikan pembilang",
+          "line": "#a#\\times#c#=#a*c#",
+          "skill": "a_mulfact",
+          "why": "Setiap kelompok menyumbang $#a#$ bagian baru.",
+          "ask": "Berapa bagian kecil jika diambil $#a#$ untuk tiap bagian dari $#c#$ bagian tadi?",
+          "a": "a*c",
+          "l": "#a#\\times#c# ="
+        },
+        {
+          "do": "Susun hasil",
+          "line": "\\frac{#a#\\times#c#}{#b#\\times#d#}=#a*c/(b*d)#",
+          "skill": "a_fr_simp",
+          "why": "Banyaknya bagian menjadi pembilang. Jika ada faktor bersama, bagi pembilang dan penyebut dengannya.",
+          "ask": "Berapa nilai semua bagian baru itu?",
+          "a": "Rational(a*c,b*d)",
+          "l": "\\frac{#a#\\times#c#}{#b#\\times#d#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#\\times#d#": "b*d",
+          "#a#\\times#c#": "a*c",
+          "\\frac{#a#\\times#c#}{#b#\\times#d#}": "Rational(a*c,b*d)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "c": "2..5",
+        "d": "3..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\times \\dfrac{#a#}{#b#}$",
+      "ans": "n*Rational(a,b)",
+      "bad": {
+        "Rational(n*a,n*b)": [
+          "a_fr_int",
+          "Mengalikan atas dan bawah dengan $#n#$ mempertahankan nilai semula. Bagaimana menulis $#n#$ sebagai pecahan berpenyebut satu?"
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Tulis faktor bulat",
+          "line": "#n#=\\frac{#n#}{1}",
+          "skill": "a_fr_int",
+          "why": "Pembagian dengan satu mempertahankan nilai bilangan.",
+          "ask": "Apa penyebutnya jika pembilangnya tetap $#n#$?",
+          "a": "1",
+          "l": "\\text{Penyebut} ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "\\frac{#n#\\times#a#}{1\\times#b#}=#n*a/b#",
+          "why": "Ada $#n#$ kali lebih banyak potongan, masing-masing tetap berukuran $1/#b#$.",
+          "ask": "Berapa hasil perkalian kedua pecahan?",
+          "a": "n*Rational(a,b)",
+          "l": "\\frac{#n#\\times#a#}{1\\times#b#} ="
+        }
+      ],
+      "params": {
+        "n": "3..6",
+        "a": "2..4",
+        "b": "5..9"
+      }
+    }
+  ]
+}

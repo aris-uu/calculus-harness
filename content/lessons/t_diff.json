@@ -1,0 +1,45 @@
+{
+  "skill": "t_diff",
+  "idea": "$\\Delta y$ adalah perubahan sebenarnya pada kurva. $dy$ adalah perubahan pada garis singgung, dengan $dx = \\Delta x$. Kalau $dx$ kecil, $dy \\approx \\Delta y$, dan $dy$ jauh lebih mudah dihitung.",
+  "rule": "dy = f'(x)\\,dx \\qquad \\Delta y = f(x + \\Delta x) - f(x)",
+  "viz": {
+    "x": [
+      -1,
+      4
+    ],
+    "y": [
+      -1,
+      9
+    ],
+    "fns": [
+      "x**2/2"
+    ],
+    "sliders": [
+      [
+        "h",
+        0,
+        2,
+        ".1",
+        1.5
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "1"
+    },
+    "pts": [
+      [
+        "1+h",
+        "(1+h)**2/2",
+        "kurva"
+      ],
+      [
+        "1+h",
+        "1/2+h",
+        "garis"
+      ]
+    ]
+  },
+  "trap": "Menulis $dy = f'(x)$ saja. $dy$ selalu memuat faktor $dx$.",
+  "ex": 1
+}

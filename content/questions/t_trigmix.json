@@ -1,0 +1,266 @@
+{
+  "owner": "t_trigmix",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = x^{#n#}#s:g[0]#$.",
+      "ans": "n*x**(n-1)*g[1]+x**n*g[2]",
+      "bad": {
+        "n*x**(n-1)*g[2]": [
+          "t_prod",
+          "Kedua faktor diturunkan sekaligus. Uji cara itu pada $x \\cdot x$: apakah hasilnya $2x$?"
+        ],
+        "n*x**(n-1)*g[1]-x**n*g[2]": [
+          "t_sincos",
+          "Kedua bagiannya sudah ada. Periksa tanda turunan $#s:g[0]#$."
+        ],
+        "n*x**(n-1)*g[1]": [
+          "t_prod",
+          "Bagian pertama benar. Sekarang giliran $#s:g[0]#$ yang diturunkan, sementara $x^{#n#}$ dibiarkan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan faktor pertama",
+          "skill": "t_pow",
+          "why": "$f = x^{#n#}$.",
+          "ask": "Berapa turunan $x^{#n#}$?",
+          "a": "n*x**(n-1)",
+          "l": "f' ="
+        },
+        {
+          "do": "Turunkan faktor kedua",
+          "skill": "t_sincos",
+          "why": "$g = #s:g[0]#$.",
+          "ask": "Berapa turunan $#s:g[0]#$?",
+          "a": "g[2]",
+          "l": "g' ="
+        },
+        {
+          "do": "Susun f′g + fg′",
+          "skill": "t_prod",
+          "why": "Setiap bagian punya satu faktor yang diturunkan dan satu yang dibiarkan.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "n*x**(n-1)*g[1]+x**n*g[2]",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x**n*g[1]",
+          "y'": "n*x**(n-1)*g[1]+x**n*g[2]"
+        }
+      },
+      "first": {
+        "n": 2,
+        "g": [
+          "\\sin x",
+          {
+            "$expr": "sin(x)"
+          },
+          {
+            "$expr": "cos(x)"
+          }
+        ]
+      },
+      "params": {
+        "n": "2..8",
+        "g": [
+          [
+            "\\sin x",
+            {
+              "$expr": "sin(x)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\cos x",
+            {
+              "$expr": "cos(x)"
+            },
+            {
+              "$expr": "-sin(x)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{#s:g[0]#}{x^{#n#}}$, lalu sederhanakan.",
+      "ans": "(x*g[2]-n*g[1])/x**(n+1)",
+      "bad": {
+        "g[2]/(n*x**(n-1))": [
+          "t_quot",
+          "Itu $\\dfrac{f'}{g'}$. Uji cara itu pada $\\dfrac{x^3}{x}$: apakah hasilnya $2x$?"
+        ],
+        "(n*g[1]-x*g[2])/x**(n+1)": [
+          "t_quot",
+          "Urutannya terbalik: turunan pembilang disebut lebih dulu."
+        ],
+        "(x*g[2]+n*g[1])/x**(n+1)": [
+          "t_quot",
+          "Pada hasil bagi, kedua bagian di pembilang dikurangkan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan atas dan bawah",
+          "line": "f' = #g[2]#, \\quad g' = #n*x**(n-1)#",
+          "skill": "t_sincos",
+          "why": "$f = #s:g[0]#$ dan $g = x^{#n#}$.",
+          "ask": "Berapa turunan pembilang, dan berapa turunan penyebut?"
+        },
+        {
+          "do": "Masukkan ke aturan",
+          "line": "y' = \\dfrac{(#g[2]#) \\cdot x^{#n#} - #s:g[0]# \\cdot #n*x**(n-1)#}{x^{#2*n#}}",
+          "skill": "t_quot",
+          "why": "$(x^{#n#})^2 = x^{#2*n#}$.",
+          "ask": "Bagaimana $\\dfrac{f'g - fg'}{g^2}$ dengan fungsi-fungsi ini?",
+          "a": "(g[2]*x**n-g[1]*n*x**(n-1))/x**(2*n)",
+          "l": "y' ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "why": "Kedua suku pembilang punya faktor $x^{#n-1#}$, dan $x^{#2*n#} : x^{#n-1#} = x^{#n+1#}$.",
+          "ask": "Pangkat $x$ mana yang ada di kedua suku pembilang?",
+          "a": "(x*g[2]-n*g[1])/x**(n+1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "g[1]/x**n",
+          "y'": "(x*g[2]-n*g[1])/x**(n+1)"
+        }
+      },
+      "first": {
+        "n": 2,
+        "g": [
+          "\\sin x",
+          {
+            "$expr": "sin(x)"
+          },
+          {
+            "$expr": "cos(x)"
+          }
+        ]
+      },
+      "params": {
+        "n": "2..7",
+        "g": [
+          [
+            "\\sin x",
+            {
+              "$expr": "sin(x)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\cos x",
+            {
+              "$expr": "cos(x)"
+            },
+            {
+              "$expr": "-sin(x)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{#k#\\sin x}{1 + \\cos x}$ dan sederhanakan sampai $\\sin x$ tidak muncul lagi.",
+      "ans": "k/(1+cos(x))",
+      "bad": {
+        "-k*cot(x)": [
+          "t_quot",
+          "Itu $\\dfrac{f'}{g'}$. Pakai $\\dfrac{f'g - fg'}{g^2}$."
+        ],
+        "k*(cos(x)+cos(x)**2-sin(x)**2)/(1+cos(x))**2": [
+          "t_sincos",
+          "Turunan $1 + \\cos x$ adalah $-\\sin x$, jadi $-fg'$ menjadi positif."
+        ],
+        "k/(1+cos(x))**2": [
+          "b_rat_simp",
+          "Pembilangnya $#k#(\\cos x + 1)$, jadi satu faktor di penyebut bisa dicoret."
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Masukkan ke aturan",
+          "line": "y' = \\dfrac{#k#\\cos x\\,(1 + \\cos x) - #k#\\sin x \\cdot (-\\sin x)}{(1 + \\cos x)^2}",
+          "skill": "t_quot",
+          "why": "$f' = #k#\\cos x$ dan $g' = -\\sin x$.",
+          "ask": "Berapa $f'$ dan $g'$?"
+        },
+        {
+          "do": "Jabarkan pembilang",
+          "line": "y' = \\dfrac{#k#(\\cos x + \\cos^2 x + \\sin^2 x)}{(1 + \\cos x)^2}",
+          "skill": "a_neg_mul",
+          "why": "Minus kali minus menjadi plus.",
+          "ask": "Apa tanda $\\sin^2 x$ setelah kedua minus dikalikan?"
+        },
+        {
+          "do": "Pakai identitas",
+          "line": "y' = \\dfrac{#k#(\\cos x + 1)}{(1 + \\cos x)^2}",
+          "skill": "d_pyid",
+          "why": "$\\cos^2 x + \\sin^2 x = 1$.",
+          "ask": "Berapa $\\cos^2 x + \\sin^2 x$?"
+        },
+        {
+          "do": "Coret faktor",
+          "skill": "b_rat_simp",
+          "why": "$1 + \\cos x$ adalah faktor di pembilang dan penyebut.",
+          "ask": "Faktor apa yang ada di pembilang dan penyebut?",
+          "a": "k/(1+cos(x))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "k*sin(x)/(1+cos(x))",
+          "y'": "k/(1+cos(x))"
+        }
+      },
+      "first": {
+        "k": 3
+      },
+      "params": {
+        "k": "2..15"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Ketuk baris pertama yang salah dalam menurunkan $y = #a#x\\cos x$.",
+      "lines": [
+        "f = #a#x, \\quad g = \\cos x",
+        "f' = #a#, \\quad g' = -\\sin x",
+        "y' = f' \\cdot g' = -#a#\\sin x"
+      ],
+      "wrong": 2,
+      "fix": "y' = f'g + fg' = #a#\\cos x - #a#x\\sin x",
+      "tag": "t_prod",
+      "msg": "Kedua faktor dan turunannya sudah benar. Yang salah cara menggabungkannya: $(fg)' = f'g + fg'$.",
+      "params": {
+        "a": "2..13"
+      }
+    }
+  ]
+}

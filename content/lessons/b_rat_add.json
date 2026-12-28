@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_add",
+  "idea": "Kalikan atas dan bawah setiap pecahan dengan faktor penyebut yang belum dimilikinya. Setelah penyebutnya sama, gabungkan pembilangnya.",
+  "rule": "\\frac1x+\\frac{2}{x+3}=\\frac{x+3}{x(x+3)}+\\frac{2x}{x(x+3)}=\\frac{3x+3}{x(x+3)}",
+  "ex": 2,
+  "trap": "Penyebut tidak dijumlahkan. $\\frac12+\\frac12=1$, bukan $\\frac24$."
+}

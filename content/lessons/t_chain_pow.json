@@ -1,0 +1,7 @@
+{
+  "skill": "t_chain_pow",
+  "idea": "$\\sin^3 x$ adalah $(\\sin x)^3$: luarnya pangkat tiga, dalamnya $\\sin x$. Turunkan pangkatnya dulu, biarkan $\\sin x$ di dalam, lalu kalikan dengan turunan $\\sin x$.",
+  "rule": "\\frac{d}{dx}\\sin^n x = n\\sin^{n-1}x \\cdot \\cos x",
+  "trap": "Menurunkan pangkat dan $\\sin$ sekaligus: $\\sin^3 x$ tidak menjadi $3\\cos^2 x$.",
+  "ex": 1
+}

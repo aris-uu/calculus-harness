@@ -1,0 +1,72 @@
+{
+  "owner": "a_abs",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $|#a# - #b#|$",
+      "ans": "b-a",
+      "bad": {
+        "a-b": [
+          "",
+          "Selisih di dalam tanda mutlak sudah sesuai. Apakah jarak bisa bernilai negatif?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung selisih",
+          "line": "#a#-#b#=#a-b#",
+          "skill": "a_neg_sub",
+          "why": "Mengurangi bilangan yang lebih besar membawa titik ke kiri nol.",
+          "ask": "Berapa nilai di dalam tanda mutlak?",
+          "a": "a-b",
+          "l": "#a#-#b# ="
+        },
+        {
+          "do": "Ambil jarak",
+          "line": "\\lvert#a-b#\\rvert=#b-a#",
+          "why": "Jarak menghitung banyaknya satuan tanpa memperhatikan arah.",
+          "ask": "Berapa jarak titik itu dari nol?",
+          "a": "b-a",
+          "l": "\\lvert#a-b#\\rvert ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "8..14"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-|-#a#|$",
+      "ans": "-a",
+      "bad": {
+        "a": [
+          "",
+          "Itu nilai bagian di dalam tanda mutlak. Masih ada operasi apa di luarnya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil jarak",
+          "line": "\\lvert-#a#\\rvert=#a#",
+          "why": "Titik di kiri dan kanan nol yang sama jauhnya punya nilai mutlak sama.",
+          "ask": "Berapa jarak $-#a#$ dari nol?",
+          "a": "a",
+          "l": "\\lvert-#a#\\rvert ="
+        },
+        {
+          "do": "Terapkan tanda luar",
+          "line": "-\\lvert-#a#\\rvert=-#a#",
+          "skill": "a_neg_order",
+          "why": "Tanda luar mengambil lawan dari jarak yang sudah dihitung.",
+          "ask": "Apa yang dilakukan tanda di depan nilai mutlak?",
+          "a": "-a",
+          "l": "-\\lvert-#a#\\rvert ="
+        }
+      ],
+      "params": {
+        "a": "2..40"
+      }
+    }
+  ]
+}

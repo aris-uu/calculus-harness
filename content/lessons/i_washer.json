@@ -1,0 +1,49 @@
+{
+  "skill": "i_washer",
+  "idea": "Kalau ada celah antara daerah dan sumbu putar, benda putarnya berlubang. Setiap irisannya berbentuk cincin: lingkaran berjari-jari $R$ dikurangi lubang berjari-jari $r$. Geser $t$ untuk melihat $R$ berubah sementara $r$ tetap.",
+  "rule": "V=\\pi\\int_a^b (R^2-r^2)\\,dx",
+  "viz": {
+    "x": [
+      -1.5,
+      4
+    ],
+    "y": [
+      -0.5,
+      5
+    ],
+    "fns": [
+      "x+1",
+      "1"
+    ],
+    "sliders": [
+      [
+        "t",
+        0,
+        3,
+        0.1,
+        1.5
+      ]
+    ],
+    "fill_": {
+      "fn": 0,
+      "g": 1,
+      "lo": 0,
+      "hi": 3
+    },
+    "vlines": [
+      "t"
+    ],
+    "pts": [
+      [
+        "t",
+        "t+1"
+      ],
+      [
+        "t",
+        1
+      ]
+    ]
+  },
+  "trap": "Menghitung $(R-r)^2$. Kuadratkan $R$ dan $r$ dulu, baru kurangkan. Untuk $R=3$ dan $r=1$, $R^2-r^2=8$, sedangkan $(R-r)^2=4$.",
+  "ex": 1
+}

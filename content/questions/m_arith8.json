@@ -1,0 +1,39 @@
+{
+  "owner": "m_arith8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{\\sqrt{#a**2# + #b**2#}}{\\sqrt[3]{-#c**3#}}$",
+      "ans": "-Rational(h,c)",
+      "bad": {
+        "-Rational(a+b,c)": "b_rad_sum",
+        "Rational(h,c)": "a_cbrt"
+      },
+      "let": {
+        "h": "sqrt(a*a+b*b)"
+      },
+      "where": "(a*a+b*b)**0.5%1==0",
+      "params": {
+        "a": [
+          3,
+          4,
+          6,
+          8,
+          5,
+          12,
+          9
+        ],
+        "b": [
+          3,
+          4,
+          6,
+          8,
+          5,
+          12,
+          9
+        ],
+        "c": "2..5"
+      }
+    }
+  ]
+}

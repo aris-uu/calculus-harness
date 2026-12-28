@@ -1,0 +1,32 @@
+{
+  "owner": "e_exp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #a# \\cdot #b#^x$, berapa $f(#n#)$?",
+      "ans": "a*b**n",
+      "bad": {
+        "(a*b)**n": "b_coef_pow",
+        "a*b*n": "a_pow"
+      },
+      "where": "a!=b",
+      "params": {
+        "a": "2..5",
+        "b": "2..3",
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #b#^x$, berapa $f(-2)$?",
+      "ans": "Rational(1,b*b)",
+      "bad": {
+        "-b*b": "b_exp_neg",
+        "-2*b": ""
+      },
+      "params": {
+        "b": "2..12"
+      }
+    }
+  ]
+}

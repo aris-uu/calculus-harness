@@ -1,0 +1,186 @@
+{
+  "owner": "l_ivt",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Pada selang mana persamaan $x^3 + #p*x# = #r#$ pasti punya penyelesaian, menurut teorema nilai antara?",
+      "right": "$[#n#, #n+1#]$",
+      "wrongs": [
+        [
+          "$[#n-1#, #n#]$",
+          "l_ivt",
+          "Hitung $f(x) = x^3 + #p*x# - #r#$ di kedua ujungnya. Apakah tandanya berbeda?"
+        ],
+        [
+          "$[#n+1#, #n+2#]$",
+          "l_ivt",
+          "Di $x = #n+1#$, $x^3 + #p*x#$ sudah lebih besar dari $#r#$. Apakah di ujung lainnya menjadi lebih kecil?"
+        ],
+        [
+          "$[#n+2#, #n+3#]$",
+          "l_ivt",
+          "Di kedua ujungnya $x^3 + #p*x#$ jauh di atas $#r#$. Cari selang yang nilainya melewati $#r#$."
+        ]
+      ],
+      "let": {
+        "r": "n**3+p*n+u"
+      },
+      "where": "u<3*n*n+3*n+1+p",
+      "steps": [
+        {
+          "do": "Jadikan nol",
+          "line": "f(x) = x^3 + #p*x# - #r#",
+          "skill": "b_eq1",
+          "why": "Penyelesaian persamaan itu adalah $x$ dengan $f(x) = 0$. $f$ polinom, jadi kontinu.",
+          "ask": "Fungsi mana yang nolnya kita cari?"
+        },
+        {
+          "do": "Hitung ujung kiri",
+          "skill": "c_fn_eval",
+          "why": "Negatif.",
+          "ask": "Berapa $f(#n#)$? Tandanya apa?",
+          "a": "n**3+p*n-r",
+          "l": "f(#n#) ="
+        },
+        {
+          "do": "Hitung ujung kanan",
+          "skill": "c_fn_eval",
+          "why": "Positif.",
+          "ask": "Berapa $f(#n+1#)$? Tandanya apa?",
+          "a": "(n+1)**3+p*(n+1)-r",
+          "l": "f(#n+1#) ="
+        },
+        {
+          "do": "Simpulkan",
+          "line": "f(#n#) < 0 < f(#n+1#)",
+          "why": "$0$ berada di antara kedua nilai itu, jadi ada $c$ di antara $#n#$ dan $#n+1#$ dengan $f(c) = 0$.",
+          "ask": "Apa yang dijamin teorema nilai antara?"
+        }
+      ],
+      "params": {
+        "n": [
+          0,
+          1,
+          2
+        ],
+        "p": "1..5",
+        "u": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$f(x) = \\dfrac{1}{x - #c#}$ punya $f(#c-d#) = -#Rational(1,d)#$ dan $f(#c+e#) = #Rational(1,e)#$. Apakah teorema nilai antara menjamin ada $x$ di antara $#c-d#$ dan $#c+e#$ dengan $f(x) = 0$?",
+      "right": "Tidak, karena $f$ tidak kontinu di $x = #c#$",
+      "wrongs": [
+        [
+          "Ya, karena $0$ di antara $-#Rational(1,d)#$ dan $#Rational(1,e)#$",
+          "l_ivt",
+          "Syarat tentang nilainya terpenuhi. Syarat yang satu lagi, apakah $f$ kontinu pada seluruh selang?"
+        ],
+        [
+          "Ya, yaitu di $x = #c#$",
+          "b_rat_undef",
+          "Coba hitung $f(#c#)$. Penyebutnya berapa?"
+        ],
+        [
+          "Tidak, karena $0$ tidak di antara kedua nilai itu",
+          "a_neg_order",
+          "$-#Rational(1,d)#$ negatif dan $#Rational(1,e)#$ positif. Di mana letak $0$?"
+        ]
+      ],
+      "msg": "Di $x = #c#$ grafiknya melompat dari $-\\infty$ ke $\\infty$ tanpa melewati $0$. Memang $\\dfrac{1}{x - #c#}$ tidak pernah $0$.",
+      "params": {
+        "c": "1..5",
+        "d": [
+          2,
+          3,
+          4
+        ],
+        "e": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$f$ kontinu pada $[#a#, #b#]$, $f(#a#) = #u#$, dan $f(#b#) = #v#$. Mana yang pasti benar?",
+      "right": "Ada $c$ di antara $#a#$ dan $#b#$ dengan $f(c) = #w#$",
+      "wrongs": [
+        [
+          "Tepat satu $c$ di antara $#a#$ dan $#b#$ dengan $f(c) = #w#$",
+          "l_ivt",
+          "Teoremanya menjamin paling sedikit satu. Grafiknya boleh naik turun dan melewati $#w#$ beberapa kali."
+        ],
+        [
+          "$f$ naik pada $[#a#, #b#]$",
+          "l_ivt",
+          "Kita hanya tahu nilai di kedua ujungnya. Di tengah, $f$ boleh turun dulu."
+        ],
+        [
+          "$f(x) \\leq #v#$ untuk semua $x$ di $[#a#, #b#]$",
+          "l_ivt",
+          "Di tengah selang, $f$ boleh melewati $#v#$ lalu kembali."
+        ]
+      ],
+      "msg": "$#w#$ berada di antara $#u#$ dan $#v#$, dan $f$ kontinu. Hanya keberadaannya yang dijamin.",
+      "params": {
+        "a": "0..3",
+        "b": "4..7",
+        "u": [
+          -3,
+          -1,
+          1,
+          2
+        ],
+        "v": [
+          6,
+          8,
+          9
+        ],
+        "w": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun bukti bahwa $x^3 + #p#x = #r#$ punya penyelesaian di antara $#n#$ dan $#n+1#$.",
+      "items": [
+        "Misalkan $f(x) = x^3 + #p#x - #r#$. Kita mencari $x$ dengan $f(x) = 0$.",
+        "Hitung $f(#n#) = #n**3+p*n-r#$ dan $f(#n+1#) = #(n+1)**3+p*(n+1)-r#$.",
+        "Jadi $0$ berada di antara $f(#n#)$ dan $f(#n+1#)$.",
+        "$f$ polinom, jadi kontinu pada $[#n#, #n+1#]$. Menurut teorema nilai antara, ada $c$ di antara $#n#$ dan $#n+1#$ dengan $f(c) = 0$.",
+        "$c$ itulah penyelesaian persamaannya."
+      ],
+      "extra": [
+        "Jadi $c$ tepat di tengah selang."
+      ],
+      "let": {
+        "r": "n**3+p*n+u"
+      },
+      "msg": "Hitung kedua ujungnya dulu, lalu pastikan $0$ di antaranya dan fungsinya kontinu. Teorema ini tidak memberi tahu letak $c$.",
+      "params": {
+        "n": [
+          1,
+          2
+        ],
+        "p": "2..5",
+        "u": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

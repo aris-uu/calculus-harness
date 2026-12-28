@@ -1,0 +1,267 @@
+{
+  "owner": "d_inv_r",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:r[0]#$ (dalam radian).",
+      "ans": "pi*r[1]",
+      "bad": {
+        "pi*r[2]": [
+          "",
+          "#s:r[4]#"
+        ],
+        "pi*r[3]": [
+          "d_quad",
+          "Itu jawaban untuk nilai positifnya. Di sudut itu, apakah hasilnya negatif?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Abaikan tandanya dulu",
+          "skill": "d_inv",
+          "why": "Ini menjadi sudut acuannya.",
+          "ask": "Berapa jawabannya kalau masukannya positif?",
+          "a": "pi*r[3]",
+          "l": "#s:r[5]# ="
+        },
+        {
+          "do": "Ingat selang hasilnya",
+          "line": "#s:r[0]#\\in#s:r[6]#",
+          "why": "Fungsi hanya boleh memberi satu keluaran, jadi selangnya ditetapkan.",
+          "ask": "Sudut mana saja yang boleh menjadi jawaban?"
+        },
+        {
+          "do": "Pilih sudutnya",
+          "skill": "d_ref",
+          "why": "#s:r[7]#",
+          "ask": "Di bagian mana selang itu nilainya negatif?",
+          "a": "pi*r[1]",
+          "l": "#s:r[0]# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#s:r[5]#": "pi*r[3]",
+          "#s:r[0]#": "pi*r[1]"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            "\\arccos\\left(-\\dfrac{1}{2}\\right)",
+            {
+              "$expr": "2/3"
+            },
+            {
+              "$expr": "-1/3"
+            },
+            {
+              "$expr": "1/3"
+            },
+            "$\\cos$ tidak berubah kalau sudutnya diberi tanda minus, jadi $\\cos$ dari sudut itu masih positif.",
+            "\\arccos\\frac12",
+            "\\left[0,\\pi\\right]",
+            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan."
+          ],
+          [
+            "\\arccos\\left(-\\dfrac{\\sqrt{2}}{2}\\right)",
+            {
+              "$expr": "3/4"
+            },
+            {
+              "$expr": "-1/4"
+            },
+            {
+              "$expr": "1/4"
+            },
+            "$\\cos$ tidak berubah kalau sudutnya diberi tanda minus, jadi $\\cos$ dari sudut itu masih positif.",
+            "\\arccos\\frac{\\sqrt2}2",
+            "\\left[0,\\pi\\right]",
+            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan."
+          ],
+          [
+            "\\arccos\\left(-\\dfrac{\\sqrt{3}}{2}\\right)",
+            {
+              "$expr": "5/6"
+            },
+            {
+              "$expr": "-1/6"
+            },
+            {
+              "$expr": "1/6"
+            },
+            "$\\cos$ tidak berubah kalau sudutnya diberi tanda minus, jadi $\\cos$ dari sudut itu masih positif.",
+            "\\arccos\\frac{\\sqrt3}2",
+            "\\left[0,\\pi\\right]",
+            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan."
+          ],
+          [
+            "\\arcsin\\left(-\\dfrac{1}{2}\\right)",
+            {
+              "$expr": "-1/6"
+            },
+            {
+              "$expr": "7/6"
+            },
+            {
+              "$expr": "1/6"
+            },
+            "$\\sin$ dari sudut itu memang cocok, tetapi hasil $\\arcsin$ harus di selang $\\left[-\\frac\\pi2,\\frac\\pi2\\right]$.",
+            "\\arcsin\\frac12",
+            "\\left[-\\frac\\pi2,\\frac\\pi2\\right]",
+            "$\\sin$ negatif di bawah sumbu-$x$, jadi sudutnya negatif."
+          ],
+          [
+            "\\arcsin\\left(-\\dfrac{\\sqrt{3}}{2}\\right)",
+            {
+              "$expr": "-1/3"
+            },
+            {
+              "$expr": "4/3"
+            },
+            {
+              "$expr": "1/3"
+            },
+            "$\\sin$ dari sudut itu memang cocok, tetapi hasil $\\arcsin$ harus di selang $\\left[-\\frac\\pi2,\\frac\\pi2\\right]$.",
+            "\\arcsin\\frac{\\sqrt3}2",
+            "\\left[-\\frac\\pi2,\\frac\\pi2\\right]",
+            "$\\sin$ negatif di bawah sumbu-$x$, jadi sudutnya negatif."
+          ],
+          [
+            "\\arctan(-1)",
+            {
+              "$expr": "-1/4"
+            },
+            {
+              "$expr": "3/4"
+            },
+            {
+              "$expr": "1/4"
+            },
+            "$\\tan$ dari sudut itu memang cocok, tetapi hasil $\\arctan$ harus di selang $\\left(-\\frac\\pi2,\\frac\\pi2\\right)$.",
+            "\\arctan1",
+            "\\left(-\\frac\\pi2,\\frac\\pi2\\right)",
+            "Di selang ini $\\tan$ negatif untuk sudut negatif."
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:r[0]#$ (dalam radian).",
+      "ans": "pi*r[1]",
+      "bad": {
+        "pi*r[2]": [
+          "",
+          "Keduanya hanya saling membatalkan di selang $#s:r[5]#$. Apakah $#pi*r[2]#$ ada di sana?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung bagian dalam",
+          "skill": "d_ref",
+          "why": "Hasil bagian dalam menjadi masukan fungsi invers.",
+          "ask": "Berapa nilai fungsi di dalam kurung?",
+          "a": "r[4]",
+          "l": "#s:r[3]# ="
+        },
+        {
+          "do": "Cari sudut di selangnya",
+          "skill": "d_inv",
+          "why": "$#pi*r[2]#$ di luar selang itu, jadi diganti sudut lain dengan nilai yang sama.",
+          "ask": "Sudut mana di $#s:r[5]#$ yang nilainya sama?",
+          "a": "pi*r[1]",
+          "l": "#s:r[0]# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\arcsin\\left(\\sin \\dfrac{5\\pi}{6}\\right)",
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "5/6"
+            },
+            "\\sin \\dfrac{5\\pi}{6}",
+            {
+              "$expr": "1/2"
+            },
+            "\\left[-\\frac\\pi2,\\frac\\pi2\\right]"
+          ],
+          [
+            "\\arcsin\\left(\\sin \\dfrac{2\\pi}{3}\\right)",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "2/3"
+            },
+            "\\sin \\dfrac{2\\pi}{3}",
+            {
+              "$expr": "sqrt(3)/2"
+            },
+            "\\left[-\\frac\\pi2,\\frac\\pi2\\right]"
+          ],
+          [
+            "\\arcsin\\left(\\sin \\dfrac{3\\pi}{4}\\right)",
+            {
+              "$expr": "1/4"
+            },
+            {
+              "$expr": "3/4"
+            },
+            "\\sin \\dfrac{3\\pi}{4}",
+            {
+              "$expr": "sqrt(2)/2"
+            },
+            "\\left[-\\frac\\pi2,\\frac\\pi2\\right]"
+          ],
+          [
+            "\\arccos\\left(\\cos \\dfrac{5\\pi}{3}\\right)",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "5/3"
+            },
+            "\\cos \\dfrac{5\\pi}{3}",
+            {
+              "$expr": "1/2"
+            },
+            "\\left[0,\\pi\\right]"
+          ],
+          [
+            "\\arccos\\left(\\cos \\dfrac{7\\pi}{4}\\right)",
+            {
+              "$expr": "1/4"
+            },
+            {
+              "$expr": "7/4"
+            },
+            "\\cos \\dfrac{7\\pi}{4}",
+            {
+              "$expr": "sqrt(2)/2"
+            },
+            "\\left[0,\\pi\\right]"
+          ],
+          [
+            "\\arctan\\left(\\tan \\dfrac{3\\pi}{4}\\right)",
+            {
+              "$expr": "-1/4"
+            },
+            {
+              "$expr": "3/4"
+            },
+            "\\tan \\dfrac{3\\pi}{4}",
+            {
+              "$expr": "-1"
+            },
+            "\\left(-\\frac\\pi2,\\frac\\pi2\\right)"
+          ]
+        ]
+      }
+    }
+  ]
+}

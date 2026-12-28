@@ -1,0 +1,46 @@
+{
+  "owner": "c_dom_fr",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\dfrac{x}{x^2 - #a*a#}$ adalah semua bilangan real kecuali",
+      "right": "$x = #a#$ dan $x = -#a#$",
+      "wrongs": [
+        [
+          "$x = #a#$",
+          "",
+          "Coba kuadratkan $-#a#$."
+        ],
+        [
+          "$x = 0$",
+          "",
+          "Di $x=0$, berapa penyebutnya?"
+        ],
+        [
+          "$x = 0$, $x = #a#$, dan $x = -#a#$",
+          "",
+          "Kedua akar penyebut sudah benar. Apakah pembilang nol menghalangi pembagian?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa penyebut",
+          "line": "x^2-#a*a#\\ne0",
+          "skill": "b_rat_undef",
+          "why": "Pembagian dengan nol tidak terdefinisi.",
+          "ask": "Bagian mana yang tidak boleh nol?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(x-#a#)(x+#a#)\\ne0",
+          "skill": "b_fac_ds",
+          "why": "Hasil kali nol tepat ketika setidaknya satu faktor nol. Keluarkan $#a#$ dan $-#a#$.",
+          "ask": "Nilai mana yang menolkan salah satu faktor?"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

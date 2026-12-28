@@ -1,0 +1,52 @@
+{
+  "skill": "l_abs",
+  "idea": "Nilai mutlak menyimpan dua rumus: di kanan $c$, $|x - c| = x - c$, dan di kiri $c$, $|x - c| = -(x - c)$. Tulis dulu sesuai sisinya, baru sederhanakan.",
+  "rule": "\\lim_{x\\to c^+} \\frac{|x - c|}{x - c} = 1, \\qquad \\lim_{x\\to c^-} \\frac{|x - c|}{x - c} = -1",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -2,
+      6
+    ],
+    "y": [
+      -3,
+      3
+    ],
+    "fns": [
+      {
+        "e": "-1",
+        "hi": 2
+      },
+      {
+        "e": "1",
+        "lo": 2
+      }
+    ],
+    "pts": [
+      [
+        2,
+        -1,
+        "open"
+      ],
+      [
+        2,
+        1,
+        "open"
+      ],
+      [
+        "t",
+        "abs(t-2)/(t-2)"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        0.05,
+        3.95,
+        0.1,
+        0.55
+      ]
+    ]
+  },
+  "trap": "Mencoret $|x - c|$ dengan $x - c$ dan selalu mendapat $1$."
+}

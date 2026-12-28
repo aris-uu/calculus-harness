@@ -1,0 +1,18 @@
+{
+  "skill": "b_abs_def",
+  "idea": "Nilai mutlak menyatakan jarak, jadi tidak pernah negatif. Kalau isinya positif atau nol, biarkan. Kalau isinya negatif, balik tandanya.",
+  "rule": "|A|=\\begin{cases}A,&A\\ge0\\\\-A,&A<0\\end{cases}",
+  "viz": {
+    "fns": [
+      "abs(x-2)"
+    ],
+    "pts": [
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "trap": "$-A$ di sini bernilai positif, karena $A$-nya sendiri negatif.",
+  "ex": 1
+}

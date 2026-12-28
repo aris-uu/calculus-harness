@@ -1,0 +1,176 @@
+{
+  "owner": "p_motion",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah benda bergerak lurus dengan percepatan tetap $#2*a#$ m/s$^2$. Jika $v(0)=#b#$ m/s dan $s(0)=#k#$ m, tentukan posisi $s(t)$ dalam meter setelah $t$ detik.",
+      "ans": "a*t*t+b*t+k",
+      "bad": {
+        "2*a*t*t+b*t+k": [
+          "p_anti",
+          "Turunkan dua kali. Apakah percepatannya menjadi dua kali lipat?"
+        ],
+        "a*t*t+k": [
+          "p_ivp",
+          "Cek $s'(0)$. Suku mana yang menyumbang kecepatan awal?"
+        ],
+        "2*a*t+b": [
+          "t_motion",
+          "Itu kecepatan. Fungsi apa yang turunannya sama dengan kecepatan?"
+        ]
+      },
+      "labels": [
+        "$s(t)=$"
+      ],
+      "where": "b!=k",
+      "steps": [
+        {
+          "do": "Cari kecepatan",
+          "skill": "p_ivp",
+          "why": "Percepatan konstan memberi kecepatan linear. Saat $t=0$, nilainya $#b#$.",
+          "ask": "Apa antiturunan percepatan yang memenuhi data awal?",
+          "a": "2*a*t+b",
+          "l": "v(t)="
+        },
+        {
+          "do": "Integralkan lagi",
+          "skill": "p_anti",
+          "why": "Suku linear menjadi kuadrat, sedangkan kecepatan awal memberi suku $#b#t$.",
+          "ask": "Fungsi apa yang turunannya kecepatan tadi?",
+          "a": "a*t*t+b*t+C",
+          "l": "F(t)="
+        },
+        {
+          "do": "Tetapkan posisi awal",
+          "skill": "p_ivp",
+          "why": "Kedua suku yang memuat $t$ nol saat $t=0$. Jadi konstanta posisi adalah $#k#$.",
+          "ask": "Berapa konstanta yang tersisa?",
+          "a": "a*t*t+b*t+k",
+          "l": "s(t)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "a(t)": "2*a",
+          "v(t)": "2*a*t+b",
+          "s(t)": "a*t*t+b*t+k"
+        },
+        "integral": [
+          "2*a*t+b",
+          "t"
+        ]
+      },
+      "params": {
+        "a": "1..4",
+        "b": "2..7",
+        "k": "2..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dua benda punya percepatan yang sama sepanjang waktu dan berangkat dari posisi yang sama. Kecepatan awal benda A lebih besar $#k#$ m/s daripada B. Berapa $s_A(t)-s_B(t)$ dalam meter untuk $t$ detik?",
+      "right": "$#k#t$",
+      "wrongs": [
+        [
+          "$0$",
+          "",
+          "Percepatannya sama. Bagaimana dengan kecepatan awalnya?"
+        ],
+        [
+          "$#k#$",
+          "t_motion",
+          "Itu selisih kecepatan. Saat $t=0$, berapa selisih posisi?"
+        ],
+        [
+          "$#k#t^2/2$",
+          "t_motion",
+          "Turunkan dua kali. Apakah selisih percepatannya nol?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan kecepatan",
+          "line": "v_A(t)-v_B(t)=#k#",
+          "skill": "p_anti",
+          "why": "Selisih percepatan nol sehingga selisih kecepatan tetap sama dengan nilai awalnya.",
+          "ask": "Berapa turunan selisih kecepatan?"
+        },
+        {
+          "do": "Bandingkan posisi",
+          "line": "s_A(t)-s_B(t)=#k#t",
+          "skill": "p_ivp",
+          "why": "Selisih posisi mula-mula nol lalu bertambah $#k#$ meter tiap detik.",
+          "ask": "Bagaimana selisih posisi berubah tiap detik?"
+        }
+      ],
+      "params": {
+        "k": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Dari balkon setinggi $#h#$ m, bola dilempar tegak ke atas dengan kecepatan awal $#10*k#$ m/s. Ambil percepatan $-10$ m/s$^2$ (arah ke atas positif) dan abaikan hambatan udara. Berapa tinggi maksimum bola dari tanah, dalam meter?",
+      "ans": "h+5*k*k",
+      "bad": {
+        "5*k*k": [
+          "p_ivp",
+          "Itu kenaikan dari balkon. Berapa $s(0)$ jika diukur dari tanah?"
+        ],
+        "k": [
+          "",
+          "Itu waktu (detik) saat bola berhenti naik. Berapa tingginya saat itu?"
+        ],
+        "h+10*k*k": [
+          "p_anti",
+          "Kecepatan bola berkurang selama naik. Suku mana dalam $s(t)$ yang berasal dari percepatan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari kecepatan",
+          "skill": "p_ivp",
+          "why": "Antiturunan $-10$ adalah $-10t+C$, dengan $C=v(0)=#10*k#$.",
+          "ask": "Fungsi mana yang turunannya $-10$ dan nilai awalnya cocok?",
+          "a": "10*k-10*t",
+          "l": "v(t)="
+        },
+        {
+          "do": "Cari saat di puncak",
+          "skill": "t_motion",
+          "why": "Bola naik selama $v>0$ dan turun setelah $v<0$. Jadi puncaknya saat $v=0$.",
+          "ask": "Berapa kecepatan bola tepat di titik tertinggi?",
+          "a": "k",
+          "l": "t="
+        },
+        {
+          "do": "Cari posisi",
+          "skill": "p_ivp",
+          "why": "Integralkan kecepatan. Konstantanya adalah tinggi balkon.",
+          "ask": "Fungsi mana yang turunannya $v(t)$ dan nilai awalnya $#h#$?",
+          "a": "10*k*t-5*t*t+h",
+          "l": "s(t)="
+        },
+        {
+          "do": "Hitung tinggi",
+          "skill": "c_fn_eval",
+          "why": "$#10*k*k#-#5*k*k#+#h#=#h+5*k*k#$.",
+          "ask": "Berapa $s$ saat $t=#k#$?",
+          "a": "h+5*k*k",
+          "l": "s(#k#)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "v(t)": "10*k-10*t",
+          "s(t)": "10*k*t-5*t*t+h",
+          "t": "k",
+          "s(#k#)": "h+5*k*k"
+        }
+      },
+      "params": {
+        "k": "1..4",
+        "h": "2..9"
+      }
+    }
+  ]
+}

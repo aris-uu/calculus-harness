@@ -1,0 +1,27 @@
+{
+  "skill": "b_sys",
+  "idea": "Ubah dua persamaan dengan dua huruf menjadi satu persamaan dengan satu huruf. Caranya mengganti satu huruf dengan bentuk yang nilainya sama, atau menjumlahkan kedua persamaan kalau satu huruf saling menghapus.",
+  "rule": "y=2x-1,\\ 3x+y=9\\ \\Rightarrow\\ 3x+(2x-1)=9\\ \\Rightarrow\\ x=2,\\ y=3",
+  "viz": {
+    "fns": [
+      "2*x-1",
+      "9-3*x"
+    ],
+    "pts": [
+      [
+        2,
+        3
+      ]
+    ],
+    "x": [
+      -3,
+      7
+    ],
+    "y": [
+      -4,
+      6
+    ]
+  },
+  "trap": "Setelah $x$ ketemu, jangan lupa menghitung $y$. Jawabannya titik potong kedua garis.",
+  "ex": 1
+}

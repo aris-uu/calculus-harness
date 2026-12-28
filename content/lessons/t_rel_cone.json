@@ -1,0 +1,7 @@
+{
+  "skill": "t_rel_cone",
+  "idea": "Kadang persamaannya memuat satu besaran terlalu banyak, misalnya $r$ dan $h$ pada kerucut. Pakai kesebangunan untuk menyatakan yang satu dalam yang lain sebelum menurunkan.",
+  "rule": "\\frac{r}{h} = \\frac{R}{H} \\;\\Rightarrow\\; V = \\frac{1}{3}\\pi r^2 h = \\frac{\\pi R^2}{3H^2}\\,h^3",
+  "trap": "Memakai jari-jari tangki untuk $r$. $r$ adalah jari-jari permukaan air, yang ikut berubah bersama $h$.",
+  "ex": 1
+}

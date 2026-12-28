@@ -1,0 +1,40 @@
+{
+  "skill": "l_idea",
+  "idea": "Limit menjawab satu pertanyaan: kalau $x$ makin dekat ke $c$, $f(x)$ makin dekat ke bilangan berapa? Yang terjadi tepat di $x = c$ tidak ikut dihitung. Geser titiknya mendekati lubang: tingginya menuju $4$, padahal $f(2)$ tidak ada.",
+  "rule": "\\lim_{x\\to c} f(x) = L",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -1,
+      5
+    ],
+    "y": [
+      -1,
+      7
+    ],
+    "fns": [
+      "x+2"
+    ],
+    "pts": [
+      [
+        "2",
+        "4",
+        "open"
+      ],
+      [
+        "t",
+        "t+2"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        0.05,
+        3.95,
+        0.1,
+        0.55
+      ]
+    ]
+  },
+  "trap": "Menganggap limit selalu sama dengan $f(c)$. Limit adalah tinggi yang didekati kurva, bukan tinggi titik di $x = c$."
+}

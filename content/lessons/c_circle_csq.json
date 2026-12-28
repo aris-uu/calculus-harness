@@ -1,0 +1,7 @@
+{
+  "skill": "c_circle_csq",
+  "idea": "Lengkapi kuadrat untuk $x$ dan $y$ secara terpisah. Setelah itu, ruas kiri menunjukkan kuadrat jarak dari pusat.",
+  "rule": "x^2+2ax+a^2=(x+a)^2",
+  "trap": "Setiap tambahan di kiri harus ditambahkan juga di kanan.",
+  "ex": 1
+}

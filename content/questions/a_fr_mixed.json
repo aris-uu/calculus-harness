@@ -1,0 +1,45 @@
+{
+  "owner": "a_fr_mixed",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah $#w#\\tfrac{#a#}{#b#}$ menjadi pecahan biasa.",
+      "ans": "w+Rational(a,b)",
+      "bad": {
+        "Rational(w*a,b)": [
+          "",
+          "Itu hasil perkalian. Ada berapa satuan utuh sebelum bagian pecahannya ditambahkan?"
+        ],
+        "Rational(w+a,b)": [
+          "",
+          "Sebelum dijumlahkan dengan $#a#$ potongan, $#w#$ satuan utuh perlu diubah menjadi berapa potongan?"
+        ]
+      },
+      "form": "fraction",
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Ubah bagian utuh",
+          "line": "#w#=\\frac{#w*b#}{#b#}",
+          "why": "Setiap satuan utuh terdiri dari $#b#$ potongan.",
+          "ask": "Berapa potong ukuran $1/#b#$ dalam $#w#$ satuan?",
+          "a": "w*b",
+          "l": "\\text{Potongan utuh} ="
+        },
+        {
+          "do": "Gabungkan",
+          "line": "#w#\\tfrac{#a#}{#b#}=\\frac{#w*b#+#a#}{#b#}=\\frac{#w*b+a#}{#b#}",
+          "why": "Semua potongan sudah berukuran sama, jadi cukup jumlahkan banyaknya.",
+          "ask": "Berapa banyak potongan setelah bagian pecahannya ikut dihitung?",
+          "a": "w+Rational(a,b)",
+          "l": "#w#\\tfrac{#a#}{#b#} ="
+        }
+      ],
+      "params": {
+        "w": "2..5",
+        "a": "1..5",
+        "b": "3..8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "owner": "c_inv_f",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan invers $f(x) = #a#x - #b#$.",
+      "ans": "(x+b)/a",
+      "bad": {
+        "(x-b)/a": [
+          "b_eq1",
+          "Operasi apa yang membatalkan pengurangan $#b#$?"
+        ],
+        "x/a+b": [
+          "b_eq2",
+          "Coba masukkan jawabanmu ke $f$. Apakah hasilnya $x$?"
+        ],
+        "1/(a*x-b)": [
+          "c_inv",
+          "Itu kebalikan nilai fungsi. Invers harus mengembalikan masukan awal."
+        ]
+      },
+      "labels": [
+        "$f^{-1}(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tetapkan keluaran",
+          "line": "x=#a#u-#b#",
+          "skill": "c_inv",
+          "why": "Kita mencari $u$ yang menghasilkan keluaran $x$.",
+          "ask": "Jika $f(u)=x$, apa persamaannya?"
+        },
+        {
+          "do": "Batalkan pengurangan",
+          "line": "#a#u=x+#b#",
+          "skill": "b_eq1",
+          "why": "Penambahan yang sama pada kedua ruas menjaga kesetaraan.",
+          "ask": "Bagaimana menghilangkan $-#b#$?",
+          "a": "x+b",
+          "l": "#a#u ="
+        },
+        {
+          "do": "Batalkan perkalian",
+          "line": "f^{-1}(x)=u=\\frac{x+#b#}{#a#}",
+          "skill": "b_formula",
+          "why": "Seluruh ruas kanan sama dengan $#a#u$, sehingga seluruhnya dibagi.",
+          "ask": "Apa yang harus dibagi dengan $#a#$?",
+          "a": "(x+b)/a",
+          "l": "f^{-1}(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#u": "x+b",
+          "f^{-1}(x)": "(x+b)/a"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..9"
+      }
+    }
+  ]
+}

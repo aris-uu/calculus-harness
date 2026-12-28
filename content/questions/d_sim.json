@@ -1,0 +1,89 @@
+{
+  "owner": "d_sim",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kedua segitiga sebangun. Berapa panjang $y$?",
+      "ans": "Rational(b*c,a)",
+      "bad": {
+        "b+c-a": [
+          "a_proportion",
+          "Alasnya memang bertambah $#c-a#$, tetapi bentuk yang sama menuntut perkalian. Alasnya menjadi berapa kali lipat?"
+        ],
+        "Rational(a*c,b)": [
+          "",
+          "Pasangkan alas dengan alas dan tinggi dengan tinggi. Sisi mana pada segitiga kecil yang seletak dengan $y$?"
+        ]
+      },
+      "fig": {
+        "$gen": "similar",
+        "args": {
+          "a": "#a#",
+          "b": "#b#",
+          "c": "#c#",
+          "d": "y"
+        }
+      },
+      "where": "a!=b and (b*c)%a==0",
+      "steps": [
+        {
+          "do": "Cari faktor skala",
+          "skill": "a_ratio",
+          "why": "Kedua alas diketahui, jadi faktornya bisa dihitung dari sana.",
+          "ask": "Alasnya menjadi berapa kali lipat?",
+          "a": "Rational(c,a)",
+          "l": "\\frac{#c#}{#a#} ="
+        },
+        {
+          "do": "Kalikan tinggi",
+          "line": "y=#b#\\times#Rational(c,a)#=#b*c/a#",
+          "skill": "a_proportion",
+          "why": "Tinggi berubah dengan faktor yang sama seperti alas.",
+          "ask": "Berapa tinggi setelah diperbesar dengan faktor yang sama?",
+          "a": "Rational(b*c,a)",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "b": [
+          3,
+          5,
+          7
+        ],
+        "c": [
+          8,
+          9,
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Setiap sisi sebuah segitiga diperbesar menjadi $#k#$ kali semula. Luas segitiga yang baru menjadi berapa kali luas semula?",
+      "right": "$#k*k#$ kali",
+      "wrongs": [
+        [
+          "$#k#$ kali",
+          "",
+          "Selain alas, tingginya juga berubah."
+        ],
+        [
+          "$#k**3#$ kali",
+          "",
+          "Ada berapa ukuran panjang yang dikalikan untuk menghitung luas?"
+        ]
+      ],
+      "msg": "Alas dan tinggi masing-masing menjadi $#k#$ kali semula, sehingga luas dikalikan $#k#^2$.",
+      "params": {
+        "k": "2..9"
+      }
+    }
+  ]
+}

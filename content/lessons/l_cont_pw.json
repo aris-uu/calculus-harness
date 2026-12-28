@@ -1,0 +1,47 @@
+{
+  "skill": "l_cont_pw",
+  "idea": "Tiap potongan sudah kontinu, jadi yang perlu diperiksa hanya titik sambungnya. Samakan nilai potongan kiri dan kanan di titik itu, lalu cari konstantanya. Geser $k$ sampai kedua potongan bertemu.",
+  "rule": "\\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^+} f(x) = f(c)",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -3,
+      5
+    ],
+    "y": [
+      -3,
+      6
+    ],
+    "fns": [
+      {
+        "e": "x+1",
+        "hi": 1
+      },
+      {
+        "e": "k-x",
+        "lo": 1
+      }
+    ],
+    "pts": [
+      [
+        1,
+        2,
+        "open"
+      ],
+      [
+        "1",
+        "k-1"
+      ]
+    ],
+    "sliders": [
+      [
+        "k",
+        0,
+        6,
+        0.5,
+        1
+      ]
+    ]
+  },
+  "trap": "Menyamakan kedua rumus untuk semua $x$. Kesamaan itu hanya perlu berlaku di titik sambung."
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "c_comp_f",
+  "idea": "Tulis rumus fungsi luar memakai $u$. Ganti setiap $u$ dengan seluruh rumus fungsi dalam, termasuk konstanta dan tandanya.",
+  "rule": "(f\\circ g)(x)=f(g(x))",
+  "trap": "Periksa urutan dengan satu masukan. Pada $g(f(x))$, fungsi $f$ bekerja dulu.",
+  "ex": 1
+}

@@ -1,0 +1,48 @@
+{
+  "owner": "a_fr_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang TIDAK sama dengan $-\\dfrac{#a#}{#b#}$?",
+      "right": "$\\dfrac{-#a#}{-#b#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{-#a#}{#b#}$",
+          "",
+          "Pembilang negatif dibagi penyebut positif masih negatif. Cari yang nilainya berbeda."
+        ],
+        [
+          "$\\dfrac{#a#}{-#b#}$",
+          "",
+          "Satu tanda negatif di penyebut juga membuat pecahan negatif. Cari yang positif."
+        ],
+        [
+          "$-#a# \\div #b#$",
+          "",
+          "Garis pecahan dan tanda bagi bermakna sama. Berapa tanda negatif yang ada?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hitung tanda",
+          "line": "\\frac{-#a#}{-#b#}=\\frac{#a#}{#b#}",
+          "skill": "a_neg_div",
+          "why": "Hasil bagi dua bilangan negatif positif karena hasil positif dikali pembagi negatif mengembalikan pembilang negatif.",
+          "ask": "Pilihan mana yang memuat dua tanda negatif?",
+          "a": "a/b",
+          "l": "\\frac{-#a#}{-#b#} ="
+        },
+        {
+          "do": "Bandingkan tanda",
+          "line": "\\frac{#a#}{#b#}>0>-\\frac{#a#}{#b#}",
+          "why": "Tiga pilihan lain masing-masing hanya memiliki satu tanda negatif.",
+          "ask": "Apakah tandanya sama dengan pecahan pada soal?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      }
+    }
+  ]
+}

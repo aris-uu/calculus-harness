@@ -1,0 +1,7 @@
+{
+  "skill": "a_dec_div",
+  "idea": "Kalikan kedua bilangan dengan faktor yang sama sampai pembaginya bulat. Hasil bagi tetap karena ukuran kelompok dan jumlah yang dibagi berubah sebanding.",
+  "rule": "1{,}2\\div0{,}3=12\\div3=4",
+  "trap": "Kalau pembagi positif kurang dari satu, hasil bagi bilangan positif lebih besar dari bilangan awal.",
+  "ex": 1
+}

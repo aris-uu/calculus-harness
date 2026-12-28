@@ -1,0 +1,28 @@
+{
+  "owner": "m_alg24",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Dari $#a#x + #a*b#y = z$, nilai $x + #b#y$ adalah",
+      "right": "$\\dfrac{z}{#a#}$",
+      "wrongs": [
+        [
+          "$z - #a#$",
+          "b_eq1"
+        ],
+        [
+          "$\\dfrac{z}{#a#} - #b#y$",
+          "b_rat_split"
+        ],
+        [
+          "$#a#z$",
+          "b_formula"
+        ]
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..7"
+      }
+    }
+  ]
+}

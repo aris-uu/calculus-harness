@@ -1,0 +1,23 @@
+{
+  "owner": "m_alg17",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Nyatakan $m$ dari $#a#xm + #b#y = #c#ym$.",
+      "ans": "b*y/(c*y-a*x)",
+      "bad": {
+        "b*y/(a*x-c*y)": "b_eq_both",
+        "(c*y-b*y)/(a*x)": "b_formula2"
+      },
+      "labels": [
+        "$m =$"
+      ],
+      "where": "b!=c and gcd(gcd(a,b),c)==1",
+      "params": {
+        "a": "2..6",
+        "b": "2..7",
+        "c": "2..7"
+      }
+    }
+  ]
+}

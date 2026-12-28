@@ -1,0 +1,215 @@
+{
+  "owner": "t_motion",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Posisi benda pada garis adalah $s(t) = #t**3-b*t**2+c*t#$ meter, $t$ dalam detik. Berapa kecepatan dan percepatannya saat $t = #d#$?",
+      "ans": [
+        "3*d*d-2*b*d+c",
+        "6*d-2*b"
+      ],
+      "bad": {
+        "d**3-b*d*d+c*d": [
+          "t_at",
+          "Itu posisinya, $s(#d#)$. Kecepatan adalah turunannya."
+        ],
+        "6*d-2*b": [
+          "",
+          "Itu percepatannya. Kecepatan cukup sekali diturunkan."
+        ],
+        "Rational(d**3-b*d*d+c*d,d)": [
+          "c_avg",
+          "Itu $s(#d#) : #d#$, kecepatan rata-rata sejak $t = 0$."
+        ]
+      },
+      "labels": [
+        "$v =$",
+        "$a =$"
+      ],
+      "where": "3*d*d-2*b*d+c!=0 and 6*d!=2*b",
+      "steps": [
+        {
+          "do": "Kecepatan",
+          "skill": "t_lin",
+          "why": "Kecepatan adalah laju perubahan posisi.",
+          "ask": "Berapa turunan $s(t)$?",
+          "a": "3*t**2-2*b*t+c",
+          "l": "v(t) ="
+        },
+        {
+          "do": "Percepatan",
+          "skill": "t_lin",
+          "why": "Percepatan adalah laju perubahan kecepatan.",
+          "ask": "Berapa turunan $v(t)$?",
+          "a": "6*t-2*b",
+          "l": "a(t) ="
+        },
+        {
+          "do": "Kecepatan saat itu",
+          "line": "v(#d#) = #3*d*d# - #2*b*d# + #c# = #3*d*d-2*b*d+c#",
+          "skill": "t_at",
+          "why": "Masukkan $t = #d#$ setelah menurunkan.",
+          "ask": "Berapa $v(t)$ di $t = #d#$?"
+        },
+        {
+          "do": "Percepatan saat itu",
+          "skill": "t_at",
+          "why": "$6 \\cdot #d# - #2*b#$.",
+          "ask": "Berapa $a(t)$ di $t = #d#$?",
+          "a": "6*d-2*b",
+          "l": "a(#d#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "s(t)": "t**3-b*t**2+c*t",
+          "v(t)": "3*t**2-2*b*t+c",
+          "a(t)": "6*t-2*b",
+          "v(#d#)": "3*d*d-2*b*d+c",
+          "a(#d#)": "6*d-2*b"
+        }
+      },
+      "first": {
+        "b": 4,
+        "c": 5,
+        "d": 3
+      },
+      "params": {
+        "b": "2..7",
+        "c": "2..12",
+        "d": "1..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Posisi benda pada garis adalah $s(t) = #t**3-Rational(3*(p+r),2)*t**2+3*p*r*t#$ untuk $t \\geq 0$. Kapan benda itu berhenti sesaat?",
+      "ans": [
+        "p",
+        "r"
+      ],
+      "bad": {
+        "Rational(p+r,2)": [
+          "",
+          "Di sana percepatannya yang $0$. Berhenti berarti kecepatannya $0$."
+        ],
+        "0": [
+          "t_notation",
+          "Saat $t = 0$ posisinya memang $0$. Berhenti berarti kecepatannya $0$."
+        ]
+      },
+      "labels": [
+        "$t =$",
+        "$t =$"
+      ],
+      "un": true,
+      "where": "p<r and (p+r)%2==0",
+      "steps": [
+        {
+          "do": "Kecepatan",
+          "skill": "t_lin",
+          "why": "Berhenti berarti $v = 0$, bukan $s = 0$.",
+          "ask": "Berapa turunan $s(t)$?",
+          "a": "3*t**2-3*(p+r)*t+3*p*r",
+          "l": "v(t) ="
+        },
+        {
+          "do": "Samakan dengan 0",
+          "line": "#3*t**2-3*(p+r)*t+3*p*r# = 3(t - #p#)(t - #r#) = 0",
+          "skill": "b_q_fac",
+          "why": "Keluarkan $3$ dulu, lalu cari dua bilangan yang hasil kalinya $#p*r#$ dan jumlahnya $#p+r#$.",
+          "ask": "Bagaimana faktornya?"
+        },
+        {
+          "do": "Baca waktunya",
+          "line": "t = #p# \\;\\text{atau}\\; t = #r#",
+          "skill": "b_zero",
+          "why": "Keduanya tidak negatif, jadi keduanya dipakai.",
+          "ask": "Nilai $t$ mana yang membuat salah satu faktor $0$?"
+        }
+      ],
+      "work": {
+        "solve": [
+          "t",
+          [
+            "p",
+            "r"
+          ]
+        ]
+      },
+      "first": {
+        "p": 1,
+        "r": 5
+      },
+      "params": {
+        "p": "1..5",
+        "r": "2..9"
+      }
+    },
+    {
+      "kind": "numline",
+      "prompt": "Kecepatan sebuah benda pada garis adalah $v(t) = #3*t**2-3*(p+r)*t+3*p*r#$. Tandai semua $t$ saat benda bergerak ke arah negatif.",
+      "sets": [
+        [
+          "p",
+          "r",
+          "()"
+        ]
+      ],
+      "lo": -1,
+      "hi": 9,
+      "where": "r-p>=2",
+      "msg": "$v(t) = 3(t - #p#)(t - #r#)$ negatif di antara kedua akarnya. Di $t = #p#$ dan $t = #r#$ benda berhenti sesaat, jadi ujungnya tidak ikut.",
+      "first": {
+        "p": 1,
+        "r": 4
+      },
+      "params": {
+        "p": "0..5",
+        "r": "2..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada suatu saat $v = #v#$ m/detik dan $a = #w#$ m/detik². Apa yang terjadi?",
+      "right": "Benda bergerak ke arah #s:'positif' if v>0 else 'negatif'# dan #s:'makin cepat' if v*w>0 else 'melambat'#",
+      "wrongs": [
+        [
+          "Benda bergerak ke arah #s:'positif' if v>0 else 'negatif'# dan #s:'melambat' if v*w>0 else 'makin cepat'#",
+          "",
+          "Arahnya benar. Bandingkan tanda $v$ dan $a$: kalau $a = #w#$, sedetik lagi $|v|$ kira-kira $#abs(v+w)#$. Lebih besar atau lebih kecil dari $#abs(v)#$?"
+        ],
+        [
+          "Benda bergerak ke arah #s:'negatif' if v>0 else 'positif'# dan #s:'makin cepat' if v*w>0 else 'melambat'#",
+          "",
+          "Arah gerak ditentukan oleh tanda $v$, bukan tanda $a$."
+        ],
+        [
+          "Benda bergerak ke arah #s:'negatif' if v>0 else 'positif'# dan #s:'melambat' if v*w>0 else 'makin cepat'#",
+          "",
+          "Tanda $v$ memberi arahnya. Tanda $a$ dibandingkan dengan tanda $v$ untuk tahu makin cepat atau melambat."
+        ]
+      ],
+      "msg": "Tanda $v$ memberi arah. Kalau $v$ dan $a$ setanda, benda makin cepat; kalau berlawanan, melambat.",
+      "first": {
+        "v": -8,
+        "w": -2
+      },
+      "params": {
+        "v": [
+          -9,
+          -8,
+          -6,
+          6,
+          7,
+          9
+        ],
+        "w": [
+          -3,
+          -2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

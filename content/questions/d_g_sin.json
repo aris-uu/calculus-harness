@@ -1,0 +1,124 @@
+{
+  "owner": "d_g_sin",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik",
+      "right": "$y = \\sin x$",
+      "wrongs": [
+        [
+          "$y = \\cos x$",
+          "",
+          "Grafik ini melalui $(0,0)$. Berapa $\\cos0$?"
+        ],
+        [
+          "$y = -\\sin x$",
+          "",
+          "Tepat di kanan $x=0$, grafik ini naik atau turun?"
+        ],
+        [
+          "$y = \\tan x$",
+          "",
+          "Tinggi grafik ini tidak pernah melewati $1$. Apakah $\\tan x$ juga begitu?"
+        ]
+      ],
+      "fig": {
+        "$gen": "sine",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Baca tinggi awal",
+          "line": "y(0)=0",
+          "skill": "c_read",
+          "why": "$\\cos0=1$, jadi bukan grafik $\\cos$.",
+          "ask": "Berapa tinggi grafik di $x=0$?"
+        },
+        {
+          "do": "Lihat arahnya",
+          "line": "y\\left(\\tfrac\\pi2\\right)=1",
+          "skill": "c_read",
+          "why": "$\\sin\\frac\\pi2=1$, sedangkan $-\\sin\\frac\\pi2=-1$.",
+          "ask": "Setelah $x=0$, grafiknya naik atau turun?"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik",
+      "right": "$y = \\cos x$",
+      "wrongs": [
+        [
+          "$y = \\sin x$",
+          "",
+          "Grafik ini melalui $(0,1)$. Berapa $\\sin0$?"
+        ],
+        [
+          "$y = -\\cos x$",
+          "",
+          "Grafik ini melalui $(0,1)$. Berapa $-\\cos0$?"
+        ],
+        [
+          "$y = \\tan x$",
+          "",
+          "Tinggi grafik ini tidak pernah melewati $1$. Apakah $\\tan x$ juga begitu?"
+        ]
+      ],
+      "fig": {
+        "$gen": "cosine",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Baca tinggi awal",
+          "line": "y(0)=1",
+          "skill": "c_read",
+          "why": "$\\cos0=1$, sedangkan $\\sin0=0$ dan $-\\cos0=-1$.",
+          "ask": "Berapa tinggi grafik di $x=0$?"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik",
+      "right": "$y = -\\sin x$",
+      "wrongs": [
+        [
+          "$y = \\sin x$",
+          "",
+          "Di $x=\\frac\\pi2$ grafik ini ada di bawah sumbu. Berapa $\\sin\\frac\\pi2$?"
+        ],
+        [
+          "$y = -\\cos x$",
+          "",
+          "Grafik ini melalui $(0,0)$. Berapa $-\\cos0$?"
+        ],
+        [
+          "$y = \\cos x$",
+          "",
+          "Grafik ini melalui $(0,0)$. Berapa $\\cos0$?"
+        ]
+      ],
+      "fig": {
+        "$gen": "neg_sine",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Baca tinggi awal",
+          "line": "y(0)=0",
+          "skill": "c_read",
+          "why": "$\\cos0$ dan $-\\cos0$ tidak nol, jadi tersisa $\\sin x$ dan $-\\sin x$.",
+          "ask": "Berapa tinggi grafik di $x=0$?"
+        },
+        {
+          "do": "Lihat arahnya",
+          "line": "y\\left(\\tfrac\\pi2\\right)=-1",
+          "skill": "c_refl",
+          "why": "Grafik ini cerminan $y=\\sin x$ terhadap sumbu-$x$.",
+          "ask": "Setelah $x=0$, grafiknya naik atau turun?"
+        }
+      ]
+    }
+  ]
+}

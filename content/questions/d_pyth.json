@@ -1,0 +1,111 @@
+{
+  "owner": "d_pyth",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang sisi miringnya?",
+      "ans": "sqrt(a*a+b*b)",
+      "bad": {
+        "a+b": [
+          "b_rad_sum",
+          "Itu panjang jalan memutar lewat dua sisi siku-siku. Sisi miring adalah jalan pintasnya, jadi harus lebih pendek."
+        ],
+        "a*a+b*b": [
+          "",
+          "Itu kuadrat sisi miring. Bilangan apa yang kuadratnya $#a*a+b*b#$?"
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#a#",
+          "height": "#b#",
+          "hyp": "?"
+        }
+      },
+      "where": "a>b",
+      "steps": [
+        {
+          "do": "Jumlahkan kuadrat",
+          "line": "c^2=#a#^2+#b#^2=#a*a+b*b#",
+          "skill": "a_pow",
+          "why": "Kedua sisi yang mengapit sudut siku-siku diketahui, dan yang dicari sisi miringnya.",
+          "ask": "Berapa jumlah kuadrat kedua sisi siku-siku?",
+          "a": "a*a+b*b",
+          "l": "c^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "a_sqrt",
+          "why": "Panjang selalu positif, jadi hanya akar positif yang dipakai.",
+          "ask": "Berapa panjang yang kuadratnya $#a*a+b*b#$?",
+          "a": "sqrt(a*a+b*b)",
+          "l": "c ="
+        }
+      ],
+      "params": {
+        "a": [
+          4,
+          8,
+          12,
+          2,
+          3
+        ],
+        "b": [
+          3,
+          6,
+          5,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang alasnya?",
+      "ans": "sqrt(c*c-b*b)",
+      "bad": {
+        "sqrt(c*c+b*b)": [
+          "",
+          "Sisi miring $#c#$ adalah sisi terpanjang. Apakah alasmu lebih pendek dari itu?"
+        ],
+        "c-b": [
+          "b_rad_sum",
+          "Coba cek: apakah $#c-b#^2+#b#^2$ sama dengan $#c#^2$?"
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "?",
+          "height": "#b#",
+          "hyp": "#c#"
+        }
+      },
+      "where": "(c,b) in ((5,3),(5,4),(13,5),(13,12),(10,6),(10,8),(17,8),(17,15),(15,9),(15,12),(4,2),(3,2),(6,3),(7,3))",
+      "steps": [
+        {
+          "do": "Kurangkan kuadrat",
+          "line": "a^2=#c#^2-#b#^2=#c*c-b*b#",
+          "skill": "b_eq1",
+          "why": "Dari $a^2+#b#^2=#c#^2$, kurangi kedua ruas dengan $#b#^2$.",
+          "ask": "Berapa kuadrat alasnya?",
+          "a": "c*c-b*b",
+          "l": "a^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "a_sqrt",
+          "why": "Hasilnya harus lebih pendek dari sisi miring.",
+          "ask": "Berapa panjang yang kuadratnya $#c*c-b*b#$?",
+          "a": "sqrt(c*c-b*b)",
+          "l": "a ="
+        }
+      ],
+      "params": {
+        "b": "2..15",
+        "c": "3..17"
+      }
+    }
+  ]
+}

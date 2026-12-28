@@ -1,0 +1,75 @@
+{
+  "owner": "c_even",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Fungsi mana yang ganjil?",
+      "right": "$f(x) = x^3 - #a#x$",
+      "wrongs": [
+        [
+          "$f(x) = x^2 + #a#$",
+          "",
+          "Kuadrat tetap sama saat $x$ diganti $-x$."
+        ],
+        [
+          "$f(x) = x^3 + #a#$",
+          "",
+          "Apakah suku tetap juga berganti tanda saat masukannya dibalik?"
+        ],
+        [
+          "$f(x) = |x| - #a#$",
+          "",
+          "Nilai mutlak memberi hasil yang sama untuk $x$ dan $-x$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Balik masukan",
+          "line": "f(-x)=(-x)^3-#a#(-x)=-x^3+#a#x",
+          "skill": "b_eval_neg",
+          "why": "Kedua pangkat ganjil membuat tanda kedua suku berubah.",
+          "ask": "Apa yang terjadi pada tiap suku kubik dan linear?"
+        },
+        {
+          "do": "Bandingkan keluaran",
+          "line": "f(-x)=-(x^3-#a#x)=-f(x)",
+          "why": "Seluruh nilai berubah tanda. Tiga pilihan lain bahkan tidak bernilai nol di $x=0$.",
+          "ask": "Bagaimana hubungannya dengan nilai awal?"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$f$ fungsi genap dan $f(#a#) = #b#$. Berapa $f(-#a#)$?",
+      "ans": "b",
+      "bad": {
+        "-b": [
+          "",
+          "Perubahan tanda keluaran itu sifat fungsi ganjil."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gunakan simetri",
+          "line": "f(-#a#)=f(#a#)",
+          "why": "Pada grafik genap, titik yang saling mencerminkan terhadap sumbu-$y$ sama tinggi.",
+          "ask": "Apa hubungan nilai di dua masukan berlawanan?"
+        },
+        {
+          "do": "Baca nilai",
+          "why": "Kedua masukan berjarak sama dari nol.",
+          "ask": "Berapa tinggi yang diketahui?",
+          "a": "b",
+          "l": "f(-#a#) ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "3..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "owner": "t_def",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pakai $f'(x) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(x + h) - f(x)}{h}$ untuk menurunkan $f(x) = #a*x**2+b*x#$.",
+      "ans": "2*a*x+b",
+      "bad": {
+        "0": [
+          "",
+          "Kalau $h = 0$ dimasukkan terlalu awal, hasilnya $\\frac{0}{0}$, bukan $0$. Coret dulu $h$ di penyebut."
+        ],
+        "2*a*x+a*h+b": [
+          "",
+          "Hasil baginya sudah benar. Tinggal limitnya: apa yang terjadi pada $#a#h$ saat $h \\to 0$?"
+        ],
+        "2*a*x": [
+          "c_fn_xh",
+          "Suku $x^2$-nya benar. Suku $#b*x#$ juga berubah menjadi $#b#(x + h)$. Berapa selisihnya?"
+        ],
+        "a*x+b": [
+          "b_sq",
+          "Periksa $(x + h)^2$. Suku tengahnya $2xh$, bukan $xh$."
+        ]
+      },
+      "labels": [
+        "$f'(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung f(x + h)",
+          "line": "f(x+h) = #a#(x+h)^2 #+b#(x+h)",
+          "skill": "c_fn_xh",
+          "why": "Setiap $x$ diganti $x + h$, termasuk pada suku $#b*x#$.",
+          "ask": "Apa $f(x + h)$ jika setiap $x$ diganti $x + h$?",
+          "a": "a*(x+h)**2+b*(x+h)",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Jabarkan",
+          "skill": "b_sq",
+          "why": "$(x+h)^2 = x^2 + 2xh + h^2$, lalu kalikan $#a#$ dan $#b#$ ke dalam.",
+          "ask": "Berapa $(x + h)^2$ kalau dijabarkan?",
+          "a": "expand(a*(x+h)**2+b*(x+h))",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Kurangi f(x)",
+          "skill": "b_dist_sub",
+          "why": "Semua suku tanpa $h$ habis. Kalau ada yang tersisa, periksa lagi tanda minusnya.",
+          "ask": "Suku mana saja yang habis setelah dikurangi $f(x)$?",
+          "a": "2*a*x*h+a*h**2+b*h",
+          "l": "f(x+h) - f(x) ="
+        },
+        {
+          "do": "Bagi dengan h",
+          "skill": "b_rat_cancel",
+          "why": "Setiap suku punya faktor $h$, jadi $h$ bisa dicoret selama $h \\neq 0$.",
+          "ask": "Setelah $h$ dikeluarkan dari setiap suku, apa yang tersisa?",
+          "a": "2*a*x+a*h+b",
+          "l": "\\dfrac{f(x+h) - f(x)}{h} ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_idea",
+          "why": "Sekarang $h$ boleh menuju $0$: penyebutnya sudah tidak ada.",
+          "ask": "Apa yang tersisa saat $h \\to 0$?",
+          "a": "2*a*x+b",
+          "l": "f'(x) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(a*(x+h)**2+b*(x+h)-(a*x**2+b*x))/h",
+          "h",
+          "0"
+        ]
+      },
+      "first": {
+        "a": 3,
+        "b": 5
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun langkah menurunkan $f(x) = x^2 + #a#x$ dari definisi. Satu baris tidak dipakai.",
+      "items": [
+        "$\\displaystyle\\lim_{h \\to 0} \\dfrac{(x+h)^2 + #a#(x+h) - (x^2 + #a#x)}{h}$",
+        "$\\displaystyle\\lim_{h \\to 0} \\dfrac{2xh + h^2 + #a#h}{h}$",
+        "$\\displaystyle\\lim_{h \\to 0} (2x + h + #a#)$",
+        "$2x + #a#$"
+      ],
+      "extra": [
+        "$\\displaystyle\\lim_{h \\to 0} \\dfrac{h^2 + #a#h}{h}$"
+      ],
+      "msg": "Baris yang tidak dipakai kehilangan $2xh$: ia muncul kalau $(x+h)^2$ dianggap $x^2 + h^2$.",
+      "params": {
+        "a": "2..14"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Seorang teman menurunkan $f(x) = x^2 - #a#x$ dari definisi. Ketuk baris pertama yang salah.",
+      "lines": [
+        "f(x+h) = x^2 + 2xh + h^2 - #a#x - #a#h",
+        "f(x+h) - f(x) = x^2 + 2xh + h^2 - #a#x - #a#h - x^2 - #a#x",
+        "= 2xh + h^2 - #2*a#x - #a#h",
+        "\\dfrac{f(x+h) - f(x)}{h} = 2x + h - #a# - \\dfrac{#2*a#x}{h}"
+      ],
+      "wrong": 1,
+      "fix": "f(x+h) - f(x) = x^2 + 2xh + h^2 - #a#x - #a#h - x^2 + #a#x",
+      "tag": "b_dist_sub",
+      "msg": "Yang dikurangkan adalah seluruh $f(x)$, jadi $-(x^2 - #a#x) = -x^2 + #a#x$. Tandanya: suku tanpa $h$ tidak habis, dan $\\frac{#2*a#x}{h}$ tidak punya limit.",
+      "params": {
+        "a": "2..14"
+      }
+    }
+  ]
+}

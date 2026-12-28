@@ -1,0 +1,192 @@
+{
+  "owner": "t_chain_root",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\sqrt{#a*x**2+b#}$.",
+      "ans": "a*x/sqrt(a*x**2+b)",
+      "bad": {
+        "1/(2*sqrt(a*x**2+b))": [
+          "t_chain",
+          "Turunan akarnya sudah benar. Masih harus dikali turunan isinya."
+        ],
+        "1/(2*sqrt(2*a*x))": [
+          "t_chain",
+          "$#2*a*x#$ memang turunan dalamnya. Apakah ia mengganti isi akar, atau mengalikan?"
+        ],
+        "sqrt(2*a*x)": [
+          "t_powfr",
+          "Yang diturunkan hanya isinya. Akarnya sendiri juga fungsi: $u^{1/2}$."
+        ],
+        "a*x*sqrt(a*x**2+b)": [
+          "a_fr_addint",
+          "Turunan dalamnya benar. Berapa $\\frac{1}{2} - 1$? Akarnya pindah ke penyebut."
+        ],
+        "2*a*x/sqrt(a*x**2+b)": [
+          "t_powfr",
+          "Hampir. Pangkat $\\frac{1}{2}$ yang turun ke depan belum ikut dikalikan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "t_layers",
+          "why": "$y = \\sqrt{u} = u^{1/2}$.",
+          "ask": "Apa isi akarnya?",
+          "a": "a*x**2+b",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_lin",
+          "why": "Konstanta $#b#$ hilang.",
+          "ask": "Berapa turunan $#a*x**2+b#$?",
+          "a": "2*a*x",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = \\dfrac{1}{2}u^{-1/2} = \\dfrac{1}{2\\sqrt{u}}",
+          "skill": "t_powfr",
+          "why": "$\\frac{1}{2} - 1 = -\\frac{1}{2}$, dan pangkat negatif berarti pindah ke penyebut.",
+          "ask": "Berapa turunan $u^{1/2}$ terhadap $u$?"
+        },
+        {
+          "do": "Kalikan",
+          "line": "y' = \\dfrac{#2*a*x#}{2\\sqrt{#a*x**2+b#}} = #a*x/sqrt(a*x**2+b)#",
+          "skill": "t_chain",
+          "why": "$\\frac{#2*a#}{2} = #a#$.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "a*x/sqrt(a*x**2+b)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "sqrt(a*x**2+b)",
+          "y'": "a*x/sqrt(a*x**2+b)"
+        }
+      },
+      "first": {
+        "a": 1,
+        "b": 9
+      },
+      "params": {
+        "a": "1..5",
+        "b": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{#k#}{(#a*x+b#)^{#n#}}$.",
+      "ans": "-k*n*a/(a*x+b)**(n+1)",
+      "bad": {
+        "-k*n/(a*x+b)**(n+1)": [
+          "t_chain",
+          "Luarnya sudah benar. Masih harus dikali turunan $#a*x+b#$."
+        ],
+        "k*n*a/(a*x+b)**(n+1)": [
+          "t_powfr",
+          "Hampir. Pangkat yang turun ke depan adalah $-#n#$."
+        ],
+        "-k*n*a/(a*x+b)**(n-1)": [
+          "a_neg_sub",
+          "Pengalinya benar. Berapa $-#n# - 1$?"
+        ],
+        "k/(n*a*(a*x+b)**(n-1))": [
+          "b_exp_negx",
+          "Yang diturunkan baru penyebutnya. Tulis dulu $y = #k#(#a*x+b#)^{-#n#}$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(a,abs(b))==1",
+      "steps": [
+        {
+          "do": "Tulis sebagai pangkat",
+          "line": "y = #k#(#a*x+b#)^{-#n#}",
+          "skill": "b_exp_negx",
+          "why": "$\\frac{1}{u^{#n#}} = u^{-#n#}$. Ini lebih singkat daripada aturan hasil bagi.",
+          "ask": "Bagaimana pecahan ini ditulis dengan pangkat negatif?"
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = #-k*n#u^{#-n-1#}",
+          "skill": "t_powfr",
+          "why": "$#k# \\cdot (-#n#) = #-k*n#$ dan $-#n# - 1 = #-n-1#$.",
+          "ask": "Berapa turunan $#k#u^{-#n#}$ terhadap $u$?"
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_lin",
+          "why": "$u = #a*x+b#$ adalah garis dengan kemiringan $#a#$.",
+          "ask": "Berapa turunan $#a*x+b#$?",
+          "a": "a",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "t_chain",
+          "why": "$#-k*n# \\cdot #a# = #-k*n*a#$, dan $u^{#-n-1#}$ kembali ke penyebut.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "-k*n*a/(a*x+b)**(n+1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "k/(a*x+b)**n",
+          "y'": "-k*n*a/(a*x+b)**(n+1)"
+        }
+      },
+      "first": {
+        "k": 2,
+        "a": 3,
+        "b": 1,
+        "n": 2
+      },
+      "params": {
+        "k": "1..4",
+        "a": "2..5",
+        "b": [
+          -5,
+          -3,
+          -1,
+          1,
+          3,
+          4
+        ],
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Ketuk baris pertama yang salah.",
+      "lines": [
+        "y = \\sqrt{x^2 + #a*a#}",
+        "y = x + #a#",
+        "y' = 1"
+      ],
+      "wrong": 1,
+      "fix": "y = (x^2 + #a*a#)^{1/2}",
+      "tag": "b_rad_sum",
+      "msg": "Akar tidak bisa dibagi ke penjumlahan. Coba $x = #a#$: $\\sqrt{#a*a# + #a*a#} = #a*sqrt(2)#$, bukan $#2*a#$. Turunan yang benar $\\dfrac{x}{\\sqrt{x^2 + #a*a#}}$.",
+      "params": {
+        "a": "2..13"
+      }
+    }
+  ]
+}

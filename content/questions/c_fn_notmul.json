@@ -1,0 +1,68 @@
+{
+  "owner": "c_fn_notmul",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Untuk fungsi $f$ sembarang, mana yang selalu benar?",
+      "right": "$#n#f(x) + f(x) = #n+1#f(x)$",
+      "wrongs": [
+        [
+          "$f(#n#x) = #n#f(x)$",
+          "",
+          "Coba $f(x)=x^2$ dan $x=1$. Bandingkan $#n#^2$ dengan $#n#$."
+        ],
+        [
+          "$f(x + #n#) = f(x) + f(#n#)$",
+          "",
+          "Coba aturan kuadrat. Adakah suku silang di ruas kanan?"
+        ],
+        [
+          "$f(x + #n#) = f(x) + #n#$",
+          "",
+          "Ambil $f(x)=0$ untuk semua $x$. Berapa masing-masing ruas?"
+        ]
+      ],
+      "msg": "Jika $u=f(x)$, menjumlahkan $#n#u+u$ memberi $#n+1#u$ untuk nilai $u$ apa pun.",
+      "params": {
+        "n": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^2$, berapa $f(#a# + #b#) - f(#a#)$?",
+      "ans": "(a+b)**2-a**2",
+      "bad": {
+        "b**2": [
+          "",
+          "Itu $f(#b#)$. Bandingkan dengan selisih dua kuadrat di soal."
+        ],
+        "b": [
+          "",
+          "Itu perubahan masukan. Bagaimana dengan perubahan hasil kuadratnya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung nilai baru",
+          "line": "f(#a#+#b#)=#a+b#^2=#(a+b)**2#",
+          "skill": "c_fn_eval",
+          "why": "Penjumlahan di dalam kurung menentukan masukan sebelum fungsi bekerja.",
+          "ask": "Apa yang dikuadratkan pada suku pertama?",
+          "a": "(a+b)**2",
+          "l": "f(#a+b#) ="
+        },
+        {
+          "do": "Kurangi nilai awal",
+          "line": "#(a+b)**2#-#a*a#=#(a+b)**2-a*a#",
+          "why": "Nilai yang dikurangkan adalah $f(#a#)=#a*a#$.",
+          "ask": "Berapa selisih kedua keluaran?",
+          "a": "(a+b)**2-a**2"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..5"
+      }
+    }
+  ]
+}

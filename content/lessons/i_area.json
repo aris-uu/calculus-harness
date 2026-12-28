@@ -1,0 +1,39 @@
+{
+  "skill": "i_area",
+  "idea": "Luas di antara dua kurva adalah integral dari kurva atas dikurangi kurva bawah. Kalau daerahnya tertutup, batas integralnya adalah titik potong kedua kurva. Geser $b$ untuk melihat luasnya bertambah.",
+  "rule": "A=\\int_a^b [f(x)-g(x)]\\,dx\\quad(f\\ge g)",
+  "viz": {
+    "x": [
+      -0.5,
+      3.5
+    ],
+    "y": [
+      -1,
+      8
+    ],
+    "fns": [
+      "2*x",
+      "x**2-x"
+    ],
+    "sliders": [
+      [
+        "b",
+        0,
+        3,
+        0.1,
+        2.5
+      ]
+    ],
+    "fill_": {
+      "fn": 0,
+      "g": 1,
+      "lo": 0,
+      "hi": "b"
+    },
+    "vlines": [
+      "b"
+    ]
+  },
+  "trap": "Tertukar antara kurva atas dan kurva bawah. Kalau luasnya keluar negatif, periksa lagi urutannya.",
+  "ex": 1
+}

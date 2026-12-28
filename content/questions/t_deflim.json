@@ -1,0 +1,166 @@
+{
+  "owner": "t_deflim",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\displaystyle\\lim_{h \\to 0} \\dfrac{(#c# + h)^{#n#} - #c**n#}{h}$ adalah turunan dari fungsi apa, di titik mana?",
+      "right": "$f(x) = x^{#n#}$ di $x = #c#$",
+      "wrongs": [
+        [
+          "$f(x) = x^{#n#}$ di $x = 0$",
+          "",
+          "Yang menuju $0$ adalah $h$. Bilangan yang ditambah $h$ adalah titiknya."
+        ],
+        [
+          "$f(x) = #n#x^{#n-1#}$ di $x = #c#$",
+          "",
+          "Itu sudah turunannya. Yang ditanya fungsi sebelum diturunkan: apa yang dipangkatkan $#n#$?"
+        ],
+        [
+          "$f(x) = (x + #c#)^{#n#}$ di $x = #c#$",
+          "c_fn_xh",
+          "Kalau begitu, $f(#c# + h) = (#2*c# + h)^{#n#}$. Cocokkah dengan limitnya?"
+        ]
+      ],
+      "where": "c**n<700",
+      "msg": "$f(#c# + h) = (#c# + h)^{#n#}$ dan $f(#c#) = #c#^{#n#} = #c**n#$ cocok dengan $f(x) = x^{#n#}$ di $x = #c#$.",
+      "params": {
+        "c": [
+          2,
+          3,
+          4
+        ],
+        "n": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{h \\to 0} \\dfrac{(#c# + h)^{#n#} - #c**n#}{h}$? Baca sebagai turunan, tanpa menjabarkan.",
+      "ans": "n*c**(n-1)",
+      "bad": {
+        "0": [
+          "",
+          "Pembilangnya memang menuju $0$, tetapi penyebutnya juga. Bentuk apa ini?"
+        ],
+        "c**n": [
+          "t_notation",
+          "Itu $f(#c#)$. Limit ini adalah $f'(#c#)$."
+        ],
+        "c**(n-1)": [
+          "t_pow",
+          "Fungsi dan titiknya sudah benar. Pangkat $#n#$ seharusnya turun ke depan."
+        ]
+      },
+      "where": "c**(n-1)<130",
+      "steps": [
+        {
+          "do": "Cocokkan bentuknya",
+          "line": "f(x) = x^{#n#}, \\quad a = #c#",
+          "why": "$f(#c# + h) = (#c# + h)^{#n#}$ dan $f(#c#) = #c**n#$.",
+          "ask": "Fungsi apa yang nilainya $(#c# + h)^{#n#}$ di $x = #c# + h$?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_pow",
+          "why": "Limitnya adalah $f'(#c#)$, jadi aturan pangkat bisa dipakai.",
+          "ask": "Berapa turunan $x^{#n#}$?",
+          "a": "n*x**(n-1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Masukkan titiknya",
+          "skill": "t_at",
+          "why": "$#n# \\cdot #c#^{#n-1#} = #n*c**(n-1)#$.",
+          "ask": "Berapa $f'(#c#)$?",
+          "a": "n*c**(n-1)",
+          "l": "f'(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x**n",
+          "f'(x)": "n*x**(n-1)",
+          "f'(#c#)": "n*c**(n-1)"
+        }
+      },
+      "first": {
+        "c": 2,
+        "n": 5
+      },
+      "params": {
+        "c": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "n": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{x \\to #c*c#} \\dfrac{\\sqrt{x} - #c#}{x - #c*c#}$? Baca sebagai turunan $\\sqrt{x}$.",
+      "ans": "Rational(1,2*c)",
+      "bad": {
+        "0": [
+          "",
+          "Pembilangnya memang menuju $0$, tetapi penyebutnya juga. Bentuk apa ini?"
+        ],
+        "c": [
+          "t_notation",
+          "Itu $f(#c*c#) = \\sqrt{#c*c#}$. Limit ini adalah $f'(#c*c#)$."
+        ],
+        "Rational(1,2*c*c)": [
+          "a_sqrt",
+          "Turunannya $\\frac{1}{2\\sqrt{x}}$. Berapa $\\sqrt{#c*c#}$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cocokkan bentuknya",
+          "line": "f(x) = \\sqrt{x}, \\quad a = #c*c#, \\quad f(a) = #c#",
+          "why": "Bentuknya $\\frac{f(x) - f(a)}{x - a}$ dengan $x \\to a$.",
+          "ask": "Apa $f$ dan apa $a$ di limit ini?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_powfr",
+          "why": "$\\sqrt{x} = x^{1/2}$.",
+          "ask": "Berapa turunan $\\sqrt{x}$?",
+          "a": "1/(2*sqrt(x))",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Masukkan titiknya",
+          "skill": "t_at",
+          "why": "$\\sqrt{#c*c#} = #c#$.",
+          "ask": "Berapa $f'(#c*c#)$?",
+          "a": "Rational(1,2*c)",
+          "l": "f'(#c*c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "sqrt(x)",
+          "f'(x)": "1/(2*sqrt(x))",
+          "f'(#c*c#)": "1/(2*c)"
+        }
+      },
+      "first": {
+        "c": 3
+      },
+      "params": {
+        "c": "2..12"
+      }
+    }
+  ]
+}

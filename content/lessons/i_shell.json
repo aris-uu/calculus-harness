@@ -1,0 +1,48 @@
+{
+  "skill": "i_shell",
+  "idea": "Ambil pita tipis yang sejajar dengan sumbu putar. Kalau diputar, pita itu menjadi kulit tabung, dan kalau dibuka menjadi lembaran sepanjang $2\\pi r$, setinggi $h$, setebal $dx$. Di gambar, sumbu putarnya garis $x=-1$; geser $t$ untuk melihat $r$ dan $h$ berubah.",
+  "rule": "V=2\\pi\\int_a^b r\\cdot h\\,dx",
+  "viz": {
+    "x": [
+      -1.5,
+      4
+    ],
+    "y": [
+      -0.5,
+      5
+    ],
+    "fns": [
+      "3-x"
+    ],
+    "sliders": [
+      [
+        "t",
+        0,
+        3,
+        0.1,
+        1.5
+      ]
+    ],
+    "fill_": {
+      "fn": 0,
+      "lo": 0,
+      "hi": 3
+    },
+    "vlines": [
+      -1,
+      "t"
+    ],
+    "pts": [
+      [
+        "t",
+        "3-t"
+      ],
+      [
+        "t",
+        0
+      ]
+    ]
+  },
+  "trap": "Selalu memakai $r=x$. Itu hanya benar kalau sumbu putarnya sumbu-$y$. Untuk sumbu putar $x=-1$, jaraknya $r=x+1$.",
+  "ex": 1
+}

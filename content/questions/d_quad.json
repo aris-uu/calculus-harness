@@ -1,0 +1,194 @@
+{
+  "owner": "d_quad",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:r[0]#$ dan $#s:r[1]#$. Sudut $\\theta$ ada di kuadran",
+      "right": "#s:r[2]#",
+      "wrongs": [
+        [
+          "#s:r[3]#",
+          "",
+          "#s:r[6]#"
+        ],
+        [
+          "#s:r[4]#",
+          "",
+          "#s:r[7]#"
+        ],
+        [
+          "#s:r[5]#",
+          "",
+          "#s:r[8]#"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pakai syarat pertama",
+          "line": "#s:r[0]#:\\ \\text{kuadran #s:r[9]#}",
+          "why": "$\\sin$ positif di atas sumbu-$x$, $\\cos$ positif di kanan sumbu-$y$, dan $\\tan$ positif kalau keduanya bertanda sama.",
+          "ask": "Di kuadran mana saja syarat pertama terpenuhi?"
+        },
+        {
+          "do": "Pakai syarat kedua",
+          "line": "#s:r[1]#:\\ \\text{kuadran #s:r[10]#}",
+          "why": "Tanda koordinat titik menentukan jawabannya.",
+          "ask": "Di kuadran mana saja syarat kedua terpenuhi?"
+        },
+        {
+          "do": "Ambil yang sama",
+          "line": "\\text{kuadran #s:r[2]#}",
+          "why": "Kedua syarat harus berlaku sekaligus.",
+          "ask": "Kuadran mana yang memenuhi keduanya?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\sin\\theta < 0",
+            "\\cos\\theta > 0",
+            "IV",
+            "I",
+            "II",
+            "III",
+            "Di kuadran I, $x$ dan $y$ positif, jadi $\\sin$, $\\cos$, dan $\\tan$ semuanya positif.",
+            "Di kuadran II, $x$ negatif dan $y$ positif, jadi hanya $\\sin$ yang positif.",
+            "Di kuadran III, $x$ dan $y$ negatif, jadi hanya $\\tan$ yang positif.",
+            "III, IV",
+            "I, IV"
+          ],
+          [
+            "\\sin\\theta > 0",
+            "\\cos\\theta < 0",
+            "II",
+            "I",
+            "III",
+            "IV",
+            "Di kuadran I, $x$ dan $y$ positif, jadi $\\sin$, $\\cos$, dan $\\tan$ semuanya positif.",
+            "Di kuadran III, $x$ dan $y$ negatif, jadi hanya $\\tan$ yang positif.",
+            "Di kuadran IV, $x$ positif dan $y$ negatif, jadi hanya $\\cos$ yang positif.",
+            "I, II",
+            "II, III"
+          ],
+          [
+            "\\sin\\theta < 0",
+            "\\cos\\theta < 0",
+            "III",
+            "I",
+            "II",
+            "IV",
+            "Di kuadran I, $x$ dan $y$ positif, jadi $\\sin$, $\\cos$, dan $\\tan$ semuanya positif.",
+            "Di kuadran II, $x$ negatif dan $y$ positif, jadi hanya $\\sin$ yang positif.",
+            "Di kuadran IV, $x$ positif dan $y$ negatif, jadi hanya $\\cos$ yang positif.",
+            "III, IV",
+            "II, III"
+          ],
+          [
+            "\\tan\\theta < 0",
+            "\\sin\\theta > 0",
+            "II",
+            "I",
+            "III",
+            "IV",
+            "Di kuadran I, $x$ dan $y$ positif, jadi $\\sin$, $\\cos$, dan $\\tan$ semuanya positif.",
+            "Di kuadran III, $x$ dan $y$ negatif, jadi hanya $\\tan$ yang positif.",
+            "Di kuadran IV, $x$ positif dan $y$ negatif, jadi hanya $\\cos$ yang positif.",
+            "II, IV",
+            "I, II"
+          ],
+          [
+            "\\tan\\theta < 0",
+            "\\cos\\theta > 0",
+            "IV",
+            "I",
+            "II",
+            "III",
+            "Di kuadran I, $x$ dan $y$ positif, jadi $\\sin$, $\\cos$, dan $\\tan$ semuanya positif.",
+            "Di kuadran II, $x$ negatif dan $y$ positif, jadi hanya $\\sin$ yang positif.",
+            "Di kuadran III, $x$ dan $y$ negatif, jadi hanya $\\tan$ yang positif.",
+            "II, IV",
+            "I, IV"
+          ],
+          [
+            "\\tan\\theta > 0",
+            "\\sin\\theta < 0",
+            "III",
+            "I",
+            "II",
+            "IV",
+            "Di kuadran I, $x$ dan $y$ positif, jadi $\\sin$, $\\cos$, dan $\\tan$ semuanya positif.",
+            "Di kuadran II, $x$ negatif dan $y$ positif, jadi hanya $\\sin$ yang positif.",
+            "Di kuadran IV, $x$ positif dan $y$ negatif, jadi hanya $\\cos$ yang positif.",
+            "I, III",
+            "III, IV"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di kuadran #s:r[0]#, mana yang positif?",
+      "right": "$#s:r[1]#\\theta$",
+      "wrongs": [
+        [
+          "$#s:r[2]#\\theta$",
+          "",
+          "Di kuadran #s:r[0]# berlaku $#s:r[4]#$. Jadi apa tanda $#s:r[2]#\\theta$?"
+        ],
+        [
+          "$#s:r[3]#\\theta$",
+          "",
+          "Di kuadran #s:r[0]# berlaku $#s:r[4]#$. Jadi apa tanda $#s:r[3]#\\theta$?"
+        ],
+        [
+          "semuanya",
+          "",
+          "Itu hanya terjadi di kuadran I, saat $x$ dan $y$ sama-sama positif."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Baca tanda koordinat",
+          "line": "#s:r[4]#",
+          "skill": "c_coord",
+          "why": "Kuadran dihitung berlawanan arah jarum jam mulai dari kanan atas.",
+          "ask": "Di kiri atau kanan? Di atas atau bawah?"
+        },
+        {
+          "do": "Tentukan tandanya",
+          "line": "#s:r[5]#",
+          "why": "$\\sin$ adalah $y$, $\\cos$ adalah $x$, dan $\\tan$ adalah $y$ dibagi $x$.",
+          "ask": "Apa tanda $\\sin$, $\\cos$, dan hasil baginya?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "II",
+            "\\sin",
+            "\\cos",
+            "\\tan",
+            "x<0,\\ y>0",
+            "\\sin\\theta>0,\\ \\cos\\theta<0,\\ \\tan\\theta<0"
+          ],
+          [
+            "III",
+            "\\tan",
+            "\\sin",
+            "\\cos",
+            "x<0,\\ y<0",
+            "\\sin\\theta<0,\\ \\cos\\theta<0,\\ \\tan\\theta>0"
+          ],
+          [
+            "IV",
+            "\\cos",
+            "\\sin",
+            "\\tan",
+            "x>0,\\ y<0",
+            "\\sin\\theta<0,\\ \\cos\\theta>0,\\ \\tan\\theta<0"
+          ]
+        ]
+      }
+    }
+  ]
+}

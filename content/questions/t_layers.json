@@ -1,0 +1,520 @@
+{
+  "owner": "t_layers",
+  "questions": [
+    {
+      "kind": "tap",
+      "prompt": "$y = \\cos^{#n#}(#a*x**2-b*x#)$. Ketuk fungsi paling dalam: yang dihitung pertama.",
+      "expr": "y = <<all:<<c:\\cos>><<n:^{#n#}>>\\left( <<u:#a*x**2-b*x#>> \\right)>>",
+      "right": "u",
+      "wrong": {
+        "c": [
+          "t_input",
+          "Sebelum $\\cos$ bisa bekerja, ia butuh masukan. Apa yang harus dihitung dulu?"
+        ],
+        "n": [
+          "d_trig_pow",
+          "Pangkat $#n#$ dikerjakan terakhir, pada hasil $\\cos$."
+        ],
+        "all": [
+          "",
+          "Itu seluruh $y$. Bagian mana yang dihitung paling awal?"
+        ]
+      },
+      "msg": "Urutannya: hitung $#a*x**2-b*x#$, ambil $\\cos$-nya, lalu pangkatkan $#n#$.",
+      "first": {
+        "a": 4,
+        "b": 2,
+        "n": 3
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..7",
+        "n": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tulis $y = #s:t[0]#$ sebagai fungsi luar dan fungsi dalam.",
+      "ans": [
+        "t[1]",
+        "t[2]"
+      ],
+      "bad": {
+        "x": [
+          "",
+          "$u = x$ memang bisa, tetapi tidak memecah apa pun. Apa yang dihitung dulu sebelum fungsi luarnya bekerja?"
+        ],
+        "t[3]": [
+          "",
+          "Tertukar: itu fungsi luarnya. $u$ adalah yang dihitung pertama."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$u =$",
+        "$y =$ (dalam $u$)"
+      ],
+      "where": "t[3]!=t[1]",
+      "steps": [
+        {
+          "do": "Cari yang dihitung pertama",
+          "skill": "t_input",
+          "why": "Untuk satu nilai $x$, inilah yang harus dihitung sebelum fungsi luarnya bisa bekerja.",
+          "ask": "Kalau $x$ diberi nilai, apa yang kamu hitung pertama?",
+          "a": "t[1]",
+          "l": "u ="
+        },
+        {
+          "do": "Ganti dengan u",
+          "skill": "c_decomp",
+          "why": "Sisanya, dengan $u$ di tempat isinya, adalah fungsi luar.",
+          "ask": "Bagaimana bentuk $y$ kalau seluruh isinya ditulis $u$?",
+          "a": "t[2]",
+          "l": "y ="
+        }
+      ],
+      "first": {
+        "t": [
+          "\\sin(3 x^{2} + 1)",
+          {
+            "$expr": "3*x**2 + 1"
+          },
+          {
+            "$expr": "sin(u)"
+          },
+          {
+            "$expr": "sin(x)"
+          }
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            "\\sqrt{3 x^{2} + 1}",
+            {
+              "$expr": "3*x**2 + 1"
+            },
+            {
+              "$expr": "sqrt(u)"
+            },
+            {
+              "$expr": "sqrt(x)"
+            }
+          ],
+          [
+            "\\sqrt{x^{3} - 2 x}",
+            {
+              "$expr": "x**3 - 2*x"
+            },
+            {
+              "$expr": "sqrt(u)"
+            },
+            {
+              "$expr": "sqrt(x)"
+            }
+          ],
+          [
+            "\\sqrt{5 x + 4}",
+            {
+              "$expr": "5*x + 4"
+            },
+            {
+              "$expr": "sqrt(u)"
+            },
+            {
+              "$expr": "sqrt(x)"
+            }
+          ],
+          [
+            "\\sqrt{x^{2} + 7}",
+            {
+              "$expr": "x**2 + 7"
+            },
+            {
+              "$expr": "sqrt(u)"
+            },
+            {
+              "$expr": "sqrt(x)"
+            }
+          ],
+          [
+            "\\sin(3 x^{2} + 1)",
+            {
+              "$expr": "3*x**2 + 1"
+            },
+            {
+              "$expr": "sin(u)"
+            },
+            {
+              "$expr": "sin(x)"
+            }
+          ],
+          [
+            "\\sin(x^{3} - 2 x)",
+            {
+              "$expr": "x**3 - 2*x"
+            },
+            {
+              "$expr": "sin(u)"
+            },
+            {
+              "$expr": "sin(x)"
+            }
+          ],
+          [
+            "\\sin(5 x + 4)",
+            {
+              "$expr": "5*x + 4"
+            },
+            {
+              "$expr": "sin(u)"
+            },
+            {
+              "$expr": "sin(x)"
+            }
+          ],
+          [
+            "\\sin(x^{2} + 7)",
+            {
+              "$expr": "x**2 + 7"
+            },
+            {
+              "$expr": "sin(u)"
+            },
+            {
+              "$expr": "sin(x)"
+            }
+          ],
+          [
+            "\\cos(3 x^{2} + 1)",
+            {
+              "$expr": "3*x**2 + 1"
+            },
+            {
+              "$expr": "cos(u)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\cos(x^{3} - 2 x)",
+            {
+              "$expr": "x**3 - 2*x"
+            },
+            {
+              "$expr": "cos(u)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\cos(5 x + 4)",
+            {
+              "$expr": "5*x + 4"
+            },
+            {
+              "$expr": "cos(u)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\cos(x^{2} + 7)",
+            {
+              "$expr": "x**2 + 7"
+            },
+            {
+              "$expr": "cos(u)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\left(3 x^{2} + 1\\right)^5",
+            {
+              "$expr": "3*x**2 + 1"
+            },
+            {
+              "$expr": "u**5"
+            },
+            {
+              "$expr": "x**5"
+            }
+          ],
+          [
+            "\\left(x^{3} - 2 x\\right)^5",
+            {
+              "$expr": "x**3 - 2*x"
+            },
+            {
+              "$expr": "u**5"
+            },
+            {
+              "$expr": "x**5"
+            }
+          ],
+          [
+            "\\left(5 x + 4\\right)^5",
+            {
+              "$expr": "5*x + 4"
+            },
+            {
+              "$expr": "u**5"
+            },
+            {
+              "$expr": "x**5"
+            }
+          ],
+          [
+            "\\left(x^{2} + 7\\right)^5",
+            {
+              "$expr": "x**2 + 7"
+            },
+            {
+              "$expr": "u**5"
+            },
+            {
+              "$expr": "x**5"
+            }
+          ],
+          [
+            "\\dfrac{1}{3 x^{2} + 1}",
+            {
+              "$expr": "3*x**2 + 1"
+            },
+            {
+              "$expr": "1/u"
+            },
+            {
+              "$expr": "1/x"
+            }
+          ],
+          [
+            "\\dfrac{1}{x^{3} - 2 x}",
+            {
+              "$expr": "x**3 - 2*x"
+            },
+            {
+              "$expr": "1/u"
+            },
+            {
+              "$expr": "1/x"
+            }
+          ],
+          [
+            "\\dfrac{1}{5 x + 4}",
+            {
+              "$expr": "5*x + 4"
+            },
+            {
+              "$expr": "1/u"
+            },
+            {
+              "$expr": "1/x"
+            }
+          ],
+          [
+            "\\dfrac{1}{x^{2} + 7}",
+            {
+              "$expr": "x**2 + 7"
+            },
+            {
+              "$expr": "1/u"
+            },
+            {
+              "$expr": "1/x"
+            }
+          ],
+          [
+            "\\tan(3 x^{2} + 1)",
+            {
+              "$expr": "3*x**2 + 1"
+            },
+            {
+              "$expr": "tan(u)"
+            },
+            {
+              "$expr": "tan(x)"
+            }
+          ],
+          [
+            "\\tan(x^{3} - 2 x)",
+            {
+              "$expr": "x**3 - 2*x"
+            },
+            {
+              "$expr": "tan(u)"
+            },
+            {
+              "$expr": "tan(x)"
+            }
+          ],
+          [
+            "\\tan(5 x + 4)",
+            {
+              "$expr": "5*x + 4"
+            },
+            {
+              "$expr": "tan(u)"
+            },
+            {
+              "$expr": "tan(x)"
+            }
+          ],
+          [
+            "\\tan(x^{2} + 7)",
+            {
+              "$expr": "x**2 + 7"
+            },
+            {
+              "$expr": "tan(u)"
+            },
+            {
+              "$expr": "tan(x)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Urutkan cara menghitung $y = #s:g#^{#n#}(#a*x**2-b*x#)$ di $x = 1$. Satu langkah tidak dipakai.",
+      "items": [
+        "Hitung $#a# \\cdot 1^2 - #b# \\cdot 1 = #a-b#$",
+        "Hitung $#s:g#(#a-b#)$",
+        "Pangkatkan hasilnya dengan $#n#$"
+      ],
+      "extra": [
+        "Kalikan $#s:g#$ dengan $#a-b#$"
+      ],
+      "msg": "$#s:g#$ tidak dikalikan dengan apa pun: ia menerima $#a-b#$ sebagai masukan. Aturan rantai menurunkan lapisan ini dari yang terakhir ke yang pertama.",
+      "first": {
+        "a": 4,
+        "b": 2,
+        "n": 3,
+        "g": "\\cos"
+      },
+      "params": {
+        "a": "4..7",
+        "b": "1..3",
+        "n": [
+          2,
+          3,
+          4
+        ],
+        "g": [
+          "\\cos",
+          "\\sin"
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apa fungsi terluar dari $y = #s:t[0]#$?",
+      "right": "$#s:t[1]#$",
+      "wrongs": [
+        [
+          "$#s:t[2]#$",
+          "",
+          "Itu dihitung lebih awal. Operasi apa yang dikerjakan paling akhir?"
+        ],
+        [
+          "$#s:t[3]#$",
+          "",
+          "Itu dihitung paling awal. Operasi apa yang dikerjakan paling akhir?"
+        ],
+        [
+          "tidak ada, ini hasil kali",
+          "t_input",
+          "Tidak ada dua hal yang dikalikan di sini: yang satu masuk ke dalam yang lain."
+        ]
+      ],
+      "msg": "Operasi yang dikerjakan paling akhir adalah fungsi terluar.",
+      "params": {
+        "t": [
+          [
+            "\\sin^4(3x)",
+            "u^4",
+            "\\sin u",
+            "3x"
+          ],
+          [
+            "\\sin(x^4 + 3)",
+            "\\sin u",
+            "u + 3",
+            "x^4"
+          ],
+          [
+            "\\sqrt{1 + \\cos x}",
+            "\\sqrt{u}",
+            "1 + u",
+            "\\cos x"
+          ],
+          [
+            "\\cos(\\sqrt{x})",
+            "\\cos u",
+            "\\sqrt{u}",
+            "x"
+          ],
+          [
+            "\\cos^3(5x)",
+            "u^3",
+            "\\cos u",
+            "5x"
+          ],
+          [
+            "(1 + \\sin x)^6",
+            "u^6",
+            "1 + u",
+            "\\sin x"
+          ],
+          [
+            "\\tan(x^2 - 1)",
+            "\\tan u",
+            "u - 1",
+            "x^2"
+          ],
+          [
+            "\\dfrac{1}{(2x + 1)^3}",
+            "\\dfrac{1}{u}",
+            "u^3",
+            "2x + 1"
+          ],
+          [
+            "\\sqrt{\\sin(2x)}",
+            "\\sqrt{u}",
+            "\\sin u",
+            "2x"
+          ],
+          [
+            "\\sin(\\cos x^2)",
+            "\\sin u",
+            "\\cos u",
+            "x^2"
+          ],
+          [
+            "\\tan^2(7x)",
+            "u^2",
+            "\\tan u",
+            "7x"
+          ],
+          [
+            "\\cos(1 + x^5)",
+            "\\cos u",
+            "1 + u",
+            "x^5"
+          ]
+        ]
+      }
+    }
+  ]
+}

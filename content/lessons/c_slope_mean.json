@@ -1,0 +1,7 @@
+{
+  "skill": "c_slope_mean",
+  "idea": "Pada garis lurus, kenaikan masukan yang sama selalu memberi perubahan keluaran yang sama. Satuan gradien mengikuti kedua besaran itu.",
+  "rule": "\\Delta y=m\\,\\Delta x",
+  "trap": "Nilai awal bisa besar meskipun lajunya kecil.",
+  "ex": 1
+}

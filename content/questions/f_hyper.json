@@ -1,0 +1,20 @@
+{
+  "owner": "f_hyper",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Asimtot hiperbola $\\dfrac{x^2}{#a*a#} - \\dfrac{y^2}{#b*b#} = 1$ adalah",
+      "right": "$y = \\pm\\dfrac{#b#}{#a#}x$",
+      "wrongs": [
+        "$y = \\pm\\dfrac{#a#}{#b#}x$",
+        "$y = \\pm\\dfrac{#b*b#}{#a*a#}x$",
+        "$x = \\pm #a#$"
+      ],
+      "where": "a!=b and gcd(a,b)==1",
+      "params": {
+        "a": "2..7",
+        "b": "3..9"
+      }
+    }
+  ]
+}

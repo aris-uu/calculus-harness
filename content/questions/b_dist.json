@@ -1,0 +1,96 @@
+{
+  "owner": "b_dist",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $#a#(#b#x + #c#)$",
+      "ans": "a*b*x+a*c",
+      "bad": {
+        "a*b*x+c": [
+          "",
+          "Suku pertama sudah benar. Setiap kelompok juga berisi $#c#$. Ada berapa kelompok?"
+        ],
+        "a*b*x+a+c": [
+          "",
+          "Suku pertama sudah benar. Pada suku kedua kamu menambahkan $#a#$, padahal $#a#$ adalah banyaknya kelompok."
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kalikan suku pertama",
+          "skill": "b_var",
+          "why": "Angka dikalikan dengan angka, sedangkan $x$ tetap.",
+          "ask": "Berapa $#a#$ kali $#b#x$?",
+          "a": "a*b*x",
+          "l": "#a#\\cdot#b#x ="
+        },
+        {
+          "do": "Kalikan suku kedua",
+          "skill": "a_mulfact",
+          "why": "Setiap kelompok membawa $#c#$, dan ada $#a#$ kelompok.",
+          "ask": "Suku mana lagi yang ada di setiap kelompok?",
+          "a": "a*c",
+          "l": "#a#\\cdot#c# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "why": "Suku $x$ dan konstanta tidak sejenis, jadi tetap terpisah.",
+          "ask": "Bagaimana menulis keduanya bersama?",
+          "a": "a*b*x+a*c",
+          "l": "#a#(#b#x+#c#) ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..5",
+        "c": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $x(#a#x - #b#)$",
+      "ans": "a*x**2-b*x",
+      "bad": {
+        "a*x**2-b": [
+          "",
+          "Suku pertama sudah benar. Apakah $x$ di luar juga mengalikan $#b#$?"
+        ],
+        "2*a*x-b*x": [
+          "a_pow",
+          "Suku kedua sudah benar. $x\\cdot x$ kamu tulis sebagai $2x$. Coba $x=5$. Apakah sama?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kalikan suku pertama",
+          "skill": "a_pow",
+          "why": "$x$ muncul dua kali sebagai faktor, jadi menjadi $x^2$.",
+          "ask": "Berapa $x\\cdot#a#x$?",
+          "a": "a*x**2",
+          "l": "x\\cdot#a#x ="
+        },
+        {
+          "do": "Kalikan suku kedua",
+          "skill": "b_terms",
+          "why": "Tanda minus menjadi bagian dari suku $-#b#$.",
+          "ask": "Berapa $x$ kali suku kedua, termasuk tandanya?",
+          "a": "-b*x",
+          "l": "x\\cdot(-#b#) ="
+        },
+        {
+          "do": "Jumlahkan",
+          "why": "$x^2$ dan $x$ tidak sejenis, jadi berhenti di sini.",
+          "ask": "Seperti apa hasil gabungannya?",
+          "a": "a*x**2-b*x",
+          "l": "x(#a#x-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..9"
+      }
+    }
+  ]
+}

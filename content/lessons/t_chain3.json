@@ -1,0 +1,7 @@
+{
+  "skill": "t_chain3",
+  "idea": "Kupas dari luar ke dalam, satu lapis setiap kali. Setiap lapis menyumbang satu faktor, dan isi lapisan itu dibiarkan utuh. Tiga lapis berarti tiga faktor.",
+  "rule": "\\big(\\cos^3 u\\big)' = \\underbrace{3\\cos^2 u}_{\\text{pangkat}} \\cdot \\underbrace{(-\\sin u)}_{\\cos} \\cdot \\underbrace{u'}_{\\text{isi}}",
+  "trap": "Berhenti setelah dua faktor, atau menaruh $u'$ di dalam $\\cos$. Hitung lapisannya: jumlah faktor harus sama.",
+  "ex": 1
+}

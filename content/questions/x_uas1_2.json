@@ -1,0 +1,87 @@
+{
+  "owner": "x_uas1_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan nilai rata-rata $f(x) = #x**2+q#$ pada $[0, #b#]$, lalu semua $c$ di selang itu dengan $f(c)$ sama dengan nilai rata-ratanya.",
+      "ans": [
+        "Rational(b*b,3)+q",
+        "b/sqrt(3)"
+      ],
+      "bad": {
+        "Rational(b**3,3)+q*b": [
+          "i_mvt",
+          "Itu integralnya. Bagi dengan panjang selang."
+        ],
+        "Rational(b*b,2)+q": [
+          "i_mvt",
+          "Itu rata-rata kedua nilai ujung. Rata-rata sebuah fungsi memakai integralnya."
+        ],
+        "Rational(b*b,3)": [
+          "i_mvt",
+          "Suku $#q#$ juga ikut dirata-ratakan."
+        ],
+        "Rational(b,2)": [
+          "i_mvt",
+          "$c$ belum tentu di tengah. Selesaikan $f(c) = f_{\\text{rata}}$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$f_{\\text{rata}} =$",
+        "$c =$"
+      ],
+      "where": "len({b*b//3+q, b**3//3+q*b, b*b//3})==3",
+      "steps": [
+        {
+          "do": "Tulis rumusnya",
+          "line": "f_{\\text{rata}} = \\frac{1}{#b#}\\int_0^{#b#} (#x**2+q#)\\,dx",
+          "skill": "i_mvt",
+          "why": "Integral dibagi panjang selang.",
+          "ask": "Apa arti rata-rata untuk fungsi kontinu?"
+        },
+        {
+          "do": "Hitung integralnya",
+          "line": "\\left[\\frac{x^3}{3} #+q*x#\\right]_0^{#b#} = #Rational(b**3,3)+q*b#",
+          "skill": "i_ftc2",
+          "why": "Nilai di $x = 0$ adalah $0$.",
+          "ask": "Berapa integralnya?"
+        },
+        {
+          "do": "Bagi panjang selang",
+          "skill": "i_mvt",
+          "why": "Panjang selangnya $#b#$.",
+          "ask": "Berapa nilai rata-ratanya?",
+          "a": "Rational(b*b,3)+q",
+          "l": "f_{\\text{rata}} ="
+        },
+        {
+          "do": "Selesaikan $f(c)$",
+          "line": "c^2 #+q# = #Rational(b*b,3)+q# \\;\\Rightarrow\\; c^2 = #Rational(b*b,3)#",
+          "skill": "b_q_sqrt",
+          "why": "Hanya akar positif yang berada di $[0, #b#]$.",
+          "ask": "Nilai $c$ mana yang ada di dalam selang?",
+          "a": "b/sqrt(3)",
+          "l": "c ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "c",
+          [
+            "b/sqrt(3)",
+            "-b/sqrt(3)"
+          ]
+        ]
+      },
+      "params": {
+        "b": [
+          3,
+          6,
+          9
+        ],
+        "q": "1..8"
+      }
+    }
+  ]
+}

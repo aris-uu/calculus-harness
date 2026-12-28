@@ -1,0 +1,7 @@
+{
+  "skill": "p_opt_constraint",
+  "idea": "Kendala menyatakan syarat yang harus dipenuhi setiap rancangan. Tulis hubungan antarukuran, lalu nyatakan satu ukuran lewat yang lain.",
+  "rule": "x^2h=V\\quad\\Rightarrow\\quad h=\\frac{V}{x^2}\\quad(x>0)",
+  "trap": "Menghemat bahan dengan memperkecil volume melanggar syarat jika kapasitas sudah ditetapkan.",
+  "ex": 1
+}

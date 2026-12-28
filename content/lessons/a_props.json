@@ -1,0 +1,7 @@
+{
+  "skill": "a_props",
+  "idea": "Pada penjumlahan atau perkalian, kamu boleh menukar urutan dan mengubah pengelompokan. Kalau satu faktor mengalikan jumlah, setiap suku mendapat faktor itu.",
+  "rule": "a(b+c)=ab+ac",
+  "trap": "Mengubah urutan atau letak kurung pada pengurangan dan pembagian bisa mengubah hasil.",
+  "ex": 1
+}

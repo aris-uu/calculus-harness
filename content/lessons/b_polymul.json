@@ -1,0 +1,7 @@
+{
+  "skill": "b_polymul",
+  "idea": "Caranya sama dengan dua binomial: setiap suku pertama mengalikan seluruh kurung kedua. Lalu kumpulkan suku menurut pangkatnya, dari yang tertinggi.",
+  "rule": "(x-2)(x^2+3x+1)=x(x^2+3x+1)-2(x^2+3x+1)",
+  "trap": "Dua suku kali tiga suku memberi enam hasil kali. Hitung apakah semuanya sudah ada.",
+  "ex": 1
+}

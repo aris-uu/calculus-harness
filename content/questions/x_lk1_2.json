@@ -1,0 +1,78 @@
+{
+  "owner": "x_lk1_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\lim_{x \\to #a#} \\frac{\\sqrt{#x+c*c-a#} - #c#}{x^2 - #a*a#}$.",
+      "ans": "Rational(1,4*a*c)",
+      "bad": {
+        "0": [
+          "l_subst",
+          "Pembilangnya memang menuju $0$, tetapi penyebutnya juga. Bentuk $\\frac{0}{0}$ belum memberi jawaban."
+        ],
+        "Rational(1,2*c)": [
+          "b_fac_ds",
+          "Setelah $x - #a#$ tercoret, penyebutnya masih memuat $x + #a#$."
+        ],
+        "Rational(1,2*a)": [
+          "b_conj",
+          "Bentuk sekawan yang dikalikan ke pembilang juga masuk ke penyebut, dan nilainya di $x = #a#$ adalah $#2*c#$."
+        ],
+        "Rational(c,2*a)": [
+          "b_conj",
+          "Faktor $\\sqrt{#x+c*c-a#} + #c#$ berada di penyebut, dan nilainya $#2*c#$."
+        ]
+      },
+      "where": "c*c!=a and a!=c and 2*a!=c",
+      "steps": [
+        {
+          "do": "Coba substitusi",
+          "line": "\\frac{#c# - #c#}{#a*a# - #a*a#} = \\frac{0}{0}",
+          "skill": "l_subst",
+          "why": "Bentuk tak tentu, jadi pecahannya harus diubah dulu.",
+          "ask": "Apa yang terjadi kalau $x = #a#$ langsung diisi?"
+        },
+        {
+          "do": "Kalikan sekawannya",
+          "line": "\\frac{(#x+c*c-a#) - #c*c#}{(x^2 - #a*a#)\\left(\\sqrt{#x+c*c-a#} + #c#\\right)}",
+          "skill": "b_conj",
+          "why": "$(\\sqrt{u} - #c#)(\\sqrt{u} + #c#) = u - #c*c#$.",
+          "ask": "Bagaimana menghilangkan akar di pembilang?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "\\frac{x - #a#}{(x - #a#)(x + #a#)\\left(\\sqrt{#x+c*c-a#} + #c#\\right)}",
+          "skill": "b_fac_ds",
+          "why": "Pembilangnya menjadi $x - #a#$, dan $x^2 - #a*a#$ selisih kuadrat.",
+          "ask": "Faktor apa yang sama di atas dan di bawah?"
+        },
+        {
+          "do": "Coret",
+          "line": "\\frac{1}{(x + #a#)\\left(\\sqrt{#x+c*c-a#} + #c#\\right)}",
+          "skill": "l_conj",
+          "why": "Pada limit, $x$ mendekati $#a#$ tetapi tidak sama dengan $#a#$.",
+          "ask": "Mengapa $x - #a#$ boleh dicoret?"
+        },
+        {
+          "do": "Isi $x = #a#$",
+          "line": "\\frac{1}{#2*a#\\cdot #2*c#} = #Rational(1,4*a*c)#",
+          "skill": "l_subst",
+          "why": "$#a# + #a# = #2*a#$ dan $#c# + #c# = #2*c#$.",
+          "ask": "Berapa limitnya sekarang?",
+          "a": "Rational(1,4*a*c)"
+        }
+      ],
+      "work": {
+        "limit": [
+          "(sqrt(x+c*c-a)-c)/(x**2-a*a)",
+          "x",
+          "a"
+        ]
+      },
+      "params": {
+        "a": "1..5",
+        "c": "2..5"
+      }
+    }
+  ]
+}

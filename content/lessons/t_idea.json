@@ -1,0 +1,45 @@
+{
+  "skill": "t_idea",
+  "idea": "Kemiringan garis lewat dua titik pada grafik adalah laju rata-rata. Dekatkan titik kedua ke titik pertama: garis itu mendekati garis singgung, dan kemiringannya mendekati laju tepat di titik itu. Laju sesaat itulah turunan.",
+  "rule": "f'(a) = \\text{kemiringan garis singgung di } x = a = \\text{laju perubahan sesaat di } x = a",
+  "viz": {
+    "x": [
+      -1,
+      5
+    ],
+    "y": [
+      -1,
+      9
+    ],
+    "fns": [
+      "x**2/2"
+    ],
+    "sliders": [
+      [
+        "h",
+        ".1",
+        3,
+        ".1",
+        3
+      ]
+    ],
+    "secant": {
+      "fn": 0,
+      "a": "1",
+      "h": "h"
+    },
+    "tangent": {
+      "fn": 0,
+      "at": "1"
+    },
+    "pts": [
+      [
+        "1",
+        "1/2",
+        "P"
+      ]
+    ]
+  },
+  "trap": "Mencampur tinggi dengan laju: $s(2)$ adalah posisi saat $t = 2$, sedangkan $s'(2)$ adalah kecepatannya saat itu.",
+  "ex": 1
+}

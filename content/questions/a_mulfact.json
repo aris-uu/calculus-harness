@@ -1,0 +1,63 @@
+{
+  "owner": "a_mulfact",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #b#$",
+      "ans": "a*b",
+      "bad": {
+        "a*b+a": [
+          "",
+          "Itu hasil $#a#\\times#b+1#$. Ada satu kelompok berlebih."
+        ],
+        "a*b-b": [
+          "",
+          "Itu hasil $#a-1#\\times#b#$. Berapa isi satu kelompok lagi?"
+        ],
+        "a+b": [
+          "",
+          "Jumlah dua bilangan berbeda dari jumlah $#a#$ kelompok yang masing-masing berisi $#b#$."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Mulai dari lima",
+          "line": "5\\times#b#=#5*b#",
+          "why": "Lima kelompok berisi separuh dari isi sepuluh kelompok.",
+          "ask": "Berapa isi lima kelompok?",
+          "a": "5*b",
+          "l": "5\\times#b# ="
+        },
+        {
+          "do": "Hitung sisanya",
+          "line": "#a-5#\\times#b#=#(a-5)*b#",
+          "why": "Dari $#a#$ kelompok, lima sudah dihitung.",
+          "ask": "Berapa isi kelompok yang belum dihitung?",
+          "a": "(a-5)*b",
+          "l": "#a-5#\\times#b# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#5*b#+#(a-5)*b#=#a*b#",
+          "skill": "a_add",
+          "why": "Kedua bagian tadi mencakup tepat $#a#$ kelompok.",
+          "ask": "Berapa isi semua kelompok?",
+          "a": "a*b",
+          "l": "#5*b#+#(a-5)*b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "5\\times#b#": "5*b",
+          "#a-5#\\times#b#": "(a-5)*b",
+          "#5*b#+#(a-5)*b#": "a*b"
+        }
+      },
+      "params": {
+        "a": "6..9",
+        "b": "4..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "skill": "i_area_y",
+  "idea": "Kalau kurvanya berbentuk $x=\\dots$, iris daerahnya mendatar. Panjang tiap pita adalah kurva kanan dikurangi kurva kiri. Integralnya terhadap $y$, dari titik potong bawah sampai titik potong atas; geser $t$ untuk melihat pitanya.",
+  "rule": "A=\\int_c^d [x_{\\text{kanan}}-x_{\\text{kiri}}]\\,dy",
+  "viz": {
+    "x": [
+      -1,
+      5
+    ],
+    "y": [
+      -2,
+      3
+    ],
+    "fns": [
+      "sqrt(x)",
+      {
+        "e": "-sqrt(x)",
+        "c": 1
+      },
+      {
+        "e": "x-2",
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "t",
+        -1,
+        2,
+        0.1,
+        1
+      ]
+    ],
+    "hlines": [
+      "t"
+    ],
+    "pts": [
+      [
+        "t**2",
+        "t"
+      ],
+      [
+        "t+2",
+        "t"
+      ]
+    ]
+  },
+  "trap": "Memakai nilai $x$ dari titik potong sebagai batas. Integralnya terhadap $y$, jadi batasnya nilai $y$.",
+  "ex": 1
+}

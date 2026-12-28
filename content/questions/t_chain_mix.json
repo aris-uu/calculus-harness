@@ -1,0 +1,367 @@
+{
+  "owner": "t_chain_mix",
+  "questions": [
+    {
+      "kind": "match",
+      "prompt": "Aturan mana yang dipakai pertama untuk tiap fungsi?",
+      "pairs": [
+        [
+          "$x^{#n#}\\sin x$",
+          "hasil kali"
+        ],
+        [
+          "$\\sin(x^{#n#})$",
+          "rantai"
+        ],
+        [
+          "$\\dfrac{\\sin x}{x^{#n#}}$",
+          "hasil bagi"
+        ],
+        [
+          "$x^{#n#} + \\sin x$",
+          "jumlah: suku demi suku"
+        ]
+      ],
+      "msg": "Lihat operasi yang dikerjakan terakhir: kali, $\\sin$, bagi, atau tambah.",
+      "params": {
+        "n": "2..13"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = x^{#m#}#s:g[0]#(#g[3]#x)$.",
+      "ans": "m*x**(m-1)*g[1]+x**m*g[2]*g[3]",
+      "bad": {
+        "m*x**(m-1)*g[2]*g[3]": [
+          "t_prod",
+          "Kedua faktor diturunkan sekaligus. Turunkan satu, biarkan yang lain, lalu bergantian."
+        ],
+        "m*x**(m-1)*g[1]+x**m*g[2]": [
+          "t_chain",
+          "Aturan hasil kalinya sudah benar. Turunan $#s:g[0]#(#g[3]#x)$ masih kurang satu faktor."
+        ],
+        "m*x**(m-1)*g[1]-x**m*g[2]*g[3]": [
+          "t_sincos",
+          "Semua bagian sudah ada. Periksa tanda turunan $#s:g[0]#$."
+        ],
+        "m*x**(m-1)*g[1]": [
+          "t_prod",
+          "Itu baru $f'g$. Masih ada $fg'$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Pilih aturan",
+          "line": "f = x^{#m#}, \\quad g = #s:g[0]#(#g[3]#x)",
+          "skill": "t_prod",
+          "why": "Operasi terakhirnya perkalian, jadi mulai dengan aturan hasil kali.",
+          "ask": "Operasi apa yang dikerjakan terakhir?"
+        },
+        {
+          "do": "Turunkan faktor pertama",
+          "skill": "t_pow",
+          "why": "Aturan pangkat.",
+          "ask": "Berapa turunan $x^{#m#}$?",
+          "a": "m*x**(m-1)",
+          "l": "f' ="
+        },
+        {
+          "do": "Turunkan faktor kedua",
+          "skill": "t_chain",
+          "why": "Di sini aturan rantai: turunan isinya $#g[3]#$.",
+          "ask": "Berapa turunan $#s:g[0]#(#g[3]#x)$?",
+          "a": "g[2]*g[3]",
+          "l": "g' ="
+        },
+        {
+          "do": "Susun f′g + fg′",
+          "skill": "t_prod",
+          "why": "$f'g + fg'$.",
+          "ask": "Bagaimana keempat bagian itu digabung?",
+          "a": "m*x**(m-1)*g[1]+x**m*g[2]*g[3]",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x**m*g[1]",
+          "y'": "m*x**(m-1)*g[1]+x**m*g[2]*g[3]"
+        }
+      },
+      "first": {
+        "m": 2,
+        "g": [
+          "\\sin",
+          {
+            "$expr": "sin(3*x)"
+          },
+          {
+            "$expr": "cos(3*x)"
+          },
+          {
+            "$expr": "3"
+          }
+        ]
+      },
+      "params": {
+        "m": "2..5",
+        "g": [
+          [
+            "\\sin",
+            {
+              "$expr": "sin(3*x)"
+            },
+            {
+              "$expr": "cos(3*x)"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(3*x)"
+            },
+            {
+              "$expr": "-sin(3*x)"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(5*x)"
+            },
+            {
+              "$expr": "cos(5*x)"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(5*x)"
+            },
+            {
+              "$expr": "-sin(5*x)"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(7*x)"
+            },
+            {
+              "$expr": "cos(7*x)"
+            },
+            {
+              "$expr": "7"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(7*x)"
+            },
+            {
+              "$expr": "-sin(7*x)"
+            },
+            {
+              "$expr": "7"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(4*x)"
+            },
+            {
+              "$expr": "cos(4*x)"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(4*x)"
+            },
+            {
+              "$expr": "-sin(4*x)"
+            },
+            {
+              "$expr": "4"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = x(#a*x+b#)^{#n#}$ dan faktorkan hasilnya.",
+      "ans": "(a*x+b)**(n-1)*(a*(n+1)*x+b)",
+      "bad": {
+        "n*a*(a*x+b)**(n-1)": [
+          "t_prod",
+          "Itu $f' \\cdot g'$. Uji cara itu pada $x \\cdot x$: apakah hasilnya $2x$?"
+        ],
+        "(a*x+b)**n+n*x*(a*x+b)**(n-1)": [
+          "t_chain",
+          "Aturan hasil kalinya sudah benar. Turunan $(#a*x+b#)^{#n#}$ masih kurang faktor dari isinya."
+        ],
+        "(a*x+b)**n+n*a*(a*x+b)**(n-1)": [
+          "t_prod",
+          "Pada bagian kedua, faktor $x$ dibiarkan, tidak hilang."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(a,abs(b))==1",
+      "steps": [
+        {
+          "do": "Turunkan kedua faktor",
+          "line": "f' = 1, \\quad g' = #n*a#(#a*x+b#)^{#n-1#}",
+          "skill": "t_chain",
+          "why": "$f = x$ dan $g = (#a*x+b#)^{#n#}$. Untuk $g'$ dipakai aturan rantai.",
+          "ask": "Berapa turunan $x$, dan berapa turunan $(#a*x+b#)^{#n#}$?"
+        },
+        {
+          "do": "Susun f′g + fg′",
+          "line": "y' = (#a*x+b#)^{#n#} + #n*a#x(#a*x+b#)^{#n-1#}",
+          "skill": "t_prod",
+          "why": "$f'g + fg'$.",
+          "ask": "Bagaimana keduanya digabung?",
+          "a": "(a*x+b)**n+n*a*x*(a*x+b)**(n-1)",
+          "l": "y' ="
+        },
+        {
+          "do": "Keluarkan faktor bersama",
+          "line": "y' = (#a*x+b#)^{#n-1#}\\big((#a*x+b#) + #n*a#x\\big)",
+          "skill": "b_fac_common",
+          "why": "$(#a*x+b#)^{#n-1#}$ ada di keduanya.",
+          "ask": "Faktor apa yang ada di kedua suku?",
+          "a": "(a*x+b)**(n-1)*(a*x+b+n*a*x)",
+          "l": "y' ="
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "b_like",
+          "why": "Bentuk faktor ini berguna nanti untuk mencari di mana $y' = 0$.",
+          "ask": "Berapa $#a*x# + #n*a*x#$?",
+          "a": "(a*x+b)**(n-1)*(a*(n+1)*x+b)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x*(a*x+b)**n",
+          "y'": "(a*x+b)**(n-1)*(a*(n+1)*x+b)"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": -1,
+        "n": 4
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          -5,
+          -3,
+          -1,
+          1,
+          3,
+          4
+        ],
+        "n": "3..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{x}{\\sqrt{x^2 + #a#}}$ dan sederhanakan.",
+      "ans": "a/(x**2+a)**Rational(3,2)",
+      "bad": {
+        "sqrt(x**2+a)/x": [
+          "t_quot",
+          "Itu $\\dfrac{f'}{g'}$. Pakai $\\dfrac{f'g - fg'}{g^2}$."
+        ],
+        "(sqrt(x**2+a)-x/(2*sqrt(x**2+a)))/(x**2+a)": [
+          "t_chain",
+          "Turunan $\\sqrt{x^2 + #a#}$ masih kurang faktor $2x$ dari isinya."
+        ],
+        "(2*x**2+a)/(x**2+a)**Rational(3,2)": [
+          "t_quot",
+          "Pada hasil bagi, kedua bagian dikurangkan, bukan dijumlahkan."
+        ],
+        "a/sqrt(x**2+a)": [
+          "b_exp_fr_ops",
+          "Pembilangnya sudah benar. Penyebutnya $\\sqrt{x^2 + #a#} \\cdot (x^2 + #a#)$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan atas dan bawah",
+          "line": "f' = 1, \\quad g' = \\dfrac{x}{\\sqrt{x^2 + #a#}}",
+          "skill": "t_chain_root",
+          "why": "$g = \\sqrt{x^2 + #a#}$ memakai aturan rantai: $\\dfrac{2x}{2\\sqrt{x^2 + #a#}}$.",
+          "ask": "Berapa turunan $\\sqrt{x^2 + #a#}$?"
+        },
+        {
+          "do": "Masukkan ke aturan",
+          "line": "y' = \\dfrac{\\sqrt{x^2 + #a#} - \\dfrac{x^2}{\\sqrt{x^2 + #a#}}}{x^2 + #a#}",
+          "skill": "t_quot",
+          "why": "$g^2 = x^2 + #a#$.",
+          "ask": "Bagaimana $\\dfrac{f'g - fg'}{g^2}$ di sini?",
+          "a": "(sqrt(x**2+a)-x**2/sqrt(x**2+a))/(x**2+a)",
+          "l": "y' ="
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "\\text{pembilang} = \\dfrac{(x^2 + #a#) - x^2}{\\sqrt{x^2 + #a#}} = \\dfrac{#a#}{\\sqrt{x^2 + #a#}}",
+          "skill": "b_rat_complex",
+          "why": "$\\sqrt{x^2 + #a#} \\cdot \\sqrt{x^2 + #a#} = x^2 + #a#$.",
+          "ask": "Bagaimana kedua suku pembilang digabung menjadi satu pecahan?"
+        },
+        {
+          "do": "Tulis hasilnya",
+          "skill": "b_exp_fr_ops",
+          "why": "$u^{1/2} \\cdot u = u^{3/2}$.",
+          "ask": "Berapa $\\sqrt{u} \\cdot u$ sebagai satu pangkat?",
+          "a": "a/(x**2+a)**Rational(3,2)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x/sqrt(x**2+a)",
+          "y'": "a/(x**2+a)**Rational(3,2)"
+        }
+      },
+      "first": {
+        "a": 4
+      },
+      "params": {
+        "a": "1..14"
+      }
+    }
+  ]
+}

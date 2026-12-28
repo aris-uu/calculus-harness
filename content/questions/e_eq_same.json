@@ -1,0 +1,46 @@
+{
+  "owner": "e_eq_same",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#b#^{x + #a#} = #b**n#$",
+      "ans": "n-a",
+      "bad": {
+        "n+a": "b_eq1",
+        "b**(n-1)-a": ""
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "b**(n-1)!=n",
+      "params": {
+        "b": [
+          2,
+          3,
+          5
+        ],
+        "a": "1..6",
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#b*b#^x = #b#^{x + #a#}$",
+      "ans": "a",
+      "bad": {
+        "Rational(a,b*b-1)": ""
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "params": {
+        "a": "2..15",
+        "b": [
+          2,
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

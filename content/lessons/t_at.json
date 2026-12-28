@@ -1,0 +1,39 @@
+{
+  "skill": "t_at",
+  "idea": "$f'(3)$ berarti kemiringan grafik $f$ di $x = 3$. Cari dulu rumus $f'(x)$, baru ganti $x$ dengan $3$. Kalau bilangannya dimasukkan lebih dulu, yang tersisa cuma sebuah bilangan, dan informasi tentang kemiringan sudah hilang.",
+  "rule": "f(x) \\;\\xrightarrow{\\ \\text{turunkan}\\ }\\; f'(x) \\;\\xrightarrow{\\ x = a\\ }\\; f'(a)",
+  "viz": {
+    "x": [
+      -2,
+      5
+    ],
+    "y": [
+      -5,
+      6
+    ],
+    "fns": [
+      "x**2-3*x"
+    ],
+    "sliders": [
+      [
+        "a",
+        -1,
+        4,
+        ".5",
+        3
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "a**2-3*a"
+      ]
+    ]
+  },
+  "trap": "$f(3) = 0$ tidak berarti $f'(3) = 0$. Tinggi dan kemiringan adalah dua hal berbeda.",
+  "ex": 1
+}

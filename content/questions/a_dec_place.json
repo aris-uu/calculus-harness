@@ -1,0 +1,52 @@
+{
+  "owner": "a_dec_place",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang paling besar?",
+      "right": "$#d:u+a/10#$",
+      "wrongs": [
+        [
+          "$#d:u+(a-1)/10+c/100#$",
+          "",
+          "Coba tulis $#d:u+a/10#$ dengan dua angka di belakang koma. Bandingkan persepuluhannya."
+        ],
+        [
+          "$#d:u+(a*10-5)/1000#$",
+          "",
+          "Perhatikan angka pertama setelah koma. Berapa persepuluhan penuh yang ada di sini?"
+        ],
+        [
+          "$#d:u+(a-1)/10+89/1000#$",
+          "",
+          "Angka terakhirnya besar, tetapi periksa dulu angka tepat setelah koma."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan satuan",
+          "line": "\\text{Satuan}=#u#",
+          "skill": "a_place",
+          "why": "Semua pilihan punya bagian bulat yang sama. Perbedaan pertama ada setelah koma.",
+          "ask": "Berapa bagian bulat setiap pilihan?",
+          "a": "u",
+          "l": "\\text{Satuan} ="
+        },
+        {
+          "do": "Periksa persepuluhan",
+          "line": "#u#{,}#a#00>#u#{,}#a-1#89",
+          "why": "Hanya $#d:u+a/10#$ yang punya $#a#$ persepuluhan setelah satuan. Pilihan lainnya punya paling banyak $#a-1#$.",
+          "ask": "Mana yang paling banyak persepuluhan penuhnya?"
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "u": "0..4",
+        "c": [
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

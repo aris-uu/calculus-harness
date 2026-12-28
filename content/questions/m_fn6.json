@@ -1,0 +1,22 @@
+{
+  "owner": "m_fn6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan invers $f(x) = \\dfrac{x + #a#}{x - #b#}$.",
+      "ans": "(b*x+a)/(x-1)",
+      "bad": {
+        "(x-b)/(x+a)": "c_inv",
+        "(b*x+a)/(1-x)": "b_formula2"
+      },
+      "labels": [
+        "$f^{-1}(x) =$"
+      ],
+      "where": "a!=b",
+      "params": {
+        "a": "1..7",
+        "b": "1..7"
+      }
+    }
+  ]
+}

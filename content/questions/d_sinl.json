@@ -1,0 +1,136 @@
+{
+  "owner": "d_sinl",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas segitiga dengan dua sisi $#a#$ dan $#b#$ yang mengapit sudut $30^\\circ$?",
+      "ans": "Rational(a*b,4)",
+      "bad": {
+        "Rational(a*b,2)": [
+          "",
+          "Itu luas kalau kedua sisi saling tegak lurus. Berapa tingginya kalau sudutnya $30^\\circ$?"
+        ],
+        "a*b*sqrt(3)/4": [
+          "d_special",
+          "Itu memakai $\\cos30^\\circ$. Tingginya ada di depan sudut $30^\\circ$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari tingginya",
+          "line": "t=#b#\\sin30^\\circ=#b/2#",
+          "skill": "d_solve",
+          "why": "Sisi $#b#$ menjadi sisi miring, dan tingginya ada di depan sudut $30^\\circ$.",
+          "ask": "Kalau sisi $#a#$ menjadi alas, berapa tingginya?",
+          "a": "Rational(b,2)",
+          "l": "t ="
+        },
+        {
+          "do": "Hitung luas",
+          "line": "L=\\frac12\\cdot#a#\\cdot#b/2#=#a*b/4#",
+          "skill": "d_area",
+          "why": "Secara umum, $L=\\frac12ab\\sin C$.",
+          "ask": "Berapa setengah alas kali tinggi?",
+          "a": "Rational(a*b,4)",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "a": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "b": [
+          3,
+          5,
+          7,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada segitiga $ABC$, $\\angle A = #r[0]#^\\circ$ dan $\\angle B = #r[1]#^\\circ$. Sisi di depan $A$ panjangnya $#a#$. Berapa panjang sisi di depan $B$?",
+      "ans": "a*r[2]",
+      "bad": {
+        "a/r[2]": [
+          "",
+          "Sudut $B$ lebih besar dari sudut $A$, jadi sisi di depannya harus lebih panjang. Apakah jawabanmu begitu?"
+        ],
+        "a*Rational(r[1],r[0])": [
+          "a_proportion",
+          "Panjang sisi sebanding dengan $\\sin$ sudutnya, bukan dengan besar sudutnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Susun perbandingan",
+          "line": "\\frac{b}{\\sin #r[1]#^\\circ}=\\frac{#a#}{\\sin #r[0]#^\\circ}",
+          "skill": "a_proportion",
+          "why": "Setiap sisi dibagi sinus sudut di depannya.",
+          "ask": "Sisi mana berpasangan dengan sudut mana?"
+        },
+        {
+          "do": "Cari kedua sinus",
+          "line": "\\sin #r[0]#^\\circ=#sin(r[0]*pi/180)#,\\quad\\sin #r[1]#^\\circ=#sin(r[1]*pi/180)#",
+          "skill": "d_ref",
+          "why": "Keduanya sudut istimewa.",
+          "ask": "Berapa sinus kedua sudut itu?"
+        },
+        {
+          "do": "Bebaskan b",
+          "line": "b=#a#\\cdot\\frac{\\sin #r[1]#^\\circ}{\\sin #r[0]#^\\circ}=#a*r[2]#",
+          "skill": "b_formula",
+          "why": "Kalikan kedua ruas dengan $\\sin #r[1]#^\\circ$, lalu bagi kedua pecahannya.",
+          "ask": "Berapa $b$ setelah kedua ruas dikalikan?",
+          "a": "a*r[2]",
+          "l": "b ="
+        }
+      ],
+      "params": {
+        "a": "3..15",
+        "r": [
+          [
+            30,
+            90,
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            30,
+            45,
+            {
+              "$expr": "sqrt(2)"
+            }
+          ],
+          [
+            30,
+            60,
+            {
+              "$expr": "sqrt(3)"
+            }
+          ],
+          [
+            30,
+            120,
+            {
+              "$expr": "sqrt(3)"
+            }
+          ],
+          [
+            45,
+            90,
+            {
+              "$expr": "sqrt(2)"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "owner": "x_uts1_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f(x) = \\begin{cases} #x**2+p*x#, & x \\leq #c# \\\\ ax + b, & x > #c# \\end{cases}$ harus terdiferensialkan di $x = #c#$. Tentukan $a$ dan $b$.",
+      "ans": [
+        "2*c+p",
+        "-c*c"
+      ],
+      "bad": {
+        "2*c": [
+          "t_lin",
+          "Suku $#p*x#$ juga punya turunan."
+        ],
+        "c*c+p*c": [
+          "l_cont_pw",
+          "Itu nilai $f(#c#)$. Yang harus sama dengan nilai itu adalah $#c#a + b$, bukan $b$."
+        ],
+        "c*c": [
+          "b_eq2",
+          "Dari $#c#a + b = #c*c+p*c#$, pindahkan $#c#a$. Periksa tandanya."
+        ],
+        "0": [
+          "l_cont_pw",
+          "Kemiringan yang sama belum cukup. Kedua potongan juga harus bertemu di $x = #c#$."
+        ]
+      },
+      "labels": [
+        "$a =$",
+        "$b =$"
+      ],
+      "where": "not {2*c, c*c+p*c, c*c, 0} & {2*c+p, -c*c} and len({2*c, c*c+p*c, c*c, 0})==4",
+      "steps": [
+        {
+          "do": "Samakan nilainya",
+          "line": "#c#a + b = #c**2+p*c#",
+          "skill": "l_cont_pw",
+          "why": "Fungsi yang terdiferensialkan pasti kontinu, jadi kedua potongan bertemu di $x = #c#$.",
+          "ask": "Syarat apa yang harus dipenuhi sebelum ada turunan?"
+        },
+        {
+          "do": "Turunkan tiap potongan",
+          "line": "f'(x) = #2*x+p# \\text{ di kiri}, \\quad f'(x) = a \\text{ di kanan}",
+          "skill": "t_lin",
+          "why": "Garis $ax + b$ punya kemiringan $a$ di mana-mana.",
+          "ask": "Berapa kemiringan masing-masing potongan?"
+        },
+        {
+          "do": "Samakan kemiringannya",
+          "skill": "t_diffable",
+          "why": "Turunan dari kiri di $#c#$ adalah $2(#c#) #+p#$.",
+          "ask": "Apa syarat supaya grafiknya tidak patah di $x = #c#$?",
+          "a": "2*c+p",
+          "l": "a ="
+        },
+        {
+          "do": "Cari $b$",
+          "line": "b = #c**2+p*c# - #c#(#2*c+p#)",
+          "skill": "b_eq2",
+          "why": "Masukkan $a$ ke persamaan pertama.",
+          "ask": "Berapa $b$ kalau $a$ sudah diketahui?",
+          "a": "-c*c",
+          "l": "b ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'_{-}(c)": "2*c+p",
+          "a": "2*c+p",
+          "b": "-c*c"
+        }
+      },
+      "params": {
+        "c": "1..5",
+        "p": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

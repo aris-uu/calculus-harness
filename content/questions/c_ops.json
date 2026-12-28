@@ -1,0 +1,75 @@
+{
+  "owner": "c_ops",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #a#x$ dan $g(x) = #b#x - x^2$, berapa $(f - g)(x)$?",
+      "ans": "a*x-b*x+x**2",
+      "bad": {
+        "a*x-b*x-x**2": [
+          "b_dist_neg",
+          "Tanda minus berlaku untuk seluruh $g(x)$. Apa hasil $-(-x^2)$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis kedua keluaran",
+          "line": "(f-g)(x)=#a#x-(#b#x-x^2)",
+          "why": "Kurung menunjukkan bahwa seluruh keluaran $g$ dikurangkan.",
+          "ask": "Apa yang harus dikurangkan dari $f(x)$?",
+          "a": "a*x-b*x+x**2",
+          "l": "(f-g)(x) ="
+        },
+        {
+          "do": "Buka kurung",
+          "line": "(f-g)(x)=#a#x-#b#x+x^2=#(a-b)*x#+x^2",
+          "skill": "b_dist_neg",
+          "why": "Mengurangkan suku negatif menambah lawannya. Kedua suku linear bisa digabung.",
+          "ask": "Bagaimana tanda suku kuadrat setelah kurung dibuka?",
+          "a": "a*x-b*x+x**2",
+          "l": "(f-g)(x) ="
+        }
+      ],
+      "params": {
+        "a": "5..9",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(2) = #a#$ dan $g(2) = #b#$, berapa $(fg)(2)$?",
+      "ans": "a*b",
+      "bad": {
+        "a+b": [
+          "",
+          "Itu nilai $(f+g)(2)$. Operasi apa yang dilambangkan $fg$?"
+        ],
+        "2*a*b": [
+          "",
+          "Angka dua sudah dipakai sebagai masukan. Apakah perlu menjadi faktor lagi?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gunakan masukan sama",
+          "line": "(fg)(2)=f(2)g(2)",
+          "why": "Perkalian dua fungsi dilakukan pada keluaran untuk masukan yang sama.",
+          "ask": "Nilai mana yang perlu dikalikan?"
+        },
+        {
+          "do": "Kalikan",
+          "line": "(fg)(2)=#a#\\cdot #b#=#a*b#",
+          "skill": "a_mulfact",
+          "why": "Masukan $2$ sudah diperhitungkan pada masing-masing nilai.",
+          "ask": "Berapa hasil kali kedua nilai itu?",
+          "a": "a*b",
+          "l": "(fg)(2) ="
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "4..8"
+      }
+    }
+  ]
+}

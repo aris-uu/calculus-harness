@@ -1,0 +1,38 @@
+{
+  "skill": "l_atinf_conj",
+  "idea": "$\\infty - \\infty$ belum memberi jawaban: dua besaran yang sama-sama membesar bisa berselisih berapa saja. Kalikan dengan bentuk sekawan supaya menjadi pecahan, lalu bagi dengan $x$. Pada grafik, $\\sqrt{x^2 + 4x} - x$ menuju $2$.",
+  "rule": "\\sqrt{A} - B = \\frac{A - B^2}{\\sqrt{A} + B}",
+  "ex": 1,
+  "viz": {
+    "x": [
+      0,
+      30
+    ],
+    "y": [
+      -1,
+      4
+    ],
+    "fns": [
+      "sqrt(x**2+4*x)-x"
+    ],
+    "pts": [
+      [
+        "t",
+        "sqrt(t**2+4*t)-t"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        0,
+        30,
+        1,
+        2
+      ]
+    ],
+    "hlines": [
+      2
+    ]
+  },
+  "trap": "Langsung menjawab $0$ karena kedua suku “sama-sama tak hingga”."
+}

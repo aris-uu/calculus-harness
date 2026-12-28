@@ -1,0 +1,312 @@
+{
+  "owner": "t_diff",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $y = #s:u[0]#$. Kalau ditulis $dy = K\\,dx$, apa $K$?",
+      "ans": "u[2]",
+      "bad": {
+        "u[1]": [
+          "t_notation",
+          "Itu $y$ sendiri. $K$ adalah turunannya."
+        ],
+        "u[3]": [
+          "t_chain",
+          "Turunan luarnya sudah benar. Masih harus dikali turunan isinya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$K =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis artinya",
+          "line": "dy = f'(x)\\,dx",
+          "why": "$dy$ adalah kemiringan garis singgung dikali pergeseran $dx$.",
+          "ask": "Apa hubungan $dy$ dengan $f'(x)$?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_chain",
+          "why": "Yang mengalikan $dx$ adalah $f'(x)$.",
+          "ask": "Berapa turunan $#s:u[0]#$?",
+          "a": "u[2]",
+          "l": "K ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "u[1]",
+          "K": "u[2]"
+        }
+      },
+      "params": {
+        "u": [
+          [
+            "\\sin{\\left(3 x \\right)}",
+            {
+              "$expr": "sin(3*x)"
+            },
+            {
+              "$expr": "3*cos(3*x)"
+            },
+            {
+              "$expr": "cos(3*x)"
+            }
+          ],
+          [
+            "\\cos{\\left(2 x \\right)}",
+            {
+              "$expr": "cos(2*x)"
+            },
+            {
+              "$expr": "-2*sin(2*x)"
+            },
+            {
+              "$expr": "-sin(2*x)"
+            }
+          ],
+          [
+            "\\left(2 x + 1\\right)^{4}",
+            {
+              "$expr": "(2*x + 1)**4"
+            },
+            {
+              "$expr": "8*(2*x + 1)**3"
+            },
+            {
+              "$expr": "4*(2*x + 1)**3"
+            }
+          ],
+          [
+            "\\left(x^{2} + 3\\right)^{3}",
+            {
+              "$expr": "(x**2 + 3)**3"
+            },
+            {
+              "$expr": "6*x*(x**2 + 3)**2"
+            },
+            {
+              "$expr": "3*(x**2 + 3)**2"
+            }
+          ],
+          [
+            "\\sin{\\left(x^{2} \\right)}",
+            {
+              "$expr": "sin(x**2)"
+            },
+            {
+              "$expr": "2*x*cos(x**2)"
+            },
+            {
+              "$expr": "cos(x**2)"
+            }
+          ],
+          [
+            "\\sqrt{x^{2} + 5}",
+            {
+              "$expr": "sqrt(x**2 + 5)"
+            },
+            {
+              "$expr": "x/sqrt(x**2 + 5)"
+            },
+            {
+              "$expr": "1/(2*sqrt(x**2 + 5))"
+            }
+          ],
+          [
+            "\\left(5 x - 2\\right)^{3}",
+            {
+              "$expr": "(5*x - 2)**3"
+            },
+            {
+              "$expr": "15*(5*x - 2)**2"
+            },
+            {
+              "$expr": "3*(5*x - 2)**2"
+            }
+          ],
+          [
+            "\\cos{\\left(x^{3} \\right)}",
+            {
+              "$expr": "cos(x**3)"
+            },
+            {
+              "$expr": "-3*x**2*sin(x**3)"
+            },
+            {
+              "$expr": "-sin(x**3)"
+            }
+          ],
+          [
+            "\\sin^{3}{\\left(x \\right)}",
+            {
+              "$expr": "sin(x)**3"
+            },
+            {
+              "$expr": "3*sin(x)**2*cos(x)"
+            },
+            {
+              "$expr": "3*sin(x)**2"
+            }
+          ],
+          [
+            "\\tan{\\left(4 x \\right)}",
+            {
+              "$expr": "tan(4*x)"
+            },
+            {
+              "$expr": "4*tan(4*x)**2 + 4"
+            },
+            {
+              "$expr": "sec(4*x)**2"
+            }
+          ],
+          [
+            "\\left(1 - 3 x\\right)^{5}",
+            {
+              "$expr": "(1 - 3*x)**5"
+            },
+            {
+              "$expr": "-15*(1 - 3*x)**4"
+            },
+            {
+              "$expr": "5*(1 - 3*x)**4"
+            }
+          ],
+          [
+            "\\sqrt{4 x + 1}",
+            {
+              "$expr": "sqrt(4*x + 1)"
+            },
+            {
+              "$expr": "2/sqrt(4*x + 1)"
+            },
+            {
+              "$expr": "1/(2*sqrt(4*x + 1))"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $y = x^2$, $x$ berubah dari $#c#$ menjadi $#d:c+Rational(e,10)#$. Berapa $dy$ dan $\\Delta y$?",
+      "ans": [
+        "Rational(2*c*e,10)",
+        "Rational(2*c*e,10)+Rational(e*e,100)"
+      ],
+      "bad": {
+        "Rational(2*c*e,10)+Rational(e*e,100)": [
+          "",
+          "Tertukar. $dy$ dihitung dari garis singgungnya, $\\Delta y$ dari kurvanya."
+        ],
+        "2*c": [
+          "",
+          "Itu $f'(#c#)$. $dy$ masih harus dikali $dx = #d:Rational(e,10)#$."
+        ],
+        "Rational(e*e,100)": [
+          "c_fn_eval",
+          "$\\Delta y$ bukan $(\\Delta x)^2$. Hitung $(#d:c+Rational(e,10)#)^2 - #c#^2$."
+        ]
+      },
+      "labels": [
+        "$dy =$",
+        "$\\Delta y =$"
+      ],
+      "steps": [
+        {
+          "do": "Pergeserannya",
+          "line": "dx = \\Delta x = #d:Rational(e,10)#",
+          "skill": "a_dec_add",
+          "why": "$#d:c+Rational(e,10)# - #c#$.",
+          "ask": "Berapa $\\Delta x$?"
+        },
+        {
+          "do": "Lewat garis singgung",
+          "line": "dy = 2x\\,dx = 2 \\cdot #c# \\cdot #d:Rational(e,10)# = #d:Rational(2*c*e,10)#",
+          "skill": "a_dec_mul",
+          "why": "$f'(x) = 2x$, dihitung di titik awal $x = #c#$.",
+          "ask": "Berapa $f'(#c#)\\,dx$?",
+          "a": "Rational(2*c*e,10)",
+          "l": "dy ="
+        },
+        {
+          "do": "Lewat kurva",
+          "line": "\\Delta y = (#d:c+Rational(e,10)#)^2 - #c#^2 = #d:Rational(2*c*e,10)+Rational(e*e,100)#",
+          "skill": "b_sq",
+          "why": "Bedanya dengan $dy$ hanya $(\\Delta x)^2 = #d:Rational(e*e,100)#$.",
+          "ask": "Berapa $f(#d:c+Rational(e,10)#) - f(#c#)$?",
+          "a": "Rational(2*c*e,10)+Rational(e*e,100)",
+          "l": "\\Delta y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "dx": "e/10",
+          "dy": "2*c*e/10",
+          "\\Delta y": "2*c*e/10+e**2/100"
+        }
+      },
+      "first": {
+        "c": 3,
+        "e": 1
+      },
+      "params": {
+        "c": "2..7",
+        "e": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Kurva ini $y = \\frac{1}{4}x^2$ dengan garis singgungnya di $x = #c#$. $x$ berubah menjadi $#c+2#$. Geser titik ke tempat yang tingginya $f(#c#) + dy$.",
+      "plot": {
+        "x": [
+          -1,
+          7
+        ],
+        "y": [
+          -1,
+          10
+        ],
+        "fns": [
+          "x**2/4",
+          {
+            "e": "c*(x-c)/2+c**2/4",
+            "dash": 1,
+            "c": 2
+          }
+        ],
+        "pts": [
+          [
+            "c",
+            "c**2/4",
+            "P"
+          ]
+        ],
+        "vlines": [
+          "c+2"
+        ]
+      },
+      "task": {
+        "t": "point",
+        "x": "c+2",
+        "y": "c**2/4+c",
+        "tol": 0.35
+      },
+      "msg": "$dy = f'(#c#) \\cdot 2 = #Rational(c,2)# \\cdot 2 = #c#$, jadi tingginya $#Rational(c*c,4)# + #c# = #Rational(c*c,4)+c#$: titik pada garis singgung. Titik pada kurva tingginya $f(#c#) + \\Delta y$.",
+      "params": {
+        "c": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

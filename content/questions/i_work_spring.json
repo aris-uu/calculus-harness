@@ -1,0 +1,117 @@
+{
+  "owner": "i_work_spring",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk menahan sebuah pegas yang bertambah panjang $10$ cm, diperlukan gaya $#k#$ N. Berapa kerja (dalam J) untuk menariknya lagi, dari pertambahan $10$ cm sampai $#10*b#$ cm?",
+      "ans": "k*(b*b-1)/20",
+      "bad": {
+        "k*b*b/20": [
+          "",
+          "Itu kerja mulai dari panjang alaminya. Di soal, pegasnya sudah bertambah $10$ cm."
+        ],
+        "k*b*(b-1)/10": [
+          "",
+          "Kamu memakai gaya akhir untuk seluruh tarikan. Gayanya bertambah sedikit demi sedikit, jadi perlu integral."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah ke meter",
+          "line": "10\\ \\text{cm}=0{,}1\\ \\text{m},\\qquad #10*b#\\ \\text{cm}=#d:b/10#\\ \\text{m}",
+          "skill": "a_units",
+          "why": "$1$ m sama dengan $100$ cm. Joule memakai meter.",
+          "ask": "Berapa kedua pertambahan panjang itu dalam meter?"
+        },
+        {
+          "do": "Cari konstanta pegasnya",
+          "line": "k=\\frac{F}{x}=\\frac{#k#}{0{,}1}=#10*k#",
+          "skill": "a_proportion",
+          "why": "Dari $F=kx$, bagi kedua ruas dengan $x$. Satuannya N/m.",
+          "ask": "$F=kx$. Berapa $k$ kalau $F=#k#$ dan $x=0{,}1$?",
+          "a": "10*k",
+          "l": "k="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "W=\\int_{0{,}1}^{#d:b/10#}#10*k#x\\,dx",
+          "why": "Gayanya $F(x)=#10*k#x$. Tarikannya mulai saat $x$ sudah $0{,}1$.",
+          "ask": "Dari $x$ berapa sampai $x$ berapa pegasnya ditarik?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "W=\\left[#5*k#x^2\\right]_{0{,}1}^{#d:b/10#}",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $2$, lalu $#10*k#$ dibagi $2$.",
+          "ask": "Apa antiturunan $#10*k#x$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "W=#5*k#\\cdot #d:b*b/100#-#5*k#\\cdot0{,}01=#k*(b*b-1)/20#",
+          "skill": "i_ftc2",
+          "why": "$#d:b/10#^2=#d:b*b/100#$ dan $0{,}1^2=0{,}01$. Satuannya joule.",
+          "ask": "Berapa nilai di batas atas dikurangi nilai di batas bawah?",
+          "a": "k*(b*b-1)/20",
+          "l": "W="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "10*k",
+          "F(x)": "10*k*x",
+          "W": "k*(b*b-1)/20"
+        },
+        "integral": [
+          "10*k*x",
+          "x",
+          "1/10",
+          "b/10"
+        ]
+      },
+      "params": {
+        "k": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "b": "3..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Panjang alami sebuah pegas $#a#$ m. Pegas itu ditarik dari panjang $#a+1#$ m sampai $#a+3#$ m. Kalau konstanta pegasnya $k$, integral mana yang memberi kerjanya?",
+      "right": "$\\int_1^3 kx\\,dx$",
+      "wrongs": [
+        [
+          "$\\int_{#a+1#}^{#a+3#}kx\\,dx$",
+          "",
+          "Itu memakai panjang total pegas. $x$ diukur dari panjang alaminya, $#a#$ m."
+        ],
+        [
+          "$\\int_0^2 kx\\,dx$",
+          "",
+          "Tarikannya memang $2$ m, tetapi mulainya saat pegas sudah bertambah $1$ m."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari pertambahan panjangnya",
+          "line": "#a+1#-#a#=1,\\qquad #a+3#-#a#=3",
+          "why": "$x$ adalah panjang pegas dikurangi panjang alaminya.",
+          "ask": "Berapa pertambahan panjang di awal dan di akhir?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "W=\\int_1^3 kx\\,dx",
+          "why": "Kerja adalah integral gaya, dari pertambahan awal sampai pertambahan akhir.",
+          "ask": "Gayanya $kx$. Dari $x$ berapa sampai $x$ berapa?"
+        }
+      ],
+      "params": {
+        "a": "2..5"
+      }
+    }
+  ]
+}

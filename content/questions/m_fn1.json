@@ -1,0 +1,19 @@
+{
+  "owner": "m_fn1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #a#x^2 - #b#x$, sederhanakan $\\dfrac{f(x + h) - f(x)}{h}$.",
+      "ans": "2*a*x+a*h-b",
+      "bad": {
+        "a*h-b": "b_sq",
+        "2*a*x+a*h+b": "b_dist_sub",
+        "2*a*x-b": ""
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..9"
+      }
+    }
+  ]
+}

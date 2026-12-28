@@ -1,0 +1,90 @@
+{
+  "owner": "d_phase",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik $y = \\sin(#b#x - #a*pi#)$ adalah grafik $y = \\sin #b#x$ yang digeser ke kanan sejauh $c$. Kalau rumusnya ditulis sebagai $\\sin(#b#(x - c))$, nilai $c$ adalah",
+      "right": "$#a*pi/b#$",
+      "wrongs": [
+        [
+          "$#a*pi#$",
+          "b_fac_gcf",
+          "Jabarkan $#b#(x-#a*pi#)$. Apakah hasilnya $#b#x-#a*pi#$?"
+        ],
+        [
+          "$#a*b*pi#$",
+          "b_fac_gcf",
+          "Jabarkan $#b#(x-#a*b*pi#)$. Apakah hasilnya $#b#x-#a*pi#$?"
+        ],
+        [
+          "$#a*pi/(2*b)#$",
+          "",
+          "Pengali $x$ adalah $#b#$. Berapa $#a*pi#$ dibagi $#b#$?"
+        ]
+      ],
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Keluarkan faktor",
+          "line": "\\sin(#b#x-#a*pi#)=\\sin\\left(#b#\\left(x-#a*pi/b#\\right)\\right)",
+          "skill": "b_fac_gcf",
+          "why": "Kedua suku dibagi $#b#$.",
+          "ask": "Bagaimana $#b#x-#a*pi#$ ditulis dengan $#b#$ di depan kurung?"
+        },
+        {
+          "do": "Baca pergeserannya",
+          "line": "c=#a*pi/b#",
+          "skill": "c_sh_h",
+          "why": "Karena gelombang berulang, menambah satu periode, $#2*pi/b#$, memberi gambar yang sama. Rumus di soal menunjuk pergeseran yang ini.",
+          "ask": "Berapa $x$ yang membuat isi kurung nol?"
+        }
+      ],
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tulis $\\cos(#a#x+#b#\\pi)$ sebagai $\\cos(#a#(x+c))$ dengan menyamakan argumennya. Berapa $c$?",
+      "ans": "b*pi/a",
+      "bad": {
+        "b*pi": [
+          "",
+          "Keluarkan faktor di depan $x$ dari kedua suku."
+        ],
+        "-b*pi/a": [
+          "",
+          "Periksa tanda setelah kurung dikalikan kembali."
+        ]
+      },
+      "form": "any",
+      "where": "a>b",
+      "steps": [
+        {
+          "do": "Samakan konstanta",
+          "line": "#a#c=#b#\\pi",
+          "why": "Koefisien $x$ sudah sama.",
+          "ask": "Apa hasil perkalian faktor luar dengan $c$?"
+        },
+        {
+          "do": "Bagi koefisien",
+          "why": "Pergeseran ke kiri menghasilkan tanda tambah pada argumen.",
+          "ask": "Berapa nilai $c$?",
+          "a": "b*pi/a",
+          "l": "c="
+        }
+      ],
+      "params": {
+        "a": "3..8",
+        "b": "2..5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "c_mult",
+  "idea": "Di dekat suatu akar, periksa pangkat faktor yang nol di sana. Faktor lain yang tidak nol mempertahankan tandanya di sekitar akar itu.",
+  "rule": "(x-a)^m:\\quad m\\ \\text{ganjil}\\Rightarrow\\text{tanda berganti}",
+  "trap": "Akar berkelipatan genap tetap menghasilkan titik pada sumbu-$x$.",
+  "ex": 1
+}

@@ -1,0 +1,46 @@
+{
+  "owner": "c_dom_rt",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\sqrt{#a# - x}$ adalah",
+      "right": "$x \\leq #a#$",
+      "wrongs": [
+        [
+          "$x \\geq #a#$",
+          "",
+          "Coba $x=#a+1#$. Berapa isi akarnya?"
+        ],
+        [
+          "$x \\geq 0$",
+          "",
+          "Yang harus tak negatif adalah $#a#-x$."
+        ],
+        [
+          "$x < #a#$",
+          "",
+          "Bagaimana dengan $x=#a#$? Apakah akar nol terdefinisi?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tentukan syarat",
+          "line": "#a#-x\\ge0",
+          "skill": "a_sqrt",
+          "why": "Nilai di bawah tanda akar harus mungkin menjadi kuadrat bilangan real.",
+          "ask": "Ekspresi mana yang harus tak negatif?"
+        },
+        {
+          "do": "Tambahkan x",
+          "line": "#a#\\ge x\\iff x\\le #a#",
+          "skill": "b_ineq",
+          "why": "Menambah $x$ pada kedua ruas menjaga arah pertidaksamaan.",
+          "ask": "Nilai $x$ mana yang memenuhi?"
+        }
+      ],
+      "params": {
+        "a": "1..25"
+      }
+    }
+  ]
+}

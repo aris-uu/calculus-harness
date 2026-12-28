@@ -1,0 +1,91 @@
+{
+  "owner": "x_uas2_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Banyaknya bakteri tumbuh dengan laju sebanding dengan banyaknya saat itu. Dalam $#h#$ jam jumlahnya menjadi $#m#$ kali lipat. Tentukan $k$ pada $y = y_0e^{kt}$, lalu waktu sampai jumlahnya $#n#$ kali lipat (jam).",
+      "ans": [
+        "log(m)/h",
+        "h*log(n)/log(m)"
+      ],
+      "bad": {
+        "Rational(h*(n-1),m-1)": [
+          "e_lin_exp",
+          "Itu menganggap tambahannya sama banyak setiap jam. Pertumbuhannya sebanding dengan jumlahnya."
+        ],
+        "Rational(h*n,m)": [
+          "e_lin_exp",
+          "Perbandingan senilai tidak berlaku di sini. Dalam $#h#$ jam berikutnya jumlahnya dikali $#m#$ lagi."
+        ],
+        "h*log(m)": [
+          "e_eq_exp",
+          "Dari $e^{#h#k} = #m#$ diperoleh $#h#k = \\ln #m#$. Berapa $k$?"
+        ],
+        "h*(log(n)-log(m))": [
+          "e_log_exp",
+          "$\\frac{\\ln #n#}{\\ln #m#}$ tidak sama dengan $\\ln\\frac{#n#}{#m#}$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$k =$",
+        "$t =$"
+      ],
+      "steps": [
+        {
+          "do": "Pakai data $t = #h#$",
+          "line": "y_0e^{#h#k} = #m#y_0 \\;\\Rightarrow\\; e^{#h#k} = #m#",
+          "skill": "x_growth",
+          "why": "$y_0$ tercoret, jadi jumlah awalnya tidak perlu diketahui.",
+          "ask": "Apa yang diketahui saat $t = #h#$?"
+        },
+        {
+          "do": "Cari $k$",
+          "skill": "e_eq_exp",
+          "why": "Ambil $\\ln$ di kedua ruas: $#h#k = \\ln #m#$.",
+          "ask": "Bagaimana mengeluarkan $k$ dari pangkat?",
+          "a": "log(m)/h",
+          "l": "k ="
+        },
+        {
+          "do": "Tulis target",
+          "line": "e^{kt} = #n# \\;\\Rightarrow\\; kt = \\ln #n#",
+          "skill": "e_eq_exp",
+          "why": "Ambil $\\ln$ sekali lagi.",
+          "ask": "Persamaan apa untuk $#n#$ kali lipat?"
+        },
+        {
+          "do": "Selesaikan untuk $t$",
+          "line": "t = \\frac{\\ln #n#}{k} = \\frac{#h#\\ln #n#}{\\ln #m#}",
+          "skill": "b_formula",
+          "why": "Membagi dengan $\\frac{\\ln #m#}{#h#}$ sama dengan mengalikan dengan kebalikannya.",
+          "ask": "Berapa $t$?",
+          "a": "h*log(n)/log(m)",
+          "l": "t ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "log(m)/h"
+        },
+        "solve": [
+          "t",
+          [
+            "h*log(n)/log(m)"
+          ]
+        ]
+      },
+      "params": {
+        "h": "2..6",
+        "m": "2..3",
+        "n": [
+          5,
+          6,
+          7,
+          10,
+          20
+        ]
+      }
+    }
+  ]
+}

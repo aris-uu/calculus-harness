@@ -1,0 +1,37 @@
+{
+  "skill": "p_sketch",
+  "idea": "Tandai daerah asal, titik potong, dan asimtot. Gunakan tanda $f'$ untuk arah grafik dan tanda $f''$ untuk kecekungannya. Letakkan titik ekstrem dan titik belok pada ketinggian yang diberikan oleh $f$.",
+  "rule": "(x,f(x)),\\qquad f'\\ \\text{menentukan arah},\\quad f''\\ \\text{menentukan kecekungan}",
+  "viz": {
+    "x": [
+      -5,
+      5
+    ],
+    "y": [
+      -6,
+      6
+    ],
+    "fns": [
+      "x+4/x",
+      {
+        "e": "x",
+        "dash": 1
+      }
+    ],
+    "vlines": [
+      0
+    ],
+    "pts": [
+      [
+        -2,
+        -4
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "trap": "Jangan sambungkan cabang grafik melintasi asimtot tegak.",
+  "ex": 1
+}

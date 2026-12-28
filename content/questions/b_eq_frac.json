@@ -1,0 +1,63 @@
+{
+  "owner": "b_eq_frac",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{x}{#a#} + \\dfrac{x}{#b#} = #k*(a+b)#$",
+      "ans": "k*a*b",
+      "bad": {
+        "Rational(k*(a+b)**2,2)": [
+          "a_fr_add",
+          "Kamu menulis ruas kiri sebagai $\\frac{2x}{#a+b#}$. Pembilang dan penyebut tidak dijumlahkan terpisah."
+        ],
+        "k": [
+          "",
+          "Ruas kiri sudah menjadi $#a+b#x$. Ruas kanan juga harus dikali $#a*b#$."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Cari KPK penyebut",
+          "skill": "a_lcm",
+          "why": "Dengan bilangan ini kedua penyebut hilang sekaligus.",
+          "ask": "Bilangan terkecil apa yang habis dibagi kedua penyebut?",
+          "a": "a*b",
+          "l": "\\operatorname{KPK}(#a#,#b#) ="
+        },
+        {
+          "do": "Kalikan kedua ruas",
+          "line": "#b#x+#a#x=#k*(a+b)*a*b#",
+          "skill": "b_dist",
+          "why": "$#a*b#\\cdot\\frac{x}{#a#}=#b#x$, dan ruas kanan ikut dikali $#a*b#$.",
+          "ask": "Menjadi apa setiap suku setelah dikali $#a*b#$?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "#a+b#x=#k*(a+b)*a*b#\\ \\Rightarrow\\ x=#k*a*b#",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#a+b#$.",
+          "ask": "Berapa $x$ setelah suku sejenis digabung?",
+          "a": "k*a*b",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "k*a*b"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "3..5",
+        "k": "1..3"
+      }
+    }
+  ]
+}

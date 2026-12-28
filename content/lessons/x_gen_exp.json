@@ -1,0 +1,7 @@
+{
+  "skill": "x_gen_exp",
+  "idea": "Tulis $a^x = e^{x\\ln a}$. Karena itu menurunkan memberi faktor $\\ln a$, dan mengintegralkan membagi dengan $\\ln a$.",
+  "rule": "\\frac{d}{dx}a^{x} = a^{x}\\ln a, \\qquad \\int a^{x}\\,dx = \\frac{a^{x}}{\\ln a} + C",
+  "ex": 1,
+  "trap": "$x^3$ dan $3^x$ memakai aturan yang berbeda. Lihat dulu di mana variabelnya."
+}

@@ -1,0 +1,19 @@
+{
+  "owner": "m_alg11",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jumlah semua akar real $x^3 #+-(a+b)*x**2# #+a*b*x# = 0$?",
+      "ans": "a+b",
+      "bad": {
+        "-(a+b)": "b_zero",
+        "a*b": "b_fac_tri"
+      },
+      "where": "a<b",
+      "params": {
+        "a": "1..5",
+        "b": "2..7"
+      }
+    }
+  ]
+}

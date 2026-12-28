@@ -1,0 +1,84 @@
+{
+  "owner": "c_abs_pw",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x < 0$, berapa nilai $\\dfrac{#a*z#}{#b*x#}$?",
+      "ans": "-Rational(a,b)",
+      "bad": {
+        "Rational(a,b)": [
+          "",
+          "Pembilang positif dan penyebut negatif. Apa tanda hasil baginya?"
+        ],
+        "0": [
+          "",
+          "Nilai $x$ negatif, jadi pembilangnya tidak nol."
+        ]
+      },
+      "let": {
+        "z": "Abs(Symbol('x'))"
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Tentukan tanda",
+          "line": "\\lvert x\\rvert=-x",
+          "skill": "b_abs_def",
+          "why": "Karena $x<0$, yang positif adalah $-x$.",
+          "ask": "Apa lawan dari masukan negatif ini?",
+          "a": "-x",
+          "l": "\\lvert x\\rvert ="
+        },
+        {
+          "do": "Bagi faktor sama",
+          "line": "\\frac{#a*(-x)#}{#b*x#}=#-Rational(a,b)#",
+          "skill": "b_rat_cancel",
+          "why": "Faktor $x$ tak nol. Tanda minus tetap ada setelah pembagian.",
+          "ask": "Faktor apa yang boleh dicoret?",
+          "a": "-Rational(a,b)"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x < #a#$, berapa nilai $\\dfrac{|x - #a#|}{x - #a#}$?",
+      "ans": "-1",
+      "bad": {
+        "1": [
+          "",
+          "Coba $x=#a-1#$. Apa tanda penyebutnya?"
+        ],
+        "0": [
+          "",
+          "Agar pembilang nol, $x$ harus sama dengan batas. Apakah itu diizinkan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Periksa selisih",
+          "line": "x-#a#<0\\Rightarrow\\lvert x-#a#\\rvert=-(x-#a#)",
+          "skill": "b_abs_def",
+          "why": "Mengurangi kedua ruas $x<#a#$ dengan $#a#$ memberi selisih negatif.",
+          "ask": "Apa tanda isi nilai mutlak?",
+          "a": "a-x",
+          "l": "\\lvert x-#a#\\rvert ="
+        },
+        {
+          "do": "Bandingkan tanda",
+          "line": "\\frac{-(x-#a#)}{x-#a#}=-1",
+          "skill": "b_rat_opp",
+          "why": "Pembilang adalah lawan penyebut yang tak nol.",
+          "ask": "Bagaimana hubungan pembilang dan penyebut?",
+          "a": "-1"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    }
+  ]
+}

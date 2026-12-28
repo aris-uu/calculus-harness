@@ -1,0 +1,77 @@
+{
+  "owner": "c_dist",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jarak antara $(#a#, #b#)$ dan $(#a+c#, #b-d#)$?",
+      "ans": "sqrt(c*c+d*d)",
+      "bad": {
+        "c+d": [
+          "b_rad_sum",
+          "Itu jarak jika harus berjalan mendatar lalu tegak. Berapa panjang ruas langsung?"
+        ],
+        "c*c+d*d": [
+          "",
+          "Itu kuadrat jaraknya. Berapa jaraknya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari selisih",
+          "line": "\\Delta x=#a+c#-(#a#)=#c#,\\quad\\Delta y=#b-d#-(#b#)=-#d#",
+          "skill": "a_neg_sub",
+          "why": "Kedua selisih memberi arah dan panjang langkah sepanjang sumbu.",
+          "ask": "Berapa perubahan tiap koordinat?"
+        },
+        {
+          "do": "Gunakan Pythagoras",
+          "line": "d^2=#c#^2+(-#d#)^2=#c*c+d*d#",
+          "skill": "d_pyth",
+          "why": "Kedua sumbu tegak lurus, sehingga kedua langkah membentuk sudut siku-siku.",
+          "ask": "Berapa kuadrat sisi miring?",
+          "a": "c*c+d*d",
+          "l": "d^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "a_sqrt",
+          "why": "Panjang ruas selalu tak negatif.",
+          "ask": "Akar mana yang menyatakan jarak?",
+          "a": "sqrt(c*c+d*d)",
+          "l": "d ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "d^2": "c*c+d*d",
+          "d": "sqrt(c*c+d*d)"
+        }
+      },
+      "params": {
+        "a": [
+          -3,
+          -1,
+          2
+        ],
+        "b": [
+          -2,
+          1,
+          4
+        ],
+        "c": [
+          3,
+          6,
+          5,
+          1,
+          2
+        ],
+        "d": [
+          4,
+          8,
+          12,
+          3
+        ]
+      }
+    }
+  ]
+}

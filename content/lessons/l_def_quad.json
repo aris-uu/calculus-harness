@@ -1,0 +1,7 @@
+{
+  "skill": "l_def_quad",
+  "idea": "Untuk $x^2$, selisihnya $|x + c|\\,|x - c|$, dan $|x + c|$ ikut berubah dengan $x$. Batasi dulu: kalau $\\delta \\leq 1$, maka $|x + c|$ kurang dari suatu bilangan $K$. Setelah itu caranya sama seperti fungsi linear dengan kemiringan $K$.",
+  "rule": "|x^2 - c^2| = |x + c|\\,|x - c| < K\\,|x - c|, \\qquad \\delta = \\min\\left\\{1, \\frac{\\varepsilon}{K}\\right\\}",
+  "ex": 1,
+  "trap": "Memilih $\\delta = \\dfrac{\\varepsilon}{|x + c|}$. $\\delta$ harus dipilih sebelum $x$, jadi tidak boleh memuat $x$."
+}

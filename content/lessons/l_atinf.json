@@ -1,0 +1,38 @@
+{
+  "skill": "l_atinf",
+  "idea": "$x \\to \\infty$ berarti $x$ membesar tanpa batas, bukan mendekati suatu bilangan. Bagi pembilang dan penyebut dengan pangkat tertinggi $x$ di penyebut. Setelah itu semua suku seperti $\\dfrac{3}{x}$ atau $\\dfrac{5}{x^2}$ menuju $0$.",
+  "rule": "\\lim_{x\\to\\pm\\infty} \\frac{1}{x^k} = 0 \\qquad (k = 1, 2, 3, \\ldots)",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -2,
+      40
+    ],
+    "y": [
+      -1,
+      5
+    ],
+    "fns": [
+      "(2*x**2+6*x)/(x**2+4)"
+    ],
+    "pts": [
+      [
+        "t",
+        "(2*t**2+6*t)/(t**2+4)"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        0,
+        40,
+        1,
+        3
+      ]
+    ],
+    "hlines": [
+      2
+    ]
+  },
+  "trap": "Menghitung dengan $\\infty$ seperti bilangan. $\\dfrac{\\infty}{\\infty}$ bukan $1$: hasilnya bergantung pada seberapa cepat masing-masing membesar."
+}

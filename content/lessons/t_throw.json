@@ -1,0 +1,7 @@
+{
+  "skill": "t_throw",
+  "idea": "Dengan percepatan gravitasi dibulatkan $10$ m/detik², tinggi benda adalah $s(t) = s_0 + v_0t - 5t^2$. Di titik tertinggi kecepatannya $0$. Saat menyentuh tanah tingginya $0$.",
+  "rule": "v(t) = v_0 - 10t \\qquad a(t) = -10",
+  "trap": "Memakai $s = 0$ untuk mencari titik tertinggi. $s = 0$ berarti di tanah; di puncak yang nol adalah $v$.",
+  "ex": 1
+}

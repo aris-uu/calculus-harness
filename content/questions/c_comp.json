@@ -1,0 +1,43 @@
+{
+  "owner": "c_comp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^2$ dan $g(x) = x + #a#$, berapa $f(g(#b#))$?",
+      "ans": "(a+b)**2",
+      "bad": {
+        "b**2+a": [
+          "",
+          "Cek urutannya. Berapa hasil $g(#b#)$, dan nilai apa yang harus dikuadratkan?"
+        ],
+        "b**2*(a+b)": [
+          "c_fn_notmul",
+          "Itu hasil kali dua keluaran. Apa yang menjadi masukan $f$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung bagian dalam",
+          "line": "g(#b#)=#b#+#a#=#a+b#",
+          "skill": "c_fn_eval",
+          "why": "Di dalam kurung $f$ ada satu nilai, yaitu hasil dari $g$.",
+          "ask": "Fungsi mana yang menerima $#b#$ dulu?",
+          "a": "a+b",
+          "l": "g(#b#) ="
+        },
+        {
+          "do": "Masukkan ke f",
+          "line": "f(g(#b#))=f(#a+b#)=#a+b#^2=#(a+b)**2#",
+          "why": "Aturan $f$ bekerja pada hasil langkah pertama.",
+          "ask": "Bilangan mana yang dikuadratkan?",
+          "a": "(a+b)**2",
+          "l": "f(g(#b#)) ="
+        }
+      ],
+      "params": {
+        "a": "1..4",
+        "b": "1..4"
+      }
+    }
+  ]
+}

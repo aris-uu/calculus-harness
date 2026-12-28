@@ -1,0 +1,7 @@
+{
+  "skill": "d_vol",
+  "idea": "Luas alas menyatakan isi satu lapisan setinggi satu satuan. Tingginya menyatakan banyaknya lapisan.",
+  "rule": "V=L_{\\text{alas}}\\cdot h",
+  "trap": "Alas persegi bersisi $a$ luasnya $a^2$, jadi volumenya $a^2h$.",
+  "ex": 1
+}

@@ -1,0 +1,96 @@
+{
+  "owner": "a_divis",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $3$?",
+      "right": "$#3*a#$",
+      "wrongs": [
+        [
+          "$#3*a+1#$",
+          "",
+          "Bilangan ini satu lebihnya dari $#3*a#$, kelipatan $3$."
+        ],
+        [
+          "$#3*a+2#$",
+          "",
+          "Tambahkan satu. Kalau hasilnya kelipatan $3$, apakah bilangan semula juga kelipatan $3$?"
+        ],
+        [
+          "$#3*a-2#$",
+          "",
+          "Coba jumlahkan angkanya. Jumlahnya bersisa satu saat dibagi $3$."
+        ]
+      ],
+      "let": {
+        "D": "floor(3*a/100)+floor(3*a/10)%10+(3*a)%10"
+      },
+      "steps": [
+        {
+          "do": "Jumlahkan angka",
+          "line": "#floor(3*a/100)#+#floor(3*a/10)%10#+#3*a%10#=#D#",
+          "skill": "a_add",
+          "why": "Mengganti setiap ratusan dan puluhan dengan satu satuan hanya membuang kelipatan $3$.",
+          "ask": "Berapa jumlah angka pada $#3*a#$?",
+          "a": "D",
+          "l": "#floor(3*a/100)#+#floor(3*a/10)%10#+#3*a%10# ="
+        },
+        {
+          "do": "Uji jumlah",
+          "line": "#D#=3\\times#D/3#",
+          "why": "Jumlah angkanya habis dibagi $3$, jadi $#3*a#$ juga habis dibagi $3$.",
+          "ask": "Apakah jumlahnya kelipatan $3$?"
+        }
+      ],
+      "params": {
+        "a": "41..330"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $9$?",
+      "right": "$#9*a#$",
+      "wrongs": [
+        [
+          "$#9*a+3#$",
+          "",
+          "Kelipatan $3$ ini berjarak $3$ dari $#9*a#$. Kelipatan $9$ berikutnya berjarak berapa?"
+        ],
+        [
+          "$#9*a-3#$",
+          "",
+          "Kalau ditambah $3$ hasilnya kelipatan $9$. Mungkinkah keduanya kelipatan $9$?"
+        ],
+        [
+          "$#10*a+9#$",
+          "",
+          "Angka terakhir $9$ saja belum cukup. Jumlahkan semua angkanya."
+        ]
+      ],
+      "let": {
+        "D": "floor(9*a/100)+floor(9*a/10)%10+(9*a)%10"
+      },
+      "where": "a%9!=0",
+      "steps": [
+        {
+          "do": "Jumlahkan angka",
+          "line": "#floor(9*a/100)#+#floor(9*a/10)%10#+#9*a%10#=#D#",
+          "skill": "a_add",
+          "why": "Selisih antara bilangan dan jumlah angkanya selalu kelipatan $9$.",
+          "ask": "Berapa jumlah angka pada $#9*a#$?",
+          "a": "D",
+          "l": "#floor(9*a/100)#+#floor(9*a/10)%10#+#9*a%10# ="
+        },
+        {
+          "do": "Uji jumlah",
+          "line": "#D#=9\\times#D/9#",
+          "why": "Jumlah angkanya habis dibagi $9$, jadi $#9*a#$ juga habis dibagi $9$.",
+          "ask": "Apakah jumlah itu kelipatan $9$?"
+        }
+      ],
+      "params": {
+        "a": "14..99"
+      }
+    }
+  ]
+}

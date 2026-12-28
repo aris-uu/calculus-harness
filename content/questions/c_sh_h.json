@@ -1,0 +1,98 @@
+{
+  "owner": "c_sh_h",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik $y = (x + #a#)^2$ diperoleh dari $y = x^2$ dengan menggeser",
+      "right": "$#a#$ satuan ke kiri",
+      "wrongs": [
+        [
+          "$#a#$ satuan ke kanan",
+          "",
+          "Kalau $x=#a#$, apakah isi kurung nol?"
+        ],
+        [
+          "$#a#$ satuan ke atas",
+          "",
+          "Puncak masih setinggi nol. Koordinat mana yang berubah?"
+        ],
+        [
+          "$#a#$ satuan ke bawah",
+          "",
+          "Yang berubah adalah masukan sebelum dikuadratkan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari puncak baru",
+          "line": "x+#a#=0\\Rightarrow x=-#a#",
+          "skill": "b_eq1",
+          "why": "Nilai terkecil kuadrat terjadi ketika bilangan yang dikuadratkan nol.",
+          "ask": "Di mana kuadrat mencapai nol?"
+        },
+        {
+          "do": "Bandingkan posisi",
+          "line": "(0,0)\\mapsto(-#a#,0)",
+          "why": "Koordinat mendatar berkurang $#a#$ dan tinggi tetap.",
+          "ask": "Ke arah mana puncak berpindah?"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Persamaan grafik ini adalah",
+      "right": "$y = |x #+-a#|$",
+      "wrongs": [
+        [
+          "$y = |x #+a#|$",
+          "",
+          "Uji $x=#a#$. Apakah isi nilai mutlak nol?"
+        ],
+        [
+          "$y = |x| #+-a#$",
+          "",
+          "Periksa apakah puncak masih berada di sumbu-$y$."
+        ],
+        [
+          "$y = |x| #+a#$",
+          "",
+          "Penambahan di luar nilai mutlak mengubah tinggi puncak."
+        ]
+      ],
+      "fig": {
+        "$gen": "distance",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Baca titik sudut",
+          "line": "P=(#a#,0)",
+          "skill": "c_read",
+          "why": "Titik sudut grafik nilai mutlak semula di titik asal.",
+          "ask": "Di mana kedua ruas garis bertemu?"
+        },
+        {
+          "do": "Nolkan isi",
+          "line": "y=\\lvert x#+-a#\\rvert",
+          "why": "Selisih antara posisi $x$ dan posisi sudut menentukan tinggi grafik ini.",
+          "ask": "Ekspresi mana yang nol tepat di $x=#a#$?"
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

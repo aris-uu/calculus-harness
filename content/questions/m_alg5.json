@@ -1,0 +1,29 @@
+{
+  "owner": "m_alg5",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{x^{#n#}}{\\sqrt{x}}$ untuk $x > 0$ sama dengan",
+      "right": "$x^{#2*n-1#/2}$",
+      "wrongs": [
+        [
+          "$x^{#n#/2}$",
+          "b_exp_quot"
+        ],
+        [
+          "$x^{#2*n+1#/2}$",
+          "b_exp_quot"
+        ],
+        [
+          "$x^{#2*n#}$",
+          "b_exp_fr"
+        ],
+        "Tidak bisa disederhanakan"
+      ],
+      "where": "n>1",
+      "params": {
+        "n": "2..9"
+      }
+    }
+  ]
+}

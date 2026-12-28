@@ -1,0 +1,31 @@
+{
+  "skill": "x_e_lim",
+  "idea": "Kalau $h$ mendekati $0$, $(1 + h)^{1/h}$ mendekati $e$. Samakan soalnya dengan pola ini: yang ditambahkan ke $1$ dan pangkatnya harus saling berkebalikan.",
+  "rule": "\\lim_{h \\to 0}(1 + h)^{1/h} = e, \\qquad \\lim_{n \\to \\infty}\\left(1 + \\frac{r}{n}\\right)^{n} = e^{r}",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -0.9,
+      4
+    ],
+    "y": [
+      0,
+      4
+    ],
+    "fns": [
+      "(1+x)**(1/x)"
+    ],
+    "pts": [
+      [
+        "0",
+        "E",
+        "open",
+        "e"
+      ]
+    ],
+    "hlines": [
+      "E"
+    ]
+  },
+  "trap": "Menyimpulkan $1^{\\infty} = 1$. Bilangan pokoknya mendekati $1$, tetapi pangkatnya terus membesar."
+}

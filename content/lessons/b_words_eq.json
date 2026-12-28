@@ -1,0 +1,7 @@
+{
+  "skill": "b_words_eq",
+  "idea": "Pilih satu huruf untuk yang ditanya, lalu nyatakan besaran lain dengan huruf itu. Kalimat yang memberi total atau kesamaan menjadi persamaannya.",
+  "rule": "n+(n+1)+(n+2)=33\\ \\Rightarrow\\ n=10",
+  "trap": "Setelah selesai, baca lagi pertanyaannya. Apakah huruf yang kamu hitung memang yang ditanya?",
+  "ex": 1
+}

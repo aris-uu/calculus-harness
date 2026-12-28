@@ -1,0 +1,84 @@
+{
+  "owner": "x_lk3_1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah yang dibatasi $y = #a*x#$ dan $y = #b*x**2#$ diputar mengelilingi sumbu-$x$, lalu daerah yang sama diputar mengelilingi sumbu-$y$. Tentukan kedua volumenya.",
+      "ans": [
+        "2*pi*a**5/(15*b**3)",
+        "pi*a**4/(6*b**3)"
+      ],
+      "bad": {
+        "pi*a**5/(30*b**3)": [
+          "i_washer",
+          "Kuadratkan tiap jari-jari dulu, baru kurangkan. $\\pi(R - r)^2$ adalah luas cakram kecil, bukan luas cincin."
+        ],
+        "2*a**5/(15*b**3)": [
+          "i_washer",
+          "Luas cincin adalah $\\pi(R^2 - r^2)$. Ke mana $\\pi$?"
+        ],
+        "a**4/(12*b**3)": [
+          "i_shell",
+          "Itu $\\int x\\cdot\\text{tinggi}\\,dx$. Keliling kulit tabung $2\\pi x$, bukan $x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$V_x =$",
+        "$V_y =$"
+      ],
+      "where": "a%b==0 or a==1 and b==2 or a==3 and b==2 or a==2 and b==3",
+      "steps": [
+        {
+          "do": "Cari titik potong",
+          "line": "#a*x# = #b*x**2# \\;\\Rightarrow\\; x = 0 \\text{ atau } x = #a/b#",
+          "skill": "c_meet",
+          "why": "Pindahkan ke satu ruas dan faktorkan $x$. Jangan dibagi $x$, karena $x = 0$ akan hilang.",
+          "ask": "Dari mana sampai mana daerahnya?"
+        },
+        {
+          "do": "Cincin untuk sumbu-$x$",
+          "line": "V_x = \\pi\\int_0^{#a/b#} \\left(#a**2*x**2# - #b**2*x**4#\\right)dx",
+          "skill": "i_washer",
+          "why": "Garis berada di atas parabola pada selang itu, jadi jari-jari luarnya $#a*x#$ dan jari-jari dalamnya $#b*x**2#$. Masing-masing dikuadratkan.",
+          "ask": "Berapa jari-jari luar dan jari-jari dalamnya?"
+        },
+        {
+          "do": "Hitung $V_x$",
+          "line": "V_x = \\pi\\left[#a**2*x**3/3# - #b**2*x**5/5#\\right]_0^{#a/b#}",
+          "skill": "i_ftc2",
+          "why": "Hasilnya $#2*a**5/(15*b**3)#\\pi$.",
+          "ask": "Berapa nilainya?",
+          "a": "2*pi*a**5/(15*b**3)",
+          "l": "V_x ="
+        },
+        {
+          "do": "Kulit tabung untuk sumbu-$y$",
+          "line": "V_y = 2\\pi\\int_0^{#a/b#} x\\left(#a*x# - #b*x**2#\\right)dx",
+          "skill": "i_shell",
+          "why": "Jari-jari kulitnya $x$ dan tingginya garis dikurangi parabola. Tidak perlu menulis $x$ dalam $y$.",
+          "ask": "Mengapa kulit tabung lebih mudah di sini?"
+        },
+        {
+          "do": "Hitung $V_y$",
+          "line": "V_y = 2\\pi\\left[#a*x**3/3# - #b*x**4/4#\\right]_0^{#a/b#}",
+          "skill": "i_ftc2",
+          "why": "Hasilnya $#a**4/(6*b**3)#\\pi$.",
+          "ask": "Berapa nilainya?",
+          "a": "pi*a**4/(6*b**3)",
+          "l": "V_y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "V_x": "2*pi*a**5/(15*b**3)",
+          "V_y": "pi*a**4/(6*b**3)"
+        }
+      },
+      "params": {
+        "a": "1..6",
+        "b": "1..3"
+      }
+    }
+  ]
+}

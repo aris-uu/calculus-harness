@@ -1,0 +1,50 @@
+{
+  "owner": "e_growth",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Populasi $#P#$ bertambah $#r#\\%$ setiap tahun. Populasi setelah $t$ tahun adalah",
+      "right": "$#P# \\cdot #d:(100+r)/100#^t$",
+      "wrongs": [
+        "$#P# \\cdot #d:r/100#^t$",
+        "$#P# + #P*r/100#t$",
+        "$#P# \\cdot #r#^t$"
+      ],
+      "params": {
+        "P": [
+          500,
+          800,
+          2000
+        ],
+        "r": [
+          5,
+          10,
+          20,
+          25
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Suatu zat meluruh menjadi setengahnya setiap $#h#$ hari. Dari $#a*2**n#$ gram, berapa gram tersisa setelah $#h*n#$ hari?",
+      "ans": "a",
+      "bad": {
+        "a*2**(n-1)": "",
+        "0": "a_proportion"
+      },
+      "params": {
+        "h": [
+          3,
+          5,
+          8
+        ],
+        "n": "2..4",
+        "a": [
+          5,
+          7,
+          10
+        ]
+      }
+    }
+  ]
+}

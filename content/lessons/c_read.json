@@ -1,0 +1,24 @@
+{
+  "skill": "c_read",
+  "idea": "Untuk mencari $f(a)$, mulai dari $a$ di sumbu mendatar dan telusuri garis tegak. Untuk mencari semua $x$ dengan $f(x)=b$, telusuri garis mendatar setinggi $b$.",
+  "rule": "f(a)=b\\iff(a,b)\\ \\text{ada pada grafik}",
+  "viz": {
+    "fns": [
+      "x**2-2"
+    ],
+    "hlines": [
+      "b"
+    ],
+    "sliders": [
+      [
+        "b",
+        -3,
+        4,
+        1,
+        2
+      ]
+    ]
+  },
+  "trap": "Satu tinggi bisa dicapai pada beberapa masukan.",
+  "ex": 1
+}

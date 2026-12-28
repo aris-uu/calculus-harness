@@ -1,0 +1,14 @@
+{
+  "skill": "c_pw_g",
+  "idea": "Perhatikan ujung tiap potongan. Pada garis tegak yang sama, hanya titik penuh yang memberi nilai fungsi.",
+  "rule": "(a,b)\\ \\text{penuh}\\Rightarrow f(a)=b",
+  "fig": {
+    "$gen": "piecewise",
+    "args": {
+      "a": 3,
+      "b": 0
+    }
+  },
+  "trap": "Titik kosong bisa menunjukkan nilai yang didekati tanpa pernah diambil di batas itu.",
+  "ex": 1
+}

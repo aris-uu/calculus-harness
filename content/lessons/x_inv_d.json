@@ -1,0 +1,48 @@
+{
+  "skill": "x_inv_d",
+  "idea": "Grafik $f^{-1}$ adalah cermin grafik $f$ terhadap garis $y = x$, jadi $\\Delta x$ dan $\\Delta y$ bertukar dan kemiringannya menjadi kebalikannya. Cari dulu $a$ yang memberi $f(a) = b$.",
+  "rule": "(f^{-1})'(b) = \\frac{1}{f'(a)}, \\qquad b = f(a)",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -3,
+      5
+    ],
+    "y": [
+      -3,
+      5
+    ],
+    "fns": [
+      "exp(x)",
+      {
+        "e": "log(x)",
+        "lo": "0.02",
+        "hi": "5"
+      },
+      {
+        "e": "x",
+        "dash": 1
+      }
+    ],
+    "pts": [
+      [
+        "a",
+        "exp(a)"
+      ],
+      [
+        "exp(a)",
+        "a"
+      ]
+    ],
+    "sliders": [
+      [
+        "a",
+        -2,
+        1.5,
+        0.1,
+        1
+      ]
+    ]
+  },
+  "trap": "Menghitung $f'(b)$. Turunan $f$ dihitung di $a$, bukan di $b$."
+}

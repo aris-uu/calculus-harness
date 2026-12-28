@@ -1,0 +1,79 @@
+{
+  "owner": "b_eq_paren",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#(x - #b#) = #c#x + #a*(s-b)-c*s#$",
+      "ans": "s",
+      "bad": {
+        "Rational((a-c)*s-a*b+b,a-c)": [
+          "b_dist",
+          "Saat membuka kurung, $#b#$ belum dikali $#a#$. Hitung lagi $#a#(x-#b#)$."
+        ],
+        "s-Rational(2*a*b,a-c)": [
+          "b_dist",
+          "Saat membuka kurung, suku keduanya menjadi $+#a*b#$. Tanda apa yang ada di depan $#b#$?"
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a*(s-b)-c*s>0",
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "skill": "b_dist",
+          "why": "Setelah itu suku $x$ di kiri dan kanan bisa dibandingkan.",
+          "ask": "Berapa $#a#$ kali setiap suku di dalam kurung?",
+          "a": "a*x-a*b",
+          "l": "#a#(x-#b#) ="
+        },
+        {
+          "do": "Kumpulkan suku x",
+          "line": "#a-c#x-#a*b#=#a*(s-b)-c*s#",
+          "skill": "b_eq_both",
+          "why": "$#c#x$ di kanan habis kalau dikurangkan.",
+          "ask": "Suku $x$ mana yang dikurangkan dari kedua ruas?"
+        },
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Tambahkan $#a*b#$ ke kedua ruas.",
+          "ask": "Apa yang membatalkan $-#a*b#$?",
+          "a": "(a-c)*s",
+          "l": "#a-c#x ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#a-c#$.",
+          "ask": "Berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "s"
+          ]
+        ]
+      },
+      "params": {
+        "a": "4..7",
+        "b": "2..5",
+        "c": "2..3",
+        "s": [
+          -3,
+          -2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    }
+  ]
+}

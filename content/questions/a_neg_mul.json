@@ -1,0 +1,88 @@
+{
+  "owner": "a_neg_mul",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $(-#a#) \\times (-#b#)$",
+      "ans": "a*b",
+      "bad": {
+        "-a*b": [
+          "",
+          "Satu faktor negatif membalik tanda. Apa yang terjadi saat faktor kedua juga negatif?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan besarnya",
+          "line": "#a#\\times#b#=#a*b#",
+          "skill": "a_mulfact",
+          "why": "Membalik tanda tidak mengubah jarak dari nol.",
+          "ask": "Berapa hasil kalinya tanpa tanda negatif?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        },
+        {
+          "do": "Pasangkan tanda",
+          "line": "(-#a#)(-#b#)=#a*b#",
+          "why": "Hasil $(-#a#)\\times#b#$ negatif. Mengganti $#b#$ dengan lawannya membalik tanda sekali lagi.",
+          "ask": "Berapa kali tanda hasil kali berbalik?",
+          "a": "a*b",
+          "l": "(-#a#)(-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "3..8",
+        "b": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a# \\times #b# \\times (-1) \\times (-#c#)$",
+      "ans": "-a*b*c",
+      "bad": {
+        "a*b*c": [
+          "",
+          "Ada tiga faktor negatif. Setelah dua dipasangkan, apa yang tersisa?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dua pertama",
+          "line": "(-#a#)\\times#b#=-#a*b#",
+          "why": "Hanya satu dari dua faktor ini yang negatif.",
+          "ask": "Apa hasil kali dua faktor pertama?",
+          "a": "-a*b",
+          "l": "(-#a#)\\times#b# ="
+        },
+        {
+          "do": "Balik tanda",
+          "line": "(-#a*b#)\\times(-1)=#a*b#",
+          "why": "Lawan dari bilangan negatif ada di kanan nol.",
+          "ask": "Apa pengaruh faktor $-1$?",
+          "a": "a*b",
+          "l": "(-#a*b#)\\times(-1) ="
+        },
+        {
+          "do": "Kalikan faktor terakhir",
+          "line": "#a*b#\\times(-#c#)=-#a*b*c#",
+          "why": "Dua tanda negatif sudah berpasangan. Satu lagi membalik hasil menjadi negatif.",
+          "ask": "Apa tanda hasil setelah faktor terakhir ikut dikalikan?",
+          "a": "-a*b*c",
+          "l": "#a*b#\\times(-#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(-#a#)\\times#b#": "-a*b",
+          "(-#a*b#)\\times(-1)": "a*b",
+          "#a*b#\\times(-#c#)": "-a*b*c"
+        }
+      },
+      "params": {
+        "a": "2..4",
+        "b": "3..5",
+        "c": "2..3"
+      }
+    }
+  ]
+}

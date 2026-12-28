@@ -1,0 +1,57 @@
+{
+  "owner": "b_ineq_comp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#b-a*s# < #b# - #a#x < #b+a*t#$ adalah",
+      "right": "$-#t# < x < #s#$",
+      "wrongs": [
+        [
+          "$-#s# < x < #t#$",
+          "b_ineq_flip",
+          "Coba $x=#s#$. Bagian tengahnya $#b-a*s#$, tepat di batas kiri. Apakah $#s#$ menjadi batas di pilihanmu?"
+        ],
+        [
+          "$#s# < x < -#t#$",
+          "",
+          "Bilangannya sudah benar, urutannya belum. Adakah bilangan yang lebih besar dari $#s#$ dan lebih kecil dari $-#t#$?"
+        ],
+        [
+          "$x < #s#$",
+          "b_set",
+          "Itu baru dari pertidaksamaan sebelah kiri. Yang sebelah kanan memberi batas satu lagi."
+        ]
+      ],
+      "where": "s!=t",
+      "steps": [
+        {
+          "do": "Kurangi ketiga bagian",
+          "line": "-#a*s#<-#a#x<#a*t#",
+          "skill": "b_ineq",
+          "why": "$#b#$ dikurangkan dari kiri, tengah, dan kanan.",
+          "ask": "Apa yang harus dikurangkan supaya di tengah tersisa suku $x$?"
+        },
+        {
+          "do": "Bagi dan balik kedua tanda",
+          "line": "#s#>x>-#t#",
+          "skill": "b_ineq_flip",
+          "why": "Pembaginya negatif, jadi kedua tanda berbalik.",
+          "ask": "Apa yang terjadi saat ketiga bagian dibagi $-#a#$?"
+        },
+        {
+          "do": "Urutkan",
+          "line": "-#t#<x<#s#",
+          "skill": "a_neg_order",
+          "why": "Artinya sama, hanya dibaca dari arah sebaliknya.",
+          "ask": "Bagaimana menulisnya dari yang terkecil?"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "1..5",
+        "s": "1..5",
+        "t": "2..6"
+      }
+    }
+  ]
+}

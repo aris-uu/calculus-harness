@@ -1,0 +1,7 @@
+{
+  "skill": "t_layers",
+  "idea": "Bayangkan menghitung $y$ untuk satu nilai $x$. Yang dihitung pertama adalah fungsi dalam, yang dihitung terakhir adalah fungsi luar. Beri nama fungsi dalamnya $u$.",
+  "rule": "y = \\cos^3(5x): \\qquad x \\;\\to\\; 5x \\;\\to\\; \\cos(5x) \\;\\to\\; \\big(\\cos(5x)\\big)^3",
+  "ex": 2,
+  "trap": "$\\cos^3 u$ berarti $(\\cos u)^3$. Pangkatnya dikerjakan terakhir, jadi pangkat itulah fungsi terluar."
+}

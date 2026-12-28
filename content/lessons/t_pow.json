@@ -1,0 +1,44 @@
+{
+  "skill": "t_pow",
+  "idea": "Turunkan pangkatnya ke depan sebagai pengali, lalu kurangi pangkatnya satu. Bilangan tetap grafiknya mendatar, jadi turunannya $0$.",
+  "rule": "\\frac{d}{dx}x^n = n\\,x^{n-1} \\qquad \\frac{d}{dx}c = 0",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -4,
+      9
+    ],
+    "fns": [
+      "x**2",
+      {
+        "e": "2*x",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        -2,
+        2,
+        ".1",
+        1
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "2*a"
+      ]
+    ]
+  },
+  "trap": "$5^3$ dan $\\pi^2$ tidak memuat $x$. Itu bilangan tetap, jadi turunannya $0$, bukan $3 \\cdot 5^2$ atau $2\\pi$.",
+  "ex": 1
+}

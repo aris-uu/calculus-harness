@@ -1,0 +1,7 @@
+{
+  "skill": "a_fr_div",
+  "idea": "Pembagian menanyakan berapa kali pembagi termuat dalam bilangan pertama. Kalikan keduanya dengan kebalikan pembagi agar pembaginya menjadi satu. Perbandingannya tetap karena keduanya berubah dengan faktor yang sama.",
+  "rule": "x\\div\\frac cd=\\frac{x(d/c)}{(c/d)(d/c)}=x\\frac dc\\quad(c,d\\ne0)",
+  "trap": "Yang dibalik hanya pembagi. Cek dengan mengalikan hasil bagi dengan pembagi semula.",
+  "ex": 1
+}

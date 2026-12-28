@@ -1,0 +1,109 @@
+{
+  "owner": "d_arc",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang busur lingkaran berjari-jari $#r#$ dengan sudut pusat $\\dfrac{\\pi}{#b#}$? Tulis dalam $\\pi$.",
+      "ans": "pi*Rational(r,b)",
+      "bad": {
+        "pi*Rational(r*r,2*b)": [
+          "",
+          "Itu luas juringnya. Yang ditanya panjang lengkungnya."
+        ],
+        "2*pi*Rational(r,b)": [
+          "",
+          "Itu $\\frac1{#b#}$ dari keliling penuh. Sudutnya $\\frac1{#b#}$ dari putaran penuh atau setengah putaran?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari bagian putaran",
+          "line": "\\frac{\\pi}{#b#}\\div2\\pi=\\frac{1}{#2*b#}",
+          "skill": "a_fr_div",
+          "why": "Satu putaran penuh adalah $2\\pi$ radian.",
+          "ask": "Sudut itu berapa bagian dari satu putaran?",
+          "a": "Rational(1,2*b)",
+          "l": "\\frac{\\pi}{#b#}\\div2\\pi ="
+        },
+        {
+          "do": "Ambil bagian keliling",
+          "line": "s=\\frac{1}{#2*b#}\\cdot2\\pi\\cdot#r#=#pi*r/b#",
+          "skill": "d_circ",
+          "why": "Hasilnya sama dengan $r\\theta$, jadi lain kali bisa langsung dikalikan.",
+          "ask": "Berapa bagian itu dari keliling?",
+          "a": "pi*Rational(r,b)",
+          "l": "s ="
+        }
+      ],
+      "params": {
+        "r": [
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          15,
+          18
+        ],
+        "b": [
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa luas juring berjari-jari $#r#$ dengan sudut pusat $#t#$ radian?",
+      "ans": "Rational(r*r*t,2)",
+      "bad": {
+        "r*t": [
+          "",
+          "Itu panjang busurnya. Luas memerlukan kuadrat jari-jari."
+        ],
+        "r*r*t": [
+          "",
+          "Cek dengan satu putaran, $\\theta=2\\pi$. Rumusmu memberi $2\\pi r^2$. Berapa luas lingkaran sebenarnya?"
+        ]
+      },
+      "where": "r*t!=8 or r!=2",
+      "steps": [
+        {
+          "do": "Kuadratkan jari-jari",
+          "skill": "a_pow",
+          "why": "Luas sebanding dengan kuadrat jari-jari.",
+          "ask": "Berapa kuadrat jari-jarinya?",
+          "a": "r*r",
+          "l": "#r#^2 ="
+        },
+        {
+          "do": "Kalikan setengah sudut",
+          "line": "L=\\frac12\\cdot#r*r#\\cdot#t#=#r*r*t/2#",
+          "why": "Bagian lingkaran yang diambil $\\frac{\\theta}{2\\pi}$, dan $\\frac{\\theta}{2\\pi}\\cdot\\pi r^2=\\frac12r^2\\theta$.",
+          "ask": "Berapa $\\frac12r^2\\theta$?",
+          "a": "Rational(r*r*t,2)",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "r": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "t": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

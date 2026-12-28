@@ -1,0 +1,27 @@
+{
+  "owner": "m_ex9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#b**2#^{x} = \\left(\\dfrac{1}{#b#}\\right)^{x - #3*s#}$",
+      "ans": "s",
+      "bad": {
+        "Rational(3*s,2)": "b_exp_pow",
+        "-3*s": "b_exp_neg"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "params": {
+        "b": [
+          2,
+          3,
+          5,
+          7,
+          10
+        ],
+        "s": "1..4"
+      }
+    }
+  ]
+}

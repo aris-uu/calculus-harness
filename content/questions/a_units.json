@@ -1,0 +1,118 @@
+{
+  "owner": "a_units",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah $#n#$ menit menjadi jam.",
+      "ans": "Rational(n,60)",
+      "bad": {
+        "Rational(n,100)": [
+          "",
+          "Satu jam berisi berapa menit? Coba pakai patokan setengah jam sama dengan $30$ menit."
+        ],
+        "n*60": [
+          "",
+          "Perkalian dengan $60$ mengubah jam ke menit. Ke arah mana konversi yang diminta?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tentukan pembagi",
+          "line": "1\\,\\text{jam}=60\\,\\text{menit}",
+          "why": "Banyak jam sama dengan banyak kelompok yang masing-masing berisi $60$ menit.",
+          "ask": "Berapa menit dalam satu jam?",
+          "a": "60",
+          "l": "\\text{Menit per jam} ="
+        },
+        {
+          "do": "Bagi dengan enam puluh",
+          "line": "#n#\\div60=#n/60#",
+          "skill": "a_fr_simp",
+          "why": "Sisa menit menyatakan sebagian dari satu jam, sehingga hasilnya boleh berupa pecahan.",
+          "ask": "Berapa kelompok satu jam dalam $#n#$ menit?",
+          "a": "Rational(n,60)",
+          "l": "#n#\\div60 ="
+        }
+      ],
+      "params": {
+        "n": [
+          15,
+          24,
+          36,
+          40,
+          45,
+          50,
+          75,
+          80,
+          90,
+          100,
+          150,
+          210
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#v#$ km/jam menjadi m/detik.",
+      "ans": "Rational(v*1000,3600)",
+      "bad": {
+        "Rational(v*3600,1000)": [
+          "",
+          "Faktor itu mengubah m/detik ke km/jam. Periksa satuan mana yang harus hilang."
+        ],
+        "Rational(v*1000,60)": [
+          "",
+          "Itu jarak per menit. Satu menit berisi berapa detik?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah jarak",
+          "line": "#v#\\times1\\,000=#v*1000#",
+          "skill": "a_place",
+          "why": "Setiap kilometer memuat seribu meter.",
+          "ask": "Berapa meter yang ditempuh dalam satu jam?",
+          "a": "v*1000",
+          "l": "#v#\\times1\\,000 ="
+        },
+        {
+          "do": "Ubah waktu",
+          "line": "60\\times60=3\\,600",
+          "skill": "a_mulmulti",
+          "why": "Ada $60$ menit per jam dan $60$ detik per menit.",
+          "ask": "Berapa detik dalam satu jam?",
+          "a": "3600",
+          "l": "60\\times60 ="
+        },
+        {
+          "do": "Cari laju",
+          "line": "#v*1000#\\div3\\,600=#v*1000/3600#",
+          "skill": "a_rate",
+          "why": "Jarak yang sama sekarang dinyatakan dalam meter dan waktunya dalam detik.",
+          "ask": "Berapa meter yang ditempuh per detik?",
+          "a": "Rational(v*1000,3600)",
+          "l": "#v*1000#\\div3\\,600 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#v#\\times1\\,000": "v*1000",
+          "60\\times60": "3600",
+          "#v*1000#\\div3\\,600": "Rational(v*1000,3600)"
+        }
+      },
+      "params": {
+        "v": [
+          18,
+          36,
+          54,
+          72,
+          90,
+          108,
+          126,
+          144
+        ]
+      }
+    }
+  ]
+}

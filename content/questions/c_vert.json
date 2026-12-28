@@ -1,0 +1,66 @@
+{
+  "owner": "c_vert",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik mana yang BUKAN grafik fungsi $y = f(x)$?",
+      "right": {
+        "$gen": "vertical_test",
+        "args": {}
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "parabola",
+            "args": {}
+          },
+          "",
+          "Parabola ini bisa memberi tinggi yang sama untuk dua masukan. Coba tarik garis tegak."
+        ],
+        [
+          {
+            "$gen": "decreasing",
+            "args": {}
+          },
+          "",
+          "Garis miring ini punya satu tinggi untuk setiap $x$."
+        ],
+        [
+          {
+            "$gen": "absolute",
+            "args": {}
+          },
+          "",
+          "Kedua cabang bertemu di satu titik. Apakah ada dua tinggi pada $x$ yang sama?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tarik garis tegak",
+          "line": "x=#k#",
+          "skill": "c_fn",
+          "why": "Posisi mendatar tetap berarti masukan yang sama.",
+          "ask": "Apa yang terjadi jika garis melalui $x=#k#$?"
+        },
+        {
+          "do": "Hitung perpotongan",
+          "line": "y_1<0<y_2",
+          "why": "Pada grafik dengan dua cabang atas dan bawah, satu masukan ini saja sudah menghasilkan dua keluaran.",
+          "ask": "Ada berapa tinggi pada garis itu di grafik yang dipilih?"
+        }
+      ],
+      "params": {
+        "r": [
+          2,
+          3,
+          4
+        ],
+        "k": [
+          -1,
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

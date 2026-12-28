@@ -1,0 +1,147 @@
+{
+  "owner": "d_axis",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos\\left(#t#\\right)$",
+      "ans": "cos(t)",
+      "bad": {
+        "sin(t)": [
+          "",
+          "Itu koordinat $y$ titiknya. $\\cos$ membaca koordinat $x$."
+        ],
+        "w": [
+          "",
+          "Cek lagi arah putarnya. Di ujung mana titik berhenti: kanan, atas, kiri, atau bawah?"
+        ]
+      },
+      "let": {
+        "t": "k*pi/2",
+        "w": "Piecewise((-cos(t),k%2<1),(-sin(t),True))"
+      },
+      "steps": [
+        {
+          "do": "Hitung seperempat putaran",
+          "line": "#t#=#k#\\cdot\\frac{\\pi}{2}",
+          "skill": "d_rad",
+          "why": "Sudut positif berputar berlawanan arah jarum jam, sudut negatif searah jarum jam.",
+          "ask": "Ada berapa kali $\\frac\\pi2$ dalam sudut ini?",
+          "a": "k",
+          "l": "\\text{Seperempat putaran} ="
+        },
+        {
+          "do": "Cari titiknya",
+          "line": "P=(#cos(t)#,\\,#sin(t)#)",
+          "skill": "d_uc",
+          "why": "Empat seperempat putaran mengembalikan titik ke $(1,0)$.",
+          "ask": "Di mana titik berhenti kalau mulai dari $(1,0)$?"
+        },
+        {
+          "do": "Ambil koordinat x",
+          "why": "Koordinat mendatar titik itu.",
+          "ask": "Koordinat mana yang dibaca $\\cos$?",
+          "a": "cos(t)",
+          "l": "\\cos\\left(#t#\\right) ="
+        }
+      ],
+      "params": {
+        "k": "-4..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sin\\left(#t#\\right)$",
+      "ans": "sin(t)",
+      "bad": {
+        "cos(t)": [
+          "",
+          "Itu koordinat $x$ titiknya. $\\sin$ membaca koordinat $y$."
+        ],
+        "w": [
+          "",
+          "Cek lagi arah putarnya. Di ujung mana titik berhenti: kanan, atas, kiri, atau bawah?"
+        ]
+      },
+      "let": {
+        "t": "k*pi/2",
+        "w": "Piecewise((-cos(t),k%2<1),(-sin(t),True))"
+      },
+      "steps": [
+        {
+          "do": "Hitung seperempat putaran",
+          "line": "#t#=#k#\\cdot\\frac{\\pi}{2}",
+          "skill": "d_rad",
+          "why": "Sudut positif berputar berlawanan arah jarum jam, sudut negatif searah jarum jam.",
+          "ask": "Ada berapa kali $\\frac\\pi2$ dalam sudut ini?",
+          "a": "k",
+          "l": "\\text{Seperempat putaran} ="
+        },
+        {
+          "do": "Cari titiknya",
+          "line": "P=(#cos(t)#,\\,#sin(t)#)",
+          "skill": "d_uc",
+          "why": "Empat seperempat putaran mengembalikan titik ke $(1,0)$.",
+          "ask": "Di mana titik berhenti kalau mulai dari $(1,0)$?"
+        },
+        {
+          "do": "Ambil koordinat y",
+          "why": "Tinggi titik itu dari sumbu-$x$.",
+          "ask": "Koordinat mana yang dibaca $\\sin$?",
+          "a": "sin(t)",
+          "l": "\\sin\\left(#t#\\right) ="
+        }
+      ],
+      "params": {
+        "k": "-4..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Titik pada lingkaran satuan dengan sudut $#k*pi/2#$ punya koordinat berapa?",
+      "ans": [
+        "cos(k*pi/2)",
+        "sin(k*pi/2)"
+      ],
+      "bad": {
+        "-cos(k*pi/2)-sin(k*pi/2)": [
+          "d_quad",
+          "Periksa arah putaran dan tanda koordinat yang tidak nol. Mulai dari $(1,0)$ lalu putar berlawanan arah jarum jam."
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung seperempat putaran",
+          "line": "#k*pi/2#=#k#\\cdot\\frac{\\pi}{2}",
+          "skill": "d_rad",
+          "why": "Mulai dari $(1,0)$, berlawanan arah jarum jam.",
+          "ask": "Ada berapa kali $\\frac\\pi2$ dalam sudut ini?",
+          "a": "k",
+          "l": "\\text{Seperempat putaran} ="
+        },
+        {
+          "do": "Baca x",
+          "skill": "d_uc",
+          "why": "Koordinat mendatar adalah $\\cos$.",
+          "ask": "Seberapa jauh titik ke kanan atau ke kiri?",
+          "a": "cos(k*pi/2)",
+          "l": "x ="
+        },
+        {
+          "do": "Baca y",
+          "skill": "d_uc",
+          "why": "Koordinat tegak adalah $\\sin$.",
+          "ask": "Seberapa tinggi titiknya?",
+          "a": "sin(k*pi/2)",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "k": "0..5"
+      }
+    }
+  ]
+}

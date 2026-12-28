@@ -1,0 +1,130 @@
+{
+  "owner": "x_uts2_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Titik $T(#p+u[0]#, #q+u[1]#)$ terletak pada lingkaran $x^2 + y^2 #+-2*p#x #+-2*q#y #+p*p+q*q-u[0]**2-u[1]**2# = 0$. Tentukan pusat $(a, b)$, jari-jari $r$, dan kemiringan $m$ garis singgungnya di $T$.",
+      "ans": [
+        "p",
+        "q",
+        "sqrt(u[0]**2+u[1]**2)",
+        "-Rational(u[0],u[1])"
+      ],
+      "bad": {
+        "-p": [
+          "c_circle",
+          "$(x - a)^2$ dengan $a$ positif menghasilkan suku $x$ yang negatif. Periksa tanda pusatnya."
+        ],
+        "u[0]**2+u[1]**2": [
+          "c_circle",
+          "Itu $r^2$. Jari-jarinya akar dari bilangan itu."
+        ],
+        "Rational(u[1],u[0])": [
+          "c_par",
+          "Itu kemiringan jari-jari ke $T$. Garis singgung tegak lurus padanya."
+        ],
+        "Rational(u[0],u[1])": [
+          "c_par",
+          "Garis yang tegak lurus: kebalikan dan berlawanan tanda."
+        ]
+      },
+      "labels": [
+        "$a =$",
+        "$b =$",
+        "$r =$",
+        "$m =$"
+      ],
+      "where": "p!=q and p!=-q and p*p+q*q!=u[0]**2+u[1]**2",
+      "steps": [
+        {
+          "do": "Kelompokkan",
+          "line": "(x^2 #+-2*p#x) + (y^2 #+-2*q#y) = #u[0]**2+u[1]**2-p*p-q*q#",
+          "skill": "c_circle_csq",
+          "why": "Kuadratnya dilengkapkan untuk $x$ dan $y$ secara terpisah.",
+          "ask": "Bagaimana melihat pusatnya dari bentuk ini?"
+        },
+        {
+          "do": "Lengkapkan kuadrat",
+          "line": "(#x-p#)^2 + (#y-q#)^2 = #u[0]**2+u[1]**2#",
+          "skill": "b_q_csq",
+          "why": "$#p*p#$ untuk $x$ dan $#q*q#$ untuk $y$.",
+          "ask": "Berapa yang harus ditambahkan di kedua ruas?"
+        },
+        {
+          "do": "Baca pusat dan jari-jari",
+          "line": "(a, b) = (#p#, #q#), \\quad r = #sqrt(u[0]**2+u[1]**2)#",
+          "skill": "c_circle",
+          "why": "Bentuk bakunya $(x - a)^2 + (y - b)^2 = r^2$.",
+          "ask": "Berapa pusat dan jari-jarinya?"
+        },
+        {
+          "do": "Kemiringan jari-jari",
+          "line": "\\frac{#q+u[1]# - (#q#)}{#p+u[0]# - (#p#)} = #Rational(u[1],u[0])#",
+          "skill": "c_slope",
+          "why": "Selisih $y$ dibagi selisih $x$.",
+          "ask": "Berapa kemiringan garis dari pusat ke $T$?"
+        },
+        {
+          "do": "Ambil yang tegak lurus",
+          "skill": "c_par",
+          "why": "Keduanya tegak lurus, jadi hasil kali kemiringannya $-1$.",
+          "ask": "Apa hubungan garis singgung dengan jari-jari?",
+          "a": "-Rational(u[0],u[1])",
+          "l": "m ="
+        }
+      ],
+      "work": {
+        "curve": "x**2+y**2-2*p*x-2*q*y+p*p+q*q-u[0]**2-u[1]**2"
+      },
+      "params": {
+        "p": [
+          -4,
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          4
+        ],
+        "q": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          5
+        ],
+        "u": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            4,
+            -3
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            -6
+          ],
+          [
+            5,
+            12
+          ]
+        ]
+      }
+    }
+  ]
+}

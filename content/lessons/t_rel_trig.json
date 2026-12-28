@@ -1,0 +1,7 @@
+{
+  "skill": "t_rel_trig",
+  "idea": "Kalau yang berubah sebuah sudut, hubungkan sudut itu dengan sisi yang berubah dan sisi yang tetap, biasanya lewat $\\tan$. Lajunya keluar dalam radian per satuan waktu.",
+  "rule": "\\tan\\theta = \\frac{y}{d} \\;\\Rightarrow\\; \\sec^2\\theta \\cdot \\frac{d\\theta}{dt} = \\frac{1}{d} \\cdot \\frac{dy}{dt}",
+  "trap": "Lupa faktor $\\sec^2\\theta$. $\\tan\\theta$ berubah tidak secepat $\\theta$.",
+  "ex": 1
+}

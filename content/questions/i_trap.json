@@ -1,0 +1,123 @@
+{
+  "owner": "i_trap",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Nilai $f$ di $x=0,#h#,#2*h#,#3*h#$ berturut-turut $#a#,4,#b#,3$. Taksir $\\int_0^{#3*h#}f(x)\\,dx$ dengan aturan trapesium.",
+      "ans": "h*T/2",
+      "bad": {
+        "T/2": [
+          "",
+          "Jumlah tingginya benar, dan sudah dibagi $2$. Yang belum masuk $h$, jarak antartitiknya."
+        ],
+        "h*(a+4+b+3)/2": [
+          "",
+          "Tinggi yang di tengah, $4$ dan $#b#$, dihitung dua kali."
+        ]
+      },
+      "let": {
+        "T": "a+2*(4+b)+3"
+      },
+      "steps": [
+        {
+          "do": "Cari jarak antartitik",
+          "why": "Titik-titiknya $0,#h#,#2*h#,#3*h#$.",
+          "ask": "Berapa jarak dari $x=0$ ke titik berikutnya?",
+          "a": "h",
+          "l": "h="
+        },
+        {
+          "do": "Jumlahkan tingginya",
+          "line": "#a#+2\\cdot4+2\\cdot #b#+3=#T#",
+          "why": "Tinggi yang di tengah dipakai trapesium di kiri dan di kanannya.",
+          "ask": "Tinggi mana yang dihitung dua kali?",
+          "a": "T"
+        },
+        {
+          "do": "Kalikan dengan $\\frac h2$",
+          "line": "T_3=\\frac{#h#}{2}\\cdot #T#=#h*T/2#",
+          "why": "Luas satu trapesium adalah $\\frac h2$ dikali jumlah kedua tingginya.",
+          "ask": "Berapa jumlah tadi dikali $\\frac{h}{2}$?",
+          "a": "h*T/2",
+          "l": "T_3="
+        }
+      ],
+      "work": {
+        "vals": {
+          "h": "h",
+          "T_3": "h*T/2"
+        }
+      },
+      "params": {
+        "h": [
+          2,
+          3,
+          4
+        ],
+        "a": "1..3",
+        "b": "5..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\int_0^2 x^2\\,dx$ ditaksir dengan aturan trapesium. Hasilnya lebih besar atau lebih kecil dari nilai sebenarnya?",
+      "right": "Lebih besar, karena garis penghubungnya di atas kurva.",
+      "wrongs": [
+        [
+          "Lebih kecil, karena grafiknya naik.",
+          "i_sigma_area",
+          "Itu berlaku untuk jumlah kiri. Trapesium memakai tinggi di kedua ujung tiap bagian."
+        ],
+        [
+          "Tepat sama, karena jarak antartitiknya sama.",
+          "",
+          "Sisi atas trapesium lurus, sedangkan kurvanya melengkung. Selalu ada celah di antaranya."
+        ]
+      ],
+      "viz": {
+        "x": [
+          -0.25,
+          2.25
+        ],
+        "y": [
+          -0.5,
+          5
+        ],
+        "fns": [
+          "x**2",
+          {
+            "e": "x",
+            "lo": 0,
+            "hi": 1,
+            "c": 2
+          },
+          {
+            "e": "3*x-2",
+            "lo": 1,
+            "hi": 2,
+            "c": 2
+          }
+        ]
+      },
+      "msg": "$x^2$ cekung ke atas, jadi garis lurus di antara dua titiknya selalu berada di atas kurva."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bagaimana mendapatkan taksiran trapesium $T_n$ dari jumlah kiri $L_n$ dan jumlah kanan $R_n$?",
+      "right": "$\\dfrac{L_n+R_n}{2}$",
+      "wrongs": [
+        [
+          "$L_n+R_n$",
+          "",
+          "$L_n$ dan $R_n$ masing-masing sudah menaksir seluruh luas, jadi jumlahnya kira-kira dua kali luas."
+        ],
+        [
+          "$\\dfrac{R_n-L_n}{2}$",
+          "",
+          "Coba fungsi konstan. $L_n$ dan $R_n$ sama besar, jadi hasilnya nol."
+        ]
+      ],
+      "msg": "Luas satu trapesium adalah lebarnya dikali rata-rata tinggi kiri dan tinggi kanan."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "a_fr_add",
+  "idea": "Untuk menjumlahkan atau mengurangkan pecahan, ukur keduanya dengan satuan yang sama. Gunakan KPK penyebut atau hasil kali kedua penyebut. Mengalikan dengan pecahan senilai satu menjaga nilai tiap suku.",
+  "rule": "\\frac12+\\frac13=\\frac36+\\frac26=\\frac56",
+  "trap": "Hasil penjumlahan dua pecahan positif harus lebih besar dari masing-masing pecahan.",
+  "ex": 1
+}

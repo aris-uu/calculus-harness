@@ -1,0 +1,470 @@
+{
+  "owner": "t_high",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $y = #a*x**4+b*x**3+c*x#$. Tentukan $\\dfrac{d^2y}{dx^2}$.",
+      "ans": "12*a*x**2+6*b*x",
+      "bad": {
+        "4*a*x**3+3*b*x**2+c": [
+          "t_notation",
+          "Itu $\\dfrac{dy}{dx}$, turunan pertama. Turunkan sekali lagi."
+        ],
+        "(4*a*x**3+3*b*x**2+c)**2": [
+          "t_notation",
+          "Itu kuadrat turunan pertama. $\\dfrac{d^2y}{dx^2}$ berarti diturunkan dua kali."
+        ],
+        "12*a*x**2+6*b*x+c": [
+          "t_pow",
+          "Hampir. $#c#$ di turunan pertama adalah bilangan tetap. Berapa turunannya?"
+        ],
+        "24*a*x+6*b": [
+          "",
+          "Itu turunan ketiga. Kamu menurunkan sekali terlalu banyak."
+        ]
+      },
+      "labels": [
+        "$\\dfrac{d^2y}{dx^2} =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunan pertama",
+          "skill": "t_lin",
+          "why": "Turunkan suku demi suku.",
+          "ask": "Berapa $y'$?",
+          "a": "4*a*x**3+3*b*x**2+c",
+          "l": "y' ="
+        },
+        {
+          "do": "Turunkan lagi",
+          "skill": "t_lin",
+          "why": "Aturannya sama, sekarang untuk $y'$. Konstanta $#c#$ hilang.",
+          "ask": "Berapa turunan dari $y'$?",
+          "a": "12*a*x**2+6*b*x",
+          "l": "y'' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a*x**4+b*x**3+c*x",
+          "y'": "4*a*x**3+3*b*x**2+c",
+          "y''": "12*a*x**2+6*b*x"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": -3,
+        "c": 5
+      },
+      "params": {
+        "a": "1..4",
+        "b": [
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "c": [
+          -7,
+          -4,
+          3,
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $y = #s:g[0]#(#g[3]#x)$. Tentukan $y''$.",
+      "ans": "-g[3]**2*g[1]",
+      "bad": {
+        "-g[1]": [
+          "t_chain",
+          "Setiap kali diturunkan, isinya ikut menyumbang faktor $#g[3]#$. Sudah berapa kali diturunkan?"
+        ],
+        "-g[3]*g[1]": [
+          "t_chain",
+          "Faktor $#g[3]#$ muncul pada setiap penurunan, jadi dua kali."
+        ],
+        "g[3]**2*g[1]": [
+          "t_sincos",
+          "Pengalinya benar. Periksa tandanya: di salah satu langkah, $\\cos$ diturunkan."
+        ],
+        "g[3]*g[2]": [
+          "t_notation",
+          "Itu $y'$. Turunkan sekali lagi."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y'' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunan pertama",
+          "skill": "t_chain",
+          "why": "Turunan isinya, $#g[3]#$, menjadi pengali.",
+          "ask": "Berapa $y'$?",
+          "a": "g[3]*g[2]",
+          "l": "y' ="
+        },
+        {
+          "do": "Turunkan lagi",
+          "skill": "t_chain",
+          "why": "Faktor $#g[3]#$ muncul lagi: $#g[3]# \\cdot #g[3]# = #g[3]**2#$. Tanda minus datang dari turunan $\\cos$.",
+          "ask": "Berapa turunan dari $y'$?",
+          "a": "-g[3]**2*g[1]",
+          "l": "y'' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "g[1]",
+          "y'": "g[3]*g[2]",
+          "y''": "-g[3]**2*g[1]"
+        }
+      },
+      "first": {
+        "g": [
+          "\\sin",
+          {
+            "$expr": "sin(3*x)"
+          },
+          {
+            "$expr": "cos(3*x)"
+          },
+          {
+            "$expr": "3"
+          }
+        ]
+      },
+      "params": {
+        "g": [
+          [
+            "\\sin",
+            {
+              "$expr": "sin(3*x)"
+            },
+            {
+              "$expr": "cos(3*x)"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(3*x)"
+            },
+            {
+              "$expr": "-sin(3*x)"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(5*x)"
+            },
+            {
+              "$expr": "cos(5*x)"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(5*x)"
+            },
+            {
+              "$expr": "-sin(5*x)"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(7*x)"
+            },
+            {
+              "$expr": "cos(7*x)"
+            },
+            {
+              "$expr": "7"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(7*x)"
+            },
+            {
+              "$expr": "-sin(7*x)"
+            },
+            {
+              "$expr": "7"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(4*x)"
+            },
+            {
+              "$expr": "cos(4*x)"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(4*x)"
+            },
+            {
+              "$expr": "-sin(4*x)"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(2*x)"
+            },
+            {
+              "$expr": "cos(2*x)"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(2*x)"
+            },
+            {
+              "$expr": "-sin(2*x)"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(6*x)"
+            },
+            {
+              "$expr": "cos(6*x)"
+            },
+            {
+              "$expr": "6"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(6*x)"
+            },
+            {
+              "$expr": "-sin(6*x)"
+            },
+            {
+              "$expr": "6"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(8*x)"
+            },
+            {
+              "$expr": "cos(8*x)"
+            },
+            {
+              "$expr": "8"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(8*x)"
+            },
+            {
+              "$expr": "-sin(8*x)"
+            },
+            {
+              "$expr": "8"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\dfrac{#a#}{x}$. Berapa $f''(#c#)$?",
+      "ans": "Rational(2*a,c**3)",
+      "bad": {
+        "-Rational(a,c*c)": [
+          "t_notation",
+          "Itu $f'(#c#)$. Turunkan sekali lagi sebelum memasukkan $x = #c#$."
+        ],
+        "0": [
+          "t_at",
+          "Sepertinya $x = #c#$ dimasukkan sebelum turunan kedua dihitung. Turunkan dua kali dulu."
+        ],
+        "-Rational(2*a,c**3)": [
+          "a_neg_mul",
+          "Ukurannya benar. $-#a#$ dikali $-2$: apa tandanya?"
+        ],
+        "Rational(a**2,c**4)": [
+          "t_notation",
+          "Itu $\\big(f'(#c#)\\big)^2$. $f''$ berarti diturunkan dua kali, bukan dikuadratkan."
+        ]
+      },
+      "labels": [
+        "$f''(#c#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis sebagai pangkat",
+          "line": "f(x) = #a#x^{-1}",
+          "skill": "b_exp_negx",
+          "why": "Bentuk pangkat lebih mudah diturunkan dua kali.",
+          "ask": "Bagaimana $\\frac{#a#}{x}$ ditulis sebagai pangkat $x$?"
+        },
+        {
+          "do": "Turunan pertama",
+          "line": "f'(x) = -#a#x^{-2}",
+          "skill": "t_powfr",
+          "why": "$-1 - 1 = -2$.",
+          "ask": "Berapa $f'(x)$?",
+          "a": "-a/x**2",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Turunan kedua",
+          "line": "f''(x) = #2*a#x^{-3}",
+          "skill": "t_powfr",
+          "why": "$-#a# \\cdot (-2) = #2*a#$ dan $-2 - 1 = -3$.",
+          "ask": "Berapa turunan $-#a#x^{-2}$?",
+          "a": "2*a/x**3",
+          "l": "f''(x) ="
+        },
+        {
+          "do": "Masukkan x",
+          "skill": "t_at",
+          "why": "$#c#^3 = #c**3#$, lalu sederhanakan pecahannya.",
+          "ask": "Berapa $f''(x)$ di $x = #c#$?",
+          "a": "Rational(2*a,c**3)",
+          "l": "f''(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a/x",
+          "f'(x)": "-a/x**2",
+          "f''(x)": "2*a/x**3",
+          "f''(#c#)": "Rational(2*a,c**3)"
+        }
+      },
+      "first": {
+        "a": 3,
+        "c": 2
+      },
+      "params": {
+        "a": "1..9",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apa arti $\\dfrac{d^2y}{dx^2}$?",
+      "right": "Turunan dari $\\dfrac{dy}{dx}$ terhadap $x$",
+      "wrongs": [
+        [
+          "$\\left(\\dfrac{dy}{dx}\\right)^2$",
+          "t_notation",
+          "Coba $y = #a#x$: $\\left(\\dfrac{dy}{dx}\\right)^2 = #a*a#$, padahal turunan keduanya $0$."
+        ],
+        [
+          "$\\dfrac{y^2}{x^2}$, dihitung dari koordinat titiknya",
+          "t_notation",
+          "Lambang turunan tidak dihitung dari koordinat. Coba $y = #a#x$: turunan keduanya $0$ di semua titik."
+        ],
+        [
+          "Turunan $y^2$ terhadap $x^2$",
+          "t_notation",
+          "Angka $2$ menghitung berapa kali diturunkan. $y$ dan $x$ sendiri tidak dikuadratkan."
+        ]
+      ],
+      "msg": "Untuk $y = #a#x$: $\\dfrac{dy}{dx} = #a#$ dan $\\dfrac{d^2y}{dx^2} = 0$. Kemiringan garis lurus tidak berubah.",
+      "params": {
+        "a": "2..13"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$f(x) = \\sin x$ diturunkan $#n#$ kali. Apa hasilnya?",
+      "ans": "sin(x+n*pi/2)",
+      "bad": {
+        "-sin(x+n*pi/2)": [
+          "",
+          "Turunannya berulang setiap $4$ kali. Berapa sisa $#n# : 4$?"
+        ],
+        "sin(x+(n+1)*pi/2)": [
+          "",
+          "Terlewat satu langkah. Setelah $4$ kali kembali ke $\\sin x$: hitung lagi sisanya."
+        ],
+        "sin(x+(n-1)*pi/2)": [
+          "",
+          "Kurang satu langkah. Setelah $4$ kali kembali ke $\\sin x$: hitung lagi sisanya."
+        ]
+      },
+      "where": "n%4!=0",
+      "steps": [
+        {
+          "do": "Cari polanya",
+          "line": "\\sin x \\to \\cos x \\to -\\sin x \\to -\\cos x \\to \\sin x",
+          "skill": "t_sincos",
+          "why": "Setelah $4$ kali diturunkan, kembali ke awal.",
+          "ask": "Setelah berapa kali diturunkan hasilnya kembali $\\sin x$?"
+        },
+        {
+          "do": "Bagi dengan 4",
+          "line": "#n# = 4 \\cdot #floor(n/4)# + #n%4#",
+          "skill": "a_divlong",
+          "why": "$#4*floor(n/4)#$ kali pertama tidak mengubah apa pun.",
+          "ask": "Berapa sisa $#n# : 4$?"
+        },
+        {
+          "do": "Lanjutkan dari awal",
+          "line": "\\text{maju } #n%4# \\text{ langkah dari } \\sin x: \\; #sin(x+n*pi/2)#",
+          "why": "Hanya sisanya yang menentukan.",
+          "ask": "Setelah $#n%4#$ langkah dari $\\sin x$, sampai di mana?",
+          "a": "sin(x+n*pi/2)",
+          "l": "f^{(#n#)}(x) ="
+        }
+      ],
+      "first": {
+        "n": 39
+      },
+      "params": {
+        "n": "9..60"
+      }
+    }
+  ]
+}

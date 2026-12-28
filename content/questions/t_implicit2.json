@@ -1,0 +1,172 @@
+{
+  "owner": "t_implicit2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pada kurva $#y**2+2*k*y# = x^2$ berlaku $y' = \\dfrac{x}{y + #k#}$. Berapa $y''$ di titik $\\left(#sqrt(c*c+2*k*c)#, #c#\\right)$?",
+      "ans": "Rational(k*k,(c+k)**3)",
+      "bad": {
+        "Rational(c*c+2*k*c,(c+k)**2)": [
+          "t_high",
+          "Itu $(y')^2$. $y''$ adalah turunan dari $y'$."
+        ],
+        "Rational(c*c,c*c+2*k*c)": [
+          "t_notation",
+          "Itu $\\dfrac{y^2}{x^2}$. $\\dfrac{d^2y}{dx^2}$ adalah satu lambang: turunan dari $y'$."
+        ],
+        "Rational(1,c+k)": [
+          "t_yofx",
+          "Penyebut $y + #k#$ dianggap tetap. $y$ juga berubah, jadi pakai aturan hasil bagi."
+        ],
+        "(c+k-sqrt(c*c+2*k*c))/(c+k)**2": [
+          "t_yofx",
+          "Turunan $y + #k#$ adalah $y'$, bukan $1$."
+        ],
+        "Rational((c+k)**2+c*c+2*k*c,(c+k)**3)": [
+          "t_quot",
+          "Pada hasil bagi, kedua bagian dikurangkan."
+        ]
+      },
+      "where": "int((c*c+2*k*c)**.5+.5)**2!=c*c+2*k*c",
+      "steps": [
+        {
+          "do": "Turunkan y′",
+          "line": "y'' = \\dfrac{1 \\cdot (y + #k#) - x \\cdot y'}{(y + #k#)^2}",
+          "skill": "t_quot",
+          "why": "Turunan $x$ adalah $1$, turunan $y + #k#$ adalah $y'$.",
+          "ask": "Bagaimana aturan hasil bagi untuk $\\dfrac{x}{y + #k#}$?"
+        },
+        {
+          "do": "Nilai di titik itu",
+          "line": "y + #k# = #c+k#, \\quad x \\cdot y' = x \\cdot \\dfrac{x}{y + #k#} = \\dfrac{#c*c+2*k*c#}{#c+k#}",
+          "skill": "b_rad_mul",
+          "why": "$x^2 = #c*c+2*k*c#$.",
+          "ask": "Berapa $y + #k#$ dan $x \\cdot y'$ di titik itu?"
+        },
+        {
+          "do": "Pembilang",
+          "line": "\\text{pembilang} = #c+k# - \\dfrac{#c*c+2*k*c#}{#c+k#} = #Rational(k*k,c+k)#",
+          "skill": "a_fr_addint",
+          "why": "$\\dfrac{#(c+k)**2# - #c*c+2*k*c#}{#c+k#}$.",
+          "ask": "Berapa pembilangnya?",
+          "a": "Rational(k*k,c+k)",
+          "l": "\\text{pembilang} ="
+        },
+        {
+          "do": "Bagi",
+          "line": "y'' = \\dfrac{#Rational(k*k,c+k)#}{#(c+k)**2#} = #Rational(k*k,(c+k)**3)#",
+          "skill": "a_fr_complex",
+          "why": "$(y + #k#)^2 = #(c+k)**2#$.",
+          "ask": "Dibagi $(y + #k#)^2$, berapa hasilnya?",
+          "a": "Rational(k*k,(c+k)**3)",
+          "l": "y'' ="
+        }
+      ],
+      "work": {
+        "curve": "y**2+2*k*y-x**2"
+      },
+      "first": {
+        "c": 1,
+        "k": 1
+      },
+      "params": {
+        "c": "1..4",
+        "k": "1..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada lingkaran $x^2 + y^2 = #r*r#$ berlaku $y' = -\\dfrac{x}{y}$. Nyatakan $y''$ dalam $y$ saja.",
+      "ans": "-r*r/y**3",
+      "bad": {
+        "-1/y": [
+          "t_yofx",
+          "Penyebut $y$ dianggap tetap. $y$ juga berubah menurut $x$, jadi pakai aturan hasil bagi."
+        ],
+        "r*r/y**3": [
+          "a_neg_mul",
+          "Bentuknya benar. Periksa tanda minus di depan $\\dfrac{x}{y}$."
+        ],
+        "-r*r/y**2": [
+          "b_rat_complex",
+          "Pembilangnya masih memuat penyebut $y$: $y + \\dfrac{x^2}{y}$. Berapa pangkat $y$ setelah dirapikan?"
+        ],
+        "(r*r-y*y)/y**2": [
+          "t_high",
+          "Itu $(y')^2$. $y''$ adalah turunan dari $y'$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y'' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan y′",
+          "line": "y'' = -\\dfrac{1 \\cdot y - x \\cdot y'}{y^2}",
+          "skill": "t_quot",
+          "why": "Turunan $x$ adalah $1$, turunan $y$ adalah $y'$.",
+          "ask": "Bagaimana aturan hasil bagi untuk $-\\dfrac{x}{y}$?"
+        },
+        {
+          "do": "Ganti y′",
+          "line": "y'' = -\\dfrac{y + \\dfrac{x^2}{y}}{y^2}",
+          "skill": "t_implicit",
+          "why": "$-x \\cdot y' = -x \\cdot \\left(-\\dfrac{x}{y}\\right) = \\dfrac{x^2}{y}$.",
+          "ask": "Apa yang didapat kalau $y'$ diganti $-\\dfrac{x}{y}$?"
+        },
+        {
+          "do": "Rapikan",
+          "line": "y'' = -\\dfrac{y^2 + x^2}{y^3}",
+          "skill": "b_rat_complex",
+          "why": "Kalikan pembilang dan penyebut dengan $y$.",
+          "ask": "Dikalikan apa supaya pecahan bertingkatnya hilang?"
+        },
+        {
+          "do": "Pakai persamaan kurva",
+          "skill": "b_formula",
+          "why": "Di setiap titik kurva, $x^2 + y^2 = #r*r#$.",
+          "ask": "Berapa $x^2 + y^2$ pada kurva ini?",
+          "a": "-r*r/y**3",
+          "l": "y'' ="
+        }
+      ],
+      "work": {
+        "curve": "x**2+y**2-r*r"
+      },
+      "first": {
+        "r": 5
+      },
+      "params": {
+        "r": "2..13"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Pada kurva $#a#x^2 - y^2 = #b#$ berlaku $y' = \\dfrac{#a#x}{y}$. Ketuk baris pertama yang salah dalam mencari $y''$.",
+      "lines": [
+        "y'' = \\dfrac{d}{dx}\\left(\\dfrac{#a#x}{y}\\right)",
+        "= \\dfrac{#a# \\cdot y - #a#x \\cdot 1}{y^2}",
+        "= \\dfrac{#a#(y - x)}{y^2}"
+      ],
+      "wrong": 1,
+      "fix": "= \\dfrac{#a# \\cdot y - #a#x \\cdot y'}{y^2}",
+      "tag": "t_yofx",
+      "msg": "Turunan $y$ terhadap $x$ adalah $y'$, bukan $1$. Setelah itu ganti $y'$ dengan $\\dfrac{#a#x}{y}$.",
+      "first": {
+        "a": 2,
+        "b": 4
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      }
+    }
+  ]
+}

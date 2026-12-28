@@ -1,0 +1,35 @@
+{
+  "owner": "f_dot",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\langle #a#, #b# \\rangle \\cdot \\langle #c#, -#d# \\rangle$",
+      "ans": "a*c-b*d",
+      "bad": {
+        "a*c+b*d": "a_neg_mul"
+      },
+      "params": {
+        "a": "1..5",
+        "b": "2..5",
+        "c": "2..5",
+        "d": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $k$ agar $\\langle #a#, k \\rangle$ tegak lurus dengan $\\langle #b#, 1 \\rangle$?",
+      "ans": "-a*b",
+      "bad": {
+        "a*b": "",
+        "Rational(a,b)": ""
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "owner": "c_line_pt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Garis dengan kemiringan $#m#$ melalui $(#a#, #b#)$. Tulis persamaannya.",
+      "ans": "m*(x-a)+b",
+      "bad": {
+        "m*x+b": [
+          "",
+          "Coba $x=#a#$. Apakah garis ini melalui titik yang diberikan?"
+        ],
+        "m*(x+a)+b": [
+          "a_neg_sub",
+          "Selisih mendatar harus nol di $x=#a#$. Periksa tanda di dalam kurung."
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "where": "b!=0",
+      "steps": [
+        {
+          "do": "Hitung perubahan tinggi",
+          "line": "y-(#b#)=#m#(x#+-a#)",
+          "skill": "c_slope_mean",
+          "why": "Gradien mengalikan selisih posisi mendatar.",
+          "ask": "Berapa perubahan $y$ dari titik awal ke $(x,y)$?",
+          "a": "m*(x-a)",
+          "l": "y-(#b#) ="
+        },
+        {
+          "do": "Tambahkan tinggi awal",
+          "line": "y=#b##+m#(x#+-a#)=#m*(x-a)+b#",
+          "skill": "b_eq1",
+          "why": "Tambahkan $#b#$ ke kedua ruas untuk mengembalikan tinggi awal.",
+          "ask": "Bagaimana mendapatkan $y$ dari perubahannya?",
+          "a": "m*(x-a)+b",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "m": [
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "a": [
+          -2,
+          1,
+          2,
+          3
+        ],
+        "b": [
+          -1,
+          2,
+          5
+        ]
+      }
+    }
+  ]
+}

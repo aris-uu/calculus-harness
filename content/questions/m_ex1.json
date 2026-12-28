@@ -1,0 +1,21 @@
+{
+  "owner": "m_ex1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\ln(x + #a#) - \\ln x = \\ln #b#$",
+      "ans": "Rational(a,b-1)",
+      "bad": {
+        "b-a": "e_log_not"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a%(b-1)==0",
+      "params": {
+        "a": "2..12",
+        "b": "2..6"
+      }
+    }
+  ]
+}

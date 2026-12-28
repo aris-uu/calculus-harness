@@ -1,0 +1,64 @@
+{
+  "owner": "c_transf",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Persamaan grafik ini adalah",
+      "right": "$y = -(x #+-a#)^2 #+b#$",
+      "wrongs": [
+        [
+          "$y = -(x #+a#)^2 #+b#$",
+          "",
+          "Di mana isi kurung pada pilihan ini nol?"
+        ],
+        [
+          "$y = (x #+-a#)^2 #+b#$",
+          "",
+          "Lihat arah buka parabola."
+        ],
+        [
+          "$y = -(x #+-a#)^2 #+-b#$",
+          "",
+          "Berapa tinggi puncak pada pilihan ini?"
+        ]
+      ],
+      "fig": {
+        "$gen": "maximum",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Baca puncak",
+          "line": "P=(#a#,#b#)",
+          "skill": "c_read_ext",
+          "why": "Di puncak, suku kuadrat bernilai nol sehingga tersisa tinggi puncak.",
+          "ask": "Di mana titik tertinggi?"
+        },
+        {
+          "do": "Periksa arah buka",
+          "line": "y=-(x#+-a#)^2#+b#",
+          "skill": "c_refl",
+          "why": "Satu langkah dari puncak menurunkan tinggi satu satuan. Koefisien kuadratnya $-1$.",
+          "ask": "Apa tanda suku kuadratnya?"
+        }
+      ],
+      "params": {
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "b": [
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

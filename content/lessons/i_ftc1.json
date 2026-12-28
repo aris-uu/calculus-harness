@@ -1,0 +1,37 @@
+{
+  "skill": "i_ftc1",
+  "idea": "$F(x)=\\int_a^x f(t)\\,dt$ adalah luas dari $a$ sampai $x$. Kalau $x$ digeser sedikit ke kanan, luasnya bertambah kira-kira $f(x)$ dikali lebar geserannya, jadi turunan $F$ adalah $f(x)$. Geser $b$, batas kanan daerahnya, untuk melihat luasnya berubah.",
+  "rule": "F(x)=\\int_a^x f(t)\\,dt\\quad\\Rightarrow\\quad F'(x)=f(x)",
+  "viz": {
+    "x": [
+      -3,
+      4
+    ],
+    "y": [
+      -3,
+      4
+    ],
+    "fns": [
+      "x-1"
+    ],
+    "sliders": [
+      [
+        "b",
+        -2,
+        3,
+        0.1,
+        2
+      ]
+    ],
+    "fill_": {
+      "fn": 0,
+      "lo": -2,
+      "hi": "b"
+    },
+    "vlines": [
+      "b"
+    ]
+  },
+  "trap": "Menurunkan $f$. Untuk $F(x)=\\int_0^x t^2\\,dt$, jawabannya $F'(x)=x^2$, bukan $2x$.",
+  "ex": 1
+}

@@ -1,0 +1,83 @@
+{
+  "owner": "d_amp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa amplitudo $y = -#a#\\sin(#b#x)$?",
+      "ans": "a",
+      "bad": {
+        "-a": [
+          "a_abs",
+          "Amplitudo adalah jarak dari garis tengah ke puncak. Bisakah jarak bernilai negatif?"
+        ],
+        "b": [
+          "",
+          "Angka $#b#$ ada di dalam $\\sin$. Angka itu mengatur kerapatan gelombang, bukan tingginya."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari faktor luar",
+          "skill": "d_trig_fn",
+          "why": "$\\sin(#b#x)$ bergerak antara $-1$ dan $1$, lalu dikali $-#a#$.",
+          "ask": "Bilangan mana yang mengalikan hasil $\\sin$?",
+          "a": "-a",
+          "l": "\\text{Faktor luar} ="
+        },
+        {
+          "do": "Ambil besarnya",
+          "line": "\\lvert-#a#\\rvert=#a#",
+          "skill": "a_abs",
+          "why": "Tanda minus membalik grafik, tetapi puncaknya tetap setinggi $#a#$.",
+          "ask": "Seberapa jauh grafik naik dari garis tengahnya?",
+          "a": "a",
+          "l": "\\text{Amplitudo} ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa periode $y = \\cos(#b#x)$? Tulis dalam $\\pi$.",
+      "ans": "2*pi/b",
+      "bad": {
+        "2*pi*b": [
+          "",
+          "Sudutnya berjalan $#b#$ kali lebih cepat. Satu gelombang selesai lebih cepat atau lebih lambat dari $2\\pi$?"
+        ],
+        "2*pi": [
+          "",
+          "Itu periode $\\cos x$. Apa pengaruh faktor $#b#$ di dalam?"
+        ],
+        "b": [
+          "",
+          "Itu banyak gelombang dalam selang $2\\pi$. Berapa lebar satu gelombang?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis satu putaran",
+          "line": "#b#x=2\\pi",
+          "skill": "d_period",
+          "why": "Polanya mulai berulang setelah isi $\\cos$ bertambah $2\\pi$.",
+          "ask": "Isi $\\cos$ harus mencapai berapa agar satu gelombang selesai?"
+        },
+        {
+          "do": "Cari x",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#b#$.",
+          "ask": "Berapa $x$ saat itu?",
+          "a": "2*pi/b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "b": "3..25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "p_absmax",
+  "idea": "Fungsi kontinu pada $[a,b]$ pasti mencapai maksimum dan minimum. Bandingkan tinggi grafik di semua titik kritis, termasuk kedua ujung.",
+  "rule": "f_{\\max}=\\max\\{f(a),\\,f(b),\\,f(c_1),\\,f(c_2),\\dots\\}\\quad(c_i\\text{ titik kritis di dalam})",
+  "trap": "Titik kritis $c$ adalah letaknya. Nilai ekstremnya $f(c)$.",
+  "ex": 1
+}

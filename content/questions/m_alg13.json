@@ -1,0 +1,21 @@
+{
+  "owner": "m_alg13",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\sqrt{#2*a#x + #a*a+s*s#} = x + #a#$. Berapa $x$ yang positif?",
+      "ans": "s",
+      "bad": {
+        "s*s": "b_q_sqrt",
+        "Rational(s*s,2*a)": "b_sq"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "params": {
+        "a": "1..6",
+        "s": "2..7"
+      }
+    }
+  ]
+}

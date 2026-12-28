@@ -1,0 +1,56 @@
+{
+  "owner": "c_oblique",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa persamaan asimtot miring $y = \\dfrac{x^2 #+a*x# + #b#}{x}$?",
+      "ans": "x+a",
+      "bad": {
+        "x": [
+          "",
+          "Berapa hasil membagi $#a*x#$ dengan $x$?"
+        ],
+        "x+a+b": [
+          "b_rat_split",
+          "Suku $#b#$ di pembilang juga dibagi $x$. Apa limitnya?"
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan pecahan",
+          "line": "y=x#+a#+\\frac{#b#}{x}",
+          "skill": "b_rat_split",
+          "why": "Penyebut yang sama dapat dibagikan ke semua suku pembilang.",
+          "ask": "Apa hasil membagi tiap suku dengan $x$?",
+          "a": "x+a+b/x",
+          "l": "y ="
+        },
+        {
+          "do": "Ambil bagian linear",
+          "why": "Suku sisa $#b#/x$ menuju nol di kedua ujung grafik.",
+          "ask": "Garis mana yang selisihnya dengan kurva mendekati nol?",
+          "a": "x+a",
+          "l": "y_{\\rm asimtot} ="
+        }
+      ],
+      "params": {
+        "a": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "b": "1..7"
+      }
+    }
+  ]
+}

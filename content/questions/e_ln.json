@@ -1,0 +1,37 @@
+{
+  "owner": "e_ln",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\ln e^{#n#}$",
+      "ans": "n",
+      "bad": {
+        "exp(n)": "",
+        "n*E": ""
+      },
+      "params": {
+        "n": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\ln #s:v#$ sama dengan",
+      "right": "$\\log_e #s:v#$",
+      "wrongs": [
+        "$\\log_{10} #s:v#$",
+        "$\\dfrac{1}{e^{#s:v#}}$",
+        "$e \\cdot #s:v#$"
+      ],
+      "params": {
+        "v": [
+          "x",
+          "t",
+          "2",
+          "3",
+          "5",
+          "7"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "owner": "c_inv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(#a#) = #b#$ dan $f$ punya invers, berapa $f^{-1}(#b#)$?",
+      "ans": "a",
+      "bad": {
+        "Rational(1,b)": [
+          "",
+          "Itu kebalikan bilangan $#b#$. Masukan mana yang menghasilkan $#b#$?"
+        ],
+        "b": [
+          "",
+          "Itu keluaran $f$. Telusuri kembali ke masukannya."
+        ],
+        "Rational(1,a)": [
+          "b_exp_neg",
+          "Invers membalik arah pemetaan. Tidak perlu mengambil kebalikan bilangan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca arah awal",
+          "line": "#a#\\xrightarrow{f}#b#",
+          "skill": "c_fn",
+          "why": "Nilai di dalam kurung adalah masukan fungsi.",
+          "ask": "Dari mana nilai $#b#$ berasal?"
+        },
+        {
+          "do": "Balik arah",
+          "why": "Karena invers ada, hanya satu masukan yang menghasilkan $#b#$.",
+          "ask": "Berapa masukan semula?",
+          "a": "a",
+          "l": "f^{-1}(#b#) ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "7..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:f#^{-1}(x)$ berarti",
+      "right": "invers dari $#s:f#$",
+      "wrongs": [
+        [
+          "$\\dfrac{1}{#s:f#(x)}$",
+          "",
+          "Itu pangkat negatif pada nilai fungsi, $({#s:f#}(x))^{-1}$."
+        ],
+        [
+          "$-#s:f#(x)$",
+          "",
+          "Mengganti tanda keluaran mencerminkan grafik terhadap sumbu-$x$."
+        ],
+        [
+          "$#s:f#\\left(\\dfrac{1}{x}\\right)$",
+          "",
+          "Bentuk ini mengganti masukan dengan kebalikannya."
+        ]
+      ],
+      "msg": "Fungsi $#s:f#^{-1}$ mengembalikan masukan yang menghasilkan nilai $x$.",
+      "params": {
+        "f": [
+          "f",
+          "g",
+          "h"
+        ]
+      }
+    }
+  ]
+}

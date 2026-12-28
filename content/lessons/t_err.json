@@ -1,0 +1,7 @@
+{
+  "skill": "t_err",
+  "idea": "Kalau ukuran $x$ meleset sebesar $dx$, besaran $y$ yang dihitung darinya meleset kira-kira sebesar $dy = f'(x)\\,dx$. Galat relatif membandingkan kesalahan itu dengan besarannya: $\\dfrac{dy}{y}$.",
+  "rule": "y = k\\,x^n \\;\\Rightarrow\\; \\frac{dy}{y} = n\\,\\frac{dx}{x}",
+  "trap": "Mengira galat $1\\%$ pada sisi memberi galat $1\\%$ pada volume. Volume memuat sisi tiga kali, jadi galatnya kira-kira tiga kali lipat.",
+  "ex": 1
+}

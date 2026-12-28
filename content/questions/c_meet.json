@@ -1,0 +1,69 @@
+{
+  "owner": "c_meet",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Garis lurus adalah grafik $f$, parabola adalah grafik $g$. Pada selang mana $f(x) > g(x)$?",
+      "right": "$#p# < x < #q#$",
+      "wrongs": [
+        [
+          "$x < #p#$ atau $x > #q#$",
+          "",
+          "Di luar kedua titik potong, mana yang lebih tinggi?"
+        ],
+        [
+          "$x > #q#$",
+          "",
+          "Periksa tinggi parabola di kanan perpotongan terakhir."
+        ],
+        [
+          "$x < #p#$",
+          "",
+          "Lihat apakah garis di atas parabola di kiri perpotongan pertama."
+        ]
+      ],
+      "fig": {
+        "$gen": "intersections",
+        "args": {}
+      },
+      "where": "2<q-p<=4 and abs(m*p+b)<=4 and abs(m*q+b)<=4",
+      "steps": [
+        {
+          "do": "Cari batas",
+          "line": "f(x)=g(x)\\ \\text{di }x=#p#,#q#",
+          "skill": "c_read",
+          "why": "Di titik potong, pertidaksamaan ketat tidak berlaku.",
+          "ask": "Pada masukan berapa kedua grafik sama tinggi?"
+        },
+        {
+          "do": "Bandingkan tinggi",
+          "line": "#p#<x<#q#",
+          "why": "Di antara dua perpotongan, tinggi garis selalu melebihi tinggi parabola.",
+          "ask": "Pada bagian mana garis berada di atas parabola?"
+        }
+      ],
+      "params": {
+        "p": [
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "q": [
+          1,
+          2,
+          3
+        ],
+        "m": [
+          -1,
+          1
+        ],
+        "b": [
+          -1,
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

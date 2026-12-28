@@ -1,0 +1,159 @@
+{
+  "owner": "l_cont_dom",
+  "questions": [
+    {
+      "kind": "numline",
+      "prompt": "Tandai semua $x$ tempat $f(x) = \\dfrac{#x+k#}{#expand((x-a)*(x-b))#}$ kontinu.",
+      "sets": [
+        [
+          null,
+          "a",
+          "()"
+        ],
+        [
+          "a",
+          "b",
+          "()"
+        ],
+        [
+          "b",
+          null,
+          "()"
+        ]
+      ],
+      "where": "k!=-a and a+b!=0",
+      "steps": [
+        {
+          "do": "Cari nol penyebut",
+          "line": "#expand((x-a)*(x-b))# = (#x-a#)(#x-b#) = 0",
+          "skill": "b_q_fac",
+          "why": "Fungsi rasional kontinu di mana pun penyebutnya bukan $0$.",
+          "ask": "Di mana fungsi rasional bisa tidak kontinu?"
+        },
+        {
+          "do": "Buang titiknya",
+          "line": "x = #a#,\\ x = #b#",
+          "skill": "b_zero",
+          "why": "Di kedua titik ini fungsinya tidak terdefinisi.",
+          "ask": "$x$ berapa saja yang membuat penyebutnya $0$?"
+        },
+        {
+          "do": "Tandai sisanya",
+          "line": "(-\\infty, #a#) \\cup (#a#, #b#) \\cup (#b#, \\infty)",
+          "skill": "b_ineq_not",
+          "why": "Di setiap titik lain, fungsinya kontinu.",
+          "ask": "Selang apa saja yang tersisa?"
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1
+        ],
+        "b": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": [
+          1,
+          2,
+          5,
+          6,
+          7
+        ]
+      },
+      "lo": -6,
+      "hi": 6
+    },
+    {
+      "kind": "numline",
+      "prompt": "Tandai semua $x$ tempat $f(x) = \\dfrac{\\sqrt{#b-x#}}{#x-a#}$ kontinu. Di ujung daerah asal, cukup kontinu dari satu sisi.",
+      "sets": [
+        [
+          null,
+          "a",
+          "()"
+        ],
+        [
+          "a",
+          "b",
+          "(]"
+        ]
+      ],
+      "where": "a<b-1",
+      "steps": [
+        {
+          "do": "Syarat akar",
+          "line": "#b-x# \\geq 0 \\Rightarrow x \\leq #b#",
+          "skill": "c_dom_rt",
+          "why": "Isi akar tidak boleh negatif. Nol boleh.",
+          "ask": "Kapan akarnya terdefinisi?"
+        },
+        {
+          "do": "Syarat penyebut",
+          "line": "x \\neq #a#",
+          "skill": "b_rat_undef",
+          "why": "Di sana fungsinya tidak terdefinisi.",
+          "ask": "Kapan penyebutnya $0$?"
+        },
+        {
+          "do": "Gabungkan",
+          "line": "(-\\infty, #a#) \\cup (#a#, #b#]",
+          "skill": "c_dom_mix",
+          "why": "Di $x = #b#$, $f$ kontinu dari kiri: limit kirinya $0 = f(#b#)$.",
+          "ask": "Tulis syaratnya sebagai selang."
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1
+        ],
+        "b": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "lo": -6,
+      "hi": 6
+    },
+    {
+      "kind": "mc",
+      "prompt": "Fungsi mana yang kontinu di semua bilangan real?",
+      "right": "$\\dfrac{x - #a#}{x^2 + #a*a#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{x^2 - #a*a#}{x - #a#}$",
+          "l_cont_dom",
+          "Setelah dicoret memang tersisa $x + #a#$, tetapi rumus aslinya tidak terdefinisi di $x = #a#$."
+        ],
+        [
+          "$\\dfrac{|x - #a#|}{x - #a#}$",
+          "l_abs",
+          "Di $x = #a#$ penyebutnya $0$, dan nilainya melompat dari $-1$ ke $1$."
+        ],
+        [
+          "$\\tan #b#x$",
+          "d_tan",
+          "$\\tan u = \\dfrac{\\sin u}{\\cos u}$, dan $\\cos u$ bernilai $0$ di beberapa titik, misalnya $u = \\dfrac{\\pi}{2}$."
+        ]
+      ],
+      "msg": "$x^2 + #a*a#$ paling kecil $#a*a#$, jadi penyebutnya tidak pernah $0$.",
+      "params": {
+        "a": "2..7",
+        "b": "2..5"
+      }
+    }
+  ]
+}

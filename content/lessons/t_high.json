@@ -1,0 +1,53 @@
+{
+  "skill": "t_high",
+  "idea": "Turunan $f'$ juga sebuah fungsi, jadi bisa diturunkan lagi. $f''$ adalah turunan dari $f'$: seberapa cepat kemiringannya berubah. Rapikan $f'$ dulu supaya langkah berikutnya ringan.",
+  "rule": "f \\;\\to\\; f' \\;\\to\\; f'' \\;\\to\\; f''' \\qquad \\frac{d^2y}{dx^2} = \\frac{d}{dx}\\left(\\frac{dy}{dx}\\right)",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -5,
+      5
+    ],
+    "fns": [
+      "x**3/3-x",
+      {
+        "e": "x**2-1",
+        "dash": 1,
+        "c": 2
+      },
+      {
+        "e": "2*x",
+        "dash": 1,
+        "c": 3
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        -2,
+        2,
+        ".1",
+        -1
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "a**2-1"
+      ],
+      [
+        "a",
+        "2*a"
+      ]
+    ]
+  },
+  "trap": "$\\dfrac{d^2y}{dx^2}$ bukan $\\left(\\dfrac{dy}{dx}\\right)^2$. Angka $2$ di sana berarti “diturunkan dua kali”, bukan dikuadratkan.",
+  "ex": 1
+}

@@ -1,0 +1,79 @@
+{
+  "owner": "c_slope",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan (gradien) garis melalui $(#a#, #b#)$ dan $(#c#, #d#)$?",
+      "ans": "Rational(d-b,c-a)",
+      "bad": {
+        "Rational(c-a,d-b)": [
+          "",
+          "Yang dicari perubahan tinggi per langkah mendatar. Mana yang jadi penyebut?"
+        ],
+        "-Rational(d-b,c-a)": [
+          "a_neg_sub",
+          "Cek urutan pengurangan. Apakah keduanya dari titik pertama ke titik kedua?"
+        ]
+      },
+      "where": "c!=a and d!=b and abs(d-b)!=abs(c-a)",
+      "steps": [
+        {
+          "do": "Hitung perubahan mendatar",
+          "line": "\\Delta x=#c#-(#a#)=#c-a#",
+          "skill": "a_neg_sub",
+          "why": "Koordinat akhir dikurangi koordinat awal memberi perpindahan bertanda.",
+          "ask": "Berapa perubahan $x$?",
+          "a": "c-a",
+          "l": "\\Delta x ="
+        },
+        {
+          "do": "Hitung perubahan tegak",
+          "line": "\\Delta y=#d#-(#b#)=#d-b#",
+          "skill": "a_neg_sub",
+          "why": "Jika titik kedua lebih rendah, selisih ini negatif.",
+          "ask": "Berapa perubahan $y$ dengan urutan yang sama?",
+          "a": "d-b",
+          "l": "\\Delta y ="
+        },
+        {
+          "do": "Bagi",
+          "line": "m=\\frac{#d-b#}{#c-a#}=#Rational(d-b,c-a)#",
+          "why": "Sepanjang garis lurus, perbandingan kedua perubahan selalu sama.",
+          "ask": "Berapa perubahan $y$ per satuan $x$?",
+          "a": "Rational(d-b,c-a)",
+          "l": "m ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\Delta x": "c-a",
+          "\\Delta y": "d-b",
+          "m": "Rational(d-b,c-a)"
+        }
+      },
+      "params": {
+        "a": [
+          -3,
+          -1,
+          1,
+          2
+        ],
+        "b": [
+          -4,
+          1,
+          5
+        ],
+        "c": [
+          3,
+          4,
+          6
+        ],
+        "d": [
+          -2,
+          2,
+          7
+        ]
+      }
+    }
+  ]
+}

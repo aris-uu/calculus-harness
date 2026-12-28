@@ -1,0 +1,234 @@
+{
+  "owner": "b_formula",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Nyatakan $#r[1]#$ dari $#s:r[0]#$.",
+      "ans": "r[2]",
+      "bad": {
+        "r[3]": [
+          "",
+          "#s:r[5]#"
+        ],
+        "r[4]": [
+          "",
+          "#s:r[6]#"
+        ]
+      },
+      "labels": [
+        "$#r[1]# =$"
+      ],
+      "steps": [
+        {
+          "do": "Lihat operasinya",
+          "line": "#s:r[7]#",
+          "why": "#s:r[8]#",
+          "ask": "Operasi apa saja yang dikenakan pada $#r[1]#$?"
+        },
+        {
+          "do": "Lepaskan",
+          "skill": "b_eq1",
+          "why": "#s:r[9]#",
+          "ask": "Operasi apa yang membatalkannya di kedua ruas?",
+          "a": "r[2]",
+          "l": "#r[1]# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "V = x^2 h",
+            {
+              "$expr": "h"
+            },
+            {
+              "$expr": "V/x**2"
+            },
+            {
+              "$expr": "V - x**2"
+            },
+            {
+              "$expr": "x**2/V"
+            },
+            "Kamu mengurangi $x^2$. Di rumusnya $x^2$ mengalikan $h$. Apa kebalikan dari mengalikan?",
+            "Pembagiannya terbalik. Kedua ruas dibagi $x^2$, jadi $x^2$ ada di bawah.",
+            "V=x^2\\cdot h",
+            "$h$ hanya dikali $x^2$, yang dianggap satu bilangan.",
+            "Membagi kedua ruas dengan $x^2$ meninggalkan $h$ sendirian."
+          ],
+          [
+            "V = \\pi r^2 h",
+            {
+              "$expr": "h"
+            },
+            {
+              "$expr": "V/(pi*r**2)"
+            },
+            {
+              "$expr": "V - pi*r**2"
+            },
+            {
+              "$expr": "pi*r**2/V"
+            },
+            "Kamu mengurangi $\\pi r^2$. Di rumusnya $\\pi r^2$ mengalikan $h$. Apa kebalikan dari mengalikan?",
+            "Pembagiannya terbalik. Kedua ruas dibagi $\\pi r^2$, jadi $\\pi r^2$ ada di bawah.",
+            "V=(\\pi r^2)\\cdot h",
+            "$h$ hanya dikali. Seluruh $\\pi r^2$ bisa dianggap satu bilangan, yaitu luas alas tabung.",
+            "Membagi kedua ruas dengan $\\pi r^2$ meninggalkan $h$ sendirian."
+          ],
+          [
+            "s = vt",
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "s/v"
+            },
+            {
+              "$expr": "s - v"
+            },
+            {
+              "$expr": "v/s"
+            },
+            "Kamu mengurangi $v$. Di rumusnya $v$ mengalikan $t$. Apa kebalikan dari mengalikan?",
+            "Pembagiannya terbalik. Coba $60$ km dengan $30$ km per jam. Berapa jam?",
+            "s=v\\cdot t",
+            "$t$ hanya dikali $v$.",
+            "Waktu adalah jarak dibagi kecepatan."
+          ],
+          [
+            "P = 2x + 2y",
+            {
+              "$expr": "y"
+            },
+            {
+              "$expr": "P/2 - x"
+            },
+            {
+              "$expr": "P - 2*x"
+            },
+            {
+              "$expr": "P/2 + x"
+            },
+            "Itu baru $2y$. Masih ada pengali $2$ yang harus dihilangkan.",
+            "Pembagian dengan $2$ sudah benar. Apa yang membatalkan $+2x$?",
+            "P=2x+(2\\cdot y)",
+            "$y$ dikali $2$ dulu, baru ditambah $2x$. Yang terakhir dilepas dulu.",
+            "Kurangi $2x$ dulu, lalu bagi seluruh ruas dengan $2$."
+          ],
+          [
+            "A = \\dfrac{xt}{2}",
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "2*A/x"
+            },
+            {
+              "$expr": "A/(2*x)"
+            },
+            {
+              "$expr": "2*A - x"
+            },
+            "Pembagian dengan $x$ sudah benar. Di rumusnya $xt$ dibagi $2$. Apa yang membatalkan pembagian itu?",
+            "$2A=xt$ sudah benar. Setelah itu $x$ dikurangkan, padahal $x$ mengalikan $t$.",
+            "A=\\frac{x\\cdot t}{2}",
+            "$t$ dikali $x$, lalu dibagi $2$.",
+            "Kalikan kedua ruas dengan $2$, lalu bagi dengan $x$."
+          ],
+          [
+            "L = \\pi r s",
+            {
+              "$expr": "s"
+            },
+            {
+              "$expr": "L/(pi*r)"
+            },
+            {
+              "$expr": "L - pi*r"
+            },
+            {
+              "$expr": "pi*r/L"
+            },
+            "Kamu mengurangi $\\pi r$. Di rumusnya $\\pi r$ mengalikan $s$. Apa kebalikan dari mengalikan?",
+            "Pembagiannya terbalik. Kedua ruas dibagi $\\pi r$, jadi $\\pi r$ ada di bawah.",
+            "L=(\\pi r)\\cdot s",
+            "$s$ hanya dikali. $\\pi r$ bisa dianggap satu bilangan.",
+            "Membagi kedua ruas dengan $\\pi r$ meninggalkan $s$ sendirian."
+          ],
+          [
+            "P = 2x + y",
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "P/2 - y/2"
+            },
+            {
+              "$expr": "P - y/2"
+            },
+            {
+              "$expr": "P/2 + y/2"
+            },
+            "Hanya $y$ yang kamu bagi $2$. Saat kedua ruas dibagi, $P$ juga ikut dibagi.",
+            "Pembagian dengan $2$ sudah benar. Apa yang membatalkan $+y$?",
+            "P=(2\\cdot x)+y",
+            "$x$ dikali $2$ dulu, baru ditambah $y$. Yang terakhir dilepas dulu.",
+            "Kurangi $y$ dulu, lalu bagi seluruh ruas dengan $2$."
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Nyatakan $y$ dalam $x$ dari $#a#x + #b#y = #c#$.",
+      "ans": "(c-a*x)/b",
+      "bad": {
+        "(a*x-c)/b": [
+          "a_neg_div",
+          "Semua tandanya terbalik. Setelah $#a#x$ dikurangkan, ruas kanan menjadi $#c#-#a#x$."
+        ],
+        "c-a*x/b": [
+          "b_dist",
+          "Hanya $#a#x$ yang kamu bagi $#b#$. Seluruh ruas kanan harus dibagi, termasuk $#c#$."
+        ],
+        "(c+a*x)/b": [
+          "b_eq2",
+          "Pembagiannya sudah benar. Apa yang membatalkan $+#a#x$ di ruas kiri?"
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan suku y",
+          "skill": "b_eq1",
+          "why": "Kurangi kedua ruas dengan $#a#x$, sama seperti kalau itu sebuah bilangan.",
+          "ask": "Bagaimana menghilangkan $#a#x$ dari ruas kiri?",
+          "a": "c-a*x",
+          "l": "#b#y ="
+        },
+        {
+          "do": "Bagi seluruh ruas",
+          "skill": "b_eq1",
+          "why": "Kedua suku di ruas kanan berada di atas garis pecahan yang sama.",
+          "ask": "Bagaimana dari $#b#y$ menjadi $y$?",
+          "a": "(c-a*x)/b",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#b#y": "c-a*x",
+          "y": "(c-a*x)/b"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..7",
+        "c": "3..9"
+      }
+    }
+  ]
+}

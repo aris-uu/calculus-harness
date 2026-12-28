@@ -1,0 +1,131 @@
+{
+  "owner": "d_special_r",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sin \\dfrac{\\pi}{#b#}$",
+      "ans": "sin(pi/b)",
+      "bad": {
+        "r": [
+          "",
+          "Ubah dulu ke derajat: $\\frac{\\pi}{#b#}$ sama dengan $#180/b#^\\circ$. Berapa $\\sin#180/b#^\\circ$?"
+        ],
+        "Rational(1,b)": [
+          "d_trig_fn",
+          "$\\sin$ bukan faktor yang bisa dicoret bersama $\\pi$. Seluruh $\\frac{\\pi}{#b#}$ adalah masukannya."
+        ]
+      },
+      "let": {
+        "r": "Piecewise((cos(pi/b),Ne(b,4)),(1,True))"
+      },
+      "steps": [
+        {
+          "do": "Ubah ke derajat",
+          "line": "\\frac{\\pi}{#b#}\\text{ rad}=#180/b#^\\circ",
+          "skill": "d_rad",
+          "why": "Setengah putaran, $\\pi$ radian, sama dengan $180^\\circ$.",
+          "ask": "Berapa derajat $\\frac{\\pi}{#b#}$ radian?",
+          "a": "Rational(180,b)",
+          "l": "180\\div#b# ="
+        },
+        {
+          "do": "Baca nilainya",
+          "skill": "d_special",
+          "why": "Di kuadran I, $\\sin$ naik dari $30^\\circ$ ke $60^\\circ$.",
+          "ask": "Berapa $\\sin#180/b#^\\circ$?",
+          "a": "sin(pi/b)",
+          "l": "\\sin\\frac{\\pi}{#b#} ="
+        }
+      ],
+      "params": {
+        "b": [
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos \\dfrac{\\pi}{#b#}$",
+      "ans": "cos(pi/b)",
+      "bad": {
+        "r": [
+          "",
+          "Ubah dulu ke derajat: $\\frac{\\pi}{#b#}$ sama dengan $#180/b#^\\circ$. Berapa $\\cos#180/b#^\\circ$?"
+        ],
+        "Rational(1,b)": [
+          "d_trig_fn",
+          "$\\cos$ bukan faktor yang bisa dicoret bersama $\\pi$. Seluruh $\\frac{\\pi}{#b#}$ adalah masukannya."
+        ]
+      },
+      "let": {
+        "r": "Piecewise((sin(pi/b),Ne(b,4)),(1,True))"
+      },
+      "steps": [
+        {
+          "do": "Ubah ke derajat",
+          "line": "\\frac{\\pi}{#b#}\\text{ rad}=#180/b#^\\circ",
+          "skill": "d_rad",
+          "why": "Setengah putaran, $\\pi$ radian, sama dengan $180^\\circ$.",
+          "ask": "Berapa derajat $\\frac{\\pi}{#b#}$ radian?",
+          "a": "Rational(180,b)",
+          "l": "180\\div#b# ="
+        },
+        {
+          "do": "Baca nilainya",
+          "skill": "d_special",
+          "why": "Di kuadran I, $\\cos$ turun dari $30^\\circ$ ke $60^\\circ$.",
+          "ask": "Berapa $\\cos#180/b#^\\circ$?",
+          "a": "cos(pi/b)",
+          "l": "\\cos\\frac{\\pi}{#b#} ="
+        }
+      ],
+      "params": {
+        "b": [
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\tan \\dfrac{\\pi}{#b#}$",
+      "ans": "tan(pi/b)",
+      "bad": {
+        "r": [
+          "",
+          "$\\tan$ adalah $\\sin$ dibagi $\\cos$. Hitung keduanya di $#180/b#^\\circ$ dulu."
+        ]
+      },
+      "let": {
+        "r": "Piecewise((1/tan(pi/b),Ne(b,4)),(sqrt(2)/2,True))"
+      },
+      "steps": [
+        {
+          "do": "Cari sin dan cos",
+          "line": "\\sin\\frac{\\pi}{#b#}=#sin(pi/b)#,\\quad\\cos\\frac{\\pi}{#b#}=#cos(pi/b)#",
+          "skill": "d_special",
+          "why": "$\\frac{\\pi}{#b#}$ radian sama dengan $#180/b#^\\circ$.",
+          "ask": "Berapa koordinat titik pada sudut $#180/b#^\\circ$?"
+        },
+        {
+          "do": "Bagi",
+          "skill": "a_fr_div",
+          "why": "Penyebut $2$ pada keduanya saling menghapus.",
+          "ask": "Berapa $\\sin$ dibagi $\\cos$?",
+          "a": "tan(pi/b)",
+          "l": "\\tan\\frac{\\pi}{#b#} ="
+        }
+      ],
+      "params": {
+        "b": [
+          3,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}

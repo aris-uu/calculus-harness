@@ -1,0 +1,85 @@
+{
+  "owner": "i_mass1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dua beban diletakkan pada batang yang sangat ringan: $2$ kg di $x=-#a#$ m dan $3$ kg di $x=#b#$ m. Di mana pusat massanya, dalam meter?",
+      "ans": "M/5",
+      "bad": {
+        "(b-a)/2": [
+          "",
+          "Itu titik tengah kedua beban. Beban $3$ kg lebih berat, jadi pusat massanya lebih dekat ke sana."
+        ],
+        "(3*b+2*a)/5": [
+          "",
+          "Beban $2$ kg ada di kiri $0$, jadi posisinya $-#a#$."
+        ]
+      },
+      "labels": [
+        "$\\bar x=$"
+      ],
+      "let": {
+        "M": "3*b-2*a"
+      },
+      "where": "2*a!=3*b",
+      "steps": [
+        {
+          "do": "Kalikan massa dengan posisinya",
+          "line": "M=2\\cdot(-#a#)+3\\cdot #b#=#M#",
+          "why": "Beban di kiri $0$ punya posisi negatif.",
+          "ask": "Berapa jumlah massa dikali posisi untuk kedua beban?",
+          "a": "M",
+          "l": "M="
+        },
+        {
+          "do": "Jumlahkan massanya",
+          "line": "m=2+3=5",
+          "why": "Kedua beban dijumlahkan, di mana pun letaknya.",
+          "ask": "Berapa massa totalnya?",
+          "a": "5",
+          "l": "m="
+        },
+        {
+          "do": "Bagi",
+          "line": "\\bar x=\\frac Mm=#M/5#",
+          "why": "Rumusnya $\\bar x=\\frac Mm$.",
+          "ask": "Berapa $M$ dibagi massa total?",
+          "a": "M/5",
+          "l": "\\bar x="
+        }
+      ],
+      "work": {
+        "vals": {
+          "M": "M",
+          "m": "5",
+          "\\bar x": "M/5"
+        }
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dua beban diletakkan di $x=0$ dan $x=#b#$. Pusat massanya lebih dekat ke $0$. Beban mana yang lebih berat?",
+      "right": "Beban di $x=0$",
+      "wrongs": [
+        [
+          "Beban di $x=#b#$",
+          "",
+          "Pusat massa selalu lebih dekat ke beban yang lebih berat."
+        ],
+        [
+          "Keduanya sama berat",
+          "",
+          "Kalau sama berat, pusat massanya tepat di tengah."
+        ]
+      ],
+      "msg": "Supaya seimbang, massa dikali jarak ke titik tumpu harus sama di kedua sisi. Yang jaraknya lebih pendek harus lebih berat.",
+      "params": {
+        "b": "2..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "owner": "a_pct_rev",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Setelah diskon $#p#\\%$, harga baju menjadi $#n*(100-p)/100#$ ribu rupiah. Berapa harga awalnya (dalam ribu rupiah)?",
+      "ans": "n",
+      "bad": {
+        "n*(100-p)*(100+p)/10000": [
+          "",
+          "Diskonnya dihitung dari harga awal. Kalau kamu menambah $#p#\\%$ dari harga akhir, apakah nilai rupiahnya sama?"
+        ],
+        "n*(100-p)**2/10000": [
+          "",
+          "Harga yang diketahui sudah dipotong. Apakah harga sebelum diskon lebih kecil lagi?"
+        ]
+      },
+      "where": "n*(100-p)%100==0",
+      "steps": [
+        {
+          "do": "Cari persen tersisa",
+          "line": "100-#p#=#100-p#",
+          "skill": "a_sub",
+          "why": "Harga awal mewakili $100\\%$. Potongan mengurangi bagian yang dibayar.",
+          "ask": "Berapa persen harga awal yang masih dibayar?",
+          "a": "100-p",
+          "l": "100-#p# ="
+        },
+        {
+          "do": "Ubah ke desimal",
+          "line": "#100-p#\\%=#d:(100-p)/100#",
+          "skill": "a_pct",
+          "why": "Persen menyatakan banyaknya perseratusan.",
+          "ask": "Berapa bagian harga awal dalam desimal?",
+          "a": "(100-p)/100",
+          "l": "#100-p#\\% ="
+        },
+        {
+          "do": "Pulihkan harga",
+          "line": "#n*(100-p)/100#\\div#d:(100-p)/100#=#n#",
+          "skill": "a_dec_div",
+          "why": "Pembagian membatalkan perkalian dengan bagian yang dibayar. Satuannya tetap ribu rupiah.",
+          "ask": "Berapa harga yang jika dikali $#d:(100-p)/100#$ memberi harga akhir?",
+          "a": "n",
+          "l": "#n*(100-p)/100#\\div#d:(100-p)/100# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "100-#p#": "100-p",
+          "#100-p#\\%": "(100-p)/100",
+          "#n*(100-p)/100#\\div#d:(100-p)/100#": "n"
+        }
+      },
+      "params": {
+        "p": [
+          10,
+          20,
+          25,
+          40,
+          50
+        ],
+        "n": [
+          40,
+          60,
+          80,
+          100,
+          120,
+          160,
+          200
+        ]
+      }
+    }
+  ]
+}

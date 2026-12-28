@@ -1,0 +1,22 @@
+{
+  "owner": "m_alg12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x - \\dfrac{#a*b#}{x} = #a-b#$. Berapa $x$ yang positif?",
+      "ans": "a",
+      "bad": {
+        "b": "b_fac_tri",
+        "a-b": "b_rat_eq"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a>b and a-b!=b",
+      "params": {
+        "a": "3..8",
+        "b": "1..5"
+      }
+    }
+  ]
+}

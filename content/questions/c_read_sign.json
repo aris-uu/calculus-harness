@@ -1,0 +1,71 @@
+{
+  "owner": "c_read_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Pada selang mana $f(x) #s:s[1]# 0$?",
+      "right": "$#a# < x < #b#$",
+      "wrongs": [
+        [
+          "$x < #a#$ atau $x > #b#$",
+          "",
+          "Coba lihat grafik di $x=0$."
+        ],
+        [
+          "$x < 0$",
+          "",
+          "Tanda $x$ memberi posisi kiri atau kanan. Yang ditanya adalah tanda tinggi."
+        ],
+        [
+          "$x > #b#$",
+          "",
+          "Cek posisi grafik di kanan akar terakhir terhadap sumbu-$x$."
+        ]
+      ],
+      "fig": {
+        "$gen": "two_roots",
+        "args": {}
+      },
+      "where": "2<b-a<=6",
+      "steps": [
+        {
+          "do": "Tandai batas",
+          "line": "x=#a#,\\quad x=#b#",
+          "skill": "c_intercept",
+          "why": "Di kedua titik potong, syarat ketat tidak terpenuhi.",
+          "ask": "Di mana grafik mencapai tinggi nol?"
+        },
+        {
+          "do": "Periksa bagian tengah",
+          "line": "f(x)#s:s[1]#0\\iff #a#<x<#b#",
+          "why": "Grafik ini memotong sumbu di kedua batas dan berada di sisi yang diminta hanya di antaranya.",
+          "ask": "Di antara batas atau di luarnya grafik berada pada sisi yang diminta?"
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        "b": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "s": [
+          [
+            1,
+            "<"
+          ],
+          [
+            -1,
+            ">"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "owner": "m_alg14",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $\\dfrac{#p#x - #p*a#}{x + #b#} \\leq 0$ adalah",
+      "right": "$-#b# < x \\leq #a#$",
+      "wrongs": [
+        [
+          "$-#b# \\leq x \\leq #a#$",
+          "b_rat_undef"
+        ],
+        [
+          "$x \\leq #a#$",
+          "b_ineq_rat"
+        ],
+        [
+          "$x < -#b#$ atau $x \\geq #a#$",
+          "b_sign"
+        ]
+      ],
+      "params": {
+        "p": "2..5",
+        "a": "1..9",
+        "b": "1..9"
+      }
+    }
+  ]
+}

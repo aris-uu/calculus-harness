@@ -1,0 +1,7 @@
+{
+  "skill": "a_estimate",
+  "idea": "Ganti tiap faktor dengan bilangan dekat yang mudah dikalikan. Gunakan hasilnya untuk menaksir besar jawaban.",
+  "rule": "49\\times21\\approx50\\times20=1\\,000",
+  "trap": "Kalau kedua faktor berupa puluhan, hasil kali angka puluhannya masih perlu dikali seratus.",
+  "ex": 1
+}

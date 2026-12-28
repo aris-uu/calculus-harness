@@ -1,0 +1,264 @@
+{
+  "owner": "l_onesided",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berdasarkan grafik $y = f(x)$, berapa $\\lim\\limits_{x\\to #c#^{#s:s[0]#}} f(x)$?",
+      "ans": "A*s[3]+B*(1-s[3])",
+      "bad": {
+        "B*s[3]+A*(1-s[3])": [
+          "l_onesided",
+          "Itu tinggi kurva dari sisi #s:s[2]#. Tanda ${}^{#s:s[0]#}$ berarti $x$ mendekat dari #s:s[1]#."
+        ],
+        "c": [
+          "c_read",
+          "Itu letaknya pada sumbu-$x$. Limit dibaca pada sumbu-$y$."
+        ]
+      },
+      "fig": {
+        "$gen": "jump",
+        "args": {}
+      },
+      "where": "abs(A-B)>1 and c!=A and c!=B",
+      "steps": [
+        {
+          "do": "Tentukan sisinya",
+          "line": "x \\to #c#^{#s:s[0]#}:\\ \\text{dari #s:s[1]#}",
+          "why": "${}^-$ berarti $x$ sedikit lebih kecil dari $#c#$, ${}^+$ berarti sedikit lebih besar.",
+          "ask": "Tanda ${}^{#s:s[0]#}$ menunjuk ke sisi mana?"
+        },
+        {
+          "do": "Ikuti kurvanya",
+          "skill": "c_read",
+          "why": "Titik penuh atau kosong tidak berpengaruh. Yang dibaca adalah tinggi yang didekati kurva.",
+          "ask": "Berapa tinggi ujung potongan di sebelah #s:s[1]#?",
+          "a": "A*s[3]+B*(1-s[3])",
+          "l": "\\lim\\limits_{x\\to #c#^{#s:s[0]#}} f(x) ="
+        }
+      ],
+      "params": {
+        "c": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "A": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "B": [
+          -3,
+          -1,
+          1,
+          2,
+          4
+        ],
+        "v": [
+          0,
+          1
+        ],
+        "s": [
+          [
+            "-",
+            "kiri",
+            "kanan",
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "+",
+            "kanan",
+            "kiri",
+            {
+              "$expr": "0"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Barisan mana yang mendekati $#c#$ dari kiri, seperti pada $x \\to #c#^-$?",
+      "right": "$#d:c-Rational(1,10)#;\\ #d:c-Rational(1,100)#;\\ #d:c-Rational(1,1000)#;\\ \\ldots$",
+      "wrongs": [
+        [
+          "$#d:c+Rational(1,10)#;\\ #d:c+Rational(1,100)#;\\ #d:c+Rational(1,1000)#;\\ \\ldots$",
+          "l_onesided",
+          "Bilangan ini lebih besar dari $#c#$, jadi letaknya di kanan $#c#$."
+        ],
+        [
+          "$-#d:c-Rational(1,10)#;\\ -#d:c-Rational(1,100)#;\\ -#d:c-Rational(1,1000)#;\\ \\ldots$",
+          "l_onesided",
+          "Barisan ini mendekati $-#c#$. Tanda ${}^-$ pada $#c#^-$ menunjukkan arah, bukan bilangan negatif."
+        ],
+        [
+          "$#d:c-1#;\\ #d:c-2#;\\ #d:c-3#;\\ \\ldots$",
+          "l_idea",
+          "Barisan ini memang bergerak ke kiri, tetapi menjauhi $#c#$."
+        ]
+      ],
+      "msg": "Dari kiri berarti selalu lebih kecil dari $#c#$, dan selisihnya makin mengecil.",
+      "params": {
+        "c": "2..15"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Diketahui $\\lim\\limits_{x\\to #c#^-} f(x) = #A#$, $\\lim\\limits_{x\\to #c#^+} f(x) = #B#$, dan $f(#c#) = #A#$. Berapa $\\lim\\limits_{x\\to #c#} f(x)$?",
+      "right": "Tidak ada",
+      "wrongs": [
+        [
+          "$#A#$",
+          "l_onesided",
+          "Itu tujuan dari kiri, dan kebetulan sama dengan $f(#c#)$. Dari kanan, $f(x)$ menuju bilangan lain."
+        ],
+        [
+          "$#B#$",
+          "l_onesided",
+          "Itu tujuan dari kanan saja. Dari kiri, $f(x)$ menuju bilangan lain."
+        ],
+        [
+          "$#Rational(A+B,2)#$",
+          "l_idea",
+          "Limit bukan rata-rata kedua sisi. Untuk $x$ yang sangat dekat ke $#c#$, $f(x)$ dekat ke $#A#$ atau ke $#B#$, tidak ke $#Rational(A+B,2)#$."
+        ]
+      ],
+      "where": "abs(A-B)>1",
+      "msg": "Kedua sisi menuju bilangan yang berbeda, jadi tidak ada satu bilangan yang didekati $f(x)$.",
+      "params": {
+        "c": "1..5",
+        "A": "-4..6",
+        "B": "-4..6"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Di $x$ mana limit $f$ ada, tetapi nilainya tidak sama dengan $f(x)$? Ketuk $x$ itu pada grafik.",
+      "plot": {
+        "x": [
+          -5,
+          5
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          {
+            "e": "(x-j)/2+1",
+            "lo": -5,
+            "hi": "j"
+          },
+          {
+            "e": "(x-j)/2-2",
+            "lo": "j",
+            "hi": 5
+          }
+        ],
+        "pts": [
+          [
+            "j",
+            1
+          ],
+          [
+            "j",
+            -2,
+            "open"
+          ],
+          [
+            "g",
+            "(g-j)/2-2",
+            "open"
+          ],
+          [
+            "g",
+            "(g-j)/2-2+w"
+          ]
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "g"
+        ],
+        "tol": 0.35
+      },
+      "msg": "Di $x = #g#$ kurva dari kiri dan kanan menuju titik kosong yang sama, tetapi titik penuhnya di tempat lain. Di $x = #j#$ ada lompatan, jadi limitnya tidak ada.",
+      "params": {
+        "j": [
+          -3,
+          -2,
+          -1
+        ],
+        "g": [
+          1,
+          2,
+          3
+        ],
+        "w": [
+          2,
+          3,
+          -2
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\lfloor x \\rfloor$ adalah bilangan bulat terbesar yang tidak melebihi $x$. Berapa $\\lim\\limits_{x\\to #n#^-} \\lfloor x \\rfloor$?",
+      "ans": "n-1",
+      "bad": {
+        "n": [
+          "l_onesided",
+          "Itu $\\lfloor #n# \\rfloor$, juga limit dari kanan. Coba $x = #d:n-Rational(1,10)#$, sedikit di kiri $#n#$. Berapa $\\lfloor x \\rfloor$?"
+        ],
+        "n+1": [
+          "c_floor",
+          "$\\lfloor x \\rfloor$ tidak pernah lebih besar dari $x$, dan di sini $x$ sedikit di bawah $#n#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih sisi",
+          "line": "#n-1# < x < #n#",
+          "why": "Dari kiri berarti $x$ sedikit lebih kecil dari $#n#$, misalnya $#d:n-Rational(1,10)#$.",
+          "ask": "Untuk $x \\to #n#^-$, $x$ ada di antara dua bilangan bulat mana?"
+        },
+        {
+          "do": "Bulatkan ke bawah",
+          "skill": "c_floor",
+          "why": "Bilangan bulat terbesar yang tidak melebihi $x$ di selang itu selalu $#n-1#$, jadi limitnya juga $#n-1#$.",
+          "ask": "Berapa $\\lfloor x \\rfloor$ di seluruh selang itu?",
+          "a": "n-1",
+          "l": "\\lim\\limits_{x\\to #n#^-} \\lfloor x \\rfloor ="
+        }
+      ],
+      "params": {
+        "n": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  ]
+}

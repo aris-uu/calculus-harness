@@ -1,0 +1,52 @@
+{
+  "owner": "x_uts2_4",
+  "questions": [
+    {
+      "kind": "flaw",
+      "prompt": "Diketahui $f(x) = \\dfrac{x^2}{#x+a#}$. Seseorang menghitung $f''(0)$. Baris mana yang pertama kali salah?",
+      "lines": [
+        "f'(x) = \\frac{2x(#x+a#) - x^2}{(#x+a#)^2} = \\frac{#x**2+2*a*x#}{(#x+a#)^2}",
+        "f''(x) = \\frac{(#2*x+2*a#)(#x+a#)^2 - (#x**2+2*a*x#)\\cdot 2(#x+a#)}{(#x+a#)^4}",
+        "f''(x) = \\frac{(#2*x+2*a#)(#x+a#)^2 - 2(#x**2+2*a*x#)}{(#x+a#)^3}",
+        "f''(0) = \\frac{#2*a#\\cdot #a*a# - 0}{#a**3#} = 2"
+      ],
+      "wrong": 2,
+      "fix": "f''(x) = \\frac{(#2*x+2*a#)(#x+a#) - 2(#x**2+2*a*x#)}{(#x+a#)^3}",
+      "tag": "b_rat_cancel",
+      "steps": [
+        {
+          "do": "Periksa baris 1",
+          "line": "f'(x) = \\frac{#x**2+2*a*x#}{(#x+a#)^2}",
+          "skill": "t_quot",
+          "why": "$2x(#x+a#) - x^2 = #x**2+2*a*x#$. Baris ini benar.",
+          "ask": "Apakah aturan hasil baginya benar?"
+        },
+        {
+          "do": "Periksa baris 2",
+          "line": "\\left[(#x+a#)^2\\right]' = 2(#x+a#)",
+          "skill": "t_high",
+          "why": "Turunan $#x**2+2*a*x#$ adalah $#2*x+2*a#$. Baris ini benar.",
+          "ask": "Apakah turunan pembilang dan penyebutnya benar?"
+        },
+        {
+          "do": "Periksa pencoretan",
+          "line": "\\frac{(#x+a#)\\left[(#2*x+2*a#)(#x+a#) - 2(#x**2+2*a*x#)\\right]}{(#x+a#)^4}",
+          "skill": "b_fac_common",
+          "why": "Suku pertama turun dari $(#x+a#)^2$ menjadi $(#x+a#)$. Di baris 3 pangkatnya masih $2$.",
+          "ask": "Faktor $#x+a#$ keluar dari berapa suku?"
+        },
+        {
+          "do": "Hitung yang benar",
+          "line": "f''(x) = \\frac{#2*a*a#}{(#x+a#)^3}\\Rightarrow f''(0)=#Rational(2,a)#",
+          "skill": "b_rat_cancel",
+          "why": "Pembilangnya $#2#(#x+a#)^2 - 2(#x**2+2*a*x#) = #2*a*a#$.",
+          "ask": "Berapa $f''(0)$ setelah diperbaiki?"
+        }
+      ],
+      "msg": "Faktor $#x+a#$ hanya dicoret dari suku kedua. Kalau dicoret, ia harus keluar dari kedua suku. Hasil yang benar $f''(0) = \\frac{#2*a*a#}{#a**3#} = #Rational(2,a)#$.",
+      "params": {
+        "a": "2..13"
+      }
+    }
+  ]
+}

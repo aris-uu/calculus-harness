@@ -1,0 +1,79 @@
+{
+  "owner": "b_poly",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa derajat polinom $#a#x^2 - #b#x^{#n#} + x$?",
+      "ans": "n",
+      "bad": {
+        "2": [
+          "",
+          "Itu pangkat suku yang ditulis pertama. Adakah pangkat yang lebih tinggi?"
+        ],
+        "n+3": [
+          "",
+          "Semua pangkatnya kamu jumlahkan. Yang dicari satu pangkat yang paling tinggi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca semua pangkat",
+          "line": "2,\\quad #n#,\\quad 1",
+          "skill": "b_terms",
+          "why": "$x$ tanpa pangkat berarti $x^1$.",
+          "ask": "Berapa pangkat $x$ di setiap suku?"
+        },
+        {
+          "do": "Ambil yang tertinggi",
+          "why": "Urutan penulisan suku tidak berpengaruh.",
+          "ask": "Mana yang paling besar?",
+          "a": "n"
+        }
+      ],
+      "params": {
+        "a": "6..9",
+        "b": "2..5",
+        "n": "4..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa koefisien suku utama dari $#a#x^2 - #b#x^{#n#} + x$?",
+      "ans": "-b",
+      "bad": {
+        "a": [
+          "",
+          "Itu koefisien suku yang ditulis pertama. Suku mana yang pangkatnya tertinggi?"
+        ],
+        "b": [
+          "b_terms",
+          "Sukunya sudah benar. Tanda di depannya ikut menjadi bagian koefisien."
+        ],
+        "Piecewise((n, And(Ne(n,a),Ne(n,b))),(nan,True))": [
+          "",
+          "Itu derajatnya. Yang ditanya bilangan yang mengalikan $x^{#n#}$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari suku utama",
+          "line": "-#b#x^{#n#}",
+          "why": "$x^{#n#}$ tumbuh lebih cepat daripada $x^2$ dan $x$.",
+          "ask": "Suku mana yang pangkatnya paling tinggi?"
+        },
+        {
+          "do": "Baca koefisiennya",
+          "skill": "b_terms",
+          "why": "Mengurangi $#b#x^{#n#}$ sama dengan menambah $-#b#x^{#n#}$.",
+          "ask": "Bilangan apa yang mengalikannya, termasuk tandanya?",
+          "a": "-b"
+        }
+      ],
+      "params": {
+        "a": "6..9",
+        "b": "2..5",
+        "n": "4..7"
+      }
+    }
+  ]
+}

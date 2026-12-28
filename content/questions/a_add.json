@@ -1,0 +1,60 @@
+{
+  "owner": "a_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + #b#$",
+      "ans": "a+b",
+      "bad": {
+        "a+b-10": [
+          "",
+          "Cek jumlah satuannya. Sudahkah satu puluhan dari situ ikut dijumlahkan?"
+        ],
+        "a+b+10": [
+          "",
+          "Coba hitung puluhannya lagi. Satu puluhan dari jumlah satuan cukup ditambahkan sekali."
+        ]
+      },
+      "where": "a%10+b%10>9",
+      "steps": [
+        {
+          "do": "Jumlahkan satuan",
+          "line": "#a%10#+#b%10#=#a%10+b%10#",
+          "skill": "a_place",
+          "why": "Jumlah ini terdiri dari satu puluhan dan $#(a+b)%10#$ satuan.",
+          "ask": "Berapa jumlah kedua angka satuan?",
+          "a": "a%10+b%10",
+          "l": "#a%10#+#b%10# ="
+        },
+        {
+          "do": "Gabungkan puluhan",
+          "line": "#floor(a/10)#+#floor(b/10)#+1=#floor((a+b)/10)#",
+          "why": "Setiap ratusan sudah dihitung sebagai sepuluh puluhan. Angka $1$ berasal dari satuan tadi.",
+          "ask": "Setelah pertukaran, berapa banyak puluhan seluruhnya?",
+          "a": "floor((a+b)/10)",
+          "l": "#floor(a/10)#+#floor(b/10)#+1 ="
+        },
+        {
+          "do": "Susun hasil",
+          "line": "#floor((a+b)/10)#\\times10+#(a+b)%10#=#a+b#",
+          "skill": "a_place",
+          "why": "Satu puluhan bernilai sepuluh satuan.",
+          "ask": "Berapa nilai semua puluhan dan sisa satuannya?",
+          "a": "a+b",
+          "l": "#floor((a+b)/10)#\\times10+#(a+b)%10# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a%10#+#b%10#": "a%10+b%10",
+          "#floor(a/10)#+#floor(b/10)#+1": "floor((a+b)/10)",
+          "#floor((a+b)/10)#\\times10+#(a+b)%10#": "a+b"
+        }
+      },
+      "params": {
+        "a": "36..289",
+        "b": "16..95"
+      }
+    }
+  ]
+}

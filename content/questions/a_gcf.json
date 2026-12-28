@@ -1,0 +1,43 @@
+{
+  "owner": "a_gcf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan FPB dari $#a*g#$ dan $#b*g#$.",
+      "ans": "g",
+      "bad": {
+        "a*b*g": [
+          "a_lcm",
+          "Itu kelipatan bersama terkecil. Apakah bilangan itu bisa membagi $#a*g#$ tanpa sisa?"
+        ],
+        "a*g": [
+          "",
+          "Bilangan yang lebih kecil hanya bisa menjadi FPB kalau membagi bilangan yang lebih besar tanpa sisa."
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1 and b*g<=70",
+      "steps": [
+        {
+          "do": "Cari faktor bersama",
+          "line": "#a*g#=#a#\\times#g#,\\quad#b*g#=#b#\\times#g#",
+          "skill": "a_factors",
+          "why": "Cari pasangan faktor dari bilangan yang lebih kecil, lalu uji mana yang juga membagi bilangan kedua.",
+          "ask": "Faktor apa yang muncul di kedua perkalian?"
+        },
+        {
+          "do": "Cek hasil bagi",
+          "line": "\\operatorname{FPB}(#a*g#,#b*g#)=#g#",
+          "why": "Sesudah faktor $#g#$ dikeluarkan, tak ada lagi faktor bersama selain satu.",
+          "ask": "Apakah $#a#$ dan $#b#$ masih punya faktor bersama selain satu?",
+          "a": "g",
+          "l": "\\operatorname{FPB}(#a*g#,#b*g#) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "g": "4..12"
+      }
+    }
+  ]
+}

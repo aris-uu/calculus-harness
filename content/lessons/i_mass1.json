@@ -1,0 +1,7 @@
+{
+  "skill": "i_mass1",
+  "idea": "Pusat massa adalah titik tumpu yang membuat batang seimbang. Kalikan tiap massa dengan posisinya, jumlahkan, lalu bagi dengan massa total. Jumlah $M$ itu disebut momen.",
+  "rule": "M=\\sum_i m_i x_i,\\qquad \\bar x=\\frac{M}{\\sum_i m_i}",
+  "trap": "Lupa tanda negatif. Beban $2$ kg di $x=-4$ memberi $2\\cdot(-4)=-8$.",
+  "ex": 1
+}

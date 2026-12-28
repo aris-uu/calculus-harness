@@ -1,0 +1,24 @@
+{
+  "owner": "m_fn13",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\begin{cases} #a# - x & x < 0 \\\\ x^2 & x \\geq 0 \\end{cases}$ dan $g(x) = |x| - #c#$. Berapa $f(g(-#v#))$?",
+      "ans": "r",
+      "bad": {
+        "(v-c)**2": "c_pw",
+        "a-v+c+2*(v-c)": "a_neg_sub",
+        "a+v+c": "a_abs"
+      },
+      "let": {
+        "r": "a+c-v"
+      },
+      "where": "v<c",
+      "params": {
+        "a": "1..6",
+        "c": "4..9",
+        "v": "1..6"
+      }
+    }
+  ]
+}

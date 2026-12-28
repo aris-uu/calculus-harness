@@ -1,0 +1,93 @@
+{
+  "owner": "a_sci",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tulis $#d:a/10# \\times 10^{#n#}$ sebagai bilangan biasa.",
+      "ans": "a*10**(n-1)",
+      "bad": {
+        "a*10**n": [
+          "",
+          "Mengubah $#d:a/10#$ menjadi $#a#$ sudah memakai satu faktor sepuluh. Berapa faktor yang tersisa?"
+        ],
+        "a*10**(-n-1)": [
+          "",
+          "Periksa tanda pangkat. Nilai mana yang lebih besar, $10^{#n#}$ atau $1$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Geser sekali",
+          "line": "#d:a/10#\\times10=#a#",
+          "skill": "a_dec_place",
+          "why": "Menggeser koma sekali ke kanan mengubah persepuluhan menjadi satuan.",
+          "ask": "Berapa hasil setelah satu kali dikali sepuluh?",
+          "a": "a",
+          "l": "#d:a/10#\\times10 ="
+        },
+        {
+          "do": "Gunakan sisanya",
+          "line": "#a#\\times10^{#n-1#}=#a*10**(n-1)#",
+          "skill": "a_place",
+          "why": "Dari $#n#$ faktor sepuluh, satu sudah dipakai. Isi tempat kosong di kanan dengan nol.",
+          "ask": "Berapa tempat lagi koma harus bergeser?",
+          "a": "a*10**(n-1)",
+          "l": "#a#\\times10^{#n-1#} ="
+        }
+      ],
+      "params": {
+        "a": [
+          12,
+          18,
+          27,
+          32,
+          45,
+          56,
+          64,
+          71,
+          83,
+          95
+        ],
+        "n": "3..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Isi pangkatnya: $#d:a/10**n# = #a# \\times 10^{\\ldots}$",
+      "ans": "-n",
+      "bad": {
+        "n": [
+          "",
+          "Besar pangkatnya sudah sesuai. Apakah $#a#$ harus diperbesar atau diperkecil?"
+        ],
+        "-n+1": [
+          "a_dec_place",
+          "Hitung juga perpindahan koma dari tepat di kanan $#a#$ ke sebelah kirinya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung perpindahan",
+          "line": "#a#\\div10^{#n#}=#d:a/10**n#",
+          "skill": "a_dec_place",
+          "why": "Ada $#n-1#$ nol setelah koma sebelum angka $#a#$. Untuk melewati angka itu diperlukan satu perpindahan lagi.",
+          "ask": "Berapa tempat koma harus bergeser dari $#a#$ agar nilainya sesuai?",
+          "a": "n",
+          "l": "\\text{Banyak tempat} ="
+        },
+        {
+          "do": "Tentukan tanda",
+          "line": "10^{-#n#}=\\frac1{10^{#n#}}",
+          "why": "Pangkat negatif menyatakan kebalikan. Mengalikan dengan kebalikan berarti membagi.",
+          "ask": "Apa tanda pangkat jika koma bergeser ke kiri?",
+          "a": "-n",
+          "l": "\\text{Pangkat} ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "n": "2..5"
+      }
+    }
+  ]
+}

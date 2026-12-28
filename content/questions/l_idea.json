@@ -1,0 +1,195 @@
+{
+  "owner": "l_idea",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berdasarkan grafik $y = f(x)$, berapa $\\lim\\limits_{x\\to #c#} f(x)$?",
+      "ans": "L",
+      "bad": {
+        "V": [
+          "l_idea",
+          "Itu $f(#c#)$, tinggi titik penuh. Di dekat $x = #c#$, kurvanya sendiri menuju tinggi berapa?"
+        ],
+        "c": [
+          "c_read",
+          "Itu letaknya pada sumbu-$x$. Limit dibaca pada sumbu-$y$: seberapa tinggi kurva di dekat sana?"
+        ]
+      },
+      "fig": {
+        "$gen": "hole",
+        "args": {}
+      },
+      "where": "L!=V and c!=L and c!=V and abs(L-V)>1",
+      "steps": [
+        {
+          "do": "Dekati dari kiri",
+          "line": "f(x) \\to #L#",
+          "skill": "c_read",
+          "why": "Kurva dari kiri berujung di titik kosong yang tingginya $#L#$.",
+          "ask": "Ikuti kurva dari kiri sampai hampir $x = #c#$. Tingginya menuju berapa?"
+        },
+        {
+          "do": "Dekati dari kanan",
+          "line": "f(x) \\to #L#",
+          "skill": "c_read",
+          "why": "Kurva dari kanan berujung di titik kosong yang sama.",
+          "ask": "Sekarang dari kanan. Tingginya menuju berapa?"
+        },
+        {
+          "do": "Simpulkan",
+          "why": "Titik penuh hanya memberi tahu $f(#c#) = #V#$. Limit melihat $x$ di sekitar $#c#$, bukan tepat di $#c#$.",
+          "ask": "Apakah titik penuh ikut menentukan limit?",
+          "a": "L",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        }
+      ],
+      "params": {
+        "c": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "L": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "V": [
+          -3,
+          -1,
+          1,
+          2,
+          4
+        ],
+        "m": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tabel ini memuat nilai $f(x)$ di sekitar $x = #c#$. $\\begin{array}{c|ccccc} x & #d:c-Rational(1,10)# & #d:c-Rational(1,100)# & #c# & #d:c+Rational(1,100)# & #d:c+Rational(1,10)# \\\\ \\hline f(x) & #d:L-Rational(m,10)# & #d:L-Rational(m,100)# & #V# & #d:L+Rational(m,100)# & #d:L+Rational(m,10)# \\end{array}$ Menuju berapa $f(x)$ jika $x \\to #c#$?",
+      "ans": "L",
+      "bad": {
+        "V": [
+          "l_idea",
+          "Itu $f(#c#)$, nilai tepat di $x = #c#$. Lihat kolom di kiri dan kanannya: nilainya makin dekat ke berapa?"
+        ],
+        "L-Rational(m,100)": [
+          "l_idea",
+          "Itu nilai di $x = #d:c-Rational(1,100)#$. Kalau $x$ lebih dekat lagi ke $#c#$, nilainya masih berubah. Menuju berapa?"
+        ],
+        "L+Rational(m,100)": [
+          "l_idea",
+          "Itu nilai di $x = #d:c+Rational(1,100)#$. Kalau $x$ lebih dekat lagi ke $#c#$, nilainya masih berubah. Menuju berapa?"
+        ]
+      },
+      "where": "L!=V and abs(L-V)>1",
+      "steps": [
+        {
+          "do": "Baca dari kiri",
+          "line": "#d:L-Rational(m,10)#,\\ #d:L-Rational(m,100)#,\\ \\ldots \\to #L#",
+          "skill": "a_dec_place",
+          "why": "Selisihnya terhadap $#L#$ mengecil dari $#d:Rational(abs(m),10)#$ menjadi $#d:Rational(abs(m),100)#$.",
+          "ask": "Dari kolom $#d:c-Rational(1,10)#$ ke $#d:c-Rational(1,100)#$, nilainya bergerak ke mana?"
+        },
+        {
+          "do": "Baca dari kanan",
+          "line": "#d:L+Rational(m,10)#,\\ #d:L+Rational(m,100)#,\\ \\ldots \\to #L#",
+          "skill": "a_dec_place",
+          "why": "Dari sisi ini nilainya menuju bilangan yang sama.",
+          "ask": "Bagaimana dengan kolom di sebelah kanan?"
+        },
+        {
+          "do": "Simpulkan",
+          "why": "Kolom tengah adalah $f(#c#)$. Limit tidak memakainya.",
+          "ask": "Apakah kolom $x = #c#$ dipakai?",
+          "a": "L",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        }
+      ],
+      "params": {
+        "c": "1..6",
+        "L": "2..9",
+        "V": "0..9",
+        "m": [
+          -3,
+          -2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\lim\\limits_{x\\to #c#} f(x) = #L#$ berarti",
+      "right": "$f(x)$ bisa dibuat sedekat apa pun ke $#L#$, asalkan $x$ cukup dekat ke $#c#$ dan $x \\neq #c#$",
+      "wrongs": [
+        [
+          "$f(#c#) = #L#$",
+          "l_idea",
+          "Limit tidak mengatakan apa pun tentang nilai tepat di $x = #c#$. Bandingkan dengan $\\dfrac{x^2 - 4}{x - 2}$: di $x = 2$ nilainya tidak ada, tetapi limitnya $4$."
+        ],
+        [
+          "$f(x)$ mendekati $#L#$ tetapi tidak boleh sama dengan $#L#$",
+          "l_idea",
+          "Fungsi konstan $f(x) = #L#$ selalu bernilai $#L#$, dan limitnya juga $#L#$. Jadi mencapai $#L#$ tidak dilarang."
+        ],
+        [
+          "$f(x)$ mendekati $#c#$ kalau $x$ mendekati $#L#$",
+          "c_fn",
+          "Tertukar. Yang ditulis di bawah $\\lim$ adalah gerak masukan $x$, dan $#L#$ adalah tujuan keluarannya."
+        ]
+      ],
+      "where": "c!=L",
+      "msg": "Limit berbicara tentang $f(x)$ di sekitar $#c#$. Nilai tepat di $#c#$ boleh sama, berbeda, atau tidak ada.",
+      "params": {
+        "c": "1..6",
+        "L": "2..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mengapa $\\lim\\limits_{x\\to 0} \\sin\\dfrac{#k#}{x}$ tidak ada?",
+      "right": "Sedekat apa pun $x$ ke $0$, nilainya terus berayun antara $-1$ dan $1$",
+      "wrongs": [
+        [
+          "Karena $\\dfrac{#k#}{x}$ tidak terdefinisi di $x = 0$",
+          "l_idea",
+          "Tidak terdefinisi di satu titik belum menghilangkan limit. $\\dfrac{x^2 - 4}{x - 2}$ juga tidak terdefinisi di $x = 2$, tetapi limitnya ada."
+        ],
+        [
+          "Karena nilainya membesar tanpa batas",
+          "d_trig_fn",
+          "Yang membesar adalah $\\dfrac{#k#}{x}$. Nilai $\\sin$ dari bilangan apa pun tetap di antara $-1$ dan $1$."
+        ],
+        [
+          "Karena limit kirinya $-1$ dan limit kanannya $1$",
+          "l_onesided",
+          "Coba ikuti satu sisi saja. Dari kanan pun grafiknya bolak-balik antara $-1$ dan $1$ tanpa pernah menetap."
+        ]
+      ],
+      "viz": {
+        "x": [
+          -1,
+          1
+        ],
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "fns": [
+          "sin(k/x)"
+        ]
+      },
+      "msg": "Limit harus satu bilangan yang didekati. Di sini tidak ada bilangan seperti itu, karena semua nilai antara $-1$ dan $1$ muncul berulang-ulang.",
+      "params": {
+        "k": "1..5"
+      }
+    }
+  ]
+}

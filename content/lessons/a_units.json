@@ -1,0 +1,7 @@
+{
+  "skill": "a_units",
+  "idea": "Ubah satuan dengan mengalikan rasio dua ukuran yang sama nilainya. Pilih urutan rasio agar satuan lama saling menghapus.",
+  "rule": "1\\,\\text{jam}=60\\,\\text{menit}=3\\,600\\,\\text{detik}",
+  "ex": 2,
+  "trap": "Pada km/jam, waktu ada di penyebut. Ubah satuan jarak dan waktu sekaligus."
+}

@@ -1,0 +1,379 @@
+{
+  "owner": "t_pick",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Aturan mana yang dipakai pertama untuk menurunkan $y = #s:t[0]#$?",
+      "right": "#s:t[1]#",
+      "wrongs": [
+        [
+          "#s:t[2]#",
+          "",
+          "#s:t[3]#"
+        ],
+        [
+          "#s:t[4]#",
+          "",
+          "#s:t[5]#"
+        ],
+        [
+          "#s:t[6]#",
+          "",
+          "#s:t[7]#"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari operasi terakhir",
+          "line": "y = #s:t[0]#",
+          "skill": "t_layers",
+          "why": "#s:t[8]#",
+          "ask": "Kalau $x$ diberi nilai, apa yang dihitung terakhir?"
+        },
+        {
+          "do": "Pilih aturannya",
+          "line": "\\text{#s:t[1]#}",
+          "why": "Operasi terakhir menentukan aturan yang dipakai pertama.",
+          "ask": "Aturan mana yang cocok dengan operasi itu?"
+        }
+      ],
+      "msg": "#s:t[8]#",
+      "first": {
+        "t": [
+          "x^2\\sin 3x",
+          "Hasil kali",
+          "Hasil bagi",
+          "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+          "Rantai",
+          "Aturan rantai kalau ada fungsi di dalam fungsi.",
+          "Pangkat",
+          "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+          "$x^2$ dikalikan dengan $\\sin 3x$."
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            "x^2\\sin 3x",
+            "Hasil kali",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^2$ dikalikan dengan $\\sin 3x$."
+          ],
+          [
+            "(x^2+1)^5",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^2+1$ ada di dalam pangkat $5$."
+          ],
+          [
+            "\\dfrac{\\cos x}{x^2+1}",
+            "Hasil bagi",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$\\cos x$ dibagi $x^2+1$."
+          ],
+          [
+            "4x^7",
+            "Pangkat",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Hanya $x$ yang dipangkatkan. Bilangan $4$ tinggal ikut."
+          ],
+          [
+            "x\\cos x",
+            "Hasil kali",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x$ dikalikan dengan $\\cos x$."
+          ],
+          [
+            "\\sin(x^3)",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^3$ ada di dalam $\\sin$."
+          ],
+          [
+            "\\dfrac{x^2}{\\sin x}",
+            "Hasil bagi",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^2$ dibagi $\\sin x$."
+          ],
+          [
+            "\\dfrac{x^5}{3}",
+            "Pangkat",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Penyebutnya bilangan, jadi ini $\\frac13x^5$."
+          ],
+          [
+            "(2x+1)^3\\,x",
+            "Hasil kali",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$(2x+1)^3$ dikalikan dengan $x$."
+          ],
+          [
+            "\\cos(5x+2)",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$5x+2$ ada di dalam $\\cos$."
+          ],
+          [
+            "\\dfrac{3x+1}{x-4}",
+            "Hasil bagi",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$3x+1$ dibagi $x-4$."
+          ],
+          [
+            "x^{-4}",
+            "Pangkat",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Hanya $x$ yang dipangkatkan. Pangkat negatif memakai aturan yang sama."
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Aturan mana yang dipakai pertama untuk menurunkan $y = #s:t[0]#$?",
+      "right": "#s:t[1]#",
+      "wrongs": [
+        [
+          "#s:t[2]#",
+          "",
+          "#s:t[3]#"
+        ],
+        [
+          "#s:t[4]#",
+          "",
+          "#s:t[5]#"
+        ],
+        [
+          "#s:t[6]#",
+          "",
+          "#s:t[7]#"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari operasi terakhir",
+          "line": "y = #s:t[0]#",
+          "skill": "t_layers",
+          "why": "#s:t[8]#",
+          "ask": "Kalau $x$ diberi nilai, apa yang dihitung terakhir?"
+        },
+        {
+          "do": "Pilih aturannya",
+          "line": "\\text{#s:t[1]#}",
+          "why": "Operasi terakhir menentukan aturan yang dipakai pertama.",
+          "ask": "Aturan mana yang cocok dengan operasi itu?"
+        }
+      ],
+      "msg": "#s:t[8]#",
+      "first": {
+        "t": [
+          "\\sqrt{x^2+9}",
+          "Rantai",
+          "Hasil kali",
+          "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+          "Hasil bagi",
+          "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+          "Pangkat",
+          "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+          "$x^2+9$ ada di dalam akar."
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            "\\sqrt{x^2+9}",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^2+9$ ada di dalam akar."
+          ],
+          [
+            "\\sin x\\cos x",
+            "Hasil kali",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$\\sin x$ dikalikan dengan $\\cos x$."
+          ],
+          [
+            "\\dfrac{(x+1)^4}{x^3}",
+            "Hasil bagi",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$(x+1)^4$ dibagi $x^3$."
+          ],
+          [
+            "\\sqrt[3]{x}",
+            "Pangkat",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "$\\sqrt[3]{x}$ sama dengan $x^{1/3}$."
+          ],
+          [
+            "\\sin^2x",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$\\sin x$ ada di dalam pangkat $2$."
+          ],
+          [
+            "x^3(x^2+1)^4",
+            "Hasil kali",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^3$ dikalikan dengan $(x^2+1)^4$."
+          ],
+          [
+            "\\dfrac{\\sin 2x}{x}",
+            "Hasil bagi",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$\\sin 2x$ dibagi $x$."
+          ],
+          [
+            "6\\sqrt{x}",
+            "Pangkat",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "$6\\sqrt x$ sama dengan $6x^{1/2}$."
+          ],
+          [
+            "(3x-2)^8",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$3x-2$ ada di dalam pangkat $8$."
+          ],
+          [
+            "x^4\\tan x",
+            "Hasil kali",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^4$ dikalikan dengan $\\tan x$."
+          ],
+          [
+            "\\dfrac{x}{\\sqrt{x+1}}",
+            "Hasil bagi",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Rantai",
+            "Aturan rantai kalau ada fungsi di dalam fungsi.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x$ dibagi $\\sqrt{x+1}$."
+          ],
+          [
+            "\\tan(x^2)",
+            "Rantai",
+            "Hasil kali",
+            "Aturan hasil kali untuk dua faktor yang sama-sama memuat $x$.",
+            "Hasil bagi",
+            "Aturan hasil bagi kalau penyebutnya memuat $x$.",
+            "Pangkat",
+            "Aturan pangkat saja cukup kalau yang dipangkatkan hanya $x$.",
+            "$x^2$ ada di dalam $\\tan$."
+          ]
+        ]
+      }
+    }
+  ]
+}

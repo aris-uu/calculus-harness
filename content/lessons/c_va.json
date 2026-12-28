@@ -1,0 +1,7 @@
+{
+  "skill": "c_va",
+  "idea": "Pada fungsi rasional, faktorkan dulu dan coret semua faktor bersama. Jika penyebut masih nol di titik terlarang, ada asimtot tegak. Jika tidak, ada lubang.",
+  "rule": " \\frac{x^2-a^2}{x-a}=x+a,\\quad x\\ne a",
+  "trap": "Mencoret faktor tidak mengembalikan titik yang hilang dari daerah asal.",
+  "ex": 1
+}

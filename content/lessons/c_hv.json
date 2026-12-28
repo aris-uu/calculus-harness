@@ -1,0 +1,7 @@
+{
+  "skill": "c_hv",
+  "idea": "Pada garis mendatar, tinggi tetap. Pada garis tegak, posisi mendatar tetap.",
+  "rule": "y=b\\Rightarrow m=0,\\qquad x=a\\Rightarrow\\Delta x=0",
+  "trap": "Pecahan bernilai nol jika pembilangnya nol dan penyebutnya tidak nol.",
+  "ex": 1
+}

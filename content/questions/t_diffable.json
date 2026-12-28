@@ -1,0 +1,186 @@
+{
+  "owner": "t_diffable",
+  "questions": [
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua nilai $x$ di mana $f$ tidak punya turunan.",
+      "plot": {
+        "fns": [
+          {
+            "e": "x-p+k",
+            "hi": "p"
+          },
+          {
+            "e": "p-x+k",
+            "lo": "p",
+            "hi": "r"
+          },
+          {
+            "e": "(x-r)/2+j",
+            "lo": "r"
+          }
+        ],
+        "pts": [
+          [
+            "r",
+            "p-r+k"
+          ],
+          [
+            "r",
+            "j",
+            "open"
+          ]
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "p",
+          "r"
+        ],
+        "tol": 0.4
+      },
+      "where": "j-(p-r+k)>=2",
+      "msg": "Di $x = #p#$ grafiknya patah: kemiringan dari kiri $1$, dari kanan $-1$. Di $x = #r#$ grafiknya putus, jadi garis singgungnya tidak ada.",
+      "params": {
+        "p": [
+          -3,
+          -2,
+          -1
+        ],
+        "r": [
+          1,
+          2,
+          3
+        ],
+        "k": [
+          2,
+          3
+        ],
+        "j": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #k#|x - #a#|$. Berapa nilai $\\dfrac{f(#a# + h) - f(#a#)}{h}$ untuk $h < 0$ dan untuk $h > 0$?",
+      "ans": [
+        "-k",
+        "k"
+      ],
+      "bad": {
+        "k": [
+          "c_abs_pw",
+          "Untuk $h < 0$, $|h| = -h$. Berapa $\\dfrac{|h|}{h}$?"
+        ],
+        "0": [
+          "",
+          "$f(#a#) = 0$, tetapi $f(#a# + h) = #k#|h|$ tidak nol."
+        ]
+      },
+      "labels": [
+        "$h < 0:$",
+        "$h > 0:$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung selisihnya",
+          "line": "f(#a# + h) - f(#a#) = #k#|h| - 0",
+          "skill": "c_fn_xh",
+          "why": "$#a# + h - #a# = h$, jadi $f(#a# + h) = #k#|h|$.",
+          "ask": "Berapa $f(#a# + h)$?"
+        },
+        {
+          "do": "Dari kanan",
+          "line": "h > 0: \\quad \\dfrac{#k#|h|}{h} = \\dfrac{#k#h}{h} = #k#",
+          "skill": "c_abs_pw",
+          "why": "Untuk $h$ positif, $|h| = h$.",
+          "ask": "Berapa $|h|$ kalau $h$ positif?"
+        },
+        {
+          "do": "Dari kiri",
+          "line": "h < 0: \\quad \\dfrac{#k#|h|}{h} = \\dfrac{-#k#h}{h} = -#k#",
+          "skill": "c_abs_pw",
+          "why": "Untuk $h$ negatif, $|h| = -h$. Kedua nilai berbeda, jadi limitnya tidak ada dan $f'(#a#)$ tidak ada.",
+          "ask": "Berapa $|h|$ kalau $h$ negatif?"
+        }
+      ],
+      "params": {
+        "k": "2..6",
+        "a": "1..6"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan tiap grafik dengan yang terjadi di $x = #c#$.",
+      "pairs": [
+        [
+          {
+            "$gen": "corner",
+            "args": {}
+          },
+          "patah: kemiringan dari kiri dan dari kanan berbeda"
+        ],
+        [
+          {
+            "$gen": "jump_line",
+            "args": {}
+          },
+          "putus: tidak kontinu"
+        ],
+        [
+          {
+            "$gen": "vertical_tangent",
+            "args": {}
+          },
+          "garis singgungnya tegak"
+        ],
+        [
+          {
+            "$gen": "horizontal_tangent",
+            "args": {}
+          },
+          "punya turunan, nilainya $0$"
+        ]
+      ],
+      "msg": "Hanya grafik terakhir yang mulus dengan garis singgung tidak tegak di $x = #c#$. Tiga yang lain tidak punya turunan di sana, masing-masing dengan alasan berbeda.",
+      "params": {
+        "c": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$f$ kontinu di $x = #a#$. Apa yang pasti benar?",
+      "right": "Belum tentu $f'(#a#)$ ada",
+      "wrongs": [
+        [
+          "$f'(#a#)$ pasti ada",
+          "f_logic",
+          "Coba $f(x) = |x - #a#|$: kontinu di $#a#$, tetapi grafiknya patah di sana."
+        ],
+        [
+          "$f'(#a#) = 0$",
+          "",
+          "Coba $f(x) = x$: kontinu di mana-mana, kemiringannya selalu $1$."
+        ],
+        [
+          "$f'(#a#)$ pasti tidak ada",
+          "",
+          "Coba $f(x) = x^2$: kontinu di $#a#$ dan punya turunan di sana."
+        ]
+      ],
+      "msg": "Punya turunan menjamin kontinu, tetapi kontinu tidak menjamin punya turunan.",
+      "params": {
+        "a": "1..12"
+      }
+    }
+  ]
+}

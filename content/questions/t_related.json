@@ -1,0 +1,492 @@
+{
+  "owner": "t_related",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tetesan minyak membentuk lingkaran di permukaan air. Jari-jarinya bertambah $#v#$ cm/detik. Seberapa cepat luasnya bertambah (cm²/detik) saat jari-jarinya $#r#$ cm?",
+      "ans": "2*pi*r*v",
+      "bad": {
+        "pi*r**2": [
+          "t_notation",
+          "Itu luasnya saat itu. Yang ditanya seberapa cepat luas itu bertambah."
+        ],
+        "2*pi*r": [
+          "t_rel_diff",
+          "Itu $\\dfrac{dA}{dr}$. Jari-jarinya sendiri berubah $#v#$ cm/detik, jadi masih ada satu faktor."
+        ],
+        "0": [
+          "t_at",
+          "Sepertinya $r = #r#$ dimasukkan sebelum menurunkan. Luasnya terus berubah, jadi turunkan dulu."
+        ],
+        "pi*r**2*v": [
+          "t_pow",
+          "Yang mengalikan $\\dfrac{dr}{dt}$ adalah turunan luas, bukan luasnya sendiri."
+        ],
+        "pi*v**2": [
+          "t_rel_diff",
+          "Lajunya tidak dimasukkan ke rumus luas. Turunkan $A = \\pi r^2$ terhadap $t$."
+        ]
+      },
+      "where": "r!=v",
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dr}{dt} = #v#, \\quad \\dfrac{dA}{dt} = \\,? \\;\\text{ saat }\\; r = #r#",
+          "skill": "t_rel_setup",
+          "why": "Kata “per detik” menandakan turunan terhadap waktu.",
+          "ask": "Apa yang diketahui, dan apa yang ditanya, sebagai turunan?"
+        },
+        {
+          "do": "Persamaannya",
+          "line": "A = \\pi r^2",
+          "skill": "d_circ",
+          "why": "Berlaku setiap saat, jadi boleh diturunkan terhadap $t$.",
+          "ask": "Apa hubungan $A$ dan $r$?"
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "line": "\\dfrac{dA}{dt} = 2\\pi r \\cdot \\dfrac{dr}{dt}",
+          "skill": "t_rel_diff",
+          "why": "$r$ bergantung pada $t$: aturan rantai.",
+          "ask": "Berapa turunan $\\pi r^2$ terhadap $t$?"
+        },
+        {
+          "do": "Baru masukkan nilainya",
+          "line": "\\dfrac{dA}{dt} = 2\\pi \\cdot #r# \\cdot #v# = #2*pi*r*v#",
+          "skill": "t_at",
+          "why": "Semakin besar lingkarannya, semakin cepat luasnya bertambah.",
+          "ask": "Berapa hasilnya di $r = #r#$?",
+          "a": "2*pi*r*v",
+          "l": "\\dfrac{dA}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "dr/dt": "v",
+          "dA/dr": "2*pi*r",
+          "dA/dt": "2*pi*r*v"
+        }
+      },
+      "first": {
+        "r": 5,
+        "v": 2
+      },
+      "params": {
+        "r": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "v": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Volume balon berbentuk bola bertambah $#K#\\pi$ cm³/detik. Seberapa cepat jari-jarinya bertambah (cm/detik) saat jari-jarinya $#r#$ cm? Volume bola $V = \\dfrac{4}{3}\\pi r^3$.",
+      "ans": "Rational(K,4*r*r)",
+      "bad": {
+        "4*pi*r**2*K*pi": [
+          "b_formula",
+          "Yang diketahui $\\dfrac{dV}{dt}$, yang ditanya $\\dfrac{dr}{dt}$. Jadi bagi, bukan kalikan, dengan $4\\pi r^2$."
+        ],
+        "4*r**2*K": [
+          "b_formula",
+          "Yang diketahui $\\dfrac{dV}{dt}$, yang ditanya $\\dfrac{dr}{dt}$. Jadi bagi, bukan kalikan, dengan $4\\pi r^2$."
+        ],
+        "Rational(3*K,4*r**3)": [
+          "t_rel_diff",
+          "Yang membagi adalah turunan volumenya terhadap $r$, bukan volumenya sendiri."
+        ],
+        "4*pi*r**2": [
+          "t_rel_diff",
+          "Itu $\\dfrac{dV}{dr}$. Hubungkan dengan $\\dfrac{dV}{dt} = #K#\\pi$ dan $\\dfrac{dr}{dt}$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dV}{dt} = #K#\\pi, \\quad \\dfrac{dr}{dt} = \\,? \\;\\text{ saat }\\; r = #r#",
+          "skill": "t_rel_setup",
+          "why": "cm³ per detik adalah laju volume.",
+          "ask": "Laju apa yang diketahui, dan laju apa yang ditanya?"
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "line": "\\dfrac{dV}{dt} = 4\\pi r^2 \\cdot \\dfrac{dr}{dt}",
+          "skill": "t_rel_diff",
+          "why": "$\\frac{4}{3} \\cdot 3 = 4$, dan $r$ bergantung pada $t$.",
+          "ask": "Berapa turunan $\\frac{4}{3}\\pi r^3$ terhadap $t$?"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "line": "#K#\\pi = 4\\pi \\cdot #r*r# \\cdot \\dfrac{dr}{dt}",
+          "skill": "t_at",
+          "why": "$r^2 = #r*r#$.",
+          "ask": "Bagaimana persamaannya di $r = #r#$?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "$\\pi$ habis dicoret: $\\dfrac{#K#}{#4*r*r#}$.",
+          "ask": "Dibagi apa supaya $\\dfrac{dr}{dt}$ sendirian?",
+          "a": "Rational(K,4*r*r)",
+          "l": "\\dfrac{dr}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "dV/dt": "K*pi",
+          "dV/dr": "4*pi*r*r",
+          "dr/dt": "K/(4*r*r)"
+        }
+      },
+      "first": {
+        "K": 36,
+        "r": 3
+      },
+      "params": {
+        "K": [
+          12,
+          18,
+          24,
+          36,
+          48,
+          60,
+          72,
+          100
+        ],
+        "r": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tangga $#u[2]#$ m bersandar pada dinding tegak. Kakinya bergeser menjauhi dinding dengan laju $#v#$ m/detik. $y$ adalah tinggi ujung atasnya. Berapa $\\dfrac{dy}{dt}$ (m/detik) saat kakinya $#u[0]#$ m dari dinding?",
+      "ans": "-Rational(u[0]*v,u[1])",
+      "bad": {
+        "Rational(u[0]*v,u[1])": [
+          "t_rel_setup",
+          "Ukurannya benar. Apakah $y$ sedang membesar atau mengecil?"
+        ],
+        "-v": [
+          "t_rel_diff",
+          "Kedua ujung tidak bergerak sama cepat. Hubungkan $x$ dan $y$ dengan Pythagoras, lalu turunkan."
+        ],
+        "-Rational(u[1]*v,u[0])": [
+          "b_formula",
+          "Terbalik. Dari $x\\dfrac{dx}{dt} + y\\dfrac{dy}{dt} = 0$, bagi dengan yang mengalikan $\\dfrac{dy}{dt}$."
+        ],
+        "u[1]": [
+          "t_notation",
+          "Itu tinggi ujung atasnya. Yang ditanya lajunya."
+        ],
+        "0": [
+          "t_at",
+          "Sepertinya nilainya dimasukkan sebelum menurunkan. Hanya panjang tangga yang tetap."
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "x",
+          "height": "y",
+          "hyp": "#u[2]#"
+        }
+      },
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dx}{dt} = #v#, \\quad \\dfrac{dy}{dt} = \\,? \\;\\text{ saat }\\; x = #u[0]#",
+          "skill": "t_rel_setup",
+          "why": "$x$ adalah jarak kaki tangga ke dinding.",
+          "ask": "Laju apa yang diketahui, dan laju apa yang ditanya?"
+        },
+        {
+          "do": "Persamaannya",
+          "line": "x^2 + y^2 = #u[2]#^2",
+          "skill": "d_pyth",
+          "why": "Panjang tangga tidak berubah, jadi boleh langsung ditulis $#u[2]#$.",
+          "ask": "Apa hubungan $x$, $y$, dan panjang tangga?"
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "line": "2x\\dfrac{dx}{dt} + 2y\\dfrac{dy}{dt} = 0",
+          "skill": "t_rel_diff",
+          "why": "Ruas kanan tetap, jadi turunannya $0$.",
+          "ask": "Berapa turunan tiap suku terhadap waktu?"
+        },
+        {
+          "do": "Cari y saat itu",
+          "line": "y = \\sqrt{#u[2]**2# - #u[0]**2#} = #u[1]#",
+          "skill": "d_pyth",
+          "why": "$y$ dihitung dari persamaan yang sama.",
+          "ask": "Berapa $y$ saat $x = #u[0]#$?"
+        },
+        {
+          "do": "Masukkan dan selesaikan",
+          "line": "\\dfrac{dy}{dt} = -\\dfrac{x}{y} \\cdot \\dfrac{dx}{dt} = -\\dfrac{#u[0]#}{#u[1]#} \\cdot #v# = #-Rational(u[0]*v,u[1])#",
+          "skill": "b_formula",
+          "why": "Negatif: ujung atasnya turun.",
+          "ask": "Berapa $\\dfrac{dy}{dt}$?",
+          "a": "-Rational(u[0]*v,u[1])",
+          "l": "\\dfrac{dy}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "u[1]",
+          "dx/dt": "v",
+          "dy/dt": "-u[0]*v/u[1]"
+        }
+      },
+      "first": {
+        "u": [
+          {
+            "$expr": "3"
+          },
+          {
+            "$expr": "4"
+          },
+          {
+            "$expr": "5"
+          }
+        ],
+        "v": 2
+      },
+      "params": {
+        "u": [
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "10"
+            }
+          ],
+          [
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "10"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "12"
+            },
+            {
+              "$expr": "13"
+            }
+          ],
+          [
+            {
+              "$expr": "12"
+            },
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "13"
+            }
+          ]
+        ],
+        "v": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Mobil A mendekati perempatan dari barat dengan laju $#a#$ km/jam. Mobil B menjauhi perempatan ke utara dengan laju $#b#$ km/jam. Saat A berjarak $#u[0]#$ km dan B berjarak $#u[1]#$ km dari perempatan, berapa laju perubahan jarak kedua mobil (km/jam)?",
+      "ans": "Rational(u[1]*b-u[0]*a,u[2])",
+      "bad": {
+        "Rational(u[1]*b+u[0]*a,u[2])": [
+          "t_rel_setup",
+          "Mobil A mendekat, jadi jaraknya ke perempatan mengecil. Apa tanda $\\dfrac{dx}{dt}$?"
+        ],
+        "b-a": [
+          "t_rel_diff",
+          "Laju tidak bisa langsung dikurangkan karena arahnya tegak lurus. Pakai $s^2 = x^2 + y^2$, lalu turunkan."
+        ],
+        "u[1]*b-u[0]*a": [
+          "b_formula",
+          "Masih harus dibagi $s$, jarak kedua mobil saat itu."
+        ],
+        "u[2]": [
+          "t_notation",
+          "Itu jaraknya saat itu. Yang ditanya laju perubahannya."
+        ]
+      },
+      "where": "(u[1]*b-u[0]*a)%u[2]==0 and u[1]*b!=u[0]*a and a!=b",
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dx}{dt} = -#a#, \\quad \\dfrac{dy}{dt} = #b#, \\quad \\dfrac{ds}{dt} = \\,?",
+          "skill": "t_rel_setup",
+          "why": "$x$ jarak A dan $y$ jarak B ke perempatan. $x$ mengecil, $y$ membesar.",
+          "ask": "Apa tanda $\\dfrac{dx}{dt}$ dan $\\dfrac{dy}{dt}$?"
+        },
+        {
+          "do": "Persamaannya",
+          "line": "s^2 = x^2 + y^2",
+          "skill": "d_pyth",
+          "why": "Kedua jalan tegak lurus.",
+          "ask": "Apa hubungan $s$ dengan $x$ dan $y$?"
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "line": "s\\dfrac{ds}{dt} = x\\dfrac{dx}{dt} + y\\dfrac{dy}{dt}",
+          "skill": "t_rel_diff",
+          "why": "Semua suku punya faktor $2$, jadi langsung dibagi $2$.",
+          "ask": "Berapa turunan kedua ruas terhadap waktu?"
+        },
+        {
+          "do": "Jarak saat itu",
+          "line": "s = \\sqrt{#u[0]**2# + #u[1]**2#} = #u[2]#",
+          "skill": "d_pyth",
+          "why": "Dihitung setelah menurunkan.",
+          "ask": "Berapa $s$ saat itu?"
+        },
+        {
+          "do": "Masukkan dan selesaikan",
+          "line": "\\dfrac{ds}{dt} = \\dfrac{#u[0]# \\cdot (-#a#) + #u[1]# \\cdot #b#}{#u[2]#} = #Rational(u[1]*b-u[0]*a,u[2])#",
+          "skill": "a_order_neg",
+          "why": "Positif berarti kedua mobil saling menjauh, negatif berarti saling mendekat.",
+          "ask": "Berapa $\\dfrac{ds}{dt}$?",
+          "a": "Rational(u[1]*b-u[0]*a,u[2])",
+          "l": "\\dfrac{ds}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "dx/dt": "-a",
+          "dy/dt": "b",
+          "s": "u[2]",
+          "ds/dt": "(u[1]*b-u[0]*a)/u[2]"
+        }
+      },
+      "params": {
+        "u": [
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "10"
+            }
+          ],
+          [
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "10"
+            }
+          ]
+        ],
+        "a": [
+          30,
+          40,
+          50,
+          60
+        ],
+        "b": [
+          30,
+          40,
+          50,
+          60
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Sisi sebuah kubus bertambah $#v#$ cm/detik. Seberapa cepat volumenya bertambah saat sisinya $#s#$ cm? Ketuk baris pertama yang salah.",
+      "lines": [
+        "V = s^3, \\quad \\dfrac{ds}{dt} = #v#",
+        "s = #s#: \\quad V = #s**3#",
+        "\\dfrac{dV}{dt} = \\dfrac{d}{dt}(#s**3#) = 0"
+      ],
+      "wrong": 2,
+      "fix": "\\dfrac{dV}{dt} = 3s^2 \\cdot \\dfrac{ds}{dt} = 3 \\cdot #s*s# \\cdot #v# = #3*s*s*v#",
+      "tag": "t_at",
+      "msg": "$V = #s**3#$ hanya benar pada satu saat. Volumenya terus berubah, jadi yang diturunkan adalah $V = s^3$, baru kemudian $s = #s#$ dimasukkan.",
+      "params": {
+        "v": [
+          2,
+          3,
+          4
+        ],
+        "s": "2..6"
+      }
+    }
+  ]
+}

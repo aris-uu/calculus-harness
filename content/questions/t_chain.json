@@ -1,0 +1,441 @@
+{
+  "owner": "t_chain",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\sin(#a*x**n#)$.",
+      "ans": "a*n*x**(n-1)*cos(a*x**n)",
+      "bad": {
+        "cos(a*x**n)": [
+          "",
+          "Luarnya sudah benar. Bagaimana dengan $#a*x**n#$ di dalamnya? Ia juga berubah."
+        ],
+        "cos(a*n*x**(n-1))": [
+          "",
+          "$#a*n*x**(n-1)#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?"
+        ],
+        "a*n*x**(n-1)*sin(a*x**n)": [
+          "t_sincos",
+          "Turunan dalamnya sudah mengalikan. Fungsi luarnya sendiri juga harus diturunkan: turunan $\\sin u$?"
+        ],
+        "a*n*x**(n-1)*cos(x)": [
+          "t_input",
+          "Isi $\\cos$ hilang. Saat luarnya diturunkan, isinya tetap $#a*x**n#$."
+        ],
+        "-a*n*x**(n-1)*cos(a*x**n)": [
+          "t_sincos",
+          "Hampir. Apakah turunan $\\sin u$ memakai tanda minus?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "t_layers",
+          "why": "$\\sin$ menerima satu masukan. Di sini masukannya $#a*x**n#$.",
+          "ask": "Apa yang dimasukkan ke dalam $\\sin$?",
+          "a": "a*x**n",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_pow",
+          "why": "Pangkat $#n#$ turun ke depan: $#a# \\cdot #n# = #a*n#$.",
+          "ask": "Berapa turunan $#a*x**n#$?",
+          "a": "a*n*x**(n-1)",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = \\cos u = \\cos(#a*x**n#)",
+          "skill": "t_sincos",
+          "why": "Isinya tidak berubah saat luarnya diturunkan.",
+          "ask": "Berapa turunan $\\sin u$ terhadap $u$?",
+          "a": "cos(a*x**n)",
+          "l": "\\dfrac{dy}{du} ="
+        },
+        {
+          "do": "Kalikan",
+          "why": "Laju luar dikali laju dalam.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "a*n*x**(n-1)*cos(a*x**n)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "sin(a*x**n)",
+          "y'": "a*n*x**(n-1)*cos(a*x**n)"
+        }
+      },
+      "first": {
+        "a": 3,
+        "n": 2
+      },
+      "params": {
+        "a": "2..9",
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = (#a*x**2+b#)^{#n#}$.",
+      "ans": "2*a*n*x*(a*x**2+b)**(n-1)",
+      "bad": {
+        "n*(a*x**2+b)**(n-1)": [
+          "",
+          "Aturan pangkat untuk luarnya sudah benar. Isinya bukan $x$ saja: berapa turunan $#a*x**2+b#$?"
+        ],
+        "n*(2*a*x)**(n-1)": [
+          "",
+          "$#2*a*x#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?"
+        ],
+        "2*a*x*(a*x**2+b)**(n-1)": [
+          "t_pow",
+          "Turunan dalamnya sudah ada. Pangkat $#n#$ seharusnya turun ke depan."
+        ],
+        "2*a*n*x*(a*x**2+b)**n": [
+          "t_pow",
+          "Tinggal pangkatnya: setelah $#n#$ turun ke depan, pangkatnya berkurang satu."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(a,abs(b))==1",
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "t_layers",
+          "why": "$y = u^{#n#}$.",
+          "ask": "Apa yang dipangkatkan $#n#$?",
+          "a": "a*x**2+b",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_lin",
+          "why": "Konstanta $#b#$ hilang.",
+          "ask": "Berapa turunan $#a*x**2+b#$?",
+          "a": "2*a*x",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = #n#u^{#n-1#} = #n#(#a*x**2+b#)^{#n-1#}",
+          "skill": "t_pow",
+          "why": "Isinya dibiarkan utuh.",
+          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$?",
+          "a": "n*(a*x**2+b)**(n-1)",
+          "l": "\\dfrac{dy}{du} ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "y' = #n#(#a*x**2+b#)^{#n-1#} \\cdot #2*a*x# = #2*a*n*x#(#a*x**2+b#)^{#n-1#}",
+          "why": "Laju luar dikali laju dalam. Bilangannya dikumpulkan di depan.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "2*a*n*x*(a*x**2+b)**(n-1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(a*x**2+b)**n",
+          "y'": "2*a*n*x*(a*x**2+b)**(n-1)"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": 5,
+        "n": 4
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          -7,
+          -5,
+          -3,
+          -1,
+          1,
+          3,
+          5,
+          7
+        ],
+        "n": "3..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\cos(#a*x**2+b*x#)$.",
+      "ans": "-(2*a*x+b)*sin(a*x**2+b*x)",
+      "bad": {
+        "-sin(a*x**2+b*x)": [
+          "",
+          "Luarnya sudah benar, termasuk tandanya. Bagaimana dengan isinya, $#a*x**2+b*x#$?"
+        ],
+        "-sin(2*a*x+b)": [
+          "",
+          "$#2*a*x+b#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?"
+        ],
+        "(2*a*x+b)*sin(a*x**2+b*x)": [
+          "t_sincos",
+          "Hampir. Berapa turunan $\\cos u$, termasuk tandanya?"
+        ],
+        "-2*a*x+b*sin(a*x**2+b*x)": [
+          "b_dist",
+          "Turunan dalamnya punya dua suku, jadi harus diberi kurung supaya seluruhnya mengalikan."
+        ],
+        "-(2*a*x+b)*sin(2*a*x+b)": [
+          "",
+          "Turunan dalamnya memang mengalikan. Tetapi isi $\\sin$ tetap $#a*x**2+b*x#$, tidak ikut diturunkan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "t_layers",
+          "why": "Seluruh isi kurung adalah satu masukan.",
+          "ask": "Apa masukan $\\cos$?",
+          "a": "a*x**2+b*x",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_lin",
+          "why": "Turunkan suku demi suku.",
+          "ask": "Berapa turunan $#a*x**2+b*x#$?",
+          "a": "2*a*x+b",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = -\\sin u = -\\sin(#a*x**2+b*x#)",
+          "skill": "t_sincos",
+          "why": "Isinya dibiarkan utuh.",
+          "ask": "Berapa turunan $\\cos u$ terhadap $u$?",
+          "a": "-sin(a*x**2+b*x)",
+          "l": "\\dfrac{dy}{du} ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "y' = -(#2*a*x+b#)\\sin(#a*x**2+b*x#)",
+          "why": "Beri kurung pada turunan dalam karena ia punya dua suku.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "-(2*a*x+b)*sin(a*x**2+b*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "cos(a*x**2+b*x)",
+          "y'": "-(2*a*x+b)*sin(a*x**2+b*x)"
+        }
+      },
+      "first": {
+        "a": 4,
+        "b": -2
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          -7,
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Ketuk baris pertama yang salah dalam menurunkan $y = #s:g[0]#(#a*x**2+b*x#)$.",
+      "lines": [
+        "y = #s:g[0]# u, \\quad u = #a*x**2+b*x#",
+        "\\dfrac{du}{dx} = #2*a*x+b#",
+        "\\dfrac{dy}{du} = #s:g[1]# u",
+        "\\dfrac{dy}{dx} = #s:g[1]#(#2*a*x+b#)"
+      ],
+      "wrong": 3,
+      "fix": "\\dfrac{dy}{dx} = #s:g[1]#(#a*x**2+b*x#) \\cdot (#2*a*x+b#)",
+      "tag": "t_chain",
+      "msg": "Kedua turunan sudah benar, tetapi digabung dengan cara yang salah. $\\dfrac{du}{dx}$ mengalikan dari luar; isinya tetap $u = #a*x**2+b*x#$.",
+      "first": {
+        "a": 4,
+        "b": -2,
+        "g": [
+          "\\sin",
+          "\\cos"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": [
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          5
+        ],
+        "g": [
+          [
+            "\\sin",
+            "\\cos"
+          ],
+          [
+            "\\tan",
+            "\\sec^2"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di suatu titik, $u$ berubah $#a#$ kali secepat $x$, dan $y$ berubah $#s:t[0]#$ kali secepat $u$. Berapa $\\dfrac{dy}{dx}$ di titik itu?",
+      "ans": "a*t[1]",
+      "bad": {
+        "a+t[1]": [
+          "",
+          "Coba dengan bilangan: $x$ naik $1$, jadi $u$ naik $#a#$. Kalau $u$ naik $#a#$, berapa $y$ naik?"
+        ],
+        "t[1]": [
+          "",
+          "Itu $\\dfrac{dy}{du}$. $u$ sendiri juga berubah lebih cepat daripada $x$."
+        ],
+        "a": [
+          "",
+          "Itu $\\dfrac{du}{dx}$. Bagaimana $y$ menanggapi perubahan $u$?"
+        ]
+      },
+      "where": "t[1]!=a",
+      "steps": [
+        {
+          "do": "Tulis yang diketahui",
+          "line": "\\dfrac{du}{dx} = #a#, \\quad \\dfrac{dy}{du} = #s:t[0]#",
+          "skill": "t_notation",
+          "why": "“Berubah sekian kali secepat” adalah turunan.",
+          "ask": "Turunan mana yang bernilai $#a#$, dan mana yang bernilai $#s:t[0]#$?"
+        },
+        {
+          "do": "Ikuti satu langkah kecil",
+          "line": "\\Delta x = 1 \\;\\Rightarrow\\; \\Delta u = #a# \\;\\Rightarrow\\; \\Delta y = #s:t[0]# \\cdot #a#",
+          "why": "Perubahan $x$ diperbesar dua kali berturut-turut.",
+          "ask": "Kalau $x$ naik $1$, berapa $u$ naik, lalu berapa $y$ naik?"
+        },
+        {
+          "do": "Kalikan",
+          "why": "$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx}$.",
+          "ask": "Bagaimana kedua laju itu digabung?",
+          "a": "a*t[1]",
+          "l": "\\dfrac{dy}{dx} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "du/dx": "a",
+          "dy/du": "t[1]",
+          "dy/dx": "a*t[1]"
+        }
+      },
+      "first": {
+        "a": 3,
+        "t": [
+          "2",
+          {
+            "$expr": "2"
+          }
+        ]
+      },
+      "params": {
+        "a": "3..9",
+        "t": [
+          [
+            "2",
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "4",
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "5",
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "10",
+            {
+              "$expr": "10"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Garis penuh adalah grafik $y = \\sin(#a#x)$, garis satunya $y = \\sin x$. Berapa kemiringan $y = \\sin(#a#x)$ di $x = 0$?",
+      "ans": "a",
+      "bad": {
+        "1": [
+          "",
+          "Itu kemiringan $\\sin x$ di $0$. Grafik $\\sin(#a#x)$ di sana lebih curam: isinya, $#a#x$, juga berubah."
+        ],
+        "0": [
+          "t_at",
+          "Itu tingginya, $\\sin 0$. Yang ditanya kemiringannya."
+        ]
+      },
+      "fig": {
+        "$gen": "two_sines",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Turunkan",
+          "why": "Luar: $\\cos(#a#x)$. Dalam: $#a#$.",
+          "ask": "Berapa turunan $\\sin(#a#x)$?",
+          "a": "a*cos(a*x)",
+          "l": "y' ="
+        },
+        {
+          "do": "Masukkan x = 0",
+          "line": "y'(0) = #a#\\cos 0 = #a#",
+          "skill": "d_axis",
+          "why": "$\\cos 0 = 1$. $\\sin(#a#x)$ bergerak $#a#$ kali secepat $\\sin x$, jadi $#a#$ kali lebih curam.",
+          "ask": "Berapa $\\cos 0$?",
+          "a": "a",
+          "l": "y'(0) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "sin(a*x)",
+          "y'": "a*cos(a*x)",
+          "y'(0)": "a"
+        }
+      },
+      "first": {
+        "a": 2
+      },
+      "params": {
+        "a": "2..6"
+      }
+    }
+  ]
+}

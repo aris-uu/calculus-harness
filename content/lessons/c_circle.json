@@ -1,0 +1,7 @@
+{
+  "skill": "c_circle",
+  "idea": "Semua titik lingkaran berjarak $r$ dari pusat $(a,b)$. Kuadrat jarak memberi persamaan lingkaran.",
+  "rule": "(x-a)^2+(y-b)^2=r^2",
+  "trap": "Pusat membuat kedua isi kurung nol. Ruas kanan menyatakan kuadrat jari-jari.",
+  "ex": 1
+}

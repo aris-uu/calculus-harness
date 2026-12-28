@@ -1,0 +1,33 @@
+{
+  "owner": "m_fn19",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Garis melalui $(#a#, #b#)$ dan tegak lurus dengan $y = \\dfrac{1}{#m#}x + #c#$. Tulis persamaannya.",
+      "ans": "-m*(x-a)+b",
+      "bad": {
+        "m*(x-a)+b": "c_par",
+        "(x-a)/m+b": "c_par",
+        "-m*x+b": "c_line_pt",
+        "-m*x-m*a+b": "b_dist_neg"
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "where": "b!=0",
+      "params": {
+        "m": "2..5",
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "b": "-3..5",
+        "c": "1..4"
+      }
+    }
+  ]
+}

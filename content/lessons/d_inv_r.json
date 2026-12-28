@@ -1,0 +1,47 @@
+{
+  "skill": "d_inv_r",
+  "idea": "$\\sin$ mencapai nilai yang sama di banyak sudut, jadi inversnya harus memilih satu. $\\arcsin$ mengambil sudut dari bagian grafik yang selalu naik di tengah. Geser $t$: di selang ini, setiap tinggi hanya muncul sekali.",
+  "rule": "\\begin{aligned}-\\tfrac\\pi2&\\le\\arcsin x\\le\\tfrac\\pi2\\\\0&\\le\\arccos x\\le\\pi\\\\-\\tfrac\\pi2&<\\arctan x<\\tfrac\\pi2\\end{aligned}",
+  "viz": {
+    "x": [
+      "-pi",
+      "pi"
+    ],
+    "y": [
+      -2,
+      2
+    ],
+    "pi": true,
+    "fns": [
+      {
+        "e": "sin(x)",
+        "dash": 1
+      },
+      {
+        "e": "sin(x)",
+        "lo": "-pi/2",
+        "hi": "pi/2"
+      }
+    ],
+    "pts": [
+      [
+        "t",
+        "sin(t)"
+      ]
+    ],
+    "hlines": [
+      "sin(t)"
+    ],
+    "sliders": [
+      [
+        "t",
+        "-pi/2",
+        "pi/2",
+        "pi/12",
+        "pi/6"
+      ]
+    ]
+  },
+  "trap": "$\\arcsin(\\sin x)=x$ hanya kalau $x$ sudah ada di selang hasil $\\arcsin$.",
+  "ex": 1
+}

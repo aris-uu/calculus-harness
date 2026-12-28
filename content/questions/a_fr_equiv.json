@@ -1,0 +1,45 @@
+{
+  "owner": "a_fr_equiv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $\\dfrac{#a#}{#b#} = \\dfrac{\\ldots}{#b*k#}$",
+      "ans": "a*k",
+      "bad": {
+        "a+b*k-b": [
+          "",
+          "Penyebut bertambah $#b*k-b#$, tetapi ukuran potongannya berubah dengan faktor berapa?"
+        ],
+        "a": [
+          "",
+          "Kalau tiap potongan dibagi lagi, apakah jumlah potongan yang diambil tetap sama?"
+        ]
+      },
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Cari faktor",
+          "line": "#b*k#\\div#b#=#k#",
+          "skill": "a_divfact",
+          "why": "Jumlah seluruh potongan berubah dari $#b#$ menjadi $#b*k#$.",
+          "ask": "Setiap potongan lama dibagi menjadi berapa bagian?",
+          "a": "k",
+          "l": "#b*k#\\div#b# ="
+        },
+        {
+          "do": "Sesuaikan pembilang",
+          "line": "#a#\\times#k#=#a*k#",
+          "why": "Setiap potongan yang diambil juga terbagi menjadi $#k#$ bagian, sehingga panjang totalnya tetap.",
+          "ask": "Berapa bagian baru yang berasal dari $#a#$ potongan lama?",
+          "a": "a*k",
+          "l": "#a#\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "k": "3..6"
+      }
+    }
+  ]
+}

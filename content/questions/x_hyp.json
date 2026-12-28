@@ -1,0 +1,193 @@
+{
+  "owner": "x_hyp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai $#s:f[0]#(\\ln #a#)$?",
+      "ans": "Rational(a*a+f[1],2*a)",
+      "bad": {
+        "Rational(a*a-f[1],2*a)": [
+          "x_hyp",
+          "Tanda di antara $e^x$ dan $e^{-x}$ terbalik. $\\cosh$ memakai plus, $\\sinh$ memakai minus."
+        ],
+        "Rational(a*a+f[1],a)": [
+          "x_hyp",
+          "Pembilangnya benar. Definisinya masih dibagi $2$."
+        ],
+        "Rational(a-f[1]*a,2)": [
+          "b_exp_neg",
+          "$e^{-\\ln #a#}$ sama dengan $\\frac{1}{#a#}$, bukan $-#a#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis definisinya",
+          "line": "#s:f[0]#(\\ln #a#) = \\frac{e^{\\ln #a#} #s:f[2]# e^{-\\ln #a#}}{2}",
+          "why": "Ganti $x$ dengan $\\ln #a#$ di kedua pangkat.",
+          "ask": "Apa definisinya?"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "e^{\\ln #a#} = #a#, \\qquad e^{-\\ln #a#} = \\frac{1}{#a#}",
+          "skill": "e_inv",
+          "why": "$-\\ln #a# = \\ln\\frac{1}{#a#}$.",
+          "ask": "Berapa $e^{-\\ln #a#}$?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_fr_complex",
+          "why": "$\\frac{1}{2}\\left(#a# #s:f[2]# \\frac{1}{#a#}\\right)$.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "Rational(a*a+f[1],2*a)",
+          "l": ""
+        }
+      ],
+      "work": {
+        "vals": {
+          "e^x": "a",
+          "e^{-x}": "1/a",
+          "#s:f[0]# x": "Rational(a*a+f[1],2*a)"
+        }
+      },
+      "params": {
+        "a": "2..9",
+        "f": [
+          [
+            "\\sinh",
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh",
+            1,
+            "+"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\sinh x = #g*Rational(r[0],r[1])#$. Berapa $\\cosh x$?",
+      "ans": "Rational(r[2],r[1])",
+      "bad": {
+        "-Rational(r[2],r[1])": [
+          "x_hyp",
+          "$\\cosh x$ adalah rata-rata dua bilangan positif, jadi tidak mungkin negatif."
+        ],
+        "sqrt(Abs(1-Rational(r[0],r[1])**2))": [
+          "x_hyp",
+          "Itu memakai identitas $\\sin^2 + \\cos^2 = 1$. Untuk fungsi hiperbolik, $\\cosh^2x - \\sinh^2x = 1$."
+        ],
+        "1+Rational(r[0],r[1])": [
+          "b_rad_sum",
+          "$\\sqrt{1 + \\sinh^2x}$ tidak sama dengan $1 + \\sinh x$."
+        ]
+      },
+      "labels": [
+        "$\\cosh x =$"
+      ],
+      "steps": [
+        {
+          "do": "Pakai identitas",
+          "line": "\\cosh^2x = 1 + \\sinh^2x",
+          "why": "Dari $\\cosh^2x - \\sinh^2x = 1$.",
+          "ask": "Persamaan apa yang menghubungkan keduanya?"
+        },
+        {
+          "do": "Isi nilainya",
+          "line": "\\cosh^2x = 1 + #Rational(r[0],r[1])**2#",
+          "skill": "a_pow_frac",
+          "why": "$1 = \\frac{#r[1]**2#}{#r[1]**2#}$, lalu jumlahkan pembilangnya.",
+          "ask": "Berapa $\\cosh^2x$?",
+          "a": "Rational(r[2],r[1])**2",
+          "l": "\\cosh^2x ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "b_q_sqrt",
+          "why": "$\\cosh x \\geq 1$ untuk semua $x$, jadi ambil yang positif.",
+          "ask": "Akar yang positif atau yang negatif?",
+          "a": "Rational(r[2],r[1])",
+          "l": "\\cosh x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\cosh x": "Rational(r[2],r[1])",
+          "\\cosh^2 x": "Rational(r[2],r[1])**2"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            15,
+            8,
+            17
+          ],
+          [
+            7,
+            24,
+            25
+          ],
+          [
+            24,
+            7,
+            25
+          ]
+        ],
+        "g": [
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang benar untuk semua $x$?",
+      "right": "$\\cosh x + \\sinh x = e^x$",
+      "wrongs": [
+        [
+          "$\\cosh^2x + \\sinh^2x = 1$",
+          "x_hyp",
+          "Untuk $x = \\ln 2$, $\\cosh x = \\frac{5}{4}$, dan kuadratnya sudah lebih dari $1$."
+        ],
+        [
+          "$\\cosh(-x) = -\\cosh x$",
+          "c_even",
+          "Kalau begitu $\\cosh 0$ harus $0$. Berapa $\\cosh 0$?"
+        ],
+        [
+          "$-1 \\leq \\sinh x \\leq 1$",
+          "x_hyp",
+          "Itu benar untuk $\\sin x$. Apa yang terjadi pada $\\frac{e^x - e^{-x}}{2}$ kalau $x$ besar?"
+        ]
+      ],
+      "msg": "$\\frac{e^x + e^{-x}}{2} + \\frac{e^x - e^{-x}}{2} = e^x$."
+    }
+  ]
+}

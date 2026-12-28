@@ -1,0 +1,81 @@
+{
+  "owner": "a_prime",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan bilangan prima?",
+      "right": "$#p#$",
+      "wrongs": [
+        [
+          "$#a#$",
+          "",
+          "Coba bagi $#a#$ dengan $3$. Hasilnya $#a/3#$."
+        ],
+        [
+          "$#b#$",
+          "",
+          "Cek pasangan $#F#\\times#b/F#$. Apakah ada faktor selain $1$ dan bilangan itu sendiri?"
+        ],
+        [
+          "$1$",
+          "",
+          "Pada $1$, satu dan bilangan itu sendiri adalah faktor yang sama."
+        ]
+      ],
+      "let": {
+        "F": "3 if b%3==0 else 7"
+      },
+      "steps": [
+        {
+          "do": "Cari faktor lain",
+          "line": "#a#=3\\times#a/3#,\\quad#b#=#F#\\times#b/F#",
+          "skill": "a_factors",
+          "why": "Setiap pasangan ini menunjukkan faktor tambahan, jadi kedua bilangan itu bukan prima.",
+          "ask": "Mana yang bisa ditulis sebagai hasil kali dua bilangan bulat lebih dari satu?"
+        },
+        {
+          "do": "Periksa kandidat",
+          "line": "#p#=1\\times#p#",
+          "why": "Tak satu pun dari $2,3,5,7$ membagi $#p#$. Dua faktor yang keduanya minimal $9$ akan menghasilkan setidaknya $81$.",
+          "ask": "Selain $1$ dan $#p#$, adakah faktor positif lain?"
+        }
+      ],
+      "params": {
+        "p": [
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73
+        ],
+        "a": [
+          21,
+          27,
+          33,
+          39,
+          63,
+          69
+        ],
+        "b": [
+          49,
+          51,
+          57,
+          77,
+          87,
+          91
+        ]
+      }
+    }
+  ]
+}

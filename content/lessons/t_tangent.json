@@ -1,0 +1,39 @@
+{
+  "skill": "t_tangent",
+  "idea": "Garis singgung di $x = a$ melalui titik $(a, f(a))$ dan kemiringannya $f'(a)$. Jadi perlu dua bilangan: tinggi dari $f$, kemiringan dari $f'$.",
+  "rule": "y = f(a) + f'(a)\\,(x - a)",
+  "viz": {
+    "x": [
+      -3,
+      4
+    ],
+    "y": [
+      -3,
+      6
+    ],
+    "fns": [
+      "x**2/2"
+    ],
+    "sliders": [
+      [
+        "a",
+        -2,
+        3,
+        ".5",
+        1
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "a**2/2"
+      ]
+    ]
+  },
+  "trap": "Membiarkan $x$ di dalam kemiringannya. Kemiringan garis lurus adalah satu bilangan: masukkan dulu $x = a$ ke $f'$.",
+  "ex": 1
+}

@@ -1,0 +1,39 @@
+{
+  "skill": "t_chain",
+  "idea": "Kalau $u$ berubah $3$ kali secepat $x$, dan $y$ berubah $2$ kali secepat $u$, maka $y$ berubah $6$ kali secepat $x$. Jadi: turunkan luarnya, biarkan isinya, lalu kalikan dengan turunan isinya.",
+  "rule": "\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}, \\qquad \\big(f(g(x))\\big)' = f'(g(x)) \\cdot g'(x)",
+  "viz": {
+    "x": [
+      "-pi",
+      "pi"
+    ],
+    "y": [
+      -2,
+      2
+    ],
+    "pi": true,
+    "fns": [
+      "sin(a*x)",
+      {
+        "e": "sin(x)",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        1,
+        4,
+        ".5",
+        1
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "0"
+    }
+  },
+  "trap": "Menaruh turunan dalam di tempat isinya. $\\sin(3x^2)$ menjadi $\\cos(3x^2) \\cdot 6x$, bukan $\\cos(6x)$.",
+  "ex": 1
+}

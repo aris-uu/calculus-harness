@@ -1,0 +1,7 @@
+{
+  "skill": "c_abs_pw",
+  "idea": "Nilai mutlak menyatakan jarak dari nol. Jika isinya negatif, ambil lawannya agar hasilnya positif.",
+  "rule": "\\lvert u\\rvert=\\begin{cases}-u&u<0\\\\u&u\\ge0\\end{cases}",
+  "trap": "Tentukan tanda seluruh isi nilai mutlak sebelum membuka tandanya.",
+  "ex": 1
+}

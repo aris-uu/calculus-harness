@@ -1,0 +1,31 @@
+{
+  "owner": "m_arith5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Harga $#p#$ ribu rupiah naik $#a#\\%$, lalu turun $#a#\\%$. Berapa harga akhirnya (dalam ribu rupiah)?",
+      "ans": "p*(1-Rational(a*a,10000))",
+      "bad": {
+        "p": "a_pct_change",
+        "p*(1+Rational(a*a,10000))": "a_pct_change",
+        "p*(1-2*Rational(a*a,10000))": "a_pct_of"
+      },
+      "params": {
+        "p": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "a": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      }
+    }
+  ]
+}

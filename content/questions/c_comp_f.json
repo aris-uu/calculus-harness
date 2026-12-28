@@ -1,0 +1,79 @@
+{
+  "owner": "c_comp_f",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = \\sqrt{x}$ dan $g(x) = #a#x^2 + #b#$, berapa $f(g(x))$?",
+      "ans": "sqrt(a*x**2+b)",
+      "bad": {
+        "a*x+b": [
+          "",
+          "Itu $g(f(x))$ untuk $x\\ge0$. Coba $x=1$ pada kedua urutan."
+        ],
+        "sqrt(x)*(a*x**2+b)": [
+          "c_fn_notmul",
+          "Hasil kali $f(x)g(x)$ memakai dua masukan yang sama. Dalam komposisi, apa masukan $f$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Siapkan masukan",
+          "skill": "c_comp",
+          "why": "Yang masuk ke $f$ adalah seluruh keluaran $g$.",
+          "ask": "Ekspresi apa yang menjadi masukan akar?",
+          "a": "a*x**2+b",
+          "l": "u ="
+        },
+        {
+          "do": "Ambil akar",
+          "why": "Rumus $f(u)=\\sqrt u$ mengambil akar dari satu ekspresi utuh. Di sini $u$ selalu positif.",
+          "ask": "Sampai mana garis akar harus memanjang?",
+          "a": "sqrt(a*x**2+b)",
+          "l": "f(g(x)) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #a#x + #b#$ dan $g(x) = x^2$, berapa $g(f(x))$?",
+      "ans": "(a*x+b)**2",
+      "bad": {
+        "a*x**2+b": [
+          "",
+          "Itu urutan $f(g(x))$. Fungsi mana yang bekerja terakhir?"
+        ],
+        "a**2*x**2+b**2": [
+          "b_sq",
+          "Coba kalikan dua salinan $(#a#x+#b#)$. Di mana suku silangnya?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Ambil keluaran f",
+          "skill": "c_comp",
+          "why": "Fungsi yang paling dekat dengan $x$ bekerja dulu.",
+          "ask": "Apa masukan untuk $g$?",
+          "a": "a*x+b",
+          "l": "u ="
+        },
+        {
+          "do": "Kuadratkan seluruhnya",
+          "line": "g(f(x))=(#a#x+#b#)^2",
+          "why": "Aturan $g(u)=u^2$ memakai seluruh $u$, termasuk $#b#$.",
+          "ask": "Bagian mana yang dipangkatkan dua?",
+          "a": "(a*x+b)**2",
+          "l": "g(f(x)) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..7"
+      }
+    }
+  ]
+}

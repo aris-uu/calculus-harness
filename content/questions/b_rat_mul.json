@@ -1,0 +1,51 @@
+{
+  "owner": "b_rat_mul",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^2 - #a*a#}{x} \\div \\dfrac{x + #a#}{x^2}$",
+      "ans": "x*(x-a)",
+      "bad": {
+        "(x-a)*(x+a)**2/x**3": [
+          "a_fr_div",
+          "Kamu mengalikan langsung. Pecahan kedua harus dibalik dulu."
+        ],
+        "x*(x+a)": [
+          "b_fac_ds",
+          "Pangkat $x$ sudah benar. Kurung $x+#a#$ sudah habis dicoret. Kurung mana yang tersisa?"
+        ],
+        "(x-a)/x": [
+          "b_exp_quot",
+          "Kurungnya sudah benar. Setelah dibalik, ada $\\frac{x^2}{x}$. Di mana $x$ yang tersisa?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Balik pembaginya",
+          "line": "\\frac{x^2-#a*a#}{x}\\cdot\\frac{x^2}{x+#a#}",
+          "skill": "a_fr_div",
+          "why": "Membagi dengan $C/D$ sama dengan mengalikan dengan $D/C$.",
+          "ask": "Bagaimana pembagian ini ditulis sebagai perkalian?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "\\frac{(x-#a#)(x+#a#)\\cdot x^2}{x(x+#a#)}",
+          "skill": "b_fac_ds",
+          "why": "Setelah semuanya berupa faktor, yang sama langsung terlihat.",
+          "ask": "Bagian mana yang masih bisa difaktorkan?"
+        },
+        {
+          "do": "Coret",
+          "line": "x(x-#a#)",
+          "skill": "b_rat_simp",
+          "why": "$x+#a#$ habis, dan satu $x$ dari $x^2$ juga habis.",
+          "ask": "Faktor apa saja yang habis?",
+          "a": "x*(x-a)"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

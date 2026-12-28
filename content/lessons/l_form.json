@@ -1,0 +1,7 @@
+{
+  "skill": "l_form",
+  "idea": "Masukkan dulu $x = c$, lalu baca hasilnya. Kalau keluar bilangan, itu limitnya. Kalau keluar $\\dfrac00$, limitnya belum diketahui dan bentuknya harus diubah dulu.",
+  "rule": "\\frac{0}{0} \\Rightarrow \\text{ubah bentuknya} \\qquad \\frac{k}{0}\\ (k \\neq 0) \\Rightarrow \\text{tidak ada limit berupa bilangan}",
+  "ex": 2,
+  "trap": "Menjawab $\\dfrac00$ dengan $0$, $1$, atau “tidak ada”. $\\dfrac00$ hanya berarti cara ini belum cukup."
+}

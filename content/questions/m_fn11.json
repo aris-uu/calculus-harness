@@ -1,0 +1,20 @@
+{
+  "owner": "m_fn11",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa laju perubahan rata-rata $f(x) = \\dfrac{#p#}{x}$ dari $x = #a#$ ke $x = #b#$?",
+      "ans": "-Rational(p,a*b)",
+      "bad": {
+        "Rational(p,a*b)": "a_neg_sub",
+        "Rational(p,b-a)": "c_avg"
+      },
+      "where": "a<b",
+      "params": {
+        "p": "1..6",
+        "a": "1..4",
+        "b": "2..6"
+      }
+    }
+  ]
+}

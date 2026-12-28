@@ -1,0 +1,89 @@
+{
+  "owner": "c_str",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Titik $(#a#, #b#)$ ada pada grafik $y = f(x)$. Titik mana yang pasti ada pada $y = #c#f(x)$?",
+      "right": "$(#a#, #b*c#)$",
+      "wrongs": [
+        [
+          "$(#a*c#, #b#)$",
+          "",
+          "Faktor $#c#$ ada di luar fungsi. Koordinat mana yang berubah?"
+        ],
+        [
+          "$(#a*c#, #b*c#)$",
+          "",
+          "Apakah masukan juga dikali $#c#$?"
+        ],
+        [
+          "$(#a#, #b+c#)$",
+          "",
+          "Operasi di depan $f$ adalah perkalian."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Baca nilai lama",
+          "line": "f(#a#)=#b#",
+          "skill": "c_fn",
+          "why": "Titik pada grafik memasangkan masukan dengan keluarannya.",
+          "ask": "Apa arti titik yang diberikan?"
+        },
+        {
+          "do": "Kalikan tinggi",
+          "line": "#c#f(#a#)=#b*c#\\Rightarrow (#a#,#b*c#)",
+          "why": "Faktor luar bekerja setelah nilai fungsi diperoleh.",
+          "ask": "Berapa tinggi baru pada posisi yang sama?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Titik $(#a*c#, #b#)$ ada pada grafik $y = f(x)$. Titik mana yang pasti ada pada $y = f(#c#x)$?",
+      "right": "$(#a#, #b#)$",
+      "wrongs": [
+        [
+          "$(#a*c*c#, #b#)$",
+          "",
+          "Masukkan koordinat pertama ke $#c#x$. Apakah hasilnya $#a*c#$?"
+        ],
+        [
+          "$(#a*c#, #b*c#)$",
+          "",
+          "Itu efek mengalikan keluaran dengan $#c#$."
+        ],
+        [
+          "$(#a#, #b*c#)$",
+          "",
+          "Posisinya sesuai. Apa yang mengalikan keluaran?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Samakan masukan",
+          "line": "#c#x=#a*c#\\Rightarrow x=#a#",
+          "skill": "b_eq1",
+          "why": "Kita hanya tahu hasil $f$ untuk masukan $#a*c#$.",
+          "ask": "Kapan fungsi menerima masukan yang diketahui?"
+        },
+        {
+          "do": "Pertahankan tinggi",
+          "line": "f(#c#\\cdot #a#)=#b#\\Rightarrow (#a#,#b#)",
+          "why": "Fungsi menerima masukan lama tanpa ada pengali di luar.",
+          "ask": "Berapa keluaran pada posisi baru?"
+        }
+      ],
+      "params": {
+        "a": "1..4",
+        "b": "2..7",
+        "c": "2..4"
+      }
+    }
+  ]
+}

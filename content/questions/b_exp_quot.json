@@ -1,0 +1,47 @@
+{
+  "owner": "b_exp_quot",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^{#a#}}{x^{#b#}}$",
+      "ans": "x**(a-b)",
+      "bad": {
+        "x**Rational(a,b)": [
+          "",
+          "Pangkatnya kamu bagi. Dari $#a#$ faktor di atas, berapa yang habis karena $#b#$ faktor di bawah?"
+        ],
+        "x**(a+b)": [
+          "b_exp_prod",
+          "Pangkatnya kamu jumlahkan. Itu untuk perkalian. Di sini faktornya saling menghapus."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan yang sama",
+          "line": "\\frac{x^{#b#}\\cdot x^{#a-b#}}{x^{#b#}}",
+          "skill": "b_exp_prod",
+          "why": "$#a#$ faktor di pembilang bisa dibagi menjadi $#b#$ faktor dan $#a-b#$ faktor.",
+          "ask": "Faktor sebanyak berapa yang ada di atas dan di bawah?"
+        },
+        {
+          "do": "Hapus faktor bersama",
+          "skill": "a_fr_simp",
+          "why": "$x^{#b#}$ dibagi $x^{#b#}$ adalah $1$.",
+          "ask": "Berapa faktor $x$ yang tersisa di atas?",
+          "a": "x**(a-b)",
+          "l": "\\frac{x^{#a#}}{x^{#b#}} ="
+        }
+      ],
+      "params": {
+        "a": [
+          6,
+          8,
+          9,
+          10,
+          12
+        ],
+        "b": "2..4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "owner": "c_fn",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:f#(#a#) = #b#$ artinya",
+      "right": "jika masukannya $#a#$, keluarannya $#b#$",
+      "wrongs": [
+        [
+          "$#s:f#$ dikali $#a#$ sama dengan $#b#$",
+          "",
+          "Huruf $#s:f#$ menamai fungsi. Angka di dalam kurung adalah masukannya."
+        ],
+        [
+          "jika masukannya $#b#$, keluarannya $#a#$",
+          "",
+          "Baca dari dalam kurung ke ruas kanan. Mana yang diberikan lebih dulu?"
+        ],
+        [
+          "$#s:f# = #b# : #a#$",
+          "",
+          "Pembagian ini mengandaikan perkalian. Coba baca $#s:f#$ sebagai nama aturan."
+        ]
+      ],
+      "msg": "Aturan $#s:f#$ menerima $#a#$ di dalam kurung dan menghasilkan $#b#$ di ruas kanan.",
+      "params": {
+        "a": "2..6",
+        "b": "7..12",
+        "f": [
+          "f",
+          "g"
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tabel mana yang BUKAN fungsi dari $x$?",
+      "right": "$x: #a#, #a#, #a+1#$; $y: 1, 2, 3$",
+      "wrongs": [
+        [
+          "$x: #a#, #a+1#, #a+2#$; $y: 1, 1, 1$",
+          "",
+          "Keluaran boleh berulang. Adakah satu masukan dengan dua keluaran?"
+        ],
+        [
+          "$x: #a#, #a+1#, #a+2#$; $y: 3, 2, 1$",
+          "",
+          "Keluaran boleh menurun saat masukan bertambah."
+        ],
+        [
+          "$x: #a#, #a+1#, #a+3#$; $y: 0, 5, 0$",
+          "",
+          "Dua masukan boleh menghasilkan nol. Periksa apakah ada masukan yang berulang."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan masukan",
+          "line": "x_1=x_2=#a#",
+          "why": "Kita perlu memeriksa konsistensi keluaran pada masukan yang sama.",
+          "ask": "Di tabel mana masukan yang sama muncul dua kali?"
+        },
+        {
+          "do": "Periksa keluaran",
+          "line": "#a#\\mapsto1,\\qquad #a#\\mapsto2",
+          "why": "Aturan ini memberi dua jawaban berbeda untuk satu masukan, sehingga gagal menjadi fungsi.",
+          "ask": "Apa hasil untuk masing-masing kemunculan itu?"
+        }
+      ],
+      "params": {
+        "a": "1..25"
+      }
+    }
+  ]
+}

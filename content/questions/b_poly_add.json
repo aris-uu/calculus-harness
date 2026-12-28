@@ -1,0 +1,71 @@
+{
+  "owner": "b_poly_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(#a#x^2 - #b#x + #c#) - (#d#x^2 - #e#x - #f#)$",
+      "ans": "(a-d)*x**2+(e-b)*x+c+f",
+      "bad": {
+        "(a-d)*x**2-(e+b)*x+c-f": [
+          "b_dist_neg",
+          "Suku $x^2$ sudah benar. Tanda minus di depan kurung juga mengenai $-#e#x$ dan $-#f#$."
+        ],
+        "(a-d)*x**2+(e-b)*x+c-f": [
+          "b_dist_neg",
+          "Suku $x^2$ dan $x$ sudah benar. Suku terakhir di kurung kedua, $-#f#$, juga berganti tanda."
+        ],
+        "(a+d)*x**2-(b+e)*x+c-f": [
+          "",
+          "Itu hasil menjumlahkan. Operasi di antara kedua kurung adalah pengurangan."
+        ]
+      },
+      "where": "d>1 and b!=e",
+      "steps": [
+        {
+          "do": "Buka kurung kedua",
+          "skill": "b_dist_neg",
+          "why": "Ketiga suku sama-sama dikali $-1$.",
+          "ask": "Menjadi apa setiap suku setelah dikurangkan?",
+          "a": "-d*x**2+e*x+f",
+          "l": "-(#d#x^2-#e#x-#f#) ="
+        },
+        {
+          "do": "Gabungkan suku x²",
+          "skill": "b_like",
+          "why": "Hanya suku dengan pangkat yang sama boleh digabung.",
+          "ask": "Berapa $x^2$ yang tersisa?",
+          "a": "(a-d)*x**2",
+          "l": "#a#x^2-#d#x^2 ="
+        },
+        {
+          "do": "Gabungkan suku x",
+          "skill": "b_like",
+          "why": "Suku kedua sudah menjadi positif.",
+          "ask": "Berapa jumlah kedua suku $x$?",
+          "a": "(e-b)*x",
+          "l": "-#b#x+#e#x ="
+        },
+        {
+          "do": "Tulis semuanya",
+          "line": "#(a-d)*x**2+(e-b)*x+c+f#",
+          "why": "Konstantanya $#c#+#f#=#c+f#$.",
+          "ask": "Berapa konstantanya, dan seperti apa hasil lengkapnya?",
+          "a": "(a-d)*x**2+(e-b)*x+c+f"
+        }
+      ],
+      "work": {
+        "vals": {
+          "-(#d#x^2-#e#x-#f#)": "-d*x**2+e*x+f"
+        }
+      },
+      "params": {
+        "a": "4..7",
+        "b": "2..5",
+        "c": "2..5",
+        "d": "1..3",
+        "e": "2..5",
+        "f": "2..6"
+      }
+    }
+  ]
+}

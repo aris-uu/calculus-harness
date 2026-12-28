@@ -1,0 +1,256 @@
+{
+  "owner": "d_special",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sin #r[0]#^\\circ$",
+      "ans": "r[1]",
+      "bad": {
+        "r[2]": [
+          "",
+          "Nilai $\\sin30^\\circ$, $\\sin45^\\circ$, $\\sin60^\\circ$ makin besar. Di urutan mana $\\sin #r[0]#^\\circ$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil segitiga istimewa",
+          "line": "\\text{depan}=#r[3]#,\\quad\\text{miring}=#r[5]#",
+          "skill": "d_special_tri",
+          "why": "Ukuran segitiga tidak mengubah perbandingan, jadi pakai ukuran termudah.",
+          "ask": "Berapa sisi depan dan sisi miring untuk sudut $#r[0]#^\\circ$?"
+        },
+        {
+          "do": "Bagi",
+          "line": "\\sin #r[0]#^\\circ=\\frac{#r[3]#}{#r[5]#}=#r[1]#",
+          "skill": "d_ratio",
+          "why": "Titik di lingkaran satuan punya tinggi sebesar ini.",
+          "ask": "Berapa sisi depan dibagi sisi miring?",
+          "a": "r[1]",
+          "l": "\\sin #r[0]#^\\circ ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            {
+              "$expr": "30"
+            },
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "sqrt(3)/2"
+            },
+            1,
+            {
+              "$expr": "sqrt(3)"
+            },
+            2
+          ],
+          [
+            {
+              "$expr": "45"
+            },
+            {
+              "$expr": "sqrt(2)/2"
+            },
+            {
+              "$expr": "1/2"
+            },
+            1,
+            1,
+            {
+              "$expr": "sqrt(2)"
+            }
+          ],
+          [
+            {
+              "$expr": "60"
+            },
+            {
+              "$expr": "sqrt(3)/2"
+            },
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos #r[0]#^\\circ$",
+      "ans": "r[1]",
+      "bad": {
+        "r[2]": [
+          "",
+          "Nilai $\\cos30^\\circ$, $\\cos45^\\circ$, $\\cos60^\\circ$ makin kecil. Di urutan mana $\\cos #r[0]#^\\circ$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil segitiga istimewa",
+          "line": "\\text{samping}=#r[4]#,\\quad\\text{miring}=#r[5]#",
+          "skill": "d_special_tri",
+          "why": "Ukuran segitiga tidak mengubah perbandingan, jadi pakai ukuran termudah.",
+          "ask": "Berapa sisi samping dan sisi miring untuk sudut $#r[0]#^\\circ$?"
+        },
+        {
+          "do": "Bagi",
+          "line": "\\cos #r[0]#^\\circ=\\frac{#r[4]#}{#r[5]#}=#r[1]#",
+          "skill": "d_ratio",
+          "why": "Titik di lingkaran satuan punya posisi mendatar sebesar ini.",
+          "ask": "Berapa sisi samping dibagi sisi miring?",
+          "a": "r[1]",
+          "l": "\\cos #r[0]#^\\circ ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            {
+              "$expr": "30"
+            },
+            {
+              "$expr": "sqrt(3)/2"
+            },
+            {
+              "$expr": "1/2"
+            },
+            1,
+            {
+              "$expr": "sqrt(3)"
+            },
+            2
+          ],
+          [
+            {
+              "$expr": "45"
+            },
+            {
+              "$expr": "sqrt(2)/2"
+            },
+            {
+              "$expr": "1/2"
+            },
+            1,
+            1,
+            {
+              "$expr": "sqrt(2)"
+            }
+          ],
+          [
+            {
+              "$expr": "60"
+            },
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "sqrt(3)/2"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\tan #r[0]#^\\circ$",
+      "ans": "r[1]",
+      "bad": {
+        "r[2]": [
+          "",
+          "Di $45^\\circ$ kedua sisi siku-siku sama, jadi $\\tan45^\\circ=1$. Apakah jawabanmu cocok dengan patokan itu?"
+        ],
+        "r[3]": [
+          "",
+          "$\\tan$ membagi sisi depan dengan sisi samping. Berapa kedua sisi itu untuk $#r[0]#^\\circ$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil segitiga istimewa",
+          "line": "\\text{depan}=#r[4]#,\\quad\\text{samping}=#r[5]#",
+          "skill": "d_special_tri",
+          "why": "Tangen tidak memerlukan sisi miring.",
+          "ask": "Berapa sisi depan dan sisi samping untuk sudut $#r[0]#^\\circ$?"
+        },
+        {
+          "do": "Bagi",
+          "line": "\\tan #r[0]#^\\circ=\\frac{#r[4]#}{#r[5]#}=#r[1]#",
+          "skill": "d_ratio",
+          "why": "Hasilnya kurang dari $1$ di bawah $45^\\circ$ dan lebih dari $1$ di atasnya.",
+          "ask": "Berapa sisi depan dibagi sisi samping?",
+          "a": "r[1]",
+          "l": "\\tan #r[0]#^\\circ ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            {
+              "$expr": "30"
+            },
+            {
+              "$expr": "sqrt(3)/3"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            {
+              "$expr": "1/2"
+            },
+            1,
+            {
+              "$expr": "sqrt(3)"
+            }
+          ],
+          [
+            {
+              "$expr": "45"
+            },
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "sqrt(2)/2"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            1,
+            1
+          ],
+          [
+            {
+              "$expr": "60"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            {
+              "$expr": "sqrt(3)/3"
+            },
+            {
+              "$expr": "sqrt(3)/2"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

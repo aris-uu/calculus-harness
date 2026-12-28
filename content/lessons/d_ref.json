@@ -1,0 +1,26 @@
+{
+  "skill": "d_ref",
+  "idea": "Ukur jarak sudut ke sumbu-$x$ terdekat. Itulah sudut acuannya: besar nilainya sama dengan di kuadran I, dan kuadran asalnya menentukan tanda. Geser $t$ dan bandingkan $P$ dengan cerminannya $A$.",
+  "rule": "\\cos\\frac{2\\pi}3=-\\cos\\frac\\pi3=-\\frac12",
+  "viz": {
+    "$gen": "circle",
+    "args": {
+      "pts": [
+        [
+          "cos(t)",
+          "sin(t)",
+          "P"
+        ],
+        [
+          "Abs(cos(t))",
+          "Abs(sin(t))",
+          "A"
+        ]
+      ],
+      "at": "2*pi/3",
+      "v": null
+    }
+  },
+  "trap": "Sudut acuan diukur ke sumbu-$x$, bukan ke sumbu-$y$.",
+  "ex": 1
+}

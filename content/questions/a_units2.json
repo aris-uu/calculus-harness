@@ -1,0 +1,93 @@
+{
+  "owner": "a_units2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$#n#\\ \\text{m}^2$ sama dengan berapa $\\text{cm}^2$?",
+      "ans": "n*10000",
+      "bad": {
+        "n*100": [
+          "",
+          "Satu sisi sudah diubah ke sentimeter. Bagaimana dengan sisi kedua?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah kedua sisi",
+          "line": "100\\times100=10\\,000",
+          "skill": "a_pow",
+          "why": "Satu meter persegi memuat seratus baris dengan seratus persegi satuan per baris.",
+          "ask": "Berapa sentimeter persegi luas persegi dengan sisi satu meter?",
+          "a": "10000",
+          "l": "100\\times100 ="
+        },
+        {
+          "do": "Kalikan luas",
+          "line": "#n#\\times10\\,000=#n*10000#",
+          "skill": "a_place",
+          "why": "Setiap meter persegi memuat banyak persegi satuan yang sama.",
+          "ask": "Berapa sentimeter persegi yang mengisi $#n#$ meter persegi?",
+          "a": "n*10000",
+          "l": "#n#\\times10\\,000 ="
+        }
+      ],
+      "params": {
+        "n": "2..30"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#n#$ liter sama dengan berapa $\\text{cm}^3$?",
+      "ans": "n*1000",
+      "bad": {
+        "n*100": [
+          "",
+          "Itu baru banyak persegi pada alas kubus bersisi $10$ cm. Ada berapa lapisan?"
+        ],
+        "n*10": [
+          "",
+          "Faktor $10$ baru mengubah satu rusuk dari desimeter ke sentimeter. Volume memakai berapa ukuran panjang?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah rusuk",
+          "line": "1\\,\\text{dm}=10\\,\\text{cm}",
+          "skill": "a_units",
+          "why": "Satu liter sama dengan satu desimeter kubik, yaitu volume kubus dengan rusuk satu desimeter.",
+          "ask": "Berapa sentimeter panjang rusuk kubus bervolume satu liter?",
+          "a": "10",
+          "l": "\\text{Rusuk dalam cm} ="
+        },
+        {
+          "do": "Hitung satu liter",
+          "line": "10\\times10\\times10=1\\,000",
+          "skill": "a_pow",
+          "why": "Setiap lapisan berisi seratus kubus satuan, dan ada sepuluh lapisan.",
+          "ask": "Berapa sentimeter kubik dalam kubus itu?",
+          "a": "1000",
+          "l": "10\\times10\\times10 ="
+        },
+        {
+          "do": "Kalikan volume",
+          "line": "#n#\\times1\\,000=#n*1000#",
+          "skill": "a_place",
+          "why": "Setiap liter menambah seribu sentimeter kubik.",
+          "ask": "Berapa sentimeter kubik dalam $#n#$ liter?",
+          "a": "n*1000",
+          "l": "#n#\\times1\\,000 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Rusuk dalam cm}": "10",
+          "10\\times10\\times10": "1000",
+          "#n#\\times1\\,000": "n*1000"
+        }
+      },
+      "params": {
+        "n": "2..30"
+      }
+    }
+  ]
+}

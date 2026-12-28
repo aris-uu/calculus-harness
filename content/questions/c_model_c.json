@@ -1,0 +1,122 @@
+{
+  "owner": "c_model_c",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kotak tanpa tutup dengan alas persegi bersisi $x$ harus bervolume $#v#$. Nyatakan luas bahannya hanya dalam $x$.",
+      "ans": "x**2+4*v/x",
+      "bad": {
+        "2*x**2+4*v/x": [
+          "d_surf",
+          "Empat dinding sudah ada. Berapa bidang persegi jika kotak tanpa tutup?"
+        ],
+        "x**2+4*v*x": [
+          "b_formula",
+          "Uji tinggi yang kamu pakai. Apakah $x^2h=#v#$ untuk setiap $x>0$?"
+        ],
+        "x**2+v/x": [
+          "d_surf",
+          "Itu baru alas dan satu dinding. Berapa dinding yang diperlukan?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$L =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis kendala",
+          "line": "x^2h=#v#",
+          "skill": "d_vol",
+          "why": "Volume sama dengan luas alas kali tinggi. Nilainya ditetapkan sebesar $#v#$.",
+          "ask": "Apa hubungan tinggi $h$ dan sisi alas $x$?",
+          "a": "v",
+          "l": "x^2h ="
+        },
+        {
+          "do": "Tentukan tinggi",
+          "skill": "b_formula",
+          "why": "Karena $x>0$, kedua ruas boleh dibagi luas alas $x^2$.",
+          "ask": "Bagaimana menyatakan tinggi dalam $x$?",
+          "a": "v/x**2",
+          "l": "h ="
+        },
+        {
+          "do": "Hitung luas bahan",
+          "line": "L=x^2+4xh=x^2+4x\\frac{#v#}{x^2}",
+          "skill": "d_surf",
+          "why": "Ada satu alas dan empat dinding berukuran $x$ kali $h$.",
+          "ask": "Bidang mana saja yang memakai bahan?",
+          "a": "x**2+4*v/x",
+          "l": "L ="
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "b_rat_cancel",
+          "why": "Satu faktor $x$ habis dibagi sehingga tersisa $x$ di penyebut.",
+          "ask": "Faktor apa yang bisa dicoret pada suku kedua?",
+          "a": "x**2+4*v/x",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "x^2h": "v",
+          "h": "v/x**2",
+          "L": "x**2+4*v/x"
+        }
+      },
+      "params": {
+        "v": [
+          8,
+          9,
+          16,
+          18,
+          25,
+          32,
+          36,
+          50,
+          54,
+          108
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "“Kotak bervolume $#v#$ dibuat dengan bahan sesedikit mungkin.” Apa yang tetap, dan apa yang dibuat minimum?",
+      "right": "Volume tetap, luas permukaan minimum",
+      "wrongs": [
+        [
+          "Luas permukaan tetap, volume minimum",
+          "",
+          "Angka $#v#$ menyatakan volume yang wajib dipenuhi."
+        ],
+        [
+          "Keduanya dibuat minimum",
+          "",
+          "Jika volume dikurangi, apakah kotak masih memenuhi pesanan?"
+        ],
+        [
+          "Volume dan tinggi tetap",
+          "",
+          "Tinggi bisa berubah. Besaran apa yang mengukur kebutuhan bahan?"
+        ]
+      ],
+      "msg": "Kapasitas harus tetap $#v#$, sedangkan jumlah bahan ditentukan oleh luas bidang yang dibuat.",
+      "params": {
+        "v": [
+          8,
+          9,
+          16,
+          18,
+          25,
+          32,
+          36,
+          50,
+          54,
+          108
+        ]
+      }
+    }
+  ]
+}

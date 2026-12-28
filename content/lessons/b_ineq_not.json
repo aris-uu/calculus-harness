@@ -1,0 +1,20 @@
+{
+  "skill": "b_ineq_not",
+  "idea": "Kurung siku berarti ujungnya ikut, kurung biasa berarti tidak. Pada garis bilangan, titik penuh ikut dan titik kosong tidak.",
+  "rule": "[-2,3)\\ =\\ \\text{semua }x\\text{ dengan }-2\\le x<3",
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "ivs": [
+        [
+          -2,
+          3,
+          true,
+          false
+        ]
+      ]
+    }
+  },
+  "trap": "$\\infty$ bukan bilangan, jadi di sisinya selalu kurung biasa.",
+  "ex": 1
+}

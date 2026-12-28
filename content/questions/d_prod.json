@@ -1,0 +1,80 @@
+{
+  "owner": "d_prod",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$2\\sin A\\cos B$ sama dengan",
+      "right": "$\\sin(A + B) + \\sin(A - B)$",
+      "wrongs": [
+        [
+          "$\\cos(A - B) - \\cos(A + B)$",
+          "",
+          "Coba $B=0$. Ruas kiri menjadi $2\\sin A$. Berapa pilihan ini?"
+        ],
+        [
+          "$\\sin(A + B) - \\sin(A - B)$",
+          "",
+          "Coba $B=0$. Ruas kiri menjadi $2\\sin A$. Berapa pilihan ini?"
+        ],
+        [
+          "$\\sin 2A + \\cos 2B$",
+          "d_trig_fn",
+          "Coba $A=90^\\circ$ dan $B=0$. Ruas kiri menjadi $2$. Berapa pilihan ini?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis kedua rumus",
+          "line": "\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B",
+          "skill": "d_sum",
+          "why": "Kedua rumus memuat suku $\\sin A\\cos B$ dengan tanda yang sama.",
+          "ask": "Rumus mana yang memuat $\\sin A\\cos B$?"
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "\\sin(A+B)+\\sin(A-B)=2\\sin A\\cos B",
+          "skill": "b_like",
+          "why": "Suku $\\cos A\\sin B$ muncul sekali positif dan sekali negatif.",
+          "ask": "Suku mana yang habis kalau keduanya dijumlahkan?"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Ubah $\\sin(#a#x)\\sin(#b#x)$ menjadi selisih dua cosinus.",
+      "right": "$\\tfrac12[\\cos(#a-b#x)-\\cos(#a+b#x)]$",
+      "wrongs": [
+        [
+          "$\\cos(#a-b#x)-\\cos(#a+b#x)$",
+          "",
+          "Rumus selisih cosinus itu menghasilkan dua kali perkalian semula."
+        ],
+        [
+          "$\\tfrac12[\\cos(#a+b#x)-\\cos(#a-b#x)]$",
+          "d_sum",
+          "Periksa tanda suku sinus pada cosinus jumlah dua sudut."
+        ]
+      ],
+      "where": "a>b+1",
+      "steps": [
+        {
+          "do": "Kurangkan rumus",
+          "line": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+          "skill": "d_sum",
+          "why": "Kedua rumus memuat hasil kali cosinus dengan tanda yang sama.",
+          "ask": "Bagaimana menghilangkan hasil kali cosinus?"
+        },
+        {
+          "do": "Bagi dua",
+          "line": "\\tfrac12[\\cos(#a-b#x)-\\cos(#a+b#x)]",
+          "why": "Gunakan $A=#a#x$ dan $B=#b#x$. Faktor dua di ruas kanan harus dibagi.",
+          "ask": "Berapa selisih dan jumlah kedua sudut?"
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "b": "2..6"
+      }
+    }
+  ]
+}

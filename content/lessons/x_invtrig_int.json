@@ -1,0 +1,7 @@
+{
+  "skill": "x_invtrig_int",
+  "idea": "Ambil $a>0$. Untuk pembilang konstan, bentuk $a^2+x^2$ di penyebut memberi invers tangen. Bentuk $\\sqrt{a^2-x^2}$ memberi invers sinus pada $|x|<a$.",
+  "rule": "\\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\tan^{-1}\\frac{x}{a} + C, \\qquad \\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\sin^{-1}\\frac{x}{a} + C",
+  "ex": 1,
+  "trap": "Faktor $\\frac{1}{a}$ hanya ada pada $\\tan^{-1}$, tidak pada $\\sin^{-1}$."
+}

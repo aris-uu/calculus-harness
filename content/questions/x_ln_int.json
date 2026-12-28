@@ -1,0 +1,246 @@
+{
+  "owner": "x_ln_int",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{#c#}{#a#x + #b#}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "c*log(Abs(a*x+b))/a+C",
+      "bad": {
+        "c*log(Abs(a*x+b))+C": [
+          "i_sub",
+          "Turunkan jawabanmu. Muncul faktor $#a#$ yang tidak ada di soal."
+        ],
+        "a*c*log(Abs(a*x+b))+C": [
+          "i_sub",
+          "$du = #a#\\,dx$, jadi $dx = \\frac{1}{#a#}\\,du$. Kamu mengalikan, padahal harus membagi."
+        ],
+        "-a*c/(a*x+b)**2+C": [
+          "x_ln_int",
+          "Itu turunan dari fungsinya. Yang dicari fungsi yang turunannya $\\frac{#c#}{#a#x + #b#}$."
+        ],
+        "c*log(Abs(a*x+b))/a": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "gcd(a,b)==1 and c!=a",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Penyebutnya linear, jadi turunannya hanya bilangan.",
+          "ask": "Bagian mana yang turunannya konstanta?",
+          "a": "a*x+b",
+          "l": "u ="
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du = #a#\\,dx \\;\\Rightarrow\\; dx = \\frac{1}{#a#}\\,du",
+          "skill": "i_sub",
+          "why": "$\\frac{du}{dx} = #a#$.",
+          "ask": "Berapa $dx$ dalam $du$?"
+        },
+        {
+          "do": "Ganti",
+          "line": "\\int \\frac{#c#}{#a#x + #b#}\\,dx = #c/a#\\int \\frac{1}{u}\\,du",
+          "skill": "i_sub",
+          "why": "Konstanta $#c#$ dan $\\frac{1}{#a#}$ keluar dari integral.",
+          "ask": "Seperti apa integralnya dalam $u$?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "#c/a#\\ln|u| + C = #c/a#\\ln|#a#x + #b#| + C",
+          "why": "Aturan pangkat tidak bisa dipakai untuk $u^{-1}$, karena akan membagi dengan $0$.",
+          "ask": "Fungsi apa yang turunannya $\\frac{1}{u}$?",
+          "a": "c*log(Abs(a*x+b))/a+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c/(a*x+b)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..7",
+        "c": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int_0^{#k#} \\frac{#c#x}{x^2 + #m#}\\,dx$.",
+      "ans": "c*log(1+Rational(k*k,m))/2",
+      "bad": {
+        "c*log(1+Rational(k*k,m))": [
+          "i_sub",
+          "$du = 2x\\,dx$, sedangkan di pembilang ada $#c#x\\,dx$. Faktor di depannya bukan $#c#$."
+        ],
+        "c*log(k*k+m)/2": [
+          "i_ftc2",
+          "Batas atasnya benar. Di batas bawah $x = 0$ nilainya $\\ln #m#$, bukan $0$."
+        ],
+        "c*log(k*k)/2-c*log(m)/2": [
+          "i_sub_def",
+          "Saat $x = #k#$, nilai $u = x^2 + #m#$ bukan $#k*k#$."
+        ]
+      },
+      "form": "any",
+      "where": "k*k%m==0",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Turunan penyebut adalah $2x$, sebanding dengan pembilang.",
+          "ask": "Turunan bagian mana yang muncul di pembilang?",
+          "a": "x**2+m",
+          "l": "u ="
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du = 2x\\,dx \\;\\Rightarrow\\; #c#x\\,dx = #c/2#\\,du",
+          "skill": "i_sub",
+          "why": "Setengah dari $#c#$.",
+          "ask": "$#c#x\\,dx$ sama dengan berapa $du$?"
+        },
+        {
+          "do": "Ganti batasnya",
+          "line": "x = 0 \\to u = #m#,\\quad x = #k# \\to u = #k*k+m#",
+          "skill": "i_sub_def",
+          "why": "Batas $0$ dan $#k#$ milik $x$. Integral dalam $u$ memakai batas milik $u$.",
+          "ask": "Berapa $u$ di kedua batas?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "#c/2#\\Big[\\ln u\\Big]_{#m#}^{#k*k+m#} = #c/2#(\\ln #k*k+m# - \\ln #m#)",
+          "skill": "i_ftc2",
+          "why": "Penyebutnya selalu positif, jadi nilai mutlak tidak diperlukan.",
+          "ask": "Apa antiturunan $\\frac{1}{u}$?"
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "e_log_prod",
+          "why": "$\\ln p - \\ln q = \\ln\\frac{p}{q}$.",
+          "ask": "Selisih dua logaritma sama dengan logaritma apa?",
+          "a": "c*log(1+Rational(k*k,m))/2",
+          "l": ""
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*x/(x**2+m)",
+          "x",
+          "0",
+          "k"
+        ]
+      },
+      "params": {
+        "k": "2..6",
+        "m": "2..9",
+        "c": [
+          4,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int #c#\\tan(#a#x)\\,dx$. Tulis konstantanya $C$.",
+      "ans": "-c*log(Abs(cos(a*x)))/a+C",
+      "bad": {
+        "c*log(Abs(cos(a*x)))/a+C": [
+          "t_sincos",
+          "Turunan $\\cos$ membawa tanda minus. Turunkan jawabanmu dan lihat tandanya."
+        ],
+        "a*c/cos(a*x)**2+C": [
+          "x_ln_int",
+          "$\\sec^2$ muncul saat $\\tan$ diturunkan. Di sini $\\tan$ diintegralkan."
+        ],
+        "c/(a*cos(a*x)**2)+C": [
+          "x_ln_int",
+          "$\\sec^2$ muncul saat $\\tan$ diturunkan. Di sini $\\tan$ diintegralkan."
+        ],
+        "-c*log(Abs(cos(a*x)))+C": [
+          "i_sub",
+          "Turunkan jawabanmu: isi $\\cos$ adalah $#a#x$, jadi muncul faktor $#a#$ yang berlebih."
+        ],
+        "-c*log(Abs(cos(a*x)))/a": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "a!=c",
+      "steps": [
+        {
+          "do": "Tulis dengan sin dan cos",
+          "line": "#c#\\int \\frac{\\sin(#a#x)}{\\cos(#a#x)}\\,dx",
+          "skill": "d_tan",
+          "why": "Sekarang bentuknya pecahan, dan turunan penyebut hampir sama dengan pembilang.",
+          "ask": "Apa arti $\\tan$ dalam $\\sin$ dan $\\cos$?"
+        },
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Pembilangnya memuat turunan $\\cos(#a#x)$.",
+          "ask": "Bagian mana yang menjadi $u$?",
+          "a": "cos(a*x)",
+          "l": "u ="
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du = -#a#\\sin(#a#x)\\,dx",
+          "skill": "t_chain",
+          "why": "Minus dari $\\cos$, dan $#a#$ dari isinya.",
+          "ask": "Berapa turunan $\\cos(#a#x)$?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "-#c/a#\\int \\frac{1}{u}\\,du = -#c/a#\\ln|\\cos(#a#x)| + C",
+          "why": "$\\sin(#a#x)\\,dx = -\\frac{1}{#a#}\\,du$.",
+          "ask": "Berapa $\\int \\frac{1}{u}\\,du$?",
+          "a": "-c*log(Abs(cos(a*x)))/a+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*sin(a*x)/cos(a*x)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "c": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Integral mana yang hasilnya memuat $\\ln$?",
+      "right": "$\\displaystyle\\int \\frac{x}{x^2 + #a#}\\,dx$",
+      "wrongs": [
+        [
+          "$\\displaystyle\\int \\frac{x}{(x^2 + #a#)^2}\\,dx$",
+          "i_sub",
+          "Dengan $u = x^2 + #a#$ bentuknya $\\int u^{-2}\\,du$. Aturan pangkat masih bisa dipakai."
+        ],
+        [
+          "$\\displaystyle\\int \\frac{1}{x^{#n#}}\\,dx$",
+          "p_anti",
+          "Tulis sebagai $x^{-#n#}$ dan pakai aturan pangkat. $\\ln$ hanya muncul untuk pangkat $-1$."
+        ],
+        [
+          "$\\displaystyle\\int \\frac{x}{\\sqrt{x^2 + #a#}}\\,dx$",
+          "i_sub",
+          "Dengan $u = x^2 + #a#$ bentuknya $\\int u^{-1/2}\\,du$, bukan $\\int u^{-1}\\,du$."
+        ]
+      ],
+      "msg": "Turunan penyebutnya $2x$, sebanding dengan pembilang $x$: bentuknya $\\frac{1}{2}\\int \\frac{1}{u}\\,du$.",
+      "params": {
+        "a": "1..9",
+        "n": "2..5"
+      }
+    }
+  ]
+}

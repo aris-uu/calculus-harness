@@ -1,0 +1,104 @@
+{
+  "owner": "d_angles",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dua sudut segitiga besarnya $#a#^\\circ$ dan $#b#^\\circ$. Berapa derajat sudut ketiga?",
+      "ans": "180-a-b",
+      "bad": {
+        "360-a-b": [
+          "",
+          "$360^\\circ$ adalah satu putaran penuh. Berapa jumlah ketiga sudut segitiga?"
+        ],
+        "a+b": [
+          "",
+          "Itu jumlah dua sudut yang diketahui. Berapa lagi sampai $180^\\circ$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Jumlahkan yang diketahui",
+          "skill": "a_add",
+          "why": "Sudut ketiga adalah sisa setelah dua sudut ini diambil.",
+          "ask": "Berapa derajat yang sudah terpakai?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Kurangkan dari 180",
+          "skill": "a_sub",
+          "why": "Ketiga sudut segitiga selalu membentuk setengah putaran.",
+          "ask": "Berapa derajat lagi sampai $180^\\circ$?",
+          "a": "180-a-b",
+          "l": "180-#a+b# ="
+        }
+      ],
+      "params": {
+        "a": [
+          30,
+          35,
+          40,
+          48,
+          55,
+          62,
+          70,
+          90,
+          100
+        ],
+        "b": [
+          20,
+          25,
+          35,
+          41,
+          50,
+          57,
+          65
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Dua sudut berpelurus. Jika salah satunya $#a#^\\circ$, berapa derajat sudut yang lain?",
+      "ans": "180-a",
+      "bad": {
+        "90-a": [
+          "",
+          "Jumlah itu berlaku untuk dua sudut yang membentuk siku-siku."
+        ],
+        "360-a": [
+          "",
+          "Keduanya membentuk setengah putaran."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Lengkapi sudut lurus",
+          "line": "\\theta=180^\\circ-#a#^\\circ=#180-a#^\\circ",
+          "why": "Dua sudut berpelurus berjumlah 180 derajat.",
+          "ask": "Berapa besar sudut lurus?",
+          "a": "180-a",
+          "l": "\\theta="
+        }
+      ],
+      "params": {
+        "a": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85
+        ]
+      }
+    }
+  ]
+}

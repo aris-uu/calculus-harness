@@ -1,0 +1,128 @@
+{
+  "owner": "b_q_disc",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Berapa banyak akar real dari $x^2 + #b#x + #c# = 0$?",
+      "right": "#s:r[1]#",
+      "wrongs": [
+        [
+          "#s:r[2]#",
+          "",
+          "#s:r[4]# Di sini $D=#b*b#-#4*c#=#b*b-4*c#$."
+        ],
+        [
+          "#s:r[3]#",
+          "",
+          "#s:r[5]# Di sini $D=#b*b#-#4*c#=#b*b-4*c#$."
+        ],
+        [
+          "Tak hingga",
+          "",
+          "Setiap akar memberi satu faktor. Persamaan berderajat dua punya paling banyak dua."
+        ]
+      ],
+      "where": "(b*b>4*c)-(b*b<4*c)==r[0]",
+      "steps": [
+        {
+          "do": "Hitung diskriminan",
+          "line": "D=#b#^2-4\\cdot1\\cdot#c#=#b*b-4*c#",
+          "skill": "b_eval",
+          "why": "Akar real memerlukan isi akar yang tidak negatif.",
+          "ask": "Berapa $b^2-4ac$?"
+        },
+        {
+          "do": "Lihat tandanya",
+          "line": "#s:r[6]#",
+          "why": "#s:r[7]#",
+          "ask": "Apa artinya untuk tanda $\\pm$ di rumus?"
+        }
+      ],
+      "params": {
+        "b": "2..8",
+        "c": "1..16",
+        "r": [
+          [
+            1,
+            "Dua",
+            "Satu",
+            "Tidak ada",
+            "Satu akar muncul kalau $D=0$.",
+            "Tidak ada akar real kalau $D$ negatif.",
+            "D>0",
+            "Akar dari $D$ bisa ditambahkan dan dikurangkan, dan hasilnya berbeda."
+          ],
+          [
+            0,
+            "Satu",
+            "Dua",
+            "Tidak ada",
+            "Dua akar muncul kalau $D$ positif.",
+            "Tidak ada akar real kalau $D$ negatif.",
+            "D=0",
+            "Menambah atau mengurangi nol memberi hasil yang sama."
+          ],
+          [
+            -1,
+            "Tidak ada",
+            "Satu",
+            "Dua",
+            "Satu akar muncul kalau $D=0$.",
+            "Dua akar muncul kalau $D$ positif.",
+            "D<0",
+            "Tidak ada bilangan real yang kuadratnya negatif."
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai positif $k$ agar $x^2 + kx + #a*a# = 0$ punya tepat satu akar real?",
+      "ans": "2*a",
+      "bad": {
+        "a": [
+          "",
+          "Coba $k=#a#$: $D=#a*a#-#4*a*a#$ negatif, jadi tidak ada akar real."
+        ],
+        "4*a": [
+          "",
+          "Coba $k=#4*a#$: $D=#16*a*a#-#4*a*a#$ positif, jadi ada dua akar."
+        ],
+        "4*a*a": [
+          "a_sqrt",
+          "Itu nilai $k^2$. Berapa $k$?"
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis syaratnya",
+          "line": "D=k^2-4\\cdot1\\cdot#a*a#=0",
+          "why": "Tanda $\\pm$ baru tidak berpengaruh kalau yang ditambahkan nol.",
+          "ask": "Berapa diskriminan harus bernilai supaya akarnya hanya satu?"
+        },
+        {
+          "do": "Sendirikan kuadratnya",
+          "skill": "b_eq1",
+          "why": "$4\\cdot#a*a#=#4*a*a#$.",
+          "ask": "Berapa $k^2$?",
+          "a": "4*a*a",
+          "l": "k^2 ="
+        },
+        {
+          "do": "Ambil akar positif",
+          "skill": "b_q_sqrt",
+          "why": "Persamaannya menjadi $(x+#a#)^2=0$.",
+          "ask": "Berapa $k$ yang positif?",
+          "a": "2*a",
+          "l": "k ="
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

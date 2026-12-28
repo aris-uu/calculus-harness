@@ -1,0 +1,7 @@
+{
+  "skill": "b_eq_both",
+  "idea": "Kumpulkan suku $x$ di satu ruas dan bilangan di ruas lainnya. Kalau suku $x$ yang lebih kecil dikurangkan dari kedua ruas, koefisien yang tersisa positif.",
+  "rule": "5x+1=2x+10\\ \\Rightarrow\\ 3x=9\\ \\Rightarrow\\ x=3",
+  "trap": "Suku yang pindah ruas berganti tanda, karena sebenarnya ia dikurangkan dari kedua ruas.",
+  "ex": 1
+}

@@ -1,0 +1,125 @@
+{
+  "owner": "i_disk",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah di bawah kurva $y=\\sqrt{#a#x}$ dari $x=0$ sampai $x=#b#$ diputar mengelilingi sumbu-$x$. Berapa volumenya?",
+      "ans": "pi*a*b**2/2",
+      "bad": {
+        "a*b**2/2": [
+          "d_circ",
+          "Hampir. Luas lingkaran $\\pi R^2$. Ke mana $\\pi$-nya?"
+        ],
+        "pi*2*sqrt(a)*b**Rational(3,2)/3": [
+          "",
+          "Yang kamu integralkan $R$. Rumus luas lingkaran memakai $R$ atau $R^2$?"
+        ]
+      },
+      "form": "any",
+      "fig": {
+        "$gen": "disk",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Cari jari-jarinya",
+          "line": "R=\\sqrt{#a#x}",
+          "why": "Pusat cakramnya di sumbu-$x$ dan tepinya di kurva.",
+          "ask": "Seberapa jauh kurva dari sumbu-$x$?",
+          "a": "sqrt(a*x)",
+          "l": "R="
+        },
+        {
+          "do": "Cari luas satu cakram",
+          "line": "\\pi R^2=\\pi\\left(\\sqrt{#a#x}\\right)^2=#a#\\pi x",
+          "skill": "d_circ",
+          "why": "Kuadrat dari $\\sqrt{#a#x}$ adalah $#a#x$.",
+          "ask": "Berapa luas lingkaran dengan jari-jari itu?",
+          "a": "pi*a*x",
+          "l": "\\pi R^2="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=\\int_0^{#b#}#a#\\pi x\\,dx",
+          "skill": "i_slice",
+          "why": "Volume adalah integral dari luas irisannya. Daerahnya dari $x=0$ sampai $x=#b#$.",
+          "ask": "Cakramnya ada dari $x$ berapa sampai $x$ berapa?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "V=#a#\\pi\\left[\\frac{x^2}{2}\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "$#a#\\pi$ konstanta, jadi bisa ditaruh di depan.",
+          "ask": "Apa antiturunan $x$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "V=#a#\\pi\\left(\\frac{#b#^2}{2}-0\\right)=#pi*a*b**2/2#",
+          "skill": "i_ftc2",
+          "why": "Nilai di batas atas dikurangi nilai di batas bawah.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "pi*a*b**2/2",
+          "l": "V="
+        }
+      ],
+      "work": {
+        "vals": {
+          "R": "sqrt(a*x)",
+          "V": "pi*a*b**2/2"
+        },
+        "integral": [
+          "pi*a*x",
+          "x",
+          0,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Daerah di antara sumbu-$y$ dan kurva $x=y^2$, dari $y=0$ sampai $y=#b#$, diputar mengelilingi sumbu-$y$. Integral mana yang memberi volumenya?",
+      "right": "$\\pi\\int_0^{#b#}y^4\\,dy$",
+      "wrongs": [
+        [
+          "$\\pi\\int_0^{#b#}y^2\\,dy$",
+          "d_circ",
+          "$y^2$ baru jari-jarinya. Luas lingkaran memakai kuadrat jari-jari."
+        ],
+        [
+          "$\\pi\\int_0^{#b*b#}x\\,dx$",
+          "",
+          "Sumbu putarnya sumbu-$y$, jadi cakramnya bertumpuk ke atas. Diintegralkan terhadap $x$ atau $y$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari jari-jarinya",
+          "line": "R=y^2",
+          "why": "Sumbu putarnya sumbu-$y$, jadi jari-jarinya diukur mendatar dari sumbu itu ke kurva.",
+          "ask": "Seberapa jauh kurva dari sumbu-$y$?"
+        },
+        {
+          "do": "Cari luas satu cakram",
+          "line": "\\pi R^2=\\pi\\left(y^2\\right)^2=\\pi y^4",
+          "skill": "d_circ",
+          "why": "$(y^2)^2=y^4$, karena pangkatnya dikalikan.",
+          "ask": "Berapa luas lingkaran dengan jari-jari itu?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=\\pi\\int_0^{#b#}y^4\\,dy",
+          "skill": "i_slice",
+          "why": "Cakramnya bertumpuk dari $y=0$ sampai $y=#b#$, jadi integralnya terhadap $y$.",
+          "ask": "Cakramnya ada dari $y$ berapa sampai $y$ berapa?"
+        }
+      ],
+      "params": {
+        "b": "2..6"
+      }
+    }
+  ]
+}

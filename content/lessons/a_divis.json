@@ -1,0 +1,7 @@
+{
+  "skill": "a_divis",
+  "idea": "Untuk $2$, $5$, atau $10$, cukup periksa satuannya. Untuk $3$ atau $9$, jumlahkan semua angka. Setiap puluhan, ratusan, dan seterusnya bersisa satu jika dibagi $3$ atau $9$.",
+  "rule": "342\\to3+4+2=9",
+  "trap": "Habis dibagi $3$ belum tentu habis dibagi $9$. Contohnya $12$.",
+  "ex": 1
+}

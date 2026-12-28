@@ -1,0 +1,7 @@
+{
+  "skill": "x_hyp_int",
+  "idea": "$\\sinh$ dan $\\cosh$ saling menjadi antiturunan, tanpa tanda minus. Kalau isinya bukan $x$, pakai substitusi. Batas berbentuk $\\ln$ membuat hasilnya bilangan biasa.",
+  "rule": "\\int \\sinh u\\,du = \\cosh u + C, \\qquad \\int \\cosh u\\,du = \\sinh u + C",
+  "ex": 1,
+  "trap": "Menganggap $\\cosh 0 = 0$. Nilainya $1$, sedangkan $\\sinh 0 = 0$."
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "p_opt_model",
+  "idea": "Gunakan kendala untuk mengganti satu variabel dalam fungsi tujuan. Setelah diganti, tiap pilihan $x$ menentukan satu nilai yang bisa dibandingkan.",
+  "rule": "A(x,h)=x^2+4xh,\\quad h=\\frac{V}{x^2}\\Rightarrow A(x)=x^2+\\frac{4V}{x}",
+  "trap": "Setelah substitusi, cek apakah masih ada ukuran lain yang belum diketahui.",
+  "ex": 1
+}

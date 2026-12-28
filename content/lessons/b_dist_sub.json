@@ -1,0 +1,7 @@
+{
+  "skill": "b_dist_sub",
+  "idea": "Mengurangkan sebuah kurung berarti mengurangkan setiap suku di dalamnya. Buka dulu kurungnya dengan membalik semua tanda, baru gabungkan suku sejenis.",
+  "rule": "A-(B-C)=A-B+C",
+  "trap": "Suku kedua di dalam kurung paling sering lupa dibalik.",
+  "ex": 1
+}

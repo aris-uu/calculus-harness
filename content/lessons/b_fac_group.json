@@ -1,0 +1,7 @@
+{
+  "skill": "b_fac_group",
+  "idea": "Kalau ada empat suku, coba pasangkan dua-dua. Keluarkan faktor dari setiap pasangan. Kalau kedua kurungnya sama, kurung itu menjadi faktor bersama.",
+  "rule": "x^3+2x^2+3x+6=x^2(x+2)+3(x+2)=(x+2)(x^2+3)",
+  "trap": "$x^2(x+2)+3(x+2)$ belum selesai, karena masih berupa penjumlahan.",
+  "ex": 1
+}

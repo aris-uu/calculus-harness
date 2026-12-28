@@ -1,0 +1,47 @@
+{
+  "skill": "p_rolle",
+  "idea": "Misalkan $f$ kontinu pada $[a,b]$ dan terdiferensialkan pada $(a,b)$. Jika kedua ujung sama tinggi, di antaranya pasti ada garis singgung mendatar.",
+  "rule": "f(a)=f(b)\\Rightarrow \\exists c\\in(a,b):\\ f'(c)=0",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -2,
+      5
+    ],
+    "fns": [
+      {
+        "e": "x*x-1",
+        "lo": -2,
+        "hi": 2
+      }
+    ],
+    "pts": [
+      [
+        -2,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "sliders": [
+      [
+        "c",
+        -1.9,
+        1.9,
+        0.1,
+        1
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "c"
+    }
+  },
+  "trap": "Geser $c$ sampai garisnya mendatar. Teorema tidak menyatakan bahwa $c$ selalu di tengah atau hanya ada satu.",
+  "ex": 1
+}

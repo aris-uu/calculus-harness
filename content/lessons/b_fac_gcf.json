@@ -1,0 +1,7 @@
+{
+  "skill": "b_fac_gcf",
+  "idea": "Memfaktorkan adalah kebalikan dari membuka kurung. Cari faktor terbesar yang ada di setiap suku, tulis di depan, lalu isi kurungnya dengan hasil bagi setiap suku.",
+  "rule": "6x^2+9x=3x\\cdot2x+3x\\cdot3=3x(2x+3)",
+  "trap": "Periksa dengan mengalikan kembali. Hasilnya harus sama dengan bentuk awal.",
+  "ex": 1
+}

@@ -1,0 +1,182 @@
+{
+  "owner": "l_squeeze",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $#2*c*x+r-c**2# \\leq f(x) \\leq #x**2+r#$ untuk semua $x$. Berapa $\\lim\\limits_{x\\to #c#} f(x)$?",
+      "ans": "c**2+r",
+      "bad": {
+        "r": [
+          "l_subst",
+          "Itu nilai pengapit atas di $x = 0$. Di sini $x \\to #c#$."
+        ],
+        "r-c**2": [
+          "l_subst",
+          "Itu nilai pengapit bawah di $x = 0$. Di sini $x \\to #c#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Limit pengapit bawah",
+          "skill": "l_subst",
+          "why": "Ini polinom, jadi masukkan $x = #c#$.",
+          "ask": "Menuju berapa pengapit bawah jika $x \\to #c#$?",
+          "a": "c**2+r",
+          "l": "\\lim\\limits_{x\\to #c#} \\left(#2*c*x+r-c**2#\\right) ="
+        },
+        {
+          "do": "Limit pengapit atas",
+          "skill": "l_subst",
+          "why": "Masukkan $x = #c#$.",
+          "ask": "Menuju berapa pengapit atas?",
+          "a": "c**2+r",
+          "l": "\\lim\\limits_{x\\to #c#} \\left(#x**2+r#\\right) ="
+        },
+        {
+          "do": "Simpulkan",
+          "why": "$f(x)$ terjepit di antara keduanya, jadi ikut menuju $#c**2+r#$, walaupun rumus $f$ tidak diketahui.",
+          "ask": "Kedua pengapit menuju bilangan yang sama. Bagaimana dengan $f(x)$?",
+          "a": "c**2+r",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_1": "c**2+r",
+          "L_2": "c**2+r",
+          "L": "c**2+r"
+        }
+      },
+      "params": {
+        "c": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "r": [
+          -6,
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\lim\\limits_{x\\to 0} x^{#n#} \\sin\\dfrac{#k#}{x}$?",
+      "right": "$0$",
+      "wrongs": [
+        [
+          "Tidak ada",
+          "l_squeeze",
+          "$\\sin\\dfrac{#k#}{x}$ sendiri memang tidak punya limit. Tetapi nilainya dikali $x^{#n#}$ yang menuju $0$, jadi ayunannya ikut mengecil."
+        ],
+        [
+          "$#k#$",
+          "l_sinx",
+          "$\\dfrac{\\sin u}{u} \\to 1$ hanya berlaku kalau $u \\to 0$. Di sini $\\dfrac{#k#}{x}$ justru membesar."
+        ],
+        [
+          "$1$",
+          "d_trig_fn",
+          "Nilai $\\sin$ paling besar memang $1$, tetapi masih dikali $x^{#n#}$. Coba bayangkan $x = 0{,}01$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Batasi sinusnya",
+          "line": "-1 \\leq \\sin\\dfrac{#k#}{x} \\leq 1",
+          "skill": "d_trig_fn",
+          "why": "Berlaku untuk masukan apa pun.",
+          "ask": "Di antara bilangan apa nilai $\\sin$ selalu berada?"
+        },
+        {
+          "do": "Kalikan dengan $x^{#n#}$",
+          "line": "-x^{#n#} \\leq x^{#n#} \\sin\\dfrac{#k#}{x} \\leq x^{#n#}",
+          "skill": "b_ineq_comp",
+          "why": "$x^{#n#} > 0$ untuk $x \\neq 0$, jadi arahnya tetap.",
+          "ask": "Kalikan semua ruas dengan $x^{#n#}$. Apakah tandanya berubah?"
+        },
+        {
+          "do": "Apit",
+          "line": "\\lim\\limits_{x\\to 0} (-x^{#n#}) = \\lim\\limits_{x\\to 0} x^{#n#} = 0",
+          "why": "Keduanya menuju $0$, jadi yang di tengah juga.",
+          "ask": "Menuju berapa kedua pengapitnya?"
+        }
+      ],
+      "params": {
+        "n": [
+          2,
+          4,
+          6
+        ],
+        "k": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pengapit mana yang bisa dipakai untuk menghitung $\\lim\\limits_{x\\to 0} x^2 \\cos\\dfrac{#k#}{x}$?",
+      "right": "$-x^2 \\leq x^2 \\cos\\dfrac{#k#}{x} \\leq x^2$",
+      "wrongs": [
+        [
+          "$-1 \\leq x^2 \\cos\\dfrac{#k#}{x} \\leq 1$",
+          "l_squeeze",
+          "Di dekat $0$ ini benar, tetapi pengapitnya menuju $-1$ dan $1$. Apakah itu cukup untuk menentukan limitnya?"
+        ],
+        [
+          "$0 \\leq x^2 \\cos\\dfrac{#k#}{x} \\leq x^2$",
+          "d_trig_fn",
+          "$\\cos$ juga bisa bernilai negatif, jadi batas bawah $0$ tidak selalu benar."
+        ],
+        [
+          "$-x \\leq x^2 \\cos\\dfrac{#k#}{x} \\leq x$",
+          "b_ineq_flip",
+          "Coba $x = -0{,}1$. Apakah $-x \\leq x$ masih benar?"
+        ]
+      ],
+      "msg": "$-1 \\leq \\cos\\dfrac{#k#}{x} \\leq 1$ dikali $x^2 > 0$. Kedua pengapitnya menuju $0$, jadi limitnya $0$.",
+      "params": {
+        "k": "1..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Diketahui $f(x) \\leq g(x) \\leq h(x)$ di sekitar $x = #c#$, $\\lim\\limits_{x\\to #c#} f(x) = #A#$, dan $\\lim\\limits_{x\\to #c#} h(x) = #B#$. Apa yang bisa disimpulkan tentang $\\lim\\limits_{x\\to #c#} g(x)$?",
+      "right": "Belum bisa disimpulkan",
+      "wrongs": [
+        [
+          "Limitnya $#Rational(A+B,2)#$",
+          "l_squeeze",
+          "Berada di antara $#A#$ dan $#B#$ tidak berarti tepat di tengah."
+        ],
+        [
+          "Limitnya ada, di antara $#A#$ dan $#B#$",
+          "l_squeeze",
+          "Kalau limitnya ada, memang di antara $#A#$ dan $#B#$. Tetapi $g$ masih punya ruang untuk terus berayun, seperti $\\sin\\dfrac1x$."
+        ],
+        [
+          "Limitnya tidak ada",
+          "l_squeeze",
+          "Bisa saja ada. Fungsi konstan di antara $#A#$ dan $#B#$ juga memenuhi syarat ini."
+        ]
+      ],
+      "where": "B-A>1",
+      "msg": "Teorema apit hanya bekerja kalau kedua pengapit menuju bilangan yang sama.",
+      "params": {
+        "c": "1..4",
+        "A": "1..5",
+        "B": "3..9"
+      }
+    }
+  ]
+}

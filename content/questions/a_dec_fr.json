@@ -1,0 +1,157 @@
+{
+  "owner": "a_dec_fr",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah $#d:a/b#$ menjadi pecahan paling sederhana.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "10*a/b": [
+          "a_dec_place",
+          "Cek posisi angka terakhir. Penyebut mana yang membuat nilai pecahan sepuluh kali lebih kecil dari jawabanmu?"
+        ],
+        "a/(10*b)": [
+          "a_dec_place",
+          "Coba ubah pecahanmu ke desimal. Apakah komanya bergeser satu tempat terlalu jauh?"
+        ]
+      },
+      "form": "lowest",
+      "let": {
+        "D": "10 if b==5 else 1000 if b==8 else 100"
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Baca tempat terakhir",
+          "line": "#d:a/b#=\\frac{#a*D/b#}{#D#}",
+          "skill": "a_dec_place",
+          "why": "Ada $#floor(log(D,10))#$ angka setelah koma, termasuk nol di depan angka pertama yang bukan nol.",
+          "ask": "Berapa penyebut yang sesuai dengan tempat desimal terakhir?",
+          "a": "D",
+          "l": "\\text{Penyebut awal} ="
+        },
+        {
+          "do": "Cari FPB",
+          "line": "\\operatorname{FPB}(#a*D/b#,#D#)=#D/b#",
+          "skill": "a_gcf",
+          "why": "Faktor ini bisa dikeluarkan dari keduanya tanpa mengubah nilai.",
+          "ask": "Berapa faktor bersama terbesar pembilang dan penyebut?",
+          "a": "D/b",
+          "l": "\\operatorname{FPB}(#a*D/b#,#D#) ="
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "\\frac{#a*D/b#\\div#D/b#}{#D#\\div#D/b#}=\\frac{#a#}{#b#}",
+          "skill": "a_fr_simp",
+          "why": "Sesudah dibagi FPB, satu-satunya faktor bersama adalah satu.",
+          "ask": "Berapa pecahan setelah keduanya dibagi FPB?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#a*D/b#\\div#D/b#}{#D#\\div#D/b#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Penyebut awal}": "D",
+          "\\operatorname{FPB}(#a*D/b#,#D#)": "D/b",
+          "\\frac{#a*D/b#\\div#D/b#}{#D#\\div#D/b#}": "Rational(a,b)"
+        }
+      },
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          11,
+          13
+        ],
+        "b": [
+          4,
+          5,
+          8,
+          20,
+          25,
+          50
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $\\dfrac{#a#}{#b#}$ menjadi desimal.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "Rational(a,10)+Rational(b,100)": [
+          "",
+          "Garis pecahan menyatakan pembagian. Coba kalikan desimalmu dengan $#b#$. Apakah hasilnya $#a#$?"
+        ],
+        "Rational(b,a)": [
+          "",
+          "Cek urutan pembagian. Pembilang lebih kecil, jadi desimalnya harus kurang dari satu."
+        ]
+      },
+      "form": "decimal",
+      "let": {
+        "D": "10 if b==5 else 1000 if b==8 else 100"
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Cari pengali",
+          "line": "#D#\\div#b#=#D/b#",
+          "skill": "a_divlong",
+          "why": "Penyebut $#D#$ membuat nilai setiap tempat desimal bisa dibaca langsung.",
+          "ask": "Dengan apa penyebut dikalikan agar menjadi $#D#$?",
+          "a": "D/b",
+          "l": "#D#\\div#b# ="
+        },
+        {
+          "do": "Sesuaikan pembilang",
+          "line": "\\frac{#a#}{#b#}=\\frac{#a*D/b#}{#D#}",
+          "skill": "a_fr_equiv",
+          "why": "Mengalikan pembilang dan penyebut dengan $#D/b#$ menjaga perbandingan.",
+          "ask": "Berapa pembilang setelah dikalikan faktor yang sama?",
+          "a": "a*D/b",
+          "l": "\\text{Pembilang baru} ="
+        },
+        {
+          "do": "Baca desimal",
+          "line": "\\frac{#a*D/b#}{#D#}=#d:a/b#",
+          "skill": "a_dec_place",
+          "why": "Penyebut $#D#$ menempatkan angka terakhir di posisi ke-$#floor(log(D,10))#$ setelah koma.",
+          "ask": "Berapa nilai pecahan itu dalam desimal?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#a*D/b#}{#D#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#D#\\div#b#": "D/b",
+          "\\text{Pembilang baru}": "a*D/b",
+          "\\frac{#a*D/b#}{#D#}": "Rational(a,b)"
+        }
+      },
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          11,
+          13
+        ],
+        "b": [
+          4,
+          5,
+          8,
+          20,
+          25,
+          50
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "owner": "x_cooling",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kopi bersuhu $#R+d[0]#^\\circ$C diletakkan di ruangan bersuhu $#R#^\\circ$C. Setelah $#h#$ menit suhunya $#R+d[0]*q#^\\circ$C. Menurut hukum pendinginan Newton, berapa derajat Celsius suhunya setelah $#h*d[3]#$ menit?",
+      "ans": "R+d[0]*Rational(d[1],d[2])**d[3]",
+      "bad": {
+        "R+d[0]-d[3]*d[0]*(1-Rational(d[1],d[2]))": [
+          "e_lin_exp",
+          "Kamu menganggap suhunya turun sama banyak tiap $#h#$ menit. Makin dekat ke suhu ruangan, penurunannya makin lambat."
+        ],
+        "d[0]*Rational(d[1],d[2])**d[3]": [
+          "x_cooling",
+          "Itu selisihnya dengan suhu ruangan. Berapa suhu kopinya?"
+        ],
+        "(R+d[0])*((R+d[0]*Rational(d[1],d[2]))/(R+d[0]))**d[3]": [
+          "x_cooling",
+          "Kamu mengalikan suhunya sendiri dengan faktor tetap. Yang dikali faktor tetap adalah selisihnya dengan $#R#^\\circ$C."
+        ]
+      },
+      "labels": [
+        "$T =$"
+      ],
+      "let": {
+        "q": "Rational(d[1],d[2])"
+      },
+      "steps": [
+        {
+          "do": "Selisih awal",
+          "skill": "a_sub",
+          "why": "$#R+d[0]# - #R# = #d[0]#$.",
+          "ask": "Besaran apa yang meluruh secara eksponensial?",
+          "a": "d[0]*1",
+          "l": "T_0 - T_r ="
+        },
+        {
+          "do": "Selisih setelah $#h#$ menit",
+          "line": "#R+d[0]*q# - #R# = #d[0]*q#",
+          "skill": "x_cooling",
+          "why": "Selisih ini dibandingkan dengan selisih awal, bukan suhunya.",
+          "ask": "Berapa selisihnya setelah $#h#$ menit?"
+        },
+        {
+          "do": "Cari faktornya",
+          "line": "e^{#h#k} = \\frac{#d[0]*q#}{#d[0]#} = #q#",
+          "skill": "x_growth",
+          "why": "Dari $T - T_r = #d[0]#e^{kt}$. Nilai $k$ sendiri tidak perlu dihitung.",
+          "ask": "Selisih itu dikali berapa tiap $#h#$ menit?"
+        },
+        {
+          "do": "Selisih di akhir",
+          "line": "#d[0]#\\cdot\\left(#q#\\right)^{#d[3]#} = #d[0]*q**d[3]#",
+          "skill": "a_pow_frac",
+          "why": "$e^{#h*d[3]#k} = \\left(e^{#h#k}\\right)^{#d[3]#}$.",
+          "ask": "Berapa kali $#h#$ menit dalam $#h*d[3]#$ menit?"
+        },
+        {
+          "do": "Tambahkan suhu ruangan",
+          "skill": "x_cooling",
+          "why": "$T = T_r + \\text{selisih}$.",
+          "ask": "Dari selisih, bagaimana kembali ke suhu?",
+          "a": "R+d[0]*q**d[3]",
+          "l": "T ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "T(t)": "R+d[0]*exp(log(q)*t/h)",
+          "T(#h*d[3]#)": "R+d[0]*q**d[3]"
+        }
+      },
+      "params": {
+        "R": [
+          20,
+          25,
+          30
+        ],
+        "h": [
+          5,
+          10
+        ],
+        "d": [
+          [
+            64,
+            1,
+            2,
+            2
+          ],
+          [
+            64,
+            1,
+            2,
+            3
+          ],
+          [
+            60,
+            1,
+            2,
+            2
+          ],
+          [
+            40,
+            1,
+            2,
+            3
+          ],
+          [
+            54,
+            2,
+            3,
+            2
+          ],
+          [
+            54,
+            2,
+            3,
+            3
+          ],
+          [
+            45,
+            2,
+            3,
+            2
+          ],
+          [
+            64,
+            3,
+            4,
+            2
+          ],
+          [
+            48,
+            3,
+            4,
+            2
+          ],
+          [
+            50,
+            4,
+            5,
+            2
+          ],
+          [
+            50,
+            3,
+            5,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Teh bersuhu $#R+D#^\\circ$C diletakkan di ruangan bersuhu $#R#^\\circ$C. Setelah $#h#$ menit suhunya $#R+D/2#^\\circ$C. Setelah berapa menit, dihitung dari awal, suhunya $#R+D/m#^\\circ$C? Pakai hukum pendinginan Newton.",
+      "ans": "h*log(m)/log(2)",
+      "bad": {
+        "Rational(h*m,2)": [
+          "e_lin_exp",
+          "Itu perbandingan lurus. Selisihnya menjadi setengah tiap $#h#$ menit, jadi penurunannya makin lambat."
+        ],
+        "h*log(Rational(R+D,1)/(R+D/m))/log(2)": [
+          "x_cooling",
+          "Caranya benar, tetapi yang dibandingkan harus selisih dengan $#R#^\\circ$C, bukan suhunya."
+        ],
+        "h*log(m)": [
+          "x_growth",
+          "$k = -\\frac{\\ln 2}{#h#}$. Ke mana $\\ln 2$?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$t =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis modelnya",
+          "line": "T = #R# + #D#e^{kt}",
+          "skill": "x_cooling",
+          "why": "$#R+D# - #R# = #D#$.",
+          "ask": "Berapa selisih suhu awalnya?"
+        },
+        {
+          "do": "Cari $k$",
+          "line": "#D#e^{#h#k} = #D/2# \\;\\Rightarrow\\; k = -\\frac{\\ln 2}{#h#}",
+          "skill": "e_eq_exp",
+          "why": "Setelah $#h#$ menit selisihnya $#R+D/2# - #R# = #D/2#$, tepat setengahnya.",
+          "ask": "Data mana yang menentukan $k$?",
+          "a": "-log(2)/h",
+          "l": "k ="
+        },
+        {
+          "do": "Tulis syarat akhirnya",
+          "line": "#D#e^{kt} = #D/m# \\;\\Rightarrow\\; e^{kt} = \\frac{1}{#m#}",
+          "skill": "b_eq1",
+          "why": "$#R+D/m# - #R# = #D/m#$.",
+          "ask": "Berapa selisihnya saat suhunya $#R+D/m#^\\circ$C?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "e_eq_exp",
+          "why": "$-\\frac{\\ln 2}{#h#}t = -\\ln #m#$.",
+          "ask": "Berapa $t$?",
+          "a": "h*log(m)/log(2)",
+          "l": "t ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "-log(2)/h"
+        },
+        "solve": [
+          "t",
+          [
+            "h*log(m)/log(2)"
+          ]
+        ]
+      },
+      "params": {
+        "R": [
+          20,
+          25,
+          30
+        ],
+        "D": [
+          60
+        ],
+        "m": [
+          3,
+          5,
+          6,
+          10
+        ],
+        "h": [
+          5,
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Minuman bersuhu $#c#^\\circ$C diletakkan di ruangan bersuhu $#R#^\\circ$C, dan $\\dfrac{dT}{dt} = k(T - #R#)$. Mana yang benar?",
+      "right": "$k < 0$ dan suhunya naik",
+      "wrongs": [
+        [
+          "$k > 0$ karena suhunya naik",
+          "a_neg_mul",
+          "$T - #R#$ negatif di sini. Supaya $\\frac{dT}{dt}$ positif, $k$ harus bertanda apa?"
+        ],
+        [
+          "$k < 0$ dan suhunya turun",
+          "a_neg_mul",
+          "Tanda $k$ benar. Hitung tanda $k(T - #R#)$ saat $T = #c#$."
+        ],
+        [
+          "$k$ mendekati $0$ ketika suhunya mendekati $#R#^\\circ$C",
+          "b_param",
+          "$k$ konstanta. Yang mendekati $0$ adalah $T - #R#$."
+        ]
+      ],
+      "msg": "Selisih $T - #R#$ selalu mengecil, jadi $k < 0$ baik untuk benda panas maupun dingin. Negatif kali negatif memberi laju positif.",
+      "params": {
+        "c": [
+          4,
+          5,
+          8,
+          10
+        ],
+        "R": [
+          20,
+          25,
+          30
+        ]
+      }
+    }
+  ]
+}

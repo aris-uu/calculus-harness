@@ -1,0 +1,18 @@
+{
+  "owner": "m_alg8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{\\frac{#p#}{x + h} - \\frac{#p#}{x}}{h}$",
+      "ans": "-p/(x*(x+h))",
+      "bad": {
+        "p/(x*(x+h))": "b_dist_sub",
+        "0": "b_rat_add",
+        "-p/(x+h)": ""
+      },
+      "params": {
+        "p": "1..9"
+      }
+    }
+  ]
+}

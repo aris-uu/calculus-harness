@@ -1,0 +1,7 @@
+{
+  "skill": "i_def",
+  "idea": "Makin tipis persegi panjangnya, makin dekat jumlah Riemann ke luas sebenarnya. Integral tentu adalah limit jumlah itu saat lebar terbesarnya, $\\|P\\|$, menuju nol. Lebarnya boleh berbeda-beda, dan titik contoh $\\bar x_i$ boleh di mana saja dalam bagiannya.",
+  "rule": "\\int_a^b f(x)\\,dx=\\lim_{\\|P\\|\\to0}\\sum_i f(\\bar x_i)\\,\\Delta x_i",
+  "trap": "Hanya memperbanyak bagiannya. Kalau ada satu bagian yang tetap lebar, jumlahnya belum tentu menuju integral.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "x_inv",
+  "idea": "Kalau $f$ naik tegas atau turun tegas, setiap nilai dalam daerah hasil dicapai tepat satu kali, jadi $f$ punya invers. Tanda $f'$ menunjukkannya. Mencari $f^{-1}(b)$ berarti mencari $x$ yang memberi $f(x) = b$.",
+  "rule": "y = f(x) \\iff x = f^{-1}(y)",
+  "ex": 2,
+  "trap": "$f^{-1}(x)$ bukan $\\frac{1}{f(x)}$."
+}

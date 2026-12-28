@@ -1,0 +1,30 @@
+{
+  "owner": "m_arith4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Mobil melaju $#v#$ km/jam selama $#t#$ menit. Berapa km jaraknya?",
+      "ans": "Rational(v*t,60)",
+      "bad": {
+        "v*t": "a_units",
+        "Rational(v,t)": "a_rate"
+      },
+      "where": "v*t%60==0",
+      "params": {
+        "v": [
+          30,
+          40,
+          60,
+          80,
+          90
+        ],
+        "t": [
+          15,
+          20,
+          30,
+          45
+        ]
+      }
+    }
+  ]
+}

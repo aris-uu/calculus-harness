@@ -1,0 +1,104 @@
+{
+  "owner": "x_lk2_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_0^{#r[0]*1#} #c*x#\\sqrt{x^2 + #r[1]**2#}\\,dx$.",
+      "ans": "c*Rational(r[2]**3-r[1]**3,3)",
+      "bad": {
+        "c*Rational(r[2]**3,3)": [
+          "i_sub_def",
+          "Di $x = 0$, $u = #r[1]**2#$, bukan $0$. Batas bawahnya masih menyumbang."
+        ],
+        "2*c*Rational(r[2]**3-r[1]**3,3)": [
+          "i_sub",
+          "$du = 2x\\,dx$, jadi $x\\,dx = \\frac{1}{2}\\,du$. Ke mana faktor $\\frac{1}{2}$?"
+        ],
+        "c*Rational(2*r[0]**3+3*r[1]*r[0]**2,6)": [
+          "b_rad_sum",
+          "$\\sqrt{x^2 + #r[1]**2#}$ tidak sama dengan $x + #r[1]*1#$. Coba $x = #r[0]*1#$."
+        ],
+        "Rational(c,3)*r[0]**Rational(3,2)": [
+          "i_sub_def",
+          "Batas $0$ dan $#r[0]*1#$ milik $x$. Berapa $u$ di kedua batas itu?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Turunan isi akar adalah $2x$.",
+          "ask": "Turunan bagian mana yang muncul di luar akar?",
+          "a": "x**2+r[1]**2",
+          "l": "u ="
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du = 2x\\,dx \\;\\Rightarrow\\; #c*x#\\,dx = #c/2#\\,du",
+          "skill": "i_sub",
+          "why": "Setengah dari $#c#$.",
+          "ask": "$#c*x#\\,dx$ sama dengan berapa $du$?"
+        },
+        {
+          "do": "Ganti batasnya",
+          "line": "x = 0 \\to u = #r[1]**2#, \\quad x = #r[0]*1# \\to u = #r[2]**2#",
+          "skill": "i_sub_def",
+          "why": "$#r[0]**2# + #r[1]**2# = #r[2]**2#$.",
+          "ask": "Berapa $u$ di kedua batas?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "#c/2#\\int_{#r[1]**2#}^{#r[2]**2#} u^{1/2}\\,du = #c/2#\\cdot\\frac{2}{3}\\Big[u^{3/2}\\Big]_{#r[1]**2#}^{#r[2]**2#}",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $\\frac{3}{2}$, lalu dibagi $\\frac{3}{2}$.",
+          "ask": "Apa antiturunan $u^{1/2}$?"
+        },
+        {
+          "do": "Hitung",
+          "line": "#Rational(c,3)#\\left(#r[2]*1#^3 - #r[1]*1#^3\\right)",
+          "skill": "b_exp_fr_eval",
+          "why": "Akar dulu, baru pangkat tiga: $#r[2]**3#$ dan $#r[1]**3#$.",
+          "ask": "Berapa $#r[2]**2#^{3/2}$ dan $#r[1]**2#^{3/2}$?",
+          "a": "c*Rational(r[2]**3-r[1]**3,3)"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*x*sqrt(x**2+r[1]**2)",
+          "x",
+          "0",
+          "r[0]*1"
+        ]
+      },
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            8,
+            6,
+            10
+          ]
+        ],
+        "c": [
+          6,
+          12,
+          18
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "owner": "m_arith1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#b#} - \\dfrac{1}{#c#} \\times (-#d#)$",
+      "ans": "Rational(a,b)+Rational(d,c)",
+      "bad": {
+        "Rational(a,b)-Rational(d,c)": "a_neg_mul",
+        "Rational(a+d,b+c)": "a_fr_add",
+        "(Rational(a,b)-Rational(1,c))*(-d)": "a_order"
+      },
+      "where": "gcd(a,b)==1 and gcd(d,c)==1 and b!=c",
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "b": [
+          2,
+          3,
+          4
+        ],
+        "c": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "d": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

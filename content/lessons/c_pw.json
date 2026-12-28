@@ -1,0 +1,7 @@
+{
+  "skill": "c_pw",
+  "idea": "Setiap baris memasangkan rumus dengan syarat masukan. Cocokkan masukan dengan syarat dulu, baru gunakan rumus di baris itu.",
+  "rule": "f(x)=\\begin{cases}x^2&x<1\\\\2x&x\\ge1\\end{cases}\\quad f(1)=2",
+  "trap": "Di batas, cari baris yang memuat tanda sama dengan.",
+  "ex": 1
+}

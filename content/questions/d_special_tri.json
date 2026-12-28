@@ -1,0 +1,93 @@
+{
+  "owner": "d_special_tri",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Segitiga siku-siku sama kaki punya sisi siku-siku $#a#$. Berapa sisi miringnya?",
+      "ans": "a*sqrt(2)",
+      "bad": {
+        "2*a": [
+          "",
+          "Itu panjang jalan lewat kedua sisi siku-siku. Sisi miring harus lebih pendek dari itu."
+        ],
+        "a": [
+          "",
+          "Sisi miring selalu lebih panjang dari sisi siku-siku."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pakai Pythagoras",
+          "line": "c^2=#a#^2+#a#^2=#2*a*a#",
+          "skill": "d_pyth",
+          "why": "Sama kaki berarti kedua sisi siku-sikunya sama panjang.",
+          "ask": "Berapa jumlah kuadrat kedua sisi yang sama?",
+          "a": "2*a*a",
+          "l": "c^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "b_rad_simp",
+          "why": "$#2*a*a#=#a#^2\\cdot2$, jadi $#a#$ bisa keluar dari akar.",
+          "ask": "Berapa akarnya dalam bentuk sederhana?",
+          "a": "a*sqrt(2)",
+          "l": "c ="
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada segitiga $30^\\circ$-$60^\\circ$-$90^\\circ$ dengan sisi miring $#2*a#$, berapa sisi di depan sudut $60^\\circ$?",
+      "ans": "a*sqrt(3)",
+      "bad": {
+        "a": [
+          "",
+          "Itu sisi di depan $30^\\circ$, sisi yang terpendek."
+        ],
+        "a*sqrt(2)": [
+          "",
+          "Faktor $\\sqrt2$ milik segitiga $45^\\circ$-$45^\\circ$-$90^\\circ$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari sisi terpendek",
+          "why": "Dua segitiga ini menyusun segitiga sama sisi bersisi $#2*a#$. Alasnya terbagi dua.",
+          "ask": "Berapa sisi di depan $30^\\circ$?",
+          "a": "a",
+          "l": "p ="
+        },
+        {
+          "do": "Pakai Pythagoras",
+          "line": "x^2=#2*a#^2-#a#^2=#3*a*a#",
+          "skill": "d_pyth",
+          "why": "Sisi miring dan satu sisi siku-siku sudah diketahui.",
+          "ask": "Berapa kuadrat sisi yang tersisa?",
+          "a": "3*a*a",
+          "l": "x^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "b_rad_simp",
+          "why": "$#3*a*a#=#a#^2\\cdot3$, jadi $#a#$ bisa keluar dari akar.",
+          "ask": "Berapa akarnya dalam bentuk sederhana?",
+          "a": "a*sqrt(3)",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "p": "a",
+          "x^2": "3*a*a",
+          "x": "a*sqrt(3)"
+        }
+      },
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill": "l_cont_fix",
+  "idea": "Kalau limitnya ada, tetapi $f(c)$ tidak ada atau berbeda, cukup satu titik yang diperbaiki: tetapkan $f(c)$ sama dengan limitnya. Ketakkontinuan seperti ini disebut dapat dihapus. Kalau limitnya tidak ada, nilai $f(c)$ apa pun tidak menolong.",
+  "rule": "\\text{Tetapkan } f(c) = \\lim_{x\\to c} f(x)",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -1,
+      5
+    ],
+    "y": [
+      -1,
+      7
+    ],
+    "fns": [
+      "x+2"
+    ],
+    "pts": [
+      [
+        2,
+        4,
+        "open"
+      ],
+      [
+        "2",
+        "k"
+      ]
+    ],
+    "sliders": [
+      [
+        "k",
+        0,
+        6,
+        0.5,
+        1
+      ]
+    ]
+  },
+  "trap": "Mengisi $f(c)$ dengan $0$ karena penyebutnya $0$ di sana."
+}

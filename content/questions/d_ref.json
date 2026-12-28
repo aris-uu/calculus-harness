@@ -1,0 +1,149 @@
+{
+  "owner": "d_ref",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos \\dfrac{#a#\\pi}{#b#}$",
+      "ans": "cos(a*pi/b)",
+      "bad": {
+        "-cos(a*pi/b)": [
+          "d_quad",
+          "Besarnya sudah benar. Di kuadran #s:Q#, koordinat $x$ positif atau negatif?"
+        ]
+      },
+      "let": {
+        "t": "Mod(Rational(a,b),2)",
+        "ref": "Min(t,Abs(t-1),2-t)",
+        "Q": "Piecewise((Symbol('I'),2*t<1),(Symbol('II'),t<1),(Symbol('III'),2*t<3),(Symbol('IV'),True))"
+      },
+      "where": "gcd(a,b)==1 and a>b/2",
+      "steps": [
+        {
+          "do": "Tentukan kuadran",
+          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "skill": "d_rad",
+          "why": "Satu putaran penuh tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+        },
+        {
+          "do": "Cari sudut acuan",
+          "skill": "a_fr_add",
+          "why": "Sumbu-$x$ ada di sudut $0$, $\\pi$, dan $2\\pi$.",
+          "ask": "Berapa jaraknya ke sumbu-$x$ terdekat?",
+          "a": "ref*pi",
+          "l": "\\text{Sudut acuan} ="
+        },
+        {
+          "do": "Hitung besarnya",
+          "skill": "d_special_r",
+          "why": "Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama.",
+          "ask": "Berapa $\\cos$ dari sudut acuannya?",
+          "a": "cos(ref*pi)",
+          "l": "\\cos #ref*pi# ="
+        },
+        {
+          "do": "Beri tanda",
+          "skill": "d_quad",
+          "why": "$\\cos$ mengikuti tanda koordinat $x$.",
+          "ask": "Apa tanda $\\cos$ di kuadran #s:Q#?",
+          "a": "cos(a*pi/b)",
+          "l": "\\cos #a*pi/b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Sudut acuan}": "ref*pi",
+          "\\cos #ref*pi#": "cos(ref*pi)",
+          "\\cos #a*pi/b#": "cos(a*pi/b)"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          11
+        ],
+        "b": [
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sin \\dfrac{#a#\\pi}{#b#}$",
+      "ans": "sin(a*pi/b)",
+      "bad": {
+        "-sin(a*pi/b)": [
+          "d_quad",
+          "Besarnya sudah benar. Di kuadran #s:Q#, koordinat $y$ positif atau negatif?"
+        ]
+      },
+      "let": {
+        "t": "Mod(Rational(a,b),2)",
+        "ref": "Min(t,Abs(t-1),2-t)",
+        "Q": "Piecewise((Symbol('I'),2*t<1),(Symbol('II'),t<1),(Symbol('III'),2*t<3),(Symbol('IV'),True))"
+      },
+      "where": "gcd(a,b)==1 and a>b/2",
+      "steps": [
+        {
+          "do": "Tentukan kuadran",
+          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "skill": "d_rad",
+          "why": "Satu putaran penuh tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+        },
+        {
+          "do": "Cari sudut acuan",
+          "skill": "a_fr_add",
+          "why": "Sumbu-$x$ ada di sudut $0$, $\\pi$, dan $2\\pi$.",
+          "ask": "Berapa jaraknya ke sumbu-$x$ terdekat?",
+          "a": "ref*pi",
+          "l": "\\text{Sudut acuan} ="
+        },
+        {
+          "do": "Hitung besarnya",
+          "skill": "d_special_r",
+          "why": "Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama.",
+          "ask": "Berapa $\\sin$ dari sudut acuannya?",
+          "a": "sin(ref*pi)",
+          "l": "\\sin #ref*pi# ="
+        },
+        {
+          "do": "Beri tanda",
+          "skill": "d_quad",
+          "why": "$\\sin$ mengikuti tanda koordinat $y$.",
+          "ask": "Apa tanda $\\sin$ di kuadran #s:Q#?",
+          "a": "sin(a*pi/b)",
+          "l": "\\sin #a*pi/b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Sudut acuan}": "ref*pi",
+          "\\sin #ref*pi#": "sin(ref*pi)",
+          "\\sin #a*pi/b#": "sin(a*pi/b)"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          11
+        ],
+        "b": [
+          3,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill": "c_sh_v",
+  "idea": "Menambahkan $k$ setelah fungsi dihitung mengubah tinggi setiap titik sebesar $k$. Geser $k$ dan ikuti puncak parabola.",
+  "rule": "y=f(x)+k:\\quad(a,b)\\mapsto(a,b+k)",
+  "viz": {
+    "fns": [
+      {
+        "e": "x**2",
+        "dash": 1
+      },
+      "x**2+k"
+    ],
+    "pts": [
+      [
+        0,
+        "k"
+      ]
+    ],
+    "sliders": [
+      [
+        "k",
+        -4,
+        4,
+        1,
+        -2
+      ]
+    ]
+  },
+  "trap": "Koordinat $x$ tetap.",
+  "ex": 1
+}

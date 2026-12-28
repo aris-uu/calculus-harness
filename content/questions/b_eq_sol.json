@@ -1,0 +1,48 @@
+{
+  "owner": "b_eq_sol",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan penyelesaian $#a#x - #b# = #a*s-b#$?",
+      "right": "$x = #s#$",
+      "wrongs": [
+        [
+          "$x = #a*s-b#$",
+          "",
+          "Itu nilai ruas kanan. Kalau dimasukkan ke $x$, ruas kiri menjadi $#a*(a*s-b)-b#$."
+        ],
+        [
+          "$x = #s+1#$",
+          "",
+          "Hitung $#a#\\cdot#s+1#-#b#$. Apakah hasilnya $#a*s-b#$?"
+        ],
+        [
+          "$x = #s-2#$",
+          "",
+          "Hitung $#a#\\cdot#s-2#-#b#$. Apakah hasilnya $#a*s-b#$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Masukkan ke ruas kiri",
+          "line": "#a#\\cdot#s#-#b#=#a*s#-#b#",
+          "skill": "b_eval",
+          "why": "Persamaan adalah pertanyaan: untuk $x$ berapa kedua ruas sama?",
+          "ask": "Berapa ruas kiri kalau $x$ diganti pilihan ini?"
+        },
+        {
+          "do": "Bandingkan kedua ruas",
+          "line": "#a*s#-#b#=#a*s-b#",
+          "skill": "a_equals",
+          "why": "Pilihan lain memberi nilai yang berbeda dari $#a*s-b#$.",
+          "ask": "Apakah nilainya sama dengan ruas kanan?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..9",
+        "s": "4..8"
+      }
+    }
+  ]
+}

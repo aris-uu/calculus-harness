@@ -1,0 +1,226 @@
+{
+  "owner": "l_pw",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\begin{cases} #x**2+a# & x < #c# \\\\ #b*x+d# & x \\geq #c# \\end{cases}$. Berapa $\\lim\\limits_{x\\to #c#^{#s:s[0]#}} f(x)$?",
+      "ans": "(c**2+a)*s[3]+(b*c+d)*(1-s[3])",
+      "bad": {
+        "(c**2+a)*(1-s[3])+(b*c+d)*s[3]": [
+          "l_onesided",
+          "Itu memakai rumus untuk sisi #s:s[2]#. $x \\to #c#^{#s:s[0]#}$ berarti $x$ mendekat dari #s:s[1]#. Rumus mana yang berlaku di sana?"
+        ]
+      },
+      "where": "c*c+a!=b*c+d",
+      "steps": [
+        {
+          "do": "Pilih rumusnya",
+          "skill": "c_pw",
+          "why": "$x \\to #c#^{#s:s[0]#}$ berarti $x$ mendekat dari #s:s[1]#.",
+          "ask": "Rumus mana yang berlaku di sebelah #s:s[1]# $x = #c#$?",
+          "a": "(x**2+a)*s[3]+(b*x+d)*(1-s[3])",
+          "l": "f(x) ="
+        },
+        {
+          "do": "Masukkan $x = #c#$",
+          "skill": "l_subst",
+          "why": "Rumusnya polinom, jadi limitnya didapat dengan substitusi.",
+          "ask": "Berapa nilai rumus itu di $x = #c#$?",
+          "a": "(c**2+a)*s[3]+(b*c+d)*(1-s[3])",
+          "l": "\\lim\\limits_{x\\to #c#^{#s:s[0]#}} f(x) ="
+        }
+      ],
+      "params": {
+        "c": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "a": [
+          -3,
+          -1,
+          1,
+          2,
+          4
+        ],
+        "b": [
+          -2,
+          2,
+          3
+        ],
+        "d": [
+          -1,
+          1,
+          3,
+          5
+        ],
+        "s": [
+          [
+            "-",
+            "kiri",
+            "kanan",
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "+",
+            "kanan",
+            "kiri",
+            {
+              "$expr": "0"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\begin{cases} #a*x+b# & x < #c# \\\\ #V# & x = #c# \\\\ #x**2+a*c+b-c**2# & x > #c# \\end{cases}$. Berapa $\\lim\\limits_{x\\to #c#} f(x)$?",
+      "ans": "a*c+b",
+      "bad": {
+        "V": [
+          "l_idea",
+          "Itu $f(#c#)$. Limit melihat $x$ di sekitar $#c#$. Rumus mana yang berlaku di kiri dan di kanan?"
+        ]
+      },
+      "where": "a*c+b!=V",
+      "steps": [
+        {
+          "do": "Limit kiri",
+          "skill": "l_onesided",
+          "why": "Untuk $x < #c#$, $f(x) = #a*x+b#$. Masukkan $x = #c#$.",
+          "ask": "Untuk $x < #c#$ rumusnya apa, dan menuju berapa?",
+          "a": "a*c+b",
+          "l": "\\lim\\limits_{x\\to #c#^-} f(x) ="
+        },
+        {
+          "do": "Limit kanan",
+          "skill": "l_onesided",
+          "why": "Untuk $x > #c#$, $f(x) = #x**2+a*c+b-c**2#$. Masukkan $x = #c#$.",
+          "ask": "Untuk $x > #c#$ rumusnya apa, dan menuju berapa?",
+          "a": "a*c+b",
+          "l": "\\lim\\limits_{x\\to #c#^+} f(x) ="
+        },
+        {
+          "do": "Bandingkan",
+          "why": "Kedua sisi sama, jadi limitnya ada. Nilai $f(#c#)$ tidak ikut menentukan.",
+          "ask": "Apakah kedua sisi sama? Apakah $f(#c#) = #V#$ berpengaruh?",
+          "a": "a*c+b",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_-": "a*c+b",
+          "L_+": "a*c+b",
+          "L": "a*c+b"
+        }
+      },
+      "params": {
+        "c": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "a": [
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "b": [
+          -3,
+          -1,
+          1,
+          2,
+          5
+        ],
+        "V": [
+          -4,
+          0,
+          4,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua $x$ tempat $\\lim f(x)$ tidak ada.",
+      "plot": {
+        "x": [
+          -5,
+          5
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          {
+            "e": "x-p+k",
+            "lo": -5,
+            "hi": "p"
+          },
+          {
+            "e": "k-(x-p)/2",
+            "lo": "p",
+            "hi": "r"
+          },
+          {
+            "e": "g-(x-r)/2",
+            "lo": "r",
+            "hi": 5
+          }
+        ],
+        "pts": [
+          [
+            "r",
+            "g"
+          ],
+          [
+            "r",
+            "k-(r-p)/2",
+            "open"
+          ]
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "r"
+        ],
+        "tol": 0.35
+      },
+      "msg": "Di $x = #r#$ limit kiri dan kanan berbeda. Di $x = #p#$ grafiknya hanya bersudut: kedua sisi menuju tinggi yang sama, jadi limitnya ada.",
+      "params": {
+        "p": [
+          -3,
+          -2,
+          -1
+        ],
+        "r": [
+          1,
+          2,
+          3
+        ],
+        "k": [
+          -1,
+          0,
+          1
+        ],
+        "g": [
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

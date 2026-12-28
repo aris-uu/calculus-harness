@@ -1,0 +1,7 @@
+{
+  "skill": "t_rel_setup",
+  "idea": "Setiap “bertambah sekian per detik” adalah turunan terhadap $t$. Tulis dua daftar: yang diketahui dan yang ditanya, masing-masing sebagai turunan. Besaran yang mengecil punya turunan negatif.",
+  "rule": "\\text{“jari-jari bertambah 2 cm/detik”} \\;\\to\\; \\frac{dr}{dt} = 2",
+  "trap": "Mencampur nilai dengan laju. “Saat jari-jarinya $5$ cm” adalah $r = 5$, bukan $\\dfrac{dr}{dt} = 5$.",
+  "ex": 1
+}

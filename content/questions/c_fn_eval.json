@@ -1,0 +1,63 @@
+{
+  "owner": "c_fn_eval",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = #a#x^2 - #b#x$, berapa $f(-#c#)$?",
+      "ans": "a*c**2+b*c",
+      "bad": {
+        "a*c**2-b*c": [
+          "b_eval_neg",
+          "Periksa suku kedua. Apa tanda hasil $-#b#\\cdot(-#c#)$?"
+        ],
+        "-a*c**2+b*c": [
+          "b_eval_neg",
+          "Tanda negatif di dalam $(-#c#)^2$ ikut dikuadratkan."
+        ],
+        "(a*c)**2+b*c": [
+          "b_coef_pow",
+          "Cermati pangkat dua. Apakah $#a#$ juga berada di dalam kurung?"
+        ]
+      },
+      "where": "a*c!=b",
+      "steps": [
+        {
+          "do": "Ganti setiap x",
+          "line": "f(-#c#)=#a#(-#c#)^2-#b#(-#c#)",
+          "why": "Kedua kemunculan $x$ merujuk ke masukan yang sama.",
+          "ask": "Di mana masukan negatif harus ditulis?",
+          "a": "a*c**2+b*c",
+          "l": "f(-#c#) ="
+        },
+        {
+          "do": "Tentukan tanda",
+          "line": "f(-#c#)=#a#\\cdot #c*c#+#b*c#",
+          "skill": "b_eval_neg",
+          "why": "Kuadrat bilangan negatif positif, begitu pula hasil kali dua bilangan negatif.",
+          "ask": "Apa tanda kedua suku setelah dihitung?",
+          "a": "a*c**2+b*c",
+          "l": "f(-#c#) ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "f(-#c#)=#a*c*c#+#b*c#=#a*c*c+b*c#",
+          "skill": "a_order",
+          "why": "Kerjakan perkalian sebelum penjumlahan.",
+          "ask": "Berapa jumlah keduanya?",
+          "a": "a*c**2+b*c",
+          "l": "f(-#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(-#c#)": "a*c**2+b*c"
+        }
+      },
+      "params": {
+        "a": "2..3",
+        "b": "2..6",
+        "c": "1..3"
+      }
+    }
+  ]
+}

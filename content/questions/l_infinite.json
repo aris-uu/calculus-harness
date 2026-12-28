@@ -1,0 +1,284 @@
+{
+  "owner": "l_infinite",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\lim\\limits_{x\\to #c#^{#s:s[1]#}} \\dfrac{#x+a#}{x - #c#}$?",
+      "right": "$#r*oo#$",
+      "wrongs": [
+        [
+          "$#-r*oo#$",
+          "b_sign",
+          "Memang tak hingga, tetapi periksa tandanya. Ambil $x = #d:c+s[0]*Rational(1,10)#$: tanda pembilang apa, tanda penyebut apa?"
+        ],
+        [
+          "$0$",
+          "l_form",
+          "Yang menuju $0$ adalah penyebutnya. Berapa $#c+a#$ dibagi $0{,}01$? Dibagi $0{,}0001$?"
+        ],
+        [
+          "$#c+a#$",
+          "l_form",
+          "Itu limit pembilangnya saja. Penyebutnya menuju $0$, jadi hasil baginya tidak menetap di satu bilangan."
+        ]
+      ],
+      "let": {
+        "r": "sign(c+a)*s[0]"
+      },
+      "steps": [
+        {
+          "do": "Limit pembilang",
+          "skill": "l_subst",
+          "why": "Bukan $0$, sedangkan penyebutnya menuju $0$. Jadi hasil baginya membesar tanpa batas.",
+          "ask": "Menuju berapa pembilangnya?",
+          "a": "c+a",
+          "l": "\\lim\\limits_{x\\to #c#^{#s:s[1]#}} (#x+a#) ="
+        },
+        {
+          "do": "Tanda penyebut",
+          "line": "x - #c# \\text{ #s:s[3]#}",
+          "skill": "b_sign",
+          "why": "Coba $x = #d:c+s[0]*Rational(1,10)#$: $x - #c# = #d:s[0]*Rational(1,10)#$.",
+          "ask": "Di sebelah #s:s[2]# $#c#$, $x - #c#$ positif atau negatif?"
+        },
+        {
+          "do": "Tentukan tandanya",
+          "line": "\\lim\\limits_{x\\to #c#^{#s:s[1]#}} \\dfrac{#x+a#}{x - #c#} = #r*oo#",
+          "skill": "a_neg_div",
+          "why": "Tanda sama memberi positif, tanda berbeda memberi negatif.",
+          "ask": "Gabungkan tanda pembilang dan penyebut."
+        }
+      ],
+      "params": {
+        "c": "1..5",
+        "a": [
+          -8,
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4
+        ],
+        "s": [
+          [
+            {
+              "$expr": "1"
+            },
+            "+",
+            "kanan",
+            "positif"
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            "-",
+            "kiri",
+            "negatif"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "signs",
+      "prompt": "Lengkapi tabel tanda untuk $f(x) = \\dfrac{x #+-a#}{x #+-c#}$. (TD = tidak terdefinisi)",
+      "points": [
+        "a",
+        "c"
+      ],
+      "rows": [
+        [
+          "$#x-a#$",
+          "-++",
+          "0+"
+        ],
+        [
+          "$#x-c#$",
+          "--+",
+          "-0"
+        ],
+        [
+          "$f(x)$",
+          "+-+",
+          "0u"
+        ]
+      ],
+      "where": "a<c",
+      "msg": "Di kiri $#c#$ tandanya negatif dan di kanan positif. Karena penyebutnya menuju $0$ di sana, $\\lim\\limits_{x\\to #c#^-} f(x) = -\\infty$ dan $\\lim\\limits_{x\\to #c#^+} f(x) = \\infty$.",
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "c": [
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\lim\\limits_{x\\to #c#} \\dfrac{#x+a#}{(x - #c#)^2}$?",
+      "right": "$#r*oo#$",
+      "wrongs": [
+        [
+          "$#-r*oo#$",
+          "b_sign",
+          "Penyebutnya kuadrat, jadi selalu positif. Tandanya ditentukan pembilang. Berapa $#c# #+a#$?"
+        ],
+        [
+          "Tidak ada, karena kiri $#-r*oo#$ dan kanan $#r*oo#$",
+          "a_pow_neg",
+          "Itu terjadi untuk $x - #c#$ tanpa kuadrat. Apa tanda $(x - #c#)^2$ di kiri $#c#$?"
+        ],
+        [
+          "$#c+a#$",
+          "l_form",
+          "Itu limit pembilangnya saja. Penyebutnya menuju $0$."
+        ]
+      ],
+      "let": {
+        "r": "sign(c+a)"
+      },
+      "steps": [
+        {
+          "do": "Limit pembilang",
+          "skill": "l_subst",
+          "why": "Bukan $0$, jadi bentuknya $\\dfrac{k}{0}$.",
+          "ask": "Menuju berapa pembilangnya?",
+          "a": "c+a",
+          "l": "\\lim\\limits_{x\\to #c#} (#x+a#) ="
+        },
+        {
+          "do": "Tanda penyebut",
+          "line": "(x - #c#)^2 > 0",
+          "skill": "a_pow_neg",
+          "why": "Kuadrat bilangan bukan nol selalu positif, dari sisi mana pun.",
+          "ask": "Tanda $(x - #c#)^2$ di kiri dan kanan $#c#$?"
+        },
+        {
+          "do": "Simpulkan",
+          "line": "\\lim\\limits_{x\\to #c#} \\dfrac{#x+a#}{(x - #c#)^2} = #r*oo#",
+          "skill": "l_onesided",
+          "why": "Ya, tandanya sama di kiri dan kanan, jadi boleh ditulis sebagai satu limit.",
+          "ask": "Apakah kedua sisi memberi hasil yang sama?"
+        }
+      ],
+      "params": {
+        "c": "1..5",
+        "a": [
+          -9,
+          -8,
+          -7,
+          -6,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\lim\\limits_{x\\to #c#^{#s:s[1]#}} \\dfrac{#x+a#}{#expand((x-c)*(x-b))#}$?",
+      "right": "$#r*oo#$",
+      "wrongs": [
+        [
+          "$#-r*oo#$",
+          "b_sign",
+          "Faktorkan penyebutnya, lalu periksa tanda tiap faktor di $x = #d:c+s[0]*Rational(1,10)#$. Ada berapa yang negatif?"
+        ],
+        [
+          "$0$",
+          "l_form",
+          "Pembilangnya menuju $#c+a#$, bukan $0$. Yang menuju $0$ adalah penyebutnya."
+        ],
+        [
+          "$#c+a#$",
+          "l_form",
+          "Itu limit pembilangnya saja. Berapa nilai penyebutnya di $x = #c#$?"
+        ]
+      ],
+      "let": {
+        "r": "sign(c+a)*s[0]*sign(c-b)"
+      },
+      "where": "b!=c",
+      "steps": [
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_fac_tri",
+          "why": "Faktor $x - #c#$ yang menuju $0$.",
+          "ask": "Faktorkan penyebutnya.",
+          "a": "(x-c)*(x-b)",
+          "l": "#expand((x-c)*(x-b))# ="
+        },
+        {
+          "do": "Tanda faktor lain",
+          "skill": "l_subst",
+          "why": "Bagian ini punya tanda yang tetap di dekat $x = #c#$.",
+          "ask": "Tanpa faktor $x - #c#$, sisanya menuju berapa?",
+          "a": "Rational(c+a,c-b)",
+          "l": "\\lim\\limits_{x\\to #c#^{#s:s[1]#}} \\dfrac{#x+a#}{#x-b#} ="
+        },
+        {
+          "do": "Tanda faktor yang menuju 0",
+          "line": "x - #c# \\to 0,\\ \\text{#s:s[3]#}",
+          "skill": "b_sign",
+          "why": "Coba $x = #d:c+s[0]*Rational(1,10)#$.",
+          "ask": "Di sebelah #s:s[2]# $#c#$, tanda $x - #c#$ apa?"
+        },
+        {
+          "do": "Gabungkan",
+          "line": "\\lim\\limits_{x\\to #c#^{#s:s[1]#}} \\dfrac{#x+a#}{#expand((x-c)*(x-b))#} = #r*oo#",
+          "skill": "a_neg_div",
+          "why": "Bilangan bukan nol dibagi bilangan yang mendekati nol: besarnya tak terbatas, tandanya dari kedua bagian itu.",
+          "ask": "Tanda akhirnya apa?"
+        }
+      ],
+      "params": {
+        "c": "1..5",
+        "b": [
+          -2,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "s": [
+          [
+            {
+              "$expr": "1"
+            },
+            "+",
+            "kanan",
+            "positif"
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            "-",
+            "kiri",
+            "negatif"
+          ]
+        ]
+      }
+    }
+  ]
+}

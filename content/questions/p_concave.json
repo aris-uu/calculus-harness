@@ -1,0 +1,113 @@
+{
+  "owner": "p_concave",
+  "questions": [
+    {
+      "kind": "signs",
+      "prompt": "Lengkapi tabel tanda untuk menentukan kecekungan $f(x)=#k*(x**4-6*a*a*x*x)+b*x#$.",
+      "points": [
+        "-a",
+        "a"
+      ],
+      "rows": [
+        [
+          "$f''(x)$",
+          {
+            "$gen": "outer_signs",
+            "args": {}
+          },
+          "00"
+        ]
+      ],
+      "let": {
+        "left": "'+' if k>0 else '-'",
+        "middle": "'-' if k>0 else '+'"
+      },
+      "steps": [
+        {
+          "do": "Cari kemiringan",
+          "skill": "t_lin",
+          "why": "Turunkan tiap suku terhadap $x$.",
+          "ask": "Berapa turunan pertama?",
+          "a": "k*(4*x**3-12*a*a*x)+b",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Turunkan lagi",
+          "line": "f''(x)=#12*k#(x-#a#)(x+#a#)",
+          "skill": "t_high",
+          "why": "Hasilnya $#12*k#(x^2-#a*a#)$. Faktorkan selisih kuadrat.",
+          "ask": "Bagaimana kemiringannya berubah?",
+          "a": "12*k*(x-a)*(x+a)",
+          "l": "f''(x)="
+        },
+        {
+          "do": "Baca tanda",
+          "line": "#s:left#\\quad 0\\quad #s:middle#\\quad 0\\quad #s:left#",
+          "why": "Untuk $-#a#<x<#a#$ kedua faktor berlainan tanda. Kalikan tandanya dengan tanda $#12*k#$. Hasil positif berarti cekung ke atas, negatif berarti cekung ke bawah.",
+          "ask": "Di mana kemiringan berkurang?"
+        }
+      ],
+      "params": {
+        "k": [
+          -1,
+          1
+        ],
+        "a": "1..4",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada suatu selang, $f'$ naik dari $-#a#$ ke $-#b#$. Seperti apa grafik $f$ di situ?",
+      "right": "Turun dan cekung ke atas",
+      "wrongs": [
+        [
+          "Naik dan cekung ke atas",
+          "p_mono",
+          "$f'$ memang naik. Apakah nilainya sudah positif?"
+        ],
+        [
+          "Turun dan cekung ke bawah",
+          "",
+          "Bandingkan $-#a#$ dan $-#b#$. Apakah kemiringannya berkurang?"
+        ]
+      ],
+      "msg": "Kemiringannya negatif, tetapi makin mendekati nol. Jadi grafik turun makin landai.",
+      "params": {
+        "a": "5..9",
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Grafik ini menunjukkan $f'$. Ketuk bagian tempat grafik $f$ cekung ke bawah.",
+      "plot": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -4,
+          5
+        ],
+        "fns": [
+          "b-(x-a)**2/3"
+        ]
+      },
+      "task": {
+        "t": "region",
+        "cuts": [
+          "a"
+        ],
+        "ok": [
+          1
+        ]
+      },
+      "msg": "Di kanan $x=#a#$ grafik $f'$ turun, jadi kemiringan grafik $f$ berkurang.",
+      "params": {
+        "a": "-1..1",
+        "b": "1..3"
+      }
+    }
+  ]
+}

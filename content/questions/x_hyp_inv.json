@@ -1,0 +1,408 @@
+{
+  "owner": "x_hyp_inv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tulis $#s:f[0]#\\left(#Rational(f[1],f[2])#\\right)$ sebagai $\\ln$ dari satu bilangan.",
+      "ans": "log(Rational(f[1]+f[3],f[2]))",
+      "bad": {
+        "Rational(f[1]+f[3],f[2])": [
+          "e_ln",
+          "Itu $e^y$. Nilai $y$ sendiri masih perlu $\\ln$."
+        ],
+        "log(Rational(f[3],f[2]))": [
+          "x_hyp_inv",
+          "Itu $\\ln$ dari akarnya saja. Di dalam $\\ln$ masih ada $x +$."
+        ],
+        "log(Rational(f[1],f[2])+sqrt(Abs(Rational(f[1],f[2])**2-f[4])))": [
+          "x_hyp_inv",
+          "Periksa tanda di bawah akar. $\\sinh^{-1}$ memakai $+1$, $\\cosh^{-1}$ memakai $-1$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih rumusnya",
+          "line": "\\ln\\left(x + \\sqrt{x^2 #s:f[5]# 1}\\right)",
+          "why": "Tandanya berasal dari $\\cosh^2 - \\sinh^2 = 1$.",
+          "ask": "Plus atau minus di bawah akar?"
+        },
+        {
+          "do": "Hitung akarnya",
+          "line": "\\sqrt{#Rational(f[1],f[2])**2# #s:f[5]# 1} = \\sqrt{#Rational(f[3],f[2])**2#} = #Rational(f[3],f[2])#",
+          "skill": "a_sqrt",
+          "why": "$1 = \\frac{#f[2]**2#}{#f[2]**2#}$. Pembilangnya menjadi kuadrat sempurna.",
+          "ask": "Berapa akarnya?"
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "\\ln\\left(#Rational(f[1],f[2])# + #Rational(f[3],f[2])#\\right) = \\ln #Rational(f[1]+f[3],f[2])#",
+          "skill": "a_fr_add1",
+          "why": "Penyebutnya sudah sama.",
+          "ask": "Berapa isi $\\ln$?",
+          "a": "log(Rational(f[1]+f[3],f[2]))"
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "Rational(f[1],f[2])",
+          "y": "log(Rational(f[1]+f[3],f[2]))"
+        }
+      },
+      "params": {
+        "f": [
+          [
+            "\\sinh^{-1}",
+            3,
+            4,
+            5,
+            1,
+            "+"
+          ],
+          [
+            "\\sinh^{-1}",
+            4,
+            3,
+            5,
+            1,
+            "+"
+          ],
+          [
+            "\\sinh^{-1}",
+            5,
+            12,
+            13,
+            1,
+            "+"
+          ],
+          [
+            "\\sinh^{-1}",
+            12,
+            5,
+            13,
+            1,
+            "+"
+          ],
+          [
+            "\\sinh^{-1}",
+            8,
+            15,
+            17,
+            1,
+            "+"
+          ],
+          [
+            "\\sinh^{-1}",
+            15,
+            8,
+            17,
+            1,
+            "+"
+          ],
+          [
+            "\\sinh^{-1}",
+            7,
+            24,
+            25,
+            1,
+            "+"
+          ],
+          [
+            "\\cosh^{-1}",
+            5,
+            4,
+            3,
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh^{-1}",
+            5,
+            3,
+            4,
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh^{-1}",
+            13,
+            12,
+            5,
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh^{-1}",
+            13,
+            5,
+            12,
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh^{-1}",
+            17,
+            15,
+            8,
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh^{-1}",
+            17,
+            8,
+            15,
+            -1,
+            "-"
+          ],
+          [
+            "\\cosh^{-1}",
+            25,
+            24,
+            7,
+            -1,
+            "-"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\sinh^{-1}(#a*x**n#)$.",
+      "ans": "a*n*x**(n-1)/sqrt(a**2*x**(2*n)+1)",
+      "bad": {
+        "1/sqrt(a**2*x**(2*n)+1)": [
+          "t_chain",
+          "Turunan luarnya benar. Turunan isinya belum dikalikan."
+        ],
+        "a*n*x**(n-1)/sqrt(a*x**(2*n)+1)": [
+          "b_coef_pow",
+          "$(#a*x**n#)^2$ juga mengkuadratkan $#a#$."
+        ],
+        "a*n*x**(n-1)*cosh(a*x**n)": [
+          "x_hyp_inv",
+          "Itu turunan $\\sinh$. Di sini $\\sinh^{-1}$, inversnya."
+        ],
+        "a*n*x**(n-1)/(a**2*x**(2*n)+1)": [
+          "x_invtrig_d",
+          "Tanpa akar, itu rumus untuk $\\tan^{-1}$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunan dasarnya",
+          "line": "\\frac{d}{du}\\sinh^{-1}u = \\frac{1}{\\cosh(\\sinh^{-1}u)} = \\frac{1}{\\sqrt{u^2 + 1}}",
+          "skill": "x_inv_d",
+          "why": "Turunan invers adalah kebalikan turunan fungsinya, dan $\\cosh = \\sqrt{\\sinh^2 + 1}$.",
+          "ask": "Berapa turunan $\\sinh^{-1}u$?"
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_pow",
+          "why": "$u = #a*x**n#$.",
+          "ask": "Berapa turunan isinya?",
+          "a": "a*n*x**(n-1)",
+          "l": "u' ="
+        },
+        {
+          "do": "Kuadratkan isinya",
+          "skill": "b_exp_dist",
+          "why": "Koefisiennya ikut dikuadratkan.",
+          "ask": "Berapa $u^2$?",
+          "a": "a**2*x**(2*n)",
+          "l": "u^2 ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "t_chain",
+          "why": "$\\frac{u'}{\\sqrt{u^2 + 1}}$.",
+          "ask": "Bagaimana semuanya digabung?",
+          "a": "a*n*x**(n-1)/sqrt(a**2*x**(2*n)+1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "log(a*x**n+sqrt(a**2*x**(2*n)+1))",
+          "y'": "a*n*x**(n-1)/sqrt(a**2*x**(2*n)+1)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "n": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_0^{#r[0]*j#} \\frac{dx}{\\sqrt{x^2 + #(r[1]*j)**2#}}$. Tulis sebagai $\\ln$ dari satu bilangan.",
+      "ans": "log(Rational(r[0]+r[2],r[1]))",
+      "bad": {
+        "log(Rational(r[0]*j+r[2]*j,1))": [
+          "i_ftc2",
+          "Batas atasnya benar. Di $x = 0$ antiturunannya $\\ln #r[1]*j#$, bukan $0$."
+        ],
+        "atan(Rational(r[0],r[1]))/(r[1]*j)": [
+          "x_invtrig_int",
+          "$\\tan^{-1}$ muncul kalau penyebutnya tanpa akar."
+        ],
+        "asin(Rational(min(r[0],r[1]),r[2]))": [
+          "x_invtrig_int",
+          "$\\sin^{-1}$ muncul kalau di bawah akar ada konstanta dikurangi $x^2$."
+        ]
+      },
+      "let": {
+        "b": "r[1]*j"
+      },
+      "where": "r[0]*j<=15 and r[1]*j<=15",
+      "steps": [
+        {
+          "do": "Substitusi",
+          "line": "x = #b#u, \\quad dx = #b#\\,du",
+          "skill": "i_sub",
+          "why": "$\\sqrt{#b**2#u^2 + #b**2#} = #b#\\sqrt{u^2 + 1}$, dan $#b#$ tercoret dengan $dx$.",
+          "ask": "Bagaimana membuat bentuk $\\sqrt{u^2 + 1}$?"
+        },
+        {
+          "do": "Antiturunan",
+          "line": "\\int_0^{#Rational(r[0],r[1])#} \\frac{du}{\\sqrt{u^2 + 1}} = \\Big[\\sinh^{-1}u\\Big]_0^{#Rational(r[0],r[1])#}",
+          "skill": "i_sub_def",
+          "why": "$u = \\frac{x}{#b#}$.",
+          "ask": "Berapa batasnya dalam $u$, dan apa antiturunannya?"
+        },
+        {
+          "do": "Isi batasnya",
+          "line": "\\sinh^{-1}#Rational(r[0],r[1])# - 0",
+          "skill": "i_ftc2",
+          "why": "$\\sinh 0 = 0$.",
+          "ask": "Berapa $\\sinh^{-1}0$?"
+        },
+        {
+          "do": "Tulis dengan ln",
+          "line": "\\ln\\left(#Rational(r[0],r[1])# + #Rational(r[2],r[1])#\\right)",
+          "why": "$\\sqrt{#Rational(r[0],r[1])**2# + 1} = #Rational(r[2],r[1])#$.",
+          "ask": "Berapa $\\ln\\left(u + \\sqrt{u^2 + 1}\\right)$ di sana?",
+          "a": "log(Rational(r[0]+r[2],r[1]))"
+        }
+      ],
+      "work": {
+        "integral": [
+          "1/sqrt(x**2+(r[1]*j)**2)",
+          "x",
+          "0",
+          "r[0]*j"
+        ]
+      },
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            15,
+            8,
+            17
+          ]
+        ],
+        "j": "1..3"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Urutkan langkah untuk menurunkan rumus $y = \\sinh^{-1}x$.",
+      "items": [
+        "$x = \\dfrac{e^y - e^{-y}}{2}$",
+        "$e^{2y} - 2xe^y - 1 = 0$",
+        "$e^y = x \\pm \\sqrt{x^2 + 1}$",
+        "$e^y = x + \\sqrt{x^2 + 1}$, karena $e^y > 0$",
+        "$y = \\ln\\left(x + \\sqrt{x^2 + 1}\\right)$"
+      ],
+      "extra": [
+        "$e^y - e^{-y} = 1$"
+      ],
+      "msg": "Setelah dikalikan $e^y$, persamaannya kuadrat dalam $e^y$. Akar yang bertanda minus dibuang karena $\\sqrt{x^2 + 1} > x$ membuatnya negatif."
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x>1$, turunkan $y=\\cosh^{-1}(#a#x-#a-1#)$.",
+      "ans": "a/sqrt((a*x-a+1)**2-1)",
+      "bad": {
+        "1/sqrt((a*x-a+1)**2-1)": [
+          "t_chain",
+          "Sudah memakai turunan luar. Berapa laju perubahan isinya?"
+        ],
+        "a/sqrt((a*x-a+1)**2+1)": [
+          "",
+          "Gunakan $\\sinh^2 y=\\cosh^2 y-1$. Apa tanda di depan satu?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Balik hubungan",
+          "line": "\\cosh y=u=#a#x-#a-1#>1",
+          "why": "Untuk $u>1$, nilai utama $y$ positif.",
+          "ask": "Fungsi apa yang membatalkan inversnya?"
+        },
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "\\sinh y\\cdot y'=#a#",
+          "skill": "t_implicit",
+          "why": "Karena $y$ bergantung pada $x$, turunan $\\cosh y$ memuat faktor $y'$.",
+          "ask": "Apa turunan kedua ruas terhadap $x$?"
+        },
+        {
+          "do": "Pilih akar positif",
+          "line": "\\sinh y=\\sqrt{u^2-1}",
+          "skill": "x_hyp",
+          "why": "Identitas $\\cosh^2y-\\sinh^2y=1$ menentukan kuadratnya. Untuk $y>0$, $\\sinh y>0$.",
+          "ask": "Bagaimana menyatakan sinus hiperbolik dalam $u$?"
+        },
+        {
+          "do": "Bagi kedua ruas",
+          "why": "Karena $u>1$, penyebutnya positif.",
+          "ask": "Berapa hasil bagi setelah memasukkan kembali $u$?",
+          "a": "a/sqrt((a*x-a+1)**2-1)",
+          "l": "y'="
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "a*x-a+1",
+          "u'": "a",
+          "y'": "a/sqrt((a*x-a+1)**2-1)"
+        }
+      },
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

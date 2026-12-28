@@ -1,0 +1,87 @@
+{
+  "owner": "c_va",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Pada grafik $y = \\dfrac{x^2 - #a*a#}{x - #a#}$, di $x = #a#$ terdapat",
+      "right": "lubang",
+      "wrongs": [
+        [
+          "asimtot tegak",
+          "",
+          "Apakah penyebut masih nol setelah disederhanakan?"
+        ],
+        [
+          "titik potong sumbu-$x$",
+          "",
+          "Untuk menjadi titik potong, fungsi harus terdefinisi di sana."
+        ],
+        [
+          "titik biasa",
+          "",
+          "Periksa penyebut pada rumus awal."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Faktorkan pembilang",
+          "line": "\\frac{(x-#a#)(x+#a#)}{x-#a#}=x+#a#,\\quad x\\ne #a#",
+          "skill": "b_fac_ds",
+          "why": "Selisih kuadrat memuat faktor yang sama dengan penyebut.",
+          "ask": "Faktor apa yang sama di atas dan bawah?"
+        },
+        {
+          "do": "Periksa titik terlarang",
+          "line": "(#a#,#2*a#)\\ \\text{berlubang}",
+          "why": "Garis mendekati tinggi $#2*a#$, tetapi fungsi asal tidak terdefinisi di titik itu.",
+          "ask": "Tinggi berapa yang didekati saat $x$ mendekati $#a#$?"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Asimtot tegak $y = \\dfrac{x}{(x - #a#)(x + #b#)}$ adalah",
+      "right": "$x = #a#$ dan $x = -#b#$",
+      "wrongs": [
+        [
+          "$x = 0$",
+          "",
+          "Pada $x=0$ pembilang yang nol."
+        ],
+        [
+          "$x = -#a#$ dan $x = #b#$",
+          "",
+          "Masukkan kedua nilai itu ke faktor penyebut. Faktor mana yang nol?"
+        ],
+        [
+          "$y = 1$",
+          "",
+          "Asimtot tegak ditulis dengan $x$ tetap."
+        ]
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Nolkan penyebut",
+          "line": "(x-#a#)(x+#b#)=0",
+          "skill": "b_zero",
+          "why": "Pembagian bisa tidak terdefinisi saat salah satu faktor nol.",
+          "ask": "Apa pembuat nol tiap faktor?"
+        },
+        {
+          "do": "Periksa pembilang",
+          "line": "x=#a#,\\quad x=-#b#",
+          "why": "Pembilang tak nol di kedua nilai itu, jadi besar hasil bagi tumbuh tanpa batas saat mendekatinya.",
+          "ask": "Adakah faktor penyebut yang bisa dicoret?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5"
+      }
+    }
+  ]
+}

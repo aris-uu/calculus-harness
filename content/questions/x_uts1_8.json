@@ -1,0 +1,95 @@
+{
+  "owner": "x_uts1_8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #x**3+q*x#$ pada $[0, #b#]$. Tentukan kemiringan tali busur dari $x = 0$ ke $x = #b#$, lalu bilangan $c$ yang dijamin Teorema Nilai Rata-rata.",
+      "ans": [
+        "b*b+q",
+        "b/sqrt(3)"
+      ],
+      "bad": {
+        "b**3+q*b": [
+          "c_avg",
+          "Itu $f(#b#) - f(0)$. Bagi dengan panjang selangnya."
+        ],
+        "Rational(b*b,3)": [
+          "b_q_sqrt",
+          "Itu $c^2$. Berapa $c$?"
+        ],
+        "-b/sqrt(3)": [
+          "p_mvt",
+          "$c$ harus terletak di dalam $(0, #b#)$."
+        ],
+        "Rational(b,2)": [
+          "p_mvt",
+          "$c$ di tengah selang hanya pasti untuk fungsi kuadrat. Selesaikan $f'(c) = #b*b+q#$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "kemiringan $=$",
+        "$c =$"
+      ],
+      "where": "b*b+q>0 and 6*(b*b+q) not in (6*(b**3+q*b),2*b*b,3*b)",
+      "steps": [
+        {
+          "do": "Kemiringan tali busur",
+          "line": "\\frac{f(#b#) - f(0)}{#b# - 0} = \\frac{#b**3+q*b#}{#b#} = #b*b+q#",
+          "skill": "c_avg",
+          "why": "$f(0) = 0$.",
+          "ask": "Berapa perubahan rata-rata $f$ pada selang itu?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "$f$ polinom, jadi kontinu dan terdiferensialkan. Syarat teoremanya terpenuhi.",
+          "ask": "Berapa $f'(x)$?",
+          "a": "3*x**2+q",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Samakan",
+          "line": "3c^2 #+q# = #b*b+q# \\;\\Rightarrow\\; c^2 = \\frac{#b*b#}{3}",
+          "skill": "p_mvt",
+          "why": "Teorema itu menjamin ada $c$ dengan $f'(c)$ sama dengan kemiringan tali busur.",
+          "ask": "Persamaan apa yang dipenuhi $c$?"
+        },
+        {
+          "do": "Pilih yang di dalam selang",
+          "line": "c = \\frac{#b#}{\\sqrt{3}}",
+          "skill": "b_q_sqrt",
+          "why": "$-\\frac{#b#}{\\sqrt{3}}$ berada di luar selang.",
+          "ask": "Akar mana yang terletak di $(0, #b#)$?",
+          "a": "b/sqrt(3)",
+          "l": "c ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "3*x**2+q",
+          "f'(c)": "3*c**2+q"
+        },
+        "solve": [
+          "c",
+          [
+            "b/sqrt(3)",
+            "-b/sqrt(3)"
+          ]
+        ]
+      },
+      "params": {
+        "b": "2..5",
+        "q": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

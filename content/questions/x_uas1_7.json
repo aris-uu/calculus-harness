@@ -1,0 +1,98 @@
+{
+  "owner": "x_uas1_7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #k*x#\\tan^{-1}\\left(\\frac{x}{#a#}\\right)$, lalu pakai hasilnya untuk menghitung $J = \\displaystyle\\int_0^{#a#} #k#\\tan^{-1}\\left(\\frac{x}{#a#}\\right)dx$.",
+      "ans": [
+        "k*atan(x/a)+k*a*x/(x**2+a*a)",
+        "k*a*pi/4-Rational(k*a,2)*log(2)"
+      ],
+      "bad": {
+        "k*a*x/(x**2+a*a)": [
+          "t_prod",
+          "$#k*x#$ dan $\\tan^{-1}$ dikalikan, jadi turunannya dua suku."
+        ],
+        "k*atan(x/a)+k*a*a*x/(x**2+a*a)": [
+          "t_chain",
+          "Turunan isinya, $\\frac{1}{#a#}$, belum dikalikan."
+        ],
+        "k*a*pi/4": [
+          "i_ftc2",
+          "Integral $y'$ juga memuat suku $\\frac{#k*a*x#}{x^2 + #a*a#}$. Suku itu harus dikurangkan."
+        ],
+        "k*a*pi/4+Rational(k*a,2)*log(2)": [
+          "b_eq2",
+          "Suku $\\ln$ berada di ruas yang sama dengan $J$. Saat dipindahkan, tandanya berubah."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$",
+        "$J =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan $\\\\tan^{-1}$",
+          "line": "\\left[\\tan^{-1}\\frac{x}{#a#}\\right]' = \\frac{1}{1 + \\frac{x^2}{#a*a#}}\\cdot\\frac{1}{#a#} = \\frac{#a#}{x^2 + #a*a#}",
+          "skill": "x_invtrig_d",
+          "why": "Turunan $\\tan^{-1}u$ adalah $\\frac{u'}{1 + u^2}$. Kalikan atas dan bawah dengan $#a*a#$.",
+          "ask": "Berapa turunan $\\tan^{-1}\\frac{x}{#a#}$?"
+        },
+        {
+          "do": "Aturan hasil kali",
+          "line": "y' = #k#\\tan^{-1}\\frac{x}{#a#} + \\frac{#k*a*x#}{x^2 + #a*a#}",
+          "skill": "t_prod",
+          "why": "Turunan yang pertama kali yang kedua, ditambah yang pertama kali turunan yang kedua.",
+          "ask": "Berapa $y'$?",
+          "a": "k*atan(x/a)+k*a*x/(x**2+a*a)",
+          "l": "y' ="
+        },
+        {
+          "do": "Integralkan kedua ruas",
+          "line": "\\Big[y\\Big]_0^{#a#} = J + \\int_0^{#a#} \\frac{#k*a*x#}{x^2 + #a*a#}\\,dx",
+          "skill": "i_ftc2",
+          "why": "Suku pertama $y'$ adalah integran $J$.",
+          "ask": "Di mana $J$ muncul?"
+        },
+        {
+          "do": "Hitung ruas kiri",
+          "line": "y(#a#) - y(0) = #k*a#\\tan^{-1}1 = #k*a*pi/4#",
+          "skill": "x_invtrig",
+          "why": "$\\tan\\frac{\\pi}{4} = 1$.",
+          "ask": "Berapa $\\tan^{-1}1$?"
+        },
+        {
+          "do": "Hitung integral sisanya",
+          "line": "\\left[#Rational(k*a,2)#\\ln(x^2 + #a*a#)\\right]_0^{#a#} = #Rational(k*a,2)#\\ln 2",
+          "skill": "x_ln_int",
+          "why": "$2x$ adalah turunan $x^2 + #a*a#$, dan $\\ln #2*a*a# - \\ln #a*a# = \\ln 2$.",
+          "ask": "Pembilangnya turunan dari apa?"
+        },
+        {
+          "do": "Selesaikan untuk $J$",
+          "skill": "b_eq2",
+          "why": "Pindahkan suku $\\ln$ ke ruas kiri.",
+          "ask": "Berapa $J$?",
+          "a": "k*a*pi/4-Rational(k*a,2)*log(2)",
+          "l": "J ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "k*atan(x/a)+k*a*x/(x**2+a*a)"
+        },
+        "integral": [
+          "k*atan(x/a)",
+          "x",
+          "0",
+          "a"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "k": "2..5"
+      }
+    }
+  ]
+}

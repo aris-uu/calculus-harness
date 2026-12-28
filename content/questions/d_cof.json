@@ -1,0 +1,98 @@
+{
+  "owner": "d_cof",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:f[0]#\\left(\\dfrac{\\pi}{2} - #v#\\right)$ sama dengan",
+      "right": "$#s:f[1]# #v#$",
+      "wrongs": [
+        [
+          "$-#s:f[0]# #v#$",
+          "",
+          "Coba $#v#=0$. Apakah kedua nilainya sama?"
+        ],
+        [
+          "$-#s:f[1]# #v#$",
+          "",
+          "Kalau $#v#$ lancip, $\\frac\\pi2-#v#$ juga lancip. Bisakah nilainya negatif?"
+        ],
+        [
+          "$\\dfrac{\\pi}{2} - #s:f[0]# #v#$",
+          "d_trig_fn",
+          "Seluruh $\\frac\\pi2-#v#$ adalah masukan $#s:f[0]#$. Pengurangannya tidak bisa dikeluarkan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Gambar segitiganya",
+          "line": "\\alpha=\\frac{\\pi}{2}-#v#",
+          "skill": "d_angles",
+          "why": "Ketiga sudutnya berjumlah $\\pi$, dan satu di antaranya $\\frac\\pi2$.",
+          "ask": "Di segitiga siku-siku bersudut $#v#$, berapa sudut lancip satunya?"
+        },
+        {
+          "do": "Bandingkan sisinya",
+          "line": "#s:f[0]#\\alpha=\\frac{\\text{#s:f[2]#}}{\\text{miring}}=#s:f[1]# #v#",
+          "skill": "d_ratio",
+          "why": "Nama sisinya dilihat dari $#v#$. Untuk sudut yang tidak lancip, rumusnya tetap berlaku.",
+          "ask": "Sisi yang dipakai $#s:f[0]#\\alpha$ terletak di mana kalau dilihat dari $#v#$?"
+        }
+      ],
+      "params": {
+        "f": [
+          [
+            "\\cos",
+            "\\sin",
+            "depan"
+          ],
+          [
+            "\\sin",
+            "\\cos",
+            "samping"
+          ]
+        ],
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $\\sin x=\\dfrac{#a#}{#b#}$, hitung $\\cos(\\pi/2-x)$.",
+      "ans": "a/b",
+      "bad": {
+        "-a/b": [
+          "",
+          "Periksa tanda dengan memilih sudut lancip."
+        ],
+        "sqrt(b**2-a**2)/b": [
+          "",
+          "Ini nilai $|\\cos x|$. Sudut yang ditanyakan adalah komplemen $x$."
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Gunakan komplemen",
+          "line": "\\cos(\\pi/2-x)=\\sin x=#a/b#",
+          "why": "Pada lingkaran satuan, pencerminan terhadap garis $y=x$ menukar kedua koordinat.",
+          "ask": "Fungsi apa yang berubah menjadi cosinus sudut komplemen?",
+          "a": "a/b",
+          "l": "\\cos(\\pi/2-x)="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "3..10"
+      }
+    }
+  ]
+}

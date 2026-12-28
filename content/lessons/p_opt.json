@@ -1,0 +1,7 @@
+{
+  "skill": "p_opt",
+  "idea": "Tulis fungsi tujuan satu variabel beserta batasnya. Cari titik kritis, buktikan mana yang optimal, lalu kembalikan hasilnya ke ukuran yang diminta.",
+  "rule": "x_*\\longmapsto \\bigl(x_*,h(x_*)\\bigr)\\longmapsto A(x_*)",
+  "trap": "Jika yang diminta tinggi kotak, nilai luas minimum belum menjawab pertanyaan.",
+  "ex": 1
+}

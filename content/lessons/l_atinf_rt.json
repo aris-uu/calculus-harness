@@ -1,0 +1,39 @@
+{
+  "skill": "l_atinf_rt",
+  "idea": "$\\sqrt{x^2} = |x|$: untuk $x \\to \\infty$ sama dengan $x$, tetapi untuk $x \\to -\\infty$ sama dengan $-x$. Karena itu limit di kedua arah bisa berbeda tanda, seperti pada grafik $\\dfrac{2x}{\\sqrt{x^2 + 1}}$.",
+  "rule": "\\sqrt{a x^2 + b} = |x| \\sqrt{a + \\frac{b}{x^2}}",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -10,
+      10
+    ],
+    "y": [
+      -3,
+      3
+    ],
+    "fns": [
+      "2*x/sqrt(x**2+1)"
+    ],
+    "pts": [
+      [
+        "t",
+        "2*t/sqrt(t**2+1)"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        -10,
+        10,
+        0.5,
+        1
+      ]
+    ],
+    "hlines": [
+      -2,
+      2
+    ]
+  },
+  "trap": "Menulis $\\sqrt{x^2} = x$ juga untuk $x$ negatif. Coba $x = -3$: $\\sqrt{9} = 3$, bukan $-3$."
+}

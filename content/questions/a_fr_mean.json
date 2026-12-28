@@ -1,0 +1,92 @@
+{
+  "owner": "a_fr_mean",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+      "ans": "Rational(n,d)",
+      "bad": {
+        "Rational(n,d-n)": [
+          "",
+          "Pembilangnya sudah sesuai. Apakah penyebutmu mencakup bagian yang diwarnai juga?"
+        ],
+        "Rational(d-n,d)": [
+          "",
+          "Penyebutnya sudah sesuai. Bagian mana yang kamu hitung di pembilang?"
+        ]
+      },
+      "fig": {
+        "$gen": "frac_bar",
+        "args": {
+          "n": "#n#",
+          "d": "#d#"
+        }
+      },
+      "where": "n<d and 2*n!=d and gcd(n,d)==1",
+      "steps": [
+        {
+          "do": "Hitung semua bagian",
+          "line": "\\text{Penyebut}=#d#",
+          "why": "Setiap bagian mewakili satu dari $#d#$ bagian, apa pun warnanya.",
+          "ask": "Berapa bagian sama besar dalam satu batang penuh?",
+          "a": "d",
+          "l": "\\text{Penyebut} ="
+        },
+        {
+          "do": "Hitung bagian berwarna",
+          "line": "\\text{Pembilang}=#n#",
+          "why": "Hanya bagian yang diwarnai yang diminta.",
+          "ask": "Berapa bagian yang diwarnai?",
+          "a": "n",
+          "l": "\\text{Pembilang} ="
+        },
+        {
+          "do": "Tulis pecahan",
+          "line": "#n#\\times\\frac{1}{#d#}=\\frac{#n#}{#d#}",
+          "why": "Ada $#n#$ potong dengan ukuran yang sama.",
+          "ask": "Berapa bagian dari satu batang yang diwarnai?",
+          "a": "Rational(n,d)",
+          "l": "#n#\\times\\frac{1}{#d#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Penyebut}": "d",
+          "\\text{Pembilang}": "n",
+          "#n#\\times\\frac{1}{#d#}": "Rational(n,d)"
+        }
+      },
+      "params": {
+        "n": "1..7",
+        "d": "3..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{#a#}{#b#}$ sama artinya dengan",
+      "right": "$#a# \\div #b#$",
+      "wrongs": [
+        [
+          "$#b# \\div #a#$",
+          "",
+          "Urutannya terbalik. Bilangan mana yang berada di atas garis pecahan?"
+        ],
+        [
+          "$#a# \\times #b#$",
+          "",
+          "Kalau $#a#$ dibagi rata untuk $#b#$ orang, apakah tiap orang mendapat lebih dari satu?"
+        ],
+        [
+          "$#b# - #a#$",
+          "",
+          "Garis di antara kedua angka menyatakan pembagian. Angka mana yang menjadi pembagi?"
+        ]
+      ],
+      "msg": "Membagi $#a#$ satuan rata ke dalam $#b#$ kelompok memberi $\\frac{#a#}{#b#}$ satuan per kelompok.",
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      }
+    }
+  ]
+}

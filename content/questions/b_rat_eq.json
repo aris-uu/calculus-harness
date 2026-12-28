@@ -1,0 +1,113 @@
+{
+  "owner": "b_rat_eq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{#a#}{x} = \\dfrac{#b#}{x + #c#}$",
+      "ans": "Rational(a*c,b-a)",
+      "bad": {
+        "-Rational(a*c,b-a)": [
+          "b_eq_both",
+          "Besarnya sudah benar. Setelah suku $x$ dikumpulkan di satu ruas, periksa lagi tandanya."
+        ],
+        "Rational(c,b-a)": [
+          "b_dist",
+          "Saat mengalikan silang, $#a#$ mengalikan seluruh $x+#c#$, termasuk $#c#$."
+        ],
+        "Piecewise((a*c, Abs(b-a)>1),(nan,True))": [
+          "b_eq1",
+          "Itu nilai $#b-a#x$. Masih perlu dibagi."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a!=b and a*c%(b-a)==0",
+      "steps": [
+        {
+          "do": "Kalikan silang",
+          "line": "#a#(x+#c#)=#b*x#",
+          "skill": "b_eq_frac",
+          "why": "Di setiap ruas, satu penyebut habis dan yang lain menjadi pengali.",
+          "ask": "Apa yang tersisa kalau kedua ruas dikali $x(x+#c#)$?"
+        },
+        {
+          "do": "Buka kurung",
+          "line": "#a*x#+#a*c#=#b*x#",
+          "skill": "b_dist",
+          "why": "$#a#$ mengenai kedua suku.",
+          "ask": "Berapa $#a#$ kali isi kurung?"
+        },
+        {
+          "do": "Kumpulkan suku x",
+          "line": "#a*c#=#(b-a)*x#",
+          "skill": "b_eq_both",
+          "why": "Dengan mengurangi $#a*x#$, suku $x$ hanya ada di kanan.",
+          "ask": "Suku $x$ mana yang dikurangkan dari kedua ruas?"
+        },
+        {
+          "do": "Selesaikan dan periksa",
+          "skill": "b_rat_undef",
+          "why": "Di sini $x$ dan $x+#c#$ keduanya tidak nol, jadi jawabannya sah.",
+          "ask": "Berapa $x$, dan apakah kedua penyebut tidak nol?",
+          "a": "Rational(a*c,b-a)",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "Rational(a*c,b-a)"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..9",
+        "c": "1..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $\\dfrac{x}{x - #a#} = \\dfrac{#a#}{x - #a#}$ adalah",
+      "right": "Tidak ada",
+      "wrongs": [
+        [
+          "$x = #a#$",
+          "b_rat_undef",
+          "Hitungannya memang memberi $#a#$. Masukkan ke penyebutnya. Berapa nilainya?"
+        ],
+        [
+          "$x = 0$",
+          "",
+          "Masukkan $x=0$. Ruas kiri $0$, ruas kanan $-1$."
+        ],
+        [
+          "Semua bilangan real",
+          "",
+          "Coba $x=0$. Ruas kiri $0$, ruas kanan $-1$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hilangkan penyebut",
+          "line": "x=#a#",
+          "skill": "b_eq_frac",
+          "why": "Perkalian ini hanya sah kalau $x-#a#$ tidak nol.",
+          "ask": "Apa yang tersisa kalau kedua ruas dikali $x-#a#$?"
+        },
+        {
+          "do": "Periksa penyebutnya",
+          "line": "x-#a#=#a#-#a#=0",
+          "skill": "b_rat_undef",
+          "why": "Satu-satunya calon jawaban membuat pecahannya tidak terdefinisi, jadi tidak ada penyelesaian.",
+          "ask": "Berapa penyebutnya untuk nilai $x$ itu?"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

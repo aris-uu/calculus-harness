@@ -1,0 +1,43 @@
+{
+  "owner": "m_tr3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa banyak penyelesaian $2#s:f[0]#^2 x #+-(2*a+1)*f[1](x)# #+a# = 0$ untuk $0 \\leq x < 2\\pi$?",
+      "ans": "n",
+      "bad": {
+        "1": "d_eq",
+        "w": "d_eq",
+        "4": "d_eq"
+      },
+      "let": {
+        "n": "Piecewise((3,Eq(abs(a),1)),(2,True))",
+        "w": "5-n"
+      },
+      "params": {
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "f": [
+          [
+            "\\cos",
+            {
+              "$fn": "cos"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$fn": "sin"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "i_error",
+  "idea": "Rumus ini memberi batas seberapa jauh taksiran bisa meleset dari integral $I$. $M_2$ adalah batas untuk $|f''|$ dan $M_4$ batas untuk $|f^{(4)}|$ di selang itu. $h=\\frac{b-a}{n}$ adalah lebar satu bagian.",
+  "rule": "\\begin{gathered}|I-T_n|\\le\\frac{M_2(b-a)h^2}{12}\\\\ |I-S_n|\\le\\frac{M_4(b-a)h^4}{180}\\end{gathered}",
+  "trap": "Mengira batas ini galat sebenarnya. Galatnya bisa jauh lebih kecil, tetapi tidak mungkin lebih besar.",
+  "ex": 1
+}

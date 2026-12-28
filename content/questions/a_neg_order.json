@@ -1,0 +1,98 @@
+{
+  "owner": "a_neg_order",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang paling kecil?",
+      "right": "$-#c#$",
+      "wrongs": [
+        [
+          "$-#a#$",
+          "",
+          "Mana yang lebih jauh ke kiri dari nol, $-#a#$ atau $-#c#$?"
+        ],
+        [
+          "$#c+a#$",
+          "",
+          "Bilangan ini di kanan nol. Adakah pilihan di kiri nol?"
+        ],
+        [
+          "$0$",
+          "",
+          "Periksa dua bilangan bertanda negatif. Di sisi mana letaknya terhadap nol?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih sisi kiri",
+          "line": "-#a#<0,\\quad-#c#<0",
+          "why": "Bilangan negatif lebih kecil dari nol dan dari semua bilangan positif.",
+          "ask": "Bilangan mana saja yang berada di kiri nol?"
+        },
+        {
+          "do": "Bandingkan jarak",
+          "line": "-#c#<-#a#",
+          "why": "Karena $#c#>#a#$, titik $-#c#$ lebih jauh ke kiri.",
+          "ask": "Mana yang lebih jauh ke kiri?"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "c": "7..40"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Titik $P$ berada di bilangan berapa?",
+      "right": "$#a#$",
+      "wrongs": [
+        [
+          "$#a+1#$",
+          "",
+          "Cek satu selang lagi ke kiri dari jawabanmu."
+        ],
+        [
+          "$#-a#$",
+          "",
+          "Titiknya di kiri nol. Apa tanda bilangannya?"
+        ],
+        [
+          "$#a-1#$",
+          "",
+          "Cek satu selang lagi ke kanan dari jawabanmu."
+        ]
+      ],
+      "fig": {
+        "$gen": "integer_point",
+        "args": {}
+      },
+      "where": "a>=l",
+      "steps": [
+        {
+          "do": "Baca skala",
+          "line": "1-0=1",
+          "skill": "a_sub",
+          "why": "Tanda $0$ dan $1$ bersebelahan, jadi jarak antartanda mewakili satu satuan.",
+          "ask": "Berapa nilai satu selang pada garis itu?",
+          "a": "1",
+          "l": "1-0 ="
+        },
+        {
+          "do": "Hitung ke kiri",
+          "line": "0-#-a#=#a#",
+          "why": "Dari nol ke $P$ ada $#-a#$ selang ke kiri. Hitung selangnya tanpa menghitung titik awal.",
+          "ask": "Ada berapa selang dari nol ke $P$, dan ke arah mana?"
+        }
+      ],
+      "params": {
+        "a": "-7..-1",
+        "l": [
+          -8,
+          -7,
+          -6,
+          -5
+        ]
+      }
+    }
+  ]
+}

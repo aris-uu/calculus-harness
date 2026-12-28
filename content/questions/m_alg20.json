@@ -1,0 +1,21 @@
+{
+  "owner": "m_alg20",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#x^2 - x}{x + #b#}$ untuk $x = -#v#$.",
+      "ans": "Rational(a*v*v+v,b-v)",
+      "bad": {
+        "Rational(-a*v*v+v,b-v)": "a_pow_neg",
+        "Rational(a*v*v-v,b-v)": "b_eval_neg",
+        "Rational((a*v)**2+v,b-v)": "b_coef_pow"
+      },
+      "where": "b>v and (a*v*v+v)%(b-v)==0",
+      "params": {
+        "a": "2..5",
+        "v": "2..5",
+        "b": "3..9"
+      }
+    }
+  ]
+}

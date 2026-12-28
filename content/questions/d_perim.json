@@ -1,0 +1,78 @@
+{
+  "owner": "d_perim",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa keliling persegi panjang berukuran $#a#$ cm kali $#b#$ cm (dalam cm)?",
+      "ans": "2*a+2*b",
+      "bad": {
+        "a*b": [
+          "d_area",
+          "Itu luasnya. Keliling menjumlahkan panjang sisi-sisi yang dilalui."
+        ],
+        "a+b": [
+          "",
+          "Itu baru dua sisi. Berapa sisi yang dilalui sampai kembali ke titik awal?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Jumlahkan dua sisi",
+          "skill": "a_add",
+          "why": "Itu tepat separuh jalan mengelilingi persegi panjang.",
+          "ask": "Berapa panjang satu sisi mendatar ditambah satu sisi tegak?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Kalikan dua",
+          "skill": "a_mulfact",
+          "why": "Sisi yang berhadapan sama panjang.",
+          "ask": "Berapa kali pasangan sisi itu dilalui?",
+          "a": "2*a+2*b",
+          "l": "2\\times#a+b# ="
+        }
+      ],
+      "params": {
+        "a": "5..12",
+        "b": "3..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Keliling persegi panjang $#2*(a+b)#$ cm. Jika panjangnya $#a#$ cm, berapa sentimeter lebarnya?",
+      "ans": "b",
+      "bad": {
+        "a+2*b": [
+          "",
+          "Ada dua sisi sepanjang $#a#$ cm. Sudahkah keduanya dikurangkan?"
+        ],
+        "2*b": [
+          "",
+          "Ini jumlah panjang kedua sisi pendek."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi dua",
+          "why": "Satu pasang sisi panjang dan pendek membentuk setengah keliling.",
+          "ask": "Berapa setengah kelilingnya?",
+          "a": "a+b",
+          "l": "p+l="
+        },
+        {
+          "do": "Kurangi panjang",
+          "why": "Kurangi setengah keliling dengan panjang satu sisi.",
+          "ask": "Berapa lebar yang tersisa?",
+          "a": "b",
+          "l": "l="
+        }
+      ],
+      "params": {
+        "a": "6..12",
+        "b": "2..5"
+      }
+    }
+  ]
+}

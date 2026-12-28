@@ -1,0 +1,42 @@
+{
+  "owner": "e_e",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Bilangan $e$ adalah",
+      "right": "konstanta yang nilainya sekitar $2{,}718$",
+      "wrongs": [
+        "variabel yang nilainya bisa berubah",
+        "singkatan dari eksponen",
+        "sama dengan $10$"
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $e^{#a*x#} \\cdot e^{#b*x#}$",
+      "ans": "exp((a+b)*x)",
+      "bad": {
+        "exp(a*b*x)": "b_exp_prod",
+        "2*exp((a+b)*x)": "",
+        "exp(a*x)+exp(b*x)": ""
+      },
+      "where": "a*b!=a+b and a!=b",
+      "params": {
+        "a": "1..6",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(e^{x})^{#a#}$",
+      "ans": "exp(a*x)",
+      "bad": {
+        "exp(x+a)": "b_exp_pow",
+        "exp(x**a)": "b_exp_pow"
+      },
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

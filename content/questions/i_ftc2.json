@@ -1,0 +1,177 @@
+{
+  "owner": "i_ftc2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int_1^{#b#}(#3*a#x^2-#d#)\\,dx$.",
+      "ans": "B-A",
+      "bad": {
+        "B": [
+          "",
+          "Itu baru nilai di batas atas. Kurangi dengan nilai di batas bawah."
+        ],
+        "B-a-d": [
+          "b_dist_neg",
+          "Di batas bawah nilainya $#a#-#d#$. Tulis dalam kurung sebelum dikurangkan."
+        ]
+      },
+      "let": {
+        "B": "a*b**3-d*b",
+        "A": "a-d"
+      },
+      "where": "a*b**2>d",
+      "steps": [
+        {
+          "do": "Cari antiturunannya",
+          "line": "F(x)=#a#x^3-#d#x",
+          "skill": "p_anti",
+          "why": "Cek dengan menurunkan: turunan $#a#x^3$ adalah $#3*a#x^2$, dan turunan $#d#x$ adalah $#d#$.",
+          "ask": "Fungsi apa yang turunannya $#3*a#x^2-#d#$?",
+          "a": "a*x**3-d*x",
+          "l": "F(x)="
+        },
+        {
+          "do": "Masukkan batas atas",
+          "line": "F(#b#)=#a#\\cdot #b#^3-#d#\\cdot #b#=#B#",
+          "skill": "c_fn_eval",
+          "why": "Ganti kedua $x$ dengan $#b#$.",
+          "ask": "Berapa $F(#b#)$?",
+          "a": "B",
+          "l": "F(#b#)="
+        },
+        {
+          "do": "Masukkan batas bawah",
+          "line": "F(1)=#a#\\cdot1^3-#d#\\cdot1=#A#",
+          "skill": "c_fn_eval",
+          "why": "Ganti kedua $x$ dengan $1$.",
+          "ask": "Berapa $F(1)$?",
+          "a": "A",
+          "l": "F(1)="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "F(#b#)-F(1)=#B#-(#A#)=#B-A#",
+          "why": "Mengurangi bilangan negatif sama dengan menambah.",
+          "ask": "Berapa $F(#b#)-F(1)$?",
+          "a": "B-A"
+        }
+      ],
+      "work": {
+        "vals": {
+          "F(x)": "a*x**3-d*x",
+          "F(#b#)": "B",
+          "F(1)": "A"
+        },
+        "integral": [
+          "3*a*x**2-d",
+          "x",
+          1,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..4",
+        "d": "5..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int_{\\pi/3}^{\\pi/2}(#a#\\sin x+#b#\\cos x)\\,dx$.",
+      "ans": "b-D",
+      "bad": {
+        "b": [
+          "",
+          "Itu baru nilai di batas atas. Nilai di $\\pi/3$ tidak nol, jadi masih harus dikurangkan."
+        ],
+        "b-a/2-b*sqrt(3)/2": [
+          "p_anti_trig",
+          "Tanda di depan $\\cos x$ terbalik. Turunan $\\cos x$ adalah $-\\sin x$, jadi apa antiturunan $\\sin x$?"
+        ]
+      },
+      "form": "any",
+      "let": {
+        "D": "-a/2+b*sqrt(3)/2"
+      },
+      "steps": [
+        {
+          "do": "Cari antiturunannya",
+          "line": "F(x)=-#a#\\cos x+#b#\\sin x",
+          "skill": "p_anti_trig",
+          "why": "Turunan $-\\cos x$ adalah $\\sin x$, dan turunan $\\sin x$ adalah $\\cos x$.",
+          "ask": "Apa antiturunan $\\sin x$, dan apa antiturunan $\\cos x$?",
+          "a": "-a*cos(x)+b*sin(x)",
+          "l": "F(x)="
+        },
+        {
+          "do": "Masukkan batas atas",
+          "line": "F(\\tfrac{\\pi}{2})=-#a#\\cdot0+#b#\\cdot1=#b#",
+          "skill": "d_special_r",
+          "why": "$\\cos\\frac{\\pi}{2}=0$ dan $\\sin\\frac{\\pi}{2}=1$.",
+          "ask": "Berapa $\\cos\\frac{\\pi}{2}$ dan $\\sin\\frac{\\pi}{2}$?",
+          "a": "b",
+          "l": "F(\\tfrac{\\pi}{2})="
+        },
+        {
+          "do": "Masukkan batas bawah",
+          "line": "F(\\tfrac{\\pi}{3})=-#a#\\cdot\\tfrac12+#b#\\cdot\\tfrac{\\sqrt3}{2}=#D#",
+          "skill": "d_special_r",
+          "why": "$\\cos\\frac{\\pi}{3}=\\frac12$ dan $\\sin\\frac{\\pi}{3}=\\frac{\\sqrt3}{2}$.",
+          "ask": "Berapa $\\cos\\frac{\\pi}{3}$ dan $\\sin\\frac{\\pi}{3}$?",
+          "a": "D",
+          "l": "F(\\tfrac{\\pi}{3})="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#b#-\\left(#D#\\right)=#b-D#",
+          "why": "Tanda minus mengenai kedua suku di dalam kurung.",
+          "ask": "Berapa nilai atas dikurangi nilai bawah?",
+          "a": "b-D"
+        }
+      ],
+      "work": {
+        "vals": {
+          "F(x)": "-a*cos(x)+b*sin(x)"
+        },
+        "integral": [
+          "a*sin(x)+b*cos(x)",
+          "x",
+          "pi/3",
+          "pi/2"
+        ]
+      },
+      "params": {
+        "a": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "b": [
+          2,
+          4,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Sebuah benda bergerak di garis lurus dengan kecepatan $v(t)$, yang negatif saat benda mundur. Apa arti $\\int_1^5 v(t)\\,dt$?",
+      "right": "Posisi akhir dikurangi posisi awal",
+      "wrongs": [
+        [
+          "Jarak total yang ditempuh",
+          "i_geom",
+          "Saat benda mundur, $v$ negatif dan integralnya berkurang, padahal jarak tetap bertambah. Jarak total adalah $\\int_1^5|v(t)|\\,dt$."
+        ],
+        [
+          "Kecepatan pada detik terakhir",
+          "t_motion",
+          "Kecepatan pada detik ke-$5$ langsung didapat dari $v(5)$, tanpa integral."
+        ]
+      ],
+      "msg": "Turunan posisi $s$ adalah $v$, jadi integralnya $s(5)-s(1)$."
+    }
+  ]
+}

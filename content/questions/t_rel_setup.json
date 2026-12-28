@@ -1,0 +1,251 @@
+{
+  "owner": "t_rel_setup",
+  "questions": [
+    {
+      "kind": "match",
+      "prompt": "Sebuah balon berbentuk bola. Pasangkan kalimat dengan lambangnya ($V$ volume, $r$ jari-jari, $t$ detik).",
+      "pairs": [
+        [
+          "jari-jarinya bertambah $#a#$ cm per detik",
+          "$\\dfrac{dr}{dt} = #a#$"
+        ],
+        [
+          "udara keluar $#a#$ cm³ per detik",
+          "$\\dfrac{dV}{dt} = -#a#$"
+        ],
+        [
+          "saat jari-jarinya $#a#$ cm",
+          "$r = #a#$"
+        ],
+        [
+          "seberapa cepat volumenya berubah?",
+          "$\\dfrac{dV}{dt} = \\,?$"
+        ]
+      ],
+      "extra": [
+        "$\\dfrac{dr}{dt} = -#a#$"
+      ],
+      "steps": [
+        {
+          "do": "Bedakan nilai dan laju",
+          "line": "r=#a#,\\qquad \\frac{dr}{dt}=#a#",
+          "why": "Yang pertama menyatakan ukuran pada satu saat, yang kedua menyatakan pertambahannya per satuan waktu.",
+          "ask": "Apa beda satuan cm dan cm per detik?"
+        },
+        {
+          "do": "Baca arah perubahan",
+          "line": "\\frac{dV}{dt}=-#a#",
+          "why": "Volume berkurang, sehingga laju perubahannya negatif.",
+          "ask": "Apa yang terjadi pada volume ketika udara keluar?"
+        }
+      ],
+      "msg": "Kata “per detik” menandakan turunan terhadap $t$. Udara keluar berarti volumenya mengecil, jadi turunannya negatif.",
+      "params": {
+        "a": "2..14"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "#s:t[0]# Bagaimana ini ditulis sebagai turunan?",
+      "right": "$#s:t[1]# = #s:t[2]##t[5]#$",
+      "wrongs": [
+        [
+          "$#s:t[1]# = #s:t[6]##t[5]#$",
+          "",
+          "Besaran dan lajunya sudah benar. Apakah #s:t[4]#nya membesar atau mengecil?"
+        ],
+        [
+          "$#s:t[3]# = #t[5]#$",
+          "t_notation",
+          "Itu nilai #s:t[4]#nya pada satu saat. Kalimatnya bercerita tentang seberapa cepat ia berubah."
+        ],
+        [
+          "$#s:t[1]# = #s:t[2]##t[5]#t$",
+          "t_idea",
+          "Lajunya tetap $#t[5]#$ per satuan waktu, tidak bertambah menurut $t$."
+        ]
+      ],
+      "msg": "Laju berarti turunan terhadap $t$. Tandanya positif kalau besarannya membesar, negatif kalau mengecil.",
+      "params": {
+        "t": [
+          [
+            "Kedalaman air di bak turun $2$ cm per menit.",
+            "\\dfrac{dh}{dt}",
+            "-",
+            "h",
+            "kedalaman",
+            2,
+            ""
+          ],
+          [
+            "Kedalaman air di bak turun $3$ cm per menit.",
+            "\\dfrac{dh}{dt}",
+            "-",
+            "h",
+            "kedalaman",
+            3,
+            ""
+          ],
+          [
+            "Kedalaman air di bak turun $5$ cm per menit.",
+            "\\dfrac{dh}{dt}",
+            "-",
+            "h",
+            "kedalaman",
+            5,
+            ""
+          ],
+          [
+            "Sisi persegi bertambah $2$ cm per detik.",
+            "\\dfrac{ds}{dt}",
+            "",
+            "s",
+            "panjang sisi",
+            2,
+            "-"
+          ],
+          [
+            "Sisi persegi bertambah $3$ cm per detik.",
+            "\\dfrac{ds}{dt}",
+            "",
+            "s",
+            "panjang sisi",
+            3,
+            "-"
+          ],
+          [
+            "Sisi persegi bertambah $4$ cm per detik.",
+            "\\dfrac{ds}{dt}",
+            "",
+            "s",
+            "panjang sisi",
+            4,
+            "-"
+          ],
+          [
+            "Mobil mendekati rumahmu dengan laju $40$ km/jam. $x$ adalah jaraknya dari rumahmu.",
+            "\\dfrac{dx}{dt}",
+            "-",
+            "x",
+            "jarak",
+            40,
+            ""
+          ],
+          [
+            "Mobil mendekati rumahmu dengan laju $60$ km/jam. $x$ adalah jaraknya dari rumahmu.",
+            "\\dfrac{dx}{dt}",
+            "-",
+            "x",
+            "jarak",
+            60,
+            ""
+          ],
+          [
+            "Mobil mendekati rumahmu dengan laju $80$ km/jam. $x$ adalah jaraknya dari rumahmu.",
+            "\\dfrac{dx}{dt}",
+            "-",
+            "x",
+            "jarak",
+            80,
+            ""
+          ],
+          [
+            "Bola salju mencair sehingga volumenya berkurang $6$ cm³ per menit.",
+            "\\dfrac{dV}{dt}",
+            "-",
+            "V",
+            "volume",
+            6,
+            ""
+          ],
+          [
+            "Bola salju mencair sehingga volumenya berkurang $8$ cm³ per menit.",
+            "\\dfrac{dV}{dt}",
+            "-",
+            "V",
+            "volume",
+            8,
+            ""
+          ],
+          [
+            "Bola salju mencair sehingga volumenya berkurang $10$ cm³ per menit.",
+            "\\dfrac{dV}{dt}",
+            "-",
+            "V",
+            "volume",
+            10,
+            ""
+          ],
+          [
+            "Balon udara naik $3$ m per detik. $y$ adalah ketinggiannya.",
+            "\\dfrac{dy}{dt}",
+            "",
+            "y",
+            "ketinggian",
+            3,
+            "-"
+          ],
+          [
+            "Balon udara naik $4$ m per detik. $y$ adalah ketinggiannya.",
+            "\\dfrac{dy}{dt}",
+            "",
+            "y",
+            "ketinggian",
+            4,
+            "-"
+          ],
+          [
+            "Balon udara naik $6$ m per detik. $y$ adalah ketinggiannya.",
+            "\\dfrac{dy}{dt}",
+            "",
+            "y",
+            "ketinggian",
+            6,
+            "-"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tangga sepanjang $#L#$ m bersandar pada dinding, dan kakinya bergeser menjauh. Bilangan mana yang boleh dimasukkan sebelum menurunkan?",
+      "right": "Panjang tangga, $#L#$ m, karena tidak berubah",
+      "wrongs": [
+        [
+          "Jarak kaki tangga ke dinding pada saat yang ditanya",
+          "t_at",
+          "Jarak itu terus berubah. Kalau diganti bilangan sekarang, turunannya menjadi $0$."
+        ],
+        [
+          "Tinggi ujung atas tangga pada saat yang ditanya",
+          "t_at",
+          "Tinggi itu terus berubah. Kalau diganti bilangan sekarang, turunannya menjadi $0$."
+        ],
+        [
+          "Semua bilangan di soal, supaya hitungannya lebih ringan",
+          "t_at",
+          "Yang berubah tidak boleh diganti bilangan dulu, karena turunan bilangan adalah $0$. Yang mana yang tetap?"
+        ]
+      ],
+      "msg": "Yang tetap sepanjang waktu boleh diganti bilangan sejak awal. Yang berubah harus tetap berupa huruf sampai selesai diturunkan.",
+      "params": {
+        "L": "3..14"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Urutkan langkah menyelesaikan soal laju yang berkaitan. Satu langkah tidak dipakai.",
+      "items": [
+        "Gambar, lalu beri nama besaran yang berubah",
+        "Tulis laju yang diketahui dan yang ditanya sebagai turunan terhadap $t$",
+        "Tulis persamaan yang menghubungkan besaran-besaran itu setiap saat",
+        "Turunkan kedua ruas terhadap $t$",
+        "Masukkan nilai pada saat yang ditanya, lalu selesaikan"
+      ],
+      "extra": [
+        "Masukkan nilai pada saat itu ke persamaan, lalu turunkan hasilnya"
+      ],
+      "msg": "Nilai pada satu saat dimasukkan paling akhir. Persamaannya harus berlaku setiap saat supaya bisa diturunkan terhadap $t$."
+    }
+  ]
+}

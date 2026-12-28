@@ -1,0 +1,179 @@
+{
+  "owner": "p_open",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Untuk $f(x)=(x-#a#)^2$ pada $(0, #2*a#)$, ekstrem mutlak apa yang ada?",
+      "right": "Hanya minimum",
+      "wrongs": [
+        [
+          "Minimum $0$ dan maksimum $#a*a#$",
+          "",
+          "Agar kuadratnya $#a*a#$, nilai $x$ mana yang diperlukan? Apakah ikut?"
+        ],
+        [
+          "Tidak ada keduanya",
+          "p_crit",
+          "Selang terbuka masih memuat $#a#$. Berapa kuadrat terkecil yang mungkin?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari nilai terendah",
+          "why": "$#a#$ termasuk selang dan kuadrat tak mungkin negatif.",
+          "ask": "Kapan kuadratnya nol?",
+          "a": "0",
+          "l": "f(#a#)="
+        },
+        {
+          "do": "Periksa dekat ujung",
+          "line": "|x-#a#|<#a#\\Rightarrow f(x)<#a*a#",
+          "why": "Ketika $x$ mendekati ujung, nilai fungsi bisa sedekat yang kita mau dengan $#a*a#$ tanpa mencapainya. Jadi tak ada maksimum.",
+          "ask": "Seberapa jauh masukan bisa dari pusat selang?"
+        }
+      ],
+      "params": {
+        "a": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan nilai minimum mutlak $f(x)=x+\\dfrac{#a*a#}{x}+#b#$ untuk $x>0$.",
+      "ans": "2*a+b",
+      "bad": {
+        "a": [
+          "",
+          "Itu lokasi minimum. Masukkan ke $f$ untuk memperoleh nilainya."
+        ],
+        "b": [
+          "l_onesided",
+          "Saat $x$ mendekati nol dari kanan, apa yang terjadi dengan $#a*a#/x$?"
+        ]
+      },
+      "labels": [
+        "$f_{\\min}=$"
+      ],
+      "pos": true,
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_pow",
+          "why": "Tulis $#a*a#/x$ sebagai $#a*a#x^{-1}$.",
+          "ask": "Bagaimana menurunkan suku pecahan?",
+          "a": "1-a*a/x**2",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Pilih akar positif",
+          "line": "x^2=#a*a#,\\quad x>0\\Rightarrow x=#a#",
+          "skill": "p_crit",
+          "why": "Akar negatif di luar selang.",
+          "ask": "Akar mana dari $f'(x)=0$ yang masuk daerah asal?"
+        },
+        {
+          "do": "Uji seluruh selang",
+          "line": "f'<0\\ (0<x<#a#),\\quad f'>0\\ (x>#a#)",
+          "skill": "p_first",
+          "why": "Bandingkan $x^2$ dengan $#a*a#$. Grafik turun sampai $#a#$ lalu naik terus, jadi minimumnya berlaku untuk semua $x>0$.",
+          "ask": "Apa tanda turunan di kedua sisi?"
+        },
+        {
+          "do": "Hitung minimum",
+          "why": "Kedua suku yang memuat $x$ masing-masing bernilai $#a#$.",
+          "ask": "Berapa nilai terkecilnya?",
+          "a": "2*a+b",
+          "l": "f(#a#)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x+a*a/x+b",
+          "f'(x)": "1-a*a/x**2",
+          "f(#a#)": "2*a+b",
+          "f_{\\min}": "2*a+b"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan nilai maksimum mutlak $f(x)=\\dfrac{#2*a*m#x}{x^2+#a*a#}$ untuk $x>0$.",
+      "ans": "m",
+      "bad": {
+        "a": [
+          "",
+          "Itu letak maksimumnya. Berapa $f(#a#)$?"
+        ],
+        "2*m/a": [
+          "c_fn_eval",
+          "Di $x=#a#$, penyebutnya $#a*a#+#a*a#$. Periksa lagi hasil baginya."
+        ]
+      },
+      "labels": [
+        "$f_{\\max}=$"
+      ],
+      "pos": true,
+      "where": "a!=m",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_quot",
+          "why": "Pembilangnya $#2*a*m#(x^2+#a*a#)-#2*a*m#x\\cdot2x$, lalu sederhanakan.",
+          "ask": "Aturan mana yang cocok untuk hasil bagi ini?",
+          "a": "2*a*m*(a*a-x**2)/(x**2+a*a)**2",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Cari titik kritis",
+          "line": "x^2=#a*a#,\\quad x>0\\Rightarrow x=#a#",
+          "skill": "p_crit",
+          "why": "Penyebutnya selalu positif. Akar negatif di luar daerah asal.",
+          "ask": "Kapan pembilang turunan nol?"
+        },
+        {
+          "do": "Uji seluruh selang",
+          "line": "f'>0\\ (0<x<#a#),\\quad f'<0\\ (x>#a#)",
+          "skill": "p_first",
+          "why": "$f$ naik sampai $#a#$ lalu turun terus. Jadi tidak ada nilai yang lebih besar untuk $x>0$.",
+          "ask": "Apa tanda turunan di kedua sisi?"
+        },
+        {
+          "do": "Hitung maksimum",
+          "skill": "c_fn_eval",
+          "why": "$\\frac{#2*a*a*m#}{#2*a*a#}=#m#$. Minimum mutlak tidak ada karena $f(x)$ mendekati $0$ di kedua ujung tanpa mencapainya.",
+          "ask": "Berapa nilai terbesarnya?",
+          "a": "m",
+          "l": "f(#a#)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "2*a*m*x/(x**2+a*a)",
+          "f'(x)": "2*a*m*(a*a-x**2)/(x**2+a*a)**2",
+          "f(#a#)": "m",
+          "f_{\\max}": "m"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..5",
+        "m": "2..7"
+      }
+    }
+  ]
+}

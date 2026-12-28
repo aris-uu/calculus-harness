@@ -1,0 +1,52 @@
+{
+  "owner": "b_rad_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\sqrt{#a*a*c#} + #b#\\sqrt{#c#}$",
+      "ans": "(a+b)*sqrt(c)",
+      "bad": {
+        "b*sqrt(a*a*c+c)": [
+          "",
+          "Isi akarnya kamu jumlahkan. Coba $\\sqrt9+\\sqrt{16}$ dan $\\sqrt{25}$. Apakah sama?"
+        ],
+        "(a*a+b)*sqrt(c)": [
+          "b_rad_simp",
+          "Penjumlahannya sudah benar. Yang keluar dari $\\sqrt{#a*a*c#}$ adalah $\\sqrt{#a*a#}$, bukan $#a*a#$."
+        ],
+        "(1+b)*sqrt(c)": [
+          "b_rad_simp",
+          "Kamu menghitung $\\sqrt{#a*a*c#}$ sebagai satu $\\sqrt{#c#}$. Sederhanakan dulu akar itu."
+        ]
+      },
+      "form": "surd",
+      "steps": [
+        {
+          "do": "Sederhanakan akar pertama",
+          "skill": "b_rad_simp",
+          "why": "$#a*a*c#=#a*a#\\cdot#c#$. Sekarang isi kedua akar sama.",
+          "ask": "Kuadrat sempurna mana yang bisa dikeluarkan?",
+          "a": "a*sqrt(c)",
+          "l": "\\sqrt{#a*a*c#} ="
+        },
+        {
+          "do": "Jumlahkan banyaknya",
+          "line": "#a#\\sqrt{#c#}+#b#\\sqrt{#c#}=#a+b#\\sqrt{#c#}",
+          "skill": "b_like",
+          "why": "$\\sqrt{#c#}$ berperan seperti $x$ pada suku sejenis.",
+          "ask": "Ada berapa $\\sqrt{#c#}$ semuanya?",
+          "a": "(a+b)*sqrt(c)"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": [
+          2,
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

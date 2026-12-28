@@ -1,0 +1,20 @@
+{
+  "owner": "f_mat",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa elemen baris $1$ kolom $1$ dari $\\begin{pmatrix} #a# & #b# \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} #c# & 0 \\\\ #d# & 1 \\end{pmatrix}$?",
+      "ans": "a*c+b*d",
+      "bad": {
+        "a*c": "",
+        "a+c": ""
+      },
+      "params": {
+        "a": "1..4",
+        "b": "1..4",
+        "c": "2..5",
+        "d": "2..5"
+      }
+    }
+  ]
+}

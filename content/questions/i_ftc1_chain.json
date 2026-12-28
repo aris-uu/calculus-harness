@@ -1,0 +1,205 @@
+{
+  "owner": "i_ftc1_chain",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan turunan $H(x)=\\int_0^{#a#x^2}\\cos(t+#b#)\\,dt$.",
+      "ans": "2*a*x*cos(a*x**2+b)",
+      "bad": {
+        "cos(a*x**2+b)": [
+          "t_chain",
+          "Bagian $\\cos$ sudah benar. Batas atasnya, $#a#x^2$, juga berubah kalau $x$ berubah. Berapa turunannya?"
+        ],
+        "cos(2*a*x+b)": [
+          "c_comp_f",
+          "$#2*a#x$ memang turunan batas atasnya. Apakah ia mengganti isi $\\cos$, atau mengalikan?"
+        ]
+      },
+      "labels": [
+        "$H'(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Beri nama batas atasnya",
+          "skill": "t_layers",
+          "why": "$x$ hanya ada di batas atas. Jadi $H$ bergantung pada $u$, dan $u$ bergantung pada $x$.",
+          "ask": "Bagian mana dari integral itu yang memuat $x$?",
+          "a": "a*x**2",
+          "l": "u="
+        },
+        {
+          "do": "Turunkan $H$ terhadap $u$",
+          "skill": "i_ftc1",
+          "why": "Teorema dasar kalkulus: ganti $t$ dengan batas atasnya, $u$.",
+          "ask": "Berapa turunan $\\int_0^u\\cos(t+#b#)\\,dt$ terhadap $u$?",
+          "a": "cos(u+b)",
+          "l": "\\frac{dH}{du}="
+        },
+        {
+          "do": "Turunkan $u$ terhadap $x$",
+          "skill": "t_pow",
+          "why": "Aturan pangkat.",
+          "ask": "Berapa turunan $#a#x^2$?",
+          "a": "2*a*x",
+          "l": "\\frac{du}{dx}="
+        },
+        {
+          "do": "Kalikan",
+          "line": "H'(x)=\\cos(#a#x^2+#b#)\\cdot #2*a#x",
+          "why": "Aturan rantai: $\\frac{dH}{dx}=\\frac{dH}{du}\\cdot\\frac{du}{dx}$. Lalu tulis $u$ kembali sebagai $#a#x^2$.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "2*a*x*cos(a*x**2+b)",
+          "l": "H'(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "a*x**2",
+          "u'": "2*a*x",
+          "H'": "2*a*x*cos(a*x**2+b)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $F(x)=\\int_{#a#x}^{x^2}(t+#b#)\\,dt$, cari $F'(x)$.",
+      "ans": "2*x*(x**2+b)-a*(a*x+b)",
+      "bad": {
+        "2*x*(x**2+b)+a*(a*x+b)": [
+          "i_prop",
+          "Kedua bagiannya benar. Yang dari batas bawah ditambah atau dikurangi?"
+        ],
+        "2*x*(x**2+b)": [
+          "",
+          "Itu bagian dari batas atas. Batas bawahnya, $#a#x$, juga memuat $x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$F'(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Bagian batas atas",
+          "line": "(x^2+#b#)\\cdot 2x",
+          "why": "$t$ diganti $x^2$, lalu dikali turunan $x^2$, yaitu $2x$.",
+          "ask": "Masukkan $t=x^2$ ke dalam kurung. Lalu dikali apa?",
+          "a": "2*x*(x**2+b)"
+        },
+        {
+          "do": "Bagian batas bawah",
+          "line": "(#a#x+#b#)\\cdot #a#",
+          "why": "$t$ diganti $#a#x$, lalu dikali turunan $#a#x$, yaitu $#a#$.",
+          "ask": "Lakukan hal yang sama untuk batas $#a#x$. Apa hasilnya?",
+          "a": "a*(a*x+b)"
+        },
+        {
+          "do": "Atas dikurangi bawah",
+          "line": "F'(x)=2x(x^2+#b#)-#a#(#a#x+#b#)",
+          "skill": "i_prop",
+          "why": "$\\int_{#a#x}^{x^2}=\\int_0^{x^2}-\\int_0^{#a#x}$, jadi bagian batas bawah dikurangkan.",
+          "ask": "Bagian mana yang dikurangkan?",
+          "a": "2*x*(x**2+b)-a*(a*x+b)",
+          "l": "F'(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "F'": "2*x*(x**2+b)-a*(a*x+b)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $f$ kontinu dan $H(x)=\\int_1^{(x-#a#)^2}f(t)\\,dt$, mengapa $H'(#a#)=0$?",
+      "right": "Turunan batas atasnya nol di $x=#a#$.",
+      "wrongs": [
+        [
+          "Kedua batasnya sama saat $x=#a#$.",
+          "c_fn_eval",
+          "Di $x=#a#$ batas atasnya $0$, sedangkan batas bawahnya $1$."
+        ],
+        [
+          "$f(0)$ pasti nol.",
+          "",
+          "Coba $f(t)=1$. Berapa $f(0)$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Turunkan $H$",
+          "line": "H'(x)=f\\big((x-#a#)^2\\big)\\cdot 2(x-#a#)",
+          "skill": "t_chain",
+          "why": "Turunan batas atasnya, $(x-#a#)^2$, adalah $2(x-#a#)$.",
+          "ask": "Masukkan batas atasnya ke $f$. Lalu dikali apa?"
+        },
+        {
+          "do": "Masukkan $x=#a#$",
+          "line": "H'(#a#)=f(0)\\cdot 0=0",
+          "why": "Berapa pun $f(0)$, dikali $0$ hasilnya $0$.",
+          "ask": "Berapa $2(x-#a#)$ saat $x=#a#$?"
+        }
+      ],
+      "params": {
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Misalkan $f$ kontinu pada $\\mathbb R$, $f(0)=#a#$ dan $f(#b#)=#c#$. Jika $A(x)=\\int_{x^2}^{#b#+x}f(t)\\,dt$, tentukan $A'(0)$.",
+      "ans": "c",
+      "bad": {
+        "c-a": [
+          "t_chain",
+          "Nilai $f$ di kedua batas sudah benar. Masing-masing masih dikali turunan batasnya. Berapa turunan $x^2$ di $x=0$?"
+        ],
+        "-c": [
+          "",
+          "Yang dikurangkan bagian dari batas bawah. $f(#b#)$ berasal dari batas atas atau batas bawah?"
+        ]
+      },
+      "where": "a!=c",
+      "steps": [
+        {
+          "do": "Turunkan $A$",
+          "line": "A'(x)=f(#b#+x)\\cdot 1-f(x^2)\\cdot 2x",
+          "why": "Turunan $#b#+x$ adalah $1$ dan turunan $x^2$ adalah $2x$. Bagian batas bawah dikurangkan.",
+          "ask": "Apa turunan $A$ kalau kedua batasnya memuat $x$?"
+        },
+        {
+          "do": "Masukkan $x=0$",
+          "line": "A'(0)=f(#b#)\\cdot 1-f(0)\\cdot 0",
+          "skill": "t_at",
+          "why": "$#b#+0=#b#$, $0^2=0$, dan $2\\cdot 0=0$.",
+          "ask": "Menjadi apa tiap bagian kalau $x=0$?"
+        },
+        {
+          "do": "Pakai nilai $f$",
+          "line": "A'(0)=#c#\\cdot 1-#a#\\cdot 0=#c#",
+          "why": "$f(#b#)=#c#$ dan $f(0)=#a#$ diketahui dari soal.",
+          "ask": "Berapa $f(#b#)$ dan $f(0)$ menurut soal?",
+          "a": "c",
+          "l": "A'(0)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A'(0)": "c"
+        }
+      },
+      "params": {
+        "a": "2..8",
+        "b": "1..4",
+        "c": "2..8"
+      }
+    }
+  ]
+}

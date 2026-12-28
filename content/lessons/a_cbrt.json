@@ -1,0 +1,7 @@
+{
+  "skill": "a_cbrt",
+  "idea": "Akar pangkat tiga mencari bilangan yang jika dipangkatkan tiga menghasilkan bilangan semula. Tiga faktor negatif menyisakan satu tanda negatif, jadi bilangan negatif juga punya akar pangkat tiga real.",
+  "rule": "\\sqrt[3]{-8}=-2,\\qquad(-2)^3=-8",
+  "ex": 2,
+  "trap": "Angka kecil $3$ menunjukkan banyaknya faktor yang sama, bukan pembagi."
+}

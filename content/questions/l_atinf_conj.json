@@ -1,0 +1,212 @@
+{
+  "owner": "l_atinf_conj",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to \\infty} \\left(\\sqrt{#x**2+a*x+b#} - x\\right)$.",
+      "ans": "Rational(a,2)",
+      "bad": {
+        "0": [
+          "l_atinf_conj",
+          "$\\infty - \\infty$ tidak otomatis $0$. Coba $x = 100$: berapa kira-kira selisih $\\sqrt{#10000+100*a+b#}$ dengan $100$?"
+        ],
+        "a": [
+          "l_atinf_conj",
+          "Pembilangnya benar. Penyebutnya $\\sqrt{\\ldots} + x$. Setelah dibagi $x$, penyebutnya menuju berapa?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "b_conj",
+          "why": "$(\\sqrt{A})^2 - x^2$, dan $x^2$ saling menghapus.",
+          "ask": "Kalikan dengan $\\sqrt{#x**2+a*x+b#} + x$. Pembilangnya menjadi apa?",
+          "a": "a*x+b",
+          "l": "(\\sqrt{#x**2+a*x+b#} - x)(\\sqrt{#x**2+a*x+b#} + x) ="
+        },
+        {
+          "do": "Tulis pecahannya",
+          "line": "\\dfrac{#a*x+b#}{\\sqrt{#x**2+a*x+b#} + x}",
+          "skill": "l_conj",
+          "why": "Yang dikalikan di pembilang juga muncul di penyebut.",
+          "ask": "Apa penyebutnya?"
+        },
+        {
+          "do": "Bagi dengan $x$",
+          "line": "\\dfrac{#a# + \\frac{#b#}{x}}{\\sqrt{1 #+a/x# + \\frac{#b#}{x^2}} + 1}",
+          "skill": "l_atinf_rt",
+          "why": "$x > 0$, jadi membagi akar dengan $x$ sama dengan membagi isinya dengan $x^2$.",
+          "ask": "Bagi pembilang dan penyebut dengan $x$. Di dalam akar, dibagi apa?"
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_laws",
+          "why": "Pembilang menuju $#a#$, penyebut menuju $\\sqrt{1} + 1 = 2$.",
+          "ask": "Menuju berapa pembilang dan penyebutnya?",
+          "a": "Rational(a,2)",
+          "l": "\\lim\\limits_{x\\to \\infty} \\left(\\sqrt{#x**2+a*x+b#} - x\\right) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sqrt(x**2+a*x+b)-x",
+          "x",
+          "oo"
+        ]
+      },
+      "params": {
+        "a": [
+          -8,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "b": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to \\infty} \\left(\\sqrt{#k**2*x**2+a*x#} - #k*x#\\right)$.",
+      "ans": "Rational(a,2*k)",
+      "bad": {
+        "0": [
+          "l_atinf_conj",
+          "$\\infty - \\infty$ tidak otomatis $0$. Kalikan dengan $\\sqrt{#k**2*x**2+a*x#} + #k*x#$."
+        ],
+        "Rational(a,2)": [
+          "l_atinf_conj",
+          "Penyebutnya $\\sqrt{#k**2*x**2+a*x#} + #k*x#$. Setelah dibagi $x$, akarnya menuju $\\sqrt{#k**2#}$, bukan $1$."
+        ],
+        "Rational(a,k)": [
+          "l_atinf_conj",
+          "Penyebutnya punya dua suku, akar dan $#k*x#$. Setelah dibagi $x$, masing-masing menuju $#k#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "b_conj",
+          "why": "$(#k*x#)^2 = #k**2*x**2#$, jadi suku kuadratnya saling menghapus.",
+          "ask": "Pembilangnya menjadi apa?",
+          "a": "a*x",
+          "l": "(\\sqrt{#k**2*x**2+a*x#} - #k*x#)(\\sqrt{#k**2*x**2+a*x#} + #k*x#) ="
+        },
+        {
+          "do": "Tulis pecahannya",
+          "line": "\\dfrac{#a*x#}{\\sqrt{#k**2*x**2+a*x#} + #k*x#}",
+          "skill": "l_conj",
+          "why": "Bentuk sekawannya pindah ke penyebut.",
+          "ask": "Apa penyebutnya?"
+        },
+        {
+          "do": "Bagi dengan $x$",
+          "line": "\\dfrac{#a#}{\\sqrt{#k**2# + \\frac{#a#}{x}} + #k#}",
+          "skill": "l_atinf_rt",
+          "why": "Isi akar dibagi $x^2$.",
+          "ask": "Bagi pembilang dan penyebut dengan $x$."
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_laws",
+          "why": "$\\sqrt{#k**2#} + #k# = #2*k#$.",
+          "ask": "Menuju berapa penyebutnya?",
+          "a": "Rational(a,2*k)",
+          "l": "\\lim\\limits_{x\\to \\infty} \\left(\\sqrt{#k**2*x**2+a*x#} - #k*x#\\right) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sqrt(k**2*x**2+a*x)-k*x",
+          "x",
+          "oo"
+        ]
+      },
+      "params": {
+        "k": "2..5",
+        "a": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to \\infty} \\left(\\sqrt{#k*x**2+a#} - \\sqrt{#k*x**2-b#}\\right)$.",
+      "ans": "0",
+      "bad": {
+        "a+b": [
+          "l_atinf_conj",
+          "Itu pembilangnya setelah dikali sekawan. Penyebutnya, $\\sqrt{\\ldots} + \\sqrt{\\ldots}$, menuju berapa?"
+        ],
+        "Rational(a+b,2)": [
+          "l_atinf_conj",
+          "Pembilangnya kali ini konstanta, tanpa $x$. Setelah dikali sekawan, penyebutnya membesar tanpa batas."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "b_dist_sub",
+          "why": "$#k*x**2#$ saling menghapus, dan mengurangi $-#b#$ berarti menambah.",
+          "ask": "Pembilangnya menjadi selisih isi kedua akar. Berapa?",
+          "a": "a+b",
+          "l": "(#k*x**2+a#) - (#k*x**2-b#) ="
+        },
+        {
+          "do": "Tulis pecahannya",
+          "line": "\\dfrac{#a+b#}{\\sqrt{#k*x**2+a#} + \\sqrt{#k*x**2-b#}}",
+          "skill": "l_conj",
+          "why": "Jumlah kedua akarnya.",
+          "ask": "Apa penyebutnya?"
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_atinf",
+          "why": "Bilangan tetap dibagi bilangan yang makin besar menuju $0$. Kali ini $0$ memang jawabannya, tetapi alasannya bukan $\\infty - \\infty$.",
+          "ask": "Pembilangnya tetap, penyebutnya membesar. Hasil baginya menuju berapa?",
+          "a": "0",
+          "l": "\\lim\\limits_{x\\to \\infty} \\left(\\sqrt{#k*x**2+a#} - \\sqrt{#k*x**2-b#}\\right) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sqrt(k*x**2+a)-sqrt(k*x**2-b)",
+          "x",
+          "oo"
+        ]
+      },
+      "params": {
+        "k": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "a": "1..5",
+        "b": "1..4"
+      }
+    }
+  ]
+}

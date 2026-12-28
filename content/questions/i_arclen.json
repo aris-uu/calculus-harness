@@ -1,0 +1,135 @@
+{
+  "owner": "i_arclen",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang kurva $y=#2*a#x^{3/2}$ dari $x=0$ sampai $x=#b#$?",
+      "ans": "2*(B**Rational(3,2)-1)/(3*k)",
+      "bad": {
+        "2*B**Rational(3,2)/(3*k)": [
+          "i_sub_def",
+          "Nilai di batas bawah belum dikurangkan. Saat $x=0$, isi akarnya $1$, jadi nilainya tidak nol."
+        ],
+        "2*a*b**Rational(3,2)": [
+          "",
+          "Itu hanya kenaikan $y$-nya. Kurvanya juga bergerak ke kanan."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "k": "9*a**2",
+        "B": "1+k*b"
+      },
+      "steps": [
+        {
+          "do": "Turunkan",
+          "line": "y'=#2*a#\\cdot\\tfrac32x^{1/2}=#3*a#\\sqrt x",
+          "skill": "t_pow",
+          "why": "Kalikan dengan pangkatnya, $\\frac32$, lalu kurangi pangkatnya satu.",
+          "ask": "Berapa turunan $#2*a#x^{3/2}$?",
+          "a": "3*a*sqrt(x)",
+          "l": "y'="
+        },
+        {
+          "do": "Kuadratkan",
+          "line": "(y')^2=\\left(#3*a#\\sqrt x\\right)^2=#k#x",
+          "why": "$#3*a#^2=#k#$ dan $(\\sqrt x)^2=x$.",
+          "ask": "Berapa $\\left(#3*a#\\sqrt x\\right)^2$?",
+          "a": "k*x",
+          "l": "(y')^2="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "L=\\int_0^{#b#}\\sqrt{1+#k#x}\\,dx",
+          "why": "Rumusnya $\\int\\sqrt{1+(y')^2}\\,dx$.",
+          "ask": "Masukkan ke rumus panjang kurva. Apa isi akarnya?"
+        },
+        {
+          "do": "Substitusi $u=1+#k#x$",
+          "line": "L=\\frac1{#k#}\\int_1^{#B#}\\sqrt u\\,du",
+          "skill": "i_sub_def",
+          "why": "$du=#k#\\,dx$, jadi $dx=\\frac1{#k#}\\,du$. Batasnya $u(0)=1$ dan $u(#b#)=#B#$.",
+          "ask": "Berapa $u$ di $x=0$ dan di $x=#b#$? Menjadi apa $dx$?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "L=\\frac1{#k#}\\left[\\tfrac23u^{3/2}\\right]_1^{#B#}",
+          "skill": "p_anti_gen",
+          "why": "Pangkatnya naik menjadi $\\frac32$. Membagi dengan $\\frac32$ sama dengan mengalikan $\\frac23$.",
+          "ask": "Apa antiturunan $\\sqrt u=u^{1/2}$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "L=#Rational(2,3*k)#\\left(#B#\\sqrt{#B#}-1\\right)",
+          "skill": "i_ftc2",
+          "why": "$\\frac1{#k#}\\cdot\\frac23=#Rational(2,3*k)#$, $\\ #B#^{3/2}=#B#\\sqrt{#B#}$, dan $1^{3/2}=1$.",
+          "ask": "Berapa hasilnya setelah $#B#$ dan $1$ dimasukkan?",
+          "a": "2*(B**Rational(3,2)-1)/(3*k)",
+          "l": "L="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "2*a*x**Rational(3,2)",
+          "y'": "3*a*sqrt(x)",
+          "u": "1+k*x",
+          "L": "2*(B**Rational(3,2)-1)/(3*k)"
+        },
+        "integral": [
+          "sqrt(1+k*x)",
+          "x",
+          0,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "1..3",
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Integral mana yang memberi panjang kurva $x=y^#j#+#a#$ dari $y=1$ sampai $y=#b#$?",
+      "right": "$\\int_1^{#b#}\\sqrt{1+#j*j#y^{#2*j-2#}}\\,dy$",
+      "wrongs": [
+        [
+          "$\\int_1^{#b#}\\sqrt{1+(y^#j#+#a#)^2}\\,dy$",
+          "",
+          "Yang dikuadratkan di sini $x$. Seharusnya turunannya, $\\frac{dx}{dy}$."
+        ],
+        [
+          "$\\int_1^{#b#}(1+#j#y^{#j-1#})\\,dy$",
+          "c_dist",
+          "Itu menjumlahkan sisi tegak dan sisi datar. Panjang ruasnya adalah sisi miring, jadi pakai Pythagoras."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Turunkan terhadap $y$",
+          "line": "\\frac{dx}{dy}=#j*y**(j-1)#",
+          "skill": "t_pow",
+          "why": "Kurvanya berbentuk $x=\\dots$, jadi peran $x$ dan $y$ di rumusnya ditukar.",
+          "ask": "Di sini $x$ ditulis dalam $y$. Berapa $\\frac{dx}{dy}$?"
+        },
+        {
+          "do": "Kuadratkan",
+          "line": "\\left(\\frac{dx}{dy}\\right)^2=#j*j#y^{#2*j-2#}",
+          "skill": "b_exp_pow",
+          "why": "$#j#^2=#j*j#$, dan pangkatnya dikali $2$.",
+          "ask": "Berapa $\\left(#j*y**(j-1)#\\right)^2$?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "L=\\int_1^{#b#}\\sqrt{1+#j*j#y^{#2*j-2#}}\\,dy",
+          "why": "Rumusnya $\\int\\sqrt{1+\\left(\\frac{dx}{dy}\\right)^2}\\,dy$, dengan batas nilai $y$.",
+          "ask": "Masukkan ke rumus panjang kurva. Apa isi akarnya?"
+        }
+      ],
+      "params": {
+        "j": "3..5",
+        "b": "2..5",
+        "a": "1..4"
+      }
+    }
+  ]
+}

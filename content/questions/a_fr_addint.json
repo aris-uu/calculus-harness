@@ -1,0 +1,99 @@
+{
+  "owner": "a_fr_addint",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#b#} - 1$",
+      "ans": "Rational(a,b)-1",
+      "bad": {
+        "Rational(a-1,b)": [
+          "",
+          "Kamu baru mengurangi $1/#b#$. Ada berapa potong seperti itu dalam satu utuh?"
+        ],
+        "Rational(b-a,b)": [
+          "a_neg_add",
+          "Besar selisihnya sudah sesuai. Kalau pecahan kurang dari satu dikurangi satu, apa tandanya?"
+        ]
+      },
+      "form": "fraction",
+      "where": "a<b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Ubah satu utuh",
+          "line": "1=\\frac{#b#}{#b#}",
+          "skill": "a_fr_int",
+          "why": "Seluruh $#b#$ potongan membentuk tepat satu satuan.",
+          "ask": "Berapa potongan ukuran $1/#b#$ dalam satu utuh?",
+          "a": "b",
+          "l": "\\text{Pembilang pengurang} ="
+        },
+        {
+          "do": "Kurangi pembilang",
+          "line": "#a#-#b#=#a-b#",
+          "skill": "a_neg_sub",
+          "why": "Karena $#a#<#b#$, kekurangannya ditulis dengan tanda negatif.",
+          "ask": "Berapa selisih banyaknya potongan?",
+          "a": "a-b",
+          "l": "#a#-#b# ="
+        },
+        {
+          "do": "Tulis pecahan",
+          "line": "\\frac{#a-b#}{#b#}=#(a-b)/b#",
+          "why": "Ukuran setiap potongan tetap $1/#b#$. Tanda negatif di pembilang berlaku untuk seluruh pecahan.",
+          "ask": "Apa nilai selisihnya sebagai pecahan?",
+          "a": "Rational(a,b)-1",
+          "l": "\\frac{#a-b#}{#b#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Pembilang pengurang}": "b",
+          "#a#-#b#": "a-b",
+          "\\frac{#a-b#}{#b#}": "Rational(a,b)-1"
+        }
+      },
+      "params": {
+        "a": "1..7",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# + \\dfrac{#a#}{#b#}$",
+      "ans": "n+Rational(a,b)",
+      "bad": {
+        "Rational(n+a,b)": [
+          "",
+          "Itu menambahkan $#n#$ potongan. Berapa potongan yang ada dalam $#n#$ satuan utuh?"
+        ]
+      },
+      "form": "fraction",
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Ubah bilangan bulat",
+          "line": "#n#=\\frac{#n*b#}{#b#}",
+          "skill": "a_fr_int",
+          "why": "Tiap satuan terdiri dari $#b#$ potongan.",
+          "ask": "Berapa potongan ukuran $1/#b#$ dalam $#n#$ satuan?",
+          "a": "n*b",
+          "l": "\\text{Pembilang baru} ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "\\frac{#n*b#+#a#}{#b#}=\\frac{#n*b+a#}{#b#}",
+          "skill": "a_fr_add1",
+          "why": "Semua potongan sudah seukuran, jadi cukup jumlahkan pembilang.",
+          "ask": "Berapa jumlahnya dalam bentuk pecahan?",
+          "a": "n+Rational(a,b)",
+          "l": "\\frac{#n*b#+#a#}{#b#} ="
+        }
+      ],
+      "params": {
+        "n": "2..4",
+        "a": "1..3",
+        "b": "4..7"
+      }
+    }
+  ]
+}

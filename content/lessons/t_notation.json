@@ -1,0 +1,7 @@
+{
+  "skill": "t_notation",
+  "idea": "$f'(x)$, $y'$, $\\dfrac{dy}{dx}$ dan $D_x y$ adalah lambang untuk hal yang sama: turunan $y$ terhadap $x$. $\\dfrac{dy}{dx}$ dibaca sebagai satu lambang, bukan $y$ dibagi $x$. $\\dfrac{d}{dx}$ sendirian adalah perintah: turunkan yang di belakangnya terhadap $x$.",
+  "rule": "y = f(x) \\;\\Rightarrow\\; \\frac{dy}{dx} = \\frac{d}{dx}f(x) = D_x y = y' = f'(x)",
+  "trap": "Di titik $(3, 6)$, $\\dfrac{dy}{dx}$ bukan $\\dfrac{6}{3}$. Koordinat titik hanya memberi tahu di mana kita berdiri, belum seberapa miring grafiknya.",
+  "ex": 1
+}

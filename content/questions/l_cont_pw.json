@@ -1,0 +1,237 @@
+{
+  "owner": "l_cont_pw",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $k$ supaya $f(x) = \\begin{cases} #x**2+b# & x < #c# \\\\ kx - #d# & x \\geq #c# \\end{cases}$ kontinu di $x = #c#$?",
+      "ans": "v",
+      "bad": {
+        "c*v": [
+          "b_eq1",
+          "$#c#k$ memang sama dengan $#c*v#$. Bagi lagi untuk mendapat $k$."
+        ],
+        "Rational(c*v-2*d,c)": [
+          "b_eq2",
+          "Persamaannya sudah benar. Saat memindahkan $-#d#$ ke ruas lain, tandanya berubah."
+        ],
+        "c*v-d": [
+          "l_cont_pw",
+          "Itu limit kirinya. Sekarang samakan dengan $#c#k - #d#$, lalu cari $k$."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "let": {
+        "b": "c*v-d-c**2"
+      },
+      "where": "c*v-d!=c*c",
+      "steps": [
+        {
+          "do": "Limit kiri",
+          "skill": "l_pw",
+          "why": "Masukkan $x = #c#$ ke $#x**2+b#$.",
+          "ask": "Rumus mana yang berlaku di kiri $#c#$, dan menuju berapa?",
+          "a": "c*v-d",
+          "l": "\\lim\\limits_{x\\to #c#^-} f(x) ="
+        },
+        {
+          "do": "Limit kanan",
+          "line": "\\lim\\limits_{x\\to #c#^+} f(x) = #c#k - #d# = f(#c#)",
+          "skill": "l_pw",
+          "why": "Masukkan $x = #c#$ ke $kx - #d#$. Ini juga $f(#c#)$.",
+          "ask": "Menuju berapa rumus kanannya? Jawabannya memuat $k$."
+        },
+        {
+          "do": "Samakan",
+          "line": "#c#k - #d# = #c*v-d#",
+          "skill": "l_cont",
+          "why": "Limit kiri, limit kanan, dan nilainya harus sama.",
+          "ask": "Apa syaratnya supaya kontinu?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq2",
+          "why": "Tambahkan $#d#$, lalu bagi dengan $#c#$.",
+          "ask": "Berapa $k$?",
+          "a": "v",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "v"
+          ]
+        ]
+      },
+      "params": {
+        "c": "2..5",
+        "v": "2..6",
+        "d": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $a$ dan $b$ supaya $f(x) = \\begin{cases} #x+m# & x \\leq #p# \\\\ ax + b & #p# < x < #r# \\\\ #n-x# & x \\geq #r# \\end{cases}$ kontinu di semua bilangan real.",
+      "ans": [
+        "A",
+        "Y-A*p"
+      ],
+      "bad": {
+        "-A": [
+          "c_slope",
+          "Potongan tengah harus menghubungkan $(#p#, #p+m#)$ dan $(#r#, #n-r#)$. Hitung lagi kemiringannya, perhatikan urutan pengurangannya."
+        ]
+      },
+      "labels": [
+        "$a =$",
+        "$b =$"
+      ],
+      "let": {
+        "Y": "p+m",
+        "n": "Y+A*(r-p)+r"
+      },
+      "where": "p+m-A*p!=-A and p+m!=0 and p+m-A*p!=0",
+      "steps": [
+        {
+          "do": "Syarat di $x = #p#$",
+          "line": "#p*Symbol('a')# + b = #p+m#",
+          "skill": "l_pw",
+          "why": "$#x+m#$ bernilai $#p+m#$ di $x = #p#$.",
+          "ask": "Berapa nilai potongan kiri di $x = #p#$? Samakan dengan $ax + b$ di titik itu."
+        },
+        {
+          "do": "Syarat di $x = #r#$",
+          "line": "#r*Symbol('a')# + b = #n-r#",
+          "skill": "l_pw",
+          "why": "$#n-x#$ bernilai $#n-r#$ di $x = #r#$.",
+          "ask": "Lakukan hal yang sama di $x = #r#$."
+        },
+        {
+          "do": "Kurangkan",
+          "skill": "b_sys",
+          "why": "$#(r-p)*Symbol('a')# = #n-r-Y#$. Ini sama dengan kemiringan garis yang menghubungkan kedua ujung.",
+          "ask": "Kurangkan kedua persamaan supaya $b$ hilang.",
+          "a": "A",
+          "l": "a ="
+        },
+        {
+          "do": "Cari $b$",
+          "skill": "b_eq2",
+          "why": "Dengan $a = #A#$, persamaan pertama menjadi $#A*p# + b = #p+m#$.",
+          "ask": "Masukkan $a$ ke salah satu persamaan.",
+          "a": "Y-A*p",
+          "l": "b ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "a": "A",
+          "b": "Y-A*p"
+        }
+      },
+      "params": {
+        "p": [
+          -1,
+          1,
+          2
+        ],
+        "r": [
+          3,
+          4,
+          5
+        ],
+        "m": [
+          -3,
+          1,
+          2,
+          3
+        ],
+        "A": [
+          -3,
+          -2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan semua $k$ yang membuat $f(x) = \\begin{cases} k^2 x & x < 1 \\\\ #p+r#kx #+-p*r# & x \\geq 1 \\end{cases}$ kontinu di $x = 1$.",
+      "ans": [
+        "p",
+        "r"
+      ],
+      "bad": {
+        "-p": [
+          "b_q_fac",
+          "Masukkan kembali $k$-mu ke $k^2$ dan $#p+r#k #+-p*r#$. Apakah sama?"
+        ],
+        "-r": [
+          "b_q_fac",
+          "Masukkan kembali $k$-mu ke $k^2$ dan $#p+r#k #+-p*r#$. Apakah sama?"
+        ]
+      },
+      "labels": [
+        "$k =$",
+        "$k =$"
+      ],
+      "un": true,
+      "where": "p>r and p+r>1",
+      "steps": [
+        {
+          "do": "Samakan kedua sisi",
+          "line": "k^2 = #p+r#k #+-p*r#",
+          "skill": "l_pw",
+          "why": "Limit kiri harus sama dengan limit kanan dan nilainya.",
+          "ask": "Masukkan $x = 1$ ke kedua rumus. Persamaannya apa?"
+        },
+        {
+          "do": "Jadikan nol",
+          "line": "k^2 - #p+r#k #+p*r# = 0",
+          "skill": "b_eq_both",
+          "why": "Ini persamaan kuadrat dalam $k$.",
+          "ask": "Pindahkan semua ke satu ruas."
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(k #+-p#)(k #+-r#) = 0",
+          "skill": "b_q_fac",
+          "why": "Dua bilangan yang hasil kalinya $#p*r#$ dan jumlahnya $#p+r#$.",
+          "ask": "Faktorkan."
+        },
+        {
+          "do": "Baca penyelesaiannya",
+          "line": "k = #p# \\text{ atau } k = #r#",
+          "skill": "b_zero",
+          "why": "Kedua nilai itu sama-sama menyambungkan grafiknya.",
+          "ask": "$k$ berapa saja?"
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "p",
+            "r"
+          ]
+        ]
+      },
+      "params": {
+        "p": "2..7",
+        "r": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

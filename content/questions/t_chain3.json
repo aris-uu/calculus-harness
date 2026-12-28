@@ -1,0 +1,432 @@
+{
+  "owner": "t_chain3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\cos^{#n#}(#a*x**2-b*x#)$.",
+      "ans": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)",
+      "bad": {
+        "n*cos(2*a*x-b)**(n-1)": [
+          "t_chain",
+          "Pangkatnya sudah turun dengan benar, dan $#2*a*x-b#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan? Dan $\\cos$ sendiri belum diturunkan."
+        ],
+        "n*(n-1)*cos(2*a)": [
+          "t_layers",
+          "Itu menurunkan dua kali: hasil langkah pertama diturunkan lagi. Yang diminta satu turunan, dengan satu faktor untuk tiap lapis."
+        ],
+        "n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)": [
+          "t_layers",
+          "Pangkat dan isinya sudah menyumbang faktor. Lapisan tengahnya, $\\cos$, belum."
+        ],
+        "n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)": [
+          "t_sincos",
+          "Ketiga faktornya ada. Tinggal tandanya: berapa turunan $\\cos u$?"
+        ],
+        "-n*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)": [
+          "t_chain",
+          "Dua lapis luar sudah benar. Isinya, $#a*x**2-b*x#$, juga berubah."
+        ],
+        "-n*(2*a*x-b)*sin(a*x**2-b*x)**(n-1)": [
+          "t_chain_pow",
+          "Pangkat dan $\\cos$ diturunkan sekaligus. Turunan $u^{#n#}$ dulu, dengan $\\cos$ dibiarkan di dalamnya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(2*a,b)<=2",
+      "steps": [
+        {
+          "do": "Tulis lapisannya",
+          "line": "y = v^{#n#}, \\quad v = \\cos u, \\quad u = #a*x**2-b*x#",
+          "skill": "t_layers",
+          "why": "$\\cos^{#n#} u$ berarti $(\\cos u)^{#n#}$, jadi pangkatnya paling luar.",
+          "ask": "Apa saja ketiga lapisannya, dari luar ke dalam?"
+        },
+        {
+          "do": "Lapis pangkat",
+          "line": "\\dfrac{dy}{dv} = #n#v^{#n-1#} = #n*cos(a*x**2-b*x)**(n-1)#",
+          "skill": "t_pow",
+          "why": "$v = \\cos u$ dibiarkan utuh di dalamnya.",
+          "ask": "Berapa turunan $v^{#n#}$ terhadap $v$?",
+          "a": "n*cos(a*x**2-b*x)**(n-1)",
+          "l": "\\dfrac{dy}{dv} ="
+        },
+        {
+          "do": "Lapis cos",
+          "line": "\\dfrac{dv}{du} = -\\sin u = -\\sin(#a*x**2-b*x#)",
+          "skill": "t_sincos",
+          "why": "$u$ dibiarkan utuh. Jangan lupa tanda minusnya.",
+          "ask": "Berapa turunan $\\cos u$ terhadap $u$?",
+          "a": "-sin(a*x**2-b*x)",
+          "l": "\\dfrac{dv}{du} ="
+        },
+        {
+          "do": "Lapis paling dalam",
+          "skill": "t_lin",
+          "why": "Turunkan suku demi suku.",
+          "ask": "Berapa turunan $#a*x**2-b*x#$?",
+          "a": "2*a*x-b",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Kalikan ketiganya",
+          "line": "y' = -#n#(#2*a*x-b#)\\cos^{#n-1#}(#a*x**2-b*x#)\\sin(#a*x**2-b*x#)",
+          "skill": "t_chain",
+          "why": "Tiga lapis, tiga faktor.",
+          "ask": "Berapa hasil kali ketiga faktornya?",
+          "a": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "cos(a*x**2-b*x)**n",
+          "y'": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)"
+        }
+      },
+      "first": {
+        "a": 5,
+        "b": 4,
+        "n": 3
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..7",
+        "n": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\sin^{#n#}(#a#x)$.",
+      "ans": "n*a*sin(a*x)**(n-1)*cos(a*x)",
+      "bad": {
+        "n*sin(a*x)**(n-1)*cos(a*x)": [
+          "t_chain",
+          "Dua lapis luar sudah benar. Lapis ketiga: berapa turunan $#a#x$?"
+        ],
+        "n*a*sin(a*x)**(n-1)": [
+          "t_layers",
+          "Lapisan tengahnya, $\\sin$, belum menyumbang faktor."
+        ],
+        "n*cos(a*x)**(n-1)": [
+          "t_chain_pow",
+          "Pangkat dan $\\sin$ diturunkan sekaligus. Kerjakan satu lapis setiap kali."
+        ],
+        "n*a*cos(a*x)**(n-1)": [
+          "t_chain_pow",
+          "Faktor $#a#$ sudah ada. Tetapi pangkat dan $\\sin$ diturunkan sekaligus: tulis $#n#\\sin^{#n-1#}(#a#x)$ dulu."
+        ],
+        "n*a*sin(a*x)**(n-1)*cos(x)": [
+          "t_input",
+          "Isi $\\cos$ hilang. Saat $\\sin(#a#x)$ diturunkan, isinya tetap $#a#x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "n!=a",
+      "steps": [
+        {
+          "do": "Lapis pangkat",
+          "skill": "t_pow",
+          "why": "$\\sin^{#n#}(#a#x) = \\big(\\sin(#a#x)\\big)^{#n#}$, jadi pangkatnya paling luar.",
+          "ask": "Berapa turunan $v^{#n#}$, dengan $v = \\sin(#a#x)$ dibiarkan?",
+          "a": "n*sin(a*x)**(n-1)",
+          "l": "F_1 ="
+        },
+        {
+          "do": "Lapis sin",
+          "skill": "t_sincos",
+          "why": "Isinya tidak berubah.",
+          "ask": "Berapa turunan $\\sin u$, dengan $u = #a#x$ dibiarkan?",
+          "a": "cos(a*x)",
+          "l": "F_2 ="
+        },
+        {
+          "do": "Lapis paling dalam",
+          "skill": "t_lin",
+          "why": "$#a#x$ adalah garis dengan kemiringan $#a#$.",
+          "ask": "Berapa turunan $#a#x$?",
+          "a": "a",
+          "l": "F_3 ="
+        },
+        {
+          "do": "Kalikan ketiganya",
+          "skill": "t_chain",
+          "why": "$#n# \\cdot #a# = #n*a#$ di depan.",
+          "ask": "Berapa hasil kali ketiga faktornya?",
+          "a": "n*a*sin(a*x)**(n-1)*cos(a*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "sin(a*x)**n",
+          "y'": "n*a*sin(a*x)**(n-1)*cos(a*x)"
+        }
+      },
+      "first": {
+        "n": 3,
+        "a": 5
+      },
+      "params": {
+        "n": "2..5",
+        "a": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\sqrt{#a# + #s:g[0]#(#g[3]#x)}$.",
+      "ans": "g[3]*g[2]/(2*sqrt(a+g[1]))",
+      "bad": {
+        "1/(2*sqrt(a+g[1]))": [
+          "t_chain",
+          "Akarnya sudah benar. Masih harus dikali turunan isinya, $#a# + #s:g[0]#(#g[3]#x)$."
+        ],
+        "g[2]/(2*sqrt(a+g[1]))": [
+          "t_chain",
+          "Dua lapis sudah benar. $#s:g[0]#(#g[3]#x)$ sendiri juga komposisi: berapa turunan $#g[3]#x$?"
+        ],
+        "-g[3]*g[2]/(2*sqrt(a+g[1]))": [
+          "t_sincos",
+          "Ketiga faktornya ada. Periksa tanda turunan $#s:g[0]#$."
+        ],
+        "1/(2*sqrt(g[3]*g[2]))": [
+          "t_chain",
+          "Turunan isinya benar. Ia mengalikan dari luar, tidak masuk ke dalam akar."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Lapis akar",
+          "skill": "t_powfr",
+          "why": "$\\sqrt{v} = v^{1/2}$, turunannya $\\dfrac{1}{2\\sqrt{v}}$.",
+          "ask": "Berapa turunan $\\sqrt{v}$, dengan isinya dibiarkan?",
+          "a": "1/(2*sqrt(a+g[1]))",
+          "l": "F_1 ="
+        },
+        {
+          "do": "Lapis tengah",
+          "line": "F_2 = \\text{turunan luar } #s:g[0]#(#g[3]#x) = #g[2]#",
+          "skill": "t_sincos",
+          "why": "Konstanta $#a#$ hilang. Isi $#s:g[0]#$ dibiarkan.",
+          "ask": "Berapa turunan $#s:g[0]# u$, dengan $u = #g[3]#x$ dibiarkan?",
+          "a": "g[2]",
+          "l": "F_2 ="
+        },
+        {
+          "do": "Lapis paling dalam",
+          "skill": "t_lin",
+          "why": "$#g[3]#x$ adalah garis dengan kemiringan $#g[3]#$.",
+          "ask": "Berapa turunan $#g[3]#x$?",
+          "a": "g[3]",
+          "l": "F_3 ="
+        },
+        {
+          "do": "Kalikan ketiganya",
+          "skill": "t_chain",
+          "why": "Tiga lapis, tiga faktor.",
+          "ask": "Berapa hasil kali ketiga faktornya?",
+          "a": "g[3]*g[2]/(2*sqrt(a+g[1]))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "sqrt(a+g[1])",
+          "y'": "g[3]*g[2]/(2*sqrt(a+g[1]))"
+        }
+      },
+      "first": {
+        "a": 2,
+        "g": [
+          "\\sin",
+          {
+            "$expr": "sin(3*x)"
+          },
+          {
+            "$expr": "cos(3*x)"
+          },
+          {
+            "$expr": "3"
+          }
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "g": [
+          [
+            "\\sin",
+            {
+              "$expr": "sin(3*x)"
+            },
+            {
+              "$expr": "cos(3*x)"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(3*x)"
+            },
+            {
+              "$expr": "-sin(3*x)"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(5*x)"
+            },
+            {
+              "$expr": "cos(5*x)"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(5*x)"
+            },
+            {
+              "$expr": "-sin(5*x)"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(7*x)"
+            },
+            {
+              "$expr": "cos(7*x)"
+            },
+            {
+              "$expr": "7"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(7*x)"
+            },
+            {
+              "$expr": "-sin(7*x)"
+            },
+            {
+              "$expr": "7"
+            }
+          ],
+          [
+            "\\sin",
+            {
+              "$expr": "sin(4*x)"
+            },
+            {
+              "$expr": "cos(4*x)"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(4*x)"
+            },
+            {
+              "$expr": "-sin(4*x)"
+            },
+            {
+              "$expr": "4"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "$y = \\cos^{#n#}(#a*x**2-b*x#)$. Pasangkan tiap lapisan dengan faktor yang disumbangkannya ke $y'$.",
+      "pairs": [
+        [
+          "pangkat $#n#$",
+          "$#n#\\cos^{#n-1#}(#a*x**2-b*x#)$"
+        ],
+        [
+          "$\\cos$",
+          "$-\\sin(#a*x**2-b*x#)$"
+        ],
+        [
+          "$#a*x**2-b*x#$",
+          "$#2*a*x-b#$"
+        ]
+      ],
+      "extra": [
+        "$#n#\\cos^{#n-1#}(#2*a*x-b#)$"
+      ],
+      "msg": "Pada setiap faktor, lapisan di dalamnya tetap utuh. $#2*a*x-b#$ berdiri sendiri sebagai pengali, tidak pernah masuk ke dalam $\\cos$.",
+      "first": {
+        "a": 4,
+        "b": 2,
+        "n": 3
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..7",
+        "n": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Seorang teman menurunkan $y = \\cos^{#n#}(#a*x**2-b*x#)$ lalu menghitungnya di $x = 1$. Ketuk baris pertama yang salah.",
+      "lines": [
+        "y = (\\cos u)^{#n#}, \\quad u = #a*x**2-b*x#, \\quad u' = #2*a*x-b#",
+        "y' = #n#\\cos^{#n-1#}(u) \\cdot (-\\sin u) \\cdot (#2*a*x-b#)",
+        "x = 1: \\quad u = #a-b#, \\quad u' = #2*a-b#",
+        "y' = #n# \\cdot #a-b# \\cdot (-1) \\cdot #2*a-b# = #-n*(a-b)*(2*a-b)#"
+      ],
+      "wrong": 3,
+      "fix": "y' = #-n*(2*a-b)#\\cos^{#n-1#}(#a-b#)\\sin(#a-b#)",
+      "tag": "t_input",
+      "msg": "$\\cos$ dan $\\sin$ tidak bisa dibuang: keduanya fungsi yang menerima $#a-b#$, dan hasilnya antara $-1$ dan $1$. Biarkan jawabannya memuat $\\cos(#a-b#)$ dan $\\sin(#a-b#)$.",
+      "first": {
+        "a": 5,
+        "b": 3,
+        "n": 3
+      },
+      "params": {
+        "a": "4..7",
+        "b": "1..3",
+        "n": [
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

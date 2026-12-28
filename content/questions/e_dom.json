@@ -1,0 +1,18 @@
+{
+  "owner": "e_dom",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\ln(x - #a#)$ adalah",
+      "right": "$x > #a#$",
+      "wrongs": [
+        "$x \\geq #a#$",
+        "$x \\neq #a#$",
+        "$x > 0$"
+      ],
+      "params": {
+        "a": "1..25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "owner": "e_log_exp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\ln \\dfrac{x^{#a#}}{y}$ untuk $x, y > 0$ sama dengan",
+      "right": "$#a#\\ln x - \\ln y$",
+      "wrongs": [
+        "$\\dfrac{#a#\\ln x}{\\ln y}$",
+        "$#a#(\\ln x - \\ln y)$",
+        "$#a#\\ln x + \\ln y$"
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$2\\ln x + \\ln #a#$ untuk $x > 0$ sama dengan",
+      "right": "$\\ln #a#x^2$",
+      "wrongs": [
+        "$\\ln (#a#x)^2$",
+        "$\\ln(x^2 + #a#)$",
+        "$2\\ln #a#x$"
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "owner": "b_q_csq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $x^2 - #2*a#x + #c# = (x - #a#)^2 + \\ldots$",
+      "ans": "c-a*a",
+      "bad": {
+        "c+a*a": [
+          "",
+          "Kuadrat $(x-#a#)^2$ sudah membawa $+#a*a#$. Supaya konstantanya $#c#$, itu harus ditambah lagi atau dikurangi?"
+        ],
+        "c": [
+          "",
+          "Coba $x=0$. Ruas kiri $#c#$. Ruas kanan sudah $#a*a#$ sebelum titik-titiknya diisi."
+        ]
+      },
+      "where": "c!=a*a",
+      "steps": [
+        {
+          "do": "Jabarkan kuadratnya",
+          "skill": "b_sq",
+          "why": "Suku $x^2$ dan $x$ sudah cocok dengan ruas kiri.",
+          "ask": "Konstanta apa yang dibawa oleh kuadrat itu?",
+          "a": "expand((x-a)**2)",
+          "l": "(x-#a#)^2 ="
+        },
+        {
+          "do": "Perbaiki konstantanya",
+          "skill": "a_neg_sub",
+          "why": "Yang dibawa kuadrat itu $#a*a#$, yang dibutuhkan $#c#$.",
+          "ask": "Berapa yang harus ditambahkan supaya konstantanya $#c#$?",
+          "a": "c-a*a",
+          "l": "#c#-#a*a# ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "c": "1..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa bilangan yang harus ditambahkan ke $x^2 + #b#x$ agar menjadi kuadrat sempurna?",
+      "ans": "Rational(b*b,4)",
+      "bad": {
+        "Rational(b,2)": [
+          "",
+          "Setengahnya sudah benar. Itu bilangan di dalam kurung. Konstantanya kuadrat bilangan itu."
+        ],
+        "b*b": [
+          "",
+          "Kamu mengkuadratkan koefisiennya langsung. Bilangan di dalam kurung hanya setengahnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil setengah koefisien",
+          "skill": "b_fac_ps",
+          "why": "Pada $(x+p)^2$, koefisien $x$ adalah $2p$.",
+          "ask": "Bilangan apa yang dua kalinya $#b#$?",
+          "a": "Rational(b,2)",
+          "l": "p ="
+        },
+        {
+          "do": "Kuadratkan",
+          "skill": "a_pow_frac",
+          "why": "Hasilnya $x^2+#b#x+#Rational(b*b,4)#=\\left(x+#Rational(b,2)#\\right)^2$.",
+          "ask": "Berapa konstanta pada $(x+p)^2$?",
+          "a": "Rational(b*b,4)",
+          "l": "p^2 ="
+        }
+      ],
+      "params": {
+        "b": "3..16"
+      }
+    }
+  ]
+}

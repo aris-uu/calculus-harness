@@ -1,0 +1,64 @@
+{
+  "owner": "e_log_val",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\log_{#b#} #b**n#$",
+      "ans": "n",
+      "bad": {
+        "Rational(b**n,b)": "",
+        "b**(n-1)": ""
+      },
+      "where": "b**n<2000 and b**(n-1)!=n",
+      "params": {
+        "b": [
+          2,
+          3,
+          5,
+          10
+        ],
+        "n": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\log_{#b#} \\dfrac{1}{#b**n#}$",
+      "ans": "-n",
+      "bad": {
+        "Rational(1,n)": "b_exp_neg",
+        "n": "b_exp_neg"
+      },
+      "params": {
+        "b": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "n": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\log_{#b#} 1$",
+      "ans": "0",
+      "bad": {
+        "1": "b_exp_zero",
+        "b": ""
+      },
+      "params": {
+        "b": "2..25"
+      }
+    }
+  ]
+}

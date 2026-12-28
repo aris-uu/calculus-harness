@@ -1,0 +1,49 @@
+{
+  "skill": "p_open",
+  "idea": "Di selang terbuka, ekstrem mutlak belum tentu ada. Suatu nilai bisa didekati di ujung tanpa pernah dicapai. Bandingkan nilai di titik kritis dengan limit di kedua ujung.",
+  "rule": "f(c)\\text{ minimum mutlak}\\iff f(c)\\le f(x)\\ \\text{untuk setiap }x\\in D_f",
+  "ex": 2,
+  "viz": {
+    "x": [
+      -1,
+      5
+    ],
+    "y": [
+      -1,
+      5
+    ],
+    "fns": [
+      {
+        "e": "(x-2)**2",
+        "lo": 0,
+        "hi": 4
+      }
+    ],
+    "pts": [
+      [
+        0,
+        4,
+        "open"
+      ],
+      [
+        4,
+        4,
+        "open"
+      ],
+      [
+        "a",
+        "(a-2)**2"
+      ]
+    ],
+    "sliders": [
+      [
+        "a",
+        0.1,
+        3.9,
+        0.1,
+        2
+      ]
+    ]
+  },
+  "trap": "Geser $a$ mendekati ujung. Grafik mendekati tinggi $4$, tetapi tidak pernah mencapainya."
+}

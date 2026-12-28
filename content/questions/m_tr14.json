@@ -1,0 +1,36 @@
+{
+  "owner": "m_tr14",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Juring berjari-jari $#r#$ punya sudut pusat $#d#^\\circ$. Berapa kelilingnya (busur ditambah dua jari-jari)?",
+      "ans": "2*r+Rational(r*d,180)*pi",
+      "bad": {
+        "Rational(r*d,180)*pi": "d_perim",
+        "2*r+Rational(r*r*d,360)*pi": "d_arc",
+        "2*r+r*d": "d_rad",
+        "r+Rational(r*d,180)*pi": "d_perim"
+      },
+      "form": "any",
+      "where": "r*d%180==0",
+      "params": {
+        "r": [
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          12
+        ],
+        "d": [
+          30,
+          45,
+          60,
+          90,
+          120
+        ]
+      }
+    }
+  ]
+}

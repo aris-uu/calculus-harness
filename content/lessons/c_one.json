@@ -1,0 +1,7 @@
+{
+  "skill": "c_one",
+  "idea": "Fungsi satu-satu tidak pernah memberi keluaran yang sama untuk dua masukan berbeda. Setiap garis mendatar memotong grafiknya paling banyak sekali.",
+  "rule": "f(a)=f(b)\\Rightarrow a=b",
+  "trap": "Uji garis tegak hanya memeriksa apakah grafik menyatakan fungsi.",
+  "ex": 1
+}

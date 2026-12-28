@@ -1,0 +1,142 @@
+{
+  "owner": "x_ln_pdiv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{x + #b#}{x + #a#}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "x+(b-a)*log(Abs(x+a))+C",
+      "bad": {
+        "x+b*log(Abs(x+a))+C": [
+          "b_pdiv",
+          "Bagian $x$ benar. Hitung lagi sisanya: $x + #b# = (x + #a#) + \\ldots$"
+        ],
+        "(x**2/2+b*x)/(x**2/2+a*x)+C": [
+          "i_prop",
+          "Integral hasil bagi bukan hasil bagi integral. Coba cara itu pada $\\int \\frac{x}{x}\\,dx$."
+        ],
+        "(x**2/2+b*x)*log(Abs(x+a))+C": [
+          "i_prop",
+          "Pembilang dan $\\frac{1}{x + #a#}$ tidak bisa diintegralkan sendiri-sendiri lalu dikalikan."
+        ],
+        "x+(b-a)*log(Abs(x+a))": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "abs(a-b)>1",
+      "steps": [
+        {
+          "do": "Bandingkan derajat",
+          "line": "\\deg(x + #b#) = \\deg(x + #a#) = 1",
+          "skill": "b_poly",
+          "why": "Derajatnya sama, jadi pembagian masih bisa dilakukan.",
+          "ask": "Apakah derajat pembilang lebih kecil daripada derajat penyebut?"
+        },
+        {
+          "do": "Bagi",
+          "line": "\\frac{x + #b#}{x + #a#} = 1 #+(b-a)/(x+a)#",
+          "skill": "b_pdiv",
+          "why": "$x + #b# = (x + #a#) #+b-a#$, lalu bagi setiap sukunya dengan $x + #a#$.",
+          "ask": "$x + #b#$ sama dengan $x + #a#$ ditambah berapa?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "x #+b-a#\\ln|x + #a#| + C",
+          "skill": "x_ln_int",
+          "why": "Turunan $x + #a#$ adalah $1$, jadi tidak ada faktor tambahan.",
+          "ask": "Berapa integral tiap suku?",
+          "a": "x+(b-a)*log(Abs(x+a))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "(x+b)/(x+a)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "1..5",
+        "b": "1..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{x^2 + #b#x}{x + #a#}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "x**2/2+(b-a)*x-a*(b-a)*log(Abs(x+a))+C",
+      "bad": {
+        "x**2/2+(b-a)*x+a*(b-a)*log(Abs(x+a))+C": [
+          "b_remainder",
+          "Periksa sisanya: isi $x = -#a#$ ke $x^2 + #b#x$."
+        ],
+        "x**2/2+(b-a)*x+C": [
+          "b_pdiv",
+          "Hasil baginya benar, tetapi pembagiannya bersisa. Sisa itu masih dibagi $x + #a#$."
+        ],
+        "x**2/2+(b-a)*x-a*(b-a)*log(Abs(x+a))": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "abs(b-a)>1",
+      "steps": [
+        {
+          "do": "Suku pertama hasil bagi",
+          "line": "x^2 + #b#x - x(x + #a#) = #(b-a)*x#",
+          "skill": "b_pdiv",
+          "why": "$x \\cdot (x + #a#) = x^2 + #a*x#$.",
+          "ask": "$x^2$ dibagi $x$ berapa, dan apa yang tersisa?"
+        },
+        {
+          "do": "Suku kedua dan sisa",
+          "line": "#(b-a)*x# - (#b-a#)(x + #a#) = #-a*(b-a)#",
+          "skill": "b_pdiv",
+          "why": "Tidak ada $x$ lagi, jadi pembagian berhenti di sini.",
+          "ask": "$#(b-a)*x#$ dibagi $x$ berapa, dan berapa sisanya?"
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "\\frac{x^2 + #b#x}{x + #a#} = x #+b-a# #+-a*(b-a)/(x+a)#",
+          "skill": "b_pdiv",
+          "why": "Cek dengan $x = 0$: kedua ruas harus $0$.",
+          "ask": "Bagaimana hasil bagi dan sisa disusun kembali?"
+        },
+        {
+          "do": "Integralkan",
+          "skill": "x_ln_int",
+          "why": "Hanya suku dengan penyebut yang memberi $\\ln$.",
+          "ask": "Berapa integral ketiga suku?",
+          "a": "x**2/2+(b-a)*x-a*(b-a)*log(Abs(x+a))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "(x**2+b*x)/(x+a)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "1..4",
+        "b": "2..8"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Baris mana yang pertama kali salah?",
+      "lines": [
+        "\\int \\frac{x}{x + #a#}\\,dx",
+        "= \\int \\left(\\frac{x}{x} + \\frac{x}{#a#}\\right)dx",
+        "= \\int \\left(1 + \\frac{x}{#a#}\\right)dx",
+        "= x + \\frac{x^2}{#2*a#} + C"
+      ],
+      "wrong": 1,
+      "fix": "= \\int \\left(1 - \\frac{#a#}{x + #a#}\\right)dx",
+      "tag": "b_rat_split",
+      "msg": "Yang boleh dipecah adalah jumlah di pembilang, bukan di penyebut. Coba $x = #a#$: $\\frac{#a#}{#2*a#}$ tidak sama dengan $1 + 1$.",
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

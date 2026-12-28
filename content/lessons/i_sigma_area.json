@@ -1,0 +1,36 @@
+{
+  "skill": "i_sigma_area",
+  "idea": "Potong selangnya menjadi $n$ bagian yang sama lebar, lalu buat satu persegi panjang di tiap bagian. Untuk jumlah kanan, tingginya adalah nilai $f$ di ujung kanan bagian itu. Geser $n$: makin banyak persegi panjangnya, makin dekat jumlahnya ke luas di bawah kurva.",
+  "rule": "\\begin{gathered}\\Delta x=\\frac{b-a}{n}\\\\ R_n=\\Delta x\\sum_{i=1}^n f(a+i\\Delta x)\\end{gathered}",
+  "viz": {
+    "x": [
+      -0.5,
+      3.5
+    ],
+    "y": [
+      -1,
+      6
+    ],
+    "fns": [
+      "1+x**2/2"
+    ],
+    "sliders": [
+      [
+        "n",
+        2,
+        40,
+        1,
+        5
+      ]
+    ],
+    "rects": {
+      "fn": 0,
+      "lo": 0,
+      "hi": 3,
+      "n": "n",
+      "at": "r"
+    }
+  },
+  "trap": "Hanya menjumlahkan tingginya. Jumlah itu masih harus dikali lebarnya, $\\Delta x$.",
+  "ex": 1
+}

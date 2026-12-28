@@ -1,0 +1,49 @@
+{
+  "owner": "b_ineq",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#a#x - #b# < #a*s-b#$ adalah",
+      "right": "$x < #s#$",
+      "wrongs": [
+        [
+          "$x > #s#$",
+          "",
+          "Coba $x=0$. $-#b#<#a*s-b#$ benar. Apakah $0$ ada di pilihanmu?"
+        ],
+        [
+          "$x \\leq #s#$",
+          "b_ineq_not",
+          "Coba $x=#s#$. Kedua ruas sama-sama $#a*s-b#$. Apakah yang satu lebih kecil?"
+        ],
+        [
+          "$x < #a*s-b#$",
+          "b_eq2",
+          "Itu ruas kanan semula. $x$ masih dikali $#a#$ dan dikurangi $#b#$."
+        ]
+      ],
+      "where": "a*s!=b",
+      "steps": [
+        {
+          "do": "Hilangkan konstantanya",
+          "line": "#a#x<#a*s#",
+          "skill": "b_eq2",
+          "why": "Menambah bilangan yang sama menggeser kedua ruas sejauh yang sama.",
+          "ask": "Bagaimana menghilangkan $-#b#$ dari ruas kiri?"
+        },
+        {
+          "do": "Bagi dengan koefisien",
+          "line": "x<#s#",
+          "skill": "b_eq1",
+          "why": "$#a#$ positif, jadi arah tandanya tetap.",
+          "ask": "Bagaimana dari $#a#x$ menjadi $x$?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..7",
+        "s": "2..7"
+      }
+    }
+  ]
+}

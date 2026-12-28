@@ -1,0 +1,7 @@
+{
+  "skill": "b_terms",
+  "idea": "Tanda tambah dan kurang memisahkan suku, dan tanda di depan suku ikut menjadi miliknya. Koefisien adalah bilangan yang mengalikan variabel. Konstanta adalah suku tanpa variabel.",
+  "rule": "4x^2-7x+2=4x^2+(-7)x+2",
+  "trap": "Kalau tidak ada angka di depan $x$, koefisiennya $1$ atau $-1$.",
+  "ex": 1
+}

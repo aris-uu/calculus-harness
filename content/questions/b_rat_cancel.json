@@ -1,0 +1,58 @@
+{
+  "owner": "b_rat_cancel",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{x + #a#}{#a#}$ sama dengan",
+      "right": "$\\dfrac{x}{#a#} + 1$",
+      "wrongs": [
+        [
+          "$x$",
+          "",
+          "Coba $x=0$. Bentuk awal bernilai $1$, pilihan ini $0$."
+        ],
+        [
+          "$x + 1$",
+          "",
+          "$\\frac{#a#}{#a#}=1$ sudah benar. $x$ juga harus dibagi $#a#$."
+        ],
+        [
+          "$x + #a#$",
+          "",
+          "Coba $x=0$. Bentuk awal bernilai $1$, pilihan ini $#a#$."
+        ]
+      ],
+      "msg": "Seluruh pembilang dibagi $#a#$, jadi setiap suku ikut dibagi: $\\frac{x}{#a#}+\\frac{#a#}{#a#}$.",
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang boleh disederhanakan dengan mencoret $x$?",
+      "right": "$\\dfrac{x(x + #a#)}{x}$",
+      "wrongs": [
+        [
+          "$\\dfrac{x + #a#}{x}$",
+          "",
+          "Di pembilang, $x$ hanya mengalikan dirinya sendiri. Bisakah $#a#$ dibagi $x$ sampai habis?"
+        ],
+        [
+          "$\\dfrac{x}{x + #a#}$",
+          "",
+          "Coba $x=#a#$. Nilainya $\\frac12$. Kalau $x$ dicoret, hasilnya $\\frac{1}{1+#a#}$."
+        ],
+        [
+          "$\\dfrac{x + #a#}{x + #b#}$",
+          "",
+          "Coba $x=1$. Nilainya $\\frac{#1+a#}{#1+b#}$, sedangkan setelah dicoret $\\frac{#a#}{#b#}$. Apakah sama?"
+        ]
+      ],
+      "msg": "Hanya di sini $x$ mengalikan seluruh pembilang dan juga seluruh penyebut. Hasilnya $x+#a#$ untuk $x\\ne0$.",
+      "params": {
+        "a": "2..8",
+        "b": "6..13"
+      }
+    }
+  ]
+}

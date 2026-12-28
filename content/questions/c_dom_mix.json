@@ -1,0 +1,87 @@
+{
+  "owner": "c_dom_mix",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\dfrac{1}{\\sqrt{x - #a#}}$ adalah",
+      "right": "$x > #a#$",
+      "wrongs": [
+        [
+          "$x \\geq #a#$",
+          "",
+          "Saat $x=#a#$, berapa penyebutnya?"
+        ],
+        [
+          "$x \\neq #a#$",
+          "",
+          "Coba $x=0$. Apakah akarnya real?"
+        ],
+        [
+          "$x > 0$",
+          "",
+          "Periksa $x=#a#$ yang positif. Apakah bisa dipakai?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa akar",
+          "line": "x-#a#\\ge0",
+          "skill": "c_dom_rt",
+          "why": "Isi akar tidak boleh negatif.",
+          "ask": "Kapan akar ini real?"
+        },
+        {
+          "do": "Periksa pembagi",
+          "line": "x-#a#>0\\iff x>#a#",
+          "skill": "c_dom_fr",
+          "why": "Di batas $x=#a#$ akar bernilai nol, sehingga tidak bisa menjadi pembagi.",
+          "ask": "Nilai mana yang harus dikeluarkan dari hasil tadi?"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\dfrac{\\sqrt{x}}{x - #a#}$ adalah",
+      "right": "$x \\geq 0$ dan $x \\neq #a#$",
+      "wrongs": [
+        [
+          "$x \\neq #a#$",
+          "",
+          "Bagaimana dengan $x=-1$ di dalam akar?"
+        ],
+        [
+          "$x \\geq #a#$",
+          "",
+          "Penyebut negatif boleh. Apa yang terjadi tepat di $x=#a#$?"
+        ],
+        [
+          "$x > 0$ dan $x \\neq #a#$",
+          "",
+          "Di $x=0$ akar ada di pembilang. Apakah penyebutnya juga nol?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa pembilang",
+          "line": "x\\ge0",
+          "skill": "c_dom_rt",
+          "why": "Akar di pembilang boleh bernilai nol.",
+          "ask": "Apa syarat agar akar real?"
+        },
+        {
+          "do": "Periksa penyebut",
+          "line": "x-#a#\\ne0\\iff x\\ne #a#",
+          "skill": "c_dom_fr",
+          "why": "Semua $x$ tak negatif bisa dipakai kecuali $#a#$ karena pembagian dengan nol tidak terdefinisi.",
+          "ask": "Masukan mana yang perlu dikeluarkan?"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    }
+  ]
+}

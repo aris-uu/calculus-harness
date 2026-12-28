@@ -1,0 +1,7 @@
+{
+  "skill": "x_ode1_mix",
+  "idea": "Hitung banyaknya garam di tangki. Lajunya adalah garam yang masuk dikurangi garam yang keluar tiap menit. Garam yang keluar = debit kali konsentrasi saat itu, yaitu $\\frac{y}{V}$.",
+  "rule": "\\frac{dy}{dt} = r\\,c - r\\cdot\\frac{y}{V}",
+  "ex": 1,
+  "trap": "Menulis garam keluar sebagai $ry$. Satuannya tidak cocok: debit harus dikali gram per liter."
+}

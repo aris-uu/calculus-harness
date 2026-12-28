@@ -1,0 +1,7 @@
+{
+  "skill": "b_diffsq",
+  "idea": "Kedua hasil kali silangnya sama besar tetapi berlawanan tanda, jadi saling menghapus. Yang tersisa hanya kuadrat pertama dikurangi kuadrat kedua.",
+  "rule": "(a-b)(a+b)=a^2-b^2",
+  "trap": "Bedakan dengan $(a-b)^2$, yang masih punya suku tengah.",
+  "ex": 1
+}

@@ -1,0 +1,91 @@
+{
+  "owner": "c_refl",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik $#s:r[0]#$ adalah grafik $y = f(x)$ yang dicerminkan terhadap",
+      "right": "sumbu-$#s:r[1]#$",
+      "wrongs": [
+        [
+          "sumbu-$#s:r[2]#$",
+          "",
+          "Periksa apakah yang berubah tanda adalah masukan atau keluaran."
+        ],
+        [
+          "titik asal",
+          "",
+          "Pencerminan terhadap titik asal mengubah tanda kedua koordinat."
+        ],
+        [
+          "garis $y = x$",
+          "",
+          "Pencerminan terhadap $y=x$ menukar urutan koordinat."
+        ]
+      ],
+      "msg": "Pada $#s:r[0]#$, koordinat $#s:r[1]#$ tetap dan koordinat $#s:r[2]#$ berbalik tanda.",
+      "params": {
+        "r": [
+          [
+            "y = -f(x)",
+            "x",
+            "y"
+          ],
+          [
+            "y = f(-x)",
+            "y",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana grafik $y = \\sqrt{-x}$?",
+      "right": {
+        "$gen": "sqrt_neg",
+        "args": {}
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "neg_sqrt",
+            "args": {}
+          },
+          "",
+          "Coba $x=-1$. Di sisi mana grafiknya harus ada?"
+        ],
+        [
+          {
+            "$gen": "sqrt",
+            "args": {}
+          },
+          "",
+          "Syarat $-x\\ge0$ menentukan sisi grafik."
+        ],
+        [
+          {
+            "$gen": "neg_sqrt_neg",
+            "args": {}
+          },
+          "",
+          "Untuk $x=-1$, apakah hasil akar utama negatif?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari daerah asal",
+          "line": "-x\\ge0\\iff x\\le0",
+          "skill": "c_dom_rt",
+          "why": "Isi akar harus tak negatif.",
+          "ask": "Untuk $x$ mana akar real?"
+        },
+        {
+          "do": "Periksa keluaran",
+          "line": "y\\ge0,\\quad (-1,1)",
+          "why": "Akar utama tak negatif. Grafik menjulur ke kiri atas dari titik asal.",
+          "ask": "Di sisi mana terhadap sumbu-$x$ grafik berada?"
+        }
+      ]
+    }
+  ]
+}

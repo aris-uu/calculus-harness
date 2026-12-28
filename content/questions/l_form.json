@@ -1,0 +1,127 @@
+{
+  "owner": "l_form",
+  "questions": [
+    {
+      "kind": "match",
+      "prompt": "Masukkan $x = #c#$ ke tiap fungsi. Pasangkan dengan kesimpulannya untuk $x \\to #c#$.",
+      "pairs": [
+        [
+          "$\\dfrac{x^2 - #c**2#}{x - #c#}$",
+          "$\\dfrac00$: ubah dulu bentuknya"
+        ],
+        [
+          "$\\dfrac{x + #a#}{x - #c#}$",
+          "$\\dfrac{#a+c#}{0}$: tidak ada limit berupa bilangan"
+        ],
+        [
+          "$\\dfrac{x - #c#}{x + #a#}$",
+          "$\\dfrac{0}{#a+c#}$: limitnya $0$"
+        ],
+        [
+          "$\\dfrac{x + #a#}{x + #c#}$",
+          "$\\dfrac{#a+c#}{#2*c#}$: ini limitnya"
+        ]
+      ],
+      "where": "a!=c",
+      "msg": "Yang perlu dikerjakan lebih lanjut hanya $\\dfrac00$. Pembilang $0$ dengan penyebut bukan $0$ langsung memberi $0$.",
+      "params": {
+        "c": "2..6",
+        "a": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Agar $\\lim\\limits_{x\\to #c#} \\dfrac{x^2 #+a*x# + k}{#x-c#}$ ada (berupa bilangan), berapa nilai $k$?",
+      "ans": "-c**2-a*c",
+      "bad": {
+        "c**2+a*c": [
+          "b_eq1",
+          "Masukkan $k$-mu ke pembilang di $x = #c#$. Apakah hasilnya $0$?"
+        ],
+        "0": [
+          "l_form",
+          "Kalau $k = 0$, pembilangnya menuju $#c**2+a*c#$ sedangkan penyebutnya menuju $0$. Apa yang terjadi pada hasil baginya?"
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "where": "c+a!=0",
+      "steps": [
+        {
+          "do": "Lihat penyebutnya",
+          "line": "#x-c# \\to 0",
+          "skill": "b_rat_undef",
+          "why": "Penyebutnya menuju $0$. Kalau pembilangnya tidak ikut menuju $0$, hasil baginya membesar tanpa batas.",
+          "ask": "Menuju berapa penyebutnya jika $x \\to #c#$?"
+        },
+        {
+          "do": "Tentukan syarat pembilang",
+          "line": "(#c#)^2 #+a# \\cdot (#c#) + k = 0",
+          "why": "Hanya bentuk $\\dfrac00$ yang masih mungkin punya limit berupa bilangan. Jadi pembilangnya harus $0$ di $x = #c#$.",
+          "ask": "Pembilangnya harus menuju berapa supaya limitnya masih mungkin ada?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Dengan $k$ ini $#x-c#$ menjadi faktor pembilang, jadi bisa dicoret dan limitnya memang ada.",
+          "ask": "Berapa $k$ dari $#c**2+a*c# + k = 0$?",
+          "a": "-c**2-a*c",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "-c**2-a*c"
+          ]
+        ]
+      },
+      "params": {
+        "c": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "tap",
+      "prompt": "Di $x = #c#$ pecahan ini berbentuk $\\dfrac00$. Ketuk semua faktor yang menyebabkannya.",
+      "expr": "\\dfrac{<<r:(x + #a#)>>\\,<<p:(x - #c#)>>}{<<q:(x - #c#)>>\\,<<s:(x - #b#)>>}",
+      "right": "p q",
+      "wrong": {
+        "r": [
+          "l_form",
+          "Masukkan $x = #c#$ ke $x + #a#$. Hasilnya $#c+a#$, bukan $0$."
+        ],
+        "s": [
+          "l_form",
+          "Masukkan $x = #c#$ ke $x - #b#$. Hasilnya $#c-b#$, bukan $0$."
+        ]
+      },
+      "where": "b!=c",
+      "msg": "$x - #c#$ bernilai $0$ di $x = #c#$, di pembilang dan di penyebut. Itulah faktor yang nanti dicoret.",
+      "params": {
+        "a": "1..6",
+        "b": "1..7",
+        "c": "2..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill": "t_sincos",
+  "idea": "Baca kemiringan grafik $\\sin x$: di $0$ kemiringannya $1$, di puncak $0$, di $\\pi$ kemiringannya $-1$. Itu persis nilai $\\cos x$. Untuk $\\cos x$ polanya sama, dengan tanda minus. Rumus ini berlaku untuk $x$ dalam radian.",
+  "rule": "\\frac{d}{dx}\\sin x = \\cos x \\qquad \\frac{d}{dx}\\cos x = -\\sin x",
+  "viz": {
+    "x": [
+      "-pi",
+      "2*pi"
+    ],
+    "y": [
+      -2,
+      2
+    ],
+    "pi": true,
+    "fns": [
+      "sin(x)",
+      {
+        "e": "cos(x)",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        -3,
+        6,
+        ".1",
+        0
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "cos(a)"
+      ]
+    ]
+  },
+  "trap": "$\\sin$ sendirian bukan bilangan, jadi $\\sin x$ bukan $\\sin$ dikali $x$, dan turunannya bukan $\\sin$. Masukannya selalu ikut.",
+  "ex": 1
+}

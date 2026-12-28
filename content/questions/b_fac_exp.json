@@ -1,0 +1,123 @@
+{
+  "owner": "b_fac_exp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$x^{1/2} #+c#x^{-1/2}$ sama dengan",
+      "right": "$x^{-1/2}(x #+c#)$",
+      "wrongs": [
+        [
+          "$x^{-1/2}(x^{1/2} #+c#)$",
+          "b_exp_fr_ops",
+          "Faktor depannya sudah benar. Kalikan kembali: $x^{-1/2}\\cdot x^{1/2}=x^0=1$, bukan $x^{1/2}$."
+        ],
+        [
+          "$x^{1/2}(1 #+c#x)$",
+          "b_exp_quot",
+          "Kalikan kembali suku kedua: pangkatnya $\\frac12+1=\\frac32$. Di soal pangkatnya $-\\frac12$."
+        ],
+        [
+          "$x^{1/2}(x #+c#)$",
+          "b_exp_fr_ops",
+          "Isi kurungnya sudah benar. Kalikan kembali: suku pertama menjadi $x^{3/2}$. Pangkat mana yang lebih kecil?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari pangkat terkecil",
+          "line": "-\\frac12<\\frac12",
+          "skill": "a_neg_order",
+          "why": "Dengan mengeluarkan yang terkecil, sisa pangkatnya tidak negatif.",
+          "ask": "Pangkat mana yang lebih kecil?"
+        },
+        {
+          "do": "Kurangkan pangkatnya",
+          "line": "\\frac12-\\left(-\\frac12\\right)=1,\\qquad-\\frac12-\\left(-\\frac12\\right)=0",
+          "skill": "b_exp_fr_ops",
+          "why": "Mengeluarkan faktor sama dengan membagi, dan membagi berarti mengurangkan pangkat.",
+          "ask": "Berapa sisa pangkat setiap suku?"
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "x^{-1/2}(x#+c#)",
+          "skill": "b_fac_common",
+          "why": "$x^1=x$ dan $x^0=1$.",
+          "ask": "Apa isi kurungnya?"
+        }
+      ],
+      "params": {
+        "c": [
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$x^{#a#/3} - #b#x^{#a-3#/3}$ sama dengan",
+      "right": "$x^{#a-3#/3}(x - #b#)$",
+      "wrongs": [
+        [
+          "$x^{#a-3#/3}(x^{1/3} - #b#)$",
+          "b_exp_fr_ops",
+          "Faktor depannya sudah benar. Berapa $\\frac{#a#}{3}-\\frac{#a-3#}{3}$?"
+        ],
+        [
+          "$x^{#a#/3}(1 - #b#x)$",
+          "b_exp_quot",
+          "Kalikan kembali suku kedua: pangkatnya $\\frac{#a#}{3}+1$. Di soal lebih kecil dari $\\frac{#a#}{3}$."
+        ],
+        [
+          "$x^{#a-3#/3}(1 - #b#)$",
+          "",
+          "Suku pertama masih menyisakan pangkat $x$ setelah dibagi. Sisanya bukan $1$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari pangkat terkecil",
+          "line": "\\frac{#a-3#}{3}<\\frac{#a#}{3}",
+          "skill": "a_fr_comp",
+          "why": "Yang keluar adalah pangkat yang dimiliki kedua suku.",
+          "ask": "Pangkat mana yang lebih kecil?"
+        },
+        {
+          "do": "Kurangkan pangkatnya",
+          "line": "\\frac{#a#}{3}-\\frac{#a-3#}{3}=1",
+          "skill": "b_exp_fr_ops",
+          "why": "Suku kedua habis pangkatnya dan menyisakan koefisien $#b#$.",
+          "ask": "Berapa sisa pangkat di suku pertama?"
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "x^{#a-3#/3}(x-#b#)",
+          "skill": "b_fac_common",
+          "why": "Dari bentuk ini langsung terlihat kapan ekspresinya nol.",
+          "ask": "Apa isi kurungnya?"
+        }
+      ],
+      "params": {
+        "a": [
+          4,
+          5,
+          7
+        ],
+        "b": "2..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_opp",
+  "idea": "$5-x$ dan $x-5$ selalu berlawanan. Saat $x=3$ nilainya $2$ dan $-2$. Keluarkan $-1$ dari salah satunya, maka kedua kurung menjadi sama.",
+  "rule": "a-x=-(x-a),\\qquad\\frac{a-x}{x-a}=-1",
+  "ex": 2,
+  "trap": "Hasil baginya $-1$. Jangan lupa membawa tanda minus itu ke hasil akhir."
+}

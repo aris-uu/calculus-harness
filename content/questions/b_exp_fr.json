@@ -1,0 +1,130 @@
+{
+  "owner": "b_exp_fr",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\sqrt[#n#]{x^{#m#}}$ sama dengan",
+      "right": "$x^{#m#/#n#}$",
+      "wrongs": [
+        [
+          "$x^{#n#/#m#}$",
+          "",
+          "Pecahannya terbalik. Kalau akar pangkat $#n#$ dipangkatkan $#n#$, hasilnya harus $x^{#m#}$."
+        ],
+        [
+          "$x^{#m+n#}$",
+          "b_exp_prod",
+          "Pangkatnya kamu jumlahkan. Akar pangkat $#n#$ sama dengan pangkat berapa?"
+        ],
+        [
+          "$x^{#m*n#}$",
+          "",
+          "Itu hasil memangkatkan dengan $#n#$. Akar adalah kebalikannya."
+        ]
+      ],
+      "where": "gcd(m,n)==1",
+      "steps": [
+        {
+          "do": "Tulis akarnya sebagai pangkat",
+          "line": "\\sqrt[#n#]{x^{#m#}}=(x^{#m#})^{1/#n#}",
+          "why": "$(\\ldots)^{1/#n#}$ yang dipangkatkan $#n#$ kembali ke isinya, sama seperti akar pangkat $#n#$.",
+          "ask": "Pangkat berapa yang membatalkan pangkat $#n#$?"
+        },
+        {
+          "do": "Kalikan pangkatnya",
+          "line": "x^{#m#\\cdot\\frac{1}{#n#}}=x^{#m#/#n#}",
+          "skill": "b_exp_pow",
+          "why": "Aturan pangkat dari pangkat tetap berlaku untuk pecahan.",
+          "ask": "Bagaimana menggabungkan pangkat dari pangkat?"
+        }
+      ],
+      "params": {
+        "m": "2..8",
+        "n": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:r[0]#$ sama dengan",
+      "right": "$#v#^{1/#r[1]#}$",
+      "wrongs": [
+        [
+          "$#v#^{#r[1]#}$",
+          "",
+          "Itu kebalikannya. Kalau hasil akar dipangkatkan $#r[1]#$, kamu harus kembali ke $#v#$."
+        ],
+        [
+          "$#v#^{-#r[1]#}$",
+          "b_exp_neg",
+          "Pangkat negatif berarti dibagi. Akar tidak membagi $1$ dengan apa pun."
+        ],
+        [
+          "$\\dfrac{#v#}{#r[1]#}$",
+          "a_sqrt",
+          "Akar bukan pembagian dengan $#r[1]#$. Bilangan apa yang dipangkatkan $#r[1]#$ menjadi $#v#$?"
+        ]
+      ],
+      "where": "str(v)==r[2]",
+      "msg": "$(#v#^{1/#r[1]#})^{#r[1]#}=#v#^{1}=#v#$, dan itulah arti $#s:r[0]#$.",
+      "params": {
+        "r": [
+          [
+            "\\sqrt{x}",
+            2,
+            "x"
+          ],
+          [
+            "\\sqrt[3]{x}",
+            3,
+            "x"
+          ],
+          [
+            "\\sqrt[4]{x}",
+            4,
+            "x"
+          ],
+          [
+            "\\sqrt{t}",
+            2,
+            "t"
+          ],
+          [
+            "\\sqrt[3]{t}",
+            3,
+            "t"
+          ],
+          [
+            "\\sqrt{u}",
+            2,
+            "u"
+          ],
+          [
+            "\\sqrt[3]{u}",
+            3,
+            "u"
+          ],
+          [
+            "\\sqrt[5]{u}",
+            5,
+            "u"
+          ]
+        ],
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "u"
+          }
+        ]
+      }
+    }
+  ]
+}

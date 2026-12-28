@@ -1,0 +1,93 @@
+{
+  "owner": "a_dec_div",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:a*b/10# \\div #d:b/10#$",
+      "ans": "a",
+      "bad": {
+        "Rational(a,10)": [
+          "",
+          "Pembagi sudah dikali sepuluh. Apakah bilangan yang dibagi juga sudah dikali sepuluh?"
+        ],
+        "a*10": [
+          "",
+          "Setelah kedua bilangan dikali sepuluh, hasil baginya tetap. Perlukah dikali sepuluh lagi?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hilangkan koma",
+          "line": "#d:a*b/10#\\div#d:b/10#=#a*b#\\div#b#",
+          "why": "Keduanya sekarang diukur dalam persepuluhan, sehingga banyak kelompok tetap.",
+          "ask": "Dengan faktor berapa pembaginya menjadi bilangan bulat satu digit?",
+          "a": "10",
+          "l": "\\text{Faktor pengali} ="
+        },
+        {
+          "do": "Bagi",
+          "line": "#a*b#\\div#b#=#a#",
+          "skill": "a_divlong",
+          "why": "Cek dengan mengalikan hasilnya dengan $#d:b/10#$ agar kembali ke $#d:a*b/10#$.",
+          "ask": "Berapa kali $#b#$ termuat dalam $#a*b#$?",
+          "a": "a",
+          "l": "#a*b#\\div#b# ="
+        }
+      ],
+      "params": {
+        "a": [
+          6,
+          8,
+          12,
+          15
+        ],
+        "b": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\div #d:1/k#$",
+      "ans": "n*k",
+      "bad": {
+        "Rational(n,k)": [
+          "",
+          "Itu hasil kali dengan $#d:1/k#$. Apakah potongan sekecil ini muat kurang dari satu kali dalam satu satuan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari isi satuan",
+          "line": "#k#\\times#d:1/k#=1",
+          "skill": "a_dec_mul",
+          "why": "Pembagi menunjukkan ukuran tiap potongan, jadi cari berapa kali ukuran itu mencapai satu.",
+          "ask": "Berapa potongan ukuran $#d:1/k#$ yang membentuk satu utuh?",
+          "a": "k",
+          "l": "\\text{Potongan per satuan} ="
+        },
+        {
+          "do": "Hitung semua",
+          "line": "#n#\\times#k#=#n*k#",
+          "skill": "a_fr_div",
+          "why": "Setiap satuan memuat jumlah potongan yang sama.",
+          "ask": "Berapa potongan dalam $#n#$ satuan?",
+          "a": "n*k",
+          "l": "#n#\\times#k# ="
+        }
+      ],
+      "params": {
+        "n": "3..8",
+        "k": [
+          2,
+          4,
+          5,
+          10
+        ]
+      }
+    }
+  ]
+}

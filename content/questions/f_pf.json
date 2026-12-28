@@ -1,0 +1,31 @@
+{
+  "owner": "f_pf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\dfrac{#(a+b)*x + a-b#}{(x + 1)(x - 1)} = \\dfrac{A}{x - 1} + \\dfrac{B}{x + 1}$. Tentukan $A$ dan $B$.",
+      "ans": [
+        "a",
+        "b"
+      ],
+      "labels": [
+        "$A =$",
+        "$B =$"
+      ],
+      "where": "a!=b and a!=-b",
+      "params": {
+        "a": "1..7",
+        "b": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

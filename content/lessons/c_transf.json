@@ -1,0 +1,7 @@
+{
+  "skill": "c_transf",
+  "idea": "Cari titik acuan seperti puncak parabola. Posisi puncak menunjukkan pergeseran, sedangkan arah buka menunjukkan tanda pengali.",
+  "rule": "y=a(x-h)^2+k,\\quad a\\ne0",
+  "trap": "Jika $a<0$, parabola membuka ke bawah meskipun $k>0$.",
+  "ex": 1
+}

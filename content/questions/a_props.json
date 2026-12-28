@@ -1,0 +1,75 @@
+{
+  "owner": "a_props",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang sama dengan $#a# \\times (#b# + #c#)$?",
+      "right": "$#a# \\times #b# + #a# \\times #c#$",
+      "wrongs": [
+        [
+          "$#a# \\times #b# + #c#$",
+          "",
+          "Suku pertama sudah dikali $#a#$. Bagaimana dengan $#c#$?"
+        ],
+        [
+          "$#a# + #b# \\times #c#$",
+          "",
+          "Di dalam kurung, $#b#$ dan $#c#$ dijumlahkan. Dari mana perkalian keduanya?"
+        ],
+        [
+          "$(#a# + #b#) \\times (#a# + #c#)$",
+          "",
+          "Coba hitung kedua kurung itu. Apakah hasil kalinya sama dengan $#a#\\times#b+c#$?"
+        ]
+      ],
+      "where": "b!=c and a*b+c!=a*(b+c) and len({a*(b+c),a*b+c,a+b*c,(a+b)*(a+c)})==4",
+      "steps": [
+        {
+          "do": "Pisahkan kelompok",
+          "line": "#a#\\times(#b#+#c#)",
+          "why": "Setiap kelompok memuat dua bagian. Kita bisa menghitung tiap jenis bagian secara terpisah.",
+          "ask": "Ada berapa kelompok yang masing-masing berisi $#b#$ dan $#c#$?"
+        },
+        {
+          "do": "Hitung kedua bagian",
+          "line": "#a#\\times#b#+#a#\\times#c#",
+          "why": "Ada $#a#$ salinan dari setiap bagian, sehingga kedua suku mendapat pengali yang sama.",
+          "ask": "Berapa kali masing-masing bagian dihitung?"
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "3..9",
+        "c": "2..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang benar?",
+      "right": "$#a# \\times #b# = #b# \\times #a#$",
+      "wrongs": [
+        [
+          "$#a# - #b# = #b# - #a#$",
+          "",
+          "Yang pertama positif. Apa tanda hasilnya kalau urutan kedua bilangan dibalik?"
+        ],
+        [
+          "$#a# \\div #b# = #b# \\div #a#$",
+          "",
+          "Bandingkan kedua hasil bagi dengan $1$. Apakah keduanya lebih besar dari $1$?"
+        ],
+        [
+          "$#a# - (#b# - #c#) = (#a# - #b#) - #c#$",
+          "",
+          "Di kiri, yang dikurangkan hanya $#b-c#$. Di kanan, total yang dikurangkan $#b+c#$."
+        ]
+      ],
+      "msg": "Susun benda dalam $#a#$ baris dan $#b#$ kolom, lalu putar susunannya seperempat putaran. Jumlah benda tetap sama.",
+      "params": {
+        "a": "6..12",
+        "b": "3..5",
+        "c": "1..2"
+      }
+    }
+  ]
+}

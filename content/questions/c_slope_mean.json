@@ -1,0 +1,70 @@
+{
+  "owner": "c_slope_mean",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Suhu air (°C) setelah $t$ menit adalah $#a# + #b#t$. Berapa derajat suhu naik setiap menit?",
+      "ans": "b",
+      "bad": {
+        "a": [
+          "",
+          "Itu suhu saat $t=0$. Berapa kenaikannya?"
+        ],
+        "a+b": [
+          "",
+          "Itu suhu setelah satu menit. Kurangi suhu awal."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bandingkan dua waktu",
+          "line": "T(0)=#a#,\\quad T(1)=#a+b#",
+          "skill": "b_eval",
+          "why": "Selang satu menit memudahkan kita membaca laju per menit.",
+          "ask": "Berapa suhu pada menit ke-0 dan ke-1?"
+        },
+        {
+          "do": "Ambil selisih",
+          "line": "#a+b#-#a#=#b#",
+          "why": "Suhu awal muncul di kedua nilai sehingga habis saat dikurangkan.",
+          "ask": "Berapa kenaikan selama satu menit?",
+          "a": "b"
+        }
+      ],
+      "params": {
+        "a": [
+          20,
+          25,
+          30
+        ],
+        "b": "3..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Garis dengan kemiringan $-#a#$: jika $x$ bertambah $1$, maka $y$",
+      "right": "berkurang $#a#$",
+      "wrongs": [
+        [
+          "bertambah $#a#$",
+          "",
+          "Apa arti tanda negatif pada gradien?"
+        ],
+        [
+          "berkurang $1$",
+          "",
+          "Yang bertambah satu adalah $x$. Berapa perubahan $y$?"
+        ],
+        [
+          "menjadi $-#a#$",
+          "",
+          "Gradien menentukan perubahan $y$. Nilai akhirnya juga bergantung pada nilai awal."
+        ]
+      ],
+      "msg": "Karena $\\Delta y=(-#a#)\\cdot 1$, nilai $y$ berkurang $#a#$.",
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

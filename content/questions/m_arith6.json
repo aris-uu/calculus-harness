@@ -1,0 +1,20 @@
+{
+  "owner": "m_arith6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $(-#a#)^2 \\div \\left(-\\dfrac{#a#}{#b#}\\right) + #c#$",
+      "ans": "c-a*b",
+      "bad": {
+        "c+a*b": "a_pow_neg",
+        "c-Rational(a**3,b)": "a_fr_div"
+      },
+      "where": "gcd(a,b)==1",
+      "params": {
+        "a": "2..6",
+        "b": "3..7",
+        "c": "1..9"
+      }
+    }
+  ]
+}

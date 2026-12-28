@@ -1,0 +1,17 @@
+{
+  "owner": "f_comb",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa banyak cara memilih $2$ orang dari $#n#$ orang?",
+      "ans": "n*(n-1)/2",
+      "bad": {
+        "n*(n-1)": "",
+        "2*n": ""
+      },
+      "params": {
+        "n": "5..20"
+      }
+    }
+  ]
+}

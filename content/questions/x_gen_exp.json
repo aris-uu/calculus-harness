@@ -1,0 +1,220 @@
+{
+  "owner": "x_gen_exp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #a#^{x^2 + #b#x}$.",
+      "ans": "(2*x+b)*a**(x**2+b*x)*log(a)",
+      "bad": {
+        "(2*x+b)*a**(x**2+b*x)": [
+          "x_gen_exp",
+          "Itu benar kalau bilangan pokoknya $e$. Untuk $#a#$ masih ada satu faktor."
+        ],
+        "a**(x**2+b*x)*log(a)": [
+          "t_chain",
+          "$\\ln #a#$ sudah benar. Kalikan juga dengan turunan pangkatnya."
+        ],
+        "(x**2+b*x)*a**(x**2+b*x-1)": [
+          "x_gen_exp",
+          "Itu aturan untuk $x^n$. Di sini bilangan pokoknya yang tetap dan pangkatnya yang berubah."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis dengan $e$",
+          "line": "y = e^{(x^2 + #b#x)\\ln #a#}",
+          "skill": "e_base",
+          "why": "$#a# = e^{\\ln #a#}$.",
+          "ask": "Bagaimana $#a#$ ditulis sebagai pangkat dari $e$?"
+        },
+        {
+          "do": "Turunan pangkatnya",
+          "line": "u' = (2x + #b#)\\ln #a#",
+          "skill": "t_pow",
+          "why": "$\\ln #a#$ konstanta, jadi hanya ikut sebagai pengali.",
+          "ask": "Berapa turunan $(x^2 + #b#x)\\ln #a#$?",
+          "a": "(2*x+b)*log(a)",
+          "l": "u' ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "y' = #a#^{x^2 + #b#x}\\,(2x + #b#)\\ln #a#",
+          "skill": "x_exp_d",
+          "why": "$e^u$ kembali menjadi $#a#^{x^2 + #b#x}$.",
+          "ask": "Berapa $e^u\\cdot u'$?",
+          "a": "(2*x+b)*a**(x**2+b*x)*log(a)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a**(x**2+b*x)",
+          "y'": "(2*x+b)*a**(x**2+b*x)*log(a)"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          7,
+          10
+        ],
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = x^{#n#} + #a#^x$.",
+      "ans": "n*x**(n-1)+a**x*log(a)",
+      "bad": {
+        "n*x**(n-1)+x*a**(x-1)": [
+          "x_gen_exp",
+          "Suku pertama benar. Di $#a#^x$ pangkatnya yang berubah, jadi aturan pangkat tidak berlaku."
+        ],
+        "n*x**(n-1)+a**x": [
+          "x_gen_exp",
+          "Hanya $e^x$ yang sama persis dengan turunannya. Untuk $#a#^x$ ada faktor tambahan."
+        ],
+        "x**n*log(n)+a**x*log(a)": [
+          "t_pow",
+          "Suku kedua benar. Di $x^{#n#}$ pangkatnya tetap, jadi pakai aturan pangkat biasa."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "a!=n",
+      "steps": [
+        {
+          "do": "Suku pertama",
+          "line": "\\frac{d}{dx}x^{#n#} = #n*x**(n-1)#",
+          "skill": "t_pow",
+          "why": "Bilangan pokoknya berubah dan pangkatnya tetap, jadi aturan pangkat.",
+          "ask": "Di $x^{#n#}$, mana yang berubah: bilangan pokok atau pangkat?"
+        },
+        {
+          "do": "Suku kedua",
+          "line": "\\frac{d}{dx}#a#^x = #a#^x\\ln #a#",
+          "why": "Bilangan pokoknya tetap dan pangkatnya berubah.",
+          "ask": "Di $#a#^x$, mana yang berubah?"
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "t_lin",
+          "why": "Turunan jumlah adalah jumlah turunannya.",
+          "ask": "Bagaimana hasil akhirnya?",
+          "a": "n*x**(n-1)+a**x*log(a)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x**n+a**x",
+          "y'": "n*x**(n-1)+a**x*log(a)"
+        }
+      },
+      "params": {
+        "n": "2..6",
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int_0^{#k#} #a#^x\\,dx$.",
+      "ans": "(a**k-1)/log(a)",
+      "bad": {
+        "(a**k-1)*log(a)": [
+          "x_gen_exp",
+          "Itu yang terjadi saat menurunkan. Turunkan $#a#^x\\ln #a#$ dan lihat apakah hasilnya $#a#^x$."
+        ],
+        "a**k-1": [
+          "x_gen_exp",
+          "Turunan $#a#^x$ adalah $#a#^x\\ln #a#$, bukan $#a#^x$. Antiturunannya perlu pengimbang."
+        ],
+        "a**k/log(a)": [
+          "b_exp_zero",
+          "Batas bawahnya memberi $#a#^0 = 1$, bukan $0$."
+        ]
+      },
+      "where": "a**k<=125",
+      "steps": [
+        {
+          "do": "Antiturunan",
+          "line": "\\int #a#^x\\,dx = \\frac{#a#^x}{\\ln #a#} + C",
+          "why": "Menurunkan $#a#^x$ memberi faktor $\\ln #a#$, jadi dibagi $\\ln #a#$.",
+          "ask": "Fungsi apa yang turunannya $#a#^x$?"
+        },
+        {
+          "do": "Isi batasnya",
+          "line": "\\frac{#a#^{#k#} - #a#^0}{\\ln #a#}",
+          "skill": "i_ftc2",
+          "why": "Nilai di batas atas dikurangi nilai di batas bawah.",
+          "ask": "Batas mana yang dikurangkan?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "b_exp_zero",
+          "why": "$\\ln #a#$ dibiarkan. Nilainya irasional.",
+          "ask": "Berapa $#a#^0$?",
+          "a": "(a**k-1)/log(a)",
+          "l": ""
+        }
+      ],
+      "work": {
+        "integral": [
+          "a**x",
+          "x",
+          "0",
+          "k"
+        ]
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "k": "1..4"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan setiap fungsi dengan turunannya.",
+      "pairs": [
+        [
+          "$x^{#a#}$",
+          "$#a#x^{#a-1#}$"
+        ],
+        [
+          "$#a#^x$",
+          "$#a#^x\\ln #a#$"
+        ],
+        [
+          "$e^{#a#x}$",
+          "$#a#e^{#a#x}$"
+        ],
+        [
+          "$#a#^{#a#}$",
+          "$0$"
+        ]
+      ],
+      "extra": [
+        "$x#a#^{x-1}$"
+      ],
+      "msg": "Lihat di mana variabelnya: di bawah, di pangkat, atau tidak ada. $#a#^{#a#}$ hanyalah bilangan.",
+      "params": {
+        "a": "3..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "owner": "a_pct_change",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Harga $#n#$ ribu rupiah naik $#p#\\%$. Berapa harga barunya (dalam ribu rupiah)?",
+      "ans": "n+Rational(p*n,100)",
+      "bad": {
+        "n+p": [
+          "a_pct_of",
+          "Kamu menambahkan $#p#$ ribu. Berapa sebenarnya $#p#\\%$ dari $#n#$ ribu?"
+        ],
+        "Rational(p*n,100)": [
+          "",
+          "Besar kenaikannya sudah sesuai. Berapa harga setelah kenaikan itu ditambahkan?"
+        ]
+      },
+      "where": "p*n%100==0",
+      "steps": [
+        {
+          "do": "Hitung kenaikan",
+          "line": "\\frac{#p#}{100}\\times#n#=#p*n/100#",
+          "skill": "a_pct_of",
+          "why": "Persentase dihitung terhadap harga sebelum naik.",
+          "ask": "Berapa ribu rupiah kenaikannya?",
+          "a": "p*n/100",
+          "l": "\\frac{#p#}{100}\\times#n# ="
+        },
+        {
+          "do": "Tambahkan",
+          "line": "#n#+#p*n/100#=#n+p*n/100#",
+          "skill": "a_add",
+          "why": "Pembeli membayar harga awal ditambah kenaikannya.",
+          "ask": "Berapa harga baru dalam ribu rupiah?",
+          "a": "n+Rational(p*n,100)",
+          "l": "#n#+#p*n/100# ="
+        }
+      ],
+      "params": {
+        "p": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "n": [
+          40,
+          60,
+          80,
+          120,
+          140,
+          200,
+          300
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Nilai naik dari $#a#$ menjadi $#a+d#$. Berapa persen kenaikannya?",
+      "ans": "Rational(100*d,a)",
+      "bad": {
+        "d": [
+          "",
+          "Itu selisih nilainya. Berapa persen selisih itu dari $#a#$?"
+        ],
+        "Rational(100*(a+d),a)": [
+          "",
+          "Itu persentase nilai akhir terhadap nilai awal. Berapa bagian yang merupakan kenaikan saja?"
+        ],
+        "100*d/(a+d)": [
+          "",
+          "Selisihnya dibandingkan dengan nilai mana yang mewakili $100\\%$?"
+        ]
+      },
+      "where": "100*d%a==0",
+      "steps": [
+        {
+          "do": "Cari selisih",
+          "line": "#a+d#-#a#=#d#",
+          "skill": "a_sub",
+          "why": "Hanya tambahan di atas nilai semula yang dihitung sebagai kenaikan.",
+          "ask": "Berapa besar kenaikannya?",
+          "a": "d",
+          "l": "#a+d#-#a# ="
+        },
+        {
+          "do": "Bandingkan",
+          "line": "\\frac{#d#}{#a#}=#d:d/a#",
+          "skill": "a_dec_fr",
+          "why": "Nilai awal menjadi satu utuh karena kenaikan dihitung dari sana.",
+          "ask": "Berapa bagian dari nilai awal yang ditambahkan?",
+          "a": "d/a",
+          "l": "\\frac{#d#}{#a#} ="
+        },
+        {
+          "do": "Ubah ke persen",
+          "line": "#d:d/a#\\times100\\%=#100*d/a#\\%",
+          "skill": "a_pct",
+          "why": "Satu utuh setara dengan seratus persen.",
+          "ask": "Berapa persen kenaikannya?",
+          "a": "100*d/a",
+          "l": "\\text{Angka persen} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a+d#-#a#": "d",
+          "\\frac{#d#}{#a#}": "d/a",
+          "\\text{Angka persen}": "100*d/a"
+        }
+      },
+      "params": {
+        "a": [
+          20,
+          25,
+          40,
+          50,
+          80,
+          200
+        ],
+        "d": [
+          5,
+          10,
+          20,
+          30,
+          40
+        ]
+      }
+    }
+  ]
+}

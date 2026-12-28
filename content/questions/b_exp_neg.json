@@ -1,0 +1,82 @@
+{
+  "owner": "b_exp_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#^{-#n#}$",
+      "ans": "Rational(1,a**n)",
+      "bad": {
+        "-a**n": [
+          "",
+          "Tanda minusnya ada di pangkat. Ia menyuruh membagi, bukan membuat hasilnya negatif."
+        ],
+        "-Rational(1,a**n)": [
+          "",
+          "Kebalikannya sudah benar. Dari mana tanda minus di depannya? Membagi $1$ dengan bilangan positif memberi hasil positif."
+        ]
+      },
+      "where": "a**n<=125",
+      "steps": [
+        {
+          "do": "Balik menjadi pecahan",
+          "line": "#a#^{-#n#}=\\frac{1}{#a#^{#n#}}",
+          "why": "$#a#^{#n#}$ dikali $#a#^{-#n#}$ harus $#a#^0=1$, jadi keduanya saling berkebalikan.",
+          "ask": "Apa arti tanda minus pada pangkat?"
+        },
+        {
+          "do": "Hitung pangkatnya",
+          "skill": "a_pow",
+          "why": "Penyebutnya pangkat biasa.",
+          "ask": "Berapa nilai penyebutnya?",
+          "a": "Rational(1,a**n)",
+          "l": "#a#^{-#n#} ="
+        }
+      ],
+      "params": {
+        "a": "2..10",
+        "n": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\left(\\dfrac{#a#}{#b#}\\right)^{-2}$",
+      "ans": "Rational(b**2,a**2)",
+      "bad": {
+        "Rational(a**2,b**2)": [
+          "",
+          "Kuadratnya sudah benar, tetapi tanda minus pada pangkat belum dipakai."
+        ],
+        "-Rational(a**2,b**2)": [
+          "",
+          "Tanda minus pada pangkat tidak menjadi tanda hasilnya. Ia membalik pecahannya."
+        ],
+        "Rational(b,a)": [
+          "a_pow_frac",
+          "Pecahannya sudah dibalik. Pangkat duanya belum dihitung."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Balik pecahannya",
+          "line": "\\left(\\frac{#a#}{#b#}\\right)^{-2}=\\left(\\frac{#b#}{#a#}\\right)^{2}",
+          "skill": "a_fr_div",
+          "why": "$1$ dibagi $\\frac{#a#}{#b#}$ sama dengan $\\frac{#b#}{#a#}$.",
+          "ask": "Apa kebalikan dari pecahan ini?"
+        },
+        {
+          "do": "Kuadratkan",
+          "line": "\\frac{#b#^2}{#a#^2}=#Rational(b*b,a*a)#",
+          "skill": "a_pow_frac",
+          "why": "Pembilang dan penyebut sama-sama dikuadratkan.",
+          "ask": "Berapa kuadrat pecahan yang sudah dibalik?",
+          "a": "Rational(b**2,a**2)"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..9"
+      }
+    }
+  ]
+}

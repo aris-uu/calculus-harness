@@ -1,0 +1,7 @@
+{
+  "skill": "c_even",
+  "idea": "Bandingkan nilai fungsi pada dua masukan yang berlawanan. Grafik fungsi genap simetris terhadap sumbu-$y$, grafik fungsi ganjil terhadap titik asal.",
+  "rule": "f(-x)=f(x)\\ \\text{(genap)},\\quad f(-x)=-f(x)\\ \\text{(ganjil)}",
+  "trap": "Ada fungsi yang tidak genap maupun ganjil.",
+  "ex": 1
+}

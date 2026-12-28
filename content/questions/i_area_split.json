@@ -1,0 +1,121 @@
+{
+  "owner": "i_area_split",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas daerah di antara $y=x^2$ dan $y=#a*a#$, dari $x=0$ sampai $x=#a+b#$?",
+      "ans": "2*a**3/3+R",
+      "bad": {
+        "R-2*a**3/3": [
+          "i_geom",
+          "Bagian kirinya terhitung negatif. Dari $x=0$ sampai $x=#a#$, mana yang di atas: garis atau parabola?"
+        ],
+        "abs(2*a**3/3-R)": [
+          "",
+          "Kedua bagiannya sudah saling mengurangi sebelum diberi nilai mutlak. Hitung satu per satu."
+        ]
+      },
+      "let": {
+        "R": "a*b**2+b**3/3"
+      },
+      "where": "b*b*(3*a+b)<2*a**3",
+      "steps": [
+        {
+          "do": "Cari titik potongnya",
+          "line": "x^2=#a*a#\\ \\Rightarrow\\ x=#a#",
+          "skill": "c_meet",
+          "why": "$x=-#a#$ juga memenuhi, tetapi di luar selang.",
+          "ask": "Di mana kedua kurva berpotongan?"
+        },
+        {
+          "do": "Bagian kiri: garis di atas",
+          "line": "A_1=\\int_0^{#a#}(#a*a#-x^2)\\,dx",
+          "skill": "i_area",
+          "why": "Coba $x=0$: garisnya di $#a*a#$, parabolanya di $0$.",
+          "ask": "Dari $0$ sampai $#a#$, kurva mana yang di atas?"
+        },
+        {
+          "do": "Hitung luas kiri",
+          "line": "A_1=\\left[#a*a#x-\\frac{x^3}3\\right]_0^{#a#}=#2*a**3/3#",
+          "skill": "i_ftc2",
+          "why": "Di $x=#a#$ nilainya $#a**3#-\\frac{#a**3#}{3}$. Di $x=0$ nol.",
+          "ask": "Berapa luas bagian kiri?",
+          "a": "2*a**3/3",
+          "l": "A_1="
+        },
+        {
+          "do": "Bagian kanan: parabola di atas",
+          "line": "A_2=\\int_{#a#}^{#a+b#}(x^2-#a*a#)\\,dx",
+          "skill": "i_area",
+          "why": "Coba $x=#a+b#$: parabolanya di $#(a+b)**2#$, garisnya di $#a*a#$.",
+          "ask": "Dari $#a#$ sampai $#a+b#$, kurva mana yang di atas?"
+        },
+        {
+          "do": "Hitung luas kanan",
+          "line": "A_2=\\left[\\frac{x^3}3-#a*a#x\\right]_{#a#}^{#a+b#}=#R#",
+          "skill": "i_ftc2",
+          "why": "Di $x=#a+b#$ nilainya $#(a+b)**3/3-a*a*(a+b)#$. Di $x=#a#$ nilainya $#-2*a**3/3#$.",
+          "ask": "Berapa luas bagian kanan?",
+          "a": "R",
+          "l": "A_2="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "A=#2*a**3/3#+#R#=#2*a**3/3+R#",
+          "why": "Kedua bagian sudah positif, jadi tinggal dijumlahkan.",
+          "ask": "Berapa jumlah kedua luas itu?",
+          "a": "2*a**3/3+R",
+          "l": "A="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A_1": "2*a**3/3",
+          "A_2": "R",
+          "A": "2*a**3/3+R"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Sebuah benda bergerak di garis lurus dengan kecepatan $v(t)=t-#a#$ m/s, dari $t=0$ sampai $t=#a+b#$ detik. Mana yang memberi jarak totalnya?",
+      "right": "$-\\int_0^{#a#}v(t)\\,dt+\\int_{#a#}^{#a+b#}v(t)\\,dt$",
+      "wrongs": [
+        [
+          "$\\int_0^{#a+b#}v(t)\\,dt$",
+          "i_ftc2",
+          "Itu posisi akhir dikurangi posisi awal. Saat benda mundur, jaraknya tetap bertambah."
+        ],
+        [
+          "$\\left|\\int_0^{#a+b#}v(t)\\,dt\\right|$",
+          "",
+          "Gerak mundur dan majunya sudah saling mengurangi sebelum diberi nilai mutlak."
+        ]
+      ],
+      "where": "a>b",
+      "steps": [
+        {
+          "do": "Cari kapan benda berbalik arah",
+          "line": "t-#a#=0\\ \\Rightarrow\\ t=#a#",
+          "skill": "t_motion",
+          "why": "Sebelum $t=#a#$ kecepatannya negatif, sesudahnya positif.",
+          "ask": "Kapan kecepatannya nol?"
+        },
+        {
+          "do": "Balik tanda bagian yang mundur",
+          "line": "-\\int_0^{#a#}v(t)\\,dt+\\int_{#a#}^{#a+b#}v(t)\\,dt",
+          "why": "Jarak total adalah $\\int|v(t)|\\,dt$, dan $|v|=-v$ saat $v$ negatif.",
+          "ask": "Bagian mana yang integralnya negatif?"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "1..5"
+      }
+    }
+  ]
+}

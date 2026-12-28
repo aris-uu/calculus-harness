@@ -1,0 +1,7 @@
+{
+  "skill": "c_coord",
+  "idea": "Dari titik asal, bergerak mendatar dulu, lalu tegak. Tanda tiap koordinat menunjukkan arah.",
+  "rule": "P=(x,y)",
+  "trap": "Ke kiri berarti $x$ negatif. Ke bawah berarti $y$ negatif.",
+  "ex": 1
+}

@@ -1,0 +1,96 @@
+{
+  "owner": "b_ineq_q",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#expand((x-a)*(x+b))# > 0$ adalah",
+      "right": "$x < -#b#$ atau $x > #a#$",
+      "wrongs": [
+        [
+          "$-#b# < x < #a#$",
+          "b_sign",
+          "Coba $x=0$, yang ada di pilihan ini. Ruas kiri bernilai $-#a*b#$. Apakah lebih dari nol?"
+        ],
+        [
+          "$x > #a#$",
+          "b_sign",
+          "Bagian ini sudah benar. Coba juga $x=-#b+1#$. Kedua kurungnya negatif."
+        ],
+        [
+          "$x < -#a#$ atau $x > #b#$",
+          "b_zero",
+          "Bentuknya sudah benar, titik nolnya belum. Berapa $x$ yang membuat $x-#a#$ dan $x+#b#$ nol?"
+        ]
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Faktorkan",
+          "line": "(x-#a#)(x+#b#)>0",
+          "skill": "b_fac_tri",
+          "why": "Tanda hasil kali bisa dibaca dari tanda faktornya.",
+          "ask": "Apa faktor ruas kirinya?"
+        },
+        {
+          "do": "Tandai titik nol",
+          "line": "x=-#b#,\\quad x=#a#",
+          "skill": "b_zero",
+          "why": "Hanya di sini tandanya bisa berubah.",
+          "ask": "Di mana ruas kirinya nol?"
+        },
+        {
+          "do": "Uji setiap selang",
+          "line": "+\\quad(-#b#)\\quad-\\quad(#a#)\\quad+",
+          "skill": "b_sign",
+          "why": "Di $x=0$ nilainya $-#a*b#$, dan tandanya berganti di setiap titik nol. Yang diminta adalah bagian positif.",
+          "ask": "Apa tanda ruas kiri di setiap selang?"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $x^2 < #a*a#$ adalah",
+      "right": "$-#a# < x < #a#$",
+      "wrongs": [
+        [
+          "$x < #a#$",
+          "",
+          "Coba $x=-#a+1#$, yang ada di pilihan ini. Kuadratnya $#(a+1)**2#$."
+        ],
+        [
+          "$x < \\pm #a#$",
+          "",
+          "Tulisan ini tidak menyatakan selang. Bilangan mana saja yang jaraknya ke nol kurang dari $#a#$?"
+        ],
+        [
+          "$x < -#a#$ atau $x > #a#$",
+          "b_sign",
+          "Coba $x=0$, yang jelas memenuhi. Apakah ia ada di pilihan ini?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Nolkan ruas kanan",
+          "line": "(x-#a#)(x+#a#)<0",
+          "skill": "b_fac_ds",
+          "why": "Mengakarkan kedua ruas langsung sering menghilangkan sisi negatifnya.",
+          "ask": "Seperti apa bentuk faktornya setelah semua dikumpulkan di kiri?"
+        },
+        {
+          "do": "Ambil bagian negatif",
+          "line": "-#a#<x<#a#",
+          "skill": "b_sign",
+          "why": "Di $x=0$ hasil kalinya $-#a*a#$, jadi selang yang memuat nol.",
+          "ask": "Di selang mana hasil kalinya negatif?"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

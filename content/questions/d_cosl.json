@@ -1,0 +1,116 @@
+{
+  "owner": "d_cosl",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dua sisi segitiga $#a#$ dan $#b#$ mengapit sudut $#t#^\\circ$. Berapa kuadrat panjang sisi ketiga?",
+      "ans": "a*a+b*b+s*a*b",
+      "bad": {
+        "a*a+b*b": [
+          "",
+          "Itu Pythagoras, yang berlaku untuk sudut $90^\\circ$. Koreksi apa yang diperlukan di sini?"
+        ],
+        "a*a+b*b-s*a*b": [
+          "d_quad",
+          "Besarnya sudah sesuai. Periksa tanda $\\cos #t#^\\circ$ dan tanda minus di rumusnya."
+        ],
+        "a*a+b*b-2*a*b": [
+          "d_special",
+          "Itu memakai $\\cos #t#^\\circ=1$. Berapa nilai sebenarnya?"
+        ]
+      },
+      "let": {
+        "s": "(t-90)/30"
+      },
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Jumlahkan kuadrat",
+          "skill": "a_pow",
+          "why": "Bagian ini sama dengan Pythagoras.",
+          "ask": "Berapa jumlah kuadrat kedua sisi yang diketahui?",
+          "a": "a*a+b*b",
+          "l": "#a#^2+#b#^2 ="
+        },
+        {
+          "do": "Cari cosinusnya",
+          "skill": "d_ref",
+          "why": "Tandanya bergantung pada sudutnya, lancip atau tumpul.",
+          "ask": "Berapa $\\cos #t#^\\circ$?",
+          "a": "cos(t*pi/180)",
+          "l": "\\cos #t#^\\circ ="
+        },
+        {
+          "do": "Hitung koreksinya",
+          "skill": "a_neg_mul",
+          "why": "Faktor $2$ habis dengan penyebut $\\cos #t#^\\circ$.",
+          "ask": "Berapa suku yang ditambahkan ke Pythagoras?",
+          "a": "s*a*b",
+          "l": "-2\\cdot#a#\\cdot#b#\\cos #t#^\\circ ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "a_neg_add",
+          "why": "Yang ditanya kuadratnya, jadi tidak perlu diakarkan.",
+          "ask": "Berapa kuadrat sisi ketiganya?",
+          "a": "a*a+b*b+s*a*b",
+          "l": "c^2 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#^2+#b#^2": "a*a+b*b",
+          "\\cos #t#^\\circ": "cos(t*pi/180)",
+          "-2\\cdot#a#\\cdot#b#\\cos #t#^\\circ": "s*a*b",
+          "c^2": "a*a+b*b+s*a*b"
+        }
+      },
+      "params": {
+        "a": "3..6",
+        "b": "5..9",
+        "t": [
+          60,
+          120
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Dua sisi segitiga panjangnya $#a#$ dan $#b#$. Kuadrat panjang sisi ketiga $#a*a+b*b+a*b#$. Berapa derajat sudut apit kedua sisi pertama?",
+      "ans": "120",
+      "bad": {
+        "60": [
+          "",
+          "Sisi ketiga lebih panjang daripada sisi miring untuk sudut siku-siku. Sudut apitnya tumpul."
+        ],
+        "90": [
+          "",
+          "Bandingkan kuadrat sisi ketiga dengan jumlah kedua kuadrat lainnya."
+        ]
+      },
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Cari cosinus",
+          "line": "\\cos C=\\frac{#a*a#+#b*b#-#a*a+b*b+a*b#}{#2*a*b#}=-\\frac12",
+          "why": "Pindahkan kuadrat sisi ketiga ke ruas lain lalu bagi dengan dua kali hasil kali kedua sisi.",
+          "ask": "Bagaimana mengisolasi cosinus dalam aturan cosinus?",
+          "a": "-1/2",
+          "l": "\\cos C="
+        },
+        {
+          "do": "Pilih sudut",
+          "line": "C=120^\\circ",
+          "why": "Sudutnya di kuadran II dengan sudut acuan 60 derajat.",
+          "ask": "Sudut segitiga mana yang cosinusnya negatif setengah?",
+          "a": "120",
+          "l": "C="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "4..9"
+      }
+    }
+  ]
+}

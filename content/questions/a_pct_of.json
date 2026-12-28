@@ -1,0 +1,62 @@
+{
+  "owner": "a_pct_of",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $#p#\\%$ dari $#n#$?",
+      "ans": "Rational(p*n,100)",
+      "bad": {
+        "Rational(n,p)": [
+          "",
+          "Membagi dengan $#p#$ memberi satu dari $#p#$ bagian. Persen memakai berapa bagian seluruhnya?"
+        ],
+        "n-p": [
+          "",
+          "Itu mengurangi $#p#$ satuan. Yang dicari justru besar bagiannya."
+        ]
+      },
+      "where": "p*n%100==0",
+      "steps": [
+        {
+          "do": "Cari satu persen",
+          "line": "#n#\\div100=#d:n/100#",
+          "skill": "a_pct",
+          "why": "Nilai acuan dibagi menjadi seratus bagian sama besar.",
+          "ask": "Berapa nilai satu persen dari $#n#$?",
+          "a": "n/100",
+          "l": "#n#\\div100 ="
+        },
+        {
+          "do": "Ambil bagian",
+          "line": "#p#\\times#d:n/100#=#p*n/100#",
+          "skill": "a_dec_mul",
+          "why": "Setiap satu persen menyumbang $#d:n/100#$ dari jumlah awal.",
+          "ask": "Berapa nilai $#p#$ bagian seperti itu?",
+          "a": "Rational(p*n,100)",
+          "l": "#p#\\times#d:n/100# ="
+        }
+      ],
+      "params": {
+        "p": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          40,
+          60,
+          75
+        ],
+        "n": [
+          40,
+          60,
+          80,
+          120,
+          200,
+          300
+        ]
+      }
+    }
+  ]
+}

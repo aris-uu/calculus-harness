@@ -1,0 +1,73 @@
+{
+  "owner": "a_proportion",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $\\dfrac{x}{#a#} = \\dfrac{#c#}{#d#}$, berapa $x$?",
+      "ans": "Rational(a*c,d)",
+      "bad": {
+        "Rational(a*d,c)": [
+          "",
+          "Periksa urutan rasio. Nilai per satuannya $#c#/#d#$ atau $#d#/#c#$?"
+        ],
+        "a*c*d": [
+          "",
+          "Di ruas kanan, $#d#$ adalah pembagi. Apakah harus ikut dikalikan?"
+        ]
+      },
+      "where": "(a*c)%d==0",
+      "steps": [
+        {
+          "do": "Bebaskan pembilang",
+          "line": "x=#a#\\times\\frac{#c#}{#d#}",
+          "why": "Mengalikan kedua ruas dengan $#a#$ membatalkan pembagian di kiri dan menjaga kesamaan.",
+          "ask": "Dengan apa kedua ruas dikalikan agar ruas kiri menjadi $x$?",
+          "a": "a",
+          "l": "\\text{Pengali} ="
+        },
+        {
+          "do": "Kalikan pembilang",
+          "line": "#a#\\times#c#=#a*c#",
+          "skill": "a_fr_mul",
+          "why": "Bilangan bulat mengalikan pembilang, sedangkan penyebut tetap.",
+          "ask": "Berapa pembilang baru di ruas kanan?",
+          "a": "a*c",
+          "l": "#a#\\times#c# ="
+        },
+        {
+          "do": "Bagi",
+          "line": "x=\\frac{#a*c#}{#d#}=#a*c/d#",
+          "skill": "a_divlong",
+          "why": "Cek dengan membagi hasilnya dengan $#a#$. Nilainya harus $#c#/#d#$.",
+          "ask": "Berapa hasil pembagian dengan penyebut tadi?",
+          "a": "Rational(a*c,d)",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Pengali}": "a",
+          "#a#\\times#c#": "a*c",
+          "x": "Rational(a*c,d)"
+        }
+      },
+      "params": {
+        "a": [
+          6,
+          8,
+          9,
+          12
+        ],
+        "c": [
+          5,
+          7,
+          2
+        ],
+        "d": [
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

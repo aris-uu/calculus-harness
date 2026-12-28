@@ -1,0 +1,193 @@
+{
+  "owner": "l_abs",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#^{#s:s[0]#}} \\dfrac{#expand((x-c)*(x+b))#}{|x - #c#|}$.",
+      "ans": "s[2]*(c+b)",
+      "bad": {
+        "-s[2]*(c+b)": [
+          "c_abs_pw",
+          "Besarnya benar. Ambil $x = #d:c+s[2]*Rational(1,10)#$: apakah $x - #c#$ positif atau negatif di sana, dan $|x - #c#|$ menjadi apa?"
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Tulis $|x - #c#|$ tanpa tanda mutlak untuk sisi #s:s[1]#, lalu coret."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Buka tanda mutlak",
+          "skill": "c_abs_pw",
+          "why": "Di sebelah #s:s[1]#, $x - #c#$ bernilai #s:s[3]#. Nilai mutlak tidak pernah negatif.",
+          "ask": "Di sebelah #s:s[1]# $#c#$, $|x - #c#|$ sama dengan apa?",
+          "a": "s[2]*(x-c)",
+          "l": "|x - #c#| ="
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_tri",
+          "why": "Pembilangnya $0$ di $x = #c#$.",
+          "ask": "Satu faktornya $x - #c#$. Yang lain apa?",
+          "a": "(x-c)*(x+b)",
+          "l": "#expand((x-c)*(x+b))# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "line": "#s[2]*(x+b)#",
+          "skill": "b_rat_simp",
+          "why": "Tanda dari langkah pertama ikut terbawa.",
+          "ask": "Apa yang tersisa setelah $x - #c#$ dicoret?"
+        },
+        {
+          "do": "Masukkan $x = #c#$",
+          "skill": "l_subst",
+          "why": "Yang tersisa polinom, jadi langsung dimasukkan.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "s[2]*(c+b)",
+          "l": "\\lim\\limits_{x\\to #c#^{#s:s[0]#}} \\dfrac{#expand((x-c)*(x+b))#}{|x - #c#|} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "expand((x-c)*(x+b))/Abs(x-c)",
+          "x",
+          "c",
+          "#s:s[0]#"
+        ]
+      },
+      "params": {
+        "c": "1..5",
+        "b": "1..6",
+        "s": [
+          [
+            "-",
+            "kiri",
+            {
+              "$expr": "-1"
+            },
+            "negatif"
+          ],
+          [
+            "+",
+            "kanan",
+            {
+              "$expr": "1"
+            },
+            "positif"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\lim\\limits_{x\\to #c#} \\dfrac{#k#|x - #c#|}{x - #c#}$?",
+      "right": "Tidak ada",
+      "wrongs": [
+        [
+          "$#k#$",
+          "c_abs_pw",
+          "Itu limit dari kanan. Coba $x = #d:c-Rational(1,10)#$: berapa nilainya di kiri $#c#$?"
+        ],
+        [
+          "$-#k#$",
+          "c_abs_pw",
+          "Itu limit dari kiri. Coba $x = #d:c+Rational(1,10)#$: berapa nilainya di kanan $#c#$?"
+        ],
+        [
+          "$0$",
+          "l_form",
+          "Pembilangnya memang menuju $0$, tetapi penyebutnya juga. Coba hitung di $x = #d:c+Rational(1,10)#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Limit kanan",
+          "skill": "c_abs_pw",
+          "why": "Untuk $x > #c#$, $|x - #c#| = x - #c#$, jadi hasil baginya $#k#$.",
+          "ask": "Untuk $x > #c#$, $|x - #c#|$ sama dengan apa?",
+          "a": "k",
+          "l": "\\lim\\limits_{x\\to #c#^+} \\dfrac{#k#|x - #c#|}{x - #c#} ="
+        },
+        {
+          "do": "Limit kiri",
+          "skill": "c_abs_pw",
+          "why": "Untuk $x < #c#$, $|x - #c#| = -(x - #c#)$, jadi hasil baginya $-#k#$.",
+          "ask": "Untuk $x < #c#$, $|x - #c#|$ sama dengan apa?",
+          "a": "-k",
+          "l": "\\lim\\limits_{x\\to #c#^-} \\dfrac{#k#|x - #c#|}{x - #c#} ="
+        },
+        {
+          "do": "Bandingkan",
+          "line": "#k# \\neq -#k#",
+          "skill": "l_onesided",
+          "why": "Limit kiri dan kanan berbeda, jadi limitnya tidak ada.",
+          "ask": "Apakah kedua sisi sama?"
+        }
+      ],
+      "params": {
+        "k": "2..6",
+        "c": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{|#k#x - #m#| - #m#}{x}$.",
+      "ans": "-k",
+      "bad": {
+        "k": [
+          "c_abs_pw",
+          "Ambil $x = 0{,}01$. Apakah $#k#x - #m#$ positif atau negatif? Jadi $|#k#x - #m#|$ sama dengan apa?"
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Tentukan dulu tanda $#k#x - #m#$ untuk $x$ di dekat $0$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tentukan tandanya",
+          "line": "#k#x - #m# < 0",
+          "skill": "b_abs_def",
+          "why": "$#k#x$ hampir $0$, jadi $#k#x - #m#$ dekat ke $-#m#$, di kedua sisi $0$.",
+          "ask": "Untuk $x$ yang sangat dekat ke $0$, apakah $#k#x - #m#$ positif atau negatif?"
+        },
+        {
+          "do": "Buka tanda mutlak",
+          "skill": "c_abs_pw",
+          "why": "Karena isinya negatif, tandanya dibalik.",
+          "ask": "Tulis $|#k#x - #m#|$ tanpa tanda mutlak.",
+          "a": "m-k*x",
+          "l": "|#k#x - #m#| ="
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "b_rat_simp",
+          "why": "$#m# - #k#x - #m# = -#k#x$.",
+          "ask": "Kurangi $#m#$, lalu bagi dengan $x$.",
+          "a": "-k",
+          "l": "\\dfrac{|#k#x - #m#| - #m#}{x} ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_laws",
+          "why": "Di dekat $0$ nilainya selalu $-#k#$, dari kiri maupun kanan. Limitnya ada walaupun rumusnya memuat nilai mutlak.",
+          "ask": "Berapa limit dari konstanta?",
+          "a": "-k",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{|#k#x - #m#| - #m#}{x} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(Abs(k*x-m)-m)/x",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "k": "2..7",
+        "m": "1..8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "owner": "l_conj",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{\\sqrt{#x+a#} - #k#}{#x-c#}$.",
+      "ans": "Rational(1,2*k)",
+      "bad": {
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Kalikan pembilang dan penyebut dengan $\\sqrt{#x+a#} + #k#$."
+        ],
+        "2*k": [
+          "l_conj",
+          "$\\sqrt{#x+a#} + #k#$ memang menuju $#2*k#$. Letaknya di pembilang atau di penyebut?"
+        ],
+        "Rational(1,k)": [
+          "l_conj",
+          "Yang tersisa di penyebut adalah $\\sqrt{#x+a#} + #k#$. Berapa nilai akarnya di $x = #c#$?"
+        ]
+      },
+      "let": {
+        "c": "k**2-a"
+      },
+      "where": "k*k!=a",
+      "steps": [
+        {
+          "do": "Masukkan $x = #c#$",
+          "line": "\\dfrac{\\sqrt{#k**2#} - #k#}{0} = \\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "Bentuknya $\\dfrac00$ dan ada akar, jadi pakai bentuk sekawan.",
+          "ask": "Apa yang keluar kalau $x = #c#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "b_conj",
+          "why": "$(\\sqrt{#x+a#})^2 - #k#^2 = #x+a# - #k**2#$.",
+          "ask": "Kalikan pembilangnya dengan $\\sqrt{#x+a#} + #k#$. Hasilnya apa?",
+          "a": "x-c",
+          "l": "(\\sqrt{#x+a#} - #k#)(\\sqrt{#x+a#} + #k#) ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "why": "$#x-c#$ ada di pembilang dan penyebut. Pembilangnya tinggal $1$.",
+          "ask": "Penyebutnya sekarang $(#x-c#)(\\sqrt{#x+a#} + #k#)$. Apa yang tersisa setelah dicoret?",
+          "a": "1/(sqrt(x+a)+k)",
+          "l": "\\dfrac{\\sqrt{#x+a#} - #k#}{#x-c#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$ lagi",
+          "skill": "l_subst",
+          "why": "$\\sqrt{#k**2#} + #k# = #2*k#$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "Rational(1,2*k)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{\\sqrt{#x+a#} - #k#}{#x-c#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(sqrt(x+a)-k)/(x-c)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "k": "2..7",
+        "a": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{#x-c#}{\\sqrt{#p*x+a#} - #k#}$.",
+      "ans": "Rational(2*k,p)",
+      "bad": {
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Kalikan pembilang dan penyebut dengan $\\sqrt{#p*x+a#} + #k#$."
+        ],
+        "Rational(p,2*k)": [
+          "l_conj",
+          "Terbalik. Akarnya ada di penyebut, jadi setelah dikali sekawan, $\\sqrt{#p*x+a#} + #k#$ berada di pembilang."
+        ],
+        "2*k": [
+          "b_fac_gcf",
+          "Penyebutnya menjadi $#p*x-p*c# = #p#(#x-c#)$. Bilangan $#p#$ masih tersisa setelah dicoret."
+        ]
+      },
+      "let": {
+        "a": "k**2-p*c"
+      },
+      "where": "k*k!=p*c",
+      "steps": [
+        {
+          "do": "Masukkan $x = #c#$",
+          "line": "\\dfrac{0}{\\sqrt{#k**2#} - #k#} = \\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "Bentuknya $\\dfrac00$ dan akarnya ada di penyebut.",
+          "ask": "Apa yang keluar kalau $x = #c#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "b_conj",
+          "why": "$#p*x+a# - #k**2#$.",
+          "ask": "Penyebutnya dikali $\\sqrt{#p*x+a#} + #k#$. Hasilnya apa?",
+          "a": "p*x-p*c",
+          "l": "(\\sqrt{#p*x+a#} - #k#)(\\sqrt{#p*x+a#} + #k#) ="
+        },
+        {
+          "do": "Keluarkan faktornya",
+          "line": "#p*x-p*c# = #p#(#x-c#)",
+          "skill": "b_fac_gcf",
+          "why": "Pembilangnya memuat $#x-c#$, jadi faktor inilah yang dicari.",
+          "ask": "Tulis penyebut itu supaya $#x-c#$ terlihat."
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "why": "$#x-c#$ hilang dari pembilang dan penyebut.",
+          "ask": "Apa yang tersisa?",
+          "a": "(sqrt(p*x+a)+k)/p",
+          "l": "\\dfrac{#x-c#}{\\sqrt{#p*x+a#} - #k#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$ lagi",
+          "skill": "l_subst",
+          "why": "$\\sqrt{#k**2#} + #k# = #2*k#$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "Rational(2*k,p)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{#x-c#}{\\sqrt{#p*x+a#} - #k#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(x-c)/(sqrt(p*x+a)-k)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "k": "2..6",
+        "p": [
+          2,
+          3,
+          5
+        ],
+        "c": [
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk menghitung $\\lim\\limits_{x\\to #k*k-a#} \\dfrac{\\sqrt{x + #a#} - #k#}{x - #k*k-a#}$, pembilang dan penyebut dikalikan dengan",
+      "right": "$\\sqrt{x + #a#} + #k#$",
+      "wrongs": [
+        [
+          "$\\sqrt{x + #a#} - #k#$",
+          "b_conj",
+          "Pembilangnya menjadi $(\\sqrt{x + #a#} - #k#)^2$. Setelah dijabarkan, apakah akarnya hilang?"
+        ],
+        [
+          "$\\sqrt{x - #a#} + #k#$",
+          "b_conj",
+          "Yang diubah adalah tanda di antara kedua suku, bukan tanda di dalam akar."
+        ],
+        [
+          "$x + #k*k-a#$",
+          "b_conj",
+          "Akarnya ada di pembilang. Mengalikannya dengan $x + #k*k-a#$ tidak menghilangkan akar."
+        ]
+      ],
+      "where": "k*k>a+1",
+      "msg": "Dengan tanda di tengah dibalik, hasil kalinya $x + #a# - #k**2#$: tanpa akar, dan sama dengan $x - #k*k-a#$.",
+      "params": {
+        "k": "2..7",
+        "a": "1..7"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun langkah menghitung $\\lim\\limits_{x\\to 0} \\dfrac{\\sqrt{x + #k*k#} - #k#}{x}$.",
+      "items": [
+        "$\\lim\\limits_{x\\to 0} \\dfrac{\\sqrt{x + #k*k#} - #k#}{x} \\cdot \\dfrac{\\sqrt{x + #k*k#} + #k#}{\\sqrt{x + #k*k#} + #k#}$",
+        "$\\lim\\limits_{x\\to 0} \\dfrac{(x + #k*k#) - #k*k#}{x(\\sqrt{x + #k*k#} + #k#)}$",
+        "$\\lim\\limits_{x\\to 0} \\dfrac{x}{x(\\sqrt{x + #k*k#} + #k#)}$",
+        "$\\lim\\limits_{x\\to 0} \\dfrac{1}{\\sqrt{x + #k*k#} + #k#}$",
+        "$\\dfrac{1}{#2*k#}$"
+      ],
+      "extra": [
+        "$\\lim\\limits_{x\\to 0} \\dfrac{\\sqrt{x}}{x}$"
+      ],
+      "msg": "$\\sqrt{x + #k*k#} - #k#$ tidak sama dengan $\\sqrt{x}$. Akar tidak bisa dibagi ke penjumlahan, karena itu dipakai bentuk sekawan.",
+      "params": {
+        "k": "2..12"
+      }
+    }
+  ]
+}

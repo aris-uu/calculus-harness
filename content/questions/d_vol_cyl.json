@@ -1,0 +1,169 @@
+{
+  "owner": "d_vol_cyl",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa volume tabung berjari-jari $#r#$ dan bertinggi $#h#$? Tulis dalam $\\pi$.",
+      "ans": "pi*r**2*h",
+      "bad": {
+        "2*pi*r*h": [
+          "",
+          "Itu luas selimutnya. Volume dimulai dari luas alas."
+        ],
+        "pi*r*h": [
+          "",
+          "Cek luas alasnya. Berapa kali jari-jari muncul dalam luas lingkaran?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung luas alas",
+          "skill": "d_circ",
+          "why": "Tabung tersusun dari lapisan lingkaran yang sama.",
+          "ask": "Berapa luas lingkaran alasnya?",
+          "a": "pi*r**2",
+          "l": "\\pi\\cdot#r#^2 ="
+        },
+        {
+          "do": "Kalikan tinggi",
+          "skill": "d_vol",
+          "why": "Tingginya $#h#$, jadi luas alas dikali $#h#$.",
+          "ask": "Berapa isi semua lapisan?",
+          "a": "pi*r**2*h",
+          "l": "V ="
+        }
+      ],
+      "params": {
+        "r": "3..6",
+        "h": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa volume kerucut berjari-jari $#r#$ dan bertinggi $#h#$? Tulis dalam $\\pi$.",
+      "ans": "pi*r**2*Rational(h,3)",
+      "bad": {
+        "pi*r**2*h": [
+          "",
+          "Itu volume tabung dengan alas dan tinggi yang sama. Kerucut mengisi berapa bagiannya?"
+        ],
+        "pi*r**2*Rational(h,2)": [
+          "",
+          "Separuh berlaku untuk segitiga. Satu tabung diisi oleh tiga kerucut."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung luas alas",
+          "skill": "d_circ",
+          "why": "Alasnya sama dengan alas tabung.",
+          "ask": "Berapa luas lingkaran alasnya?",
+          "a": "pi*r**2",
+          "l": "L_{\\text{alas}} ="
+        },
+        {
+          "do": "Hitung tabungnya",
+          "skill": "d_vol",
+          "why": "Tabung ini memuat kerucut yang ditanya.",
+          "ask": "Berapa volume tabung dengan alas dan tinggi itu?",
+          "a": "pi*r**2*h",
+          "l": "V_{\\text{tabung}} ="
+        },
+        {
+          "do": "Ambil sepertiga",
+          "skill": "a_fr_mul",
+          "why": "Kerucut makin menyempit ke atas. Tepat tiga kerucut mengisi satu tabung.",
+          "ask": "Berapa bagian tabung yang diisi kerucut?",
+          "a": "pi*r**2*Rational(h,3)",
+          "l": "V ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_{\\text{alas}}": "pi*r**2",
+          "V_{\\text{tabung}}": "pi*r**2*h",
+          "V": "pi*r**2*Rational(h,3)"
+        }
+      },
+      "params": {
+        "r": "2..5",
+        "h": [
+          3,
+          6,
+          9,
+          12
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Rumus volume bola berjari-jari $r$ adalah",
+      "right": "$\\frac{4}{3}\\pi r^3$",
+      "wrongs": [
+        [
+          "$4\\pi r^2$",
+          "",
+          "Itu luas permukaannya. Pangkat berapa yang memberi satuan volume?"
+        ],
+        [
+          "$\\frac{1}{3}\\pi r^3$",
+          "",
+          "Itu volume kerucut berjari-jari $r$ dan bertinggi $r$. Bola jauh lebih besar."
+        ],
+        [
+          "$\\frac{4}{3}\\pi r^2$",
+          "",
+          "Faktor $\\frac43$ sudah sesuai. Satuan apa yang dihasilkan $r^2$?"
+        ]
+      ],
+      "msg": "Bola mengisi dua pertiga tabung terkecil yang memuatnya: $\\frac23\\cdot\\pi r^2\\cdot2r=\\frac43\\pi r^3$."
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa volume bola berjari-jari $#r#$? Tulis dalam $\\pi$.",
+      "ans": "Rational(4*r**3,3)*pi",
+      "bad": {
+        "4*r**3*pi": [
+          "a_fr_mul",
+          "Pangkat tiganya sudah benar. Masih ada pembagian dengan $3$."
+        ],
+        "Rational(4*r**2,3)*pi": [
+          "a_pow",
+          "Itu memakai $#r#^2$. Rumusnya meminta tiga faktor $#r#$."
+        ],
+        "4*r*pi": [
+          "a_pow",
+          "Cek arti $#r#^3$. Apakah sama dengan $#r#\\times3$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pangkatkan jari-jari",
+          "skill": "a_pow",
+          "why": "Pangkat dihitung sebelum perkalian lain.",
+          "ask": "Berapa $#r#\\times#r#\\times#r#$?",
+          "a": "r**3",
+          "l": "#r#^3 ="
+        },
+        {
+          "do": "Kalikan pecahannya",
+          "line": "V=\\frac43\\pi\\cdot#r**3#=#4*r**3*pi/3#",
+          "skill": "a_fr_mul",
+          "why": "Kalau bisa, bagi dengan $3$ dulu supaya angkanya kecil.",
+          "ask": "Berapa $\\frac43$ dari $#r**3#$?",
+          "a": "Rational(4*r**3,3)*pi",
+          "l": "V ="
+        }
+      ],
+      "params": {
+        "r": [
+          1,
+          2,
+          3,
+          6,
+          9
+        ]
+      }
+    }
+  ]
+}

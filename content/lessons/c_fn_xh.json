@@ -1,0 +1,7 @@
+{
+  "skill": "c_fn_xh",
+  "idea": "Dari posisi $x$, bergeser sejauh $h$ membawa kita ke masukan baru $x+h$. Hitung ulang fungsi di posisi itu. Gunakan kurung di setiap tempat masukan muncul.",
+  "rule": "f(u)=u^2\\Rightarrow f(x+h)=(x+h)^2",
+  "trap": "Menulis $f(x)+h$ menambah keluaran lama tanpa menghitung ulang fungsi.",
+  "ex": 1
+}

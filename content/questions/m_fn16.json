@@ -1,0 +1,20 @@
+{
+  "owner": "m_fn16",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f$ genap dan $g$ ganjil. Jika $f(#a#) = #b#$ dan $g(#a#) = #c#$, berapa $f(-#a#) \\cdot g(-#a#) + #d#$?",
+      "ans": "d-b*c",
+      "bad": {
+        "d+b*c": "c_even",
+        "b*(d-c)": "a_order"
+      },
+      "params": {
+        "a": "1..5",
+        "b": "2..7",
+        "c": "2..7",
+        "d": "1..9"
+      }
+    }
+  ]
+}

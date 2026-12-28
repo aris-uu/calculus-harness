@@ -1,0 +1,255 @@
+{
+  "owner": "d_inv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:r[0]#$ (dalam radian).",
+      "ans": "pi*r[1]",
+      "bad": {
+        "pi*r[2]": [
+          "d_special_r",
+          "Hitung kembali $#s:r[3]#$ dari sudut itu. Apakah hasilnya $#s:r[4]#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah menjadi pertanyaan",
+          "line": "#s:r[3]# y=#s:r[4]#,\\quad y=\\ ?",
+          "skill": "c_inv",
+          "why": "Fungsi invers menukar masukan dan keluaran.",
+          "ask": "Sudut dengan sifat apa yang dicari?"
+        },
+        {
+          "do": "Cari sudutnya",
+          "skill": "d_special_r",
+          "why": "Untuk nilai yang tidak negatif, jawabannya selalu ada di selang itu.",
+          "ask": "Sudut mana dari $0$ sampai $\\frac\\pi2$ yang cocok?",
+          "a": "pi*r[1]",
+          "l": "#s:r[0]# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\arcsin \\dfrac{1}{2}",
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "1/3"
+            },
+            "\\sin",
+            "\\frac12"
+          ],
+          [
+            "\\arcsin \\dfrac{\\sqrt{3}}{2}",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "1/6"
+            },
+            "\\sin",
+            "\\frac{\\sqrt3}2"
+          ],
+          [
+            "\\arcsin \\dfrac{\\sqrt{2}}{2}",
+            {
+              "$expr": "1/4"
+            },
+            {
+              "$expr": "1/2"
+            },
+            "\\sin",
+            "\\frac{\\sqrt2}2"
+          ],
+          [
+            "\\arccos \\dfrac{1}{2}",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "1/6"
+            },
+            "\\cos",
+            "\\frac12"
+          ],
+          [
+            "\\arccos \\dfrac{\\sqrt{3}}{2}",
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "1/3"
+            },
+            "\\cos",
+            "\\frac{\\sqrt3}2"
+          ],
+          [
+            "\\arccos \\dfrac{\\sqrt{2}}{2}",
+            {
+              "$expr": "1/4"
+            },
+            {
+              "$expr": "1/2"
+            },
+            "\\cos",
+            "\\frac{\\sqrt2}2"
+          ],
+          [
+            "\\arcsin 1",
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "0"
+            },
+            "\\sin",
+            "1"
+          ],
+          [
+            "\\arccos 0",
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "0"
+            },
+            "\\cos",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:r[0]#$ (dalam radian).",
+      "ans": "pi*r[1]",
+      "bad": {
+        "pi*r[2]": [
+          "",
+          "Hitung kembali $\\tan$ dari sudut itu. Apakah hasilnya $#s:r[4]#$?"
+        ],
+        "r[3]": [
+          "c_inv",
+          "Yang ditanya sudutnya. Sudut mana yang tangennya $#s:r[4]#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah menjadi pertanyaan",
+          "line": "\\tan y=#s:r[4]#,\\quad y=\\ ?",
+          "skill": "c_inv",
+          "why": "Fungsi invers menukar masukan dan keluaran.",
+          "ask": "Sudut dengan sifat apa yang dicari?"
+        },
+        {
+          "do": "Cari sudutnya",
+          "skill": "d_special_r",
+          "why": "$\\tan$ naik dari $0$ dan mencapai $1$ di $\\frac\\pi4$.",
+          "ask": "Di sudut mana $\\sin$ dibagi $\\cos$ menghasilkan nilai itu?",
+          "a": "pi*r[1]",
+          "l": "#s:r[0]# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\arctan 1",
+            {
+              "$expr": "1/4"
+            },
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "1"
+            },
+            "1"
+          ],
+          [
+            "\\arctan \\sqrt{3}",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "sqrt(3)/3"
+            },
+            "\\sqrt3"
+          ],
+          [
+            "\\arctan \\dfrac{\\sqrt{3}}{3}",
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            "\\frac{\\sqrt3}3"
+          ],
+          [
+            "\\arctan 0",
+            {
+              "$expr": "0"
+            },
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "1"
+            },
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:r[0]#^{-1} x$ berarti",
+      "right": "sudut yang #s:r[1]# $x$",
+      "wrongs": [
+        [
+          "$\\dfrac{1}{#s:r[0]# x}$",
+          "",
+          "Itu $(#s:r[0]# x)^{-1}$. Pada nama fungsi, tanda $-1$ berarti invers."
+        ],
+        [
+          "$#s:r[2]# x$",
+          "d_tan",
+          "$#s:r[2]# x$ adalah satu dibagi $#s:r[0]# x$. Apakah hasilnya sebuah sudut?"
+        ],
+        [
+          "$-#s:r[0]# x$",
+          "",
+          "Angka $-1$ di sini bukan tanda negatif. Ia menandai fungsi yang membalik prosesnya."
+        ]
+      ],
+      "msg": "$#s:r[0]#$ menerima sudut dan memberi nilai. Inversnya menerima nilai dan memberi sudut.",
+      "params": {
+        "r": [
+          [
+            "\\sin",
+            "sinusnya",
+            "\\csc"
+          ],
+          [
+            "\\cos",
+            "cosinusnya",
+            "\\sec"
+          ],
+          [
+            "\\tan",
+            "tangennya",
+            "\\cot"
+          ]
+        ]
+      }
+    }
+  ]
+}

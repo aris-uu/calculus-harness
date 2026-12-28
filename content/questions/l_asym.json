@@ -1,0 +1,229 @@
+{
+  "owner": "l_asym",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan asimtot tegak dan asimtot datar $f(x) = \\dfrac{#a#x #+b#}{#x-c#}$.",
+      "ans": [
+        "c",
+        "a"
+      ],
+      "bad": {
+        "-c": [
+          "b_eq1",
+          "Cari $x$ yang membuat $#x-c#$ sama dengan $0$. Periksa tandanya."
+        ],
+        "Rational(-b,a)": [
+          "l_asym",
+          "Itu nol pembilang, tempat grafik memotong sumbu-$x$. Asimtot tegak dicari dari penyebut."
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "where": "a*c+b!=0 and a!=c and a!=-c and -b!=a*a and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Nol penyebut",
+          "skill": "b_rat_undef",
+          "why": "$#x-c# = 0$.",
+          "ask": "Untuk $x$ berapa penyebutnya $0$?",
+          "a": "c",
+          "l": "x ="
+        },
+        {
+          "do": "Periksa pembilangnya",
+          "skill": "l_infinite",
+          "why": "Bukan $0$, jadi nilainya membesar tanpa batas di dekat $x = #c#$: asimtot tegak.",
+          "ask": "Apakah pembilangnya juga $0$ di $x = #c#$?",
+          "a": "a*c+b",
+          "l": "\\lim\\limits_{x\\to #c#} (#a#x #+b#) ="
+        },
+        {
+          "do": "Limit di tak hingga",
+          "skill": "l_atinf",
+          "why": "Setelah dibagi $x$: $\\dfrac{#a# + \\ldots}{1 + \\ldots} \\to #a#$.",
+          "ask": "Menuju berapa $f(x)$ jika $x \\to \\pm\\infty$?",
+          "a": "a",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "x": "c",
+          "y": "a"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": [
+          -7,
+          -5,
+          -3,
+          1,
+          3,
+          5,
+          7
+        ],
+        "c": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di $x$ berapa grafik $f(x) = \\dfrac{#expand((x-c)*(x+a))#}{#expand((x-c)*(x-b))#}$ punya asimtot tegak? Hanya ada satu.",
+      "ans": "b",
+      "bad": {
+        "c": [
+          "l_asym",
+          "Di $x = #c#$ pembilangnya juga $0$. Sederhanakan dulu: apakah $f(x)$ membesar tanpa batas di sana, atau hanya berlubang?"
+        ],
+        "-b": [
+          "b_eq1",
+          "Penyebutnya punya faktor $#x-b#$. Untuk $x$ berapa faktor itu $0$?"
+        ],
+        "-a": [
+          "l_asym",
+          "Itu nol pembilang. Di sana $f(x) = 0$, bukan membesar tanpa batas."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "b!=c and a+c!=0 and a+b!=0 and a!=b",
+      "steps": [
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_fac_tri",
+          "why": "Calonnya $x = #c#$ dan $x = #b#$.",
+          "ask": "Faktorkan penyebutnya.",
+          "a": "(x-c)*(x-b)",
+          "l": "#expand((x-c)*(x-b))# ="
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_tri",
+          "why": "Faktor $#x-c#$ muncul di keduanya.",
+          "ask": "Faktorkan pembilangnya. Adakah faktor yang sama?",
+          "a": "(x-c)*(x+a)",
+          "l": "#expand((x-c)*(x+a))# ="
+        },
+        {
+          "do": "Periksa $x = #c#$",
+          "skill": "l_factor",
+          "why": "Limitnya berupa bilangan, jadi di sana hanya ada lubang.",
+          "ask": "Berapa limit $f$ di $x = #c#$?",
+          "a": "Rational(c+a,c-b)",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        },
+        {
+          "do": "Periksa $x = #b#$",
+          "line": "x = #b# \\text{ asimtot tegak}",
+          "skill": "l_infinite",
+          "why": "Setelah dicoret, pembilangnya menuju $#a+b#$, bukan $0$, jadi nilainya membesar tanpa batas.",
+          "ask": "Setelah dicoret, di mana penyebutnya masih $0$?",
+          "a": "b",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "(x+a)/(x-b)",
+          "x": "b"
+        }
+      },
+      "params": {
+        "c": [
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          4
+        ],
+        "a": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "b": [
+          -3,
+          -1,
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik mana yang memenuhi $\\lim\\limits_{x\\to #c#^-} f(x) = -\\infty$, $\\lim\\limits_{x\\to #c#^+} f(x) = \\infty$, dan $\\lim\\limits_{x\\to \\pm\\infty} f(x) = #b#$?",
+      "right": {
+        "$gen": "asymptote",
+        "args": {
+          "mode": "positive"
+        }
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "asymptote",
+            "args": {
+              "mode": "negative"
+            }
+          },
+          "l_onesided",
+          "Asimtotnya benar, tetapi periksa arahnya. Di sebelah kiri $x = #c#$ grafik ini naik atau turun tanpa batas?"
+        ],
+        [
+          {
+            "$gen": "asymptote",
+            "args": {
+              "mode": "square"
+            }
+          },
+          "l_infinite",
+          "Di grafik ini kedua sisi $x = #c#$ sama-sama naik."
+        ],
+        [
+          {
+            "$gen": "swapped_asymptote",
+            "args": {}
+          },
+          "l_asym",
+          "Tertukar. $x \\to #c#$ menunjuk garis tegak, dan $f(x) \\to #b#$ garis datar."
+        ]
+      ],
+      "where": "b!=c",
+      "msg": "Asimtot tegaknya $x = #c#$: turun di kiri, naik di kanan. Asimtot datarnya $y = #b#$.",
+      "params": {
+        "c": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "b": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill": "x_cooling",
+  "idea": "Yang meluruh secara eksponensial adalah selisih suhu benda dan suhu ruangan, bukan suhu bendanya. Hitung dengan selisih itu, lalu tambahkan suhu ruangan di akhir.",
+  "rule": "\\frac{dT}{dt} = k(T - T_r) \\quad\\Rightarrow\\quad T = T_r + (T_0 - T_r)e^{kt}",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -0.5,
+      8
+    ],
+    "y": [
+      -10,
+      100
+    ],
+    "fns": [
+      "r+(90-r)*exp(-0.5*x)",
+      {
+        "e": "r",
+        "dash": 1
+      }
+    ],
+    "sliders": [
+      [
+        "r",
+        0,
+        40,
+        5,
+        25
+      ]
+    ],
+    "pts": [
+      [
+        "0",
+        "90",
+        "T₀"
+      ]
+    ]
+  },
+  "trap": "Memakai $T = T_0e^{kt}$. Menurut rumus itu kopi akan mendingin sampai $0$ derajat, bukan sampai suhu ruangan."
+}

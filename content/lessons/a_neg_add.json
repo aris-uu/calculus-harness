@@ -1,0 +1,28 @@
+{
+  "skill": "a_neg_add",
+  "idea": "Dari bilangan pertama, bergeraklah ke kanan saat menambah bilangan positif dan ke kiri saat menambah bilangan negatif. Dua langkah yang berlawanan arah saling meniadakan.",
+  "rule": "-5+3=-2,\\quad-5+(-3)=-8",
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "lo": -8,
+      "hi": 0,
+      "pts": [
+        [
+          -8,
+          "−3 ←"
+        ],
+        [
+          -5,
+          "Awal"
+        ],
+        [
+          -2,
+          "→ +3"
+        ]
+      ]
+    }
+  },
+  "trap": "Tanda tambah memberi tahu operasinya. Tanda bilangan kedua menentukan arah geraknya.",
+  "ex": 1
+}

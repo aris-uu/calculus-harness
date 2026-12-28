@@ -1,0 +1,252 @@
+{
+  "owner": "l_trig2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{#s:g# #a*x#}{\\sin #b*x#}$.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "1": [
+          "l_trig2",
+          "Kedua sudutnya berbeda. Untuk $x$ kecil, pembilangnya hampir $#a*x#$ dan penyebutnya hampir $#b*x#$."
+        ],
+        "Rational(b,a)": [
+          "l_trig2",
+          "Terbalik. $#a#$ berasal dari pembilang."
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Bagi pembilang dan penyebut dengan $x$."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a!=b",
+      "steps": [
+        {
+          "do": "Bagi dengan $x$",
+          "line": "\\dfrac{#s:g# #a*x#}{\\sin #b*x#} = \\dfrac{\\frac{#s:g# #a*x#}{x}}{\\frac{\\sin #b*x#}{x}}",
+          "skill": "b_rat_complex",
+          "why": "Membagi keduanya dengan $x$ tidak mengubah nilainya.",
+          "ask": "Supaya tiap fungsi punya pasangan, pembilang dan penyebut dibagi apa?"
+        },
+        {
+          "do": "Limit pembilang",
+          "skill": "l_sinx",
+          "why": "$\\dfrac{\\sin #a*x#}{x} \\to #a#$. Untuk tangen, faktor $\\dfrac{1}{\\cos #a*x#} \\to 1$ tidak mengubahnya.",
+          "ask": "Menuju berapa pembilangnya?",
+          "a": "a",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{#s:g# #a*x#}{x} ="
+        },
+        {
+          "do": "Limit penyebut",
+          "skill": "l_sinx",
+          "why": "Cara yang sama.",
+          "ask": "Menuju berapa penyebutnya?",
+          "a": "b",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #b*x#}{x} ="
+        },
+        {
+          "do": "Bagi limitnya",
+          "skill": "l_laws",
+          "why": "Limit penyebutnya $#b#$, bukan $0$, jadi aturan hasil bagi berlaku.",
+          "ask": "Berapa hasil baginya?",
+          "a": "Rational(a,b)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{#s:g# #a*x#}{\\sin #b*x#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_1": "a",
+          "L_2": "b",
+          "L": "a/b"
+        }
+      },
+      "params": {
+        "a": "2..8",
+        "b": "2..7",
+        "g": [
+          "\\sin",
+          "\\tan"
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{\\sin^2 #a*x#}{#b*x**2#}$.",
+      "ans": "Rational(a**2,b)",
+      "bad": {
+        "Rational(a,b)": [
+          "l_trig2",
+          "$\\sin^2 #a*x#$ berarti $\\sin #a*x# \\cdot \\sin #a*x#$. Tiap faktor menyumbang berapa?"
+        ],
+        "Rational(1,b)": [
+          "l_sinx",
+          "$\\dfrac{\\sin #a*x#}{x}$ menuju $#a#$, bukan $1$."
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Ada dua faktor sinus dan dua faktor $x$. Pasangkan."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Pisahkan faktornya",
+          "line": "\\dfrac{\\sin^2 #a*x#}{#b*x**2#} = \\dfrac{1}{#b#} \\cdot \\dfrac{\\sin #a*x#}{x} \\cdot \\dfrac{\\sin #a*x#}{x}",
+          "skill": "d_trig_pow",
+          "why": "Dua sinus, dua $x$.",
+          "ask": "Tulis $\\sin^2 #a*x#$ dan $x^2$ sebagai perkalian, lalu pasangkan."
+        },
+        {
+          "do": "Limit tiap pasangan",
+          "skill": "l_sinx",
+          "why": "$\\dfrac{\\sin #a*x#}{x} = #a# \\cdot \\dfrac{\\sin #a*x#}{#a*x#}$.",
+          "ask": "Menuju berapa tiap pasangan?",
+          "a": "a",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{x} ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "l_laws",
+          "why": "$\\dfrac{1}{#b#} \\cdot #a# \\cdot #a#$.",
+          "ask": "Gabungkan semuanya.",
+          "a": "Rational(a**2,b)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin^2 #a*x#}{#b*x**2#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sin(a*x)**2/(b*x**2)",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{\\sin^2 #a*x#}{#b*x#}$.",
+      "ans": "0",
+      "bad": {
+        "Rational(a**2,b)": [
+          "l_trig2",
+          "Itu untuk penyebut $x^2$. Di sini hanya ada satu $x$, jadi satu faktor sinus tidak punya pasangan. Faktor itu menuju berapa?"
+        ],
+        "Rational(a,b)": [
+          "l_trig2",
+          "Satu pasangan memang memberi $#Rational(a,b)#$. Masih ada satu faktor $\\sin #a*x#$ yang tersisa."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan faktornya",
+          "line": "\\dfrac{\\sin^2 #a*x#}{#b*x#} = \\dfrac{\\sin #a*x#}{#b*x#} \\cdot \\sin #a*x#",
+          "skill": "d_trig_pow",
+          "why": "Dua sinus, tetapi hanya satu $x$.",
+          "ask": "Pasangkan satu sinus dengan $x$. Apa yang tersisa?"
+        },
+        {
+          "do": "Limit pasangannya",
+          "skill": "l_sinx",
+          "why": "Koefisien di dalam sinus dibagi koefisien di penyebut.",
+          "ask": "Menuju berapa faktor pertama?",
+          "a": "Rational(a,b)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#b*x#} ="
+        },
+        {
+          "do": "Limit sisanya",
+          "skill": "d_axis",
+          "why": "$\\sin 0 = 0$.",
+          "ask": "Menuju berapa $\\sin #a*x#$?",
+          "a": "0",
+          "l": "\\lim\\limits_{x\\to 0} \\sin #a*x# ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "l_laws",
+          "why": "Kali ini $0$ memang jawabannya: hasil kali suatu bilangan dengan $0$, bukan $\\dfrac00$.",
+          "ask": "Berapa hasil kalinya?",
+          "a": "0",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin^2 #a*x#}{#b*x#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sin(a*x)**2/(b*x)",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#b*x# + \\tan #d*x#}$.",
+      "ans": "Rational(a,b+d)",
+      "bad": {
+        "Rational(a,b)+Rational(a,d)": [
+          "b_rat_split",
+          "Penyebut tidak bisa dipecah: $\\dfrac{1}{1 + 1}$ bukan $\\dfrac11 + \\dfrac11$. Bagi setiap suku dengan $x$."
+        ],
+        "Rational(a,b)": [
+          "l_trig2",
+          "$\\tan #d*x#$ memang menuju $0$, tetapi secepat $#d*x#$, jadi tidak boleh diabaikan di samping $#b*x#$."
+        ],
+        "Rational(a,b+1)": [
+          "l_sinx",
+          "$\\dfrac{\\tan #d*x#}{x}$ tidak menuju $1$. Penyebut yang cocok adalah $#d*x#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi dengan $x$",
+          "line": "\\dfrac{\\sin #a*x#}{#b*x# + \\tan #d*x#} = \\dfrac{\\frac{\\sin #a*x#}{x}}{#b# + \\frac{\\tan #d*x#}{x}}",
+          "skill": "b_rat_complex",
+          "why": "Setiap suku dibagi dengan bilangan yang sama.",
+          "ask": "Bagi pembilang dan tiap suku penyebut dengan $x$."
+        },
+        {
+          "do": "Limit pembilang",
+          "skill": "l_sinx",
+          "why": "$\\dfrac{\\sin ax}{x} \\to a$.",
+          "ask": "Menuju berapa pembilangnya?",
+          "a": "a",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{x} ="
+        },
+        {
+          "do": "Limit penyebut",
+          "skill": "l_laws",
+          "why": "$\\dfrac{\\tan #d*x#}{x} \\to #d#$, lalu dijumlahkan.",
+          "ask": "Menuju berapa penyebutnya?",
+          "a": "b+d",
+          "l": "\\lim\\limits_{x\\to 0} \\left(#b# + \\dfrac{\\tan #d*x#}{x}\\right) ="
+        },
+        {
+          "do": "Bagi limitnya",
+          "skill": "a_fr_simp",
+          "why": "Limit penyebutnya bukan $0$.",
+          "ask": "Berapa hasil baginya?",
+          "a": "Rational(a,b+d)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#b*x# + \\tan #d*x#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sin(a*x)/(b*x+tan(d*x))",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..5",
+        "d": "2..5"
+      }
+    }
+  ]
+}

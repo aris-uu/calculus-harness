@@ -1,0 +1,38 @@
+{
+  "skill": "l_infinite",
+  "idea": "Kalau pembilang menuju bilangan bukan $0$ dan penyebut menuju $0$, hasil baginya membesar tanpa batas. Yang tinggal ditentukan adalah tandanya. Periksa tanda pembilang dan penyebut pada sisi yang diminta.",
+  "rule": "\\lim_{x\\to c^+} \\frac{1}{x - c} = \\infty, \\qquad \\lim_{x\\to c^-} \\frac{1}{x - c} = -\\infty",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -2,
+      6
+    ],
+    "y": [
+      -6,
+      6
+    ],
+    "fns": [
+      "1/(x-2)"
+    ],
+    "pts": [
+      [
+        "t",
+        "1/(t-2)"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        0.25,
+        3.75,
+        0.1,
+        0.75
+      ]
+    ],
+    "vlines": [
+      2
+    ]
+  },
+  "trap": "Menulis $\\infty$ tanpa memeriksa tanda. $\\infty$ juga bukan bilangan: tulisan $\\lim f(x) = \\infty$ menjelaskan bagaimana limitnya tidak ada."
+}

@@ -1,0 +1,64 @@
+{
+  "owner": "x_uts2_6",
+  "questions": [
+    {
+      "kind": "signs",
+      "prompt": "Lengkapi tabel tanda $f'$ dan $f''$ untuk $f(x) = #3*x**4-12*k*x**3#$.",
+      "points": [
+        "0",
+        "2*k",
+        "3*k"
+      ],
+      "rows": [
+        [
+          "$f'$",
+          "---+",
+          "0-0"
+        ],
+        [
+          "$f''$",
+          "+-++",
+          "00+"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Turunkan dan faktorkan",
+          "line": "f'(x) = #12*x**3-36*k*x**2# = 12x^2(#x-3*k#)",
+          "skill": "b_fac_gcf",
+          "why": "Bentuk faktor langsung memperlihatkan tanda tiap bagian.",
+          "ask": "Di mana $f'$ nol?",
+          "a": "12*x**2*(x-3*k)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Tanda $f'$",
+          "line": "x^2 \\geq 0, \\text{ jadi tandanya mengikuti } #x-3*k#",
+          "skill": "p_mono",
+          "why": "Faktor kuadrat tidak pernah negatif, jadi tidak membalik tanda.",
+          "ask": "Apakah $f'$ berganti tanda di $x = 0$?"
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "line": "f''(x) = #36*x**2-72*k*x# = 36x(#x-2*k#)",
+          "skill": "t_high",
+          "why": "Turunkan bentuk $#12*x**3-36*k*x**2#$, bukan bentuk faktornya.",
+          "ask": "Di mana $f''$ nol?",
+          "a": "36*x*(x-2*k)",
+          "l": "f''(x) ="
+        },
+        {
+          "do": "Tanda $f''$",
+          "line": "f'' > 0 \\text{ untuk } x < 0 \\text{ dan } x > #2*k#",
+          "skill": "p_concave",
+          "why": "Di sana $x$ positif dan $#x-2*k#$ negatif.",
+          "ask": "Di antara $0$ dan $#2*k#$, apa tandanya?"
+        }
+      ],
+      "msg": "Minimum hanya di $x = #3*k#$. Di $x = 0$ turunannya nol, tetapi $f'$ negatif di kedua sisinya. Titik belok di $x = 0$ dan $x = #2*k#$.",
+      "params": {
+        "k": "1..12"
+      }
+    }
+  ]
+}

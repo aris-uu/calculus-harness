@@ -1,0 +1,154 @@
+{
+  "owner": "i_shell",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah di bawah garis $y=#a#-x$, dari $x=0$ sampai $x=#a#$, diputar mengelilingi garis $x=-#b#$. Tentukan volumenya dengan metode kulit tabung.",
+      "ans": "pi*(a**3/3+b*a**2)",
+      "bad": {
+        "pi*a**3/3": [
+          "",
+          "Kamu memakai $r=x$, yaitu jarak ke sumbu-$y$. Berapa jarak ke garis $x=-#b#$?"
+        ],
+        "pi*(a**3/6+b*a**2/2)": [
+          "d_circ",
+          "Hasilmu setengah dari yang benar. Keliling lingkaran itu $\\pi r$ atau $2\\pi r$?"
+        ]
+      },
+      "form": "any",
+      "fig": {
+        "$gen": "cylindrical_shell",
+        "args": {}
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari jari-jarinya",
+          "why": "Jaraknya $x-(-#b#)=x+#b#$.",
+          "ask": "Berapa jarak dari pita di posisi $x$ ke garis $x=-#b#$?",
+          "a": "x+b",
+          "l": "r="
+        },
+        {
+          "do": "Cari tinggi pitanya",
+          "line": "h=#a#-x",
+          "skill": "i_area",
+          "why": "Ujung bawahnya di sumbu-$x$ dan ujung atasnya di garis $y=#a#-x$.",
+          "ask": "Pita itu tegak dari sumbu-$x$ sampai garis. Berapa tingginya?",
+          "a": "a-x",
+          "l": "h="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=2\\pi\\int_0^{#a#}(x+#b#)(#a#-x)\\,dx",
+          "why": "Volume satu kulit adalah $2\\pi r\\cdot h\\cdot dx$. Daerahnya dari $x=0$ sampai $x=#a#$.",
+          "ask": "Masukkan $r$ dan $h$ ke rumus kulit tabung. Dari $x$ berapa sampai $x$ berapa?"
+        },
+        {
+          "do": "Kalikan kedua kurung",
+          "line": "V=2\\pi\\int_0^{#a#}\\left(#expand((x+b)*(a-x))#\\right)dx",
+          "skill": "b_foil",
+          "why": "Setelah dikalikan, tiap suku bisa diintegralkan sendiri-sendiri.",
+          "ask": "Berapa $(x+#b#)(#a#-x)$ setelah dikalikan?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "V=2\\pi\\left[#-x**3/3+(a-b)*x**2/2+a*b*x#\\right]_0^{#a#}",
+          "skill": "p_anti",
+          "why": "Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru.",
+          "ask": "Apa antiturunan tiap sukunya?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "V=2\\pi\\left(-\\frac{#a**3#}{3}#+(a-b)*a**2/2#+#a*a*b#\\right)=#pi*(a**3/3+b*a**2)#",
+          "skill": "i_ftc2",
+          "why": "Di $x=0$ semua sukunya nol.",
+          "ask": "Berapa hasilnya setelah $#a#$ dan $0$ dimasukkan?",
+          "a": "pi*(a**3/3+b*a**2)",
+          "l": "V="
+        }
+      ],
+      "work": {
+        "vals": {
+          "r": "x+b",
+          "h": "a-x",
+          "V": "pi*(a**3/3+b*a**2)"
+        },
+        "integral": [
+          "2*pi*(x+b)*(a-x)",
+          "x",
+          0,
+          "a"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Daerah di antara sumbu-$y$ dan kurva $x=#a#-y^2$, dari $y=0$ sampai $y=#b#$, diputar mengelilingi sumbu-$x$. Integral mana yang memberi volumenya dengan metode kulit tabung?",
+      "right": "$2\\pi\\int_0^{#b#}y(#a#-y^2)\\,dy$",
+      "wrongs": [
+        [
+          "$2\\pi\\int_0^{#b#}y^2(#a#-y^2)\\,dy$",
+          "d_circ",
+          "Rumus kulit tabung memakai keliling, $2\\pi r$. Jari-jarinya tidak dikuadratkan."
+        ],
+        [
+          "$\\pi\\int_0^{#b#}(#a#-y^2)^2\\,dy$",
+          "i_disk",
+          "Itu metode cakram untuk putaran mengelilingi sumbu-$y$. Di soal, sumbu putarnya sumbu-$x$."
+        ]
+      ],
+      "where": "a>b*b",
+      "steps": [
+        {
+          "do": "Cari jari-jarinya",
+          "line": "r=y",
+          "why": "Pitanya harus sejajar dengan sumbu-$x$, jadi mendatar. Jaraknya ke sumbu-$x$ adalah $y$.",
+          "ask": "Berapa jarak dari pita di ketinggian $y$ ke sumbu-$x$?"
+        },
+        {
+          "do": "Cari panjang pitanya",
+          "line": "h=#a#-y^2",
+          "why": "Ujung kirinya di $x=0$ dan ujung kanannya di $x=#a#-y^2$.",
+          "ask": "Pita itu mendatar dari sumbu-$y$ sampai kurva. Berapa panjangnya?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=2\\pi\\int_0^{#b#}y(#a#-y^2)\\,dy",
+          "why": "Tebal pita mendatar adalah $dy$, jadi integralnya terhadap $y$, dari $0$ sampai $#b#$.",
+          "ask": "Masukkan $r$ dan $h$ ke rumus. Dari $y$ berapa sampai $y$ berapa?"
+        }
+      ],
+      "params": {
+        "b": [
+          2,
+          3
+        ],
+        "a": "5..12"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Daerah di bawah garis $y=x$, dari $x=1$ sampai $x=3$, diputar. Pasangkan sumbu putar dan arah pitanya dengan metode yang cocok.",
+      "pairs": [
+        [
+          "Sumbu-$x$, pita tegak",
+          "Cakram, $dx$"
+        ],
+        [
+          "Sumbu-$y$, pita mendatar",
+          "Cincin, $dy$"
+        ],
+        [
+          "Sumbu-$y$, pita tegak",
+          "Kulit tabung, $dx$"
+        ]
+      ],
+      "msg": "Pita yang sejajar dengan sumbu putar menjadi kulit tabung. Pita yang tegak lurus menjadi cakram kalau menempel di sumbu, dan menjadi cincin kalau ada celah."
+    }
+  ]
+}

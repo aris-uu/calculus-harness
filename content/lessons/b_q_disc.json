@@ -1,0 +1,29 @@
+{
+  "skill": "b_q_disc",
+  "idea": "Diskriminan adalah isi akar pada rumus kuadrat. Kalau positif, tanda $\\pm$ memberi dua akar. Geser $c$ dan lihat kapan grafiknya memotong, menyentuh, atau tidak mencapai sumbu-$x$.",
+  "rule": "D=b^2-4ac:\\quad D>0\\text{ dua},\\quad D=0\\text{ satu},\\quad D<0\\text{ tidak ada akar real}",
+  "ex": 2,
+  "viz": {
+    "fns": [
+      "x**2-2*x+c"
+    ],
+    "x": [
+      -3,
+      5
+    ],
+    "y": [
+      -5,
+      5
+    ],
+    "sliders": [
+      [
+        "c",
+        -3,
+        4,
+        0.5,
+        -1
+      ]
+    ]
+  },
+  "trap": "Banyaknya akar ditentukan oleh tanda $D$, bukan oleh besarnya."
+}

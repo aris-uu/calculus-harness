@@ -1,0 +1,122 @@
+{
+  "owner": "c_read",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dari grafik $y = f(x)$, berapa $f(#v#)$?",
+      "ans": "a*(v-h)**2+k",
+      "bad": {
+        "v": [
+          "",
+          "Itu masukannya. Baca tinggi grafik pada posisi itu."
+        ],
+        "-a*(v-h)**2-k": [
+          "",
+          "Apakah titiknya di atas atau di bawah sumbu mendatar?"
+        ]
+      },
+      "fig": {
+        "$gen": "vertex",
+        "args": {}
+      },
+      "where": "abs(a*(v-h)**2+k)<=4 and v!=h",
+      "steps": [
+        {
+          "do": "Cari titik",
+          "line": "( #v#, #a*(v-h)**2+k# )",
+          "skill": "c_coord",
+          "why": "Koordinat pertama menentukan posisi mendatar.",
+          "ask": "Di mana garis tegak $x=#v#$ bertemu grafik?"
+        },
+        {
+          "do": "Baca tinggi",
+          "why": "Koordinat kedua adalah keluaran untuk masukan tersebut.",
+          "ask": "Koordinat mana yang memberi nilai fungsi?",
+          "a": "a*(v-h)**2+k",
+          "l": "f(#v#) ="
+        }
+      ],
+      "params": {
+        "a": [
+          -1,
+          1
+        ],
+        "h": [
+          -1,
+          0,
+          1
+        ],
+        "k": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "v": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa banyak penyelesaian $f(x) = #c#$ berdasarkan grafik ini?",
+      "ans": "n",
+      "bad": {
+        "c": [
+          "",
+          "Itu tinggi garis bantu. Berapa kali garis itu bertemu grafik?"
+        ]
+      },
+      "fig": {
+        "$gen": "cubic",
+        "args": {}
+      },
+      "let": {
+        "n": "Piecewise((3,abs(c-b)<2),(1,True))"
+      },
+      "where": "abs(c-b)!=2 and abs(c-b)<=3",
+      "steps": [
+        {
+          "do": "Tentukan tinggi",
+          "line": "y=#c#",
+          "why": "Keluaran yang sama berarti tinggi yang sama.",
+          "ask": "Garis bantu apa yang memuat semua titik dengan keluaran $#c#$?"
+        },
+        {
+          "do": "Hitung titik potong",
+          "why": "Tiap titik potong memberi satu nilai $x$ yang berbeda.",
+          "ask": "Ada berapa perpotongan pada tinggi itu?",
+          "a": "n",
+          "l": "N ="
+        }
+      ],
+      "params": {
+        "a": [
+          -1,
+          1
+        ],
+        "b": [
+          -1,
+          0,
+          1
+        ],
+        "c": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

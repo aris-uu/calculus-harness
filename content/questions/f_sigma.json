@@ -1,0 +1,31 @@
+{
+  "owner": "f_sigma",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\sum_{k=1}^{#n#} (#a#k + 1)$",
+      "ans": "a*n*(n+1)/2+n",
+      "bad": {
+        "a*n+1": "",
+        "a*n*(n+1)/2+1": "f_sigma_p"
+      },
+      "params": {
+        "a": "2..6",
+        "n": "3..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\sum_{k=1}^{#n#} #c#$",
+      "ans": "c*n",
+      "bad": {
+        "c": "",
+        "c*(n-1)": ""
+      },
+      "params": {
+        "c": "3..7",
+        "n": "4..8"
+      }
+    }
+  ]
+}

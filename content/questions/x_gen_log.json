@@ -1,0 +1,157 @@
+{
+  "owner": "x_gen_log",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\log_{#a#}(#b#x^2 + #c#)$.",
+      "ans": "2*b*x/((b*x**2+c)*log(a))",
+      "bad": {
+        "2*b*x/(b*x**2+c)": [
+          "x_gen_log",
+          "Itu turunan $\\ln(#b#x^2 + #c#)$. Bilangan pokoknya $#a#$, bukan $e$."
+        ],
+        "2*b*x*log(a)/(b*x**2+c)": [
+          "e_base",
+          "$\\log_{#a#} u = \\frac{\\ln u}{\\ln #a#}$. Jadi $\\ln #a#$ membagi atau mengalikan?"
+        ],
+        "1/((b*x**2+c)*log(a))": [
+          "t_chain",
+          "Turunan luarnya benar. Turunan $#b#x^2 + #c#$ belum dikalikan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "gcd(b,c)==1",
+      "steps": [
+        {
+          "do": "Ubah ke ln",
+          "line": "y = \\frac{1}{\\ln #a#}\\cdot\\ln(#b#x^2 + #c#)",
+          "skill": "e_base",
+          "why": "$\\frac{1}{\\ln #a#}$ hanya konstanta di depan.",
+          "ask": "Bagaimana $\\log_{#a#}$ ditulis dengan $\\ln$?"
+        },
+        {
+          "do": "Turunkan ln",
+          "line": "\\frac{d}{dx}\\ln(#b#x^2 + #c#) = \\frac{#2*b#x}{#b#x^2 + #c#}",
+          "skill": "x_ln_d",
+          "why": "Turunan isinya di atas, isinya di bawah.",
+          "ask": "Berapa $\\frac{u'}{u}$?"
+        },
+        {
+          "do": "Kalikan konstantanya",
+          "line": "y' = \\frac{#2*b#x}{(#b#x^2 + #c#)\\ln #a#}",
+          "skill": "t_lin",
+          "why": "Konstanta pengali tidak ikut diturunkan.",
+          "ask": "Di mana konstantanya sekarang?",
+          "a": "2*b*x/((b*x**2+c)*log(a))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "log(b*x**2+c)/log(a)",
+          "y'": "2*b*x/((b*x**2+c)*log(a))"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          10
+        ],
+        "b": "2..5",
+        "c": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di $x$ berapa garis singgung grafik $y = \\log_{#a#} x$ punya kemiringan $1$?",
+      "ans": "1/log(a)",
+      "bad": {
+        "1": [
+          "x_gen_log",
+          "Di $x = 1$ kemiringannya $\\frac{1}{\\ln #a#}$. Nilainya $1$ hanya kalau bilangan pokoknya $e$."
+        ],
+        "log(a)": [
+          "b_eq_frac",
+          "Turunannya benar. Selesaikan lagi $\\frac{1}{x\\ln #a#} = 1$."
+        ],
+        "a": [
+          "e_log_val",
+          "Di $x = #a#$ nilai fungsinya $1$. Yang harus $1$ adalah turunannya."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan",
+          "why": "$y = \\frac{\\ln x}{\\ln #a#}$.",
+          "ask": "Berapa kemiringan di titik umum $x$?",
+          "a": "1/(x*log(a))",
+          "l": "y' ="
+        },
+        {
+          "do": "Samakan dengan 1",
+          "line": "\\frac{1}{x\\ln #a#} = 1",
+          "skill": "t_tangent",
+          "why": "Kemiringan garis singgung adalah nilai turunan di titik itu.",
+          "ask": "Apa syarat kemiringannya?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq_frac",
+          "why": "$x\\ln #a# = 1$, lalu bagi dengan $\\ln #a#$.",
+          "ask": "Berapa $x$?",
+          "a": "1/log(a)",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "1/(x*log(a))"
+        },
+        "solve": [
+          "x",
+          [
+            "1/log(a)"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..15"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Grafik mana yang paling curam di $x = 1$?",
+      "right": "$y = \\log_{#a#} x$",
+      "wrongs": [
+        [
+          "$y = \\log_{#a+d#} x$",
+          "x_gen_log",
+          "Kemiringan di $x = 1$ adalah $\\frac{1}{\\ln a}$. Makin besar bilangan pokoknya, apa yang terjadi pada $\\frac{1}{\\ln a}$?"
+        ],
+        [
+          "$y = \\log_{#a+2*d#} x$",
+          "x_gen_log",
+          "Kemiringan di $x = 1$ adalah $\\frac{1}{\\ln a}$. Makin besar bilangan pokoknya, apa yang terjadi pada $\\frac{1}{\\ln a}$?"
+        ],
+        [
+          "Ketiganya sama curam, karena semuanya melalui $(1, 0)$",
+          "t_tangent",
+          "Melalui titik yang sama tidak berarti kemiringannya sama."
+        ]
+      ],
+      "msg": "Kemiringan di $x = 1$ adalah $\\frac{1}{\\ln a}$, dan $\\ln #a#$ paling kecil di antara ketiganya.",
+      "params": {
+        "a": "2..5",
+        "d": "1..4"
+      }
+    }
+  ]
+}

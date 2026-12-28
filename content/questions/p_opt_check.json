@@ -1,0 +1,64 @@
+{
+  "owner": "p_opt_check",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Luas bahan $A$ terdiferensialkan untuk $x>0$. Diketahui $A'(#a#)=0$. Informasi tambahan mana yang menjamin minimum mutlak di $#a#$?",
+      "right": "$A'<0$ untuk $0<x<#a#$ dan $A'>0$ untuk $x>#a#$",
+      "wrongs": [
+        [
+          "$A''(#a#)>0$",
+          "p_second",
+          "Itu menjamin minimum lokal. Bagaimana dengan rancangan yang ukurannya jauh berbeda?"
+        ],
+        [
+          "$A'>0$ untuk $0<x<#a#$ dan $A'<0$ untuk $x>#a#$",
+          "p_first",
+          "Kalau awalnya naik lalu turun, di mana nilai yang lebih kecil?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan sisi kiri",
+          "line": "A'<0\\Rightarrow A(x)>A(#a#)\\quad(0<x<#a#)",
+          "skill": "p_mono",
+          "why": "Jika luas terus turun sampai $#a#$, semua rancangan di sebelah kiri memakai lebih banyak bahan.",
+          "ask": "Bagaimana agar semua ukuran lebih kecil memberi luas lebih besar?"
+        },
+        {
+          "do": "Bandingkan sisi kanan",
+          "line": "A'>0\\Rightarrow A(x)>A(#a#)\\quad(x>#a#)",
+          "skill": "p_mono",
+          "why": "Jika luas terus naik, semua ukuran lebih besar juga memberi luas lebih besar.",
+          "ask": "Setelah melewati titik itu, arah mana yang cukup?"
+        }
+      ],
+      "params": {
+        "a": "2..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Biaya kontinu $B$ pada $[1, #b#]$ hanya punya satu titik kritis di bagian dalam, yaitu $#a#$. Diketahui $B(1)=#k#$, $B(#a#)=#k+5#$, dan $B(#b#)=#k+2#$. Ukuran mana yang paling murah?",
+      "right": "$x=1$",
+      "wrongs": [
+        [
+          "$x=#a#$",
+          "p_absmax",
+          "Titik kritis di bagian dalam juga bisa menjadi tempat biaya terbesar."
+        ],
+        [
+          "$x=#b#$",
+          "",
+          "Bandingkan biaya di kedua ujung. Mana yang lebih kecil?"
+        ]
+      ],
+      "msg": "Dari tiga calon, biaya terkecil adalah $#k#$ di ujung kiri. Kekontinuan pada selang tertutup menjamin minimum tercapai.",
+      "params": {
+        "a": "2..4",
+        "b": "5..8",
+        "k": "10..16"
+      }
+    }
+  ]
+}

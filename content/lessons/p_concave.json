@@ -1,0 +1,33 @@
+{
+  "skill": "p_concave",
+  "idea": "Geser $a$ ke kanan. Kalau kemiringan bertambah, grafik cekung ke atas. Kalau kemiringan berkurang, grafik cekung ke bawah.",
+  "rule": "f''>0\\Rightarrow\\cup,\\qquad f''<0\\Rightarrow\\cap",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "fns": [
+      "x**3/3-x"
+    ],
+    "sliders": [
+      [
+        "a",
+        -2,
+        2,
+        0.1,
+        -1
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    }
+  },
+  "trap": "Grafik bisa turun sambil cekung ke atas, misalnya $y=x^2$ untuk $x<0$.",
+  "ex": 1
+}

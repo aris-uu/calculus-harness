@@ -1,0 +1,29 @@
+{
+  "owner": "f_cx",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $i^{#n#}$",
+      "ans": "I**n",
+      "bad": {
+        "-I**n": "",
+        "n": ""
+      },
+      "where": "n%2==0",
+      "params": {
+        "n": "2..24"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$(#a# + i)(#a# - i)$ sama dengan berapa?",
+      "ans": "a*a+1",
+      "bad": {
+        "a*a-1": "b_diffsq"
+      },
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

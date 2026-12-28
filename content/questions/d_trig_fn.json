@@ -1,0 +1,121 @@
+{
+  "owner": "d_trig_fn",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:f[0]#(#n#x)$ dan $#n##s:f[0]# x$",
+      "right": "umumnya berbeda",
+      "wrongs": [
+        [
+          "selalu sama",
+          "",
+          "Coba $x=#f[1]#^\\circ$ pada kedua bentuk. Apakah nilainya sama?"
+        ],
+        [
+          "sama karena $#n#$ boleh dikeluarkan",
+          "",
+          "Itu berlaku untuk perkalian. Apakah $#s:f[0]#$ dan isinya sedang dikalikan?"
+        ],
+        [
+          "sama untuk sudut lancip",
+          "",
+          "Coba $x=#f[3]#^\\circ$, yang lancip. Apakah kedua nilainya sama?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Uji satu sudut",
+          "line": "x=#f[1]#^\\circ:\\quad #s:f[0]#(#n*f[1]#^\\circ)=#f[2](n*f[1]*pi/180)#,\\quad #n##s:f[0]# #f[1]#^\\circ=#n#",
+          "skill": "d_axis",
+          "why": "$#s:f[0]#$ paling besar $1$, sedangkan bentuk kedua bisa mencapai $#n#$.",
+          "ask": "Pilih sudut yang mudah. Berapa nilai kedua bentuk?"
+        },
+        {
+          "do": "Simpulkan",
+          "line": "#s:f[0]#(#n#x)\\ne#n##s:f[0]# x",
+          "why": "Satu sudut yang berbeda sudah cukup.",
+          "ask": "Berapa contoh yang diperlukan untuk membantah kesamaan?"
+        }
+      ],
+      "params": {
+        "n": "2..9",
+        "f": [
+          [
+            "\\sin",
+            90,
+            {
+              "$fn": "sin"
+            },
+            30
+          ],
+          [
+            "\\cos",
+            0,
+            {
+              "$fn": "cos"
+            },
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk $#a#\\cos(#b#)$ sama dengan",
+      "right": "$#a#$ dikali nilai $\\cos$ dari $#b#$",
+      "wrongs": [
+        [
+          "$#a*b#$",
+          "",
+          "$\\cos(#b#)$ adalah bilangan antara $-1$ dan $1$. Bisakah $#a#$ kali bilangan itu menjadi $#a*b#$?"
+        ],
+        [
+          "$\\cos(#a*b#)$",
+          "",
+          "Angka $#a#$ ada di luar $\\cos$. Kapan ia dikalikan, sebelum atau sesudah $\\cos$ dihitung?"
+        ],
+        [
+          "$#a# + \\cos + #b#$",
+          "",
+          "$\\cos$ tidak bisa berdiri tanpa masukan. Angka mana yang menjadi masukannya?"
+        ]
+      ],
+      "msg": "$\\cos$ mengubah masukan $#b#$ menjadi satu bilangan. Setelah itu bilangan tersebut dikali $#a#$.",
+      "params": {
+        "a": "3..6",
+        "b": "7..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang tidak punya arti?",
+      "right": "$(#a##s:f#) - #b#$",
+      "wrongs": [
+        [
+          "$#a##s:f#(#b#)$",
+          "",
+          "Di sini $#s:f#$ menerima masukan $#b#$. Hasilnya bilangan yang bisa dikali $#a#$."
+        ],
+        [
+          "$#s:f#(#a#) - #b#$",
+          "",
+          "Di sini $#s:f#$ menerima masukan $#a#$. Hasilnya bilangan yang bisa dikurangi $#b#$."
+        ],
+        [
+          "$#s:f#(#a# - #b#)$",
+          "",
+          "Selisih $#a#-#b#$ adalah satu bilangan. Bisakah ia menjadi masukan $#s:f#$?"
+        ]
+      ],
+      "msg": "Di dalam $(#a##s:f#)$, $#s:f#$ tidak diberi sudut, jadi belum ada bilangan yang bisa dihitung. Sama seperti menulis $\\sqrt{\\ }$ tanpa isi.",
+      "params": {
+        "a": "2..5",
+        "b": "6..9",
+        "f": [
+          "\\sin",
+          "\\cos"
+        ]
+      }
+    }
+  ]
+}

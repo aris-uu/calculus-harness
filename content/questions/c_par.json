@@ -1,0 +1,48 @@
+{
+  "owner": "c_par",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan garis yang tegak lurus dengan $y = \\dfrac{#a#}{#b#}x + #c#$?",
+      "ans": "Rational(-b,a)",
+      "bad": {
+        "Rational(b,a)": [
+          "",
+          "Pecahannya sudah dibalik. Setelah diputar, apakah garis masih naik ke kanan?"
+        ],
+        "Rational(-a,b)": [
+          "",
+          "Tandanya sudah berubah. Apa yang terjadi pada langkah mendatar dan tegak setelah diputar?"
+        ],
+        "Rational(a,b)": [
+          "",
+          "Gradien itu menghasilkan arah sejajar."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a!=b",
+      "steps": [
+        {
+          "do": "Baca gradien awal",
+          "skill": "c_line_eq",
+          "why": "Konstanta hanya menggeser garis ke atas atau ke bawah.",
+          "ask": "Berapa koefisien $x$?",
+          "a": "Rational(a,b)",
+          "l": "m ="
+        },
+        {
+          "do": "Putar arah",
+          "line": "m_{\\perp}=-\\frac{1}{#Rational(a,b)#}=#Rational(-b,a)#",
+          "why": "Langkah $(#b#,#a#)$ berubah menjadi $(-#a#,#b#)$.",
+          "ask": "Apa gradien setelah arah diputar $90^\\circ$?",
+          "a": "Rational(-b,a)",
+          "l": "m_{\\perp} ="
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..7",
+        "c": "1..5"
+      }
+    }
+  ]
+}

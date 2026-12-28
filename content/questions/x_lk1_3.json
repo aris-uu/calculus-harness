@@ -1,0 +1,76 @@
+{
+  "owner": "x_lk1_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f$ didefinisikan oleh $f(x) = \\begin{cases} \\dfrac{\\sin(#a#x)}{x}, & x < 0 \\\\ mx + n, & 0 \\leq x \\leq #c# \\\\ x^2, & x > #c# \\end{cases}$. Tentukan $n$ dan $m$ supaya $f$ kontinu di semua $x$.",
+      "ans": [
+        "a",
+        "Rational(c*c-a,c)"
+      ],
+      "bad": {
+        "0": [
+          "l_sinx",
+          "$\\frac{\\sin(#a#x)}{x}$ berbentuk $\\frac{0}{0}$ di $x = 0$. Limitnya bukan $0$."
+        ],
+        "1": [
+          "l_sinx",
+          "$\\frac{\\sin u}{u} \\to 1$ kalau penyebutnya sama dengan isinya. Di sini isinya $#a#x$, penyebutnya $x$."
+        ],
+        "Rational(c*c+a,c)": [
+          "b_eq2",
+          "Dari $#c#m + #a# = #c*c#$, pindahkan $#a#$. Bagaimana tandanya?"
+        ]
+      },
+      "labels": [
+        "$n =$",
+        "$m =$"
+      ],
+      "where": "c*c!=a and c*c-a!=c and c*c+a!=a*c and c*c-a!=a*c",
+      "steps": [
+        {
+          "do": "Limit kiri di 0",
+          "line": "\\lim_{x \\to 0^-}\\frac{\\sin(#a#x)}{x} = #a#\\cdot\\lim_{x \\to 0^-}\\frac{\\sin(#a#x)}{#a#x} = #a#",
+          "skill": "l_sinx",
+          "why": "Kalikan atas dan bawah dengan $#a#$ supaya penyebutnya sama dengan isi $\\sin$.",
+          "ask": "Berapa limit $f$ dari kiri di $x = 0$?"
+        },
+        {
+          "do": "Samakan di 0",
+          "skill": "l_cont_pw",
+          "why": "$f(0) = m\\cdot 0 + n = n$. Kontinu berarti limitnya sama dengan nilainya.",
+          "ask": "Berapa $f(0)$, dan harus sama dengan apa?",
+          "a": "a",
+          "l": "n ="
+        },
+        {
+          "do": "Samakan di $#c#$",
+          "line": "#c#m + n = #c#^2 = #c*c#",
+          "skill": "l_onesided",
+          "why": "Limit dari kiri memakai $mx + n$, limit dari kanan memakai $x^2$.",
+          "ask": "Syarat apa yang berlaku di $x = #c#$?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq2",
+          "why": "$#c#m = #c*c# - #a#$.",
+          "ask": "Berapa $m$ kalau $n = #a#$?",
+          "a": "Rational(c*c-a,c)",
+          "l": "m ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "m",
+          [
+            "Rational(c*c-a,c)"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "c": "2..5"
+      }
+    }
+  ]
+}

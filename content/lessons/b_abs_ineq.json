@@ -1,0 +1,26 @@
+{
+  "skill": "b_abs_ineq",
+  "idea": "Baca $|x-a|$ sebagai jarak $x$ ke $a$. Jarak kurang dari $b$ berarti $x$ berada di sekitar $a$. Jarak lebih dari $b$ berarti $x$ berada di luar, di kiri atau di kanan.",
+  "rule": "|x-a|<b\\ \\Longleftrightarrow\\ a-b<x<a+b",
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "ivs": [
+        [
+          -1,
+          5,
+          false,
+          false
+        ]
+      ],
+      "pts": [
+        [
+          2,
+          "a"
+        ]
+      ]
+    }
+  },
+  "trap": "$|x+3|$ adalah jarak $x$ ke $-3$.",
+  "ex": 1
+}

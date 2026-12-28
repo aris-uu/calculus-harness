@@ -1,0 +1,99 @@
+{
+  "owner": "b_dist_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hilangkan kurung: $-(#a#x - #b#)$",
+      "ans": "-a*x+b",
+      "bad": {
+        "-a*x-b": [
+          "",
+          "Suku pertama sudah berbalik. Coba $x=0$. Bentuk awal bernilai $#b#$. Berapa nilai jawabanmu?"
+        ],
+        "a*x-b": [
+          "",
+          "Kurungnya hilang, tetapi tandanya belum berubah. Ke mana tanda minus di depan kurung?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Balik suku pertama",
+          "why": "Tanda minus di depan kurung sama dengan pengali $-1$.",
+          "ask": "Apa tanda $#a#x$ setelah dikali $-1$?",
+          "a": "-a*x",
+          "l": "-1\\cdot#a#x ="
+        },
+        {
+          "do": "Balik suku kedua",
+          "skill": "a_neg_mul",
+          "why": "Dua tanda negatif menghasilkan positif.",
+          "ask": "Apa tanda $-#b#$ setelah dikali $-1$?",
+          "a": "b",
+          "l": "-1\\cdot(-#b#) ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "b_dist",
+          "why": "Setiap suku di dalam sudah kena pengali itu satu kali.",
+          "ask": "Seperti apa bentuk tanpa kurungnya?",
+          "a": "-a*x+b",
+          "l": "-(#a#x-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $-#k#(x - #b#)$",
+      "ans": "-k*x+k*b",
+      "bad": {
+        "-k*x-k*b": [
+          "",
+          "Angkanya sudah benar. Pada suku kedua, $-#k#$ bertemu $-#b#$. Apa tandanya?"
+        ],
+        "-k*x-b": [
+          "b_dist",
+          "Pengali $-#k#$ baru mengenai $x$. Suku $-#b#$ juga harus dikali."
+        ],
+        "-k*x+b": [
+          "b_dist",
+          "Tandanya sudah berbalik, tetapi $#b#$ belum dikali $#k#$."
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kalikan suku pertama",
+          "skill": "b_dist",
+          "why": "Tanda minusnya milik pengali, jadi ikut masuk.",
+          "ask": "Berapa $-#k#$ kali $x$?",
+          "a": "-k*x",
+          "l": "-#k#\\cdot x ="
+        },
+        {
+          "do": "Kalikan suku kedua",
+          "skill": "a_neg_mul",
+          "why": "Kedua faktor negatif, jadi hasilnya positif.",
+          "ask": "Berapa $-#k#$ kali $-#b#$?",
+          "a": "k*b",
+          "l": "-#k#\\cdot(-#b#) ="
+        },
+        {
+          "do": "Gabungkan",
+          "why": "Cek dengan $x=#b#$. Bentuk awal bernilai nol, dan hasil ini juga.",
+          "ask": "Seperti apa hasil akhirnya?",
+          "a": "-k*x+k*b",
+          "l": "-#k#(x-#b#) ="
+        }
+      ],
+      "params": {
+        "k": "2..5",
+        "b": "2..7"
+      }
+    }
+  ]
+}

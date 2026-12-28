@@ -1,0 +1,7 @@
+{
+  "skill": "c_floor",
+  "idea": "Cari dua bilangan bulat berurutan yang mengapit $x$. Ambil yang di kiri, atau $x$ sendiri jika sudah bulat.",
+  "rule": "\\lfloor x\\rfloor=n\\iff n\\le x<n+1,\\ n\\in\\mathbb Z",
+  "trap": "Untuk bilangan negatif, membuang bagian desimal bisa membuat hasilnya lebih besar.",
+  "ex": 1
+}

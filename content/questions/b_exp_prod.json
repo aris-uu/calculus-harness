@@ -1,0 +1,82 @@
+{
+  "owner": "b_exp_prod",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $x^{#a#} \\cdot x^{#b#}$",
+      "ans": "x**(a+b)",
+      "bad": {
+        "x**(a*b)": [
+          "b_exp_pow",
+          "Pangkatnya kamu kalikan. Ada $#a#$ faktor $x$, lalu $#b#$ faktor lagi. Berapa semuanya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung faktornya",
+          "skill": "a_pow",
+          "why": "Semua faktor $x$ berderet dalam satu perkalian.",
+          "ask": "Ada berapa faktor $x$ di setiap pangkat, dan berapa semuanya?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Tulis satu pangkat",
+          "line": "x^{#a#}\\cdot x^{#b#}=x^{#a+b#}",
+          "why": "Bilangan pokoknya tetap $x$. Yang bertambah hanya banyaknya faktor.",
+          "ask": "Bagaimana menulis semua faktor itu sebagai satu pangkat?",
+          "a": "x**(a+b)"
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#c#x^{#a#} \\cdot #d#x$",
+      "ans": "c*d*x**(a+1)",
+      "bad": {
+        "c*d*x**a": [
+          "",
+          "Koefisiennya sudah benar. $x$ yang kedua juga satu faktor. Berapa pangkatnya?"
+        ],
+        "(c+d)*x**(a+1)": [
+          "",
+          "Pangkatnya sudah benar. Angka di depan kamu jumlahkan. Operasi apa yang ada di antara keduanya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan angkanya",
+          "skill": "a_mulfact",
+          "why": "Urutan perkalian boleh ditukar, jadi angka dikumpulkan dengan angka.",
+          "ask": "Berapa hasil kali koefisiennya?",
+          "a": "c*d",
+          "l": "#c#\\cdot#d# ="
+        },
+        {
+          "do": "Gabungkan pangkatnya",
+          "why": "$x$ sendirian berarti $x^1$, jadi pangkatnya bertambah satu.",
+          "ask": "Ada berapa faktor $x$ semuanya?",
+          "a": "x**(a+1)",
+          "l": "x^{#a#}\\cdot x ="
+        },
+        {
+          "do": "Tulis bersama",
+          "skill": "b_var",
+          "why": "Koefisien ditulis di depan tanpa tanda kali.",
+          "ask": "Bagaimana menulis angka dan pangkatnya bersama?",
+          "a": "c*d*x**(a+1)",
+          "l": "#c#x^{#a#}\\cdot#d#x ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "c": "2..5",
+        "d": "3..6"
+      }
+    }
+  ]
+}

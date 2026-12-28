@@ -1,0 +1,25 @@
+{
+  "skill": "c_vert",
+  "idea": "Satu garis tegak mewakili satu masukan. Geser garis itu sepanjang grafik dan hitung titik potongnya.",
+  "rule": "x=a\\ \\Rightarrow\\ \\text{paling banyak satu }y",
+  "viz": {
+    "fns": [
+      "sqrt(4-x**2)",
+      "-sqrt(4-x**2)"
+    ],
+    "vlines": [
+      "a"
+    ],
+    "sliders": [
+      [
+        "a",
+        -3,
+        3,
+        0.25,
+        1
+      ]
+    ]
+  },
+  "trap": "Garis mendatar menguji apakah keluaran bisa berulang.",
+  "ex": 1
+}

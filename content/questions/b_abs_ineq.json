@@ -1,0 +1,119 @@
+{
+  "owner": "b_abs_ineq",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $|x - #a#| < #b#$ adalah",
+      "right": "$#a-b# < x < #a+b#$",
+      "wrongs": [
+        [
+          "$x < #a+b#$",
+          "",
+          "Coba $x=#a-b-1#$, yang ada di pilihan ini. Berapa jaraknya ke $#a#$?"
+        ],
+        [
+          "$x < #a-b#$ atau $x > #a+b#$",
+          "",
+          "Itu bilangan yang jaraknya lebih dari $#b#$. Coba $x=#a#$, yang jaraknya nol."
+        ],
+        [
+          "$-#b# < x < #b#$",
+          "",
+          "Itu jarak ke nol. Di soal, jarak diukur dari bilangan berapa?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis sebagai pertidaksamaan ganda",
+          "line": "-#b#<x-#a#<#b#",
+          "why": "Jaraknya ke nol harus kurang dari $#b#$ di kedua sisi.",
+          "ask": "Di antara nilai berapa saja isinya boleh berada?"
+        },
+        {
+          "do": "Tambahkan ke ketiga bagian",
+          "line": "#a-b#<x<#a+b#",
+          "skill": "b_ineq_comp",
+          "why": "$#a#$ ditambahkan di kiri, tengah, dan kanan.",
+          "ask": "Bagaimana supaya di tengah tersisa $x$?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $|x - #a#| > #b#$ adalah",
+      "right": "$x < #a-b#$ atau $x > #a+b#$",
+      "wrongs": [
+        [
+          "$x > #a+b#$",
+          "",
+          "Bagian kanan sudah benar. Bilangan di kiri $#a#$ juga bisa berjarak lebih dari $#b#$. Coba $x=#a-b-1#$."
+        ],
+        [
+          "$#a-b# < x < #a+b#$",
+          "",
+          "Itu bilangan yang jaraknya kurang dari $#b#$. Coba $x=#a#$, yang jaraknya nol."
+        ],
+        [
+          "$x > \\pm #a+b#$",
+          "",
+          "Tulisan ini tidak menyatakan selang. Tulis batas kiri dan batas kanannya terpisah."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pecah menjadi dua",
+          "line": "x-#a#>#b#\\quad\\text{atau}\\quad x-#a#<-#b#",
+          "skill": "b_abs_def",
+          "why": "Bisa jauh ke kanan atau jauh ke kiri.",
+          "ask": "Isinya harus berada di mana supaya jaraknya ke nol lebih dari $#b#$?"
+        },
+        {
+          "do": "Selesaikan keduanya",
+          "line": "x>#a+b#\\quad\\text{atau}\\quad x<#a-b#",
+          "skill": "b_ineq",
+          "why": "Tambahkan $#a#$ ke kedua ruas di setiap pertidaksamaan.",
+          "ask": "Berapa batas untuk $x$?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "“Jarak $x$ ke $#a#$ kurang dari $#d:b/10#$” ditulis",
+      "right": "$|x - #a#| < #d:b/10#$",
+      "wrongs": [
+        [
+          "$|x + #a#| < #d:b/10#$",
+          "",
+          "Coba $x=#a#$, yang jaraknya nol. Pilihan ini memberi $|#2*a#|$."
+        ],
+        [
+          "$|x| - #a# < #d:b/10#$",
+          "",
+          "Coba $x=0$. Jaraknya ke $#a#$ adalah $#a#$, tetapi pilihan ini memberi $-#a#$, yang lolos."
+        ],
+        [
+          "$|x - #d:b/10#| < #a#$",
+          "",
+          "Kedua bilangannya tertukar. Dari titik mana jaraknya diukur?"
+        ]
+      ],
+      "msg": "Selisih $x-#a#$ memberi jarak bertanda, dan nilai mutlak membuang tandanya. Kalimat seperti ini dipakai di definisi limit.",
+      "params": {
+        "a": "2..6",
+        "b": [
+          1,
+          2,
+          5
+        ]
+      }
+    }
+  ]
+}

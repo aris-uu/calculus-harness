@@ -1,0 +1,33 @@
+{
+  "skill": "l_asym",
+  "idea": "Garis $y = b$ adalah asimtot datar kalau $f(x) \\to b$ untuk $x \\to \\infty$ atau $x \\to -\\infty$. Garis $x = c$ adalah asimtot tegak kalau salah satu limit sepihaknya di $c$ adalah $\\infty$ atau $-\\infty$. Pada gambar, penyebutnya $0$ di $x = 1$ dan $x = 2$, tetapi hanya $x = 1$ yang menjadi asimtot.",
+  "rule": "\\lim_{x\\to\\pm\\infty} f(x) = b \\Rightarrow y = b, \\qquad \\lim_{x\\to c^{\\pm}} f(x) = \\pm\\infty \\Rightarrow x = c",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -5,
+      7
+    ],
+    "y": [
+      -5,
+      7
+    ],
+    "fns": [
+      "(x+1)/(x-1)"
+    ],
+    "pts": [
+      [
+        2,
+        3,
+        "open"
+      ]
+    ],
+    "vlines": [
+      1
+    ],
+    "hlines": [
+      1
+    ]
+  },
+  "trap": "Menganggap setiap nol penyebut adalah asimtot tegak. Kalau pembilangnya juga $0$ di sana, sederhanakan dulu: bisa jadi hanya lubang."
+}

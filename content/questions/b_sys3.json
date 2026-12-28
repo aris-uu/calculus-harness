@@ -1,0 +1,58 @@
+{
+  "owner": "b_sys3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x + y + z = #a+b+c#$, $x - y = #a-b#$, dan $y + z = #b+c#$.",
+      "ans": [
+        "a",
+        "b",
+        "c"
+      ],
+      "bad": {
+        "-b": [
+          "b_eq1",
+          "Dari $x-y=#a-b#$, coba masukkan $x=#a#$. Bilangan apa yang dikurangkan dari $#a#$ supaya tersisa $#a-b#$?"
+        ],
+        "a+b+c": [
+          "",
+          "Itu jumlah ketiganya. Persamaan mana yang bisa dikurangkan supaya hanya $x$ yang tersisa?"
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "steps": [
+        {
+          "do": "Kurangkan persamaan ketiga",
+          "line": "x=#a+b+c#-#b+c#=#a#",
+          "skill": "b_sys",
+          "why": "$y+z$ habis sekaligus, jadi tersisa $x$.",
+          "ask": "Kelompok huruf mana yang muncul di persamaan pertama dan ketiga?"
+        },
+        {
+          "do": "Hitung y",
+          "line": "y=#a#-#a-b#=#b#",
+          "skill": "b_eq1",
+          "why": "$y$ adalah selisih antara $x$ dan $#a-b#$.",
+          "ask": "Berapa $y$ dari $x-y=#a-b#$?"
+        },
+        {
+          "do": "Hitung z",
+          "skill": "b_eq1",
+          "why": "Cek: $#a#+#b#+#c#=#a+b+c#$.",
+          "ask": "Berapa $z$ dari $y+z=#b+c#$?",
+          "a": "c",
+          "l": "z ="
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "1..2",
+        "c": "2..5"
+      }
+    }
+  ]
+}

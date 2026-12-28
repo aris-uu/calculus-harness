@@ -1,0 +1,7 @@
+{
+  "skill": "i_work_spring",
+  "idea": "Gaya untuk menarik pegas sebanding dengan pertambahan panjangnya: $F(x)=kx$ (hukum Hooke). Karena gayanya terus bertambah, kerjanya dihitung dengan integral. $x$ diukur dari panjang alami pegas, dalam meter.",
+  "rule": "F(x)=kx,\\qquad W=\\int_a^b kx\\,dx",
+  "trap": "Memakai panjang total pegas sebagai $x$. Pegas dengan panjang alami $0{,}5$ m yang ditarik sampai $0{,}7$ m punya $x=0{,}2$.",
+  "ex": 1
+}

@@ -1,0 +1,34 @@
+{
+  "skill": "d_trig_fn",
+  "idea": "$\\sin$ menerima satu sudut dan mengeluarkan satu bilangan antara $-1$ dan $1$. Angka di dalam mengubah sudutnya, angka di luar mengalikan hasilnya. Geser $a$: $\\sin(ax)$ makin rapat, sedangkan $a\\sin x$ makin tinggi.",
+  "rule": "\\sin(2x)\\ne2\\sin x",
+  "viz": {
+    "x": [
+      0,
+      "2*pi"
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "pi": true,
+    "fns": [
+      "sin(a*x)",
+      {
+        "e": "a*sin(x)",
+        "dash": 1
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        1,
+        4,
+        1,
+        2
+      ]
+    ]
+  },
+  "trap": "$\\sin$ tidak bisa berdiri sendiri. $\\frac{\\sin x}{x}$ tidak bisa dicoret menjadi $\\sin$.",
+  "ex": 1
+}

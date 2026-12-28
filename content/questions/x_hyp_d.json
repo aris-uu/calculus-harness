@@ -1,0 +1,257 @@
+{
+  "owner": "x_hyp_d",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\cosh(#a#x^2 + #b#)$.",
+      "ans": "2*a*x*sinh(a*x**2+b)",
+      "bad": {
+        "-2*a*x*sinh(a*x**2+b)": [
+          "x_hyp_d",
+          "Turunkan $\\frac{e^u + e^{-u}}{2}$ dari definisinya. Apakah ada tanda minus di depan?"
+        ],
+        "sinh(a*x**2+b)": [
+          "t_chain",
+          "Turunan luarnya benar. Turunan $#a#x^2 + #b#$ belum dikalikan."
+        ],
+        "sinh(2*a*x)": [
+          "t_chain",
+          "$#2*a#x$ mengalikan, tidak mengganti isi $\\sinh$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "c_decomp",
+          "why": "$\\cosh$ diterapkan paling akhir.",
+          "ask": "Apa isi $\\cosh$?",
+          "a": "a*x**2+b",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_pow",
+          "why": "Turunan $#b#$ adalah $0$.",
+          "ask": "Berapa turunan isinya?",
+          "a": "2*a*x",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\frac{d}{du}\\cosh u = \\sinh u",
+          "why": "$\\left(\\frac{e^u + e^{-u}}{2}\\right)' = \\frac{e^u - e^{-u}}{2}$.",
+          "ask": "Berapa turunan $\\cosh u$?"
+        },
+        {
+          "do": "Kalikan",
+          "skill": "t_chain",
+          "why": "Aturan rantai.",
+          "ask": "Bagaimana kedua turunan digabung?",
+          "a": "2*a*x*sinh(a*x**2+b)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "cosh(a*x**2+b)",
+          "y'": "2*a*x*sinh(a*x**2+b)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\sinh^{#n#}(#a#x)$.",
+      "ans": "n*a*sinh(a*x)**(n-1)*cosh(a*x)",
+      "bad": {
+        "n*sinh(a*x)**(n-1)*cosh(a*x)": [
+          "t_chain3",
+          "Dua lapis pertama benar. Lapis paling dalam, $#a#x$, juga punya turunan."
+        ],
+        "n*a*sinh(a*x)**(n-1)": [
+          "t_chain3",
+          "Lapis tengahnya terlewat: turunan $\\sinh$ adalah $\\cosh$."
+        ],
+        "n*a*cosh(a*x)**(n-1)": [
+          "t_chain_pow",
+          "Aturan pangkat tidak mengubah $\\sinh$ di dalamnya. $\\cosh$ muncul sebagai faktor tersendiri."
+        ],
+        "-n*a*sinh(a*x)**(n-1)*cosh(a*x)": [
+          "x_hyp_d",
+          "Besarnya benar. Turunan $\\sinh$ tidak membawa minus."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis lapisannya",
+          "line": "y = \\left[\\sinh(#a#x)\\right]^{#n#}",
+          "skill": "d_trig_pow",
+          "why": "Urutannya: kali $#a#$, lalu $\\sinh$, lalu pangkat.",
+          "ask": "Apa arti $\\sinh^{#n#}(#a#x)$?"
+        },
+        {
+          "do": "Turunkan pangkatnya",
+          "line": "#n*sinh(a*x)**(n-1)#",
+          "skill": "t_chain_pow",
+          "why": "Isinya disalin tanpa diubah.",
+          "ask": "Berapa turunan lapis terluar?"
+        },
+        {
+          "do": "Turunkan sinh",
+          "line": "\\cosh(#a#x)",
+          "why": "$(\\sinh u)' = \\cosh u$.",
+          "ask": "Berapa turunan lapis tengah?"
+        },
+        {
+          "do": "Kalikan semuanya",
+          "skill": "t_chain3",
+          "why": "Lapis terdalam $#a#x$ memberi faktor $#a#$.",
+          "ask": "Lapis mana yang belum?",
+          "a": "n*a*sinh(a*x)**(n-1)*cosh(a*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "sinh(a*x)**n",
+          "y'": "n*a*sinh(a*x)**(n-1)*cosh(a*x)"
+        }
+      },
+      "params": {
+        "n": "2..4",
+        "a": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Fungsi $y = #p#\\cosh(#k#x) + #r#\\sinh(#k#x)$ memenuhi $y'' = my$. Berapa $m$?",
+      "ans": "k*k",
+      "bad": {
+        "-k*k": [
+          "x_hyp_d",
+          "Itu berlaku untuk $\\cos$ dan $\\sin$. Turunan $\\cosh$ dan $\\sinh$ tidak membawa minus."
+        ],
+        "k": [
+          "t_high",
+          "Faktor $#k#$ muncul setiap kali diturunkan. Di sini diturunkan dua kali."
+        ]
+      },
+      "labels": [
+        "$m =$"
+      ],
+      "where": "p!=r",
+      "steps": [
+        {
+          "do": "Turunkan sekali",
+          "line": "y' = #p*k#\\sinh(#k#x) + #r*k#\\cosh(#k#x)",
+          "why": "Setiap suku mendapat faktor $#k#$.",
+          "ask": "Berapa $y'$?",
+          "a": "p*k*sinh(k*x)+r*k*cosh(k*x)",
+          "l": "y' ="
+        },
+        {
+          "do": "Turunkan lagi",
+          "line": "y'' = #p*k*k#\\cosh(#k#x) + #r*k*k#\\sinh(#k#x)",
+          "skill": "t_high",
+          "why": "$\\sinh$ kembali menjadi $\\cosh$, dan sebaliknya.",
+          "ask": "Berapa $y''$?",
+          "a": "p*k*k*cosh(k*x)+r*k*k*sinh(k*x)",
+          "l": "y'' ="
+        },
+        {
+          "do": "Bandingkan",
+          "skill": "b_fac_gcf",
+          "why": "Faktorkan $#k*k#$ dari kedua suku.",
+          "ask": "$y''$ adalah berapa kali $y$?",
+          "a": "k*k",
+          "l": "m ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "p*cosh(k*x)+r*sinh(k*x)",
+          "y'": "p*k*sinh(k*x)+r*k*cosh(k*x)",
+          "y''": "p*k*k*cosh(k*x)+r*k*k*sinh(k*x)",
+          "m": "k*k"
+        }
+      },
+      "params": {
+        "k": "2..7",
+        "p": "2..4",
+        "r": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Kabel yang tergantung bebas berbentuk $y = #a#\\cosh\\left(\\frac{x}{#a#}\\right)$. Berapa kemiringannya di $x = #a#\\ln #m#$?",
+      "ans": "Rational(m*m-1,2*m)",
+      "bad": {
+        "Rational(m*m+1,2*m)": [
+          "x_hyp_d",
+          "Itu $\\cosh(\\ln #m#)$. Kemiringannya adalah turunannya."
+        ],
+        "a*Rational(m*m-1,2*m)": [
+          "t_chain",
+          "Turunan $\\frac{x}{#a#}$ memberi faktor $\\frac{1}{#a#}$, yang mencoret $#a#$ di depan."
+        ],
+        "a*Rational(m*m+1,2*m)": [
+          "t_at",
+          "Itu tinggi kabelnya. Turunkan dulu."
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan",
+          "line": "y' = #a#\\sinh\\left(\\frac{x}{#a#}\\right)\\cdot\\frac{1}{#a#} = \\sinh\\left(\\frac{x}{#a#}\\right)",
+          "skill": "t_chain",
+          "why": "$#a#$ di depan dan $\\frac{1}{#a#}$ dari isinya saling mencoret.",
+          "ask": "Berapa $y'$?"
+        },
+        {
+          "do": "Isi titiknya",
+          "line": "\\sinh\\left(\\frac{#a#\\ln #m#}{#a#}\\right) = \\sinh(\\ln #m#)",
+          "skill": "t_at",
+          "why": "$#a#$ tercoret.",
+          "ask": "Berapa isi $\\sinh$ di titik itu?"
+        },
+        {
+          "do": "Hitung",
+          "line": "\\frac{1}{2}\\left(#m# - \\frac{1}{#m#}\\right) = #Rational(m*m-1,2*m)#",
+          "skill": "x_hyp",
+          "why": "$e^{\\ln #m#} = #m#$ dan $e^{-\\ln #m#} = \\frac{1}{#m#}$.",
+          "ask": "Berapa $\\sinh(\\ln #m#)$?",
+          "a": "Rational(m*m-1,2*m)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "sinh(x/a)"
+        }
+      },
+      "params": {
+        "a": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "m": "2..5"
+      }
+    }
+  ]
+}

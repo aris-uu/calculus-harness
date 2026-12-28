@@ -1,0 +1,56 @@
+{
+  "owner": "b_fac_tri2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((p*x-a)*(x+b))#$",
+      "ans": "(p*x-a)*(x+b)",
+      "bad": {
+        "(p*x+a)*(x-b)": [
+          "a_neg_add",
+          "Suku pertama dan terakhir sudah benar. Suku tengahmu $#a-p*b#x$, tandanya terbalik."
+        ],
+        "Piecewise(((p*x-b)*(x+a), Ne(a,b)),(nan,True))": [
+          "",
+          "Suku pertama dan terakhir sudah benar. Suku tengahmu $#p*a-b#x$. Coba tukar letak $#a#$ dan $#b#$."
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a,p)==1 and p*b!=a",
+      "steps": [
+        {
+          "do": "Cari dua bilangan",
+          "line": "#p*b#\\cdot(-#a#)=-#p*a*b#,\\quad #p*b#+(-#a#)=#p*b-a#",
+          "skill": "b_fac_tri",
+          "why": "Kedua bilangan ini adalah koefisien dua hasil kali silang.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#p*a*b#$ dan jumlahnya koefisien $x$?"
+        },
+        {
+          "do": "Pecah suku tengahnya",
+          "line": "#p#x^2+#p*b#x-#a*x#-#a*b#",
+          "skill": "b_like",
+          "why": "Nilainya tidak berubah, tetapi sekarang setiap pasangan punya faktor bersama.",
+          "ask": "Bagaimana suku tengah ditulis sebagai dua suku?"
+        },
+        {
+          "do": "Keluarkan faktor",
+          "line": "#p#x(x+#b#)-#a#(x+#b#)",
+          "skill": "b_fac_gcf",
+          "why": "Kedua kurung menjadi sama. Itu tanda pasangan bilangannya tepat.",
+          "ask": "Faktor apa yang keluar dari dua suku pertama, dan dari dua suku terakhir?"
+        },
+        {
+          "do": "Gabungkan",
+          "why": "$x+#b#$ muncul di kedua bagian, jadi ia menjadi faktor.",
+          "ask": "Apa yang mengalikan kurung yang sama?",
+          "a": "(p*x-a)*(x+b)"
+        }
+      ],
+      "params": {
+        "p": "2..3",
+        "a": "1..5",
+        "b": "1..5"
+      }
+    }
+  ]
+}

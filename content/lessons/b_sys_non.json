@@ -1,0 +1,31 @@
+{
+  "skill": "b_sys_non",
+  "idea": "Di titik potong, kedua kurva punya $x$ dan $y$ yang sama. Samakan kedua rumus $y$, lalu selesaikan persamaan kuadrat yang muncul. Langkah ini juga membuka soal luas daerah di antara dua kurva.",
+  "rule": "x^2=x+2\\ \\Rightarrow\\ (x-2)(x+1)=0\\ \\Rightarrow\\ x=2\\text{ atau }x=-1",
+  "viz": {
+    "fns": [
+      "x**2",
+      "x+2"
+    ],
+    "pts": [
+      [
+        -1,
+        1
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "x": [
+      -4,
+      4
+    ],
+    "y": [
+      -1,
+      7
+    ]
+  },
+  "trap": "Parabola dan garis bisa berpotongan di dua titik. Cari keduanya.",
+  "ex": 1
+}

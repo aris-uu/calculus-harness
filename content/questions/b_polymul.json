@@ -1,0 +1,63 @@
+{
+  "owner": "b_polymul",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(x - #a#)(x^2 + #b#x + #c#)$",
+      "ans": "expand((x-a)*(x**2+b*x+c))",
+      "bad": {
+        "x**3-a*c": [
+          "",
+          "Itu hanya suku pertama dan terakhir. Masih ada empat hasil kali lain."
+        ],
+        "expand((x+a)*(x**2+b*x+c))": [
+          "b_dist_neg",
+          "Besarnya sudah lengkap, tetapi $#a#$ kamu kalikan sebagai bilangan positif."
+        ],
+        "x**3+(b-a)*x**2+(c+a*b)*x-a*c": [
+          "b_dist_neg",
+          "Hanya suku $x$ yang belum tepat. Apa tanda $-#a#\\cdot#b#x$?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kalikan dengan x",
+          "skill": "b_exp_prod",
+          "why": "Setiap pangkat naik satu.",
+          "ask": "Berapa $x$ kali seluruh kurung kedua?",
+          "a": "x**3+b*x**2+c*x",
+          "l": "x(x^2+#b#x+#c#) ="
+        },
+        {
+          "do": "Kalikan dengan konstantanya",
+          "skill": "b_dist_neg",
+          "why": "Ketiga suku menjadi negatif.",
+          "ask": "Berapa $-#a#$ kali seluruh kurung kedua?",
+          "a": "-a*x**2-a*b*x-a*c",
+          "l": "-#a#(x^2+#b#x+#c#) ="
+        },
+        {
+          "do": "Kumpulkan menurut pangkat",
+          "skill": "b_poly_add",
+          "why": "Suku $x^2$ berasal dari $#b#x^2-#a#x^2$, suku $x$ dari $#c*x#-#a*b*x#$.",
+          "ask": "Berapa jumlah suku $x^2$, dan berapa jumlah suku $x$?",
+          "a": "expand((x-a)*(x**2+b*x+c))",
+          "l": "(x-#a#)(x^2+#b#x+#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "x(x^2+#b#x+#c#)": "x**3+b*x**2+c*x",
+          "-#a#(x^2+#b#x+#c#)": "-a*x**2-a*b*x-a*c",
+          "(x-#a#)(x^2+#b#x+#c#)": "expand((x-a)*(x**2+b*x+c))"
+        }
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5",
+        "c": "1..5"
+      }
+    }
+  ]
+}

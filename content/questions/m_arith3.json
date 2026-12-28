@@ -1,0 +1,20 @@
+{
+  "owner": "m_arith3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{\\frac{1}{#a#} + \\frac{1}{#b#}}{\\frac{#c#}{#a*b#}}$",
+      "ans": "Rational(a+b,c)",
+      "bad": {
+        "Rational((a+b)*c,(a*b)**2)": "a_fr_complex",
+        "Rational(2*a*b,(a+b)*c)": "a_fr_add"
+      },
+      "where": "a<b and gcd(a,b)==1 and (a+b)!=c",
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "c": "2..5"
+      }
+    }
+  ]
+}

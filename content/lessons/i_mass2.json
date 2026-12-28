@@ -1,0 +1,7 @@
+{
+  "skill": "i_mass2",
+  "idea": "Pada lempeng homogen, massanya merata, jadi luas bisa dipakai sebagai pengganti massa. Iris lempengnya menjadi pita tegak di antara $f$ (atas) dan $g$ (bawah). Pusat tiap pita ada di $x$ dan di tengah tingginya, $\\frac{f+g}{2}$.",
+  "rule": "\\begin{aligned}\\bar x&=\\frac1A\\int_a^b x\\,(f-g)\\,dx\\\\ \\bar y&=\\frac1A\\int_a^b \\frac{f+g}{2}\\,(f-g)\\,dx\\end{aligned}",
+  "trap": "Memakai tinggi penuh pita untuk $\\bar y$. Pusat pita ada di tengahnya, jadi ada faktor $\\frac12$.",
+  "ex": 1
+}

@@ -1,0 +1,215 @@
+{
+  "owner": "l_atinf_rt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #s[0]*oo#} \\dfrac{#a*x+b#}{\\sqrt{#k**2*x**2+c#}}$.",
+      "ans": "s[0]*Rational(a,k)",
+      "bad": {
+        "-s[0]*Rational(a,k)": [
+          "b_rad_var",
+          "Besarnya benar. Untuk $#s:s[1]#$, $\\sqrt{x^2}$ sama dengan $x$ atau $-x$? Periksa juga tanda pembilang dan penyebutnya."
+        ],
+        "s[0]*Rational(a,k**2)": [
+          "b_rad_mul",
+          "$\\sqrt{#k**2#x^2}$ memuat $\\sqrt{#k**2#} = #k#$, bukan $#k**2#$."
+        ],
+        "1": [
+          "l_atinf",
+          "$\\dfrac{\\infty}{\\infty}$ bukan $1$. Keluarkan dulu $|x|$ dari akar."
+        ]
+      },
+      "where": "gcd(a,k)==1 and a!=k",
+      "steps": [
+        {
+          "do": "Keluarkan $|x|$ dari akar",
+          "line": "\\sqrt{#k**2*x**2+c#} = |x|\\sqrt{#k**2# + \\frac{#c#}{x^2}}",
+          "skill": "b_rad_var",
+          "why": "$\\sqrt{x^2} = |x|$ untuk semua $x$.",
+          "ask": "Keluarkan $x^2$ dari dalam akar. Yang keluar $x$ atau $|x|$?"
+        },
+        {
+          "do": "Tentukan tandanya",
+          "skill": "b_abs_def",
+          "why": "Di sini $#s:s[1]#$, jadi $|x| = #s:s[2]#$.",
+          "ask": "Untuk $x \\to #s[0]*oo#$, $|x|$ sama dengan apa?",
+          "a": "s[0]*x",
+          "l": "|x| ="
+        },
+        {
+          "do": "Bagi dengan $x$",
+          "line": "\\dfrac{#a*x+b#}{\\sqrt{#k**2*x**2+c#}} = \\dfrac{#a# + \\frac{#b#}{x}}{#s:s[3]#\\sqrt{#k**2# + \\frac{#c#}{x^2}}}",
+          "skill": "l_atinf",
+          "why": "Tanda dari langkah sebelumnya ikut di penyebut.",
+          "ask": "Bagi pembilang dan penyebut dengan $x$."
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_laws",
+          "why": "$\\sqrt{#k**2#} = #k#$.",
+          "ask": "Suku mana yang menuju $0$? Apa yang tersisa?",
+          "a": "s[0]*Rational(a,k)",
+          "l": "\\lim\\limits_{x\\to #s[0]*oo#} \\dfrac{#a*x+b#}{\\sqrt{#k**2*x**2+c#}} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(a*x+b)/sqrt(k**2*x**2+c)",
+          "x",
+          "s[0]*oo"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..4",
+        "k": "2..5",
+        "c": "1..6",
+        "s": [
+          [
+            {
+              "$expr": "1"
+            },
+            "x > 0",
+            "x",
+            ""
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            "x < 0",
+            "-x",
+            "-"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #s[0]*oo#} \\dfrac{\\sqrt{#k**2*x**2+b*x#}}{#a*x-c#}$.",
+      "ans": "s[0]*Rational(k,a)",
+      "bad": {
+        "-s[0]*Rational(k,a)": [
+          "b_rad_var",
+          "Besarnya benar. Pembilangnya akar, jadi selalu positif. Bagaimana tanda penyebutnya untuk $#s:s[1]#$ yang jauh dari $0$?"
+        ],
+        "s[0]*Rational(k**2,a)": [
+          "b_rad_mul",
+          "$\\sqrt{#k**2#x^2}$ memuat $\\sqrt{#k**2#} = #k#$."
+        ]
+      },
+      "where": "gcd(a,k)==1 and a!=k",
+      "steps": [
+        {
+          "do": "Keluarkan $|x|$ dari akar",
+          "line": "\\sqrt{#k**2*x**2+b*x#} = |x|\\sqrt{#k**2# + \\frac{#b#}{x}}",
+          "skill": "b_rad_var",
+          "why": "$\\dfrac{#b*x#}{x^2} = \\dfrac{#b#}{x}$, dan $\\sqrt{x^2} = |x|$.",
+          "ask": "Keluarkan $x^2$ dari dalam akar."
+        },
+        {
+          "do": "Bagi $|x|$ dengan $x$",
+          "skill": "c_abs_pw",
+          "why": "Di sini $|x| = #s:s[2]#$.",
+          "ask": "Berapa $\\dfrac{|x|}{x}$ untuk $#s:s[1]#$?",
+          "a": "s[0]",
+          "l": "\\dfrac{|x|}{x} ="
+        },
+        {
+          "do": "Limit akarnya",
+          "skill": "a_sqrt",
+          "why": "$\\dfrac{#b#}{x} \\to 0$.",
+          "ask": "Menuju berapa akar yang tersisa?",
+          "a": "k",
+          "l": "\\lim\\limits_{x\\to #s[0]*oo#} \\sqrt{#k**2# + \\dfrac{#b#}{x}} ="
+        },
+        {
+          "do": "Limit penyebutnya",
+          "skill": "l_atinf",
+          "why": "$\\dfrac{#c#}{x} \\to 0$.",
+          "ask": "Penyebutnya juga dibagi $x$. Menuju berapa?",
+          "a": "a",
+          "l": "\\lim\\limits_{x\\to #s[0]*oo#} \\dfrac{#a*x-c#}{x} ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "l_laws",
+          "why": "Tanda dari langkah kedua ikut dikalikan.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "s[0]*Rational(k,a)",
+          "l": "\\lim\\limits_{x\\to #s[0]*oo#} \\dfrac{\\sqrt{#k**2*x**2+b*x#}}{#a*x-c#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sqrt(k**2*x**2+b*x)/(a*x-c)",
+          "x",
+          "s[0]*oo"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..5",
+        "k": "2..5",
+        "c": "1..6",
+        "s": [
+          [
+            {
+              "$expr": "1"
+            },
+            "x > 0",
+            "x",
+            ""
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            "x < 0",
+            "-x",
+            "-"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x < 0$, bentuk $\\dfrac{\\sqrt{x^2 + #a#}}{x}$ bisa ditulis sebagai",
+      "right": "$-\\sqrt{1 + \\dfrac{#a#}{x^2}}$",
+      "wrongs": [
+        [
+          "$\\sqrt{1 + \\dfrac{#a#}{x^2}}$",
+          "b_rad_var",
+          "Coba tandanya: akarnya positif, $x$ negatif. Hasil baginya positif atau negatif?"
+        ],
+        [
+          "$-\\sqrt{x + \\dfrac{#a#}{x}}$",
+          "b_rad_mul",
+          "$x$ masuk ke dalam akar sebagai $x^2$, bukan $x$. Lagi pula, untuk $x < 0$ isi akar ini negatif."
+        ],
+        [
+          "$1 + \\dfrac{\\sqrt{#a#}}{x}$",
+          "b_rad_sum",
+          "Akar tidak bisa dibagi ke penjumlahan."
+        ]
+      ],
+      "msg": "Untuk $x < 0$, $x = -\\sqrt{x^2}$. Jadi membagi dengan $x$ memberi tanda minus di depan akar.",
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15
+        ]
+      }
+    }
+  ]
+}

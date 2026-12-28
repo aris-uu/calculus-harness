@@ -1,0 +1,135 @@
+{
+  "owner": "a_dec_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:a/10# + #d:b/100#$",
+      "ans": "Rational(a,10)+Rational(b,100)",
+      "bad": {
+        "Rational(a+b,100)": [
+          "",
+          "Bilangan pertama menyatakan $#a#$ persepuluhan. Berapa perseratusan nilainya?"
+        ],
+        "Rational(a+b,10)": [
+          "",
+          "Bilangan kedua menyatakan $#b#$ perseratusan. Cek apakah kamu menghitungnya sebagai persepuluhan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Samakan tempat",
+          "line": "#d:a/10#=\\frac{#10*a#}{100}",
+          "skill": "a_dec_place",
+          "why": "Setiap persepuluhan memuat sepuluh perseratusan.",
+          "ask": "Ada berapa perseratusan dalam $#d:a/10#$?",
+          "a": "10*a",
+          "l": "\\text{Perseratusan pertama} ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#10*a#+#b#=#10*a+b#",
+          "skill": "a_add",
+          "why": "Sekarang kedua bilangan menghitung satuan yang sama.",
+          "ask": "Berapa jumlah perseratusannya?",
+          "a": "10*a+b",
+          "l": "#10*a#+#b# ="
+        },
+        {
+          "do": "Tulis desimal",
+          "line": "\\frac{#10*a+b#}{100}=#d:(10*a+b)/100#",
+          "skill": "a_dec_place",
+          "why": "Seratus perseratusan membentuk satu satuan penuh.",
+          "ask": "Bagaimana menulis jumlah itu sebagai desimal?",
+          "a": "Rational(a,10)+Rational(b,100)",
+          "l": "\\frac{#10*a+b#}{100} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Perseratusan pertama}": "10*a",
+          "#10*a#+#b#": "10*a+b",
+          "\\frac{#10*a+b#}{100}": "Rational(a,10)+Rational(b,100)"
+        }
+      },
+      "params": {
+        "a": [
+          4,
+          7,
+          9,
+          12,
+          14,
+          16,
+          25,
+          32
+        ],
+        "b": [
+          15,
+          28,
+          35,
+          48,
+          56,
+          125
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# - #d:a/100#$",
+      "ans": "n-Rational(a,100)",
+      "bad": {
+        "n+1-Rational(a,100)": [
+          "a_sub",
+          "Hasilmu lebih satu satuan. Saat satu satuan ditukar menjadi seratus perseratusan, apakah bagian bulatnya sudah berkurang?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah ke perseratusan",
+          "line": "#n#=\\frac{#100*n#}{100}",
+          "skill": "a_dec_place",
+          "why": "Setiap satuan utuh sama dengan seratus perseratusan.",
+          "ask": "Ada berapa perseratusan dalam $#n#$ satuan?",
+          "a": "100*n",
+          "l": "\\text{Perseratusan awal} ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#100*n#-#a#=#100*n-a#",
+          "skill": "a_sub",
+          "why": "Pengurangnya $#a#$ perseratusan, termasuk bagian bulat jika ada.",
+          "ask": "Berapa perseratusan yang tersisa?",
+          "a": "100*n-a",
+          "l": "#100*n#-#a# ="
+        },
+        {
+          "do": "Tulis desimal",
+          "line": "\\frac{#100*n-a#}{100}=#d:n-a/100#",
+          "skill": "a_dec_place",
+          "why": "Tempat kedua di belakang koma menyatakan perseratusan.",
+          "ask": "Berapa nilai sisanya sebagai desimal?",
+          "a": "n-Rational(a,100)",
+          "l": "\\frac{#100*n-a#}{100} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Perseratusan awal}": "100*n",
+          "#100*n#-#a#": "100*n-a",
+          "\\frac{#100*n-a#}{100}": "n-Rational(a,100)"
+        }
+      },
+      "params": {
+        "n": "2..6",
+        "a": [
+          15,
+          24,
+          35,
+          48,
+          62,
+          107,
+          162
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "owner": "t_rel_cone",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tangki berbentuk kerucut terbalik, tingginya $#n*R#$ m dan jari-jari atasnya $#R#$ m. Air masuk $#Q#$ m³/menit. Seberapa cepat permukaan air naik (m/menit) saat kedalamannya $#d#$ m?",
+      "ans": "Q*n*n/(pi*d*d)",
+      "bad": {
+        "3*Q/(pi*R*R)": [
+          "d_sim_var",
+          "Itu memakai $r = #R#$ tetap. Jari-jari permukaan air ikut mengecil kalau airnya dangkal: berapa $r$ dalam $h$?"
+        ],
+        "Q/(pi*d*d)": [
+          "d_sim_var",
+          "Jari-jari permukaan airnya bukan $h$. Dari kesebangunan, $\\dfrac{r}{h} = \\dfrac{#R#}{#n*R#}$."
+        ],
+        "Q*pi*d*d/n**2": [
+          "b_formula",
+          "Yang diketahui $\\dfrac{dV}{dt}$, yang ditanya $\\dfrac{dh}{dt}$. Jadi bagi, bukan kalikan."
+        ],
+        "3*Q*n*n/(pi*d**3)": [
+          "t_rel_diff",
+          "Yang membagi adalah turunan volume terhadap $h$, bukan volumenya sendiri."
+        ]
+      },
+      "form": "any",
+      "where": "d<n*R and d!=n and d*d!=3*n*n",
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dV}{dt} = #Q#, \\quad \\dfrac{dh}{dt} = \\,? \\;\\text{ saat }\\; h = #d#",
+          "skill": "t_rel_setup",
+          "why": "m³ per menit adalah laju volume.",
+          "ask": "Laju apa yang diketahui, dan laju apa yang ditanya?"
+        },
+        {
+          "do": "Hubungkan r dan h",
+          "line": "\\dfrac{r}{h} = \\dfrac{#R#}{#n*R#} \\;\\Rightarrow\\; r = \\dfrac{h}{#n#}",
+          "skill": "d_sim_var",
+          "why": "Penampang air sebangun dengan penampang tangkinya.",
+          "ask": "Berapa $r$ dinyatakan dalam $h$?"
+        },
+        {
+          "do": "Volume dalam h saja",
+          "line": "V = \\dfrac{1}{3}\\pi\\left(\\dfrac{h}{#n#}\\right)^2 h = \\dfrac{\\pi h^3}{#3*n*n#}",
+          "skill": "d_vol_cyl",
+          "why": "Dengan mengganti $r$, volume dapat dinyatakan sebagai fungsi $h$ saja.",
+          "ask": "Bagaimana $V = \\frac{1}{3}\\pi r^2 h$ setelah $r$ diganti?"
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "line": "\\dfrac{dV}{dt} = \\dfrac{\\pi h^2}{#n*n#} \\cdot \\dfrac{dh}{dt}",
+          "skill": "t_rel_diff",
+          "why": "$\\frac{3}{#3*n*n#} = \\frac{1}{#n*n#}$.",
+          "ask": "Berapa turunan $V$ terhadap $t$?"
+        },
+        {
+          "do": "Masukkan dan selesaikan",
+          "line": "\\dfrac{dh}{dt} = \\dfrac{#Q# \\cdot #n*n#}{\\pi \\cdot #d*d#} = #Q*n*n/(pi*d*d)#",
+          "skill": "b_formula",
+          "why": "Makin dalam airnya, makin luas permukaannya, jadi makin lambat naiknya.",
+          "ask": "Berapa $\\dfrac{dh}{dt}$?",
+          "a": "Q*n*n/(pi*d*d)",
+          "l": "\\dfrac{dh}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "r": "h/n",
+          "V": "pi*h**3/(3*n**2)",
+          "dV/dh": "pi*h**2/n**2",
+          "dh/dt": "Q*n*n/(pi*d*d)"
+        }
+      },
+      "first": {
+        "n": 2,
+        "R": 3,
+        "Q": 5,
+        "d": 4
+      },
+      "params": {
+        "n": [
+          2,
+          3
+        ],
+        "R": "2..4",
+        "Q": [
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "d": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di jalan datar, seseorang setinggi $#d:Rational(p,10)#$ m berjalan menjauhi lampu jalan setinggi $#H#$ m dengan laju $#v#$ m/detik. Seberapa cepat bayangannya bertambah panjang (m/detik)?",
+      "ans": "Rational(p*v,10*H-p)",
+      "bad": {
+        "Rational(10*H*v,10*H-p)": [
+          "",
+          "Itu laju ujung bayangan terhadap tiang lampu. Panjang bayangan dihitung dari kaki orangnya."
+        ],
+        "Rational(p*v,10*H)": [
+          "d_sim_var",
+          "Alas segitiga besarnya $x + s$, bukan $x$: jarak orang ke tiang ditambah panjang bayangan."
+        ],
+        "v": [
+          "t_rel_diff",
+          "Bayangannya tidak bertambah secepat langkah orangnya. Hubungkan $s$ dan $x$ dengan kesebangunan."
+        ]
+      },
+      "form": "any",
+      "where": "(10*H-p)%p==0 or H*10-p in (32,42,45,35,24)",
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dx}{dt} = #v#, \\quad \\dfrac{ds}{dt} = \\,?",
+          "skill": "t_rel_setup",
+          "why": "$x$ jarak orang ke tiang, $s$ panjang bayangannya.",
+          "ask": "Laju apa yang diketahui, dan laju apa yang ditanya?"
+        },
+        {
+          "do": "Kesebangunan",
+          "line": "\\dfrac{s}{#d:Rational(p,10)#} = \\dfrac{x + s}{#H#}",
+          "skill": "d_sim_var",
+          "why": "Segitiga kecil: orang dan bayangannya. Segitiga besar: tiang dan jarak sampai ujung bayangan.",
+          "ask": "Dua segitiga mana yang sebangun, dan berapa alas masing-masing?"
+        },
+        {
+          "do": "Nyatakan s dalam x",
+          "line": "#d:H-Rational(p,10)#\\,s = #d:Rational(p,10)#\\,x \\;\\Rightarrow\\; s = #Rational(p,10*H-p)*x#",
+          "skill": "b_formula2",
+          "why": "Kali silang: $#H#s = #d:Rational(p,10)#x + #d:Rational(p,10)#s$.",
+          "ask": "Bagaimana $s$ dibuat sendirian?",
+          "a": "Rational(p,10*H-p)*x",
+          "l": "s ="
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "skill": "t_rel_diff",
+          "why": "$\\dfrac{ds}{dt} = #Rational(p,10*H-p)# \\cdot #v#$. Hasilnya sama di mana pun orang itu berada.",
+          "ask": "Berapa turunan $s$ terhadap waktu?",
+          "a": "Rational(p*v,10*H-p)",
+          "l": "\\dfrac{ds}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "s": "p*x/(10*H-p)",
+          "dx/dt": "v",
+          "ds/dt": "p*v/(10*H-p)"
+        }
+      },
+      "first": {
+        "p": 15,
+        "H": 6,
+        "v": 2
+      },
+      "params": {
+        "p": [
+          15,
+          16,
+          18
+        ],
+        "H": [
+          4,
+          5,
+          6
+        ],
+        "v": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Air dituang ke gelas berbentuk kerucut yang melebar ke atas dengan debit tetap. Bagaimana kecepatan naiknya permukaan air?",
+      "right": "Makin lama makin lambat, karena permukaannya makin luas",
+      "wrongs": [
+        [
+          "Tetap, karena debitnya tetap",
+          "t_rel_diff",
+          "Debit yang tetap adalah $\\dfrac{dV}{dt}$. Di dekat dasar kerucut, sedikit air saja sudah menaikkan permukaan banyak."
+        ],
+        [
+          "Makin lama makin cepat, karena airnya makin banyak",
+          "",
+          "Bayangkan satu sendok air di dasar kerucut dan satu sendok di dekat bibirnya. Mana yang menaikkan permukaan lebih banyak?"
+        ],
+        [
+          "Tidak bisa diketahui tanpa ukuran gelasnya",
+          "",
+          "Ukurannya menentukan berapa lajunya, tetapi pelebaran ke atas berlaku untuk semua kerucut terbalik."
+        ]
+      ],
+      "msg": "$\\dfrac{dh}{dt} = \\dfrac{\\text{debit}}{\\text{luas permukaan air}}$. Debitnya tetap, luasnya bertambah."
+    }
+  ]
+}

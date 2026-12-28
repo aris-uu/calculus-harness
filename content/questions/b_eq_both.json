@@ -1,0 +1,76 @@
+{
+  "owner": "b_eq_both",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#x + #b# = #c#x #+b+(a-c)*s#$",
+      "ans": "s",
+      "bad": {
+        "s+Rational(2*b,a-c)": [
+          "b_eq2",
+          "Suku $x$ sudah benar. $#b#$ kamu tambahkan ke ruas kanan. Apa yang membatalkan $+#b#$?"
+        ],
+        "Rational((a-c)*s,a+c)": [
+          "",
+          "Bilangannya sudah benar. $#c#x$ kamu tambahkan ke ruas kiri. Bagaimana menghilangkannya dari ruas kanan?"
+        ],
+        "Piecewise(((a-c)*s, a-c>1),(nan,True))": [
+          "b_eq1",
+          "Itu nilai $#a-c#x$. Masih perlu dibagi."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "b+(a-c)*s!=0",
+      "steps": [
+        {
+          "do": "Kumpulkan suku x",
+          "line": "#a-c#x+#b#=#b+(a-c)*s#",
+          "skill": "b_like",
+          "why": "Mengurangi $#c#x$ menghabiskan suku $x$ di kanan.",
+          "ask": "Suku $x$ mana yang dikurangkan dari kedua ruas?"
+        },
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Kurangi kedua ruas dengan $#b#$.",
+          "ask": "Bilangan apa yang masih menemani suku $x$?",
+          "a": "(a-c)*s",
+          "l": "#a-c#x ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Masukkan ke kedua ruas untuk memeriksa. Keduanya bernilai $#a*s+b#$.",
+          "ask": "Berapa $x$ kalau sudah sendirian?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "s"
+          ]
+        ]
+      },
+      "params": {
+        "a": "5..9",
+        "b": "1..9",
+        "c": "2..4",
+        "s": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

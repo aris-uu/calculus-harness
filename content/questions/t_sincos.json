@@ -1,0 +1,363 @@
+{
+  "owner": "t_sincos",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #a*sin(x)+b*cos(x)#$.",
+      "ans": "a*cos(x)-b*sin(x)",
+      "bad": {
+        "a*cos(x)+b*sin(x)": [
+          "",
+          "Turunan $\\sin x$ sudah benar. Grafik $\\cos x$ turun tepat setelah $x = 0$: jadi apa tanda turunannya?"
+        ],
+        "-a*cos(x)-b*sin(x)": [
+          "",
+          "Turunan $\\cos x$ sudah benar. Grafik $\\sin x$ naik di $x = 0$: jadi apa tanda turunannya di sana?"
+        ],
+        "-a*cos(x)+b*sin(x)": [
+          "",
+          "Tanda minusnya tertukar. Yang turunannya memakai minus adalah $\\cos x$: grafiknya turun tepat setelah $x = 0$."
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "a!=abs(b)",
+      "steps": [
+        {
+          "do": "Suku sin",
+          "why": "Turunan $\\sin x$ adalah $\\cos x$, pengalinya dibiarkan.",
+          "ask": "Berapa turunan $\\sin x$?",
+          "a": "a*cos(x)",
+          "l": "\\dfrac{d}{dx}(#a*sin(x)#) ="
+        },
+        {
+          "do": "Suku cos",
+          "why": "Turunan $\\cos x$ adalah $-\\sin x$, lalu kalikan dengan $#b#$.",
+          "ask": "Berapa turunan $\\cos x$, termasuk tandanya?",
+          "a": "-b*sin(x)",
+          "l": "\\dfrac{d}{dx}(#b*cos(x)#) ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "t_lin",
+          "why": "Turunan jumlah adalah jumlah turunannya.",
+          "ask": "Apa hasilnya kalau kedua suku dijumlahkan?",
+          "a": "a*cos(x)-b*sin(x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a*sin(x)+b*cos(x)",
+          "y'": "a*cos(x)-b*sin(x)"
+        }
+      },
+      "first": {
+        "a": 4,
+        "b": 3
+      },
+      "params": {
+        "a": "2..7",
+        "b": [
+          -6,
+          -4,
+          -3,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Turunan dari $y = #a#\\sin x$ adalah",
+      "right": "$y' = #a#\\cos x$",
+      "wrongs": [
+        [
+          "$y' = #a#\\sin$",
+          "d_trig_fn",
+          "$\\sin$ tanpa masukan tidak punya nilai, seperti $\\sqrt{\\phantom{x}}$ tanpa isi. $\\sin x$ bukan $\\sin$ dikali $x$, jadi $x$ tidak bisa dicoret."
+        ],
+        [
+          "$y' = -#a#\\cos x$",
+          "",
+          "Grafik $#a#\\sin x$ naik di $x = 0$. Tanda turunannya di sana?"
+        ],
+        [
+          "$y' = 0$, karena $\\sin$ bukan variabel",
+          "d_trig_fn",
+          "$\\sin x$ berubah ketika $x$ berubah: di $0$ nilainya $0$, di $\\frac{\\pi}{2}$ nilainya $1$. Jadi lajunya tidak selalu $0$."
+        ]
+      ],
+      "msg": "$\\sin$ adalah fungsi yang menerima masukan $x$. Yang diturunkan adalah seluruh $\\sin x$, dan hasilnya $\\cos x$.",
+      "params": {
+        "a": "2..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #a#\\sin x$. Berapa $f'\\left(#s:u[1]#\\right)$?",
+      "ans": "a*cos(u[0])",
+      "bad": {
+        "a*sin(u[0])": [
+          "t_at",
+          "Itu $f\\left(#s:u[1]#\\right)$, tingginya. Turunkan dulu, baru masukkan sudutnya."
+        ],
+        "-a*sin(u[0])": [
+          "",
+          "Itu nilai turunan $#a#\\cos x$. Fungsi di soal memuat $\\sin x$."
+        ],
+        "-a*cos(u[0])": [
+          "",
+          "Ukurannya benar. Apakah turunan $\\sin x$ memakai tanda minus?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Turunkan dulu",
+          "why": "Selama $x$ belum diganti, kita masih punya fungsi untuk diturunkan.",
+          "ask": "Berapa turunan $#a#\\sin x$?",
+          "a": "a*cos(x)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Baru masukkan sudutnya",
+          "line": "f'\\left(#s:u[1]#\\right) = #a#\\cos #s:u[1]# = #a*cos(u[0])#",
+          "skill": "d_special_r",
+          "why": "$\\cos #s:u[1]# = #cos(u[0])#$.",
+          "ask": "Berapa $\\cos #s:u[1]#$?",
+          "a": "a*cos(u[0])",
+          "l": "f'\\left(#s:u[1]#\\right) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a*sin(x)",
+          "f'(x)": "a*cos(x)"
+        }
+      },
+      "first": {
+        "a": 6,
+        "u": [
+          {
+            "$expr": "pi/3"
+          },
+          "\\dfrac{\\pi}{3}"
+        ]
+      },
+      "params": {
+        "a": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "u": [
+          [
+            {
+              "$expr": "pi/6"
+            },
+            "\\dfrac{\\pi}{6}"
+          ],
+          [
+            {
+              "$expr": "pi/4"
+            },
+            "\\dfrac{\\pi}{4}"
+          ],
+          [
+            {
+              "$expr": "pi/3"
+            },
+            "\\dfrac{\\pi}{3}"
+          ],
+          [
+            {
+              "$expr": "2*pi/3"
+            },
+            "\\dfrac{2\\pi}{3}"
+          ],
+          [
+            {
+              "$expr": "5*pi/6"
+            },
+            "\\dfrac{5\\pi}{6}"
+          ],
+          [
+            {
+              "$expr": "pi/2"
+            },
+            "\\dfrac{\\pi}{2}"
+          ],
+          [
+            {
+              "$expr": "pi"
+            },
+            "\\pi"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Ini grafik $f$. Mana grafik $f'$?",
+      "right": {
+        "$gen": "trig_cycle",
+        "args": {
+          "offset": 1,
+          "width": 200
+        }
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "trig_cycle",
+            "args": {
+              "offset": 3,
+              "width": 200
+            }
+          },
+          "",
+          "Di $x = 0$: $f$ sedang naik, turun, atau mendatar? Cocokkan dengan tinggi grafik pilihanmu di $x = 0$ dan di $x = \\frac{\\pi}{2}$."
+        ],
+        [
+          {
+            "$gen": "trig_cycle",
+            "args": {
+              "offset": 2,
+              "width": 200
+            }
+          },
+          "t_graph",
+          "Itu $-f$. Di tempat $f$ mencapai puncak, garis singgungnya mendatar, jadi $f'$ harus $0$ di sana."
+        ],
+        [
+          {
+            "$gen": "trig_cycle",
+            "args": {
+              "offset": 0,
+              "width": 200
+            }
+          },
+          "t_graph",
+          "Itu $f$ sendiri. Di tempat $f$ mencapai puncak, garis singgungnya mendatar, jadi $f'$ harus $0$ di sana."
+        ]
+      ],
+      "fig": {
+        "$gen": "trig_cycle",
+        "args": {}
+      },
+      "msg": "$f'$ bernilai $0$ di puncak dan lembah $f$, dan positif di tempat $f$ naik.",
+      "params": {
+        "j": [
+          1,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{h \\to 0} \\dfrac{\\sin\\left(#s:u[1]# + h\\right) - \\sin #s:u[1]#}{h}$?",
+      "ans": "cos(u[0])",
+      "bad": {
+        "0": [
+          "t_deflim",
+          "Pembilangnya menuju $0$, tetapi penyebutnya juga. Limit ini berbentuk turunan: dari fungsi apa, di titik mana?"
+        ],
+        "1": [
+          "t_deflim",
+          "$\\dfrac{\\sin h}{h} \\to 1$, tetapi pembilang ini bukan $\\sin h$. Limit ini berbentuk turunan: dari fungsi apa, di titik mana?"
+        ],
+        "sin(u[0])": [
+          "t_deflim",
+          "Itu $f(a)$. Limit ini adalah $f'(a)$."
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Cocokkan bentuknya",
+          "line": "\\lim_{h \\to 0} \\dfrac{f(a+h) - f(a)}{h} \\text{ dengan } f(x) = \\sin x,\\ a = #s:u[1]#",
+          "skill": "t_deflim",
+          "why": "Ini definisi turunan, jadi tidak perlu dihitung dari awal.",
+          "ask": "Limit ini adalah turunan fungsi apa?"
+        },
+        {
+          "do": "Turunkan",
+          "why": "Turunan $\\sin x$.",
+          "ask": "Berapa turunan $\\sin x$?",
+          "a": "cos(x)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Masukkan sudutnya",
+          "skill": "d_special_r",
+          "why": "$a = #s:u[1]#$.",
+          "ask": "Berapa $\\cos #s:u[1]#$?",
+          "a": "cos(u[0])",
+          "l": "f'(a) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "sin(x)",
+          "f'(x)": "cos(x)",
+          "f'(#u[0]#)": "cos(u[0])"
+        }
+      },
+      "first": {
+        "u": [
+          {
+            "$expr": "pi/3"
+          },
+          "\\dfrac{\\pi}{3}"
+        ]
+      },
+      "params": {
+        "u": [
+          [
+            {
+              "$expr": "pi/6"
+            },
+            "\\dfrac{\\pi}{6}"
+          ],
+          [
+            {
+              "$expr": "pi/4"
+            },
+            "\\dfrac{\\pi}{4}"
+          ],
+          [
+            {
+              "$expr": "pi/3"
+            },
+            "\\dfrac{\\pi}{3}"
+          ],
+          [
+            {
+              "$expr": "2*pi/3"
+            },
+            "\\dfrac{2\\pi}{3}"
+          ],
+          [
+            {
+              "$expr": "5*pi/6"
+            },
+            "\\dfrac{5\\pi}{6}"
+          ],
+          [
+            {
+              "$expr": "pi"
+            },
+            "\\pi"
+          ]
+        ]
+      }
+    }
+  ]
+}

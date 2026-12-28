@@ -1,0 +1,7 @@
+{
+  "skill": "c_slope_g",
+  "idea": "Pilih dua titik yang tepat di perpotongan garis kisi. Baca dari kiri ke kanan agar perubahan $x$ positif.",
+  "rule": "m=\\frac{\\Delta y}{\\Delta x}",
+  "trap": "Hitung selang antargaris kisi, bukan banyaknya garis.",
+  "ex": 1
+}

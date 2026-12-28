@@ -1,0 +1,58 @@
+{
+  "owner": "c_read_inc",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Pada selang mana $f$ turun?",
+      "right": "$#c-2# < x < #c+2#$",
+      "wrongs": [
+        [
+          "$x < #c-2#$ atau $x > #c+2#$",
+          "",
+          "Ikuti kedua bagian luar ke kanan. Apakah tingginya berkurang?"
+        ],
+        [
+          "$x < #c#$",
+          "",
+          "Periksa bagian di kiri puncak. Apakah seluruhnya turun?"
+        ],
+        [
+          "$f$ tidak pernah turun",
+          "",
+          "Bandingkan tinggi di puncak dan di lembah setelahnya."
+        ]
+      ],
+      "fig": {
+        "$gen": "shifted_cubic",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Tandai perubahan arah",
+          "line": "x=#c-2#,\\quad x=#c+2#",
+          "why": "Puncak dan lembah memisahkan bagian grafik dengan arah berbeda.",
+          "ask": "Di posisi mana arah naik atau turun berganti?"
+        },
+        {
+          "do": "Ikuti ke kanan",
+          "line": "#c-2#<x<#c+2#",
+          "why": "Dari puncak menuju lembah, tiap langkah ke kanan menghasilkan nilai lebih kecil.",
+          "ask": "Pada bagian mana tinggi terus berkurang?"
+        }
+      ],
+      "params": {
+        "c": [
+          -1,
+          0,
+          1
+        ],
+        "b": [
+          -1,
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

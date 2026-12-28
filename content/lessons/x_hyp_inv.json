@@ -1,0 +1,7 @@
+{
+  "skill": "x_hyp_inv",
+  "idea": "$\\sinh$ dan $\\cosh$ dibuat dari $e^x$, jadi inversnya bisa ditulis dengan $\\ln$. $\\cosh$ baru punya invers setelah $x$ dibatasi ke $x \\geq 0$.",
+  "rule": "\\sinh^{-1}x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right), \\qquad \\cosh^{-1}x = \\ln\\left(x + \\sqrt{x^2 - 1}\\right)\\;\\;(x \\geq 1)",
+  "ex": 1,
+  "trap": "Tertukar tandanya: $\\sinh^{-1}$ memakai $x^2 + 1$, $\\cosh^{-1}$ memakai $x^2 - 1$."
+}

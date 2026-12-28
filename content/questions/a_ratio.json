@@ -1,0 +1,62 @@
+{
+  "owner": "a_ratio",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Uang $#(a+b)*k#$ ribu rupiah dibagi untuk Ani dan Budi dengan perbandingan $#a#:#b#$. Berapa bagian Ani (dalam ribu rupiah)?",
+      "ans": "a*k",
+      "bad": {
+        "Rational((a+b)*k,a)": [
+          "",
+          "Uang seluruhnya untuk dua orang. Ada berapa bagian setelah jatah keduanya digabung?"
+        ],
+        "b*k": [
+          "",
+          "Itu bagian Budi. Angka mana dalam rasio yang menyatakan bagian Ani?"
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Hitung semua bagian",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Ani mendapat $#a#$ bagian, sedangkan Budi mendapat $#b#$ bagian dengan nilai per bagian yang sama.",
+          "ask": "Ada berapa bagian untuk Ani dan Budi bersama?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Cari satu bagian",
+          "line": "#(a+b)*k#\\div#a+b#=#k#",
+          "skill": "a_divlong",
+          "why": "Uang seluruhnya dibagi rata ke semua bagian.",
+          "ask": "Berapa ribu rupiah nilai satu bagian?",
+          "a": "k",
+          "l": "#(a+b)*k#\\div#a+b# ="
+        },
+        {
+          "do": "Hitung bagian Ani",
+          "line": "#a#\\times#k#=#a*k#",
+          "skill": "a_mulfact",
+          "why": "Nama Ani disebut lebih dulu, jadi jatahnya mengikuti angka pertama dalam rasio.",
+          "ask": "Berapa ribu rupiah yang diterima Ani?",
+          "a": "a*k",
+          "l": "#a#\\times#k# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#+#b#": "a+b",
+          "#(a+b)*k#\\div#a+b#": "k",
+          "#a#\\times#k#": "a*k"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "k": "5..12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "d_area_comp",
+  "idea": "Lengkapi bangunnya menjadi persegi panjang utuh, lalu kurangi dengan potongan yang tidak ada. Memecahnya menjadi dua persegi panjang memberi hasil yang sama.",
+  "rule": "L=pq-rs",
+  "fig": {
+    "$gen": "lshape",
+    "args": {
+      "a": "p",
+      "b": "q",
+      "c": "r",
+      "d": "s"
+    }
+  },
+  "trap": "Yang dikurangkan adalah luas potongan $rs$, bukan panjang $r$ dan $s$.",
+  "ex": 1
+}

@@ -1,0 +1,183 @@
+{
+  "owner": "p_second",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Gunakan uji turunan kedua untuk $f(x)=#x**3-3*a*a*x+b#$ di $x=#c#$.",
+      "right": "#s:jenis#",
+      "wrongs": [
+        [
+          "#s:lawan#",
+          "t_at",
+          "Masukkan $#c#$ beserta tandanya ke $6x$. Positif atau negatif?"
+        ],
+        [
+          "Uji tidak memberi kesimpulan",
+          "",
+          "Yang nol di sini $f'$ atau $f''$?"
+        ]
+      ],
+      "let": {
+        "c": "s*a",
+        "jenis": "'Maksimum lokal' if s<0 else 'Minimum lokal'",
+        "lawan": "'Minimum lokal' if s<0 else 'Maksimum lokal'",
+        "op": "'<' if s<0 else '>'",
+        "kata": "'Grafik cekung ke bawah di sekitar titik itu, jadi titiknya puncak.' if s<0 else 'Grafik cekung ke atas di sekitar titik itu, jadi titiknya lembah.'"
+      },
+      "steps": [
+        {
+          "do": "Pastikan stasioner",
+          "line": "f'(x)=#3*x*x-3*a*a#,\\quad f'(#c#)=0",
+          "skill": "t_at",
+          "why": "Kuadrat $#c#$ sama dengan $#a*a#$.",
+          "ask": "Apakah syarat pertama terpenuhi?"
+        },
+        {
+          "do": "Hitung turunan kedua",
+          "skill": "t_high",
+          "why": "Turunkan sekali lagi sehingga $f''(x)=6x$.",
+          "ask": "Berapa turunan kedua di titik itu?",
+          "a": "6*c",
+          "l": "f''(#c#)="
+        },
+        {
+          "do": "Tentukan jenisnya",
+          "line": "f''(#c#)#s:op#0",
+          "why": "#s:kata#",
+          "ask": "Bagaimana arah lengkung di titik mendatar itu?"
+        }
+      ],
+      "params": {
+        "s": [
+          -1,
+          1
+        ],
+        "a": "1..5",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Diketahui $f'(#a#)=f''(#a#)=0$. Apa yang pasti benar?",
+      "right": "Uji turunan kedua belum menentukan jenis titiknya.",
+      "wrongs": [
+        [
+          "Tidak ada ekstrem lokal di sana.",
+          "",
+          "Coba $f(x)=(x-#a#)^4$. Adakah nilai yang lebih kecil dari $f(#a#)$?"
+        ],
+        [
+          "Ada titik belok di sana.",
+          "p_inflect",
+          "Untuk $(x-#a#)^4$, cek apakah kecekungannya berubah."
+        ]
+      ],
+      "msg": "Pangkat empat memberi minimum, sedangkan pangkat tiga memberi titik belok. Keduanya memenuhi data itu.",
+      "params": {
+        "a": "1..7"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Di baris mana kesimpulannya mulai keliru?",
+      "lines": [
+        "f(x)=#x*x+a*x#",
+        "f'(x)=#2*x+a#",
+        "f''(0)=2>0",
+        "f(0)\\text{ adalah minimum lokal}",
+        "\\text{Nilai minimum lokalnya }0"
+      ],
+      "wrong": 3,
+      "fix": "f'(0)=#a#\\ne 0\\Rightarrow 0\\text{ bukan titik stasioner}",
+      "msg": "Garis singgung di $0$ masih miring naik. Uji turunan kedua mensyaratkan $f'(0)=0$.",
+      "params": {
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di mana $f(x)=#k*(2*x**3-3*(a+b)*x**2+6*a*b*x)#$ mencapai minimum lokal?",
+      "ans": "m",
+      "bad": {
+        "n": [
+          "",
+          "Titik itu memang stasioner. Apa tanda $f''$ di sana?"
+        ],
+        "(a+b)/2": [
+          "p_concave",
+          "Di sana $f''=0$. Yang harus nol lebih dulu $f'$ atau $f''$?"
+        ]
+      },
+      "labels": [
+        "$x=$"
+      ],
+      "let": {
+        "m": "b if k>0 else a",
+        "n": "a if k>0 else b"
+      },
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Turunkan tiap suku.",
+          "ask": "Berapa turunan pertama?",
+          "a": "k*(6*x**2-6*(a+b)*x+6*a*b)",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Faktorkan",
+          "line": "f'(x)=#6*k#(x-#a#)(x-#b#)",
+          "skill": "b_fac_tri",
+          "why": "Keluarkan $#6*k#$. Cari dua bilangan yang jumlahnya $#a+b#$ dan hasil kalinya $#a*b#$.",
+          "ask": "Untuk $x$ berapa saja turunannya nol?"
+        },
+        {
+          "do": "Turunkan lagi",
+          "skill": "t_high",
+          "why": "Turunkan bentuk yang belum difaktorkan.",
+          "ask": "Berapa turunan kedua?",
+          "a": "k*(12*x-6*(a+b))",
+          "l": "f''(x)="
+        },
+        {
+          "do": "Uji kedua titik",
+          "line": "f''(#a#)=#6*k*(a-b)#,\\quad f''(#b#)=#6*k*(b-a)#",
+          "skill": "t_at",
+          "why": "Yang diperlukan hanya tandanya.",
+          "ask": "Apa tanda $f''$ di tiap titik stasioner?"
+        },
+        {
+          "do": "Pilih lembah",
+          "why": "$f''$ positif di $x=#m#$.",
+          "ask": "Di titik mana grafik mendatar dan cekung ke atas?",
+          "a": "m",
+          "l": "x="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "k*(2*x**3-3*(a+b)*x**2+6*a*b*x)",
+          "f'(x)": "6*k*(x-a)*(x-b)",
+          "f''(x)": "6*k*(2*x-a-b)",
+          "x": "m"
+        },
+        "solve": [
+          "x",
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "params": {
+        "k": [
+          -1,
+          1
+        ],
+        "a": "1..4",
+        "b": "2..6"
+      }
+    }
+  ]
+}

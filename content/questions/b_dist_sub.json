@@ -1,0 +1,139 @@
+{
+  "owner": "b_dist_sub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a#x - (#b#x - x^2)$",
+      "ans": "(a-b)*x+x**2",
+      "bad": {
+        "(a-b)*x-x**2": [
+          "b_dist_neg",
+          "Suku $x$ sudah benar. Tanda minus di depan kurung juga mengenai $-x^2$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "skill": "b_dist_neg",
+          "why": "Mengurangi sesuatu yang sudah dikurangi $x^2$ berarti $x^2$ itu kembali.",
+          "ask": "Apa tanda setiap suku setelah kurungnya dibuka?",
+          "a": "-b*x+x**2",
+          "l": "-(#b#x-x^2) ="
+        },
+        {
+          "do": "Gabungkan suku x",
+          "skill": "b_like",
+          "why": "$#a#x$ dan $-#b#x$ sejenis. $x^2$ berdiri sendiri.",
+          "ask": "Suku mana saja yang sejenis?",
+          "a": "(a-b)*x+x**2"
+        }
+      ],
+      "params": {
+        "a": "5..9",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a*x# - (#a*x# + #k#)$",
+      "ans": "-k",
+      "bad": {
+        "k": [
+          "b_dist_neg",
+          "$#a*x#$ memang habis. Apa tanda $#k#$ setelah kurungnya dibuka?"
+        ],
+        "2*a*x+k": [
+          "a_neg_sub",
+          "Itu hasil menjumlahkan. Operasi di depan kurung adalah pengurangan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "line": "#a*x#-#a*x#-#k#",
+          "skill": "b_dist_neg",
+          "why": "Yang dikurangkan adalah seluruh isi kurung, termasuk $#k#$.",
+          "ask": "Apa tanda kedua suku setelah kurungnya dibuka?"
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "b_like",
+          "why": "$#a*x#$ dikurangi dirinya sendiri menjadi nol. Pola ini muncul terus saat menghitung turunan dari definisi.",
+          "ask": "Apa yang tersisa setelah suku sejenis digabung?",
+          "a": "-k"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "k": [
+          {
+            "$expr": "h"
+          },
+          {
+            "$expr": "k"
+          },
+          {
+            "$expr": "y"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a#(x + #b#) - #c#(x - #d#)$",
+      "ans": "(a-c)*x+a*b+c*d",
+      "bad": {
+        "(a-c)*x+a*b-c*d": [
+          "b_dist_neg",
+          "Hampir semua sudah benar. Pada kurung kedua, $-#c#$ bertemu $-#d#$. Apa tandanya?"
+        ],
+        "(a-c)*x+a*b-d": [
+          "b_dist",
+          "Pengali $-#c#$ baru mengenai $x$. Suku $-#d#$ juga harus dikali."
+        ],
+        "(a-c)*x+b+c*d": [
+          "b_dist",
+          "Kurung kedua sudah benar. Pada kurung pertama, $#b#$ belum dikali $#a#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Buka kurung pertama",
+          "skill": "b_dist",
+          "why": "Kedua kurung bisa dikerjakan terpisah.",
+          "ask": "Berapa hasil kali $#a#$ dengan setiap suku?",
+          "a": "a*x+a*b",
+          "l": "#a#(x+#b#) ="
+        },
+        {
+          "do": "Buka kurung kedua",
+          "skill": "b_dist_neg",
+          "why": "Tanda kurang dibawa bersama $#c#$ supaya tidak tertinggal.",
+          "ask": "Berapa hasil kali $-#c#$ dengan setiap suku?",
+          "a": "-c*x+c*d",
+          "l": "-#c#(x-#d#) ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "b_like",
+          "why": "Suku $x$ digabung dengan suku $x$, konstanta dengan konstanta.",
+          "ask": "Suku mana saja yang sejenis?",
+          "a": "(a-c)*x+a*b+c*d"
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#(x+#b#)": "a*x+a*b",
+          "-#c#(x-#d#)": "-c*x+c*d",
+          "#a#(x+#b#)-#c#(x-#d#)": "(a-c)*x+a*b+c*d"
+        }
+      },
+      "params": {
+        "a": "5..7",
+        "b": "2..4",
+        "c": "2..4",
+        "d": "2..5"
+      }
+    }
+  ]
+}

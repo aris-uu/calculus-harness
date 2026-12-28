@@ -1,0 +1,91 @@
+{
+  "owner": "d_eq_m",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa banyak penyelesaian $#s:f# #n#x = #a#$ untuk $0 \\leq x < 2\\pi$?",
+      "ans": "n",
+      "bad": {
+        "1": [
+          "",
+          "Itu banyak penyelesaian $#s:f# x=#a#$. Berapa putaran yang ditempuh $#n#x$?"
+        ],
+        "2*n": [
+          "d_axis",
+          "Dalam satu putaran, nilai $#a#$ dicapai di satu ujung lingkaran saja. Berapa kali per putaran?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari rentang sudutnya",
+          "line": "0\\le #n#x<#2*n#\\pi",
+          "skill": "b_ineq",
+          "why": "Kalikan semua bagian $0\\le x<2\\pi$ dengan $#n#$.",
+          "ask": "Dari mana sampai mana $#n#x$ bergerak?"
+        },
+        {
+          "do": "Hitung putarannya",
+          "skill": "d_period",
+          "why": "Satu putaran adalah $2\\pi$.",
+          "ask": "Berapa putaran penuh itu?",
+          "a": "n",
+          "l": "#2*n#\\pi\\div2\\pi ="
+        },
+        {
+          "do": "Hitung penyelesaiannya",
+          "line": "#n#\\times1=#n#",
+          "skill": "d_axis",
+          "why": "Tiap putaran memberi satu sudut, dan setiap sudut memberi $x$ yang berbeda.",
+          "ask": "Berapa kali $#s:f#$ mencapai $#a#$ tiap putaran?",
+          "a": "n",
+          "l": "\\text{Banyak penyelesaian} ="
+        }
+      ],
+      "params": {
+        "n": "2..9",
+        "a": [
+          -1,
+          1
+        ],
+        "f": [
+          "\\sin",
+          "\\cos"
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa banyak penyelesaian $\\cos(#a#x)=0$ pada $0\\le x<2\\pi$?",
+      "ans": "2*a",
+      "bad": {
+        "a": [
+          "",
+          "Ada lebih dari satu nol cosinus tiap putaran."
+        ],
+        "2": [
+          "",
+          "Itu hitungan untuk satu putaran saja."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung putaran",
+          "line": "0\\le #a#x<#2*a#\\pi",
+          "why": "Kalikan kedua batas dengan $#a#$ yang positif.",
+          "ask": "Berapa putaran yang ditempuh argumen?"
+        },
+        {
+          "do": "Hitung nol",
+          "line": "N=2\\cdot #a#=#2*a#",
+          "why": "Dalam satu putaran cosinus nol di $\\pi/2$ dan $3\\pi/2$.",
+          "ask": "Berapa kali grafik memotong sumbu mendatar?",
+          "a": "2*a",
+          "l": "N="
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

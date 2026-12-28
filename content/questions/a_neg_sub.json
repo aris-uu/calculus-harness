@@ -1,0 +1,102 @@
+{
+  "owner": "a_neg_sub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a# - #b#$",
+      "ans": "-a-b",
+      "bad": {
+        "b-a": [
+          "a_neg_add",
+          "Itu hasil menambah $#b#$. Kalau mengurangi $#b#$, apakah hasilnya bisa lebih dekat ke nol?"
+        ],
+        "a+b": [
+          "",
+          "Jaraknya sudah sesuai. Mulai dari $-#a#$ lalu bergerak ke kiri, di sisi mana kamu berhenti?"
+        ],
+        "a-b": [
+          "a_neg_add",
+          "Periksa tanda awal. Kamu mulai di $-#a#$ atau $#a#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Balik arah",
+          "line": "-#a#-#b#=-#a#+(-#b#)",
+          "why": "Untuk membatalkan gerakan ke kanan sejauh $#b#$, bergeraklah sejauh itu ke kiri.",
+          "ask": "Bilangan apa yang bisa ditambahkan sebagai ganti mengurangi $#b#$?",
+          "a": "-b",
+          "l": "\\text{Perubahan} ="
+        },
+        {
+          "do": "Jumlahkan jarak",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Titik awal sudah di kiri nol dan gerakannya makin ke kiri.",
+          "ask": "Berapa jarak akhir dari nol?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Beri tanda",
+          "line": "-#a#-#b#=-#a+b#",
+          "skill": "a_neg_add",
+          "why": "Semua titik di kiri nol bernilai negatif.",
+          "ask": "Apa nilai titik akhirnya?",
+          "a": "-a-b",
+          "l": "-#a#-#b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Perubahan}": "-b",
+          "#a#+#b#": "a+b",
+          "-#a#-#b#": "-a-b"
+        }
+      },
+      "params": {
+        "a": "11..18",
+        "b": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - (-#b#)$",
+      "ans": "a+b",
+      "bad": {
+        "a-b": [
+          "",
+          "Itu hasil mengurangi $#b#$ positif. Gerakan apa yang membatalkan penambahan $-#b#$?"
+        ],
+        "b-a": [
+          "",
+          "Coba tambahkan $-#b#$ ke jawabanmu. Apakah hasilnya kembali ke $#a#$?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari lawan",
+          "line": "-(-#b#)=#b#",
+          "why": "Gerakan ke kiri dibatalkan oleh gerakan sama jauh ke kanan.",
+          "ask": "Bilangan apa yang jika ditambah $-#b#$ menghasilkan nol?",
+          "a": "b",
+          "l": "-(-#b#) ="
+        },
+        {
+          "do": "Tambahkan",
+          "line": "#a#-(-#b#)=#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Cek dengan mengurangi hasilnya sebesar $#b#$. Kamu harus kembali ke $#a#$.",
+          "ask": "Di mana kamu berhenti setelah bergerak ke kanan?",
+          "a": "a+b",
+          "l": "#a#-(-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "4..12"
+      }
+    }
+  ]
+}

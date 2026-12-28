@@ -1,0 +1,17 @@
+{
+  "owner": "m_alg18",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{\\sqrt{x + #a*a#} - #a#}{x} \\cdot \\dfrac{\\sqrt{x + #a*a#} + #a#}{\\sqrt{x + #a*a#} + #a#}$",
+      "ans": "1/(sqrt(x+a*a)+a)",
+      "bad": {
+        "1/x": "b_rad_sum",
+        "(x-a)/(x*(sqrt(x+a*a)+a))": "b_diffsq"
+      },
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

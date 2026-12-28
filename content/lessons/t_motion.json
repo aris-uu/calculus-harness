@@ -1,0 +1,44 @@
+{
+  "skill": "t_motion",
+  "idea": "Turunan posisi adalah kecepatan, turunan kecepatan adalah percepatan. Tanda $v$ memberi arah gerak; laju adalah $|v|$. Benda melambat kalau $v$ dan $a$ berlawanan tanda.",
+  "rule": "v(t) = s'(t) \\qquad a(t) = v'(t) = s''(t)",
+  "viz": {
+    "x": [
+      0,
+      5
+    ],
+    "y": [
+      -4,
+      6
+    ],
+    "fns": [
+      "x**3/2-3*x**2+4*x+1",
+      {
+        "e": "3*x**2/2-6*x+4",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "p",
+        0,
+        5,
+        ".1",
+        0
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "p"
+    },
+    "pts": [
+      [
+        "p",
+        "3*p**2/2-6*p+4"
+      ]
+    ]
+  },
+  "trap": "Mengira percepatan negatif selalu berarti melambat. Kalau $v$ juga negatif, benda justru makin cepat ke arah negatif.",
+  "ex": 1
+}

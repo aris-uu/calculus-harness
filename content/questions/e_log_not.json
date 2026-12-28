@@ -1,0 +1,18 @@
+{
+  "owner": "e_log_not",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang benar tentang $\\ln(x + #a#)$?",
+      "right": "Tidak bisa dipecah",
+      "wrongs": [
+        "Sama dengan $\\ln x + \\ln #a#$",
+        "Sama dengan $\\ln x \\cdot \\ln #a#$",
+        "Sama dengan $\\ln x + #a#$"
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

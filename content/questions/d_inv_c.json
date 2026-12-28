@@ -1,0 +1,151 @@
+{
+  "owner": "d_inv_c",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#s:f[0]#(#s:f[1]# #a*x#)$ (untuk $x$ yang terdefinisi).",
+      "ans": "sqrt(1-(a*x)**2)",
+      "bad": {
+        "1-a*x": [
+          "b_rad_sum",
+          "$\\sqrt{1-u^2}$ tidak sama dengan $1-u$. Coba $u=0{,}6$: hasilnya $0{,}8$ dan $0{,}4$."
+        ],
+        "a*x": [
+          "",
+          "Itu berlaku untuk $#s:f[2]#(#s:f[1]# #a*x#)$. Di sini fungsi luarnya $#s:f[0]#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Beri nama sudutnya",
+          "line": "y=#s:f[1]# #a*x#\\implies #s:f[2]# y=#a*x#",
+          "skill": "d_inv",
+          "why": "Itulah arti fungsi invers.",
+          "ask": "Kalau $y=#s:f[1]# #a*x#$, berapa $#s:f[2]# y$?",
+          "a": "a*x",
+          "l": "#s:f[2]# y ="
+        },
+        {
+          "do": "Pakai identitas",
+          "skill": "d_pyid",
+          "why": "$\\sin^2y+\\cos^2y=1$.",
+          "ask": "Berapa $#s:f[0]#^2y$?",
+          "a": "1-(a*x)**2",
+          "l": "#s:f[0]#^2y ="
+        },
+        {
+          "do": "Ambil akar positif",
+          "skill": "d_inv_r",
+          "why": "Hasil $#s:f[1]#$ ada di $#s:f[3]#$. Di sana $#s:f[0]#$ tidak negatif.",
+          "ask": "Apa tanda $#s:f[0]# y$ di selang hasil $#s:f[1]#$?",
+          "a": "sqrt(1-(a*x)**2)",
+          "l": "#s:f[0]# y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#s:f[2]# y": "a*x",
+          "#s:f[0]#^2y": "1-(a*x)**2",
+          "#s:f[0]# y": "sqrt(1-(a*x)**2)"
+        }
+      },
+      "params": {
+        "f": [
+          [
+            "\\cos",
+            "\\arcsin",
+            "\\sin",
+            "\\left[-\\frac\\pi2,\\frac\\pi2\\right]"
+          ],
+          [
+            "\\sin",
+            "\\arccos",
+            "\\cos",
+            "\\left[0,\\pi\\right]"
+          ]
+        ],
+        "a": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\tan\\left(\\arcsin \\dfrac{#a#}{#c#}\\right)$",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "Rational(b,a)": [
+          "",
+          "Itu $\\cot$. $\\tan$ adalah sisi depan dibagi sisi samping."
+        ],
+        "Rational(b,c)": [
+          "d_ratio",
+          "Itu $\\cos$ dari sudutnya. $\\tan$ tidak memakai sisi miring."
+        ]
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Gambar segitiganya",
+          "line": "\\sin y=\\frac{#a#}{#c#}:\\quad\\text{depan}=#a#,\\ \\text{miring}=#c#",
+          "skill": "d_ratio",
+          "why": "$y=\\arcsin\\frac{#a#}{#c#}$ adalah sudut dengan sinus itu.",
+          "ask": "Segitiga mana yang punya sinus $\\frac{#a#}{#c#}$?"
+        },
+        {
+          "do": "Cari sisi samping",
+          "line": "\\text{samping}=\\sqrt{#c#^2-#a#^2}=#b#",
+          "skill": "d_pyth",
+          "why": "Pythagoras dengan sisi miring yang diketahui.",
+          "ask": "Berapa panjang sisi ketiga?",
+          "a": "b",
+          "l": "\\text{samping} ="
+        },
+        {
+          "do": "Baca tangen",
+          "skill": "d_ratio",
+          "why": "Sudutnya lancip, jadi semua nilainya positif.",
+          "ask": "Berapa sisi depan dibagi sisi samping?",
+          "a": "Rational(a,b)",
+          "l": "\\tan y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{samping}^2": "b*b",
+          "\\text{samping}": "b",
+          "\\tan y": "Rational(a,b)"
+        }
+      },
+      "params": {
+        "a": [
+          3,
+          5,
+          8,
+          4,
+          12,
+          15,
+          7,
+          24
+        ],
+        "b": [
+          3,
+          5,
+          8,
+          4,
+          12,
+          15,
+          7,
+          24
+        ],
+        "c": [
+          5,
+          13,
+          17,
+          25
+        ]
+      }
+    }
+  ]
+}

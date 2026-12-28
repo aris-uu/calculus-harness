@@ -1,0 +1,71 @@
+{
+  "owner": "b_rat_split",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{x^2 + #a#}{x}$ sama dengan",
+      "right": "$x + \\dfrac{#a#}{x}$",
+      "wrongs": [
+        [
+          "$x + #a#$",
+          "",
+          "$\\frac{x^2}{x}=x$ sudah benar. $#a#$ juga harus dibagi $x$."
+        ],
+        [
+          "$x^2 + #a#$",
+          "",
+          "Itu pembilangnya saja. Coba $x=2$. Apakah nilainya sama?"
+        ],
+        [
+          "$1 + \\dfrac{#a#}{x}$",
+          "b_exp_quot",
+          "Suku kedua sudah benar. Berapa $\\frac{x^2}{x}$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pecah pembilangnya",
+          "line": "\\frac{x^2}{x}+\\frac{#a#}{x}",
+          "why": "Kedua suku memakai penyebut yang sama.",
+          "ask": "Bagaimana setiap suku di atas dibagi?"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "x+\\frac{#a#}{x}",
+          "skill": "b_exp_quot",
+          "why": "Hanya suku pertama yang punya faktor $x$.",
+          "ask": "Suku mana yang masih bisa disederhanakan?"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang BENAR?",
+      "right": "$\\dfrac{x + #a#}{x} = 1 + \\dfrac{#a#}{x}$",
+      "wrongs": [
+        [
+          "$\\dfrac{x}{x + #a#} = 1 + \\dfrac{x}{#a#}$",
+          "",
+          "Coba $x=#a#$. Ruas kiri $\\frac12$, ruas kanan $2$. Yang dipecah di sini penyebutnya."
+        ],
+        [
+          "$\\dfrac{#a#}{x + #a#} = \\dfrac{#a#}{x} + 1$",
+          "",
+          "Coba $x=#a#$. Ruas kiri $\\frac12$, ruas kanan $2$. Yang dipecah di sini penyebutnya."
+        ],
+        [
+          "$\\dfrac{x + #a#}{x} = #a#$",
+          "b_rat_cancel",
+          "Coba $x=1$. Ruas kiri $#1+a#$, ruas kanan $#a#$."
+        ]
+      ],
+      "msg": "Pembilangnya yang dipecah: $\\frac xx+\\frac{#a#}{x}$, dan $\\frac xx=1$.",
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

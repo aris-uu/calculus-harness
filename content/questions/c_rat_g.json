@@ -1,0 +1,63 @@
+{
+  "owner": "c_rat_g",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana grafik $y = \\dfrac{x}{x #+-a#}$?",
+      "right": {
+        "$gen": "rational",
+        "args": {}
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "opposite_asymptote",
+            "args": {}
+          },
+          "",
+          "Nilai $x$ mana yang menolkan $x#+-a#$?"
+        ],
+        [
+          {
+            "$gen": "shifted_reciprocal",
+            "args": {}
+          },
+          "",
+          "Apakah grafik ini melalui titik asal?"
+        ],
+        [
+          {
+            "$gen": "neg_rational",
+            "args": {}
+          },
+          "",
+          "Cek tanda perbandingan koefisien utama."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari asimtot tegak",
+          "line": "x#+-a#=0\\Rightarrow x=#a#",
+          "skill": "c_va",
+          "why": "Pembilang tidak nol di sana, jadi tidak ada faktor yang bisa dicoret.",
+          "ask": "Di mana penyebut nol?"
+        },
+        {
+          "do": "Cari asimtot datar",
+          "line": "y=1",
+          "skill": "c_ha",
+          "why": "Derajat sama dan kedua koefisien utama satu. Grafik juga melalui $(0,0)$.",
+          "ask": "Berapa rasio koefisien utama?"
+        }
+      ],
+      "params": {
+        "a": [
+          -2,
+          -1,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

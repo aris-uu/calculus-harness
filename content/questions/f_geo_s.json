@@ -1,0 +1,25 @@
+{
+  "owner": "f_geo_s",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $1 + #r# + #r**2# + \\cdots + #r#^{#n#}$",
+      "ans": "(r**(n+1)-1)/(r-1)",
+      "bad": {
+        "(r**n-1)/(r-1)": "",
+        "r**(n+1)": ""
+      },
+      "where": "r**n<=260 or r==10 and n<8",
+      "params": {
+        "r": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "n": "4..8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "owner": "x_uts1_7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk membuat sketsa $f(x) = \\dfrac{#2*m*k*x#}{x^2 + #m*m#}$, tentukan asimtot datarnya, titik maksimumnya, dan absis titik belok yang paling kanan.",
+      "ans": [
+        "0",
+        "m",
+        "k",
+        "m*sqrt(3)"
+      ],
+      "bad": {
+        "2*m*k": [
+          "l_atinf",
+          "Derajat penyebut lebih tinggi daripada pembilang. Bagi atas dan bawah dengan $x^2$."
+        ],
+        "m*m": [
+          "b_q_sqrt",
+          "Pembilang $f'$ nol saat $x^2 = #m*m#$. Berapa $x$?"
+        ],
+        "2*k": [
+          "b_eval",
+          "Di $x = #m#$ penyebutnya $#m*m# + #m*m#$, bukan $#m*m#$."
+        ],
+        "3*m*m": [
+          "b_q_sqrt",
+          "$f''$ nol saat $x^2 = #3*m*m#$. Berapa $x$?"
+        ],
+        "-m": [
+          "p_first",
+          "Di sana $f'$ berganti dari negatif ke positif. Itu minimum."
+        ]
+      },
+      "labels": [
+        "asimtot $y =$",
+        "$x_{\\text{maks}} =$",
+        "$y_{\\text{maks}} =$",
+        "$x_{\\text{belok}} =$"
+      ],
+      "where": "not {2*m*k, m*m, 2*k, 3*m*m} & {m, k} and len({2*m*k, m*m, 2*k, 3*m*m})==4",
+      "steps": [
+        {
+          "do": "Limit di tak hingga",
+          "line": "\\lim_{x \\to \\pm\\infty} f(x) = 0",
+          "skill": "l_asym",
+          "why": "Penyebutnya berderajat $2$, pembilangnya berderajat $1$.",
+          "ask": "Ke mana $f(x)$ menuju kalau $x$ sangat besar?"
+        },
+        {
+          "do": "Turunkan",
+          "line": "f'(x) = \\frac{#2*m*k#(x^2 + #m*m#) - #2*m*k*x#\\cdot 2x}{(x^2 + #m*m#)^2} = \\frac{#2*m*k#(#m*m# - x^2)}{(x^2 + #m*m#)^2}",
+          "skill": "t_quot",
+          "why": "Aturan hasil bagi, lalu pembilangnya disederhanakan.",
+          "ask": "Aturan apa yang dipakai?"
+        },
+        {
+          "do": "Cari titik kritis",
+          "line": "#m*m# - x^2 = 0 \\;\\Rightarrow\\; x = \\pm #m#",
+          "skill": "p_crit",
+          "why": "Penyebutnya selalu positif, jadi hanya pembilang yang menentukan.",
+          "ask": "Kapan $f'(x) = 0$?"
+        },
+        {
+          "do": "Pilih yang maksimum",
+          "line": "f' > 0 \\text{ di } (-#m#, #m#), \\quad f' < 0 \\text{ di luarnya}",
+          "skill": "p_first",
+          "why": "Di $x = #m#$ fungsi naik lalu turun.",
+          "ask": "Yang mana maksimum?"
+        },
+        {
+          "do": "Hitung nilainya",
+          "line": "f(#m#) = \\frac{#2*m*m*k#}{#2*m*m#} = #k#",
+          "skill": "b_eval",
+          "why": "Penyebutnya $#m*m# + #m*m#$.",
+          "ask": "Berapa tinggi titik maksimumnya?",
+          "a": "k",
+          "l": "f(#m#) ="
+        },
+        {
+          "do": "Turunan kedua",
+          "line": "f''(x) = \\frac{#4*m*k#x(x^2 - #3*m*m#)}{(x^2 + #m*m#)^3}",
+          "skill": "p_concave",
+          "why": "Di $x = 0$ dan $x^2 = #3*m*m#$. Ketiganya titik belok.",
+          "ask": "Di mana $f''$ berganti tanda?"
+        },
+        {
+          "do": "Ambil yang paling kanan",
+          "skill": "b_rad_simp",
+          "why": "$\\sqrt{#3*m*m#} = #m#\\sqrt{3}$.",
+          "ask": "Berapa akar positif dari $#3*m*m#$?",
+          "a": "m*sqrt(3)",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "2*m*k*(m*m-x**2)/(x**2+m*m)**2",
+          "f''(x)": "4*m*k*x*(x**2-3*m*m)/(x**2+m*m)**3"
+        },
+        "solve": [
+          "x",
+          [
+            "m",
+            "-m"
+          ]
+        ]
+      },
+      "params": {
+        "m": "2..5",
+        "k": "1..6"
+      }
+    }
+  ]
+}

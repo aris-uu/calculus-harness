@@ -1,0 +1,106 @@
+{
+  "owner": "d_uc",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Titik pada lingkaran satuan dengan sudut $#t#$ memiliki koordinat",
+      "right": "$(\\cos #t#, \\sin #t#)$",
+      "wrongs": [
+        [
+          "$(\\sin #t#, \\cos #t#)$",
+          "",
+          "Coba sudut $0$. Titiknya $(1,0)$. Apakah koordinatmu cocok?"
+        ],
+        [
+          "$(#t#, \\sin #t#)$",
+          "",
+          "Itu titik pada grafik fungsi $\\sin$. Pada lingkaran, posisi mendatarnya bukan besar sudutnya."
+        ],
+        [
+          "$(\\tan #t#, 1)$",
+          "",
+          "Titik setinggi $1$ di lingkaran satuan hanya ada di puncaknya. Apakah titik ini selalu di sana?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tarik segitiga",
+          "line": "\\text{miring}=1",
+          "skill": "d_ratio",
+          "why": "Jari-jari menjadi sisi miring segitiga siku-siku, dan panjangnya $1$.",
+          "ask": "Berapa panjang jari-jari ke titik itu?"
+        },
+        {
+          "do": "Baca kedua sisi",
+          "line": "x=\\frac{x}{1}=\\cos #t#,\\quad y=\\frac{y}{1}=\\sin #t#",
+          "skill": "d_ratio",
+          "why": "Karena penyebutnya $1$, perbandingannya sama dengan panjang sisinya. Di kuadran lain, koordinat inilah yang menjadi definisi $\\cos$ dan $\\sin$.",
+          "ask": "Sisi samping dan sisi depan dibagi $1$ menjadi apa?"
+        }
+      ],
+      "params": {
+        "t": [
+          {
+            "$expr": "theta"
+          },
+          {
+            "$expr": "alpha"
+          },
+          {
+            "$expr": "t"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang TIDAK mungkin untuk sudut real $\\theta$?",
+      "right": "$#s:f[0]#\\theta = #a#$",
+      "wrongs": [
+        [
+          "$#s:f[0]#\\theta = -1$",
+          "",
+          "Lingkaran satuan punya titik paling kiri dan paling bawah. Berapa koordinatnya di sana?"
+        ],
+        [
+          "$#s:f[1]#\\theta = 0{,}#b#$",
+          "",
+          "Nilai ini ada di antara $-1$ dan $1$. Adakah titik lingkaran dengan koordinat itu?"
+        ],
+        [
+          "$\\tan\\theta = #a#$",
+          "",
+          "$\\tan\\theta$ adalah $\\sin\\theta$ dibagi $\\cos\\theta$. Seberapa besar hasilnya kalau $\\cos\\theta$ mendekati nol?"
+        ]
+      ],
+      "msg": "$\\sin\\theta$ dan $\\cos\\theta$ adalah koordinat titik pada lingkaran berjari-jari $1$. Nilai $#a#$ berada di luar lingkaran.",
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          6,
+          9
+        ],
+        "f": [
+          [
+            "\\sin",
+            "\\cos"
+          ],
+          [
+            "\\cos",
+            "\\sin"
+          ]
+        ]
+      }
+    }
+  ]
+}

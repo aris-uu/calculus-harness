@@ -1,0 +1,7 @@
+{
+  "skill": "c_decomp3",
+  "idea": "Susun urutan dari masukan sampai keluaran. Setiap hasil sementara menjadi satu masukan untuk operasi berikutnya.",
+  "rule": "x\\mapsto 5x\\mapsto\\cos(5x)\\mapsto(\\cos(5x))^3",
+  "trap": "Pada $\\cos^3(5x)$, yang dipangkatkan tiga adalah nilai cosinus.",
+  "ex": 1
+}

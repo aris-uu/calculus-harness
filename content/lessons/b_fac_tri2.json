@@ -1,0 +1,7 @@
+{
+  "skill": "b_fac_tri2",
+  "idea": "Kalikan koefisien $x^2$ dengan konstantanya, lalu cari dua bilangan dengan hasil kali sebesar itu dan jumlah sebesar koefisien $x$. Pecah suku tengah dengan kedua bilangan itu, lalu keluarkan faktor dua-dua.",
+  "rule": "2x^2+5x-3=2x^2+6x-x-3=2x(x+3)-(x+3)=(2x-1)(x+3)",
+  "trap": "Suku pertama dan terakhir bisa cocok padahal tengahnya tidak. Selalu periksa suku tengahnya.",
+  "ex": 1
+}

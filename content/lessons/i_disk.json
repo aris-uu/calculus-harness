@@ -1,0 +1,47 @@
+{
+  "skill": "i_disk",
+  "idea": "Kalau daerah di bawah kurva diputar mengelilingi sumbu-$x$, setiap irisan tegaknya menjadi cakram. Jari-jarinya adalah tinggi kurva di situ, jadi volumenya integral dari $\\pi R^2$. Geser $t$ untuk melihat jari-jarinya berubah.",
+  "rule": "V=\\pi\\int_a^b R(x)^2\\,dx",
+  "viz": {
+    "x": [
+      -1.5,
+      4
+    ],
+    "y": [
+      -0.5,
+      5
+    ],
+    "fns": [
+      "sqrt(2*x)"
+    ],
+    "sliders": [
+      [
+        "t",
+        0,
+        3,
+        0.1,
+        1.5
+      ]
+    ],
+    "fill_": {
+      "fn": 0,
+      "lo": 0,
+      "hi": 3
+    },
+    "vlines": [
+      "t"
+    ],
+    "pts": [
+      [
+        "t",
+        "sqrt(2*t)"
+      ],
+      [
+        "t",
+        0
+      ]
+    ]
+  },
+  "trap": "Lupa mengkuadratkan jari-jarinya. Luas lingkaran $\\pi R^2$, jadi yang diintegralkan juga $\\pi R^2$.",
+  "ex": 1
+}

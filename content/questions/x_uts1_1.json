@@ -1,0 +1,78 @@
+{
+  "owner": "x_uts1_1",
+  "questions": [
+    {
+      "kind": "numline",
+      "prompt": "Tandai daerah asal $f(x) = \\dfrac{\\sqrt{|#x-a#| - #b#}}{#x-c#}$.",
+      "sets": [
+        [
+          null,
+          "a-b",
+          "(]"
+        ],
+        [
+          "a+b",
+          "c",
+          "[)"
+        ],
+        [
+          "c",
+          null,
+          "()"
+        ]
+      ],
+      "lo": -8,
+      "hi": 10,
+      "where": "c>a+b+1 and a+b!=0 and a-b!=0",
+      "steps": [
+        {
+          "do": "Syarat akar",
+          "line": "|#x-a#| - #b# \\geq 0",
+          "skill": "c_dom_rt",
+          "why": "Isi akar tidak boleh negatif, tetapi boleh nol.",
+          "ask": "Kapan akarnya terdefinisi?"
+        },
+        {
+          "do": "Uraikan nilai mutlak",
+          "line": "#x-a# \\leq -#b# \\text{ atau } #x-a# \\geq #b#",
+          "skill": "b_abs_ineq",
+          "why": "Jarak $u$ dari $0$ paling sedikit $#b#$, jadi ada dua bagian.",
+          "ask": "$|u| \\geq #b#$ berarti $u$ berada di mana?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "x \\leq #a-b# \\text{ atau } x \\geq #a+b#",
+          "skill": "b_ineq",
+          "why": "Pindahkan $#-a#$ ke ruas kanan di kedua bagian.",
+          "ask": "Berapa batas untuk $x$?"
+        },
+        {
+          "do": "Syarat penyebut",
+          "line": "x \\neq #c#",
+          "skill": "b_rat_undef",
+          "why": "Penyebut tidak boleh nol.",
+          "ask": "Syarat apa lagi yang dibawa pecahannya?"
+        },
+        {
+          "do": "Gabungkan",
+          "line": "(-\\infty, #a-b#] \\cup [#a+b#, #c#) \\cup (#c#, \\infty)",
+          "skill": "b_set",
+          "why": "$#c#$ berada di bagian kanan, jadi di sana ada satu titik kosong.",
+          "ask": "Bagian mana yang memenuhi kedua syarat?"
+        }
+      ],
+      "params": {
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "b": "1..4",
+        "c": "1..8"
+      }
+    }
+  ]
+}

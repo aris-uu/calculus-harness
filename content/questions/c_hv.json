@@ -1,0 +1,59 @@
+{
+  "owner": "c_hv",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Garis $y = #a#$ adalah garis",
+      "right": "mendatar, kemiringannya $0$",
+      "wrongs": [
+        [
+          "tegak, kemiringannya $0$",
+          "",
+          "Coba tandai $(0,#a#)$ dan $(1,#a#)$. Bagaimana arah garisnya?"
+        ],
+        [
+          "mendatar, kemiringannya tidak terdefinisi",
+          "",
+          "Pada garis mendatar, yang nol adalah pembilang rumus gradien."
+        ],
+        [
+          "miring, kemiringannya $#a#$",
+          "",
+          "Nilai $#a#$ menyatakan tinggi. Apakah tinggi itu berubah?"
+        ]
+      ],
+      "where": "a!=0",
+      "msg": "Dua titik berbeda pada garis ini punya $\\Delta y=0$ dan $\\Delta x\\ne0$, sehingga gradiennya nol.",
+      "params": {
+        "a": "-9..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kemiringan garis tegak $x = #a#$",
+      "right": "tidak terdefinisi",
+      "wrongs": [
+        [
+          "sama dengan $0$",
+          "",
+          "Apa bedanya $0/1$ dengan $1/0$?"
+        ],
+        [
+          "sama dengan $#a#$",
+          "",
+          "Angka itu menunjukkan letak garis pada sumbu-$x$."
+        ],
+        [
+          "sama dengan $1$",
+          "",
+          "Gradien satu memerlukan perubahan $x$ dan $y$ yang sama dan tak nol."
+        ]
+      ],
+      "where": "a!=0",
+      "msg": "Dua titik berbeda pada garis tegak punya $\\Delta x=0$, sehingga gradiennya memerlukan pembagian dengan nol.",
+      "params": {
+        "a": "-9..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "owner": "b_words",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "“$#a#$ kurangnya dari #s:w[0]# kali suatu bilangan $x$” ditulis",
+      "right": "$#w[1]#x - #a#$",
+      "wrongs": [
+        [
+          "$#a# - #w[1]#x$",
+          "",
+          "Uji dengan $x=10$. $#a#$ kurangnya dari $#10*w[1]#$ adalah $#10*w[1]-a#$. Apa hasil pilihanmu?"
+        ],
+        [
+          "$#w[1]#(x - #a#)$",
+          "",
+          "Di sini $#a#$ dikurangkan sebelum dikali. Menurut kalimatnya, $#a#$ dikurangkan dari apa?"
+        ],
+        [
+          "$#w[1]# - #a#x$",
+          "",
+          "Angka mana yang mengalikan $x$ menurut kalimatnya?"
+        ]
+      ],
+      "where": "a!=w[1]",
+      "steps": [
+        {
+          "do": "Tulis bagian dalamnya",
+          "line": "\\text{#s:w[0]# kali }x=#w[1]#x",
+          "skill": "b_var",
+          "why": "Pengurangannya dilakukan terhadap hasil kali ini, jadi hasil kalinya harus ada dulu.",
+          "ask": "Bagian kalimat mana yang bisa ditulis lebih dulu?"
+        },
+        {
+          "do": "Kurangi",
+          "line": "#w[1]#x-#a#",
+          "why": "Hasilnya harus $#a#$ lebih kecil dari $#w[1]#x$.",
+          "ask": "Mana yang dikurangi, dan mana pengurangnya?"
+        }
+      ],
+      "params": {
+        "a": "2..15",
+        "w": [
+          [
+            "dua",
+            2
+          ],
+          [
+            "tiga",
+            3
+          ],
+          [
+            "empat",
+            4
+          ],
+          [
+            "lima",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Panjang persegi panjang $#a#$ cm lebih dari lebarnya. Jika lebarnya $w$, luasnya adalah",
+      "right": "$w(w + #a#)$",
+      "wrongs": [
+        [
+          "$#a#w$",
+          "",
+          "Itu luas kalau panjangnya tepat $#a#$. Berapa panjangnya kalau $w=10$?"
+        ],
+        [
+          "$w + (w + #a#)$",
+          "",
+          "Kedua sisinya sudah benar. Bagaimana luas dihitung dari kedua sisi?"
+        ],
+        [
+          "$w^2 + #a#$",
+          "b_dist",
+          "Panjangnya $w+#a#$. Seluruhnya dikali $w$, jadi $#a#$ juga ikut dikali."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis panjangnya",
+          "line": "\\text{panjang}=w+#a#",
+          "why": "“$#a#$ cm lebih dari” berarti ditambah $#a#$.",
+          "ask": "Berapa panjangnya kalau lebarnya $w$?"
+        },
+        {
+          "do": "Kalikan kedua sisi",
+          "line": "\\text{luas}=w(w+#a#)",
+          "skill": "b_dist",
+          "why": "Kurung diperlukan supaya seluruh panjang ikut dikalikan.",
+          "ask": "Bagaimana menulis lebar kali panjang?"
+        }
+      ],
+      "params": {
+        "a": "3..25"
+      }
+    }
+  ]
+}

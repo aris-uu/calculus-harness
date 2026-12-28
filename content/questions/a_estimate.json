@@ -1,0 +1,77 @@
+{
+  "owner": "a_estimate",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Tanpa menghitung persis, $#a# \\times #b#$ paling dekat dengan bilangan mana?",
+      "right": "$#r#$",
+      "wrongs": [
+        [
+          "$#r/10#$",
+          "",
+          "Cek jumlah nol. Dua faktor puluhan menyumbang berapa faktor $10$?"
+        ],
+        [
+          "$#r*10#$",
+          "",
+          "Ada berapa faktor $10$ dari kedua pembulatan ke puluhan?"
+        ],
+        [
+          "$#r*2#$",
+          "",
+          "Coba bulatkan masing-masing ke puluhan terdekat. Perlukah hasil kalinya digandakan?"
+        ]
+      ],
+      "let": {
+        "A": "10*floor((a+5)/10)",
+        "B": "10*floor((b+5)/10)",
+        "r": "floor(a/10+Rational(1,2))*10*floor(b/10+Rational(1,2))*10"
+      },
+      "steps": [
+        {
+          "do": "Bulatkan keduanya",
+          "line": "#a#\\approx#A#,\\quad #b#\\approx#B#",
+          "skill": "a_round",
+          "why": "Perubahan kecil pada kedua faktor ini cukup untuk memudahkan perkalian.",
+          "ask": "Puluhan mana yang paling dekat dengan masing-masing faktor?"
+        },
+        {
+          "do": "Kalikan puluhan",
+          "line": "#A/10#\\times#B/10#=#r/100#",
+          "skill": "a_mulmulti",
+          "why": "Setiap pasangan puluhan menyumbang seratus satuan.",
+          "ask": "Berapa hasil kali banyaknya puluhan?",
+          "a": "r/100",
+          "l": "#A/10#\\times#B/10# ="
+        },
+        {
+          "do": "Kembalikan skalanya",
+          "line": "#A#\\times#B#=#r#",
+          "why": "Kedua faktor tadi masing-masing dibagi sepuluh, jadi hasil kalinya perlu dikali seratus.",
+          "ask": "Pilihan mana yang sesuai dengan taksiran itu?"
+        }
+      ],
+      "params": {
+        "a": [
+          49,
+          51,
+          61,
+          79,
+          98,
+          102,
+          198,
+          302,
+          397
+        ],
+        "b": [
+          19,
+          21,
+          39,
+          41,
+          52,
+          68
+        ]
+      }
+    }
+  ]
+}

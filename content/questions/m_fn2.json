@@ -1,0 +1,35 @@
+{
+  "owner": "m_fn2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Garis berkemiringan $#m#$ menyinggung $y = x^2 #+c#$ di titik dengan $x = #a#$. Apa persamaan garisnya?",
+      "ans": "m*(x-a)+a*a+c",
+      "bad": {
+        "m*x+a*a+c": "c_line_pt",
+        "m*(x+a)+a*a+c": "c_line_pt"
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "let": {
+        "m": "2*a"
+      },
+      "params": {
+        "a": [
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "c": [
+          -5,
+          -3,
+          1,
+          4
+        ]
+      }
+    }
+  ]
+}

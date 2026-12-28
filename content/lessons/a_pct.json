@@ -1,0 +1,7 @@
+{
+  "skill": "a_pct",
+  "idea": "Persen berarti per seratus. Hilangkan tanda persen dengan membagi bilangannya dengan seratus.",
+  "rule": "8\\%=\\frac8{100}=0{,}08",
+  "trap": "Persentase di atas $100\\%$ bernilai lebih dari satu.",
+  "ex": 1
+}

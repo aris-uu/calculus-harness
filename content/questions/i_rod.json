@@ -1,0 +1,100 @@
+{
+  "owner": "i_rod",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah batang terletak dari $x=0$ sampai $x=#b#$ m. Massa per meternya $\\rho(x)=#a#+2x$ kg/m. Di mana pusat massanya, dalam meter?",
+      "ans": "M/m",
+      "bad": {
+        "b/2": [
+          "",
+          "Itu titik tengahnya. Batang ini makin berat ke kanan, jadi pusat massanya lebih ke kanan."
+        ],
+        "m/M": [
+          "i_mass1",
+          "Pembagiannya terbalik. $\\bar x$ adalah $M$ dibagi $m$."
+        ]
+      },
+      "labels": [
+        "$\\bar x=$"
+      ],
+      "let": {
+        "m": "a*b+b**2",
+        "M": "a*b**2/2+2*b**3/3"
+      },
+      "steps": [
+        {
+          "do": "Tulis integral massanya",
+          "line": "m=\\int_0^{#b#}(#a#+2x)\\,dx",
+          "why": "Satu potong selebar $dx$ massanya $\\rho(x)\\,dx$.",
+          "ask": "Bagaimana mencari massa total dari massa per meter?"
+        },
+        {
+          "do": "Hitung massanya",
+          "line": "m=\\left[#a#x+x^2\\right]_0^{#b#}=#m#",
+          "skill": "i_ftc2",
+          "why": "$#a#\\cdot #b#+#b#^2=#m#$. Di $x=0$ nol.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "m",
+          "l": "m="
+        },
+        {
+          "do": "Tulis integral momennya",
+          "line": "M=\\int_0^{#b#}x(#a#+2x)\\,dx",
+          "why": "Tiap potong dikali posisinya, $x$. Hasil kalinya $#a#x+2x^2$.",
+          "ask": "Kalikan $\\rho(x)$ dengan posisinya. Apa yang diintegralkan?"
+        },
+        {
+          "do": "Hitung momennya",
+          "line": "M=\\left[\\frac{#a#x^2}2+\\frac{2x^3}3\\right]_0^{#b#}=#M#",
+          "skill": "i_ftc2",
+          "why": "$#a*b**2/2#+#2*b**3/3#=#M#$. Di $x=0$ nol.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "M",
+          "l": "M="
+        },
+        {
+          "do": "Bagi",
+          "line": "\\bar x=\\frac Mm=#M/m#",
+          "skill": "i_mass1",
+          "why": "Hasilnya sedikit di kanan titik tengah, karena batangnya makin berat ke kanan.",
+          "ask": "Berapa $M$ dibagi $m$?",
+          "a": "M/m",
+          "l": "\\bar x="
+        }
+      ],
+      "work": {
+        "vals": {
+          "m": "m",
+          "M": "M",
+          "\\bar x": "M/m"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Massa per meter sebuah batang dijadikan $#a#$ kali lipat di semua titik. Apa yang terjadi pada pusat massanya?",
+      "right": "Tetap di tempat semula",
+      "wrongs": [
+        [
+          "Posisinya menjadi $#a#$ kali semula",
+          "",
+          "$M$ memang menjadi $#a#$ kali lipat, tetapi massa totalnya juga."
+        ],
+        [
+          "Posisinya menjadi $\\frac{1}{#a#}$ kali semula",
+          "",
+          "Massa totalnya memang menjadi $#a#$ kali lipat, tetapi $M$ juga."
+        ]
+      ],
+      "msg": "$M$ dan $m$ sama-sama menjadi $#a#$ kali lipat, jadi $\\frac Mm$ tidak berubah.",
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

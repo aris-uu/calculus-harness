@@ -1,0 +1,25 @@
+{
+  "skill": "i_geom",
+  "idea": "Integral menghitung luas dengan tanda: daerah di atas sumbu-$x$ positif, daerah di bawahnya negatif. Kalau bentuknya segitiga atau lingkaran, cari luasnya dengan rumus biasa, lalu beri tanda.",
+  "rule": "\\int_a^b f(x)\\,dx=A_{\\text{atas}}-A_{\\text{bawah}}\\quad(a<b)",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -3,
+      3
+    ],
+    "fns": [
+      "x"
+    ],
+    "fill_": {
+      "fn": 0,
+      "lo": -2,
+      "hi": 1
+    }
+  },
+  "trap": "Mengira integral selalu positif. Di gambar, $\\int_{-2}^{1}x\\,dx=-\\frac32$, karena segitiga di bawah sumbu lebih besar.",
+  "ex": 1
+}
