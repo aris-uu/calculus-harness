@@ -1,0 +1,7 @@
+{
+  "skill": "t_deriv_const",
+  "idea": "Fungsi konstan selalu memberi nilai yang sama saat $x$ berubah. Grafiknya mendatar, jadi kemiringannya nol.",
+  "rule": "\\frac{d}{dx}c=0",
+  "trap": "Konstanta negatif pun memiliki turunan nol.",
+  "ex": 1
+}

@@ -1,0 +1,36 @@
+{
+  "owner": "a_neg_add_same",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$-#a# + (-#b#)$",
+      "ans": "-a-b",
+      "bad": {
+        "a+b": [
+          "a_neg_add",
+          "Kedua bilangan mengarah ke kiri. Periksa tanda hasilmu."
+        ],
+        "b-a": [
+          "a_neg_add",
+          "Jumlahkan kedua jaraknya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Jumlahkan jarak dari nol",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add"
+        },
+        {
+          "do": "Beri tanda minus",
+          "line": "-(#a#+#b#)=#-a-b#",
+          "skill": "a_neg_add"
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..9"
+      }
+    }
+  ]
+}

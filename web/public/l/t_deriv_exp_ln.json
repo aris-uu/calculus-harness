@@ -1,0 +1,1 @@
+{"idea":"Turunan $e^x$ tetap $e^x$. Turunan $\\ln x$ adalah $1/x$ untuk $x>0$. Pertahankan faktor konstanta.","ex":"t_deriv_exp_ln.1","rule":"(e^x)'=e^x,\\quad(\\ln x)'=\\frac1x","trap":"Perhatikan apakah $x$ berada di pangkat atau di dalam logaritma."}

@@ -1,0 +1,1 @@
+{"idea":"Cari kelipatan persekutuan terkecil dari kedua penyebut. Kamu bisa mulai dari kelipatan penyebut yang lebih besar.","ex":"a_fr_lcd.1","rule":"\\operatorname{KPK}(4,6)=12","trap":"Hasil kali penyebut bisa lebih besar dari KPK."}

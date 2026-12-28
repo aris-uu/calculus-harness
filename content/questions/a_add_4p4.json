@@ -1,0 +1,14 @@
+{
+  "owner": "a_add_4p4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$4 + 4$",
+      "ans": "8",
+      "bad": {
+        "7": "a_add",
+        "9": "a_add"
+      }
+    }
+  ]
+}

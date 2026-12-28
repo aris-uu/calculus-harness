@@ -1,0 +1,87 @@
+{
+  "owner": "t_deriv_exp_ln",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Turunkan $#a#e^x$ terhadap $x$.",
+      "right": "$#a#e^x$",
+      "wrongs": [
+        [
+          "$\\frac{#a#}{x}$",
+          "x_exp_d",
+          "Periksa lagi pasangan fungsi dan turunannya."
+        ],
+        [
+          "$e^x$",
+          "t_lin",
+          "Koefisien $#a#$ tetap mengalikan turunan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Ingat turunan fungsi dasar",
+          "line": "(e^x)'=e^x",
+          "skill": "x_exp_d"
+        },
+        {
+          "do": "Pertahankan koefisien",
+          "line": "(#a#e^x)'=#a#e^x",
+          "skill": "t_lin"
+        }
+      ],
+      "params": {
+        "a": [
+          -7,
+          -4,
+          -2,
+          2,
+          3,
+          5,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Turunkan $#a#\\ln x$ terhadap $x$.",
+      "right": "$\\frac{#a#}{x}$",
+      "wrongs": [
+        [
+          "$#a#e^x$",
+          "x_ln_d",
+          "Periksa lagi pasangan fungsi dan turunannya."
+        ],
+        [
+          "$\\frac1x$",
+          "t_lin",
+          "Koefisien $#a#$ tetap mengalikan turunan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Ingat turunan fungsi dasar",
+          "line": "(\\ln x)'=\\frac1x",
+          "skill": "x_ln_d"
+        },
+        {
+          "do": "Pertahankan koefisien",
+          "line": "(#a#\\ln x)'=\\frac{#a#}{x}",
+          "skill": "t_lin"
+        }
+      ],
+      "params": {
+        "a": [
+          -7,
+          -4,
+          -2,
+          2,
+          3,
+          5,
+          6,
+          8
+        ]
+      }
+    }
+  ]
+}

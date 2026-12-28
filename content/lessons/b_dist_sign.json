@@ -1,0 +1,7 @@
+{
+  "skill": "b_dist_sign",
+  "idea": "Tanda minus di depan kurung mengalikan setiap suku dengan $-1$. Balik tanda setiap suku di dalamnya.",
+  "rule": "-(x-4)=-x+4",
+  "trap": "Cek tanda suku kedua juga.",
+  "ex": 1
+}

@@ -1,0 +1,60 @@
+{
+  "owner": "b_fac_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana faktor yang benar untuk $#expand((x+a)*(x+b))#$?",
+      "right": "$(x#+a#)(x#+b#)$",
+      "wrongs": [
+        [
+          "$(x#+-a#)(x#+-b#)$",
+          "a_neg_add",
+          "Cek jumlah kedua bilangan. Tandanya terbalik."
+        ],
+        [
+          "$(x#+a#)(x#+-b#)$",
+          "a_neg_mul",
+          "Periksa tanda hasil kali kedua konstanta."
+        ],
+        [
+          "$(x#+-a#)(x#+b#)$",
+          "a_neg_mul",
+          "Kalikan kedua konstanta untuk memeriksa tandanya."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cek konstanta",
+          "line": "(#a#)(#b#)=#a*b#",
+          "skill": "a_neg_mul"
+        },
+        {
+          "do": "Cek koefisien suku tengah",
+          "line": "#a#+(#b#)=#a+b#",
+          "skill": "a_neg_add"
+        },
+        {
+          "do": "Tulis faktornya",
+          "line": "#expand((x+a)*(x+b))#=(x#+a#)(x#+b#)",
+          "skill": "b_fac_tri"
+        }
+      ],
+      "params": {
+        "a": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "b": [
+          -6,
+          -5,
+          -4,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "strands": [
     {
       "id": "A",
@@ -424,275 +424,6 @@
       "en": "Hyperbolic functions"
     }
   ],
-  "basics": [
-    {
-      "skill": "a_mulfact",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_neg_add",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_neg_sub",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_neg_mul",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_neg_div",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_pow_neg",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_sqrt",
-      "qs": null,
-      "secs": 4
-    },
-    {
-      "skill": "a_order_neg",
-      "qs": null,
-      "secs": 6
-    },
-    {
-      "skill": "a_fr_simp",
-      "qs": null,
-      "secs": 6
-    },
-    {
-      "skill": "a_fr_mul",
-      "qs": null,
-      "secs": 6
-    },
-    {
-      "skill": "a_fr_add",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "a_fr_div",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "a_fr_neg",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "b_coef_pow",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_like",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_eq1",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_exp_prod",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_exp_quot",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_exp_pow",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_exp_neg",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_exp_negx",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_exp_fr",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "b_dist",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_dist_neg",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_eq2",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_exp_fr_eval",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_exp_radx",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_diffsq",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_fac_ds",
-      "qs": null,
-      "secs": 7
-    },
-    {
-      "skill": "b_dist_sub",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "b_rad_simp",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "b_foil",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "b_sq",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "b_fac_gcf",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "b_fac_tri",
-      "qs": null,
-      "secs": 9
-    },
-    {
-      "skill": "d_rad",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "d_special_r",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "d_axis",
-      "qs": [
-        "d_axis.1",
-        "d_axis.2"
-      ],
-      "secs": 5
-    },
-    {
-      "skill": "e_log_val",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "e_ln",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "e_inv",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "d_ref",
-      "qs": null,
-      "secs": 8
-    },
-    {
-      "skill": "d_tan_val",
-      "qs": null,
-      "secs": 8
-    },
-    {
-      "skill": "t_pow",
-      "qs": [
-        "t_pow.1"
-      ],
-      "secs": 5
-    },
-    {
-      "skill": "t_sincos",
-      "qs": [
-        "t_sincos.1",
-        "t_sincos.2"
-      ],
-      "secs": 5
-    },
-    {
-      "skill": "t_pick",
-      "qs": null,
-      "secs": 5
-    },
-    {
-      "skill": "t_powfr",
-      "qs": [
-        "t_powfr.1",
-        "t_powfr.2"
-      ],
-      "secs": 9
-    },
-    {
-      "skill": "t_lin",
-      "qs": [
-        "t_lin.1"
-      ],
-      "secs": 9
-    },
-    {
-      "skill": "t_trig4",
-      "qs": [
-        "t_trig4.1"
-      ],
-      "secs": 9
-    },
-    {
-      "skill": "p_anti",
-      "qs": [
-        "p_anti.1"
-      ],
-      "secs": 9
-    }
-  ],
   "nodes": [
     {
       "id": "a_place",
@@ -703,7 +434,8 @@
       "lv": 0.3,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_compare",
@@ -716,7 +448,8 @@
       "lv": 0.4,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_round",
@@ -729,7 +462,8 @@
       "lv": 0.7,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_add",
@@ -742,7 +476,8 @@
       "lv": 0.4,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_sub",
@@ -755,7 +490,8 @@
       "lv": 0.5,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_mulfact",
@@ -768,7 +504,11 @@
       "lv": 0.6,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_divfact",
@@ -781,7 +521,8 @@
       "lv": 0.8,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_mulmulti",
@@ -795,7 +536,8 @@
       "lv": 1.0,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_divlong",
@@ -810,7 +552,8 @@
       "lv": 1.2,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_equals",
@@ -823,7 +566,8 @@
       "lv": 0.8,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_props",
@@ -838,7 +582,8 @@
       "lv": 1.2,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_order",
@@ -853,7 +598,8 @@
       "lv": 1.2,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_zero",
@@ -866,7 +612,8 @@
       "lv": 1.1,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_estimate",
@@ -880,7 +627,8 @@
       "lv": 1.4,
       "conf": [],
       "topic": "whole",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_factors",
@@ -893,7 +641,8 @@
       "lv": 1.2,
       "conf": [],
       "topic": "factors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_divis",
@@ -906,7 +655,8 @@
       "lv": 1.4,
       "conf": [],
       "topic": "factors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_prime",
@@ -919,7 +669,8 @@
       "lv": 1.3,
       "conf": [],
       "topic": "factors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_primefac",
@@ -933,7 +684,8 @@
       "lv": 1.6,
       "conf": [],
       "topic": "factors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_gcf",
@@ -948,7 +700,8 @@
         "a_lcm"
       ],
       "topic": "factors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_lcm",
@@ -963,7 +716,8 @@
         "a_gcf"
       ],
       "topic": "factors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_neg_order",
@@ -976,7 +730,8 @@
       "lv": 1.3,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_neg_add",
@@ -990,7 +745,11 @@
       "lv": 1.6,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_neg_sub",
@@ -1003,7 +762,11 @@
       "lv": 1.8,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_neg_mul",
@@ -1017,7 +780,11 @@
       "lv": 1.6,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_neg_div",
@@ -1031,7 +798,11 @@
       "lv": 1.8,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_order_neg",
@@ -1046,7 +817,11 @@
       "lv": 2.0,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_fr_mean",
@@ -1059,7 +834,8 @@
       "lv": 1.2,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_line",
@@ -1072,7 +848,8 @@
       "lv": 1.5,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_equiv",
@@ -1086,7 +863,8 @@
       "lv": 1.4,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_simp",
@@ -1100,7 +878,11 @@
       "lv": 1.7,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_fr_mixed",
@@ -1114,7 +896,8 @@
       "lv": 1.6,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_comp",
@@ -1128,7 +911,8 @@
       "lv": 1.7,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_int",
@@ -1141,7 +925,8 @@
       "lv": 1.5,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_add1",
@@ -1155,7 +940,8 @@
       "lv": 1.5,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_add",
@@ -1170,7 +956,11 @@
       "lv": 2.0,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "a_fr_addint",
@@ -1185,7 +975,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_mul",
@@ -1199,7 +990,11 @@
       "lv": 1.8,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_fr_of",
@@ -1212,7 +1007,8 @@
       "lv": 1.8,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_div",
@@ -1227,7 +1023,11 @@
         "a_fr_mul"
       ],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "a_fr_complex",
@@ -1242,7 +1042,8 @@
       "lv": 2.4,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_sign",
@@ -1256,7 +1057,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_fr_neg",
@@ -1273,7 +1075,11 @@
       "lv": 2.3,
       "conf": [],
       "topic": "fractions",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "a_dec_place",
@@ -1287,7 +1093,8 @@
       "lv": 1.4,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_dec_add",
@@ -1301,7 +1108,8 @@
       "lv": 1.6,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_dec_mul",
@@ -1315,7 +1123,8 @@
       "lv": 1.8,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_dec_div",
@@ -1329,7 +1138,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_dec_fr",
@@ -1344,7 +1154,8 @@
       "lv": 1.9,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_pct",
@@ -1357,7 +1168,8 @@
       "lv": 1.9,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_pct_of",
@@ -1372,7 +1184,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_pct_change",
@@ -1385,7 +1198,8 @@
       "lv": 2.3,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_pct_rev",
@@ -1399,7 +1213,8 @@
       "lv": 2.6,
       "conf": [],
       "topic": "decimals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_ratio",
@@ -1412,7 +1227,8 @@
       "lv": 1.8,
       "conf": [],
       "topic": "ratio",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_proportion",
@@ -1427,7 +1243,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "ratio",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_rate",
@@ -1440,7 +1257,8 @@
       "lv": 2.1,
       "conf": [],
       "topic": "ratio",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_units",
@@ -1454,7 +1272,8 @@
       "lv": 2.2,
       "conf": [],
       "topic": "ratio",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_units2",
@@ -1468,7 +1287,8 @@
       "lv": 2.5,
       "conf": [],
       "topic": "ratio",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_pow",
@@ -1481,7 +1301,8 @@
       "lv": 1.4,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_pow_neg",
@@ -1495,7 +1316,11 @@
       "lv": 2.0,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_pow_frac",
@@ -1509,7 +1334,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_sqrt",
@@ -1522,7 +1348,11 @@
       "lv": 1.7,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_sqrt_est",
@@ -1536,7 +1366,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_cbrt",
@@ -1550,7 +1381,8 @@
       "lv": 2.1,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_sci",
@@ -1564,7 +1396,8 @@
       "lv": 2.1,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_abs",
@@ -1577,7 +1410,8 @@
       "lv": 1.8,
       "conf": [],
       "topic": "negative",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "a_realset",
@@ -1591,7 +1425,8 @@
       "lv": 2.4,
       "conf": [],
       "topic": "powers",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_var",
@@ -1604,7 +1439,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eval",
@@ -1618,7 +1454,8 @@
       "lv": 2.2,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eval_neg",
@@ -1633,7 +1470,8 @@
       "lv": 2.5,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eval_fr",
@@ -1648,7 +1486,8 @@
       "lv": 2.7,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_coef_pow",
@@ -1661,7 +1500,11 @@
       "lv": 2.4,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_terms",
@@ -1675,7 +1518,8 @@
       "lv": 2.2,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_like",
@@ -1689,7 +1533,11 @@
       "lv": 2.4,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_unlike",
@@ -1703,7 +1551,8 @@
       "lv": 2.5,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_dist",
@@ -1717,7 +1566,11 @@
       "lv": 2.5,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_dist_neg",
@@ -1731,7 +1584,11 @@
       "lv": 2.7,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_dist_sub",
@@ -1744,7 +1601,11 @@
       "lv": 2.9,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "b_words",
@@ -1758,7 +1619,8 @@
       "lv": 2.6,
       "conf": [],
       "topic": "expr",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eq_sol",
@@ -1772,7 +1634,8 @@
       "lv": 2.4,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eq1",
@@ -1787,7 +1650,11 @@
       "lv": 2.4,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_eq2",
@@ -1801,7 +1668,11 @@
       "lv": 2.6,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_eq_both",
@@ -1815,7 +1686,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eq_paren",
@@ -1829,7 +1701,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eq_frac",
@@ -1844,7 +1717,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_eq_types",
@@ -1857,7 +1731,8 @@
       "lv": 3.1,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_param",
@@ -1871,7 +1746,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_formula",
@@ -1885,7 +1761,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_formula2",
@@ -1899,7 +1776,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_words_eq",
@@ -1913,7 +1791,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "linear",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_exp_prod",
@@ -1927,7 +1806,11 @@
       "lv": 2.6,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_exp_quot",
@@ -1941,7 +1824,11 @@
       "lv": 2.7,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_exp_pow",
@@ -1956,7 +1843,11 @@
         "b_exp_prod"
       ],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_exp_dist",
@@ -1971,7 +1862,8 @@
       "lv": 2.9,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_exp_zero",
@@ -1984,7 +1876,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_exp_neg",
@@ -1998,7 +1891,11 @@
       "lv": 3.0,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_exp_negx",
@@ -2012,7 +1909,11 @@
       "lv": 3.2,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_exp_fr",
@@ -2027,7 +1928,11 @@
       "lv": 3.3,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_exp_fr_eval",
@@ -2041,7 +1946,11 @@
       "lv": 3.5,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_exp_fr_ops",
@@ -2057,7 +1966,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_exp_radx",
@@ -2071,7 +1981,11 @@
       "lv": 3.6,
       "conf": [],
       "topic": "exponents",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_rad_simp",
@@ -2085,7 +1999,11 @@
       "lv": 2.8,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "b_rad_mul",
@@ -2099,7 +2017,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rad_add",
@@ -2113,7 +2032,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rad_sum",
@@ -2127,7 +2047,8 @@
       "lv": 2.7,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rad_var",
@@ -2141,7 +2062,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_den",
@@ -2155,7 +2077,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_conj",
@@ -2170,7 +2093,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_poly",
@@ -2183,7 +2107,8 @@
       "lv": 2.7,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_poly_add",
@@ -2197,7 +2122,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_foil",
@@ -2211,7 +2137,11 @@
       "lv": 3.0,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "b_sq",
@@ -2224,7 +2154,11 @@
       "lv": 3.1,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "b_diffsq",
@@ -2237,7 +2171,11 @@
       "lv": 3.1,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_polymul",
@@ -2251,7 +2189,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_cube",
@@ -2265,7 +2204,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_gcf",
@@ -2280,7 +2220,11 @@
       "lv": 3.0,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "b_fac_tri",
@@ -2294,7 +2238,11 @@
       "lv": 3.2,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9
+      }
     },
     {
       "id": "b_fac_tri2",
@@ -2307,7 +2255,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_ds",
@@ -2322,7 +2271,11 @@
       "lv": 3.2,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_fac_ps",
@@ -2336,7 +2289,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_group",
@@ -2350,7 +2304,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_cubes",
@@ -2365,7 +2320,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_full",
@@ -2379,7 +2335,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_common",
@@ -2394,7 +2351,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_fac_exp",
@@ -2409,7 +2367,8 @@
       "lv": 4.8,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_zero",
@@ -2423,7 +2382,8 @@
       "lv": 3.1,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_fac",
@@ -2437,7 +2397,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_sqrt",
@@ -2451,7 +2412,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_csq",
@@ -2466,7 +2428,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_form",
@@ -2482,7 +2445,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_disc",
@@ -2495,7 +2459,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_sub",
@@ -2510,7 +2475,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_q_words",
@@ -2524,7 +2490,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "quadratic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_undef",
@@ -2538,7 +2505,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_simp",
@@ -2554,7 +2522,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_cancel",
@@ -2568,7 +2537,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_opp",
@@ -2583,7 +2553,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_mul",
@@ -2597,7 +2568,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_add1",
@@ -2611,7 +2583,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_add",
@@ -2626,7 +2599,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_complex",
@@ -2641,7 +2615,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_split",
@@ -2655,7 +2630,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rat_eq",
@@ -2670,7 +2646,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_rad_eq",
@@ -2685,7 +2662,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "radicals",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_pdiv",
@@ -2700,7 +2678,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_remainder",
@@ -2715,7 +2694,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "polynomials",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_poly_roots",
@@ -2729,7 +2709,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "factoring",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq_not",
@@ -2742,7 +2723,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq",
@@ -2756,7 +2738,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq_flip",
@@ -2770,7 +2753,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq_comp",
@@ -2784,7 +2768,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_set",
@@ -2797,7 +2782,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_sign",
@@ -2812,7 +2798,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq_q",
@@ -2827,7 +2814,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq_poly",
@@ -2841,7 +2829,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_ineq_rat",
@@ -2855,7 +2844,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_abs_def",
@@ -2870,7 +2860,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_abs_eq",
@@ -2884,7 +2875,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_abs_ineq",
@@ -2898,7 +2890,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "ineq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_sys",
@@ -2912,7 +2905,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "systems",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_sys_words",
@@ -2926,7 +2920,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "systems",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_sys_non",
@@ -2940,7 +2935,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "systems",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "b_sys3",
@@ -2953,7 +2949,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "systems",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_coord",
@@ -2966,7 +2963,8 @@
       "lv": 1.8,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_slope",
@@ -2981,7 +2979,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_slope_g",
@@ -2994,7 +2993,8 @@
       "lv": 2.9,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_slope_mean",
@@ -3008,7 +3008,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_line_eq",
@@ -3022,7 +3023,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_line_pt",
@@ -3036,7 +3038,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_line_2pt",
@@ -3049,7 +3052,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_hv",
@@ -3063,7 +3067,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_par",
@@ -3077,7 +3082,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_intercept",
@@ -3091,7 +3097,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_dist",
@@ -3107,7 +3114,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_mid",
@@ -3122,7 +3130,8 @@
       "lv": 2.6,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_circle",
@@ -3136,7 +3145,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_circle_csq",
@@ -3150,7 +3160,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "coords",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_fn",
@@ -3164,7 +3175,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_vert",
@@ -3177,7 +3189,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_fn_eval",
@@ -3192,7 +3205,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_fn_expr",
@@ -3207,7 +3221,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_fn_xh",
@@ -3221,7 +3236,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_fn_notmul",
@@ -3234,7 +3250,8 @@
       "lv": 3.1,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_dq",
@@ -3250,7 +3267,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_avg",
@@ -3264,7 +3282,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_dom_fr",
@@ -3279,7 +3298,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_dom_rt",
@@ -3294,7 +3314,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_dom_mix",
@@ -3309,7 +3330,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_read",
@@ -3323,7 +3345,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_read_sign",
@@ -3337,7 +3360,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_read_inc",
@@ -3351,7 +3375,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_read_ext",
@@ -3364,7 +3389,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_meet",
@@ -3378,7 +3404,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_g_basic",
@@ -3395,7 +3422,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_sh_v",
@@ -3408,7 +3436,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_sh_h",
@@ -3422,7 +3451,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_refl",
@@ -3437,7 +3467,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_str",
@@ -3450,7 +3481,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_transf",
@@ -3464,7 +3496,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_parab",
@@ -3479,7 +3512,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_pw",
@@ -3493,7 +3527,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_pw_g",
@@ -3508,7 +3543,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "graphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_abs_pw",
@@ -3523,7 +3559,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_floor",
@@ -3538,7 +3575,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_ops",
@@ -3552,7 +3590,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_comp",
@@ -3565,7 +3604,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_comp_f",
@@ -3579,7 +3619,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_decomp",
@@ -3593,7 +3634,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_decomp3",
@@ -3607,7 +3649,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_one",
@@ -3621,7 +3664,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_inv",
@@ -3635,7 +3679,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_inv_f",
@@ -3650,7 +3695,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_inv_g",
@@ -3663,7 +3709,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "composition",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_even",
@@ -3678,7 +3725,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "functions",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_end",
@@ -3693,7 +3741,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_mult",
@@ -3707,7 +3756,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_poly_g",
@@ -3721,7 +3771,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_va",
@@ -3736,7 +3787,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_ha",
@@ -3751,7 +3803,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_oblique",
@@ -3765,7 +3818,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_rat_g",
@@ -3780,7 +3834,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "polygraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_var",
@@ -3795,7 +3850,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "modelling",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_model",
@@ -3811,7 +3867,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "modelling",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "c_model_c",
@@ -3826,7 +3883,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "modelling",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_angles",
@@ -3839,7 +3897,8 @@
       "lv": 1.6,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_perim",
@@ -3853,7 +3912,8 @@
       "lv": 1.4,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_area",
@@ -3867,7 +3927,8 @@
       "lv": 1.9,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_area_comp",
@@ -3880,7 +3941,8 @@
       "lv": 2.1,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_circ",
@@ -3894,7 +3956,8 @@
       "lv": 2.2,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_pyth",
@@ -3909,7 +3972,8 @@
       "lv": 2.6,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_sim",
@@ -3923,7 +3987,8 @@
       "lv": 2.6,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_sim_var",
@@ -3937,7 +4002,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_vol",
@@ -3951,7 +4017,8 @@
       "lv": 2.0,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_vol_cyl",
@@ -3966,7 +4033,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_surf",
@@ -3981,7 +4049,8 @@
       "lv": 2.7,
       "conf": [],
       "topic": "geometry",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_rad",
@@ -3996,7 +4065,11 @@
       "lv": 3.0,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "d_arc",
@@ -4009,7 +4082,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_ratio",
@@ -4024,7 +4098,8 @@
       "lv": 3.0,
       "conf": [],
       "topic": "triangles",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_solve",
@@ -4039,7 +4114,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "triangles",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_special_tri",
@@ -4053,7 +4129,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "triangles",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_uc",
@@ -4069,7 +4146,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_quad",
@@ -4083,7 +4161,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_axis",
@@ -4096,7 +4175,15 @@
       "lv": 3.5,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "qs": [
+          "d_axis.1",
+          "d_axis.2"
+        ]
+      }
     },
     {
       "id": "d_special",
@@ -4110,7 +4197,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "triangles",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_special_r",
@@ -4124,7 +4212,11 @@
       "lv": 3.6,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "d_ref",
@@ -4139,7 +4231,11 @@
       "lv": 3.9,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8
+      }
     },
     {
       "id": "d_trig_fn",
@@ -4153,7 +4249,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_trig_pow",
@@ -4167,7 +4264,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_tan",
@@ -4181,7 +4279,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_tan_val",
@@ -4197,7 +4296,11 @@
       "lv": 4.0,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 8
+      }
     },
     {
       "id": "d_period",
@@ -4210,7 +4313,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_parity",
@@ -4224,7 +4328,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "trigfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_g_sin",
@@ -4239,7 +4344,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "triggraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_amp",
@@ -4253,7 +4359,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "triggraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_phase",
@@ -4268,7 +4375,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "triggraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_g_tan",
@@ -4283,7 +4391,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "triggraphs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_pyid",
@@ -4298,7 +4407,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_pyid2",
@@ -4312,7 +4422,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_simp",
@@ -4328,7 +4439,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_cof",
@@ -4342,7 +4454,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_sum",
@@ -4357,7 +4470,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_double",
@@ -4371,7 +4485,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_half",
@@ -4385,7 +4500,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_prod",
@@ -4399,7 +4515,8 @@
       "lv": 4.9,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_verify",
@@ -4413,7 +4530,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "identities",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_eq",
@@ -4428,7 +4546,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "trigeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_eq_q",
@@ -4443,7 +4562,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "trigeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_eq_m",
@@ -4457,7 +4577,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "trigeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_inv",
@@ -4471,7 +4592,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "trigeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_inv_r",
@@ -4486,7 +4608,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "trigeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_inv_c",
@@ -4501,7 +4624,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "trigeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_sinl",
@@ -4515,7 +4639,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "triangles",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "d_cosl",
@@ -4530,7 +4655,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "triangles",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_exp",
@@ -4544,7 +4670,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "expfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_lin_exp",
@@ -4558,7 +4685,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "expfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_exp_g",
@@ -4573,7 +4701,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "expfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_e",
@@ -4587,7 +4716,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "expfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_growth",
@@ -4601,7 +4731,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "expfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_comp",
@@ -4614,7 +4745,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "expfn",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_log",
@@ -4628,7 +4760,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_log_val",
@@ -4642,7 +4775,11 @@
       "lv": 4.1,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "e_ln",
@@ -4656,7 +4793,11 @@
       "lv": 4.1,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "e_inv",
@@ -4670,7 +4811,11 @@
       "lv": 4.2,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "e_log_prod",
@@ -4684,7 +4829,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_log_pow",
@@ -4698,7 +4844,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_log_not",
@@ -4712,7 +4859,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_log_exp",
@@ -4727,7 +4875,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_base",
@@ -4742,7 +4891,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_eq_same",
@@ -4757,7 +4907,8 @@
       "lv": 3.7,
       "conf": [],
       "topic": "expeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_eq_exp",
@@ -4771,7 +4922,8 @@
       "lv": 4.4,
       "conf": [],
       "topic": "expeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_eq_log",
@@ -4786,7 +4938,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "expeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_dom",
@@ -4800,7 +4953,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_log_g",
@@ -4815,7 +4969,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "logs",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "e_app",
@@ -4829,7 +4984,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "expeq",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_seq",
@@ -4842,7 +4998,8 @@
       "lv": 3.3,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_arith",
@@ -4856,7 +5013,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_arith_s",
@@ -4869,7 +5027,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_geo",
@@ -4883,7 +5042,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_geo_s",
@@ -4897,7 +5057,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_geo_inf",
@@ -4910,7 +5071,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_sigma",
@@ -4924,7 +5086,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_sigma_p",
@@ -4939,7 +5102,8 @@
       "lv": 3.9,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_sigma_f",
@@ -4954,7 +5118,8 @@
       "lv": 4.3,
       "conf": [],
       "topic": "sequences",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_fact",
@@ -4968,7 +5133,8 @@
       "lv": 2.8,
       "conf": [],
       "topic": "counting",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_comb",
@@ -4981,7 +5147,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "counting",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_binom",
@@ -4995,7 +5162,8 @@
       "lv": 4.0,
       "conf": [],
       "topic": "counting",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_induct",
@@ -5009,7 +5177,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "logic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_logic",
@@ -5022,7 +5191,8 @@
       "lv": 3.2,
       "conf": [],
       "topic": "logic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_counter",
@@ -5036,7 +5206,8 @@
       "lv": 3.4,
       "conf": [],
       "topic": "logic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_quant",
@@ -5049,7 +5220,8 @@
       "lv": 3.5,
       "conf": [],
       "topic": "logic",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_pf",
@@ -5064,7 +5236,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "rational",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_cx",
@@ -5078,7 +5251,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "complex",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_cx_root",
@@ -5092,7 +5266,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "complex",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_ellipse",
@@ -5106,7 +5281,8 @@
       "lv": 4.2,
       "conf": [],
       "topic": "conics",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_parabola",
@@ -5120,7 +5296,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "conics",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_hyper",
@@ -5134,7 +5311,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "conics",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_conic",
@@ -5148,7 +5326,8 @@
       "lv": 4.7,
       "conf": [],
       "topic": "conics",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_polar",
@@ -5162,7 +5341,8 @@
       "lv": 4.5,
       "conf": [],
       "topic": "polar",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_param",
@@ -5177,7 +5357,8 @@
       "lv": 4.6,
       "conf": [],
       "topic": "polar",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_vec",
@@ -5191,7 +5372,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "vectors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_dot",
@@ -5205,7 +5387,8 @@
       "lv": 4.1,
       "conf": [],
       "topic": "vectors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_mat",
@@ -5218,7 +5401,8 @@
       "lv": 3.6,
       "conf": [],
       "topic": "vectors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "f_det",
@@ -5232,7 +5416,8 @@
       "lv": 3.8,
       "conf": [],
       "topic": "vectors",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_idea",
@@ -5246,7 +5431,8 @@
       "lv": 5.0,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_onesided",
@@ -5260,7 +5446,8 @@
       "lv": 5.1,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_laws",
@@ -5274,7 +5461,8 @@
       "lv": 5.1,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_subst",
@@ -5288,7 +5476,8 @@
       "lv": 5.2,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_form",
@@ -5302,7 +5491,8 @@
       "lv": 5.3,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_factor",
@@ -5316,7 +5506,8 @@
       "lv": 5.4,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_conj",
@@ -5330,7 +5521,8 @@
       "lv": 5.5,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_frac",
@@ -5344,7 +5536,8 @@
       "lv": 5.5,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_pw",
@@ -5358,7 +5551,8 @@
       "lv": 5.3,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_abs",
@@ -5373,7 +5567,8 @@
       "lv": 5.5,
       "conf": [],
       "topic": "limit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_def",
@@ -5388,7 +5583,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "limit_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_def_lin",
@@ -5401,7 +5597,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "limit_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_def_quad",
@@ -5416,7 +5613,8 @@
       "lv": 6.4,
       "conf": [],
       "topic": "limit_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_squeeze",
@@ -5431,7 +5629,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "limit_trig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_sinx",
@@ -5446,7 +5645,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "limit_trig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_trig2",
@@ -5461,7 +5661,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "limit_trig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_cos1",
@@ -5476,7 +5677,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "limit_trig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_atinf",
@@ -5490,7 +5692,8 @@
       "lv": 5.6,
       "conf": [],
       "topic": "limit_inf",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_atinf_rt",
@@ -5504,7 +5707,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "limit_inf",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_atinf_conj",
@@ -5518,7 +5722,8 @@
       "lv": 6.1,
       "conf": [],
       "topic": "limit_inf",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_infinite",
@@ -5533,7 +5738,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "limit_inf",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_asym",
@@ -5548,7 +5754,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "limit_inf",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_cont",
@@ -5562,7 +5769,8 @@
       "lv": 5.6,
       "conf": [],
       "topic": "cont",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_cont_fix",
@@ -5577,7 +5785,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "cont",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_cont_dom",
@@ -5591,7 +5800,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "cont",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_cont_pw",
@@ -5605,7 +5815,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "cont",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "l_ivt",
@@ -5619,7 +5830,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "cont",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_idea",
@@ -5636,7 +5848,8 @@
         "c_avg"
       ],
       "topic": "deriv_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_notation",
@@ -5650,7 +5863,8 @@
       "lv": 5.15,
       "conf": [],
       "topic": "deriv_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_graph",
@@ -5665,7 +5879,8 @@
       "lv": 5.25,
       "conf": [],
       "topic": "deriv_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_def",
@@ -5680,7 +5895,8 @@
       "lv": 5.4,
       "conf": [],
       "topic": "deriv_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_def2",
@@ -5695,7 +5911,8 @@
       "lv": 5.5,
       "conf": [],
       "topic": "deriv_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_diffable",
@@ -5710,7 +5927,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "deriv_def",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_pow",
@@ -5724,7 +5942,14 @@
       "lv": 5.2,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "qs": [
+          "t_pow.1"
+        ]
+      }
     },
     {
       "id": "t_powfr",
@@ -5739,7 +5964,15 @@
       "lv": 5.3,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9,
+        "qs": [
+          "t_powfr.1",
+          "t_powfr.2"
+        ]
+      }
     },
     {
       "id": "t_lin",
@@ -5753,7 +5986,14 @@
       "lv": 5.25,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9,
+        "qs": [
+          "t_lin.1"
+        ]
+      }
     },
     {
       "id": "t_at",
@@ -5768,7 +6008,8 @@
       "lv": 5.3,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_param",
@@ -5783,7 +6024,8 @@
       "lv": 5.35,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_prod",
@@ -5797,7 +6039,8 @@
       "lv": 5.3,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_quot",
@@ -5814,7 +6057,8 @@
         "t_prod"
       ],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_tangent",
@@ -5828,7 +6072,8 @@
       "lv": 5.4,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_slopeat",
@@ -5842,7 +6087,8 @@
       "lv": 5.45,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_smooth",
@@ -5857,7 +6103,8 @@
       "lv": 5.75,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_deflim",
@@ -5871,7 +6118,8 @@
       "lv": 5.45,
       "conf": [],
       "topic": "deriv_rules",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_sincos",
@@ -5887,7 +6135,15 @@
       "lv": 5.4,
       "conf": [],
       "topic": "deriv_trig",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "qs": [
+          "t_sincos.1",
+          "t_sincos.2"
+        ]
+      }
     },
     {
       "id": "t_trig4",
@@ -5903,7 +6159,14 @@
       "lv": 5.55,
       "conf": [],
       "topic": "deriv_trig",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9,
+        "qs": [
+          "t_trig4.1"
+        ]
+      }
     },
     {
       "id": "t_trigmix",
@@ -5919,7 +6182,8 @@
       "lv": 5.6,
       "conf": [],
       "topic": "deriv_trig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_input",
@@ -5935,7 +6199,8 @@
       "lv": 5.4,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_layers",
@@ -5949,7 +6214,8 @@
       "lv": 5.45,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_chain",
@@ -5967,7 +6233,8 @@
         "t_prod"
       ],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_chain_root",
@@ -5982,7 +6249,8 @@
       "lv": 5.65,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_chain_pow",
@@ -5996,7 +6264,8 @@
       "lv": 5.65,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_chain3",
@@ -6011,7 +6280,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_chain_at",
@@ -6026,7 +6296,8 @@
       "lv": 5.75,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_chain_tab",
@@ -6039,7 +6310,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_pick",
@@ -6053,7 +6325,11 @@
       "lv": 5.7,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "t_chain_mix",
@@ -6069,7 +6345,8 @@
       "lv": 5.85,
       "conf": [],
       "topic": "chain",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_high",
@@ -6082,7 +6359,8 @@
       "lv": 5.75,
       "conf": [],
       "topic": "higher",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_motion",
@@ -6097,7 +6375,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "higher",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_throw",
@@ -6111,7 +6390,8 @@
       "lv": 5.85,
       "conf": [],
       "topic": "higher",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_yofx",
@@ -6125,7 +6405,8 @@
       "lv": 5.75,
       "conf": [],
       "topic": "implicit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_implicit",
@@ -6140,7 +6421,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "implicit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_imp_at",
@@ -6155,7 +6437,8 @@
       "lv": 5.95,
       "conf": [],
       "topic": "implicit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_implicit2",
@@ -6171,7 +6454,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "implicit",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_rel_setup",
@@ -6186,7 +6470,8 @@
       "lv": 5.5,
       "conf": [],
       "topic": "related",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_rel_diff",
@@ -6200,7 +6485,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "related",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_related",
@@ -6216,7 +6502,8 @@
       "lv": 6.1,
       "conf": [],
       "topic": "related",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_rel_cone",
@@ -6230,7 +6517,8 @@
       "lv": 6.2,
       "conf": [],
       "topic": "related",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_rel_trig",
@@ -6245,7 +6533,8 @@
       "lv": 6.2,
       "conf": [],
       "topic": "related",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_linapprox",
@@ -6260,7 +6549,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "linapprox",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_diff",
@@ -6274,7 +6564,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "linapprox",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "t_err",
@@ -6289,7 +6580,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "linapprox",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_crit",
@@ -6304,7 +6596,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_absmax",
@@ -6319,7 +6612,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_mono",
@@ -6334,7 +6628,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_concave",
@@ -6350,7 +6645,8 @@
         "p_mono"
       ],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_inflect",
@@ -6364,7 +6660,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_first",
@@ -6378,7 +6675,8 @@
       "lv": 6.1,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_second",
@@ -6393,7 +6691,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_open",
@@ -6408,7 +6707,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "extrema",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt_vars",
@@ -6422,7 +6722,8 @@
       "lv": 5.7,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt_constraint",
@@ -6437,7 +6738,8 @@
       "lv": 5.8,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt_objective",
@@ -6451,7 +6753,8 @@
       "lv": 5.9,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt_model",
@@ -6465,7 +6768,8 @@
       "lv": 6.0,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt_domain",
@@ -6479,7 +6783,8 @@
       "lv": 6.1,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt_check",
@@ -6495,7 +6800,8 @@
       "lv": 6.4,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_opt",
@@ -6510,7 +6816,8 @@
       "lv": 6.5,
       "conf": [],
       "topic": "optim",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_sketch",
@@ -6526,7 +6833,8 @@
       "lv": 6.5,
       "conf": [],
       "topic": "sketch",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_rolle",
@@ -6541,7 +6849,8 @@
       "lv": 6.1,
       "conf": [],
       "topic": "mvt",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_mvt",
@@ -6556,7 +6865,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "mvt",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_anti",
@@ -6571,7 +6881,14 @@
       "lv": 6.0,
       "conf": [],
       "topic": "antideriv",
-      "description": ""
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 9,
+        "qs": [
+          "p_anti.1"
+        ]
+      }
     },
     {
       "id": "p_anti_trig",
@@ -6586,7 +6903,8 @@
       "lv": 6.1,
       "conf": [],
       "topic": "antideriv",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_anti_gen",
@@ -6601,7 +6919,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "antideriv",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_ivp",
@@ -6615,7 +6934,8 @@
       "lv": 6.2,
       "conf": [],
       "topic": "ode",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_motion",
@@ -6629,7 +6949,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "ode",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "p_sep",
@@ -6644,7 +6965,8 @@
       "lv": 6.5,
       "conf": [],
       "topic": "ode",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_sigma_area",
@@ -6659,7 +6981,8 @@
       "lv": 6.3,
       "conf": [],
       "topic": "riemann",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_def",
@@ -6673,7 +6996,8 @@
       "lv": 6.5,
       "conf": [],
       "topic": "riemann",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_geom",
@@ -6688,7 +7012,8 @@
       "lv": 6.5,
       "conf": [],
       "topic": "riemann",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_prop",
@@ -6702,7 +7027,8 @@
       "lv": 6.5,
       "conf": [],
       "topic": "riemann",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_ftc1",
@@ -6717,7 +7043,8 @@
       "lv": 6.7,
       "conf": [],
       "topic": "ftc",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_ftc1_chain",
@@ -6731,7 +7058,8 @@
       "lv": 6.8,
       "conf": [],
       "topic": "ftc",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_ftc2",
@@ -6746,7 +7074,8 @@
       "lv": 6.9,
       "conf": [],
       "topic": "ftc",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_sub",
@@ -6762,7 +7091,8 @@
       "lv": 6.9,
       "conf": [],
       "topic": "subst",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_sub_def",
@@ -6776,7 +7106,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "subst",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_sym",
@@ -6790,7 +7121,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "mvtint",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_mvt",
@@ -6805,7 +7137,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "mvtint",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_trap",
@@ -6818,7 +7151,8 @@
       "lv": 6.7,
       "conf": [],
       "topic": "numint",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_simpson",
@@ -6833,7 +7167,8 @@
         "i_trap"
       ],
       "topic": "numint",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_error",
@@ -6847,7 +7182,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "numint",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_area",
@@ -6862,7 +7198,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "area",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_area_split",
@@ -6876,7 +7213,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "area",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_area_y",
@@ -6891,7 +7229,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "area",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_slice",
@@ -6906,7 +7245,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "volume",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_disk",
@@ -6920,7 +7260,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "volume",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_washer",
@@ -6934,7 +7275,8 @@
       "lv": 7.2,
       "conf": [],
       "topic": "volume",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_shell",
@@ -6949,7 +7291,8 @@
       "lv": 7.2,
       "conf": [],
       "topic": "volume",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_arclen",
@@ -6964,7 +7307,8 @@
       "lv": 7.2,
       "conf": [],
       "topic": "arclen",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_arc_param",
@@ -6979,7 +7323,8 @@
       "lv": 7.3,
       "conf": [],
       "topic": "arclen",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_work_spring",
@@ -6994,7 +7339,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "work",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_work_pump",
@@ -7008,7 +7354,8 @@
       "lv": 7.2,
       "conf": [],
       "topic": "work",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_mass1",
@@ -7022,7 +7369,8 @@
       "lv": 6.9,
       "conf": [],
       "topic": "mass",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_rod",
@@ -7036,7 +7384,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "mass",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "i_mass2",
@@ -7050,7 +7399,8 @@
       "lv": 7.3,
       "conf": [],
       "topic": "mass",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_ln_d",
@@ -7064,7 +7414,8 @@
       "lv": 6.6,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_ln_int",
@@ -7078,7 +7429,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_ln_pdiv",
@@ -7092,7 +7444,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_logdiff",
@@ -7106,7 +7459,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_inv",
@@ -7121,7 +7475,8 @@
       "lv": 6.6,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_inv_d",
@@ -7135,7 +7490,8 @@
       "lv": 6.9,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_exp_d",
@@ -7150,7 +7506,8 @@
       "lv": 6.6,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_exp_app",
@@ -7167,7 +7524,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_exp_int",
@@ -7181,7 +7539,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_gen_exp",
@@ -7197,7 +7556,8 @@
         "t_pow"
       ],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_gen_log",
@@ -7211,7 +7571,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_powtower",
@@ -7227,7 +7588,8 @@
         "x_gen_exp"
       ],
       "topic": "lnexp",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_e_lim",
@@ -7242,7 +7604,8 @@
       "lv": 6.8,
       "conf": [],
       "topic": "growth",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_growth",
@@ -7257,7 +7620,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "growth",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_cooling",
@@ -7270,7 +7634,8 @@
       "lv": 7.3,
       "conf": [],
       "topic": "growth",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_ode1_mu",
@@ -7285,7 +7650,8 @@
       "lv": 7.1,
       "conf": [],
       "topic": "ode1",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_ode1",
@@ -7299,7 +7665,8 @@
       "lv": 7.3,
       "conf": [],
       "topic": "ode1",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_ode1_mix",
@@ -7312,7 +7679,8 @@
       "lv": 7.5,
       "conf": [],
       "topic": "ode1",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_invtrig",
@@ -7326,7 +7694,8 @@
       "lv": 6.6,
       "conf": [],
       "topic": "invtrig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_invtrig_d",
@@ -7341,7 +7710,8 @@
       "lv": 6.9,
       "conf": [],
       "topic": "invtrig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_invtrig_int",
@@ -7358,7 +7728,8 @@
         "x_ln_int"
       ],
       "topic": "invtrig",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_hyp",
@@ -7373,7 +7744,8 @@
       "lv": 6.6,
       "conf": [],
       "topic": "hyper",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_hyp_d",
@@ -7389,7 +7761,8 @@
         "t_sincos"
       ],
       "topic": "hyper",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_hyp_int",
@@ -7403,7 +7776,8 @@
       "lv": 7.0,
       "conf": [],
       "topic": "hyper",
-      "description": ""
+      "description": "",
+      "kind": "concept"
     },
     {
       "id": "x_hyp_inv",
@@ -7419,7 +7793,3209 @@
       "lv": 7.2,
       "conf": [],
       "topic": "hyper",
-      "description": ""
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "a_mul_2x2",
+      "strand": "A",
+      "title": "2 × 2",
+      "en": "2 × 2",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p2",
+      "strand": "A",
+      "title": "2 + 2",
+      "en": "2 + 2",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x3",
+      "strand": "A",
+      "title": "2 × 3",
+      "en": "2 × 3",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p3",
+      "strand": "A",
+      "title": "2 + 3",
+      "en": "2 + 3",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x4",
+      "strand": "A",
+      "title": "2 × 4",
+      "en": "2 × 4",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p4",
+      "strand": "A",
+      "title": "2 + 4",
+      "en": "2 + 4",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x5",
+      "strand": "A",
+      "title": "2 × 5",
+      "en": "2 × 5",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p5",
+      "strand": "A",
+      "title": "2 + 5",
+      "en": "2 + 5",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x6",
+      "strand": "A",
+      "title": "2 × 6",
+      "en": "2 × 6",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p6",
+      "strand": "A",
+      "title": "2 + 6",
+      "en": "2 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x7",
+      "strand": "A",
+      "title": "2 × 7",
+      "en": "2 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p7",
+      "strand": "A",
+      "title": "2 + 7",
+      "en": "2 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x8",
+      "strand": "A",
+      "title": "2 × 8",
+      "en": "2 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p8",
+      "strand": "A",
+      "title": "2 + 8",
+      "en": "2 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x9",
+      "strand": "A",
+      "title": "2 × 9",
+      "en": "2 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_2p9",
+      "strand": "A",
+      "title": "2 + 9",
+      "en": "2 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x3",
+      "strand": "A",
+      "title": "3 × 3",
+      "en": "3 × 3",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p3",
+      "strand": "A",
+      "title": "3 + 3",
+      "en": "3 + 3",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x4",
+      "strand": "A",
+      "title": "3 × 4",
+      "en": "3 × 4",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p4",
+      "strand": "A",
+      "title": "3 + 4",
+      "en": "3 + 4",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x5",
+      "strand": "A",
+      "title": "3 × 5",
+      "en": "3 × 5",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p5",
+      "strand": "A",
+      "title": "3 + 5",
+      "en": "3 + 5",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x6",
+      "strand": "A",
+      "title": "3 × 6",
+      "en": "3 × 6",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p6",
+      "strand": "A",
+      "title": "3 + 6",
+      "en": "3 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x7",
+      "strand": "A",
+      "title": "3 × 7",
+      "en": "3 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p7",
+      "strand": "A",
+      "title": "3 + 7",
+      "en": "3 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x8",
+      "strand": "A",
+      "title": "3 × 8",
+      "en": "3 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p8",
+      "strand": "A",
+      "title": "3 + 8",
+      "en": "3 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x9",
+      "strand": "A",
+      "title": "3 × 9",
+      "en": "3 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_3p9",
+      "strand": "A",
+      "title": "3 + 9",
+      "en": "3 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          3,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x4",
+      "strand": "A",
+      "title": "4 × 4",
+      "en": "4 × 4",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_4p4",
+      "strand": "A",
+      "title": "4 + 4",
+      "en": "4 + 4",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          4,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x5",
+      "strand": "A",
+      "title": "4 × 5",
+      "en": "4 × 5",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_4p5",
+      "strand": "A",
+      "title": "4 + 5",
+      "en": "4 + 5",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          4,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x6",
+      "strand": "A",
+      "title": "4 × 6",
+      "en": "4 × 6",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_4p6",
+      "strand": "A",
+      "title": "4 + 6",
+      "en": "4 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          4,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x7",
+      "strand": "A",
+      "title": "4 × 7",
+      "en": "4 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_4p7",
+      "strand": "A",
+      "title": "4 + 7",
+      "en": "4 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          4,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x8",
+      "strand": "A",
+      "title": "4 × 8",
+      "en": "4 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_4p8",
+      "strand": "A",
+      "title": "4 + 8",
+      "en": "4 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          4,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x9",
+      "strand": "A",
+      "title": "4 × 9",
+      "en": "4 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_4p9",
+      "strand": "A",
+      "title": "4 + 9",
+      "en": "4 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          4,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x5",
+      "strand": "A",
+      "title": "5 × 5",
+      "en": "5 × 5",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_5p5",
+      "strand": "A",
+      "title": "5 + 5",
+      "en": "5 + 5",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          5,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x6",
+      "strand": "A",
+      "title": "5 × 6",
+      "en": "5 × 6",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_5p6",
+      "strand": "A",
+      "title": "5 + 6",
+      "en": "5 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          5,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x7",
+      "strand": "A",
+      "title": "5 × 7",
+      "en": "5 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_5p7",
+      "strand": "A",
+      "title": "5 + 7",
+      "en": "5 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          5,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x8",
+      "strand": "A",
+      "title": "5 × 8",
+      "en": "5 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_5p8",
+      "strand": "A",
+      "title": "5 + 8",
+      "en": "5 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          5,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x9",
+      "strand": "A",
+      "title": "5 × 9",
+      "en": "5 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_5p9",
+      "strand": "A",
+      "title": "5 + 9",
+      "en": "5 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          5,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x6",
+      "strand": "A",
+      "title": "6 × 6",
+      "en": "6 × 6",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_6p6",
+      "strand": "A",
+      "title": "6 + 6",
+      "en": "6 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          6,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x7",
+      "strand": "A",
+      "title": "6 × 7",
+      "en": "6 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_6p7",
+      "strand": "A",
+      "title": "6 + 7",
+      "en": "6 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          6,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x8",
+      "strand": "A",
+      "title": "6 × 8",
+      "en": "6 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_6p8",
+      "strand": "A",
+      "title": "6 + 8",
+      "en": "6 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          6,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x9",
+      "strand": "A",
+      "title": "6 × 9",
+      "en": "6 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_6p9",
+      "strand": "A",
+      "title": "6 + 9",
+      "en": "6 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          6,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_7x7",
+      "strand": "A",
+      "title": "7 × 7",
+      "en": "7 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          7,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_7p7",
+      "strand": "A",
+      "title": "7 + 7",
+      "en": "7 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          7,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_7x8",
+      "strand": "A",
+      "title": "7 × 8",
+      "en": "7 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          7,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_7p8",
+      "strand": "A",
+      "title": "7 + 8",
+      "en": "7 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          7,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_7x9",
+      "strand": "A",
+      "title": "7 × 9",
+      "en": "7 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          7,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_7p9",
+      "strand": "A",
+      "title": "7 + 9",
+      "en": "7 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          7,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_8x8",
+      "strand": "A",
+      "title": "8 × 8",
+      "en": "8 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          8,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_8p8",
+      "strand": "A",
+      "title": "8 + 8",
+      "en": "8 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          8,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_8x9",
+      "strand": "A",
+      "title": "8 × 9",
+      "en": "8 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          8,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_8p9",
+      "strand": "A",
+      "title": "8 + 9",
+      "en": "8 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          8,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_9x9",
+      "strand": "A",
+      "title": "9 × 9",
+      "en": "9 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          9,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_9p9",
+      "strand": "A",
+      "title": "9 + 9",
+      "en": "9 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          9,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m9",
+      "strand": "A",
+      "title": "11 − 9",
+      "en": "11 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m8",
+      "strand": "A",
+      "title": "11 − 8",
+      "en": "11 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m9",
+      "strand": "A",
+      "title": "12 − 9",
+      "en": "12 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m7",
+      "strand": "A",
+      "title": "11 − 7",
+      "en": "11 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m8",
+      "strand": "A",
+      "title": "12 − 8",
+      "en": "12 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_13m9",
+      "strand": "A",
+      "title": "13 − 9",
+      "en": "13 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m6",
+      "strand": "A",
+      "title": "11 − 6",
+      "en": "11 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m7",
+      "strand": "A",
+      "title": "12 − 7",
+      "en": "12 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_13m8",
+      "strand": "A",
+      "title": "13 − 8",
+      "en": "13 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_14m9",
+      "strand": "A",
+      "title": "14 − 9",
+      "en": "14 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m5",
+      "strand": "A",
+      "title": "11 − 5",
+      "en": "11 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m6",
+      "strand": "A",
+      "title": "12 − 6",
+      "en": "12 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_13m7",
+      "strand": "A",
+      "title": "13 − 7",
+      "en": "13 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_14m8",
+      "strand": "A",
+      "title": "14 − 8",
+      "en": "14 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_15m9",
+      "strand": "A",
+      "title": "15 − 9",
+      "en": "15 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m4",
+      "strand": "A",
+      "title": "11 − 4",
+      "en": "11 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m5",
+      "strand": "A",
+      "title": "12 − 5",
+      "en": "12 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_13m6",
+      "strand": "A",
+      "title": "13 − 6",
+      "en": "13 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_14m7",
+      "strand": "A",
+      "title": "14 − 7",
+      "en": "14 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_15m8",
+      "strand": "A",
+      "title": "15 − 8",
+      "en": "15 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_16m9",
+      "strand": "A",
+      "title": "16 − 9",
+      "en": "16 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m3",
+      "strand": "A",
+      "title": "11 − 3",
+      "en": "11 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m4",
+      "strand": "A",
+      "title": "12 − 4",
+      "en": "12 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_13m5",
+      "strand": "A",
+      "title": "13 − 5",
+      "en": "13 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_14m6",
+      "strand": "A",
+      "title": "14 − 6",
+      "en": "14 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_15m7",
+      "strand": "A",
+      "title": "15 − 7",
+      "en": "15 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_16m8",
+      "strand": "A",
+      "title": "16 − 8",
+      "en": "16 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_17m9",
+      "strand": "A",
+      "title": "17 − 9",
+      "en": "17 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_11m2",
+      "strand": "A",
+      "title": "11 − 2",
+      "en": "11 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_12m3",
+      "strand": "A",
+      "title": "12 − 3",
+      "en": "12 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_13m4",
+      "strand": "A",
+      "title": "13 − 4",
+      "en": "13 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_14m5",
+      "strand": "A",
+      "title": "14 − 5",
+      "en": "14 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_15m6",
+      "strand": "A",
+      "title": "15 − 6",
+      "en": "15 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_16m7",
+      "strand": "A",
+      "title": "16 − 7",
+      "en": "16 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_17m8",
+      "strand": "A",
+      "title": "17 − 8",
+      "en": "17 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_18m9",
+      "strand": "A",
+      "title": "18 − 9",
+      "en": "18 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_2",
+      "strand": "A",
+      "title": "2² dan √4",
+      "en": "2² and √4",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_3",
+      "strand": "A",
+      "title": "3² dan √9",
+      "en": "3² and √9",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_4",
+      "strand": "A",
+      "title": "4² dan √16",
+      "en": "4² and √16",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_5",
+      "strand": "A",
+      "title": "5² dan √25",
+      "en": "5² and √25",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_6",
+      "strand": "A",
+      "title": "6² dan √36",
+      "en": "6² and √36",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_7",
+      "strand": "A",
+      "title": "7² dan √49",
+      "en": "7² and √49",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_8",
+      "strand": "A",
+      "title": "8² dan √64",
+      "en": "8² and √64",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_9",
+      "strand": "A",
+      "title": "9² dan √81",
+      "en": "9² and √81",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_10",
+      "strand": "A",
+      "title": "10² dan √100",
+      "en": "10² and √100",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_11",
+      "strand": "A",
+      "title": "11² dan √121",
+      "en": "11² and √121",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_12",
+      "strand": "A",
+      "title": "12² dan √144",
+      "en": "12² and √144",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_13",
+      "strand": "A",
+      "title": "13² dan √169",
+      "en": "13² and √169",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          13
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_14",
+      "strand": "A",
+      "title": "14² dan √196",
+      "en": "14² and √196",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          14
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_15",
+      "strand": "A",
+      "title": "15² dan √225",
+      "en": "15² and √225",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          15
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_neg_add_same",
+      "strand": "A",
+      "title": "Menjumlahkan dua bilangan negatif",
+      "en": "Adding two negative numbers",
+      "req": [
+        "a_neg_add"
+      ],
+      "lv": 1.6,
+      "conf": [],
+      "topic": "negative",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3
+      }
+    },
+    {
+      "id": "a_neg_add_diff",
+      "strand": "A",
+      "title": "Menjumlahkan bilangan berbeda tanda",
+      "en": "Adding numbers with opposite signs",
+      "req": [
+        "a_neg_add"
+      ],
+      "lv": 1.6,
+      "conf": [],
+      "topic": "negative",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3.5
+      }
+    },
+    {
+      "id": "a_neg_sub_neg",
+      "strand": "A",
+      "title": "Mengurangi dengan bilangan negatif",
+      "en": "Subtracting a negative number",
+      "req": [
+        "a_neg_sub"
+      ],
+      "lv": 1.8,
+      "conf": [],
+      "topic": "negative",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3.5
+      }
+    },
+    {
+      "id": "a_neg_mul_sign",
+      "strand": "A",
+      "title": "Tanda hasil kali bilangan bulat",
+      "en": "Sign of an integer product",
+      "req": [
+        "a_neg_mul"
+      ],
+      "lv": 1.6,
+      "conf": [],
+      "topic": "negative",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3
+      }
+    },
+    {
+      "id": "a_fr_cancel",
+      "strand": "A",
+      "title": "Mencoret faktor yang sama",
+      "en": "Cancelling common factors",
+      "req": [
+        "a_fr_simp"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "a_fr_recip",
+      "strand": "A",
+      "title": "Kebalikan pecahan",
+      "en": "Reciprocal of a fraction",
+      "req": [
+        "a_fr_div"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3
+      }
+    },
+    {
+      "id": "a_fr_lcd",
+      "strand": "A",
+      "title": "Penyebut persekutuan terkecil",
+      "en": "Least common denominator",
+      "req": [
+        "a_fr_add",
+        "a_gcf"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "b_exp_zero_one",
+      "strand": "B",
+      "title": "Pangkat nol dan satu",
+      "en": "Exponents zero and one",
+      "req": [
+        "b_exp_zero"
+      ],
+      "lv": 2.8,
+      "conf": [],
+      "topic": "exponents",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3
+      }
+    },
+    {
+      "id": "b_exp_neg_flip",
+      "strand": "B",
+      "title": "Membalik pecahan berpangkat negatif",
+      "en": "Flipping a fraction with a negative exponent",
+      "req": [
+        "b_exp_neg",
+        "a_fr_recip"
+      ],
+      "lv": 3.0,
+      "conf": [],
+      "topic": "exponents",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "b_rad_sq",
+      "strand": "B",
+      "title": "Mengeluarkan faktor kuadrat dari akar",
+      "en": "Taking square factors out of radicals",
+      "req": [
+        "b_rad_simp"
+      ],
+      "lv": 2.8,
+      "conf": [],
+      "topic": "radicals",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "b_fac_sign",
+      "strand": "B",
+      "title": "Menentukan tanda dalam faktor kuadrat",
+      "en": "Choosing signs in quadratic factors",
+      "req": [
+        "b_fac_tri"
+      ],
+      "lv": 3.2,
+      "conf": [],
+      "topic": "factoring",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
+    },
+    {
+      "id": "b_dist_sign",
+      "strand": "B",
+      "title": "Membuka kurung dengan tanda minus",
+      "en": "Distributing a minus sign",
+      "req": [
+        "b_dist_neg"
+      ],
+      "lv": 2.7,
+      "conf": [],
+      "topic": "expr",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
+    },
+    {
+      "id": "d_sin_special",
+      "strand": "D",
+      "title": "Nilai sinus sudut istimewa",
+      "en": "Special-angle sine values",
+      "req": [
+        "d_special_r"
+      ],
+      "lv": 3.6,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
+    },
+    {
+      "id": "d_cos_special",
+      "strand": "D",
+      "title": "Nilai kosinus sudut istimewa",
+      "en": "Special-angle cosine values",
+      "req": [
+        "d_special_r"
+      ],
+      "lv": 3.6,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
+    },
+    {
+      "id": "d_quad_sign",
+      "strand": "D",
+      "title": "Tanda fungsi trigonometri per kuadran",
+      "en": "Signs of trig functions by quadrant",
+      "req": [
+        "d_quad"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3.5
+      }
+    },
+    {
+      "id": "e_exp_val",
+      "strand": "E",
+      "title": "Nilai fungsi eksponen sederhana",
+      "en": "Simple exponential values",
+      "req": [
+        "e_exp"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "logs",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3
+      }
+    },
+    {
+      "id": "e_log_split",
+      "strand": "E",
+      "title": "Menguraikan logaritma hasil kali dan bagi",
+      "en": "Splitting logarithms of products and quotients",
+      "req": [
+        "e_log_prod",
+        "e_ln"
+      ],
+      "lv": 4.2,
+      "conf": [],
+      "topic": "logs",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "t_deriv_const",
+      "strand": "T",
+      "title": "Turunan konstanta",
+      "en": "Derivative of a constant",
+      "req": [
+        "t_pow"
+      ],
+      "lv": 5.2,
+      "conf": [],
+      "topic": "deriv_rules",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3
+      }
+    },
+    {
+      "id": "t_deriv_negpow",
+      "strand": "T",
+      "title": "Turunan pangkat negatif",
+      "en": "Derivatives of negative powers",
+      "req": [
+        "t_powfr"
+      ],
+      "lv": 5.3,
+      "conf": [],
+      "topic": "deriv_rules",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "t_deriv_sqrt",
+      "strand": "T",
+      "title": "Turunan kelipatan akar kuadrat",
+      "en": "Derivatives of square-root multiples",
+      "req": [
+        "t_powfr"
+      ],
+      "lv": 5.3,
+      "conf": [],
+      "topic": "deriv_rules",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "t_deriv_exp_ln",
+      "strand": "T",
+      "title": "Turunan eˣ dan ln x",
+      "en": "Derivatives of eˣ and ln x",
+      "req": [
+        "x_exp_d",
+        "x_ln_d"
+      ],
+      "lv": 6.6,
+      "conf": [],
+      "topic": "deriv_rules",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
+    },
+    {
+      "id": "p_anti_trig_basic",
+      "strand": "P",
+      "title": "Antiturunan sinus dan kosinus",
+      "en": "Sine and cosine antiderivatives",
+      "req": [
+        "p_anti_trig"
+      ],
+      "lv": 6.1,
+      "conf": [],
+      "topic": "antideriv",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "p_anti_exp_inv",
+      "strand": "P",
+      "title": "Antiturunan eˣ dan 1/x",
+      "en": "Antiderivatives of eˣ and 1/x",
+      "req": [
+        "x_exp_int"
+      ],
+      "lv": 7.0,
+      "conf": [],
+      "topic": "antideriv",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     }
   ],
   "combos": [

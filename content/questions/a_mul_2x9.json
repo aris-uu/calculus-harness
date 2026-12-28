@@ -1,0 +1,25 @@
+{
+  "owner": "a_mul_2x9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2 \\times 9$",
+      "ans": "18",
+      "bad": {
+        "9": "a_mulfact",
+        "27": "a_mulfact",
+        "11": "a_mulfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$9 \\times 2$",
+      "ans": "18",
+      "bad": {
+        "9": "a_mulfact",
+        "27": "a_mulfact",
+        "11": "a_mulfact"
+      }
+    }
+  ]
+}

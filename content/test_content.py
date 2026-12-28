@@ -15,8 +15,8 @@ import schema
 from studio_cli import preview
 
 ROOT = dsl.ROOT
-GOLDEN_COUNTS = dict(strands=11, topics=73, skills=470, lessons=420, templates=1187,
-                     combos=84, exams=51, quizzes=8, basics=50)
+GOLDEN_COUNTS = dict(strands=11, topics=73, concepts=420, skills=195, atomicSkills=122,
+                     lessons=443, templates=1406, combos=84, exams=51, quizzes=8)
 
 
 def cli(*args, data=None):
@@ -111,15 +111,126 @@ class Validation(unittest.TestCase):
     def test_graph(self):
         c = schema.read(ROOT / "curriculum.json")
         ids = schema.validate_curriculum(c)
-        self.assertEqual(len(ids["nodes"]), 470)
+        self.assertEqual(len(ids["nodes"]), 615)
         for group, key, value in (("nodes", "req", ["missing"]), ("nodes", "topic", "missing"),
                                   ("nodes", "req", [c["nodes"][0]["id"]]), ("nodes", "lv", -1),
-                                  ("basics", "secs", 0), ("combos", "uses", ["missing"]),
+                                  ("combos", "uses", ["missing"]),
                                   ("exams", "topics", ["missing"]), ("quizzes", "items", ["missing"])):
             bad = copy.deepcopy(c)
             bad[group][0][key] = value
             with self.subTest(group=group, key=key), self.assertRaises(schema.Invalid):
                 schema.validate_curriculum(bad)
+
+    def test_kind_and_auto(self):
+        c = schema.read(ROOT / "curriculum.json")
+        index = {n["id"]: i for i, n in enumerate(c["nodes"])}
+        concept = next(n["id"] for n in c["nodes"] if n["kind"] == "concept")
+
+        def rejects(path, change):
+            bad = copy.deepcopy(c)
+            change(bad, {k: bad["nodes"][i] for k, i in index.items()})
+            with self.assertRaises(schema.Invalid) as caught:
+                schema.validate_curriculum(bad)
+            self.assertTrue(caught.exception.path.endswith(path), caught.exception)
+
+        for version in (1, 3, "2", True, 2.0):
+            with self.subTest(version=version):
+                rejects("version", lambda bad, n: bad.update(version=version))
+        rejects("basics", lambda bad, n: bad.update(basics=[]))
+        for kind in ("basic", None, []):
+            with self.subTest(kind=kind):
+                rejects(".kind", lambda bad, n: n["a_sqrt"].update(kind=kind))
+        rejects(".kind", lambda bad, n: n["a_sqrt"].pop("kind"))
+        rejects(".auto", lambda bad, n: n["a_sqrt"].pop("auto"))
+        for auto in (None, {"secs": 4}):
+            rejects(".auto", lambda bad, n: n[concept].update(auto=auto))
+        rejects(".auto.secs", lambda bad, n: n["a_sqrt"]["auto"].pop("secs"))
+        rejects(".auto.extra", lambda bad, n: n["a_sqrt"]["auto"].update(extra=1))
+        for key, values in dict(
+            secs=(0, -1, "4", True, None, float("inf"), float("nan")),
+            qs=([], "a_sq_2.1", [1]),
+            grid=([], [1], [1, 2, 3], [0, 1], [1, -2], [1.5, 2], [True, 1], "12", None),
+            probe=(None, 0, "false"),
+        ).items():
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    rejects(".auto." + key, lambda bad, n: n["a_sq_2"]["auto"].update({key: value}))
+        for value in ("missing", None, ["a_sqrt"]):
+            with self.subTest(group=value):
+                rejects(".auto.group", lambda bad, n: n["a_sq_2"]["auto"].update(group=value))
+        for links in ({"a_sqrt": "a_sqrt"}, {"a_sqrt": "a_sq_2"},
+                      {"a_sqrt": "a_sq_2", "a_sq_2": "a_sq_3", "a_sq_3": "a_sqrt"}):
+            with self.subTest(links=links), self.assertRaisesRegex(schema.Invalid, "auto.group cycle"):
+                bad = copy.deepcopy(c)
+                for k, group in links.items():
+                    bad["nodes"][index[k]]["auto"]["group"] = group
+                schema.validate_curriculum(bad)
+        c["nodes"][index["a_sqrt"]]["auto"].update(qs=None, grid=[1, 1], probe=True)
+        schema.validate_curriculum(c)
+
+    def test_atomic_facts(self):
+        c = schema.read(ROOT / "curriculum.json")
+        nodes = {n["id"]: n for n in c["nodes"]}
+        pairs = [(x, y) for x in range(2, 10) for y in range(x, 10)]
+        expected = {f"a_mul_{x}x{y}": ("a_mulfact", [x, y], {f"${a} \\times {b}$": a * b for a, b in ((x, y), (y, x))})
+                    for x, y in pairs}
+        expected.update({f"a_add_{x}p{y}": ("a_add", [x, y], {f"${a} + {b}$": a + b for a, b in ((x, y), (y, x))})
+                         for x, y in pairs})
+        expected.update({f"a_sub_{x + y}m{y}": ("a_sub", [x, y], {f"${x + y} - {y}$": x})
+                         for x in range(2, 10) for y in range(2, 10) if x + y > 10})
+        expected.update({f"a_sq_{x}": ("a_sqrt", [1, x], {f"${x}^2$": x * x, f"$\\sqrt{{{x * x}}}$": x})
+                         for x in range(2, 16)})
+        self.assertEqual({k for k, n in nodes.items() if n.get("auto", {}).get("group")}, set(expected))
+        for k, (group, grid, facts) in expected.items():
+            with self.subTest(fact=k):
+                auto = nodes[k]["auto"]
+                self.assertEqual((auto["group"], auto["grid"], auto["probe"]), (group, grid, False))
+                self.assertIn(group, nodes[k]["req"])
+                questions = schema.read(ROOT / f"questions/{k}.json")["questions"]
+                self.assertEqual({q["prompt"]: int(q["ans"]) for q in questions}, facts)
+                self.assertEqual(len(questions), len(facts))
+                for q in questions:
+                    self.assertNotIn(q["ans"], q["bad"])
+
+    def test_public_graph(self):
+        c = schema.read(ROOT / "curriculum.json")
+        sources = {n["id"]: n for n in c["nodes"]}
+        nodes = schema.read(build.PUBLIC / "graph.json")["nodes"]
+        self.assertEqual({n["id"] for n in nodes}, set(sources))
+        macros = {k for k, n in sources.items() if n["kind"] == "skill" and "group" not in n["auto"]}
+        self.assertEqual(len(macros), 73)
+        for n in nodes:
+            with self.subTest(node=n["id"]):
+                source = sources[n["id"]]
+                self.assertEqual(n["kind"], source["kind"])
+                self.assertNotIn("basic", n)
+                self.assertEqual("auto" in n, n["kind"] == "skill")
+                linked = set(n.get("drill", []))
+                if "auto" in n:
+                    auto = n["auto"]
+                    self.assertLessEqual(auto.keys(), {"q", "s", "u", "group", "grid", "probe"})
+                    self.assertEqual(auto["s"], source["auto"]["secs"])
+                    self.assertTrue(set(auto["q"]) <= {q[0] for q in n["qs"]} and auto["q"])
+                    self.assertLessEqual(set(auto.get("u", {})), set(auto["q"]))
+                    linked.update(*auto.get("u", {}).values())
+                    for key in ("group", "grid", "probe"):
+                        self.assertEqual(auto.get(key), source["auto"].get(key))
+                self.assertLessEqual(linked, macros - {n["id"]})
+                self.assertEqual(n.get("les") == 1, (ROOT / f"lessons/{n['id']}.json").exists())
+
+    def test_macro_micro_skills(self):
+        # Atomic facts must not appear among another node's drills, even if a step is tagged with one.
+        source = schema.Sources(only=["a_sqrt", "a_sq_2", "b_rad_sq"])
+        self.assertEqual(source.errors, [])
+        source.curriculum["nodes"] = [dict(n, req=[]) for n in source.curriculum["nodes"] if n["id"] in source.questions]
+        for group in ("combos", "exams"):
+            source.curriculum[group] = []
+        source.questions["b_rad_sq"][0]["steps"][0]["skill"] = "a_sq_2"
+        result = {n["id"]: n for n in build.graph(source, build.compile_sources(source))["nodes"]}
+        self.assertEqual(result["b_rad_sq"]["drill"], ["a_sqrt"])
+        self.assertEqual(result["b_rad_sq"]["auto"], dict(q=["b_rad_sq.1"], s=5, u={"b_rad_sq.1": ["a_sqrt"]}))
+        self.assertEqual(result["a_sq_2"]["auto"],
+                         dict(q=["a_sq_2.1", "a_sq_2.2"], s=3, group="a_sqrt", grid=[1, 2], probe=False))
 
     def test_invalid_templates(self):
         schema.validate_question(dict(kind="input", prompt="a", ans="1"))
@@ -165,7 +276,11 @@ class Studio(unittest.TestCase):
         for key, count in GOLDEN_COUNTS.items():
             self.assertEqual(result["stats"][key], count)
         self.assertEqual(result["coverage"]["totalVariants"], result["stats"]["variants"])
-        self.assertEqual(len(result["coverage"]["missingLessons"]), 50)
+        self.assertEqual(result["version"], 2)
+        missing = result["coverage"]["missingLessons"]
+        self.assertEqual(len(missing), 50)
+        atomic = {n["id"] for n in schema.read(ROOT / "curriculum.json")["nodes"] if n.get("auto", {}).get("group")}
+        self.assertTrue(atomic.isdisjoint(missing))
 
     def test_preview(self):
         q = dict(kind="input", prompt="#a# + 1", ans="a+1", params={"a": "1..6"},

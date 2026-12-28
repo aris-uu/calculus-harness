@@ -1,0 +1,48 @@
+{
+  "owner": "e_exp_val",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x)=#a#^x$, berapa $f(#n#)$?",
+      "ans": "a**n",
+      "bad": {
+        "-a**n": [
+          "e_exp",
+          "Nilai fungsi ini selalu positif."
+        ],
+        "a**(-n) if n!=0 else 0": [
+          "a_pow",
+          "Perhatikan tanda pangkat. Pangkat nol memberi satu."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti $x$ dengan $#n#$",
+          "line": "f(#n#)=#a#^{#n#}",
+          "skill": "c_fn_eval"
+        },
+        {
+          "do": "Hitung pangkat",
+          "line": "#a#^{#n#}=#a**n#",
+          "skill": "b_exp_neg"
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "n": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "owner": "a_fr_lcd",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Apa penyebut persekutuan terkecil untuk $\\frac1{#a#}$ dan $\\frac1{#b#}$?",
+      "ans": "Rational(a*b,g)",
+      "bad": {
+        "a*b": [
+          "a_lcm",
+          "Keduanya punya faktor yang sama. Coba cari kelipatan yang lebih kecil."
+        ],
+        "g": [
+          "a_lcm",
+          "Kamu menemukan FPB. Gunakan untuk menghitung KPK."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari faktor persekutuan terbesar",
+          "line": "\\operatorname{FPB}(#a#,#b#)=#g#",
+          "skill": "a_gcf"
+        },
+        {
+          "do": "Bagi hasil kali dengan FPB",
+          "line": "\\operatorname{KPK}(#a#,#b#)=\\frac{#a#\\times #b#}{#g#}=#Rational(a*b,g)#",
+          "skill": "a_lcm"
+        }
+      ],
+      "params": {
+        "pair": [
+          [
+            4,
+            6,
+            2
+          ],
+          [
+            4,
+            10,
+            2
+          ],
+          [
+            6,
+            8,
+            2
+          ],
+          [
+            6,
+            9,
+            3
+          ],
+          [
+            6,
+            10,
+            2
+          ],
+          [
+            8,
+            12,
+            4
+          ],
+          [
+            9,
+            12,
+            3
+          ],
+          [
+            10,
+            15,
+            5
+          ]
+        ]
+      },
+      "let": {
+        "a": "pair[0]",
+        "b": "pair[1]",
+        "g": "pair[2]"
+      }
+    }
+  ]
+}

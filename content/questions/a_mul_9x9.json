@@ -1,0 +1,15 @@
+{
+  "owner": "a_mul_9x9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$9 \\times 9$",
+      "ans": "81",
+      "bad": {
+        "72": "a_mulfact",
+        "90": "a_mulfact",
+        "18": "a_mulfact"
+      }
+    }
+  ]
+}

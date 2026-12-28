@@ -1,0 +1,24 @@
+{
+  "owner": "a_sq_15",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$15^2$",
+      "ans": "225",
+      "bad": {
+        "30": "a_sqrt",
+        "196": "a_sqrt",
+        "256": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{225}$",
+      "ans": "15",
+      "bad": {
+        "14": "a_sqrt",
+        "16": "a_sqrt"
+      }
+    }
+  ]
+}

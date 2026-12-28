@@ -1,0 +1,7 @@
+{
+  "skill": "b_exp_neg_flip",
+  "idea": "Balik pecahannya lalu ubah pangkat menjadi positif. Pangkatnya berlaku pada pembilang dan penyebut.",
+  "rule": "\\left(\\frac ab\\right)^{-n}=\\left(\\frac ba\\right)^n\\quad(a,b\\ne0)",
+  "trap": "Pangkat negatif menyatakan kebalikan. Tanda pecahan positif tetap positif.",
+  "ex": 1
+}

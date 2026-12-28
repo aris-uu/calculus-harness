@@ -1,0 +1,43 @@
+{
+  "owner": "d_cos_special",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos #angle#$.",
+      "ans": "cos(angle)",
+      "bad": {
+        "sin(angle) if deg!=45 else 1": [
+          "d_uc",
+          "Gunakan koordinat $x$ pada lingkaran satuan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah ke derajat",
+          "line": "#angle#\\text{ rad}=#deg#^\\circ",
+          "skill": "d_rad"
+        },
+        {
+          "do": "Baca koordinat $x$",
+          "line": "\\cos #deg#^\\circ=#cos(angle)#",
+          "skill": "d_special_r"
+        }
+      ],
+      "params": {
+        "deg": [
+          0,
+          30,
+          45,
+          60,
+          90,
+          180,
+          270,
+          360
+        ]
+      },
+      "let": {
+        "angle": "deg*pi/180"
+      }
+    }
+  ]
+}

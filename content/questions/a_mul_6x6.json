@@ -1,0 +1,15 @@
+{
+  "owner": "a_mul_6x6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$6 \\times 6$",
+      "ans": "36",
+      "bad": {
+        "30": "a_mulfact",
+        "42": "a_mulfact",
+        "12": "a_mulfact"
+      }
+    }
+  ]
+}

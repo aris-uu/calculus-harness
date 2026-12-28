@@ -1,0 +1,1 @@
+{"idea":"Saat kamu mengurangi suatu bilangan, tambahkan lawannya. Lawan bilangan negatif adalah bilangan positif.","ex":"a_neg_sub_neg.1","rule":"a-(-b)=a+b","trap":"Perubahan tanda berlaku pada bilangan yang dikurangkan."}

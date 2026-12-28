@@ -1,0 +1,50 @@
+{
+  "owner": "a_fr_cancel",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\frac{#a*k#}{#b*k#}$.",
+      "ans": "a/b",
+      "bad": {
+        "a/(b*k)": [
+          "a_fr_simp",
+          "Bagi penyebut juga dengan $#k#$."
+        ],
+        "b/a": [
+          "a_fr_simp",
+          "Jaga urutan pembilang dan penyebut."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis faktor yang sama",
+          "line": "\\frac{#a*k#}{#b*k#}=\\frac{#k#\\cdot #a#}{#k#\\cdot #b#}",
+          "skill": "a_gcf"
+        },
+        {
+          "do": "Bagi keduanya dengan $#k#$",
+          "line": "\\frac{#a*k#\\div #k#}{#b*k#\\div #k#}=#a/b#",
+          "skill": "a_fr_simp"
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4
+        ],
+        "b": [
+          5,
+          7
+        ],
+        "k": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "form": "lowest"
+    }
+  ]
+}

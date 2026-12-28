@@ -1,0 +1,1 @@
+[{"id":"a_mul_2x2.1","kind":"input","space":1,"v":[{"p":"$2 \\times 2$","a":["4"],"bad":[["2","a_mulfact"],["6","a_mulfact"]]}]}]

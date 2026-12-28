@@ -1,0 +1,7 @@
+{
+  "skill": "a_neg_mul_sign",
+  "idea": "Cukup bandingkan tanda kedua faktor. Tanda yang sama memberi hasil positif, tanda berbeda memberi hasil negatif.",
+  "rule": "(-2)(-3)=6,\\quad(-2)(3)=-6",
+  "trap": "Aturan ini berlaku untuk perkalian dua bilangan tak nol.",
+  "ex": 1
+}

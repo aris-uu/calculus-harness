@@ -1,0 +1,44 @@
+{
+  "owner": "a_neg_sub_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$#a# - (-#b#)$",
+      "ans": "a+b",
+      "bad": {
+        "a-b": [
+          "a_neg_sub",
+          "Lawan dari $-#b#$ ialah $#b#$."
+        ],
+        "-a+b": [
+          "a_neg_sub",
+          "Pertahankan tanda bilangan pertama."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti pengurangan dengan penjumlahan",
+          "line": "#a#-(-#b#)=#a#+#b#",
+          "skill": "a_neg_sub"
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_neg_add"
+        }
+      ],
+      "params": {
+        "a": [
+          -9,
+          -7,
+          -4,
+          2,
+          5,
+          8
+        ],
+        "b": "2..8"
+      },
+      "where": "a!=b"
+    }
+  ]
+}

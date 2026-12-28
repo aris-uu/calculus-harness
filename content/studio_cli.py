@@ -43,7 +43,10 @@ def run(args):
         return catalog()
     if args == ["validate"]:
         source = schema.Sources()
-        return source.report(build.compile_sources(source))
+        result = source.report(build.compile_sources(source))
+        if source.ids:
+            result["version"] = source.curriculum["version"]
+        return result
     if args == ["preview"]:
         return preview(json.loads(sys.stdin.buffer.read()))
     if len(args) == 2 and args[0] == "build-skill":

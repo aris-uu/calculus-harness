@@ -1,0 +1,7 @@
+{
+  "skill": "a_fr_recip",
+  "idea": "Tukar pembilang dan penyebut. Jika kamu mengalikan pecahan semula dengan kebalikannya, hasilnya satu.",
+  "rule": "\\frac ab\\cdot\\frac ba=1\\quad(a,b\\ne0)",
+  "trap": "Nol tidak memiliki kebalikan.",
+  "ex": 1
+}

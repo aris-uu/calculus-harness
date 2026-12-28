@@ -1,0 +1,49 @@
+{
+  "owner": "t_deriv_const",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x)=#a#$, berapa $f'(x)$?",
+      "ans": "0",
+      "bad": {
+        "a": [
+          "t_pow",
+          "Nilai fungsi tetap sama. Yang diminta adalah laju perubahannya."
+        ],
+        "1": [
+          "t_pow",
+          "Turunan $x$ adalah satu. Di sini tidak ada suku $x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bandingkan dua nilai fungsi",
+          "line": "f(1)-f(0)=#a#-(#a#)=0",
+          "skill": "t_notation",
+          "why": "Selisih ini selalu nol untuk dua masukan mana pun."
+        },
+        {
+          "do": "Baca kemiringan garis mendatar",
+          "line": "f'(x)=0",
+          "skill": "t_pow"
+        }
+      ],
+      "params": {
+        "a": [
+          -15,
+          -9,
+          -5,
+          -3,
+          -2,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          20
+        ]
+      }
+    }
+  ]
+}

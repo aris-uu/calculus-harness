@@ -50,6 +50,7 @@ def graph(source, compiled, previous=None):
 
     # Stable depth-first order, pruning direct edges implied by another prerequisite.
     nodes = {n["id"]: n for n in c["nodes"]}
+    macro_skills = {k for k, settings in source.auto.items() if not settings.get("group")}
     ordered, ancestors = [], {}
 
     def visit(k):
@@ -61,7 +62,7 @@ def graph(source, compiled, previous=None):
             visit(r)
         indirect = set().union(*(ancestors[r] for r in req))
         ancestors[k] = indirect.union(req)
-        n = {key: node[key] for key in ("id", "strand", "title", "en", "req", "lv", "conf")}
+        n = {key: node[key] for key in ("id", "kind", "strand", "title", "en", "req", "lv", "conf")}
         if node.get("description"):
             n["description"] = node["description"]
         n["req"] = [r for r in req if r not in indirect]
@@ -69,14 +70,14 @@ def graph(source, compiled, previous=None):
         inside = {}
         used = Counter()
         for i, q in enumerate(source.questions[k], 1):
-            basics = {s.get("skill") for s in q.get("steps", [])} & source.basics.keys() - {k}
-            used.update(basics)
-            if basics and k in source.basics and f"{k}.{i}" in source.basics[k]["q"]:
-                inside[f"{k}.{i}"] = sorted(basics)
-        if k in source.basics:
-            n["basic"] = dict(source.basics[k])
+            skills = ({s.get("skill") for s in q.get("steps", [])} & macro_skills) - {k}
+            used.update(skills)
+            if skills and k in source.auto and f"{k}.{i}" in source.auto[k]["q"]:
+                inside[f"{k}.{i}"] = sorted(skills)
+        if k in source.auto:
+            n["auto"] = dict(source.auto[k])
             if inside:
-                n["basic"]["u"] = inside
+                n["auto"]["u"] = inside
         if used:
             n["drill"] = sorted(used, key=lambda r: (-used[r], r))
         if k in source.lessons:

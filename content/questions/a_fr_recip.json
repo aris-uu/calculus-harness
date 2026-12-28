@@ -1,0 +1,37 @@
+{
+  "owner": "a_fr_recip",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Apa kebalikan dari $#a/b#$?",
+      "ans": "b/a",
+      "bad": {
+        "a/b": [
+          "a_fr_div",
+          "Tukar kedua bilangan."
+        ],
+        "-a/b": [
+          "a_fr_div",
+          "Mengubah tanda menghasilkan lawan bilangan. Cari pecahan yang membuat hasil kali satu."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tukar pembilang dan penyebut",
+          "line": "\\left(#a/b#\\right)^{-1}=#b/a#",
+          "skill": "a_fr_div"
+        },
+        {
+          "do": "Periksa hasil kali",
+          "line": "#a/b#\\times #b/a#=1",
+          "skill": "a_fr_mul"
+        }
+      ],
+      "params": {
+        "a": "2..8",
+        "b": "2..8"
+      },
+      "where": "gcd(a,b)==1"
+    }
+  ]
+}

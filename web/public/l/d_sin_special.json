@@ -1,0 +1,1 @@
+{"idea":"Pada lingkaran satuan, baca koordinat $y$ untuk mencari sinus. Kamu bisa mengubah radian ke derajat dulu.","ex":"d_sin_special.1","rule":"\\sin 0=0,\\quad\\sin\\frac{\\pi}{6}=\\frac12,\\quad\\sin\\frac{\\pi}{2}=1","trap":"Periksa sumbunya. Nilai sinus mengikuti koordinat $y$."}

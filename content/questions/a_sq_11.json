@@ -1,0 +1,24 @@
+{
+  "owner": "a_sq_11",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$11^2$",
+      "ans": "121",
+      "bad": {
+        "22": "a_sqrt",
+        "100": "a_sqrt",
+        "144": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{121}$",
+      "ans": "11",
+      "bad": {
+        "10": "a_sqrt",
+        "12": "a_sqrt"
+      }
+    }
+  ]
+}

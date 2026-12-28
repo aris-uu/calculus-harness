@@ -1,0 +1,1 @@
+{"idea":"Kalikan dengan pangkat semula, lalu kurangi pangkat itu dengan satu. Pangkat negatif menjadi lebih kecil.","ex":"t_deriv_negpow.1","rule":"\\frac{d}{dx}x^{-n}=-n x^{-n-1}\\quad(x\\ne0)","trap":"Jika pangkatnya $-3$, pangkat baru menjadi $-4$."}

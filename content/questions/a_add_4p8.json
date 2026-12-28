@@ -1,0 +1,23 @@
+{
+  "owner": "a_add_4p8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$4 + 8$",
+      "ans": "12",
+      "bad": {
+        "11": "a_add",
+        "13": "a_add"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$8 + 4$",
+      "ans": "12",
+      "bad": {
+        "11": "a_add",
+        "13": "a_add"
+      }
+    }
+  ]
+}

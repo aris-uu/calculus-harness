@@ -1,0 +1,24 @@
+{
+  "owner": "a_sq_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$3^2$",
+      "ans": "9",
+      "bad": {
+        "6": "a_sqrt",
+        "4": "a_sqrt",
+        "16": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{9}$",
+      "ans": "3",
+      "bad": {
+        "2": "a_sqrt",
+        "4": "a_sqrt"
+      }
+    }
+  ]
+}

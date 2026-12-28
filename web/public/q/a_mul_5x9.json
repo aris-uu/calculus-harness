@@ -1,0 +1,1 @@
+[{"id":"a_mul_5x9.1","kind":"input","space":1,"v":[{"p":"$5 \\times 9$","a":["45"],"bad":[["36","a_mulfact"],["54","a_mulfact"],["14","a_mulfact"]]}]},{"id":"a_mul_5x9.2","kind":"input","space":1,"v":[{"p":"$9 \\times 5$","a":["45"],"bad":[["36","a_mulfact"],["54","a_mulfact"],["14","a_mulfact"]]}]}]

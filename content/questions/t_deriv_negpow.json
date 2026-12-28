@@ -1,0 +1,35 @@
+{
+  "owner": "t_deriv_negpow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $x^{-#n#}$ terhadap $x$.",
+      "ans": "-n*x**(-n-1)",
+      "bad": {
+        "n*x**(-n-1)": [
+          "t_pow",
+          "Bawa tanda minus saat menurunkan pangkat ke depan."
+        ],
+        "-n*x**(-n+1)": [
+          "a_neg_sub",
+          "Kurangi pangkat semula dengan satu."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kurangi pangkat dengan satu",
+          "line": "-#n#-1=#-n-1#",
+          "skill": "a_neg_sub"
+        },
+        {
+          "do": "Kalikan dengan pangkat semula",
+          "line": "\\frac{d}{dx}x^{-#n#}=-#n#x^{#-n-1#}=#-n*x**(-n-1)#",
+          "skill": "t_pow"
+        }
+      ],
+      "params": {
+        "n": "2..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "owner": "a_sq_8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$8^2$",
+      "ans": "64",
+      "bad": {
+        "16": "a_sqrt",
+        "49": "a_sqrt",
+        "81": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{64}$",
+      "ans": "8",
+      "bad": {
+        "7": "a_sqrt",
+        "9": "a_sqrt"
+      }
+    }
+  ]
+}
