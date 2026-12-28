@@ -8,7 +8,7 @@
       "bad": {
         "0": [
           "b_exp_zero",
-          "Membagi bilangan tak nol dengan dirinya sendiri memberi satu."
+          "Pangkat nol memberi satu. Pangkat satu mempertahankan bilangan pokok."
         ],
         "a**(1-n)": [
           "b_exp_zero",

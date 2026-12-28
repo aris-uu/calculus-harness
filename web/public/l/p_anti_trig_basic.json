@@ -1,0 +1,1 @@
+{"idea":"Pilih fungsi yang turunannya menghasilkan integran. Untuk sinus, kamu perlu tanda minus di depan kosinus.","ex":"p_anti_trig_basic.1","rule":"\\int\\sin x\\,dx=-\\cos x+C,\\quad\\int\\cos x\\,dx=\\sin x+C","trap":"Turunkan kembali jawabanmu untuk memeriksa tanda."}

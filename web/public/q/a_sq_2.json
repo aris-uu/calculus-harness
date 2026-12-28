@@ -1,0 +1,1 @@
+[{"id":"a_sq_2.1","kind":"input","space":1,"v":[{"p":"$2^2$","a":["4"],"bad":[["1","a_sqrt"],["9","a_sqrt"]]}]},{"id":"a_sq_2.2","kind":"input","space":1,"v":[{"p":"$\\sqrt{4}$","a":["2"],"bad":[["1","a_sqrt"],["3","a_sqrt"]]}]}]

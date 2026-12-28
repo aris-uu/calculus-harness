@@ -1,0 +1,1 @@
+{"idea":"Ganti $x$ dengan nilai yang diminta. Jika pangkatnya negatif, ambil kebalikan pangkat positifnya.","ex":"e_exp_val.1","rule":"f(x)=2^x,\\quad f(-3)=2^{-3}=\\frac18","trap":"Untuk bilangan pokok positif, hasilnya tetap positif."}

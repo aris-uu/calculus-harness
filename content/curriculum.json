@@ -10710,7 +10710,8 @@
       "title": "Penyebut persekutuan terkecil",
       "en": "Least common denominator",
       "req": [
-        "a_fr_add"
+        "a_fr_add",
+        "a_gcf"
       ],
       "lv": 2.0,
       "conf": [],

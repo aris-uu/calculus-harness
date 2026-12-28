@@ -1,0 +1,1 @@
+{"idea":"Untuk $a,b>0$, ubah hasil kali di dalam logaritma menjadi jumlah dua logaritma. Ubah hasil bagi menjadi selisihnya.","ex":"e_log_split.1","rule":"\\ln(ab)=\\ln a+\\ln b,\\quad\\ln\\frac ab=\\ln a-\\ln b","trap":"Pada hasil bagi, tulis logaritma pembilang lebih dulu."}

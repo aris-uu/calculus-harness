@@ -123,7 +123,8 @@ def validate_curriculum(c):
             if auto.get("qs") is not None:
                 strings(auto["qs"], path + ".auto.qs", 1)
             if "group" in auto:
-                refs([auto["group"]], ids["nodes"], path + ".auto.group")
+                require(string(auto["group"]) and auto["group"] in ids["nodes"],
+                        path + ".auto.group", f"unknown reference {auto['group']}")
                 groups[n["id"]] = [auto["group"]]
             if "grid" in auto:
                 grid = array(auto["grid"], path + ".auto.grid")

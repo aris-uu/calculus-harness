@@ -1,0 +1,1 @@
+{"idea":"Antiturunan $e^x$ tetap $e^x$. Untuk $1/x$, gunakan logaritma nilai mutlak pada interval yang tidak memuat nol.","ex":"p_anti_exp_inv.1","rule":"\\int e^x\\,dx=e^x+C,\\quad\\int\\frac1x\\,dx=\\ln|x|+C","trap":"Aturan pangkat biasa akan membagi dengan nol jika pangkatnya $-1$."}

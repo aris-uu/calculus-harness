@@ -1,0 +1,1 @@
+{"idea":"Tanda minus di depan kurung mengalikan setiap suku dengan $-1$. Balik tanda setiap suku di dalamnya.","ex":"b_dist_sign.1","rule":"-(x-4)=-x+4","trap":"Cek tanda suku kedua juga."}
