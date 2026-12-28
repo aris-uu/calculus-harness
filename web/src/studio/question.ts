@@ -57,11 +57,11 @@ export interface QuestionEditorState {
 export function starterQuestion(kind: QKind): QuestionTemplate {
   switch (kind) {
     case "input":
-      return { kind: "input", prompt: "Hitung $a + b$.", params: { a: "2..9", b: "2..9" }, let: { res: "a + b" }, ans: "{res}", steps: [{ do: "Jumlahkan", line: "{a} + {b} = {res}", a: "{res}" }] };
+      return { kind: "input", prompt: "Hitung $#a# + #b#$.", params: { a: "2..9", b: "2..9" }, let: { res: "a + b" }, ans: "res", steps: [{ do: "Jumlahkan", line: "#a# + #b# = #res#", a: "res" }] };
     case "mc":
       return { kind: "mc", prompt: "Pilih jawaban yang benar.", right: "$1$", wrongs: ["$0$", "$-1$", "$2$"] };
     case "tap":
-      return { kind: "tap", prompt: "Ketuk bagian yang diminta.", expr: "\\htmlData{tap=a}{x^2} + \\htmlData{tap=b}{3x}", right: "a", wrong: { b: ["", "Bukan suku kuadrat."] } };
+      return { kind: "tap", prompt: "Ketuk bagian yang diminta.", expr: "<<a:x^2>> + <<b:3x>>", right: "a", wrong: { b: ["", "Bukan suku kuadrat."] } };
     case "flaw":
       return { kind: "flaw", prompt: "Temukan langkah pertama yang salah.", lines: ["$2(x+3) = 2x + 3$", "$2x = 6$", "$x = 3$"], wrong: 0, fix: "$2(x+3) = 2x + 6$" };
     case "order":
@@ -73,7 +73,7 @@ export function starterQuestion(kind: QKind): QuestionTemplate {
     case "numline":
       return { kind: "numline", prompt: "Gambar himpunan penyelesaian pada garis bilangan.", lo: -5, hi: 5, sets: [[-2, 3, "[)"]] };
     case "graph":
-      return { kind: "graph", prompt: "Tentukan titik pada grafik.", plot: { x: [-5, 5], y: [-5, 5], fns: [{ e: "x^2" }] }, task: { t: "point", x: 0, y: 0, tol: 0.3 } };
+      return { kind: "graph", prompt: "Tentukan titik pada grafik.", plot: { x: [-5, 5], y: [-5, 5], fns: ["x**2"] as unknown as PlotSpec["fns"] }, task: { t: "point", x: 0, y: 0, tol: 0.3 } };
   }
 }
 
@@ -285,7 +285,7 @@ export function renderQuestionEditor(opts: {
     try {
       const res = await studioApi.preview({ owner: state.owner, question: qPayload, variants: state.previewCount });
       if (!res.ok) {
-        state.previewError = res.errors?.map((e) => e.message).join("; ") || L("Pratinjau gagal.", "Preview failed.");
+        state.previewError = (res.errors ?? []).map((e) => (typeof e === "string" ? e : e.message)).join("; ") || L("Pratinjau gagal.", "Preview failed.");
         state.previewVariants = [];
       } else {
         state.previewVariants = res.question?.v ?? [];
@@ -454,7 +454,7 @@ export function renderQuestionEditor(opts: {
             </div>
 
             <label class="studio-field">
-              <span class="label-l">${L("Teks soal (prompt, dukung $LaTeX$ & {param})", "Prompt (supports $LaTeX$ & {param})")}</span>
+              <span class="label-l">${L("Teks soal (prompt, dukung $LaTeX$ & #expr#)", "Prompt (supports $LaTeX$ & #expr#)")}</span>
               <textarea rows="3" .value=${current.prompt}
                 @input=${(e: Event) => { current.prompt = (e.target as HTMLTextAreaElement).value; markDirty(); }}></textarea>
             </label>
@@ -674,8 +674,8 @@ function renderKindFields(
         </div>
 
         <div class="studio-checks">
-          <label class="studio-check"><input type="checkbox" .checked=${!!q.un} @change=${(e: Event) => { q.un = (e.target as HTMLInputElement).checked ? 1 : undefined; markDirty(); }} /><span>${L("Urutan bebas (un)", "Unordered answers (un)")}</span></label>
-          <label class="studio-check"><input type="checkbox" .checked=${!!q.pos} @change=${(e: Event) => { q.pos = (e.target as HTMLInputElement).checked ? 1 : undefined; markDirty(); }} /><span>${L("Domain positif (pos)", "Positive domain (pos)")}</span></label>
+          <label class="studio-check"><input type="checkbox" .checked=${!!q.un} @change=${(e: Event) => { q.un = (e.target as HTMLInputElement).checked ? true : undefined; markDirty(); }} /><span>${L("Urutan bebas (un)", "Unordered answers (un)")}</span></label>
+          <label class="studio-check"><input type="checkbox" .checked=${!!q.pos} @change=${(e: Event) => { q.pos = (e.target as HTMLInputElement).checked ? true : undefined; markDirty(); }} /><span>${L("Domain positif (pos)", "Positive domain (pos)")}</span></label>
         </div>
 
         <div class="studio-card-head">
@@ -715,7 +715,7 @@ function renderKindFields(
 
         <details class="studio-nested">
           <summary class="label-l">${L("Pemeriksa langkah kerja (work JSON)", "Working checker (work JSON)")}</summary>
-          <textarea rows="4" class="mono" placeholder='{"vals":[["u","2x"]],"solve":["x",["3"]]}' .value=${Object.keys(work).length ? JSON.stringify(work, null, 2) : ""}
+          <textarea rows="4" class="mono" placeholder='{"vals":{"y&apos;":"2*x"},"solve":["x",["3"]]}' .value=${Object.keys(work).length ? JSON.stringify(work, null, 2) : ""}
             @change=${(e: Event) => {
               const raw = (e.target as HTMLTextAreaElement).value.trim();
               if (!raw) { delete q.work; markDirty(); return; }
@@ -731,7 +731,7 @@ function renderKindFields(
         <h3 class="title-s">${L("Pilihan ganda (mc)", "Multiple choice (mc)")}</h3>
         <div class="studio-field">
           <span class="label-l">${L("Opsi benar (right)", "Correct option (right)")}</span>
-          ${renderSideEditor(Array.isArray(q.right) ? (q.right[0] ?? "") : (q.right ?? ""), figureGenerators, (next) => { q.right = next; markDirty(); })}
+          ${renderSideEditor(q.right ?? "", figureGenerators, (next) => { q.right = next; markDirty(); })}
         </div>
         <div class="studio-card-head">
           <span class="label-l">${L("Pengecoh (wrongs)", "Distractors (wrongs)")} (${wrongs.length})</span>
@@ -769,18 +769,17 @@ function renderKindFields(
     case "tap": {
       const wrongMap: Record<string, BadEntry> = q.wrong && typeof q.wrong === "object" ? q.wrong : {};
       const wrongEntries = Object.entries(wrongMap);
-      const rightStr = Array.isArray(q.right) ? q.right.join(", ") : typeof q.right === "string" ? q.right : "";
+      const rightStr = typeof q.right === "string" ? q.right : "";
       return html`<div class="studio-subcard studio-stack">
         <h3 class="title-s">${L("Ketuk bagian rumus (tap)", "Tap expression parts (tap)")}</h3>
         <label class="studio-field">
-          <span class="label-l">${L("Ekspresi LaTeX dengan \\htmlData{tap=nama}{...}", "LaTeX expr with \\htmlData{tap=name}{...}")}</span>
+          <span class="label-l">${L("Ekspresi LaTeX dengan <<nama:...>>", "LaTeX expr with <<name:...>>")}</span>
           <textarea rows="2" class="mono" .value=${q.expr ?? ""} @input=${(e: Event) => { q.expr = (e.target as HTMLTextAreaElement).value; markDirty(); }}></textarea>
         </label>
         <label class="studio-field">
-          <span class="label-l">${L("Nama bagian benar (right, koma)", "Target tap names (right, comma)")}</span>
+          <span class="label-l">${L("Nama bagian benar (right, pisahkan spasi)", "Target tap names (right, space-separated)")}</span>
           <input class="mono" .value=${rightStr} @input=${(e: Event) => {
-            const parts = (e.target as HTMLInputElement).value.split(",").map((s) => s.trim()).filter(Boolean);
-            q.right = parts.length <= 1 ? (parts[0] ?? "") : parts;
+            q.right = (e.target as HTMLInputElement).value.trim();
             markDirty();
           }} />
         </label>
@@ -904,12 +903,25 @@ function renderKindFields(
           <span class="label-l">${L("Baris tanda (rows)", "Rows")}</span>
           <md-text-button type="button" @click=${() => { q.rows = [...rows, ["f'", "+-+", "00"]]; markDirty(); }}>${icon("add", "icon")}${L("Tambah baris", "Add row")}</md-text-button>
         </div>
-        ${rows.map(([label, signsSpec, zerosSpec], i) => html`<div class="studio-bad-row">
-          <input class="mono" placeholder="f'" .value=${label} @input=${(e: Event) => { const c = [...rows]; c[i] = [(e.target as HTMLInputElement).value, signsSpec, zerosSpec]; q.rows = c; markDirty(); }} />
-          <input class="mono" placeholder="+-+" .value=${signsSpec} @input=${(e: Event) => { const c = [...rows]; c[i] = [label, (e.target as HTMLInputElement).value, zerosSpec]; q.rows = c; markDirty(); }} />
-          <input class="mono" placeholder="0u" .value=${zerosSpec} @input=${(e: Event) => { const c = [...rows]; c[i] = [label, signsSpec, (e.target as HTMLInputElement).value]; q.rows = c; markDirty(); }} />
-          <button type="button" class="studio-icon-btn danger-txt" @click=${() => { q.rows = rows.filter((_, j) => j !== i); markDirty(); }}>×</button>
-        </div>`)}
+        ${rows.map(([label, signsSpec, zerosSpec], i) => {
+          const fmt = (spec: string | GenCall) => (typeof spec === "string" ? spec : JSON.stringify(spec));
+          const parseSpec = (raw: string): string | GenCall => {
+            const t = raw.trim();
+            if (t.startsWith("{")) {
+              try {
+                const obj = JSON.parse(t);
+                if (obj && typeof obj === "object" && "$gen" in obj) return obj as GenCall;
+              } catch { /* keep raw string */ }
+            }
+            return raw;
+          };
+          return html`<div class="studio-bad-row">
+            <input class="mono" placeholder="f'" .value=${label} @input=${(e: Event) => { const c = [...rows]; c[i] = [(e.target as HTMLInputElement).value, signsSpec, zerosSpec]; q.rows = c; markDirty(); }} />
+            <input class="mono" placeholder="+-+" .value=${fmt(signsSpec)} @change=${(e: Event) => { const c = [...rows]; c[i] = [label, parseSpec((e.target as HTMLInputElement).value), zerosSpec]; q.rows = c; markDirty(); }} />
+            <input class="mono" placeholder="0u" .value=${fmt(zerosSpec)} @change=${(e: Event) => { const c = [...rows]; c[i] = [label, signsSpec, parseSpec((e.target as HTMLInputElement).value)]; q.rows = c; markDirty(); }} />
+            <button type="button" class="studio-icon-btn danger-txt" @click=${() => { q.rows = rows.filter((_, j) => j !== i); markDirty(); }}>×</button>
+          </div>`;
+        })}
       </div>`;
     }
 

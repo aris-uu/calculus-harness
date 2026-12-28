@@ -3,6 +3,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { L, lang } from "../i18n.ts";
 import { icon } from "../icon.ts";
 import { row, say } from "../parts.ts";
+import { starterQuestion } from "./question.ts";
 import {
   studioApi,
   StudioApiError,
@@ -167,7 +168,7 @@ export function renderCurriculumView(opts: {
       } else {
         meta = { id, topics: [...state.createTopics], uses: [...state.createUses], pts: Number(state.createPts) || 3 };
       }
-      await studioApi.createSkill({ kind: state.createKind, meta });
+      await studioApi.createSkill({ kind: state.createKind, meta, questions: [starterQuestion("input")] });
       state.creating = false;
       state.createId = "";
       state.createTitle = "";

@@ -67,9 +67,9 @@ export interface StepSource {
 }
 
 export interface WorkSource {
-  vals?: [string, string][];
+  vals?: Record<string, string>;
   solve?: [string, string[]];
-  curve?: [string, string, string];
+  curve?: string;
   integral?: [string, string, string?, string?];
   limit?: [string, string, string, ("+" | "-")?];
 }
@@ -86,11 +86,11 @@ export interface QuestionTemplate {
   bad?: Record<string, BadEntry>;
   form?: string;
   labels?: string[];
-  un?: boolean | number;
-  pos?: boolean | number;
+  un?: boolean;
+  pos?: boolean;
   work?: WorkSource;
   // mc & tap
-  right?: McSide | string[];
+  right?: McSide;
   wrongs?: McWrong[];
   // tap & flaw
   expr?: string;
@@ -106,7 +106,7 @@ export interface QuestionTemplate {
   pairs?: [McSide, McSide][];
   // signs
   points?: string[];
-  rows?: [string, string, string][];
+  rows?: [string, string | GenCall, string | GenCall][];
   // numline
   sets?: [number | string | null, number | string | null, string][];
   lo?: number;
@@ -152,7 +152,7 @@ export interface SkillBundle {
 
 export interface PreviewResponse {
   ok: boolean;
-  errors?: { file?: string; owner?: string; path?: string; message: string }[];
+  errors?: (string | { file?: string; owner?: string; path?: string; message: string })[];
   question?: Question;
   lesson?: Lesson;
 }

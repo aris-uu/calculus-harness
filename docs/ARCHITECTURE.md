@@ -75,8 +75,8 @@ The graph (`graph.json`) is the only source for what there is and what comes fir
 | `src/player.ts` + `src/problem.ts`, `src/lesson.ts`, `src/warm.ts` | runs a `Session`: warm-up, learn, guided, problem, detour, end screen. Routes `latihan` (current session) and `soal/<qid>/<v>` (shared problem) |
 | `src/home.ts`, `topics.ts`, `skill.ts`, `papers.ts`, `progress.ts`, `basics.ts`, `settings.ts`, `shell.ts` | screens and navigation |
 | `src/classes.ts`, `src/sheet.ts` | lecturer page, printable sheets, quiz builder |
-| `src/admin.ts`, `src/editor.ts`, `server/admin.ts` | the admin page (`#/kelola`, 2026-12-28): everyone's progress, worked out in the browser by `learnerOf` in `model.ts`, and the text editor. The server checks `ADMINS` on every request |
-| `src/copy.ts`, `src/edits.ts` | texts changed in the editor, put into the built content while it loads |
+| `src/admin.ts`, `server/admin.ts` | the production admin page (`#/kelola`): student progress, performance analytics, classroom management, individual attempt history, and D1 database monitoring. The server checks `ADMINS` on every request |
+| `src/studio/*`, `server/studio.ts` | dev-only local Content Studio (`#/studio`, Vite `configureServer` only — never bundled into production): edits `content/curriculum.json`, `content/lessons/*.json`, and `content/questions/*.json`, previews via `content/studio_cli.py`, tests answers, validates, commits `content/`, and triggers builds |
 | `src/figures.ts` | uploaded answers may only show our own figures: anything else drawn as markup could take over the admin's page |
 | `worker.ts`, `auth.ts`, `migrations/`, `results-server.ts` | server on Cloudflare and on this PC |
 | `src/probe.ts`, `results.ts`, `graph.ts`, `engine.ts` | the first test, its results, the full graph |
@@ -89,12 +89,16 @@ The graph (`graph.json`) is the only source for what there is and what comes fir
 - A **detour is a card** over its problem: X, a pull down on its top edge, a tap on the problem above it and the browser's back button all return to the problem. X on the problem itself leaves the session. Sheets close the same way.
 - Long rules are parted at `\qquad` where there is no room (`ruleParts`).
 
-### Edited texts (2026-12-28)
+### Source JSON content & Content Studio (2026-12-28)
 
-- The build writes every template to `public/texts.json`: `{skill: [[question or 0, role, template]]}`. An edit is `{at, was, now}`: `at` is the question (`t_pow.1`), the skill for its title and lesson, `g:`/`s:`/`z:` + id for titles of topics, areas and papers, or `ui`.
-- The app only has finished texts, so `copy.ts` reads the values out of the finished text with the old template and puts them into the new one. About 100 of 11,700 templates look too much like a neighbour in the same question for that (`tied`); the editor shows them as locked.
-- Questions and lessons wait up to 2 s for the newest list. `L()` runs before anything can be fetched, so interface texts follow at the next visit. Only Indonesian texts can be edited.
-- A template rewritten in `content/*.py` no longer matches its edit: the build says so, and the editor lists the edit as unused.
+- Runtime D1 text overrides (`0006_edit.sql`, `copy.ts`, `edits.ts`, `editor.ts`, `texts.json`, `/api/copy`) are removed. Git-tracked source JSON is the single source of truth:
+  - `content/curriculum.json` — strands, topics (`gates`), basics, nodes (skills), combos, exams, quizzes
+  - `content/lessons/<skill_id>.json` — skill lessons
+  - `content/questions/<owner_id>.json` — question templates for skills, combos, and exams
+  - `content/generators/` — registered Python SVG figure and math helpers
+  - `content/expressions.py` — strict AST-validated expression evaluator (no raw `eval()`, no `pickle` cache)
+  - `content/schema.py` & `content/studio_cli.py` — validation, preview, single-skill build, and generator catalog CLI
+- Production Student Administration (`#/kelola`) stays hosted on Cloudflare and never ships Content Studio code. Content Studio (`#/studio`) runs only inside the local Vite dev server (`configureServer`) behind loopback `Host`, `Origin`, and `Sec-Fetch-Site` guards.
 
 ### Interfaces between them
 

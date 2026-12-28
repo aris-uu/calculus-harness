@@ -66,8 +66,8 @@ function buildLessonPayload(state: LessonEditorState): { lesson: LessonSource | 
   const out: LessonSource = {
     skill: state.owner,
     idea: state.lesson.idea ?? "",
+    ex: Number.isInteger(Number(state.lesson.ex)) && Number(state.lesson.ex) >= 1 ? Number(state.lesson.ex) : 1,
     ...(state.lesson.rule?.trim() ? { rule: state.lesson.rule } : {}),
-    ...(state.lesson.ex !== undefined && state.lesson.ex !== "" ? { ex: state.lesson.ex } : {}),
     ...(state.lesson.trap?.trim() ? { trap: state.lesson.trap } : {}),
   };
 
@@ -144,7 +144,7 @@ export function renderLessonEditor(opts: {
       <p class="title-m">${L("Keterampilan ini belum memiliki pelajaran.", "This skill does not have a lesson yet.")}</p>
       <p class="body-m muted">${L("Buat pelajaran singkat berisi ide inti, rumus utama, contoh soal, dan jebakan umum.", "Create a short lesson with the core idea, rule, worked example, and common trap.")}</p>
       <md-filled-button @click=${() => {
-        state.lesson = { skill: state.owner, idea: "", ex: questionCount > 0 ? 1 : undefined };
+        state.lesson = { skill: state.owner, idea: "", ex: 1 };
         redraw();
       }}>${icon("add", "icon")}${L("Buat pelajaran", "Create lesson")}</md-filled-button>
     </div>`;
@@ -206,7 +206,7 @@ export function renderLessonEditor(opts: {
     try {
       const res = await studioApi.preview({ owner: state.owner, lesson: payload });
       if (!res.ok) {
-        state.previewError = res.errors?.map((e) => e.message).join("; ") || L("Pratinjau gagal.", "Preview failed.");
+        state.previewError = (res.errors ?? []).map((e) => (typeof e === "string" ? e : e.message)).join("; ") || L("Pratinjau gagal.", "Preview failed.");
       } else {
         state.previewSvg = res.lesson?.f ?? "";
       }

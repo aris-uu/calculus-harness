@@ -124,6 +124,10 @@ function assertNoForbiddenKeys(v: unknown): void {
 }
 
 async function readJsonBody(req: IncomingMessage, allowEmpty = false): Promise<unknown> {
+  const cl = req.headers["content-length"];
+  if (typeof cl === "string" && /^\d+$/.test(cl.trim()) && Number(cl.trim()) > MAX_BODY_BYTES) {
+    throw new HttpError(413, "Request body exceeds 2 MB limit");
+  }
   const chunks: Buffer[] = [];
   let total = 0;
   for await (const chunk of req) {
@@ -132,7 +136,12 @@ async function readJsonBody(req: IncomingMessage, allowEmpty = false): Promise<u
     if (total > MAX_BODY_BYTES) throw new HttpError(413, "Request body exceeds 2 MB limit");
     chunks.push(buf);
   }
-  const raw = Buffer.concat(chunks).toString("utf8");
+  let raw: string;
+  try {
+    raw = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks));
+  } catch {
+    throw new HttpError(400, "Invalid UTF-8 payload");
+  }
   if (!raw.trim()) {
     if (allowEmpty) return {};
     throw new HttpError(400, "Empty JSON body");
@@ -445,10 +454,10 @@ function validateLessonPayload(lesson: unknown, ownerId: string): Record<string,
   if (typeof lesson.idea !== "string") throw new HttpError(400, "Lesson.idea must be a string");
   if (lesson.rule !== undefined && typeof lesson.rule !== "string") throw new HttpError(400, "Lesson.rule must be a string");
   if (lesson.trap !== undefined && typeof lesson.trap !== "string") throw new HttpError(400, "Lesson.trap must be a string");
-  if (lesson.ex !== undefined && typeof lesson.ex !== "number" && typeof lesson.ex !== "string") {
-    throw new HttpError(400, "Lesson.ex must be a number or string");
+  if (lesson.ex !== undefined && (typeof lesson.ex !== "number" || !Number.isInteger(lesson.ex) || lesson.ex < 1)) {
+    throw new HttpError(400, "Lesson.ex must be a positive integer");
   }
-  return { ...lesson, skill: ownerId };
+  return { ...lesson, skill: ownerId, ex: lesson.ex ?? 1 };
 }
 
 function validateQuestionsPayload(payload: unknown, ownerId: string): { owner: string; questions: Record<string, unknown>[] } {

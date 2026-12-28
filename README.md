@@ -74,7 +74,7 @@ npx wrangler secret put AUTH_SECRET             # 32 or more random characters; 
 
 ## Admin page
 
-`#/kelola`, also under Setelan for those who may open it: everyone's progress and answers, and an editor for the texts. Needs sign-in. It opens only for the accounts listed in the secret `ADMINS`, by account id (not email); everyone else gets "not found" from the server.
+`#/kelola`, also under Setelan for those who may open it: student progress, performance analytics, classroom management, individual attempt history, and D1 database monitoring. Needs sign-in. It opens only for the accounts listed in the secret `ADMINS`, by account id (not email); everyone else gets "not found" from the server.
 
 ```
 npx wrangler d1 execute DB --remote --command "SELECT id, name FROM user"     # find your id
@@ -83,25 +83,26 @@ npx wrangler secret put ADMINS                                               # o
 
 Deleting your account and signing in again gives a new id.
 
-**Texts.** "Terbitkan" shows the new text to students at once, without a deploy; the original can be restored. `#a*x#` in a text is calculated for each version of the question and has to stay as it is. Answers, calculated steps and texts with values in the interface are changed in the files. The changes are kept in the database until you bring them into the content:
-
-```
-npm run copy                      # writes content/edits.json
-python ../content/build.py        # from then on they are part of the content
-```
-
 To try it on this PC with made-up students: `node dev/seed-admin.mjs <empty folder>` and the commands it prints, then `node dev/play-admin.mjs`.
 
-## Content
+## Content & local Content Studio
 
-`content/*.py` holds the graph and the question templates; `dsl.py` explains the language.
+All curriculum, lessons, and question templates live in version-controlled source JSON under `content/`:
+- `content/curriculum.json` — strands, topics (`gates`), basic fluency targets, skills (`nodes`), combos, exams, and quizzes
+- `content/lessons/<skill_id>.json` — skill lessons
+- `content/questions/<owner_id>.json` — question templates (all 9 kinds)
+- `content/generators/` — Python SVG figure and math helper generators
+- `content/schema.py` & `content/studio_cli.py` — validation, preview, single-skill rebuild, and generator catalog CLI
+
+In local development (`npm run dev`), open `#/studio` (or the link in Setelan) to edit the curriculum, lessons, question templates, steps, hints, and run validation, Git commits (scoped to `content/`), and builds. Content Studio is dev-only and is never bundled into production builds or the Cloudflare Worker.
 
 ```
-python content/build.py                     # writes web/public/graph.json and web/public/q/*.json
+python content/build.py                     # writes web/public/graph.json, l/*.json, and q/*.json
 python content/build.py --sample out.txt    # also one version of every template, to proofread
+python content/studio_cli.py validate       # full schema and curriculum graph validation
 ```
 
-Files that did not change are taken from `content/.cache`. After changing content, run `npm test`.
+Unchanged content is cached as JSON under `content/.cache` (no `pickle`). After changing content, run `npm test`.
 
 - `q(...)`: typed answer, with known wrong answers mapped to the skill they reveal.
 - `mc(...)`: choice, right option first.
