@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { prepare } from "../src/data.ts";
+import { isAtomic, isConcept, isSkill, prepare, probeNodes } from "../src/data.ts";
 import { measured, MOST, nextQuick } from "../src/speed.ts";
 import * as log from "../src/learn/log.ts";
 import { learner } from "../src/learn/model.ts";
@@ -16,10 +16,10 @@ const run = (o: Partial<Session> = {}): Session => ({ seed: 1, started: Date.now
 const event = (q: string, o = {}) => ({ q, uses: [q.split(".")[0]], out: "right" as const, guess: 0.03, v: 0, ms: 20000, ...o });
 /** Answers the whole part; secs: thinking time as a share of the allowance. */
 function play(s: Session, known: (k: string) => boolean, share: (k: string) => number) {
-  for (let x; (x = nextQuick(g, known, s)).q; ) { const k = x.q.split(".")[0], think = share(k) * 1000 * g.byId.get(k)!.basic!.s; (s.quick ??= []).push({ q: x.q, v: 0, out: "right", ms: think + 3000, think, t: Date.now() }); assert.ok(s.quick.length <= MOST); }
+  for (let x; (x = nextQuick(g, known, s)).q; ) { const k = x.q.split(".")[0], think = share(k) * 1000 * g.byId.get(k)!.auto!.s; (s.quick ??= []).push({ q: x.q, v: 0, out: "right", ms: think + 3000, think, t: Date.now() }); assert.ok(s.quick.length <= MOST); }
   return s;
 }
-const basics = g.nodes.filter((n) => n.basic).map((n) => n.id);
+const basics = g.nodes.filter((n) => n.auto && n.auto.probe !== false).map((n) => n.id);
 
 test("someone quick is measured on nearly every basic skill, one question a skill", () => {
   const s = play(run(), () => true, () => 0.5), ks = s.quick!.map((x) => x.q.split(".")[0]), { timed } = measured(g, s);
@@ -50,7 +50,9 @@ test("quick in the test is fluent at once and needs no warm-up; slow gets one", 
   assert.equal(known.filter((k) => l0.fluency(k)!.state === "fluent").length, 0);
   s = play(run({ events, started: s.started, paced: 1 }), l0.known, () => 0.5);
   const l = await learner(g);
-  assert.ok(known.filter((k) => l.fluency(k)!.state === "fluent").length >= 0.9 * known.length);
+  const asked = known.filter((k) => measured(g, s).timed.has(k)); // the questions are limited, so not every skill gets one
+  assert.ok(asked.length >= 45, `${asked.length} of ${known.length} measured`);
+  assert.ok(asked.every((k) => l.fluency(k)!.state === "fluent"));
   assert.ok(!(await today(g)).tasks.some((t) => t.kind === "warm"));
   s = play(run({ events, started: s.started, paced: 1 }), l0.known, () => 6); me = "b"; await log.start();
   const slow = await learner(g);
@@ -67,4 +69,20 @@ test("the server takes it, and a longer copy counts as later", () => {
   const s = play(run({ events: [event("a_sqrt.1", { think: 2000 })] }), () => true, () => 1), x = readRun(JSON.parse(JSON.stringify({ name: "A", session: { ...s, paced: 1 } })));
   assert.equal(x.session.quick!.length, s.quick!.length); assert.equal(size(x.session), size(s) + 1);
   assert.throws(() => readRun({ name: "A", session: { ...s, quick: [{ q: "a", v: 0, out: "right", ms: -1, think: 1, t: 1 }] } }));
+});
+
+test("legacy skills migrate and grid children stay out of topics and both probes", () => {
+  const node = (id: string) => ({ id, req: [], topic: "t", strand: "S", qs: [[`${id}.0`, "input", 1, 0]] });
+  const fact = (id: string, grid?: [number, number]) => ({ ...node(id), kind: "skill", auto: { q: [`${id}.0`], s: 2, group: "a", grid, probe: false } });
+  const graph = prepare({ gates: [{ id: "t" }], combos: [], nodes: [
+    { ...node("a"), basic: { q: ["a.0"], s: 4 } }, node("b"), fact("z"), fact("r", [3, 2]), fact("p", [2, 3]), fact("q", [2, 2]),
+  ] });
+  const [a, b, z] = graph.nodes;
+  assert.ok(isSkill(a) && !isAtomic(a) && isConcept(b) && isAtomic(z));
+  assert.deepEqual(a.auto, { q: ["a.0"], s: 4 });
+  assert.ok(!("basic" in a));
+  assert.deepEqual(graph.children.get("a"), ["q", "p", "r", "z"]);
+  assert.deepEqual(graph.gates[0].skills, ["a", "b"]);
+  assert.deepEqual(probeNodes(graph, { calc: 1 }).map(n => n.id), ["a", "b"]);
+  assert.deepEqual(nextQuick(graph, () => true, run()), { q: "a.0", left: 1 });
 });

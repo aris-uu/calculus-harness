@@ -1,5 +1,6 @@
 // The second part of the first test: short questions that measure how long a known basic skill takes to think of.
 import type { Graph } from "./data.ts";
+import type { Learner } from "./learn/types.ts";
 import type { Session } from "./store.ts";
 
 /** One answer of the speed part. think: the longest pause, in ms. */
@@ -18,7 +19,7 @@ const skill = (q: string) => q.split(".")[0];
 
 /** What the first test says about quickness: both parts, as far as they asked about one basic skill. */
 export function measured(g: Graph, s: Session | null) {
-  const basic = (q: string) => { const b = g.byId.get(skill(q))?.basic; return b?.q.includes(q) ? b : undefined; };
+  const basic = (q: string) => { const b = g.byId.get(skill(q))?.auto; return b?.q.includes(q) ? b : undefined; };
   const all = [...(s?.events ?? []).filter((e) => e.uses.length === 1).map((e) => ({ ...e, t: s!.started })), ...(s?.quick ?? [])].filter((e) => basic(e.q));
   const pace = all.filter((e) => e.out === "right" && e.think! <= LOST).map((e) => e.think! / (basic(e.q)!.s * 1000)).slice(-40);
   const timed = new Map<string, Timed[]>(), add = (k: string, x: Timed) => timed.set(k, [...(timed.get(k) ?? []), x]);
@@ -35,18 +36,27 @@ export function measured(g: Graph, s: Session | null) {
 /** The next question: the one that says something about the most known skills not measured yet, then the one that more lessons lean on. left: how many are still to come if all go quickly. */
 export function nextQuick(g: Graph, known: (id: string) => boolean, s: Session) {
   const asked = new Set((s.quick ?? []).map((x) => skill(x.q))), seen = measured(g, s).timed;
-  const open = new Set(g.nodes.filter((n) => n.basic && known(n.id) && !asked.has(n.id) && !seen.has(n.id)).map((n) => n.id));
+  const open = new Set(g.nodes.filter((n) => n.auto && n.auto.probe !== false && known(n.id) && !asked.has(n.id) && !seen.has(n.id)).map((n) => n.id));
   const used = new Map<string, number>();
   for (const n of g.nodes) for (const k of n.drill ?? []) used.set(k, (used.get(k) ?? 0) + 1);
   let first: string | undefined, left = 0;
   for (const room = MOST - (s.quick?.length ?? 0); open.size && left < room; left++) {
     let best = "", most = -1;
-    for (const k of open) for (const q of g.byId.get(k)!.basic!.q) {
-      const w = [k, ...(g.byId.get(k)!.basic!.u?.[q] ?? [])].filter((x) => open.has(x)).length + (used.get(k) ?? 0) / 1000;
+    for (const k of open) for (const q of g.byId.get(k)!.auto!.q) {
+      const w = [k, ...(g.byId.get(k)!.auto!.u?.[q] ?? [])].filter((x) => open.has(x)).length + (used.get(k) ?? 0) / 1000;
       if (w > most) { most = w; best = q; }
     }
     first ??= best;
-    for (const k of [skill(best), ...(g.byId.get(skill(best))!.basic!.u?.[best] ?? [])]) open.delete(k);
+    for (const k of [skill(best), ...(g.byId.get(skill(best))!.auto!.u?.[best] ?? [])]) open.delete(k);
   }
   return { q: first, left };
+}
+
+/** Ties preserve grid order. Among equally weak facts, revisit the least recently practised first. */
+export function pickGridSkills(g: Graph, l: Learner, groupId: string, limit = 4): string[] {
+  return (g.children.get(groupId) ?? []).map(id => {
+    const f = l.fluency(id)!;
+    const rank = f.slow ? 0 : f.state === "no" ? 1 : f.state === "can" ? 2 : 3;
+    return { id, rank, last: f.days.at(-1)?.t ?? 0 };
+  }).sort((a, b) => a.rank - b.rank || a.last - b.last).slice(0, Math.max(0, limit)).map(x => x.id);
 }

@@ -18,8 +18,8 @@ const pass = async (p, fast = false) => {
 const slowly = (p, id) => p.page.evaluate(async (id) => {
   const d = await import("/src/data.ts"), log = await import("/src/learn/log.ts"), g = await d.loadGraph(), ids = new Set(), add = (k) => { if (!ids.has(k)) { ids.add(k); g.byId.get(k).req.forEach(add); } };
   g.byId.get(id).req.forEach(add); (g.byId.get(id).drill ?? []).forEach(add);
-  for (const k of ids) { const n = g.byId.get(k), qid = n.basic?.q[0] ?? n.qs.find((q) => q[2] > 2)?.[0] ?? n.qs[0].id ?? n.qs[0][0], q = await d.loadQuestion(qid.id ?? qid);
-    for (let v = 0; v < 4; v++) log.record({ id: `s-${k}-${v}`, t: Date.now() - 2 * 864e5 + v * 6e4, q: q.id, v: v % q.v.length, item: q.v[v % q.v.length], skills: [k], out: "right", first: "right", help: 0, tries: 1, ms: 3e4, mode: "practice", labelled: false, ...(n.basic ? { think: n.basic.s * 2300 } : {}) }); }
+  for (const k of ids) { const n = g.byId.get(k), qid = n.auto?.q[0] ?? n.qs.find((q) => q[2] > 2)?.[0] ?? n.qs[0].id ?? n.qs[0][0], q = await d.loadQuestion(qid.id ?? qid);
+    for (let v = 0; v < 4; v++) log.record({ id: `s-${k}-${v}`, t: Date.now() - 2 * 864e5 + v * 6e4, q: q.id, v: v % q.v.length, item: q.v[v % q.v.length], skills: [k], out: "right", first: "right", help: 0, tries: 1, ms: 3e4, mode: "practice", labelled: false, ...(n.auto ? { think: n.auto.s * 2300 } : {}) }); }
   log.setProfile({ target: { topics: [g.byId.get(id).topic] } });
 }, id);
 export default {
@@ -55,7 +55,7 @@ export default {
     }
     console.log(i, (await run()).quick.map((x) => `${x.q} ${x.out} ${x.think}`).join(", "));
     await p.page.waitForSelector(".res, .basics"); await p.wait(500); await p.page.evaluate(() => scrollTo(0, 1e5)); await p.shot("result"); console.log("paced", (await run()).paced, await p.page.evaluate(() => location.hash));
-    await p.goto("#/dasar"); await p.shot("basics"); await p.goto("#/"); await p.shot("home");
+    await p.goto("#/keterampilan"); await p.shot("basics"); await p.goto("#/"); await p.shot("home");
     console.log("tasks", await p.page.evaluate(async () => (await import("/src/learn/log.ts")).day()?.tasks.map((t) => t.kind).join(" ")));
   },
   /** A warm-up before a lesson: right answers, one skill missed twice, the result, the lesson, and what the pages show after it. */
@@ -80,7 +80,7 @@ export default {
     }
     console.log((await p.attempts()).filter((x) => x.mode === "warm").map((x) => `${x.skills[0]} ${x.first} ${x.think}`).join("\n"));
     await p.shot("result"); await p.enter(); await p.wait(700); await p.shot("then"); console.log("then", (await p.session()).now.t);
-    await p.goto("#/"); await p.shot("home-after"); await p.goto("#/kemajuan"); await p.shot("progress"); await p.goto("#/dasar"); await p.shot("basics"); await p.goto(`#/materi/${lost}`); await p.shot("skill");
+    await p.goto("#/"); await p.shot("home-after"); await p.goto("#/kemajuan"); await p.shot("progress"); await p.goto("#/keterampilan"); await p.shot("basics"); await p.goto(`#/materi/${lost}`); await p.shot("skill");
   },
   /** Many skills due: the badge, everything reviewed in one go, nothing left. */
   async backlog(p) {

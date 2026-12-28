@@ -6,3 +6,6 @@
 .basics .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .basics .trail { display: flex; align-items: center; gap: 8px; }
 .basics .sub .track { margin: 8px 0 4px; height: 8px; }
+.basics .grids { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.basics .grids .sec { margin-bottom: -12px; }
+.basics .grids md-filled-tonal-button { justify-self: start; }

@@ -10,7 +10,7 @@ const PLACES: [hash: string, name: string, off: IconName, on: IconName, also: st
   ["", L("Beranda", "Home"), "home", "homeOn", ["setelan"]],
   ["topik", L("Topik", "Topics"), "book", "bookOn", ["materi", "graf"]],
   ["kuis", L("Kuis", "Quizzes"), "paper", "paperOn", []],
-  ["kemajuan", L("Kemajuan", "Progress"), "insights", "insightsOn", ["hasil"]],
+  ["kemajuan", L("Kemajuan", "Progress"), "insights", "insightsOn", ["hasil", "dasar", "keterampilan"]],
 ];
 /** none: no navigation. wide: only the rail, because on a phone the screen has its own actions at the bottom. */
 export type Frame = "all" | "wide" | "none";

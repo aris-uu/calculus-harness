@@ -13,7 +13,7 @@ import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
 import { html, nothing, render } from "lit";
 import { key, values } from "./answers.ts";
-import { isChoice, loadGraph, loadQuestion, type Variant } from "./data.ts";
+import { isAtomic, isChoice, loadGraph, loadQuestion, type Variant } from "./data.ts";
 import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
 import { icon, type IconName } from "./icon.ts";
@@ -56,14 +56,15 @@ export async function show(root: HTMLElement) {
   ]);
   if (!root.isConnected) return;
 
-  const start = learner.start().slice(0, 5), quickly = g.nodes.filter((n) => n.basic), fluent = quickly.filter((n) => learner.fluency(n.id)?.state === "fluent");
+  const nodes = g.nodes.filter(n => !isAtomic(n));
+  const start = learner.start().slice(0, 5), quickly = nodes.filter((n) => n.auto), fluent = quickly.filter((n) => learner.fluency(n.id)?.state === "fluent");
   const dialog = () => root.querySelector("md-dialog")!;
   const resume = () => { location.hash = s.done ? "#/cek/lagi" : "#/cek"; };
   const restart = () => { save(null); tab = "sum"; open.clear(); location.hash = "#/cek"; };
   const download = () => {
     const out = {
       name: user(), started: new Date(s.started).toISOString(), seed: s.seed, answers: s.events, quick: s.quick, start,
-      skills: Object.fromEntries(g.nodes.filter((n) => learner.verdict(n.id)).map((n) => [n.id, +learner.p(n.id).toFixed(3)])),
+      skills: Object.fromEntries(nodes.filter((n) => learner.verdict(n.id)).map((n) => [n.id, +learner.p(n.id).toFixed(3)])),
       topics: Object.fromEntries(g.gates.map((t) => [t.id, learner.gate(t.id) ?? "unsure"])),
     };
     const a = document.createElement("a");
@@ -87,7 +88,7 @@ export async function show(root: HTMLElement) {
         <h2 class="sec">${L("Per bidang", "By area")}</h2>
         <ul class="strands">${g.strands.map((d) => {
           const of: Record<Verdict, string[]> = { yes: [], unsure: [], no: [] }, on = open.has(d.id);
-          for (const k of g.nodes) if (k.strand === d.id) { const t = learner.verdict(k.id); if (t) of[t].push(k.id); }
+          for (const k of nodes) if (k.strand === d.id) { const t = learner.verdict(k.id); if (t) of[t].push(k.id); }
           if (!of.yes.length && !of.unsure.length && !of.no.length) return nothing;
           return html`<li>
             <h3><button class="area" aria-expanded=${on} @click=${() => toggle(d.id)}><md-ripple></md-ripple>
@@ -103,7 +104,7 @@ export async function show(root: HTMLElement) {
         })}</ul>
       </section>
     </div>
-    <ul class="group more">${line({ href: s.done && !s.paced ? "#/cek" : "#/dasar", start: icon("bolt"), head: s.done && !s.paced ? L("Ukur kecepatan", "Measure your speed") : L("Keterampilan dasar", "Basic skills"), end: s.done && !s.paced ? icon("right") : L(`${ofTotal(fluent.length, quickly.length)} lancar`, `${ofTotal(fluent.length, quickly.length)} fluent`) })}${line({ click: resume, start: icon("play"), head: s.done ? L("Jawab 8 soal lagi", "Answer 8 more questions") : L("Lanjutkan tes awal", "Continue the first test"), end: icon("right") })}</ul>`;
+    <ul class="group more">${line({ href: s.done && !s.paced ? "#/cek/cepat" : "#/keterampilan", start: icon("bolt"), head: s.done && !s.paced ? L("Ukur kecepatan", "Measure your speed") : L("Otomatisasi", "Automaticity"), end: s.done && !s.paced ? icon("right") : L(`${ofTotal(fluent.length, quickly.length)} lancar`, `${ofTotal(fluent.length, quickly.length)} fluent`) })}${line({ click: resume, start: icon("play"), head: s.done ? L("Jawab 8 soal lagi", "Answer 8 more questions") : L("Lanjutkan tes awal", "Continue the first test"), end: icon("right") })}</ul>`;
 
   const GROUP: [Verdict | "can", string][] = [["can", L("Sudah bisa", "Can do")], ["yes", L("Siap", "Ready")], ["unsure", L("Belum pasti", "Not sure yet")], ["no", L("Belum siap", "Not ready")]];
   const topics = () => html`<div class="cols groups">${GROUP.map(([k, label]) => {

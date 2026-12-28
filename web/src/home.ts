@@ -7,6 +7,7 @@ import "@material/web/textfield/outlined-text-field.js";
 import type { MdOutlinedTextField } from "@material/web/textfield/outlined-text-field.js";
 import { html, nothing, render } from "lit";
 import { given, key } from "./answers.ts";
+import { basics } from "./basics.ts";
 import { loadGraph, loadQuestion, type Graph } from "./data.ts";
 import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
@@ -176,7 +177,14 @@ async function dashboard(root: HTMLElement, g: Graph) {
     return html`<section><h2 class="sec">${L("Minggu ini", "This week")}<span class="aside">${n && n < want ? L(`${n} dari ${want} sesi`, `${n} of ${want} sessions`) : n ? L(`${n} sesi`, `${n} sessions`) : L(`Target ${want} sesi`, `Aim for ${want} sessions`)}</span></h2>
       <ol class="days">${Array.from({ length: 7 }, (_, i) => { const d = midnight(from.getTime() + i * DAY + DAY / 2), did = on.has(d.getTime()); return html`<li class="${did ? "did" : ""} ${d.getTime() === now ? "is" : ""}"><span class="vh">${day(d, { weekday: "long" })}${did ? `, ${L("latihan", "practised")}` : ""}</span><span aria-hidden="true">${day(d, { weekday: "short" })}</span>${did ? mark("held") : html`<i></i>`}</li>`; })}</ol></section>`;
   };
-  const probe = () => { const p = load(); return p?.done ? (p.paced ? nothing : html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}</ul>`) : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`; };
+  const probe = () => {
+    const p = load();
+    if (p?.paced && p.done) {
+      const skills = basics(g, learner), n = skills.filter(x => x.f.state === "fluent").length;
+      return html`<ul class="group">${row({ href: "#/keterampilan", start: icon("bolt"), head: L("Otomatisasi", "Automaticity"), sub: L(`${n} dari ${skills.length} lancar`, `${n} of ${skills.length} fluent`), end: icon("right") })}</ul>`;
+    }
+    return p?.done ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}</ul>` : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`;
+  };
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const past = () => {
     const [x] = thenNow(learner);

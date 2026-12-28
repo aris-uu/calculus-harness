@@ -43,7 +43,7 @@ export type Goal =
   | { t: "cram"; id: string; minutes: number }           // paper or topic ids joined by ","; the time there is
   | { t: "fix"; paper: string; lost: string[] }          // exam problem ids
   | { t: "test"; id: string }                            // test out of a skill
-  | { t: "warm"; id: string }                            // a warm-up for one basic skill
+  | { t: "warm"; id: string }                            // a warm-up for one skill or a group of facts
   | { t: "mock"; id: string };                           // a whole paper, marked at the end
 /** Why the student gets this now; shown as a short label. */
 export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | { t: "next"; topic?: string } | { t: "goal" } | { t: "foundation" } | { t: "mix" } | { t: "gap" } | { t: "again" } | { t: "warm"; by: string };
@@ -141,7 +141,7 @@ export interface Learner {
   /** Problems once lost that the student has since shown they can do: for "then and now". */
   thenAndNow(): Attempt[]; // not "then": a function of that name would make `await learner(g)` hang
   attempts(skill?: string): Attempt[];
-  /** undefined: not a basic skill. */
+  /** undefined for concepts. */
   fluency(skill: string): Fluency | undefined;
   sessionsThisWeek(): number;
 }
