@@ -23,13 +23,20 @@
       },
       "steps": [
         {
+          "do": "Pecah pembaginya",
+          "boxes": "#N#\\div#p#\\div[[q]]",
+          "why": "$#m#=#p#\\times#q#$, jadi membagi $#m#$ sama dengan membagi $#p#$ lalu membagi $#q#$.",
+          "ask": "$#m#$ itu $#p#$ kali berapa?"
+        },
+        {
           "do": "Bagi faktor pertama",
           "line": "#N#\\div#p#=#N/p#",
           "skill": "a_divfact",
           "why": "Membagi $#m#$ sama dengan membagi $#p#$, lalu membagi $#q#$.",
-          "ask": "$#m#=#p#\\times#q#$. Berapa hasilnya kalau dibagi $#p#$ dulu?",
+          "ask": "Berapa hasilnya kalau dibagi $#p#$ dulu?",
           "a": "N/p",
-          "l": "#N#\\div#p# ="
+          "l": "#N#\\div#p# =",
+          "mental": true
         },
         {
           "do": "Bagi faktor kedua",
@@ -38,7 +45,7 @@
           "why": "Cek dengan mengalikan kembali: $#k#\\times#m#=#N#$.",
           "ask": "Berapa hasilnya setelah dibagi faktor yang tersisa?",
           "a": "k",
-          "l": "#N/p#\\div#q# ="
+          "l": "#N#\\div#m# ="
         }
       ],
       "work": {
@@ -119,13 +126,20 @@
       },
       "steps": [
         {
+          "do": "Pecah pembaginya",
+          "boxes": "#N#\\div#p#\\div[[q]]",
+          "why": "$#m#=#p#\\times#q#$, jadi membagi $#m#$ sama dengan membagi $#p#$ lalu membagi $#q#$.",
+          "ask": "$#m#$ itu $#p#$ kali berapa?"
+        },
+        {
           "do": "Bagi faktor pertama",
           "line": "#N#\\div#p#=#N/p#",
           "skill": "a_divfact",
           "why": "Membagi $#m#$ sama dengan membagi $#p#$, lalu membagi $#q#$.",
-          "ask": "$#m#=#p#\\times#q#$. Berapa hasilnya kalau dibagi $#p#$ dulu?",
+          "ask": "Berapa hasilnya kalau dibagi $#p#$ dulu?",
           "a": "N/p",
-          "l": "#N#\\div#p# ="
+          "l": "#N#\\div#p# =",
+          "mental": true
         },
         {
           "do": "Bagi faktor kedua",
@@ -134,7 +148,7 @@
           "why": "Cek dengan mengalikan kembali: $#k#\\times#m#=#N#$.",
           "ask": "Berapa hasilnya setelah dibagi faktor yang tersisa?",
           "a": "k",
-          "l": "#N/p#\\div#q# ="
+          "l": "#N#\\div#m# ="
         }
       ],
       "work": {

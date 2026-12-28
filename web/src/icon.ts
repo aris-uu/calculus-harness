@@ -58,7 +58,9 @@ import eye from "@material-symbols/svg-400/rounded/visibility.svg?raw";
 import eyeOff from "@material-symbols/svg-400/rounded/visibility_off.svg?raw";
 import skip from "@material-symbols/svg-400/rounded/skip_next.svg?raw";
 
-const all = { person, group, back, fwd, close, check, graph, play, pause, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
+import calculate from "@material-symbols/svg-400/rounded/calculate.svg?raw";
+import category from "@material-symbols/svg-400/rounded/category.svg?raw";
+const all = { calculate, category, person, group, back, fwd, close, check, graph, play, pause, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
 export type IconName = keyof typeof all;
 const inner = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")]));
 /** Use inside md-* components with slot="icon", or alone. */

@@ -17,27 +17,25 @@
       },
       "steps": [
         {
-          "do": "Cari bilangan tengah",
-          "line": "(#c#-#d#)\\times(#c#+#d#)",
+          "do": "Tulis sebagai $(a-b)(a+b)$",
+          "boxes": "([[c]]-[[d]])([[c]]+[[d]])",
           "why": "Kedua faktor berjarak $#d#$ dari $#c#$.",
-          "ask": "Bilangan berakhiran $0$ mana yang tepat di tengah kedua faktor?"
+          "ask": "$a$ bilangan berakhiran $0$ tepat di tengah kedua faktor.",
+          "mental": true
         },
         {
-          "do": "Kuadratkan yang tengah",
-          "line": "#c#^2=#c*c#",
+          "do": "Tulis sebagai $a^2-b^2$",
+          "boxes": "[[c]]^2-[[d]]^2",
+          "why": "Bagian $-#d#\\times#c#$ dan $+#d#\\times#c#$ saling menghapus. Yang tersisa hanya $#c#^2-#d#^2$.",
+          "ask": "$a$ di tengah kedua faktor, $b$ jaraknya dari tengah."
+        },
+        {
+          "do": "Hitung kedua kuadratnya",
+          "boxes": "[[c*c]]-[[d*d]]",
           "skill": "a_sqrt",
           "why": "$#c#\\times#c#$ mudah karena $#c#$ berakhiran $0$.",
-          "ask": "Berapa kuadrat bilangan tengahnya?",
-          "a": "c*c",
-          "l": "#c#^2 ="
-        },
-        {
-          "do": "Kuadratkan jaraknya",
-          "line": "#d#^2=#d*d#",
-          "why": "Bagian $-#d#\\times#c#$ dan $+#d#\\times#c#$ saling menghapus. Yang tersisa hanya $-#d#^2$.",
-          "ask": "Berapa kuadrat jarak dari tengah?",
-          "a": "d*d",
-          "l": "#d#^2 ="
+          "ask": "Kuadratkan $#c#$, lalu kuadratkan $#d#$.",
+          "mental": true
         },
         {
           "do": "Kurangkan",
@@ -46,7 +44,7 @@
           "why": "$(#c#-#d#)(#c#+#d#)=#c#^2-#d#^2$.",
           "ask": "Berapa selisih kedua kuadrat?",
           "a": "c*c-d*d",
-          "l": "#c*c#-#d*d# ="
+          "l": "#c-d#\\times#c+d# ="
         }
       ],
       "work": {
@@ -90,27 +88,25 @@
       },
       "steps": [
         {
-          "do": "Cari bilangan tengah",
-          "line": "(#c#-#d#)\\times(#c#+#d#)",
+          "do": "Tulis sebagai $(a+b)(a-b)$",
+          "boxes": "([[c]]+[[d]])([[c]]-[[d]])",
           "why": "Kedua faktor berjarak $#d#$ dari $#c#$.",
-          "ask": "Bilangan berakhiran $0$ mana yang tepat di tengah kedua faktor?"
+          "ask": "$a$ bilangan berakhiran $0$ tepat di tengah kedua faktor.",
+          "mental": true
         },
         {
-          "do": "Kuadratkan yang tengah",
-          "line": "#c#^2=#c*c#",
+          "do": "Tulis sebagai $a^2-b^2$",
+          "boxes": "[[c]]^2-[[d]]^2",
+          "why": "Bagian $-#d#\\times#c#$ dan $+#d#\\times#c#$ saling menghapus. Yang tersisa hanya $#c#^2-#d#^2$.",
+          "ask": "$a$ di tengah kedua faktor, $b$ jaraknya dari tengah."
+        },
+        {
+          "do": "Hitung kedua kuadratnya",
+          "boxes": "[[c*c]]-[[d*d]]",
           "skill": "a_sqrt",
           "why": "$#c#\\times#c#$ mudah karena $#c#$ berakhiran $0$.",
-          "ask": "Berapa kuadrat bilangan tengahnya?",
-          "a": "c*c",
-          "l": "#c#^2 ="
-        },
-        {
-          "do": "Kuadratkan jaraknya",
-          "line": "#d#^2=#d*d#",
-          "why": "Bagian $-#d#\\times#c#$ dan $+#d#\\times#c#$ saling menghapus. Yang tersisa hanya $-#d#^2$.",
-          "ask": "Berapa kuadrat jarak dari tengah?",
-          "a": "d*d",
-          "l": "#d#^2 ="
+          "ask": "Kuadratkan $#c#$, lalu kuadratkan $#d#$.",
+          "mental": true
         },
         {
           "do": "Kurangkan",
@@ -119,7 +115,7 @@
           "why": "$(#c#-#d#)(#c#+#d#)=#c#^2-#d#^2$.",
           "ask": "Berapa selisih kedua kuadrat?",
           "a": "c*c-d*d",
-          "l": "#c*c#-#d*d# ="
+          "l": "#c+d#\\times#c-d# ="
         }
       ],
       "work": {

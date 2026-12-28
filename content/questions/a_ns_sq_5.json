@@ -20,30 +20,27 @@
       },
       "steps": [
         {
-          "do": "Kalikan dengan berikutnya",
-          "line": "#t#\\times#t+1#=#t*(t+1)#",
+          "do": "Tulis sebagai $t\\times(t+1)$",
+          "boxes": "[[t]]\\times[[t+1]]",
           "skill": "a_mulfact",
           "why": "$#n#\\times#n#$ sama dengan $#10*t#\\times#10*t+10#+25$.",
-          "ask": "Angka puluhannya $#t#$. Bilangan sesudahnya berapa, dan berapa hasil kalinya?",
-          "a": "t*(t+1)",
-          "l": "#t#\\times#t+1# ="
+          "ask": "$t$ angka di depan $5$.",
+          "mental": true
         },
         {
-          "do": "Jadikan ratusan",
-          "line": "#t*(t+1)#\\times100=#100*t*(t+1)#",
+          "do": "Jadikan ratusan, tambah $25$",
+          "boxes": "[[100*t*(t+1)]]+[[25]]",
           "skill": "a_place",
           "why": "$#10*t#\\times#10*t+10#$ punya dua faktor $10$.",
-          "ask": "Berapa nilainya kalau hasil kali itu menempati ratusan?",
-          "a": "100*t*(t+1)",
-          "l": "#t*(t+1)#\\times100 ="
+          "ask": "Hasil kali $#t#$ dan $#t+1#$, dikali $100$."
         },
         {
-          "do": "Tambahkan 25",
+          "do": "Jumlahkan",
           "line": "#100*t*(t+1)#+25=#n*n#",
           "why": "$5\\times5=25$ mengisi dua angka terakhir.",
-          "ask": "Berapa kuadrat angka satuannya, dan berapa hasil akhirnya?",
+          "ask": "Berapa hasil akhirnya?",
           "a": "n*n",
-          "l": "#100*t*(t+1)#+25 ="
+          "l": "#n#^2 ="
         }
       ],
       "work": {

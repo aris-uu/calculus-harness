@@ -94,6 +94,12 @@ html:has(.play) .mi-grip { height: 6px; }
 .pv-trap { display: flex; gap: 12px; align-items: flex-start; }
 .pv-trap md-icon { color: var(--md-sys-color-tertiary); flex: none; }
 .pv-example { display: grid; gap: 20px; padding: 16px 0; }
+.pv-film { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 0; }
+.pv-film .moves { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.pv-film .dots { display: flex; gap: 8px; }
+.pv-film .dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--md-sys-color-secondary-container); transition: width .3s var(--ease), background .3s var(--ease); }
+.pv-film .dots .past { background: var(--md-sys-color-primary); }
+.pv-film .dots .on { width: 24px; background: var(--md-sys-color-primary); }
 
 /* steps of a solution */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -179,3 +185,6 @@ html:has(.play) .mi-grip { height: 6px; }
 @keyframes pv-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes pv-up { from { transform: translateY(100%); } }
 @keyframes pv-aside { from { transform: translateX(100%); } }
+/* two long labels at the end of a skill: the main one on top when they don't fit side by side */
+.pv-body.end + .pv-dock .pv-acts { flex-wrap: wrap-reverse; }
+.pv-body.end + .pv-dock .pv-acts > * { flex: 1 0 auto; }

@@ -29,18 +29,12 @@
       },
       "steps": [
         {
-          "do": "Ingat pasangan faktornya",
+          "do": "Cari pasangan faktornya",
           "line": "#s:r[2]#",
-          "skill": "a_factors",
-          "why": "Urutkan dari faktor kecil supaya tidak ada yang terlewat. Makin berdekatan pasangannya, makin kecil jumlahnya.",
-          "ask": "Pasangan bilangan mana saja yang hasil kalinya $#a*b#$?"
-        },
-        {
-          "do": "Cocokkan jumlahnya",
-          "line": "#a#+#b#=#a+b#",
+          "boxes": "[[a]]\\times[[b]]=#a*b#",
           "skill": "a_add",
           "why": "Hanya satu pasangan faktor $#a*b#$ yang berjumlah $#a+b#$.",
-          "ask": "Pasangan mana yang jumlahnya $#a+b#$?"
+          "ask": "Jumlah keduanya harus $#a+b#$."
         },
         {
           "do": "Ambil yang kecil",
@@ -293,18 +287,12 @@
       },
       "steps": [
         {
-          "do": "Ingat pasangan faktornya",
+          "do": "Cari pasangan faktornya",
           "line": "#s:r[2]#",
-          "skill": "a_factors",
-          "why": "Urutkan dari faktor kecil. Makin berdekatan pasangannya, makin kecil selisihnya.",
-          "ask": "Pasangan bilangan mana saja yang hasil kalinya $#a*b#$?"
-        },
-        {
-          "do": "Cocokkan selisihnya",
-          "line": "#b#-#a#=#b-a#",
+          "boxes": "[[a]]\\times[[b]]=#a*b#",
           "skill": "a_sub",
           "why": "Hanya satu pasangan faktor $#a*b#$ yang berselisih $#b-a#$.",
-          "ask": "Pasangan mana yang berjarak $#b-a#$?"
+          "ask": "Selisih keduanya harus $#b-a#$."
         },
         {
           "do": "Ambil yang kecil",

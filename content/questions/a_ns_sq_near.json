@@ -17,30 +17,34 @@
       },
       "steps": [
         {
-          "do": "Kuadratkan yang bulat",
-          "line": "#t#^2=#t*t#",
-          "skill": "a_sqrt",
-          "why": "$#t+1#=#t#+1$.",
-          "ask": "Kelipatan $10$ mana yang paling dekat, dan berapa kuadratnya?",
-          "a": "t*t",
-          "l": "#t#^2 ="
+          "do": "Tulis sebagai $(a+1)^2$",
+          "boxes": "([[t]]+[[1]])^2",
+          "why": "$#t+1#$ hanya lebih $1$ dari $#t#$.",
+          "ask": "$a$ kelipatan $10$ terdekat.",
+          "mental": true
         },
         {
-          "do": "Hitung dua kalinya",
-          "line": "2\\times#t#=#2*t#",
-          "why": "$(#t#+1)(#t#+1)$ memuat $#t#\\times1$ sebanyak dua kali.",
-          "ask": "Berapa dua kali $#t#$?",
-          "a": "2*t",
-          "l": "2\\times#t# ="
+          "do": "Tulis sebagai $a^2+2a+1$",
+          "boxes": "[[t]]^2+2\\times[[t]]+1",
+          "why": "$(a+1)(a+1)$ menghasilkan $a^2$, dua kali $a$, dan $1$.",
+          "ask": "$a$ kelipatan $10$ terdekat."
+        },
+        {
+          "do": "Hitung tiap suku",
+          "boxes": "[[t*t]]+[[2*t]]+1",
+          "skill": "a_sqrt",
+          "why": "$#t#$ berakhiran $0$, jadi keduanya mudah.",
+          "ask": "Kuadrat $#t#$, lalu dua kali $#t#$.",
+          "mental": true
         },
         {
           "do": "Gabungkan",
           "line": "#t*t#+#2*t#+1=#(t+1)**2#",
           "skill": "a_add",
           "why": "Kedua suku $#t#$ ditambahkan, dan $1^2=1$ juga ditambahkan.",
-          "ask": "Berapa hasil $#t#^2$ setelah kedua suku lainnya digabungkan?",
+          "ask": "Berapa hasil akhirnya?",
           "a": "(t+1)**2",
-          "l": "#t*t#+#2*t#+1 ="
+          "l": "#t+1#^2 ="
         }
       ],
       "work": {
@@ -83,30 +87,34 @@
       },
       "steps": [
         {
-          "do": "Kuadratkan yang bulat",
-          "line": "#t#^2=#t*t#",
-          "skill": "a_sqrt",
-          "why": "$#t-1#=#t#-1$.",
-          "ask": "Kelipatan $10$ mana yang paling dekat, dan berapa kuadratnya?",
-          "a": "t*t",
-          "l": "#t#^2 ="
+          "do": "Tulis sebagai $(a-1)^2$",
+          "boxes": "([[t]]-[[1]])^2",
+          "why": "$#t-1#$ hanya kurang $1$ dari $#t#$.",
+          "ask": "$a$ kelipatan $10$ terdekat.",
+          "mental": true
         },
         {
-          "do": "Hitung dua kalinya",
-          "line": "2\\times#t#=#2*t#",
-          "why": "$(#t#-1)(#t#-1)$ memuat $#t#\\times1$ sebanyak dua kali.",
-          "ask": "Berapa dua kali $#t#$?",
-          "a": "2*t",
-          "l": "2\\times#t# ="
+          "do": "Tulis sebagai $a^2-2a+1$",
+          "boxes": "[[t]]^2-2\\times[[t]]+1",
+          "why": "$(a-1)(a-1)$ menghasilkan $a^2$, dua kali $a$, dan $1$.",
+          "ask": "$a$ kelipatan $10$ terdekat."
+        },
+        {
+          "do": "Hitung tiap suku",
+          "boxes": "[[t*t]]-[[2*t]]+1",
+          "skill": "a_sqrt",
+          "why": "$#t#$ berakhiran $0$, jadi keduanya mudah.",
+          "ask": "Kuadrat $#t#$, lalu dua kali $#t#$.",
+          "mental": true
         },
         {
           "do": "Gabungkan",
           "line": "#t*t#-#2*t#+1=#(t-1)**2#",
           "skill": "a_sub",
           "why": "Kedua suku $#t#$ dikurangkan. Suku terakhir $(-1)\\times(-1)=1$ ditambahkan.",
-          "ask": "Berapa hasil $#t#^2$ setelah kedua suku lainnya digabungkan?",
+          "ask": "Berapa hasil akhirnya?",
           "a": "(t-1)**2",
-          "l": "#t*t#-#2*t#+1 ="
+          "l": "#t-1#^2 ="
         }
       ],
       "work": {

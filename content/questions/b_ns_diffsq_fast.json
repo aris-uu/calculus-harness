@@ -23,17 +23,17 @@
       "where": "gcd(a,p)==1",
       "steps": [
         {
-          "do": "Akarkan kedua suku",
-          "line": "(#p#x)^2-#a#^2",
+          "do": "Tulis sebagai $a^2-b^2$",
+          "boxes": "([[p*x]])^2-[[a]]^2",
           "skill": "a_sqrt",
           "why": "Dua kuadrat yang dipisah tanda kurang selalu bisa difaktorkan dengan pola ini.",
-          "ask": "Apa yang kuadratnya $#p*p#x^2$, dan apa yang kuadratnya $#a*a#$?"
+          "ask": "Akarkan kedua suku."
         },
         {
-          "do": "Tulis selisih kali jumlah",
+          "do": "Tulis sebagai $(a-b)(a+b)$",
           "skill": "b_fac_ds",
           "why": "Suku silang $+#a*p#x$ dan $-#a*p#x$ saling menghapus, jadi tidak ada suku $x$.",
-          "ask": "Apa kedua kurungnya?",
+          "ask": "Pakai $a$ dan $b$ dari langkah tadi.",
           "a": "(p*x-a)*(p*x+a)"
         }
       ],
@@ -64,18 +64,17 @@
       "where": "gcd(a,p)==1",
       "steps": [
         {
-          "do": "Kuadratkan masing-masing",
-          "line": "(#p#x)^2=#p*p#x^2,\\quad #a#^2=#a*a#",
-          "skill": "b_coef_pow",
-          "why": "Kedua kurung berisi suku yang sama dan hanya beda tanda, jadi suku silangnya habis.",
-          "ask": "Berapa kuadrat $#p#x$ dan kuadrat $#a#$?"
+          "do": "Tulis sebagai $a^2-b^2$",
+          "boxes": "([[p*x]])^2-[[a]]^2",
+          "why": "Suku tengahnya saling menghapus, jadi tersisa dua kuadrat.",
+          "ask": "$a$ suku pertama di tiap kurung, $b$ yang kedua."
         },
         {
-          "do": "Kurangkan",
+          "do": "Kuadratkan masing-masing",
           "line": "(#p#x-#a#)(#p#x+#a#)=#p*p#x^2-#a*a#",
           "skill": "b_diffsq",
           "why": "$-#a#\\cdot#a#=-#a*a#$, jadi konstantanya negatif.",
-          "ask": "Kuadrat mana yang dikurangi kuadrat mana?",
+          "ask": "Kuadratkan angka dan $x$-nya.",
           "a": "p**2*x**2-a**2",
           "l": "(#p#x-#a#)(#p#x+#a#) ="
         }

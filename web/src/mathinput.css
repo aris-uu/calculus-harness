@@ -36,6 +36,20 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .mi.disabled .mi-field { cursor: default; }
 .mi.disabled .mi-field::after { border: 1px solid var(--md-sys-color-outline-variant); }
 
+/* a line with boxes to fill in */
+.mi.boxes { align-items: center; gap: 8px 2px; padding: 4px 0; }
+.boxes .mi-item { flex: 0 1 auto; }
+.boxes .mi-piece { font-size: 24px; line-height: 48px; white-space: nowrap; }
+@media (max-width: 420px) { .mi.boxes { gap: 8px 0; } .boxes .mi-item .mi-field { min-width: 40px; padding: 0 5px; } .boxes .mi-piece { font-size: 21px; } }
+.boxes .mi-field { min-width: 52px; min-height: 52px; padding: 0 10px; border-radius: 12px; justify-content: center; }
+.boxes .mi-field math-field { flex: 0 1 auto; min-width: 20px; justify-content: center; }
+.boxes .mi-break { flex-basis: 100%; height: 0; }
+.boxes .mi-item > .mi-nudge { display: none; }
+.boxes > .mi-nudge { flex-basis: 100%; padding-inline: 0; }
+.boxes.nudged > .mi-nudge { height: auto; padding-top: 4px; opacity: 1; }
+.mi-item.bad .mi-field::after, .mi-item.bad .mi-field:focus-within::after { border: 2px solid var(--md-sys-color-error); }
+.mi-item.bad .mi-field { animation: mi-nudge .4s var(--ease-in); }
+
 /* ---- keyboard ---- */
 .mi-board {
   position: fixed; z-index: 5; inset: auto 0 0; margin-inline: auto; width: 100%; max-width: 600px;

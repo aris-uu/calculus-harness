@@ -18,7 +18,9 @@
           "line": "2,\\ 3,\\ 5,\\ 7\\nmid#n#",
           "skill": "a_divis",
           "why": "Kalau $#n#$ punya faktor, salah satunya kurang dari $11$.",
-          "ask": "Apakah $2$, $3$, $5$, atau $7$ membagi $#n#$?"
+          "ask": "$2$, $3$, dan $5$ kelihatan dari angkanya. Berapa sisa pembagian dengan $7$?",
+          "a": "Mod(n,7)",
+          "l": "\\text{Sisa } #n#\\div7 ="
         }
       ],
       "params": {
@@ -65,7 +67,7 @@
       "steps": [
         {
           "do": "Coba prima kecil",
-          "line": "#n#=#f#\\times#n/f#",
+          "boxes": "#n#=[[f]]\\times[[n/f]]",
           "skill": "a_divis",
           "why": "$#f#$ membagi $#n#$, jadi ada faktor selain $1$ dan $#n#$.",
           "ask": "Prima kecil mana yang membagi $#n#$?"

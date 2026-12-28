@@ -1,11 +1,13 @@
 // A drill: one minute of short questions on one screen. The answer counts as soon as it is complete, a right one moves on at once (formulas too; Enter sends a wrong one),
 // a wrong one is typed over and comes back soon. Route: latih/<skill or fact>, latih/campur for everything already known, mixed, or latih/campur/<area> for all of one area. The planner's warm-ups before a lesson stay in warm.ts.
 import "@material/web/button/filled-button.js";
+import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
 import { key } from "./answers.ts";
 import { attempt, draft0, response, uid } from "./coach.ts";
-import { isAtomic, isInput, loadGraph, loadQuestions, type ChoiceVariant, type InputVariant, type Question, type Variant } from "./data.ts";
+import { isAtomic, isInput, isTrick, loadGraph, loadQuestions, type ChoiceVariant, type InputVariant, type Question, type Variant } from "./data.ts";
+import type { FilmView } from "./film/film.ts";
 import { icon } from "./icon.ts";
 import { L, title } from "./i18n.ts";
 import { deck, drillable, facts, mixed, order, pool, quickToday, type Grade } from "./learn/drill.ts";
@@ -13,16 +15,18 @@ import { allowance } from "./learn/model.ts";
 import { learn } from "./learning.ts";
 import { check } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
-import { fluencyGrid, goBack, gridSummary, noLoad, swap } from "./parts.ts";
+import { fluencyGrid, go, goBack, gridSummary, noLoad, row, secs, swap } from "./parts.ts";
 import { pauses, stopwatch } from "./playerui.ts";
-import { svg, text } from "./tex.ts";
+import { svg, tex, text } from "./tex.ts";
+import { LESSON, nextTrick } from "./tricks.ts";
 import { typed as asTyped } from "./typed.ts";
 import "./drill.css";
 
 const ROUND = 60000, FLASH = 140; // ms: a round, and how long a right answer is seen
 /** One thing to answer. Facts have one card each, whichever way round it is asked; other skills have one per question. */
 interface Card { id: string; skill: string; ways: { q: Question; v: number; item: Variant }[] }
-interface Said { card: Card; p: string; grade: Grade; ms?: number }
+interface Said { card: Card; q: Question; item: Variant; p: string; grade: Grade; ms?: number }
+const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
 
 export async function show(root: HTMLElement, id: string) {
   const g = await loadGraph(), n = g.byId.get(id), mix = /^campur(\/|$)/.test(id), area = mix ? g.strands.find(s => s.id === id.split("/")[1]) : undefined;
@@ -62,7 +66,7 @@ export async function show(root: HTMLElement, id: string) {
     }
     const names = [...cards.keys()], d = mix ? deck(names, undefined, k => isAtomic(g.byId.get(k)!) ? 1 : 2) : deck(group ? order(g, l0, names) : names.map(x => ({ x, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.x), group && id !== group ? id : undefined);
     const ctx = `drill-${uid()}`, said: Said[] = [], turns = new Map<string, number>();
-    let empty = false, spent = 0, end = () => {}; // time on the questions; reading a correction is free
+    let empty = false, misses = 0, spent = 0, end = () => {}; // time on the questions; reading a correction is free
     stop = () => end();
 
     const ask = async () => {
@@ -88,14 +92,18 @@ export async function show(root: HTMLElement, id: string) {
         // missed twice: that is something to learn again, not to speed up
         if (mix && !ok && said.filter(s => s.card === card && s.grade === "wrong").length) empty = !d.drop(card.id);
         spent += first ? 0 : ms;
-        said.push(card0 = { card, p: v.p, grade, ms: think });
+        said.push(card0 = { card, q, item: q.v[at], p: v.p, grade, ms: think });
+        misses = ok ? 0 : misses + 1;
       };
       const right = (o: { typed?: string[]; pick?: unknown }) => { settle(true, o); phase = "right"; draw(); timer = window.setTimeout(on, FLASH); };
       const wrong = (o: { typed?: string[]; pick?: unknown; tag?: string; msg?: string; skip?: boolean }) => {
-        settle(false, o); phase = "wrong"; x = ""; note = o.msg ?? ""; input?.setDisabled(true); draw();
+        settle(false, o);
+        // twice in a row: show how it goes, before more of the same
+        if (!group && !mix && misses > 1 && how(card0!)) { misses = 0; end(); return void replay(card0!, { note: o.msg, on: () => { stop = () => end(); on(); } }); }
+        phase = "wrong"; x = ""; note = o.msg ?? ""; input?.setDisabled(true); draw();
         if (whole === null) (document.activeElement as HTMLElement | null)?.blur?.(); // Enter goes on now
       };
-      const on = () => { if (!alive) return; end(); if (empty || spent >= ROUND) void result(ctx, said, l0); else void ask(); };
+      const on = () => { if (!alive) return; end(); if (empty || spent >= ROUND) void result(said, l0, spent >= ROUND); else void ask(); };
 
       /** Whole numbers: complete as soon as they have as many characters as the answer. Enter sends a shorter one. */
       const press = (k: string) => {
@@ -131,7 +139,7 @@ export async function show(root: HTMLElement, id: string) {
       const draw = () => {
         if (!alive) return;
         const s = Math.ceil(left() / 1000);
-        render(html`<header><md-icon-button aria-label=${L("Berhenti", "Stop")} title=${L("Berhenti", "Stop")} @click=${() => { end(); said.length ? void result(ctx, said, l0) : leave(); }}>${icon("close")}</md-icon-button>
+        render(html`<header><md-icon-button aria-label=${L("Berhenti", "Stop")} title=${L("Berhenti", "Stop")} @click=${() => { end(); said.length ? void result(said, l0) : leave(); }}>${icon("close")}</md-icon-button>
             <div class="clock" role="timer" aria-label=${L(`${s} detik lagi`, `${s} seconds left`)}><i style="scale:${left() / ROUND} 1"></i></div><b class="title-m">${s}</b></header>
           <div class="ask ${phase}"><div class="p">${text(v.p)}${v.f ? svg(v.f) : nothing}</div>
             ${whole !== null ? html`<output class="x" aria-live="off">${isInput(v) && v.l?.[0] ? html`<span class="l">${text(v.l[0])}</span>` : nothing}<span>${x.replace("-", "−") || html`&nbsp;`}</span></output>`
@@ -167,8 +175,29 @@ export async function show(root: HTMLElement, id: string) {
     await ask();
   }
 
-  /** What the minute changed, and what to do next. Enter goes again. */
-  async function result(ctx: string, said: Said[], l0: Awaited<ReturnType<typeof learn.learner>>) {
+  const how = (x: Said) => !!x.item.st?.length;
+  /** How a missed question goes: its animation, or its steps when it has none. back: opened from the result, not in the middle of the round. */
+  async function replay(x: Said, o: { note?: string; back?: true; on: () => void }) {
+    stop();
+    const stage = document.createElement("div"), since = performance.now(); let gone = false, film: FilmView | undefined;
+    const on = () => { if (gone || !alive) return; stop(); o.on(); };
+    const keys = (e: KeyboardEvent) => { // someone still typing doesn't skip it
+      if (e.key !== "Enter" || e.repeat || performance.now() - since < 500 || (e.target as HTMLElement).closest?.("md-text-button, md-filled-button, md-filled-tonal-button, md-filled-tonal-icon-button, md-icon-button")) return;
+      e.preventDefault(); on();
+    };
+    addEventListener("keydown", keys);
+    stop = () => { stop = () => {}; gone = true; removeEventListener("keydown", keys); film?.destroy(); };
+    const s = isTrick(n!) ? await import("./film/tricks.ts").then(m => m.film(x.q.id, x.item)).catch(() => undefined) : undefined;
+    if (gone || !alive) return;
+    render(html`<header><md-icon-button aria-label=${o.back ? L("Kembali", "Back") : L("Berhenti", "Stop")} title=${o.back ? L("Kembali", "Back") : L("Berhenti", "Stop")} @click=${o.back ? on : () => { stop(); leave(); }}>${icon(o.back ? "back" : "close")}</md-icon-button><b class="title-m">${o.back ? title(n!) : L("Waktunya berhenti dulu", "The clock is paused")}</b></header>
+      <div class="again"><div class="p">${text(x.p)}${x.item.f ? svg(x.item.f) : nothing}</div>${o.note ? html`<p class="body-l">${text(o.note)}</p>` : nothing}
+        ${s ? stage : html`<ol>${x.item.st!.map(t => html`<li><span class="title-s muted">${text(t.d)}</span><div class="line">${tex(`\\displaystyle ${t.x}`)}</div></li>`)}</ol>`}</div>
+      <footer class="end"><md-filled-button @click=${on}>${o.back ? L("Kembali", "Back") : L("Lanjut", "Keep going")}</md-filled-button>${n!.les ? html`<md-text-button @click=${() => go({ t: "skill", id, again: 1 })}>${isTrick(n!) ? L(`Pelajari trik ini · ${LESSON} menit`, `Learn this trick · ${LESSON} min`) : L("Pelajari ini", "Learn this")}</md-text-button>` : nothing}</footer>`, el);
+    if (s) { const v = await import("./film/film.ts").then(m => gone ? undefined : m.mountFilm(stage, s)); if (gone) v?.destroy(); else film = v; }
+  }
+
+  /** What the minute changed, and what to do next. Enter goes again. full: the minute was used up. */
+  async function result(said: Said[], l0: Awaited<ReturnType<typeof learn.learner>>, full = false) {
     stop(); // the last question
     const l = await learn.learner(g);
     if (!alive) return;
@@ -179,16 +208,24 @@ export async function show(root: HTMLElement, id: string) {
     const lost = mix ? [...new Set(said.filter(s => s.grade === "wrong").map(s => s.card.skill))].filter(k => !l.known(k)) : [];
     const all = ids.length > 0 && today === ids.length;
     let selected: string | undefined;
+    // one skill: how long an answer took, next to how it was before this round
+    const one = !group && !mix, was = l0.fluency(id)?.days.at(-1)?.ms, good = said.filter(s => s.grade !== "wrong" && s.ms !== undefined).map(s => s.ms!), now = good.length ? median(good) : undefined;
+    const most = Math.max(was ?? 0, now ?? 0), after = one && isTrick(n!) ? nextTrick(g, l, id) : undefined, f = one ? l.fluency(id) : undefined;
+    const bar = (name: string, ms: number, cls = "") => html`<div class="bar-row ${cls}"><span class="label-l">${name}</span><div><i style="width:${100 * ms / most}%"></i></div><b class="label-l">${secs(ms)}</b></div>`;
     const again = () => void round();
     const draw = () => render(html`<header><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${leave}>${icon("close")}</md-icon-button><b class="title-m">${mix ? area ? title(area) : L("Latihan campuran", "Mixed drill") : title(n!)}</b></header>
-      <div class="sum"><h1 class="headline-m">${L(`${right} dari ${said.length} benar`, `${right} of ${said.length} right`)}</h1>
+      <div class="sum"><h1 class="headline-m">${one && full ? L(`${right} benar dalam 1 menit`, `${right} right in 1 minute`) : L(`${right} dari ${said.length} benar`, `${right} of ${said.length} right`)}</h1>
+        ${one && now ? html`<div class="bars">${was ? bar(L("Sebelumnya", "Before"), was) : nothing}${bar(L("Sekarang", "Now"), now, "now")}</div>` : nothing}
+        ${one ? html`<p class="body-l">${f?.state === "fluent" ? L("Sudah lancar.", "This is fluent now.") : L(`Target: ${secs(n!.auto!.s * 1000)}, di dua hari berbeda`, `Target: ${secs(n!.auto!.s * 1000)}, on two different days`)}</p>` : nothing}
         ${group ? html`<p class="title-m">${L(`${today} dari ${ids.length} cepat hari ini`, `${today} of ${ids.length} quick today`)}${more > 0 ? ` (+${more})` : ""}</p>
           <p class="body-m muted">${fluent ? L(`${fluent} fakta baru lancar. `, `${fluent} facts newly fluent. `) : ""}${all ? L("Semua sudah cepat hari ini. Ulangi di hari lain supaya jadi lancar.", "All quick for today. Repeat on another day to make them fluent.") : L("Cepat di dua hari berbeda berarti lancar.", "Quick on two different days means fluent.")}</p>` : nothing}
         ${mix ? html`<p class="title-m">${area ? L(`${fluentNow} dari ${from.length} lancar di bidang ini`, `${fluentNow} of ${from.length} fluent in this area`) : L(`${fluentNow} dari ${from.length} yang kamu bisa sudah lancar`, `${fluentNow} of the ${from.length} you know are fluent`)}</p>` : nothing}
         ${lost.length ? html`<section><h2 class="sec">${area ? L("Pelajari dulu", "Learn first") : L("Pelajari lagi dulu", "Learn again first")}</h2><ul>${lost.map(k => html`<li><a href="#/materi/${k}">${title(g.byId.get(k)!)}</a></li>`)}</ul></section>` : nothing}
-        ${weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul>${weak.map(s => html`<li><span>${group || mix ? title(g.byId.get(s.card.skill)!) : text(s.p)}</span><span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : `${(s.ms! / 1000).toFixed(1)} ${L("dtk", "s")}`}</span></li>`)}</ul></section>` : nothing}
+        ${one && weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul class="group">${weak.map(s => row({ head: text(s.p), end: html`<span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : secs(s.ms!)}</span>${how(s) ? icon("restart") : nothing}`, ...(how(s) ? { click: () => void replay(s, { back: true, on: () => void result(said, l0, full) }) } : {}) }))}</ul></section>` : nothing}
+        ${!one && weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul>${weak.map(s => html`<li><span>${title(g.byId.get(s.card.skill)!)}</span><span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : `${(s.ms! / 1000).toFixed(1)} ${L("dtk", "s")}`}</span></li>`)}</ul></section>` : nothing}
         ${group ? html`<section><p class="body-m muted">${gridSummary(g, l, group)}</p>${fluencyGrid(g, l, group, selected, k => { selected = k; draw(); })}</section>` : nothing}</div>
-      <footer>${all ? html`<md-text-button @click=${again}>${L("Lagi", "Again")}</md-text-button><md-filled-button @click=${leave}>${L("Selesai", "Done")}</md-filled-button>`
+      <footer class=${one ? "end" : ""}>${one ? html`<md-filled-button @click=${again}>${L("Lagi · 1 menit", "Again · 1 min")}</md-filled-button><div>${after ? html`<md-text-button @click=${() => swap(`#/materi/${after.id}`)}>${L("Trik berikutnya", "Next trick")}</md-text-button>` : nothing}<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button></div>`
+        : all ? html`<md-text-button @click=${again}>${L("Lagi", "Again")}</md-text-button><md-filled-button @click=${leave}>${L("Selesai", "Done")}</md-filled-button>`
         : html`<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button><md-filled-button @click=${again}>${L("Lagi 1 menit", "Another minute")}</md-filled-button>`}</footer>`, el);
     const since = performance.now(), keys = (e: KeyboardEvent) => { // someone still typing doesn't skip the result
       if (e.key !== "Enter" || e.repeat || performance.now() - since < 500 || (e.target as HTMLElement).closest?.("button, a, md-text-button, md-filled-button, md-filled-tonal-button, md-icon-button")) return;

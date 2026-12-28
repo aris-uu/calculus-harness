@@ -8,7 +8,7 @@ const shot = n => page.screenshot({ path: `${out}/${n}.png` });
 const sum = () => page.evaluate(() => { const [, a, op, b] = document.querySelector(".drill .p annotation").textContent.match(/(\d+)\s*(\\times|\+|-)\s*(\d+)/); return String(op === "+" ? +a + +b : op === "-" ? a - b : a * b); });
 const card = () => page.waitForSelector(".drill .ask.work .p annotation", { state: "attached" });
 await page.goto(`${url}/dev/drill.html`); await page.waitForSelector("h2");
-await page.goto(`${url}/#/keterampilan`); await page.waitForSelector(".fluency-grid");
+await page.goto(`${url}/#/keterampilan/fakta`); await page.waitForSelector(".fluency-grid");
 await page.goto(`${url}/#/latih/a_mulfact`); await card(); await shot("1-ask");
 const seen = []; let i = 0;
 while (!(await page.$(".drill .sum"))) {

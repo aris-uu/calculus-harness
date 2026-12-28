@@ -23,11 +23,13 @@
       "where": "gcd(a,b)==1 and a<b",
       "steps": [
         {
-          "do": "Tulis 1 senama",
+          "do": "Tulis $1$ sebagai per $#b#$",
           "line": "1=\\frac{#b#}{#b#}",
           "skill": "a_fr_int",
           "why": "Satu utuh terdiri dari $#b#$ potong yang masing-masing $\\frac{1}{#b#}$.",
-          "ask": "Berapa per $#b#$ yang sama dengan $1$?"
+          "ask": "Berapa pembilang $p$?",
+          "a": "b",
+          "l": "1=\\frac{p}{#b#},\\quad p ="
         },
         {
           "do": "Kurangkan pembilangnya",
@@ -66,11 +68,13 @@
       "where": "gcd(a,b)==1 and a<2*b",
       "steps": [
         {
-          "do": "Tulis 1 senama",
+          "do": "Tulis $1$ sebagai per $#b#$",
           "line": "1=\\frac{#b#}{#b#}",
           "skill": "a_fr_int",
           "why": "Dengan penyebut yang sama, tinggal pembilangnya yang dikurangkan.",
-          "ask": "Berapa per $#b#$ yang sama dengan $1$?"
+          "ask": "Berapa pembilang $p$?",
+          "a": "b",
+          "l": "1=\\frac{p}{#b#},\\quad p ="
         },
         {
           "do": "Kurangkan penyebut dari pembilang",

@@ -1,0 +1,22 @@
+@font-face { font-family: "Roboto Flex Variable"; font-weight: 100 1000; font-stretch: 25% 151%; src: url("../../node_modules/@fontsource-variable/roboto-flex/files/roboto-flex-latin-wdth-normal.woff2") format("woff2"); }
+html, body { height: auto; }
+body.framed { background: none; }
+#app { min-height: 0; display: block; max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+.framed #app { max-width: none; padding: 0; }
+.card { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); border-radius: 28px; overflow: hidden; }
+md-tabs { --md-primary-tab-container-color: transparent; --md-divider-color: var(--md-sys-color-outline-variant); background: none; }
+md-primary-tab { min-width: 0; --md-primary-tab-label-text-size: 16px; font-variant-numeric: tabular-nums; }
+.in { padding: 24px; display: grid; gap: 16px; }
+.stage { position: relative; height: 184px; border-radius: 20px; background: var(--md-sys-color-surface); overflow: hidden; letter-spacing: 0; line-height: 1.2; }
+.probe { position: absolute; visibility: hidden; white-space: nowrap; width: max-content; font-size: 100px; }
+.probe .katex { font-size: 1em; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage i { position: absolute; left: 0; background: var(--md-sys-color-secondary-container); corner-shape: squircle; }
+md-primary-tab .katex { font-size: 1.12em; }
+.say { min-height: 24px; }
+.controls { display: flex; align-items: center; gap: 8px; }
+md-slider { min-width: 0; }
+#pos { width: calc(100% + 16px); margin: 0 -8px; }
+.pace { display: grid; grid-template-columns: auto 1fr 64px; align-items: center; gap: 0 8px; padding-top: 8px; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.pace .muted { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .in { padding: 16px; } .say { min-height: 48px; } }

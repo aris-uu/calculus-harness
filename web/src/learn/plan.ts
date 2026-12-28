@@ -166,7 +166,7 @@ function cram(g: Graph, l: Learner, target: string, minutes: number) {
   return [...tasks, task("mix", ranked.filter(k => ids.includes(k)), minutes - budget, { t: "mix" })];
 }
 
-type Source = Pick<Skill, "id" | "qs"> & { uses?: string[] };
+type Source = Pick<Skill, "id" | "qs"> & Partial<Pick<Skill, "auto" | "kind">> & { uses?: string[] };
 const uses = (x: Source) => x.uses ?? [x.id];
 const source = (g: Graph, id: string) => g.byId.get(id) ?? g.exam.get(id) ?? g.combos.find(c => c.id === id);
 
@@ -268,15 +268,18 @@ async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, 
   const labelled = mode === "detour" || (mode === "practice" && Math.max(s.run?.wins.length ?? 0, m.wins) < m.need - 1);
   return { t: "problem", ...v, skills: uses(x), mode, labelled, why, ...supply(g, l, uses(x)) };
 }
-/** A worked problem with steps left blank: a few late ones first (stage 1), then most. */
+/** A worked problem with steps left blank: a few late ones first (stage 1), then most. A skill for automaticity is short, so all of it is asked, from the first step on;
+ *  the second time without the steps to be done in the head by then, if it has any (null when it has none). */
 async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number, why?: Why): Promise<Activity | null> {
   const ex = (await lessonOf(x))?.ex, gone = missing(g, l, uses(x)), own = uses(x)[0];
   for (let qs = x.qs.filter(q => q.steps && q.n); qs.length;) {
     const v = pick(s, qs, ex, ex ? [{ q: ex, v: 0 }] : [])!;
     const st = (await loadQuestion(v.q).catch(() => undefined))?.v[v.v]?.st ?? [];
-    const all = st.flatMap((step, i) => step.a ? [i] : []), ask = all.filter(i => !gone.includes(st[i].k ?? ""));
-    if (ask.length) {
-      const n = stage === 1 ? Math.min(2, Math.ceil(ask.length / 3)) : Math.ceil(0.8 * ask.length);
+    const all = st.flatMap((step, i) => step.a || step.ba ? [i] : []), drop = st.flatMap((step, i) => step.m ? [i] : []), trick = !!x.auto?.trick, ask = all.filter(i => !gone.includes(st[i].k ?? ""));
+    if (trick && stage > 1) {
+      if (drop.length && drop.length < all.length) return { t: "guided", ...v, skill: own, blanks: ask.filter(i => !drop.includes(i)), drop, why, ...(gone.length ? { supplied: gone } : {}) };
+    } else if (ask.length) {
+      const n = x.kind === "skill" && stage === 1 ? ask.length : stage === 1 ? Math.min(2, Math.ceil(ask.length / 3)) : Math.ceil(0.8 * ask.length);
       return { t: "guided", ...v, skill: own, blanks: ask.slice(-n), why, ...(gone.length ? { supplied: gone } : {}) };
     }
     qs = qs.filter(q => q.id !== v.q);
@@ -312,8 +315,8 @@ export function warmth(s: Session) {
 
 // ---- a task under way ----
 
-function begin(l: Learner, t: Task, test = false): Run {
-  const known = demonstrated(l.state(t.skills[0])), skip = known || l.mastery(t.skills[0]).wins > 0; // seen the lesson on another day
+function begin(l: Learner, t: Task, test = false, again = false): Run {
+  const known = !again && demonstrated(l.state(t.skills[0])), skip = !again && (known || l.mastery(t.skills[0]).wins > 0); // seen the lesson on another day
   return { wins: [], fast: 0, misses: 0, count: 0, guided: 0, need: skip ? 0 : isRepair(t) || alone(l, t.skills[0]).length > 1 ? 1 : 2, learnt: skip, known, test };
 }
 /** Counts what was just done. */
@@ -414,7 +417,7 @@ async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> 
     }
     default: {
       if (!x || !usable(g, k)) return null;
-      if (r.count >= ALONE || r.misses > 1 || (cram && late) || (!r.known && r.count && demonstrated(l.state(k)))) return null;
+      if (r.count >= ALONE || r.misses > 1 || (cram && late) || (!r.known && r.count && demonstrated(l.state(k)) && !(s.goal.t === "skill" && s.goal.again))) return null;
       if (r.test) return problem(g, l, s, x, "test", why);
       // two quick successes: the last one comes unlabelled in the mix
       if (r.wins.length === 2 && r.fast >= 2 && s.queue!.some(y => y.kind === "mix" && y.skills.includes(k))) return null;
@@ -470,7 +473,7 @@ function measure(g: Graph, l: Learner, s: Session): Session {
 async function onward(g: Graph, l: Learner, s: Session): Promise<Session> {
   s.draft = undefined;
   while (s.queue?.length) {
-    s.run ??= begin(l, s.queue[0], tested(l, s, s.queue[0]));
+    s.run ??= begin(l, s.queue[0], tested(l, s, s.queue[0]), s.goal.t === "skill" && !!s.goal.again);
     // reviews that all came in between are done, also when the session stops here
     for (const t of s.queue.slice(1)) if (t.kind === "review" && !dueNow(g, l, s, t)) { finish(l, t); s.queue = s.queue.filter(y => y !== t); }
     const now = await step(g, l, s);

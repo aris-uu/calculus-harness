@@ -1,7 +1,8 @@
 // Learning before practising: the explanation, the worked example one step at a time, and the same kind of problem with steps left blank.
 import { html, nothing, render } from "lit";
-import { attempt, checkStep, draft0, skillAt, stepQuestion } from "./coach.ts";
-import { isInput, loadLesson, loadQuestion, type Graph, type Lesson, type Question } from "./data.ts";
+import { askable, attempt, checkBoxes, checkStep, draft0, skillAt, stepQuestion } from "./coach.ts";
+import { isInput, isTrick, loadLesson, loadQuestion, type Graph, type Lesson, type Question } from "./data.ts";
+import type { FilmView } from "./film/film.ts";
 import { icon } from "./icon.ts";
 import { L } from "./i18n.ts";
 import * as log from "./learn/log.ts";
@@ -35,14 +36,31 @@ export async function mountLearn(page: HTMLElement, a: Extract<Activity, { t: "l
   const l = await loadLesson(a.skill), ex: Question | undefined = await loadQuestion(l.ex).catch(() => undefined), v = ex?.v[0], st = v?.st;
   const d = structuredClone(d0 ?? draft0()), open = new Set<number>(), plot = await plotFor(l), time = stopwatch(d.ms);
   const store = () => { d.ms = time.ms(); c.save(d); };
-  let busy = false;
+  // a trick is shown as an animation, one move at a time; its explanation stays within reach
+  const made = v && isTrick(c.g.byId.get(a.skill)) ? (await import("./film/tricks.ts")).film(l.ex, v) : undefined, host = document.createElement("div");
+  let busy = false, dead = false, film: FilmView | undefined;
+  if (made) d.at = 1;
+  const known = () => c.test(a.skill);
   const end = async () => { if (busy) return; busy = true; time.stop(); await c.pass(time.ms()); c.next(); };
   const go = () => {
+    if (made) { if (!film) return; if (!d.at) { d.at = 1; draw(); } else if (film.at < film.last) film.next(); else void end(); return; }
     if (!d.at) { if (!st) return void end(); d.at = 1; d.steps = Math.max(1, d.steps); store(); draw(); page.querySelector(".pv-body")!.scrollTop = 0; }
     else if (d.steps < st!.length) { d.steps++; store(); draw(); page.querySelector(".step.last")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
     else void end();
   };
+  const drawFilm = () => {
+    const at = film?.at ?? 0, n = made!.steps.length, plain = c.s.open.length > 0 || c.s.goal.t === "test";
+    render(html`${bar(c, { title: nameOf(c.g, a.skill), why: a.why, menu: [...(d.at ? [{ icon: "info" as const, label: L("Penjelasan", "Explanation"), run: () => { d.at = 0; draw(); } }] : []), ...(plain ? [] : [{ icon: "check" as const, label: L("Aku sudah bisa", "I can do this"), run: known }])] })}
+      <div class="pv-body" tabindex="-1">${d.at ? html`<section class="pv-film" aria-label=${L("Contoh", "Example")}><div class="prompt">${text(v!.p)}</div>${host}
+          <div class="moves"><md-icon-button aria-label=${L("Mundur satu langkah", "Back one step")} title=${L("Mundur satu langkah", "Back one step")} ?disabled=${!at} @click=${() => film?.back()}>${icon("left")}</md-icon-button>
+            <span class="dots" role="img" aria-label=${L(`Langkah ${at + 1} dari ${n}`, `Step ${at + 1} of ${n}`)}>${made!.steps.map((_, i) => html`<i class=${i === at ? "on" : i < at ? "past" : ""}></i>`)}</span>
+            <md-icon-button aria-label=${L("Ulangi langkah ini", "Replay this step")} title=${L("Ulangi langkah ini", "Replay this step")} ?disabled=${!at} @click=${() => film?.replay()}>${icon("restart")}</md-icon-button></div></section>`
+        : html`<section class="teach" aria-label=${L("Penjelasan", "Explanation")}>${teach(l, plot?.el ?? null)}</section>`}</div>
+      ${dock({ label: !d.at ? L("Kembali ke contoh", "Back to the example") : at < n - 1 ? L("Langkah berikutnya", "Next step") : L("Coba sendiri", "Try it yourself"), run: go }, null)}`, page);
+    fit(page);
+  };
   const draw = () => {
+    if (made) return drawFilm();
     const deep = c.s.open.length > 0, last = !st || (d.at === 1 && d.steps >= st.length);
     render(html`${bar(c, { title: nameOf(c.g, a.skill), why: a.why })}
       <div class="pv-body" tabindex="-1">${!d.at
@@ -50,19 +68,21 @@ export async function mountLearn(page: HTMLElement, a: Extract<Activity, { t: "l
         : html`<section class="pv-example" aria-label=${L("Contoh", "Example")}><div class="prompt">${text(v!.p)}</div>${v!.f ? html`<div class="figure">${svg(v!.f)}</div>` : nothing}
             ${stepList(st!, { upto: d.steps, open, g: c.g, own: a.skill, toggle: (i) => { open.has(i) ? open.delete(i) : open.add(i); draw(); } })}</section>`}</div>
       ${dock({ label: !d.at ? (st ? L("Lihat contoh", "See an example") : L("Lanjut", "Continue")) : last ? L("Lanjut", "Continue") : L("Langkah berikutnya", "Next step"), run: go },
-        d.at ? { label: L("Penjelasan", "Explanation"), run: () => { d.at = 0; store(); draw(); } } : deep || c.s.goal.t === "test" ? null : { label: L("Aku sudah bisa", "I can do this"), run: () => c.test(a.skill) })}`, page);
+        d.at ? { label: L("Penjelasan", "Explanation"), run: () => { d.at = 0; store(); draw(); } } : deep || c.s.goal.t === "test" ? null : { label: L("Aku sudah bisa", "I can do this"), run: known })}`, page);
     fit(page);
   };
   draw(); focusMain(page);
   const off = [onEnter(go), onHide(store)];
-  return { destroy() { off.forEach((f) => f()); plot?.view.destroy(); time.stop(); } };
+  if (made) void import("./film/film.ts").then((m) => m.mountFilm(host, made, { steps: true, changed: () => { if (!dead && film) draw(); } })).then((x) => { if (dead) x.destroy(); else { film = x; draw(); } });
+  return { destroy() { dead = true; off.forEach((f) => f()); film?.destroy(); plot?.view.destroy(); time.stop(); } };
 }
 
 /** The solution with some lines left for the student, one after another. d.steps: the step they are at. */
 export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "guided" }>, d0: Draft | undefined, c: Ctx): Promise<View> {
   const [q, { mountMathInput }] = await Promise.all([loadQuestion(a.q), import("./mathinput.ts")]);
-  const n = a.v % q.v.length, v = q.v[n], st = v.st ?? [], d = structuredClone(d0 ?? draft0()), given = a.supplied ?? [];
-  const blank = (i: number) => a.blanks.includes(i) && st[i].a !== undefined && !given.includes(st[i].k ?? "");
+  // at: the steps of the solution that are shown; st: those steps
+  const n = a.v % q.v.length, v = q.v[n], at = (v.st ?? []).flatMap((_, i) => (a.drop?.includes(i) ? [] : [i])), st = at.map((i) => v.st![i]), d = structuredClone(d0 ?? draft0()), given = a.supplied ?? [];
+  const blank = (i: number) => a.blanks.includes(at[i]) && askable(st[i]) && !given.includes(st[i].k ?? "");
   const open = new Set<number>(), time = stopwatch(d.ms), pause = pauses(time), slot = document.createElement("div");
   const got = (d.value ??= { ok: [], shown: [] }) as { ok: number[]; shown: number[] };
   let input: MathInput | undefined, said = "", done = false, dead = false;
@@ -78,14 +98,14 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
     if (d.steps >= st.length) return end();
     const i = d.steps, sq = stepQuestion(v, st, i);
     slot.replaceChildren(); draw(); const old = input; // a field must be in the document before it is set up
-    input = mountMathInput(slot, sq as InputVariant, { onSubmit: () => answer(sq), onChange: () => { pause.touch(); store(); } });
+    input = mountMathInput(slot, sq as InputVariant, { shape: st[i].b, onSubmit: () => answer(sq), onChange: () => { pause.touch(); store(); } });
     old?.destroy(); pause.reset();
     if (d.lines[0]?.x) fill(slot, d.lines.map((l) => l.x));
     store(); draw(); input.focus(0);
     requestAnimationFrame(() => page.querySelector(".step.now")?.scrollIntoView({ block: "center", behavior: "smooth" }));
   };
   const answer = (sq: InputVariant) => {
-    const typed = input!.values(), r = checkStep(sq, typed), i = d.steps;
+    const typed = input!.values(), i = d.steps, boxes = st[i].ba ? checkBoxes(st[i], typed, v.p) : undefined, r = boxes ?? checkStep(sq, typed);
     if (r.kind === "nudge") return input!.nudge(r.field, r.code);
     d.tries++;
     if (r.kind === "right") {
@@ -95,6 +115,10 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
     d.first = "wrong"; (d.failed ??= []).push(skillAt(st, i, a.skill));
     const more = (d.more ??= {}), miss = (more.missed ??= {}); miss[i] = (miss[i] ?? 0) + 1;
     if (miss[i] >= 2) return give();
+    if (boxes?.kind === "wrong") {
+      said = boxes.got ? L(`$${boxes.got[0]}$ itu $${boxes.got[1]}$. Yang dicari $${boxes.want}$.`, `$${boxes.got[0]}$ is $${boxes.got[1]}$. You need $${boxes.want}$.`) : `${L("Belum tepat.", "Not quite.")} ${st[i].w ?? ""}`;
+      store(); draw(); input!.mark(boxes.bad); return;
+    }
     said = sq.bad?.find(([w]) => checkStep({ ...sq, a: [w], bad: [], form: "any" }, typed).kind === "right")?.[2] ?? (st[i].w ? `${L("Belum tepat.", "Not quite.")} ${st[i].w}` : L("Belum tepat.", "Not quite."));
     store(); draw();
   };

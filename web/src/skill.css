@@ -33,6 +33,11 @@
 .skill .near > .acts { display: none; }
 .skill .dock md-text-button { flex: none; }
 .skill .dock > .mid:only-child { flex: 1; }
+/* three actions on a phone: two side by side, the plain one under them */
+.skill .dock:has(> :nth-child(3)) { flex-wrap: wrap; gap: 4px 8px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+.skill .dock:has(> :nth-child(3)) md-text-button { flex: 1 0 100%; }
+.skill .dock:has(> :nth-child(3)) > :not(md-text-button) { flex: 1 1 auto; --md-filled-button-leading-space: 12px; --md-filled-button-trailing-space: 12px; --md-filled-tonal-button-leading-space: 12px; --md-filled-tonal-button-trailing-space: 12px; --md-filled-button-with-leading-icon-leading-space: 12px; --md-filled-button-with-leading-icon-trailing-space: 12px; --md-filled-tonal-button-with-leading-icon-leading-space: 12px; --md-filled-tonal-button-with-leading-icon-trailing-space: 12px; }
+@media (max-width: 480px) { .skill .dock:has(> :nth-child(3)) [slot=icon] { display: none; } }
 @media (min-width: 1000px) {
   .skill .dock { display: none; }
   .skill .near { position: sticky; top: 16px; }

@@ -14,6 +14,8 @@ export interface AutoConfig {
   group?: string;
   grid?: [number, number];
   probe?: boolean;
+  /** A mental-math trick: its group on the page, and the formula shown there. */
+  trick?: { set: string; ex: string };
 }
 export interface CurriculumNode {
   id: string;
@@ -72,6 +74,10 @@ export interface StepSource {
   ask?: string;
   a?: string;
   l?: string;
+  /** The line with [[…]] around what is typed, one box each. */
+  boxes?: string;
+  /** Done in the head: not asked the second time. */
+  mental?: boolean;
 }
 
 export interface WorkSource {

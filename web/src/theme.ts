@@ -8,6 +8,8 @@ export const isDark = () => { const s = localStorage.getItem(KEY); return s ? s 
 export function applyTheme() {
   const dark = isDark(), s: DynamicScheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(SOURCE)), dark, 0), r = document.documentElement;
   for (const k of ROLES) r.style.setProperty(`--md-sys-color-${k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}`, hexFromArgb((MaterialDynamicColors as any)[k].getArgb(s)));
+  // a second colour that tells itself apart from the green in thin digits, which the tertiary (blue-green) does not
+  r.style.setProperty("--second", hexFromArgb(Hct.from(45, 80, dark ? 80 : 45).toInt()));
   r.style.colorScheme = dark ? "dark" : "light";
 }
 /** null: as the device does. */

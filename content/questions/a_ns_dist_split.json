@@ -17,22 +17,17 @@
       },
       "steps": [
         {
-          "do": "Kalikan puluhannya",
-          "line": "#a#\\times#t#=#a*t#",
-          "skill": "a_mulfact",
-          "why": "$#t+u#=#t#+#u#$.",
-          "ask": "$#t+u#$ dipecah menjadi puluhan dan satuan. Berapa hasil kali puluhannya?",
-          "a": "a*t",
-          "l": "#a#\\times#t# ="
+          "do": "Pecah $#t+u#$",
+          "boxes": "#a#\\times([[t]]+[[u]])",
+          "why": "Puluhan dan satuan lebih mudah dikalikan satu per satu.",
+          "ask": "Pisahkan puluhan dan satuannya.",
+          "mental": true
         },
         {
-          "do": "Kalikan satuannya",
-          "line": "#a#\\times#u#=#a*u#",
-          "skill": "a_mulfact",
-          "why": "Setiap kelompok berisi $#t#$ dan $#u#$, jadi satuannya juga dihitung $#a#$ kali.",
-          "ask": "Berapa hasil kali satuannya?",
-          "a": "a*u",
-          "l": "#a#\\times#u# ="
+          "do": "Kalikan satu per satu",
+          "boxes": "[[a*t]]+[[a*u]]",
+          "why": "$#a#$ kelompok isi $#t+u#$ sama dengan $#a#$ kelompok isi $#t#$ dan $#a#$ kelompok isi $#u#$.",
+          "ask": "$#a#$ mengalikan kedua bagian."
         },
         {
           "do": "Jumlahkan",
@@ -41,7 +36,7 @@
           "why": "Kedua bagian bersama-sama mencakup seluruh $#t+u#$.",
           "ask": "Berapa jumlah kedua bagian?",
           "a": "a*(t+u)",
-          "l": "#a*t#+#a*u# ="
+          "l": "#a#\\times#t+u# ="
         }
       ],
       "work": {
@@ -88,22 +83,17 @@
       },
       "steps": [
         {
-          "do": "Kalikan puluhan terdekat",
-          "line": "#a#\\times#t#=#a*t#",
-          "skill": "a_mulfact",
-          "why": "$#t-d#=#t#-#d#$.",
-          "ask": "Puluhan mana yang paling dekat dengan $#t-d#$, dan berapa hasil kalinya?",
-          "a": "a*t",
-          "l": "#a#\\times#t# ="
+          "do": "Tulis $#t-d#$ sebagai pengurangan",
+          "boxes": "#a#\\times([[t]]-[[d]])",
+          "why": "$#t-d#$ hanya kurang $#d#$ dari $#t#$.",
+          "ask": "Mulai dari bilangan berakhiran $0$ terdekat.",
+          "mental": true
         },
         {
-          "do": "Hitung kelebihannya",
-          "line": "#a#\\times#d#=#a*d#",
-          "skill": "a_mulfact",
+          "do": "Kalikan satu per satu",
+          "boxes": "[[a*t]]-[[a*d]]",
           "why": "Setiap kelompok kelebihan $#d#$, dan ada $#a#$ kelompok.",
-          "ask": "Berapa kelebihan dari semua kelompok?",
-          "a": "a*d",
-          "l": "#a#\\times#d# ="
+          "ask": "$#a#$ mengalikan kedua bagian."
         },
         {
           "do": "Kurangkan",
@@ -112,7 +102,7 @@
           "why": "$#t-d#$ lebih kecil dari $#t#$, jadi bagian kedua dikurangkan.",
           "ask": "Berapa hasilnya tanpa kelebihan itu?",
           "a": "a*(t-d)",
-          "l": "#a*t#-#a*d# ="
+          "l": "#a#\\times#t-d# ="
         }
       ],
       "work": {

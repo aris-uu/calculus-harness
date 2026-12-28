@@ -22,7 +22,7 @@
       "steps": [
         {
           "do": "Balik jadi pembagian",
-          "line": "p=#a*b#\\div#a#",
+          "boxes": "p=[[a*b]]\\div[[a]]",
           "skill": "a_divfact",
           "why": "Pembagian membatalkan perkalian.",
           "ask": "Operasi apa yang membatalkan kali $#a#$?"
@@ -60,7 +60,7 @@
       "steps": [
         {
           "do": "Balik jadi pembagian",
-          "line": "p=#a*b#\\div#a#",
+          "boxes": "p=[[a*b]]\\div[[a]]",
           "skill": "a_divfact",
           "why": "Pembagian membatalkan perkalian.",
           "ask": "Operasi apa yang membatalkan kali $#a#$?"

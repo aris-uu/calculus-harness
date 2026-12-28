@@ -15,14 +15,15 @@
       "steps": [
         {
           "do": "Pecah keduanya",
-          "line": "#k*m#=#k#\\times#m#,\\quad#k*n#=#k#\\times#n#",
+          "boxes": "#k*m#=[[k]]\\times[[m]],\\quad#k*n#=[[k]]\\times[[n]]",
           "skill": "a_factors",
           "why": "$#m#$ dan $#n#$ tidak punya faktor bersama lagi selain $1$.",
-          "ask": "Bilangan terbesar mana yang membagi keduanya?"
+          "ask": "Pakai bilangan terbesar yang membagi keduanya."
         },
         {
           "do": "Ambil faktor bersamanya",
           "skill": "a_gcf",
+          "ask": "Faktor mana yang sama di keduanya?",
           "a": "k",
           "l": "\\text{FPB} ="
         }
@@ -61,6 +62,7 @@
           "line": "#k*m#\\times#n#=#k*m*n#",
           "skill": "a_lcm",
           "why": "$#k*n#=#k#\\times#n#$, dan $#k#$ sudah ada di $#k*m#$.",
+          "ask": "Kalikan $#k*m#$ dengan sisa faktor dari $#k*n#$.",
           "a": "k*m*n",
           "l": "\\text{KPK} ="
         }

@@ -22,20 +22,17 @@
       },
       "steps": [
         {
-          "do": "Bulatkan pengurangnya",
-          "line": "#b#+#d#=#t#",
-          "why": "Mengurangi bilangan berakhiran $0$ tidak perlu menukar puluhan.",
-          "ask": "Bilangan berakhiran $0$ mana yang sedikit di atas $#b#$?",
-          "a": "t",
-          "l": "#b#+#d# ="
+          "do": "Tambah keduanya sama banyak",
+          "boxes": "(#a#+[[d]])-(#b#+[[d]])",
+          "why": "Selisih tidak berubah kalau kedua bilangan ditambah sama banyak.",
+          "ask": "Tambah berapa supaya $#b#$ berakhiran $0$?",
+          "mental": true
         },
         {
-          "do": "Geser yang satu lagi",
-          "line": "#a#+#d#=#a+d#",
-          "why": "Kedua bilangan bergeser sama jauh, jadi jarak di antara keduanya tetap.",
-          "ask": "Bilangan pertama harus menjadi berapa supaya selisihnya tetap?",
-          "a": "a+d",
-          "l": "#a#+#d# ="
+          "do": "Tulis selisih yang baru",
+          "boxes": "[[a+d]]-[[t]]",
+          "why": "Keduanya bergeser sejauh $#d#$, jadi jaraknya tetap.",
+          "ask": "Pengurangnya sekarang berakhiran $0$."
         },
         {
           "do": "Kurangkan",
@@ -44,7 +41,7 @@
           "why": "Selisih ini sama dengan $#a#-#b#$.",
           "ask": "Berapa selisihnya sekarang?",
           "a": "k+d",
-          "l": "#a+d#-#t# ="
+          "l": "#a#-#b# ="
         }
       ],
       "work": {
@@ -105,20 +102,17 @@
       },
       "steps": [
         {
-          "do": "Bulatkan pengurangnya",
-          "line": "#b#-#d#=#t#",
-          "why": "$#b#$ hanya lebih $#d#$ dari $#t#$.",
-          "ask": "Bilangan berakhiran $0$ mana yang sedikit di bawah $#b#$?",
-          "a": "t",
-          "l": "#b#-#d# ="
+          "do": "Kurangi keduanya sama banyak",
+          "boxes": "(#a#-[[d]])-(#b#-[[d]])",
+          "why": "Selisih tidak berubah kalau kedua bilangan dikurangi sama banyak.",
+          "ask": "Kurangi berapa supaya $#b#$ berakhiran $0$?",
+          "mental": true
         },
         {
-          "do": "Geser yang satu lagi",
-          "line": "#a#-#d#=#a-d#",
-          "why": "Kalau keduanya dikurangi $#d#$, jaraknya tidak berubah.",
-          "ask": "Bilangan pertama harus menjadi berapa supaya selisihnya tetap?",
-          "a": "a-d",
-          "l": "#a#-#d# ="
+          "do": "Tulis selisih yang baru",
+          "boxes": "[[a-d]]-[[t]]",
+          "why": "Keduanya bergeser sejauh $#d#$, jadi jaraknya tetap.",
+          "ask": "Pengurangnya sekarang berakhiran $0$."
         },
         {
           "do": "Kurangkan",
@@ -127,7 +121,7 @@
           "why": "Selisih ini sama dengan $#a#-#b#$.",
           "ask": "Berapa selisihnya sekarang?",
           "a": "k-d",
-          "l": "#a-d#-#t# ="
+          "l": "#a#-#b# ="
         }
       ],
       "work": {

@@ -876,7 +876,7 @@ export function renderSkillMetaEditor(opts: {
       if (state.kind === "skill" && state.node) {
         const updatedNode: CurriculumNode = { ...state.node };
         if (updatedNode.kind === "skill" && builtAuto) {
-          updatedNode.auto = builtAuto;
+          updatedNode.auto = { ...builtAuto, ...(state.node.auto?.trick ? { trick: state.node.auto.trick } : {}) }; // the form has no field for it
         } else {
           delete updatedNode.auto;
         }

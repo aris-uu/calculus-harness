@@ -6,10 +6,12 @@ import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
 export type NodeKind = "concept" | "skill";
-/** Short questions, target seconds and other skills used in each question. Grouped facts can opt out of the probe. */
-export interface AutoSpec { q: string[]; s: number; u?: Record<string, string[]>; group?: string; grid?: [number, number]; probe?: boolean }
+/** Short questions, target seconds and other skills used in each question. Grouped facts can opt out of the probe. trick: a mental-math trick, the set it is listed in and its example (LaTeX). */
+export interface AutoSpec { trick?: { set: TrickSet; ex: string }; q: string[]; s: number; u?: Record<string, string[]>; group?: string; grid?: [number, number]; probe?: boolean }
 /** drill: the skills used in this node's steps, most frequent first. */
 export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; description?: string; conf: string[]; topic: string; les?: 1; kind: NodeKind; auto?: AutoSpec; drill?: string[] }
+export type TrickSet = "add" | "mul" | "pow" | "num" | "frac" | "alg";
+export const isTrick = (n: Skill | undefined) => !!n?.auto?.trick;
 export const isSkill = (n: Skill) => n.kind === "skill";
 export const isConcept = (n: Skill) => n.kind === "concept";
 export const isAtomic = (n: Skill) => Boolean(n.auto?.group);
@@ -27,8 +29,9 @@ export interface Graph {
 }
 
 /** One step of a worked solution. d: what is done. x: its line (LaTeX). a: its value (LaTeX), if it can be asked; l: the left side of it.
- *  k: the skill it uses (none: the question's own). w: why. q: a question that leads to it. */
-export interface Step { d: string; x: string; a?: string; l?: string; k?: string; w?: string; q?: string }
+ *  k: the skill it uses (none: the question's own). w: why. q: a question that leads to it.
+ *  b: a line with a \square for each part to fill in, and ba: what goes into them. m: done in the head once the step is known, so the second guided question leaves it out. */
+export interface Step { d: string; x: string; b?: string; ba?: string[]; m?: 1; a?: string; l?: string; k?: string; w?: string; q?: string }
 /** What the line checker needs; see work() in content/dsl.py. */
 export interface Work {
   vals?: [label: string, value: string][];

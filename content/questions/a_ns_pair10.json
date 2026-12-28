@@ -21,21 +21,26 @@
       },
       "steps": [
         {
-          "do": "Pasangkan jadi bulat",
-          "line": "#a#+#c#=#p#",
+          "do": "Dekatkan dua bilangan yang pas",
+          "boxes": "([[a]]+[[c]])+[[b]]",
+          "why": "Urutan penjumlahan boleh diubah.",
+          "ask": "Satuannya berjumlah $10$.",
+          "mental": true
+        },
+        {
+          "do": "Jumlahkan isi kurungnya",
+          "boxes": "[[p]]+[[b]]",
           "why": "Satuan $#a%10#$ dan $#c%10#$ berjumlah $10$. Urutan penjumlahan boleh diubah, jadi keduanya boleh dihitung lebih dulu.",
-          "ask": "Dua bilangan mana yang satuannya berjumlah $10$, dan berapa jumlahnya?",
-          "a": "p",
-          "l": "#a#+#c# ="
+          "ask": "Tulis jumlahnya, lalu bilangan yang tersisa."
         },
         {
           "do": "Tambahkan sisanya",
           "line": "#p#+#b#=#p+b#",
           "skill": "a_add",
           "why": "Menambah ke kelipatan $10$ tidak mengubah satuan $#b#$.",
-          "ask": "Berapa hasilnya setelah $#b#$ ditambahkan?",
+          "ask": "Berapa jumlah akhirnya?",
           "a": "p+b",
-          "l": "#p#+#b# ="
+          "l": "#a#+#b#+#c# ="
         }
       ],
       "work": {
@@ -97,20 +102,17 @@
       },
       "steps": [
         {
-          "do": "Pasangan pertama",
-          "line": "#a#+#c#=#100#",
-          "why": "Satuannya berjumlah $10$ dan puluhannya berjumlah $90$.",
-          "ask": "Bilangan mana yang melengkapi $#a#$ menjadi $100$?",
-          "a": "100",
-          "l": "#a#+#c# ="
+          "do": "Dekatkan dua bilangan yang pas",
+          "boxes": "([[a]]+[[c]])+([[b]]+[[d]])",
+          "why": "Urutan penjumlahan boleh diubah.",
+          "ask": "Isi kurung pertama berjumlah $100$.",
+          "mental": true
         },
         {
-          "do": "Pasangan kedua",
-          "line": "#b#+#d#=#q#",
-          "why": "Satuan $#b%10#$ dan $#d%10#$ juga berjumlah $10$.",
-          "ask": "Berapa jumlah dua bilangan yang tersisa?",
-          "a": "q",
-          "l": "#b#+#d# ="
+          "do": "Jumlahkan kedua kurung",
+          "boxes": "[[100]]+[[q]]",
+          "why": "Satuannya berjumlah $10$ dan puluhannya berjumlah $90$.",
+          "ask": "Kurung pertama dulu."
         },
         {
           "do": "Jumlahkan pasangannya",
@@ -119,7 +121,7 @@
           "why": "Setiap bilangan sudah masuk tepat satu pasangan.",
           "ask": "Berapa jumlah kedua pasangan?",
           "a": "100+q",
-          "l": "100+#q# ="
+          "l": "#a#+#b#+#c#+#d# ="
         }
       ],
       "work": {

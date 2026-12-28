@@ -22,18 +22,17 @@
       "steps": [
         {
           "do": "Keluarkan faktor yang sama",
-          "line": "#a#\\times(#b#+#c#)",
+          "boxes": "[[a]]\\times([[b]]+[[c]])",
           "why": "$#b#$ kelompok ditambah $#c#$ kelompok, masing-masing berisi $#a#$.",
-          "ask": "Faktor apa yang ada di kedua suku?"
+          "ask": "Bilangan mana yang ada di kedua suku?",
+          "mental": true
         },
         {
-          "do": "Jumlahkan isi kurung",
-          "line": "#b#+#c#=#p#",
+          "do": "Jumlahkan isi kurungnya",
+          "boxes": "[[a]]\\times[[p]]",
           "skill": "a_add",
           "why": "Satuannya berjumlah $10$, jadi hasilnya bulat.",
-          "ask": "Berapa jumlah di dalam kurung?",
-          "a": "p",
-          "l": "#b#+#c# ="
+          "ask": "Tulis faktor yang sama, lalu jumlahnya."
         },
         {
           "do": "Kalikan",
@@ -42,7 +41,7 @@
           "why": "Sekarang hanya ada satu perkalian, dan salah satu faktornya berakhiran $0$.",
           "ask": "Berapa hasil kali akhirnya?",
           "a": "a*p",
-          "l": "#a#\\times#p# ="
+          "l": "#a#\\times#b#+#a#\\times#c# ="
         }
       ],
       "work": {
@@ -101,18 +100,17 @@
       "steps": [
         {
           "do": "Keluarkan faktor yang sama",
-          "line": "#a#\\times(#b#-#c#)",
+          "boxes": "[[a]]\\times([[b]]-[[c]])",
           "why": "$#b#$ kelompok diambil $#c#$ kelompok, masing-masing berisi $#a#$.",
-          "ask": "Faktor apa yang ada di kedua suku?"
+          "ask": "Bilangan mana yang ada di kedua suku?",
+          "mental": true
         },
         {
-          "do": "Kurangkan isi kurung",
-          "line": "#b#-#c#=#s#",
+          "do": "Kurangkan isi kurungnya",
+          "boxes": "[[a]]\\times[[s]]",
           "skill": "a_sub",
           "why": "Satuan keduanya sama, jadi selisihnya bulat.",
-          "ask": "Berapa selisih di dalam kurung?",
-          "a": "s",
-          "l": "#b#-#c# ="
+          "ask": "Tulis faktor yang sama, lalu selisihnya."
         },
         {
           "do": "Kalikan",
@@ -121,7 +119,7 @@
           "why": "Sekarang hanya ada satu perkalian, dan salah satu faktornya berakhiran $0$.",
           "ask": "Berapa hasil kali akhirnya?",
           "a": "a*s",
-          "l": "#a#\\times#s# ="
+          "l": "#a#\\times#b#-#a#\\times#c# ="
         }
       ],
       "work": {

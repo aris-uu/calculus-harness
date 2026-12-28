@@ -17,22 +17,19 @@
       },
       "steps": [
         {
-          "do": "Hitung sepuluh kelompok",
-          "line": "10\\times#n#=#10*n#",
-          "skill": "a_place",
-          "why": "$11=10+1$.",
-          "ask": "Berapa isi $10$ kelompok?",
-          "a": "10*n",
-          "l": "10\\times#n# ="
+          "do": "Tulis sebagai $10n+n$",
+          "boxes": "[[10*n]]+[[n]]",
+          "why": "$11$ kelompok itu $10$ kelompok ditambah satu.",
+          "ask": "$n$ di sini $#n#$."
         },
         {
-          "do": "Tambah satu kelompok",
+          "do": "Jumlahkan",
           "line": "#10*n#+#n#=#11*n#",
           "skill": "a_add",
           "why": "Kelompok kesebelas juga berisi $#n#$.",
-          "ask": "Berapa hasilnya setelah kelompok kesebelas ditambahkan?",
+          "ask": "Berapa isi semua kelompok?",
           "a": "11*n",
-          "l": "#10*n#+#n# ="
+          "l": "11\\times#n# ="
         }
       ],
       "work": {
@@ -84,21 +81,10 @@
       },
       "steps": [
         {
-          "do": "Hitung sepuluh kelompok",
-          "line": "10\\times#n#=#10*n#",
-          "skill": "a_place",
-          "why": "$12=10+2$.",
-          "ask": "Berapa isi $10$ kelompok?",
-          "a": "10*n",
-          "l": "10\\times#n# ="
-        },
-        {
-          "do": "Hitung dua kelompok",
-          "line": "2\\times#n#=#2*n#",
-          "why": "Dari $12$ kelompok, $10$ sudah dihitung.",
-          "ask": "Berapa isi dua kelompok yang tersisa?",
-          "a": "2*n",
-          "l": "2\\times#n# ="
+          "do": "Tulis sebagai $10n+2n$",
+          "boxes": "[[10*n]]+[[2*n]]",
+          "why": "$12$ kelompok itu $10$ kelompok ditambah dua.",
+          "ask": "$n$ di sini $#n#$."
         },
         {
           "do": "Jumlahkan",
@@ -107,7 +93,7 @@
           "why": "$10$ kelompok dan $2$ kelompok menjadi $12$ kelompok.",
           "ask": "Berapa isi semua kelompok?",
           "a": "12*n",
-          "l": "#10*n#+#2*n# ="
+          "l": "12\\times#n# ="
         }
       ],
       "work": {

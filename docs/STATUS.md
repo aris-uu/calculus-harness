@@ -13,9 +13,12 @@ The first version of limits, derivatives and integrals is complete. The course h
 
 Speed drills (2026-12-28): one-minute rounds at `#/latih/<id>`, `#/latih/campur` (known skills) and `#/latih/campur/<area>` (everything in the area); the number sense strategies, division facts and ten more skills. A few questions seen in a browser at 390 px, no whole round played by a script. `node dev/typed-check.mjs` checks that every drill question accepts its answer; `dev/drill.html` is a test bench.
 
+Mental-math tricks (2026-12-28): 35 tricks with a page, a lesson with boxes to fill in, and a drill that shows how a question goes after two misses in a row. Played by a script from lesson to drill for two tricks, at 360 and 1280 px, light and dark. The 3 minutes per lesson are an estimate.
+
 ## Missing
 - 50 non-atomic nodes lack lessons (47 concepts and 3 skills). Strand E (exponentials and logarithms) lacks 21 and strand F (sequences, logic and other precalculus) lacks 29.
 - English texts of the course content.
+- Animations for `a_ns_frac_dec`, `a_ns_frac_comp`, `a_ns_frac_cancel_prod`, `b_ns_rat_fast` and `a_ns_cubes.2`: they show the written example.
 
 ## Not checked
 - The mathematics and Indonesian of the new content by a second reader. Do this before students use it.

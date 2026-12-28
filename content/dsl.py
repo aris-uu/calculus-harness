@@ -161,12 +161,24 @@ def fill(text, env):
 
 
 # ---------- worked solutions ----------
+BOX = re.compile(r"\[\[(.+?)\]\]")
+
+
+def _boxes(text, env):
+    """"([[c]]-[[d]])^2" as (shape with \\square for each box, values of the boxes, the line filled in)."""
+    values = [tex(ev(e, env)) for e in BOX.findall(text)]
+    if not values:
+        raise Content(f"no [[box]] in {text}")
+    left = iter(values)
+    return fill(BOX.sub(lambda m: r"\square ", text), env), values, fill(BOX.sub(lambda m: next(left), text), env)
+
+
 def _steps(steps, env, answers, un):
     """Fills the steps in and checks them: equal left sides must have equal values, and the last value must be the answer."""
     out, seen = [], {}
     last = None
     for step in steps:
-        s = dict.fromkeys(("skill", "why", "ask", "l", "a", "line"))
+        s = dict.fromkeys(("skill", "why", "ask", "l", "a", "line", "boxes", "mental"))
         s.update(step)
         r = dict(d=fill(s["do"], env))
         if s["skill"]:
@@ -186,7 +198,12 @@ def _steps(steps, env, answers, un):
                     raise Content(f"step '{s['do']}' {l} {v} does not equal the earlier {seen[l]}")
                 seen[l] = v
             last = v
-        r["x"] = fill(s["line"], env) if s["line"] else (l + " " + r["a"]).strip()
+        done = ""
+        if s["boxes"]:
+            r["b"], r["ba"], done = _boxes(s["boxes"], env)
+        if s["mental"]:
+            r["m"] = 1
+        r["x"] = fill(s["line"], env) if s["line"] else done or (l + " " + r["a"]).strip()
         out.append(r)
     if answers and last is not None and steps[-1].get("a") is not None and not any(same(last, a) for a in answers):
         raise Content(f"the last step gives {last}, the answer is {answers}")
@@ -244,10 +261,10 @@ def _hoist(out):
     n, base = len(out[0]["st"]), []
     for i in range(n):
         c = {}
-        for k in "dkwqlxa":
-            vals = {v["st"][i].get(k) for v in out}
-            if len(vals) == 1 and None not in vals:
-                c[k] = vals.pop()
+        for k in ("d", "k", "w", "q", "l", "x", "a", "b", "ba", "m"):
+            vals = [v["st"][i].get(k) for v in out]
+            if vals[0] is not None and all(x == vals[0] for x in vals):
+                c[k] = vals[0]
                 for v in out: del v["st"][i][k]
         base.append(c)
     return base

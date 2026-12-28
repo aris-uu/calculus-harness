@@ -11017,7 +11017,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "add",
+          "ex": "27+38+13=40+38"
+        }
       }
     },
     {
@@ -11036,7 +11040,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "add",
+          "ex": "47+68-47=68"
+        }
       }
     },
     {
@@ -11055,7 +11063,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "add",
+          "ex": "49+36=50+35"
+        }
       }
     },
     {
@@ -11073,7 +11085,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "add",
+          "ex": "82-29=83-30"
+        }
       }
     },
     {
@@ -11091,7 +11107,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "4\\times17\\times25=100\\times17"
+        }
       }
     },
     {
@@ -11109,7 +11129,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "15\\times14=30\\times7"
+        }
       }
     },
     {
@@ -11128,7 +11152,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "37\\times5=370\\div2"
+        }
       }
     },
     {
@@ -11147,7 +11175,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "135\\div5=270\\div10"
+        }
       }
     },
     {
@@ -11166,7 +11198,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "9\\times47=470-47"
+        }
       }
     },
     {
@@ -11185,7 +11221,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "11\\times47=470+47"
+        }
       }
     },
     {
@@ -11204,7 +11244,11 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "6\\times48=300-12"
+        }
       }
     },
     {
@@ -11223,7 +11267,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "7\\times18+7\\times12=7\\times30"
+        }
       }
     },
     {
@@ -11241,7 +11289,11 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "144\\div12=144\\div2\\div6"
+        }
       }
     },
     {
@@ -11259,7 +11311,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "pow",
+          "ex": "35^2=1200+25"
+        }
       }
     },
     {
@@ -11277,7 +11333,11 @@
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "pow",
+          "ex": "21^2=400+40+1"
+        }
       }
     },
     {
@@ -11296,7 +11356,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "28\\times32=30^2-2^2"
+        }
       }
     },
     {
@@ -11314,7 +11378,11 @@
       "kind": "skill",
       "auto": {
         "secs": 4,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "pow",
+          "ex": "2^7=32\\times4"
+        }
       }
     },
     {
@@ -11332,7 +11400,11 @@
       "kind": "skill",
       "auto": {
         "secs": 4,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "pow",
+          "ex": "6^3=36\\times6"
+        }
       }
     },
     {
@@ -11350,7 +11422,11 @@
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "num",
+          "ex": "174:\\ 1+7+4=12"
+        }
       }
     },
     {
@@ -11368,7 +11444,11 @@
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "num",
+          "ex": "24=4\\times6"
+        }
       }
     },
     {
@@ -11386,7 +11466,11 @@
       "kind": "skill",
       "auto": {
         "secs": 4,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "frac",
+          "ex": "\\frac38=0{,}375"
+        }
       }
     },
     {
@@ -11404,7 +11488,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "frac",
+          "ex": "15\\%=10\\%+5\\%"
+        }
       }
     },
     {
@@ -11422,7 +11510,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "frac",
+          "ex": "1-\\frac58=\\frac38"
+        }
       }
     },
     {
@@ -11441,7 +11533,11 @@
       "kind": "skill",
       "auto": {
         "secs": 9,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "frac",
+          "ex": "\\frac{24\\times15}{18\\times10}=2"
+        }
       }
     },
     {
@@ -11460,7 +11556,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "alg",
+          "ex": "9x^2-25=(3x-5)(3x+5)"
+        }
       }
     },
     {
@@ -11478,7 +11578,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "alg",
+          "ex": "x^2-14x+49=(x-7)^2"
+        }
       }
     },
     {
@@ -11496,7 +11600,11 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "alg",
+          "ex": "p+q=2,\\ pq=-15"
+        }
       }
     },
     {
@@ -11514,7 +11622,11 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "alg",
+          "ex": "\\frac{6}{\\sqrt3}=2\\sqrt3"
+        }
       }
     },
     {
@@ -12432,7 +12544,11 @@
       "kind": "skill",
       "auto": {
         "secs": 9,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "num",
+          "ex": "84=2^2\\times3\\times7"
+        }
       }
     },
     {
@@ -12451,7 +12567,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "num",
+          "ex": "91=7\\times13"
+        }
       }
     },
     {
@@ -12469,7 +12589,11 @@
       "kind": "skill",
       "auto": {
         "secs": 4,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "mul",
+          "ex": "8\\times p=72"
+        }
       }
     },
     {
@@ -12488,7 +12612,11 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "num",
+          "ex": "12=6\\times2,\\ 18=6\\times3"
+        }
       }
     },
     {
@@ -12507,7 +12635,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "num",
+          "ex": "72=36\\times2"
+        }
       }
     },
     {
@@ -12525,7 +12657,11 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "pow",
+          "ex": "3^5=81\\times3"
+        }
       }
     },
     {
@@ -12544,7 +12680,11 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "alg",
+          "ex": "27^{2/3}=3^2"
+        }
       }
     },
     {

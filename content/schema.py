@@ -118,7 +118,7 @@ def validate_curriculum(c):
             require("auto" not in n, path + ".auto", "concepts cannot have automaticity settings")
         else:
             auto = n.get("auto")
-            fields(auto, path + ".auto", "secs", "qs group grid probe")
+            fields(auto, path + ".auto", "secs", "qs group grid probe trick")
             require(positive(auto["secs"]), path + ".auto.secs", "expected positive seconds")
             if auto.get("qs") is not None:
                 strings(auto["qs"], path + ".auto.qs", 1)
@@ -131,6 +131,10 @@ def validate_curriculum(c):
                 require(len(grid) == 2 and all(type(v) is int and v >= 1 for v in grid),
                         path + ".auto.grid", "expected two positive integers")
             require(type(auto.get("probe", True)) is bool, path + ".auto.probe", "expected boolean")
+            if "trick" in auto:
+                fields(auto["trick"], path + ".auto.trick", "set ex")
+                require(auto["trick"]["set"] in ("add", "mul", "pow", "num", "frac", "alg") and string(auto["trick"]["ex"]),
+                        path + ".auto.trick", "expected a set and an example")
         require(isinstance(n.get("description", ""), str), path + ".description", "expected text")
         require(positive(n["lv"]), path + ".lv", "invalid level")
         levels[n["id"]] = n["lv"]
@@ -266,9 +270,12 @@ def validate_question(q, skills=None):
         parse(q["where"], False)
     for i, step in enumerate(array(q.get("steps", []), "steps")):
         path = f"steps[{i}]"
-        fields(step, path, "do", "line skill why ask a l")
-        require(all(isinstance(v, str) for v in step.values()) and string(step["do"])
-                and (string(step.get("a")) or string(step.get("line"))), path, "expected action and line or answer")
+        fields(step, path, "do", "line skill why ask a l boxes mental")
+        require(type(step.get("mental", False)) is bool, path + ".mental", "expected boolean")
+        require(all(isinstance(v, str) for k, v in step.items() if k != "mental") and string(step["do"])
+                and any(string(step.get(k)) for k in ("a", "line", "boxes")), path, "expected action and line, boxes or answer")
+        require(not (step.get("a") and step.get("boxes")), path, "a step has boxes or one answer, not both")
+        require("boxes" not in step or re.search(r"\[\[.+?\]\]", step["boxes"]), path + ".boxes", "expected at least one [[box]]")
         tag(step.get("skill", ""), skills, path + ".skill")
     if kind in ("input", "tap"):
         key = "bad" if kind == "input" else "wrong"
@@ -412,7 +419,7 @@ class Sources:
             if not quick or (qs is not None and len(quick) != len(qs)):
                 self.issue("curriculum.json", k, f"nodes[{i}].auto.qs", "expected input or choice questions")
             self.auto[k] = dict(q=quick, s=auto["secs"],
-                                **{key: auto[key] for key in ("group", "grid", "probe") if key in auto})
+                                **{key: auto[key] for key in ("group", "grid", "probe", "trick") if key in auto})
 
     def issue(self, file, owner, path, exc):
         if isinstance(exc, Invalid):

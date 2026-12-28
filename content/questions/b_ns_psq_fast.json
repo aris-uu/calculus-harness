@@ -90,20 +90,24 @@
           "line": "#h*h#=#abs(h)#^2",
           "skill": "a_sqrt",
           "why": "Suku pertamanya $x^2$, jadi kurungnya berawal dengan $x$.",
-          "ask": "Kuadrat dari bilangan berapa $#h*h#$?"
+          "ask": "Kuadrat dari bilangan berapa $#h*h#$?",
+          "a": "abs(h)",
+          "l": "\\sqrt{#h*h#} =",
+          "mental": true
         },
         {
           "do": "Cocokkan suku tengahnya",
-          "line": "2\\cdot(#h#)=#2*h#",
+          "line": "2\\times(#h#)=#2*h#",
+          "boxes": "2\\times[[h]]=#2*h#",
           "skill": "b_sq",
           "why": "Tanda suku tengah menjadi tanda di dalam kurung.",
-          "ask": "Apakah dua kali bilangan itu sama dengan koefisien $x$, dan apa tandanya?"
+          "ask": "Dua kali akar $#h*h#$ harus menjadi $#2*h#$. Apa tandanya?"
         },
         {
-          "do": "Tulis kuadratnya",
+          "do": "Tulis sebagai $(x+a)^2$",
           "skill": "b_fac_ps",
           "why": "$(x#+h#)^2=x^2#+2*h#x+#h*h#$.",
-          "ask": "Seperti apa bentuk kuadratnya?",
+          "ask": "$a$ bilangan dari langkah tadi, dengan tandanya.",
           "a": "(x+h)**2"
         }
       ],

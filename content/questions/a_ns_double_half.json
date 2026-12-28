@@ -17,21 +17,10 @@
       },
       "steps": [
         {
-          "do": "Gandakan yang berakhiran 5",
-          "line": "2\\times#a#=#2*a#",
-          "why": "Dua kali bilangan berakhiran $5$ selalu berakhiran $0$.",
-          "ask": "Faktor mana yang menjadi bulat kalau dikali dua, dan berapa hasilnya?",
-          "a": "2*a",
-          "l": "2\\times#a# ="
-        },
-        {
-          "do": "Bagi dua yang genap",
-          "line": "#b#\\div2=#b/2#",
-          "skill": "a_divfact",
-          "why": "Satu faktor dikali dua, jadi faktor lainnya dibagi dua supaya hasil kalinya tetap.",
-          "ask": "Berapa separuh dari $#b#$?",
-          "a": "b/2",
-          "l": "#b#\\div2 ="
+          "do": "Gandakan satu, bagi dua yang lain",
+          "boxes": "[[2*a]]\\times[[b/2]]",
+          "why": "Angka $2$ berpindah dari satu faktor ke faktor lain, jadi hasil kalinya tetap.",
+          "ask": "Faktor yang berakhiran $5$ dikali $2$."
         },
         {
           "do": "Kalikan",
@@ -40,7 +29,7 @@
           "why": "Hitung $#2*a/10#\\times#b/2#$, lalu tambahkan satu nol di belakangnya.",
           "ask": "Berapa hasil kali kedua faktor baru?",
           "a": "a*b",
-          "l": "#2*a#\\times#b/2# ="
+          "l": "#a#\\times#b# ="
         }
       ],
       "work": {
@@ -85,21 +74,19 @@
       },
       "steps": [
         {
-          "do": "Bagi dua yang genap",
-          "line": "#n#\\div2=#n/2#",
-          "why": "$5$ akan digandakan menjadi $10$, jadi $#n#$ dibagi dua.",
-          "ask": "Berapa separuh dari $#n#$?",
-          "a": "n/2",
-          "l": "#n#\\div2 ="
+          "do": "Gandakan satu, bagi dua yang lain",
+          "boxes": "[[10]]\\times[[n/2]]",
+          "why": "Angka $2$ berpindah dari $#n#$ ke $5$, jadi hasil kalinya tetap.",
+          "ask": "$5$ dikali $2$."
         },
         {
           "do": "Kalikan sepuluh",
           "line": "10\\times#n/2#=#5*n#",
           "skill": "a_place",
           "why": "$5\\times#n#$ dan $10\\times#n/2#$ sama nilainya.",
-          "ask": "Berapa hasilnya setelah $5$ menjadi $10$?",
+          "ask": "Berapa hasil kali kedua faktor baru?",
           "a": "5*n",
-          "l": "10\\times#n/2# ="
+          "l": "5\\times#n# ="
         }
       ],
       "work": {

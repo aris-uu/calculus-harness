@@ -17,13 +17,10 @@
       },
       "steps": [
         {
-          "do": "Kalikan sepuluh",
-          "line": "#n#\\times10=#10*n#",
-          "skill": "a_place",
-          "why": "$5=10\\div2$, jadi kalikan $10$ dulu.",
-          "ask": "Berapa hasilnya kalau $5$ diganti $10$?",
-          "a": "10*n",
-          "l": "#n#\\times10 ="
+          "do": "Tulis sebagai $10n\\div2$",
+          "boxes": "[[10*n]]\\div[[2]]",
+          "why": "$5$ itu setengah dari $10$.",
+          "ask": "$n$ di sini $#n#$."
         },
         {
           "do": "Bagi dua",
@@ -31,7 +28,7 @@
           "why": "Mengalikan $10$ memberi dua kali hasil yang dicari.",
           "ask": "Berapa separuhnya?",
           "a": "5*n",
-          "l": "#10*n#\\div2 ="
+          "l": "#n#\\times5 ="
         }
       ],
       "work": {
@@ -88,22 +85,19 @@
       },
       "steps": [
         {
-          "do": "Bagi dulu",
-          "line": "#n#\\div#k#=#q#",
-          "skill": "a_divfact",
-          "why": "$#m#\\times#k#=#P#$. $#n#$ habis dibagi $#k#$, jadi membagi dulu lebih ringan.",
-          "ask": "$#m#=#P#\\div k$. Berapa $k$, dan berapa $#n#$ dibagi $k$?",
-          "a": "q",
-          "l": "#n#\\div#k# ="
+          "do": "Ganti $#m#$ dengan $#P#$",
+          "boxes": "[[q]]\\times[[P]]",
+          "why": "$#m#=#P#\\div#k#$. Pembagian dengan $#k#$ boleh dikerjakan dulu.",
+          "ask": "$#P#$ itu $#k#$ kali $#m#$, jadi $#n#$ dibagi $#k#$."
         },
         {
-          "do": "Kalikan yang bulat",
+          "do": "Kalikan",
           "line": "#q#\\times#P#=#q*P#",
           "skill": "a_place",
           "why": "Membagi $#k#$ lalu mengalikan $#P#$ sama dengan mengalikan $#m#$.",
-          "ask": "Setelah dibagi, dikali bilangan berakhiran $0$ mana, dan berapa hasilnya?",
+          "ask": "Berapa hasil kalinya?",
           "a": "q*P",
-          "l": "#q#\\times#P# ="
+          "l": "#n#\\times#m# ="
         }
       ],
       "work": {

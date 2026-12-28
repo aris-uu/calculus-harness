@@ -10,6 +10,17 @@
 .basics .grids .sec { margin-bottom: -12px; }
 .basics .grids md-filled-tonal-button { justify-self: start; }
 
+/* the trick to learn next: the one filled button of the page */
+.basics .fresh { display: grid; gap: 16px; padding: 20px; border-radius: 28px; background: var(--md-sys-color-primary-container); color: var(--on-hero); }
+.basics .fresh a { position: relative; display: grid; gap: 16px; border-radius: 16px; color: inherit; text-decoration: none; outline: none; }
+.basics .fresh .ex { display: grid; place-items: center; min-height: 96px; padding: 12px 8px; border-radius: 16px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: clamp(16px, 5vw, 22px); white-space: nowrap; overflow: auto hidden; }
+.basics .fresh .do { display: flex; justify-content: flex-end; gap: 8px; }
+.basics .fresh md-text-button { --md-text-button-label-text-color: var(--on-hero); --md-text-button-hover-label-text-color: var(--on-hero); --md-text-button-focus-label-text-color: var(--on-hero); --md-text-button-pressed-label-text-color: var(--on-hero); --md-text-button-hover-state-layer-color: var(--on-hero); }
+.basics .tricks > li { display: flex; align-items: center; padding-right: 12px; }
+.basics .tricks .row { flex: 1; min-width: 0; padding-right: 8px; }
+.basics .tricks .sub { padding-block: 2px; }
+.basics .tricks md-filled-tonal-button { flex: none; }
+
 .basics .in .pair { display: flex; align-items: center; }
 .basics .in .pair .mini { flex: 1; min-width: 0; }
 .basics .in .area { margin: 8px 16px; }

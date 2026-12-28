@@ -2,7 +2,7 @@
 // which line to ask for, where an answer departs from the key, and the Attempt that is kept. Runs in Node for the tests.
 import type { Graph, Step, Variant } from "./data.ts";
 import type { Activity, Attempt, Draft, Help, Line, Mode, Session, Status } from "./learn/types.ts";
-import { check, equal, parse, vars, type InputVariant } from "./math.ts";
+import { check, equal, evaluate, parse, vars, type InputVariant } from "./math.ts";
 
 export type Problem = Extract<Activity, { t: "problem" }>;
 export const draft0 = (): Draft => ({ lines: [], at: 0, help: 0, steps: 0, tries: 0, ms: 0 });
@@ -77,14 +77,49 @@ export function keyStep(st: Step[] | undefined, lo = 0): number | null {
 /** One step as a question of its own. What the prompt shows decides the keys, so all steps of a question get the same ones. */
 export function stepQuestion(v: Variant, st: Step[], i: number): InputVariant {
   const s = st[i], own = "a" in v ? v : null, letters = new Set(own ? own.a.flatMap((a) => { const x = read(a); return x ? [...vars(x)] : []; }) : []);
-  const x = read(s.a!);
-  if (x) for (const n of vars(x)) letters.add(n);
+  for (const a of s.ba ?? [s.a!]) { const x = read(a); if (x) for (const n of vars(x)) letters.add(n); }
   for (const y of st) for (const n of y.l?.match(/^[a-z](?=')?/) ?? []) letters.add(n); // left sides too: the keys must not move from one step to the next
   const names = [...letters].map((n) => `$${n === "th" ? "\\theta" : n}$`).join(" ");
   const last = i === st.length - 1 && own;
-  return { p: `${v.p} ${names}`, a: [s.a!], l: s.l ? [`$${s.l}$`] : undefined, form: last ? own.form : "any", ...(own?.pos ? { pos: 1 } : {}), ...(last && own.bad ? { bad: own.bad } : {}) };
+  return { p: `${v.p} ${names}`, a: s.ba ?? [s.a!], l: s.l ? [`$${s.l}$`] : undefined, form: last ? own.form : "any", ...(own?.pos ? { pos: 1 } : {}), ...(last && own.bad ? { bad: own.bad } : {}) };
 }
 export const checkStep = (q: InputVariant, typed: string[]) => check(q, typed);
+/** Whether a step can be left to the student. */
+export const askable = (s: Step) => s.a !== undefined || !!s.ba;
+
+// ---- a line with boxes ----
+const put = (shape: string, xs: string[]) => { let i = 0; return shape.replace(/\\square ?/g, () => `{${xs[i++] ?? ""}}`); };
+/** The innermost brackets of a line, with the boxes that are in them. */
+function brackets(shape: string) {
+  const out: { s: string; from: number; n: number }[] = [];
+  for (const m of shape.matchAll(/\(([^()]*)\)/g)) { const n = m[1].split("\\square").length - 1; if (n) out.push({ s: m[1], from: shape.slice(0, m.index).split("\\square").length - 1, n }); }
+  return out;
+}
+const plainNumber = /^-?\d+$/;
+export type Boxes = { kind: "right" } | { kind: "nudge"; field: number; code: string }
+  /** bad: the boxes to change. got, want: the value of the bracket they are in, and the number of the question it should be. */
+  | { kind: "wrong"; bad: number[]; got?: [line: string, value: string]; want?: string };
+/** p: the question, whose numbers a bracket can stand for. Parts that may change places, as in 7 × 23, count either way round. */
+export function checkBoxes(s: Step, typed: string[], p = ""): Boxes {
+  const want: string[] = s.ba!, shape = s.b!;
+  for (const [i, x] of typed.entries()) {
+    if (!x.trim()) return { kind: "nudge", field: i, code: "empty" };
+    const y = read(x); if (!y) return { kind: "nudge", field: i, code: "unsure" };
+    if (plainNumber.test(want[i]) && !plainNumber.test(x.replace(/\s|\{,\}(?=\d{3})/g, "")) && sameValue(x, want[i])) return { kind: "nudge", field: i, code: "finish" };
+  }
+  const bad = typed.flatMap((x, i) => (sameValue(x, want[i]) ? [] : [i]));
+  if (!bad.length) return { kind: "right" };
+  const left: string[] = [...want], moved = typed.every((x) => { const i = left.findIndex((w) => sameValue(w, x)); if (i < 0) return false; left.splice(i, 1); return true; });
+  const parts = (xs: string[]) => put(shape, xs).split(/=|,\\quad/).filter((x) => x.trim()), inside = brackets(shape);
+  const worth = (g: (typeof inside)[number], xs: string[]) => put(g.s, xs.slice(g.from, g.from + g.n));
+  if (moved && parts(typed).every((x, i) => x === parts(want)[i] || sameValue(x, parts(want)[i])) && inside.every((g) => sameValue(worth(g, typed), worth(g, want)))) return { kind: "right" };
+  const g = inside.find((g) => bad.some((i) => i >= g.from && i < g.from + g.n) && !sameValue(worth(g, typed), worth(g, want)));
+  if (g && typed.slice(g.from, g.from + g.n).every((x) => plainNumber.test(x))) {
+    const value = (xs: string[]) => { try { return String(evaluate(parse(worth(g, xs)), {})); } catch { return ""; } }, need = value(want);
+    if (need && new Set<string>(p.match(/\d+/g)).has(need)) return { kind: "wrong", bad, got: [worth(g, typed).replace(/[{}]/g, ""), value(typed)], want: need };
+  }
+  return { kind: "wrong", bad };
+}
 
 /** Offer to stop for a lower skill? One miss is a slip: only when it happens again here, or when the skill is new. */
 export const offerStop = (skill: string, own: string[], missed: number, state: Status, depth: number, declined: string[] = []) =>

@@ -37,7 +37,7 @@ export type Verdict = "yes" | "unsure" | "no";
 export type Goal =
   | { t: "today" }                                       // the tasks of the day, in order
   | { t: "task"; id: string }                            // one task of the day
-  | { t: "topic"; id: string } | { t: "skill"; id: string }
+  | { t: "topic"; id: string } | { t: "skill"; id: string; again?: 1 } // again: with its lesson, although it is known
   | { t: "review" }
   | { t: "paper"; id: string }                           // prepare for a paper: its topics
   | { t: "cram"; id: string; minutes: number }           // paper or topic ids joined by ","; the time there is
@@ -50,7 +50,7 @@ export type Why = { t: "blocked"; skill: string; by: string } | { t: "due" } | {
 /** Prerequisites for which the player can supply the corresponding step. */
 export type Activity = { supplied?: string[] } & (
   | { t: "learn"; skill: string; why?: Why }             // explanation, then the worked example step by step
-  | { t: "guided"; q: string; v: number; skill: string; blanks: number[]; why?: Why } // the same kind of problem with some steps (numbers) left for the student
+  | { t: "guided"; q: string; v: number; skill: string; blanks: number[]; drop?: number[]; why?: Why } // the same kind of problem with some steps (numbers) left for the student, and those in drop left out
   | { t: "problem"; q: string; v: number; skills: string[]; mode: Mode; labelled: boolean; why?: Why }
   | { t: "warmed"; skills: string[]; why?: Why }         // how the warm-up went
 );

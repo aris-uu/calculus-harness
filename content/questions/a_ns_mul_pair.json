@@ -26,21 +26,26 @@
       },
       "steps": [
         {
-          "do": "Pasangkan jadi bulat",
-          "line": "#a#\\times#c#=#P#",
+          "do": "Dekatkan dua faktor yang pas",
+          "boxes": "([[a]]\\times[[c]])\\times[[n]]",
+          "why": "Urutan perkalian boleh diubah.",
+          "ask": "Hasil kalinya $10$, $100$, atau $1000$.",
+          "mental": true
+        },
+        {
+          "do": "Kalikan isi kurungnya",
+          "boxes": "[[P]]\\times[[n]]",
           "why": "Urutan perkalian boleh diubah, jadi kedua faktor ini boleh dihitung lebih dulu.",
-          "ask": "Dua faktor mana yang hasil kalinya $10$, $100$, atau $1000$?",
-          "a": "P",
-          "l": "#a#\\times#c# ="
+          "ask": "Tulis hasilnya, lalu faktor yang tersisa."
         },
         {
           "do": "Kalikan sisanya",
           "line": "#P#\\times#n#=#P*n#",
           "skill": "a_place",
           "why": "Mengalikan dengan $#P#$ cukup menambah nol di belakang $#n#$.",
-          "ask": "Berapa hasilnya setelah dikalikan $#n#$?",
+          "ask": "Berapa hasil kali akhirnya?",
           "a": "P*n",
-          "l": "#P#\\times#n# ="
+          "l": "#a#\\times#n#\\times#c# ="
         }
       ],
       "work": {
@@ -130,30 +135,26 @@
       },
       "steps": [
         {
-          "do": "Pasangkan jadi bulat",
-          "line": "#a#\\times#c#=#P#",
+          "do": "Dekatkan dua faktor yang pas",
+          "boxes": "([[a]]\\times[[c]])\\times([[n]]\\times[[m]])",
+          "why": "Urutan perkalian boleh diubah.",
+          "ask": "Isi kurung pertama hasil kalinya $10$ atau $100$.",
+          "mental": true
+        },
+        {
+          "do": "Hitung kedua kurung",
+          "boxes": "[[P]]\\times[[n*m]]",
           "why": "Keempat faktor boleh dikalikan dalam urutan apa pun.",
-          "ask": "Dua faktor mana yang hasil kalinya $10$ atau $100$?",
-          "a": "P",
-          "l": "#a#\\times#c# ="
+          "ask": "Kurung pertama dulu."
         },
         {
-          "do": "Kalikan dua sisanya",
-          "line": "#n#\\times#m#=#n*m#",
-          "skill": "a_mulfact",
-          "why": "Kedua faktor ini kecil, jadi hasilnya ada di perkalian dasar.",
-          "ask": "Berapa hasil kali dua faktor yang tersisa?",
-          "a": "n*m",
-          "l": "#n#\\times#m# ="
-        },
-        {
-          "do": "Gabungkan",
+          "do": "Kalikan",
           "line": "#P#\\times#n*m#=#P*n*m#",
           "skill": "a_place",
           "why": "Setiap faktor sudah masuk tepat satu pasangan.",
           "ask": "Berapa hasil kali kedua pasangan?",
           "a": "P*n*m",
-          "l": "#P#\\times#n*m# ="
+          "l": "#a#\\times#n#\\times#c#\\times#m# ="
         }
       ],
       "work": {

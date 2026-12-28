@@ -13,17 +13,19 @@
       "steps": [
         {
           "do": "Keluarkan satu faktor prima",
-          "line": "#n#=#p#\\times#n/p#",
+          "boxes": "#n#=[[p]]\\times[[n/p]]",
           "skill": "a_divis",
           "why": "Mulai dari prima kecil yang jelas membagi $#n#$.",
-          "ask": "Prima kecil mana yang membagi $#n#$?"
+          "ask": "Mulai dari prima terkecil yang membagi $#n#$."
         },
         {
           "do": "Lanjutkan sampai semuanya prima",
           "line": "#n#=#s:r[2]#",
           "skill": "a_primefac",
           "why": "Setiap faktor yang belum prima masih bisa dipecah.",
-          "ask": "Faktor mana yang belum prima?"
+          "ask": "Faktor mana yang belum prima?",
+          "a": "n",
+          "l": "#n# ="
         }
       ],
       "params": {

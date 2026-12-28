@@ -14,19 +14,25 @@
       },
       "steps": [
         {
-          "do": "Samakan basisnya",
+          "do": "Tulis $#b**k#$ sebagai pangkat $#b#$",
           "line": "#b**k#=#b#^{#k#}",
           "skill": "a_pow",
-          "ask": "$#b**k#$ itu pangkat dari berapa?"
+          "ask": "$#b#$ pangkat berapa?",
+          "a": "k",
+          "l": "#b**k#=#b#^p,\\quad p ="
         },
         {
           "do": "Kalikan pangkatnya",
-          "line": "(#b#^{#k#})^{#m#/#k#}=#b#^{#m#}",
-          "skill": "b_exp_pow"
+          "line": "(#b#^{#k#})^{#m/k#}=#b#^{#m#}",
+          "skill": "b_exp_pow",
+          "ask": "Berapa pangkat $#b#$ sekarang?",
+          "a": "m",
+          "l": "#k#\\times#m/k# ="
         },
         {
           "do": "Hitung",
           "skill": "a_pow",
+          "ask": "Berapa $#b#^{#m#}$?",
           "a": "b**m",
           "l": "#b#^{#m#} ="
         }
@@ -62,19 +68,26 @@
       },
       "steps": [
         {
-          "do": "Samakan basisnya",
-          "line": "#b#^{#k#x}=#b#^{#m#}",
+          "do": "Tulis $#b**k#$ sebagai pangkat $#b#$",
+          "line": "#b**k#=#b#^{#k#}",
           "skill": "b_exp_pow",
-          "ask": "Keduanya pangkat dari bilangan berapa?"
+          "ask": "$#b#$ pangkat berapa?",
+          "a": "k",
+          "l": "#b**k#=#b#^p,\\quad p ="
+        },
+        {
+          "do": "Tulis $#b**m#$ sebagai pangkat $#b#$",
+          "line": "#b**m#=#b#^{#m#}",
+          "why": "Kalau basisnya sama, tinggal pangkatnya yang dibandingkan.",
+          "ask": "$#b#$ pangkat berapa?",
+          "a": "m",
+          "l": "#b**m#=#b#^q,\\quad q ="
         },
         {
           "do": "Samakan pangkatnya",
-          "line": "#k#x=#m#",
-          "skill": "b_eq1"
-        },
-        {
-          "do": "Selesaikan",
+          "line": "#k#x=#m#,\\quad x=#Rational(m,k)#",
           "skill": "b_eq1",
+          "ask": "Dari $#k#x=#m#$, berapa $x$?",
           "a": "Rational(m,k)",
           "l": "x ="
         }
@@ -105,14 +118,18 @@
       },
       "steps": [
         {
-          "do": "Samakan basisnya",
-          "line": "(#b#^{#k#})^{#j#}=#b#^n",
+          "do": "Tulis $#b**k#$ sebagai pangkat $#b#$",
+          "line": "#b**k#=#b#^{#k#}",
           "skill": "a_pow",
-          "ask": "$#b**k#$ itu $#b#$ pangkat berapa?"
+          "ask": "$#b#$ pangkat berapa?",
+          "a": "k",
+          "l": "#b**k#=#b#^p,\\quad p ="
         },
         {
           "do": "Kalikan pangkatnya",
+          "line": "n=#k#\\times#j#=#k*j#",
           "skill": "b_exp_pow",
+          "ask": "Pangkat dipangkatkan berarti dikali.",
           "a": "k*j",
           "l": "n ="
         }

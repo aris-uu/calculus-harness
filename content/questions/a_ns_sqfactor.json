@@ -19,13 +19,14 @@
       "steps": [
         {
           "do": "Pisahkan kuadratnya",
-          "line": "#s**2*f#=#s**2#\\times#f#",
+          "boxes": "#s**2*f#=[[s**2]]\\times[[f]]",
           "skill": "a_factors",
           "why": "$#f#$ tidak punya faktor kuadrat lagi selain $1$.",
-          "ask": "Kuadrat mana yang membagi $#s**2*f#$?"
+          "ask": "Tulis kuadrat terbesar yang membagi $#s**2*f#$ lebih dulu."
         },
         {
           "do": "Ambil kuadratnya",
+          "ask": "Faktor mana yang kuadrat sempurna?",
           "a": "s**2",
           "l": "\\text{faktor kuadrat} ="
         }

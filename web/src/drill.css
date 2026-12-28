@@ -35,3 +35,19 @@
   .drill .pad button { height: 48px; }
   .drill .x { height: 56px; }
 }
+
+/* how a missed question goes, and the end of a round of one skill */
+.drill .again { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: center; }
+.drill .again > .p { text-align: center; overflow: auto hidden; }
+.drill .again > p { margin: 0; text-align: center; }
+.drill .again ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.drill .again .line { overflow: auto hidden; padding: 4px 0; }
+.drill footer.end { flex-direction: column; align-items: stretch; }
+.drill footer.end > div { display: flex; justify-content: center; gap: 8px; }
+.drill .bars { display: grid; gap: 12px; }
+.drill .bar-row { display: grid; grid-template-columns: 88px minmax(0, 1fr) 80px; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.drill .bar-row i { display: block; height: 16px; border-radius: 4px; background: var(--md-sys-color-secondary-container); }
+.drill .bar-row.now i { background: var(--md-sys-color-primary); }
+.drill .bar-row b { text-align: right; }
+.drill .sum ul.group li { padding: 0; }
+.drill .sum ul.group .trail { display: flex; align-items: center; gap: 12px; }

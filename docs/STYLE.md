@@ -19,7 +19,7 @@ Write for a student who is behind, reads on a phone, and has seen the method onc
 | Part | What it does | Test |
 |---|---|---|
 | `do` | Says what happens, in 1 to 5 words | "Suku ganjil jadi nol" tells more than "Pasangkan nilai" |
-| `ask` | A question the student can answer | Someone who knows the skill gives this step's result, and nothing else |
+| `ask` | A question the student can answer | Someone who knows the skill gives this step's result, and nothing else. With `boxes` it may be a hint for finding the numbers |
 | `why` | Gives the reason | It answers "kenapa boleh?" or "dari mana?" about this very line |
 
 ### Example

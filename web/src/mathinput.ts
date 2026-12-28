@@ -19,6 +19,8 @@ export interface MathInput {
   insert(s: string): void;
   focus(i?: number): void;
   nudge(field: number, code: string): void;
+  /** Marks the boxes to change and goes to the first of them. */
+  mark(bad: number[]): void;
   setDisabled(b: boolean): void;
   destroy(): void;
 }
@@ -98,11 +100,12 @@ const REPEAT = new Set(["backspace", "left", "right"]);
 let lastDestroyed = -Infinity;
 let ids = 0;
 
-/** instant: the caller takes a right answer by itself, so there is no key to confirm. */
-export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean; instant?: boolean }): MathInput {
+/** instant: the caller takes a right answer by itself, so there is no key to confirm. shape: a line of LaTeX with a \square for each field, which then stand in it as boxes. */
+export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean; instant?: boolean; shape?: string }): MathInput {
+  const around = opts.shape?.split(/\\square ?/), tail = document.createElement("div"); tail.className = "mi-nudge"; tail.setAttribute("role", "status");
   const pad = padFor(variant,opts.topic,opts.worksheet), uid = `mi${ids++}`;
   const root = document.createElement("div"), board = document.createElement("div");
-  root.className = "mi";
+  root.className = around ? "mi boxes" : "mi";
   board.className = `mi-board${pad.simple ? " simple" : ""}${opts.instant ? " instant" : ""}${performance.now() - lastDestroyed < 1000 ? "" : " enter"}`;
   board.setAttribute("role", "group");
   board.setAttribute("aria-label", L("Papan tik matematika","Math keyboard"));
@@ -111,15 +114,20 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   // ---- fields ----
   const fields: MathfieldElement[] = [], items: HTMLElement[] = [];
   const nudgedAt: string[] = [];
+  /** What stands between two boxes. The empty groups give signs their usual spacing. */
+  function piece(s: string) {
+    const [one, two] = s.split("\\quad"); // two lines in one: the second starts on its own line, together with its boxes
+    if (two !== undefined) { piece(one); const br = document.createElement("span"); br.className = "mi-break"; root.append(br); return piece(two); }
+    if (!s.trim()) return; const e = document.createElement("span"); e.className = "mi-piece"; render(tex(`{}${s}{}`), e); root.append(e); }
   function addField(i: number) {
-    const mf = new MathfieldElement(), label = opts.worksheet ? undefined : variant.l?.[i];
+    const mf = new MathfieldElement(), label = opts.worksheet || around ? undefined : variant.l?.[i];
     mf.mathVirtualKeyboardPolicy = "manual";
     mf.smartMode = false;
     mf.smartFence = true;
     mf.smartSuperscript = false; // see leaveExponent
     mf.popoverPolicy = "off";
     mf.environmentPopoverPolicy = "off";
-    mf.setAttribute("aria-label", label?.replace(/[$\\{}=_\s]/g, "") ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
+    mf.setAttribute("aria-label", label?.replace(/[$\\{}=_\s]/g, "") ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : around ? L(`Kotak ${i+1} dari ${variant.a.length}`, `Box ${i+1} of ${variant.a.length}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
     mf.setAttribute("aria-describedby", `${uid}-${i}`);
     mf.addEventListener("keydown", (e) => onKeydown(e, mf), { capture: true });
     mf.addEventListener("beforeinput", (e) => onText(e as InputEvent, mf), { capture: true });
@@ -136,7 +144,9 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
       </div>
       <div class="mi-nudge" id="${uid}-${i}" role="status"></div>
     `, item);
+    if (around && !i) piece(around[0]);
     root.append(item);
+    if (around) piece(around[i + 1]);
     track(mf,mf);
     mf.menuItems = [];
     mf.inlineShortcuts = SHORTCUTS;
@@ -147,7 +157,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     while (fields.length < count) addField(fields.length);
     active = Math.min(count-1,active);
   }
-  const clear = (i: number) => { if (fields[i].getValue("latex") !== nudgedAt[i]) items[i].classList.remove("nudged"); }; // MathLive's input event comes late
+  const clear = (i: number) => { if (fields[i].getValue("latex") !== nudgedAt[i]) { items[i].classList.remove("nudged", "bad"); if (around) root.classList.remove("nudged"); } }; // MathLive's input event comes late
 
   // ---- editing ----
   // MathLive has no public way to ask where the caret is in the formula, so this reads its model (version pinned in package.json).
@@ -201,8 +211,9 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     const ins = (s: string) => mf.insert(s, { format: "latex", insertionMode: "replaceSelection", selectionMode: "placeholder" });
     if (!["backspace", "left", "right", "frac", "pow"].includes(k)) leaveExponent(mf, k);
     switch (k) {
-      case "left": step(mf, "moveToPreviousChar"); return;
-      case "right": step(mf, "moveToNextChar"); return;
+      // past the end of a box the arrows go on to the next one
+      case "left": if (around && !mf.position && active) { turnTo(active - 1); fields[active].position = fields[active].lastOffset; } else step(mf, "moveToPreviousChar"); return;
+      case "right": if (around && mf.position === mf.lastOffset && active < fields.length - 1) { turnTo(active + 1); fields[active].position = 0; } else step(mf, "moveToNextChar"); return;
       case "backspace": {
         const p = emptyPower(mf), b = boxAt(mf), a = atomAt(mf);
         // at the start of a bracket: takes the bracket and its function away, keeps what is inside
@@ -250,6 +261,16 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     else mf.executeCommand(["typedText", k] as any);
   }
 
+  const turnTo = (i: number) => { active = i; fields[i].focus(); };
+  /** In a line with boxes, "done" goes to the next empty one first. */
+  function submit() {
+    if (around && fields[active].getValue("latex").trim()) {
+      const n = fields.length, next = Array.from({ length: n - 1 }, (_, k) => (active + k + 1) % n).find((i) => !fields[i].getValue("latex").trim() || items[i].classList.contains("bad"));
+      if (next !== undefined) return turnTo(next);
+    }
+    opts.onSubmit();
+  }
+
   let keyed = ""; // the last key that MathLive has seen itself
 
   function onKeydown(e: KeyboardEvent, mf: MathfieldElement) {
@@ -258,7 +279,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (e.key === "Tab") { e.stopImmediatePropagation(); return; } // the browser moves to the next field
     if (disabled) { if (e.key === "Enter" || e.key.length === 1) stop(); return; }
-    if (e.key === "Enter") { stop(); if (!e.repeat) opts.onSubmit(); return; }
+    if (e.key === "Enter") { stop(); if (!e.repeat) submit(); return; }
     if (e.ctrlKey && !e.altKey || e.metaKey) return;
     const mod = e.shiftKey || e.altKey;
     const k = CHAR[e.key] ?? (e.key === "Dead" && e.code === "Digit6" ? "pow" : !mod && ({ ArrowLeft: "left", ArrowRight: "right", Backspace: "backspace" } as Record<string, KeyId>)[e.key]);
@@ -328,9 +349,10 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   }
   host.append(root);
   resize(opts.worksheet ? 1 : variant.a.length);
+  if (around) root.append(tail);
   function press(k: KeyId, refocus = true) {
     if (disabled) return;
-    if (k === "submit" || k === "next") { opts.onSubmit(); return; }
+    if (k === "submit" || k === "next") { submit(); return; }
     if (["more","back",...tabs].includes(k)) {
       show(k === "more" ? 0 : tabs.indexOf(k));
       if (!refocus) keys[0].focus();
@@ -434,13 +456,20 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     },
     nudge(i, code) {
       const s = fields[i].getValue("latex"), fn = s.match(FN_EMPTY)?.[1] ?? (code === "noarg" ? s.match(new RegExp(`\\\\(${FN.join("|")})`))?.[1] ?? L("Fungsi","Function") : "");
-      items[i].querySelector(".mi-nudge")!.textContent = fn && (code === "empty" || code === "noarg") ? L(`Isi dulu ${fn}`, `Fill in ${fn}`) : !s.trim() ? L("Belum diisi", "Still empty") : NUDGE[code] ?? NUDGE.finish;
+      (around ? tail : items[i].querySelector(".mi-nudge")!).textContent = fn && (code === "empty" || code === "noarg") ? L(`Isi dulu ${fn}`, `Fill in ${fn}`) : !s.trim() ? L("Belum diisi", "Still empty") : NUDGE[code] ?? NUDGE.finish;
       items[i].classList.remove("nudged");
       void items[i].offsetWidth; // restart the motion
       items[i].classList.add("nudged");
+      if (around) root.classList.add("nudged");
       nudgedAt[i] = s;
       active = i;
       fields[i].focus();
+    },
+    mark(bad) {
+      items.forEach((x, i) => x.classList.toggle("bad", bad.includes(i)));
+      for (const i of bad) nudgedAt[i] = fields[i].getValue("latex");
+      turnTo(bad[0]);
+      fields[bad[0]].select(); // typing replaces it
     },
     setDisabled(b) {
       disabled = b;

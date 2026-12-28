@@ -30,24 +30,18 @@
       "where": "a<b and a*b<=72",
       "steps": [
         {
-          "do": "Baca tandanya",
-          "line": "#m#>0\\ \\Rightarrow\\ \\text{tandanya sama}",
-          "skill": "a_neg_mul",
-          "why": "Dua bilangan bertanda sama hasil kalinya positif. Jumlahnya $#s#$, jadi keduanya #s:'positif' if g==1 else 'negatif'#.",
-          "ask": "Kalau hasil kalinya positif, bagaimana tanda kedua bilangan?"
-        },
-        {
-          "do": "Pasangkan besarnya",
-          "line": "#a#\\times#b#=#m#,\\quad #a#+#b#=#a+b#",
+          "do": "Cari pasangan faktornya",
+          "line": "#a#\\times#b#=#m#,\\quad#a#+#b#=#a+b#",
+          "boxes": "[[a]]\\times[[b]]=#m#",
           "skill": "a_factors",
           "why": "Tanpa tanda dulu. Karena tandanya sama, besarnya tinggal dijumlahkan.",
-          "ask": "Pasangan faktor $#m#$ mana yang jumlahnya $#a+b#$?"
+          "ask": "Abaikan tandanya dulu. Jumlahnya $#a+b#$."
         },
         {
           "do": "Tulis bilangan pertama",
           "skill": "b_fac_tri",
           "why": "$p$ dan $q$ boleh ditukar.",
-          "ask": "Berapa bilangan yang pertama, dengan tandanya?",
+          "ask": "Hasil kali positif berarti tandanya sama. Jumlahnya $#s#$, jadi apa tandanya?",
           "a": "g*a",
           "l": "p ="
         },
@@ -103,24 +97,18 @@
       "where": "a<b and a*b<=72",
       "steps": [
         {
-          "do": "Baca tandanya",
-          "line": "#m#<0\\ \\Rightarrow\\ \\text{tandanya berlawanan}",
-          "skill": "a_neg_mul",
-          "why": "Hasil kali negatif hanya muncul dari satu bilangan positif dan satu negatif.",
-          "ask": "Kalau hasil kalinya negatif, bagaimana tanda kedua bilangan?"
-        },
-        {
-          "do": "Pasangkan besarnya",
-          "line": "#b#\\times#a#=#a*b#,\\quad #b#-#a#=#b-a#",
+          "do": "Cari pasangan faktornya",
+          "line": "#b#\\times#a#=#a*b#,\\quad#b#-#a#=#b-a#",
+          "boxes": "[[b]]\\times[[a]]=#a*b#",
           "skill": "a_factors",
           "why": "Tandanya berlawanan, jadi jumlahnya didapat dari selisih besar kedua bilangan.",
-          "ask": "Pasangan faktor $#a*b#$ mana yang selisihnya $#b-a#$?"
+          "ask": "Abaikan tandanya dulu. Selisihnya $#b-a#$."
         },
         {
           "do": "Beri tanda yang besar",
           "skill": "a_neg_add_diff",
           "why": "Jumlahnya #s:'positif' if g==1 else 'negatif'#, jadi $#b#$ juga #s:'positif' if g==1 else 'negatif'#.",
-          "ask": "Apa tanda $#b#$ supaya jumlahnya $#s#$?",
+          "ask": "Hasil kali negatif berarti tandanya berlawanan. Apa tanda $#b#$ supaya jumlahnya $#s#$?",
           "a": "g*b",
           "l": "p ="
         },

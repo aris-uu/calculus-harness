@@ -45,10 +45,10 @@
         },
         {
           "do": "Uji jumlahnya",
-          "line": "#t#=#d#\\times#t/d#",
+          "boxes": "#t#=#d#\\times[[t/d]]",
           "skill": "a_divis",
           "why": "Jumlah angkanya habis dibagi $#d#$, jadi $#n#$ juga. Jumlah angka ketiga pilihan lain bukan kelipatan $#d#$.",
-          "ask": "Apakah $#t#$ kelipatan $#d#$?"
+          "ask": "$#t#$ itu $#d#$ kali berapa?"
         }
       ],
       "params": {
@@ -223,10 +223,10 @@
         },
         {
           "do": "Uji sisanya",
-          "line": "#t#=#d#\\times#t/d#",
+          "boxes": "#t#=#d#\\times[[t/d]]",
           "skill": "a_divfact",
           "why": "Kedua bagian habis dibagi $#d#$, jadi $#n#$ juga habis dibagi $#d#$.",
-          "ask": "Apakah $#t#$ kelipatan $#d#$?"
+          "ask": "$#t#$ itu $#d#$ kali berapa?"
         }
       ],
       "params": {
@@ -393,11 +393,11 @@
       },
       "steps": [
         {
-          "do": "Sisihkan yang ganjil",
-          "line": "#n#=2\\times#n/2#",
+          "do": "Pilih yang genap",
+          "boxes": "#n#=2\\times[[n/2]]",
           "skill": "a_divis",
           "why": "$6=2\\times3$, jadi bilangannya harus genap dan juga habis dibagi $3$.",
-          "ask": "Pilihan mana saja yang satuannya genap?"
+          "ask": "$#n#$ itu $2$ kali berapa?"
         },
         {
           "do": "Jumlahkan angkanya",
@@ -410,10 +410,10 @@
         },
         {
           "do": "Uji jumlahnya",
-          "line": "#t#=3\\times#t/3#",
+          "boxes": "#t#=3\\times[[t/3]]",
           "skill": "a_divis",
           "why": "$#n#$ genap dan habis dibagi $3$, jadi habis dibagi $6$.",
-          "ask": "Apakah $#t#$ kelipatan $3$?"
+          "ask": "$#t#$ itu $3$ kali berapa?"
         }
       ],
       "params": {

@@ -21,22 +21,19 @@
       },
       "steps": [
         {
-          "do": "Kalikan yang bulat",
-          "line": "#P#\\times#n#=#P*n#",
-          "skill": "a_place",
-          "why": "$#P-1#=#P#-1$. Mengalikan $#P#$ lebih mudah.",
-          "ask": "Bilangan berakhiran $0$ mana yang satu lebihnya dari $#P-1#$, dan berapa hasil kalinya?",
-          "a": "P*n",
-          "l": "#P#\\times#n# ="
+          "do": "Tulis sebagai $#P#n-n$",
+          "boxes": "[[P*n]]-[[n]]",
+          "why": "$#P-1#$ kelompok itu $#P#$ kelompok dikurangi satu.",
+          "ask": "$n$ di sini $#n#$."
         },
         {
-          "do": "Kurangi satu kelompok",
+          "do": "Kurangkan",
           "line": "#P*n#-#n#=#P*n-n#",
           "skill": "a_sub",
           "why": "$#P#$ kelompok lebih satu dari $#P-1#$ kelompok, dan tiap kelompok berisi $#n#$.",
-          "ask": "Berapa hasilnya setelah kelebihan satu kelompok dikurangi?",
+          "ask": "Berapa hasilnya setelah satu kelompok dikurangi?",
           "a": "P*n-n",
-          "l": "#P*n#-#n# ="
+          "l": "#P-1#\\times#n# ="
         }
       ],
       "work": {
@@ -90,22 +87,19 @@
       },
       "steps": [
         {
-          "do": "Kalikan yang bulat",
-          "line": "#P#\\times#n#=#P*n#",
-          "skill": "a_place",
-          "why": "$#P-1#=#P#-1$. Mengalikan $#P#$ lebih mudah.",
-          "ask": "Bilangan berakhiran $0$ mana yang satu lebihnya dari $#P-1#$, dan berapa hasil kalinya?",
-          "a": "P*n",
-          "l": "#P#\\times#n# ="
+          "do": "Tulis sebagai $#P#n-n$",
+          "boxes": "[[P*n]]-[[n]]",
+          "why": "$#P-1#$ kelompok itu $#P#$ kelompok dikurangi satu.",
+          "ask": "$n$ di sini $#n#$."
         },
         {
-          "do": "Kurangi satu kelompok",
+          "do": "Kurangkan",
           "line": "#P*n#-#n#=#P*n-n#",
           "skill": "a_sub",
           "why": "$#P#$ kelompok lebih satu dari $#P-1#$ kelompok, dan tiap kelompok berisi $#n#$.",
-          "ask": "Berapa hasilnya setelah kelebihan satu kelompok dikurangi?",
+          "ask": "Berapa hasilnya setelah satu kelompok dikurangi?",
           "a": "P*n-n",
-          "l": "#P*n#-#n# ="
+          "l": "#P-1#\\times#n# ="
         }
       ],
       "work": {

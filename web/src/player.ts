@@ -1,16 +1,18 @@
 // Runs a Session: one page per activity, a detour as a page laid over the problem it came from, and the end. Routes: latihan (the current session), soal/<qid>/<v> (one shared problem).
 import { html, nothing, render } from "lit";
 import { draft0, practised, progress } from "./coach.ts";
-import { loadGraph, loadQuestion, type Graph } from "./data.ts";
+import { isTrick, loadGraph, loadQuestion, type Graph } from "./data.ts";
 import { icon } from "./icon.ts";
 import { L, title } from "./i18n.ts";
+import { drillable } from "./learn/drill.ts";
 import * as log from "./learn/log.ts";
 import { learner } from "./learn/model.ts";
 import { advance, back, detour, startSession, today } from "./learn/plan.ts";
 import type { Activity, Goal, Session, Task } from "./learn/types.ts";
 import { dock, fit, focusMain, move, nameOf, onEnter, ring, slide, type Ctx, type Moved, type View } from "./playerui.ts";
-import { goBack, swap } from "./parts.ts";
+import { goBack, secs, swap } from "./parts.ts";
 import { text } from "./tex.ts";
+import { nextTrick } from "./tricks.ts";
 import "@material/web/progress/circular-progress.js";
 
 const SHARED = "calc-trainer.soal";
@@ -119,6 +121,18 @@ export async function show(root: HTMLElement, arg: string) {
     const day = await today(g).catch(() => null), next: Task | undefined = s.goal.t === "test" || s.goal.t === "today" || s.goal.t === "task" ? day?.tasks.find((t) => !t.done) : undefined;
     const on = () => void begin({ t: "today" });
     const row = (k: string) => { const x = m.mastery(k), full = can.includes(k); return html`<li>${ring(full ? x.need : Math.min(x.wins, x.need - 1), x.need)}<span class="body-l">${nameOf(g, k)}</span>${full ? nothing : html`<span class="body-m muted">${L(`${x.wins} dari ${x.need}`, `${x.wins} of ${x.need}`)}</span>`}</li>`; };
+    // a skill for automaticity goes right now, but is not quick yet: on to the drill
+    const own = s.goal.t === "skill" || s.goal.t === "test" ? g.byId.get(s.goal.id) : undefined;
+    if (own && drillable(own) && can.includes(own.id)) {
+      const trick = isTrick(own), after = trick ? nextTrick(g, m, own.id) : undefined, aim = secs(own.auto!.s * 1000), drill = () => swap(`#/latih/${own.id}`);
+      const times = m.attempts(own.id).filter((x) => x.ctx === s.id && x.mode !== "guided" && x.first === "right").map((x) => x.think ?? x.ms).sort((x, y) => x - y), took = times[times.length >> 1];
+      render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => go("#/")}>${icon("close")}</md-icon-button></header>
+        <div class="pv-body end" tabindex="-1"><section><h1 class="headline-m">${trick ? L("Kamu sudah bisa triknya", "You know the trick") : L("Kamu sudah bisa", "You can do this")}</h1><ul class="skills">${row(own.id)}</ul>
+          <p class="body-l">${took ? L(`Kamu butuh sekitar ${secs(took)} per soal. Targetnya ${aim}.`, `You took about ${secs(took)} each. The target is ${aim}.`) : L(`Targetnya ${aim} per soal.`, `The target is ${aim} each.`)}</p></section></div>
+        ${dock({ label: L("Latihan cepat · 1 menit", "Speed drill · 1 min"), run: drill }, after ? { label: L("Trik berikutnya", "Next trick"), run: () => swap(`#/materi/${after.id}`) } : { label: L("Selesai", "Done"), run: () => go("#/") })}`, page);
+      focusMain(page);
+      return { destroy: onEnter(drill) };
+    }
     const kinds: Partial<Record<Task["kind"], string>> = { mix: L("Soal campuran", "Mixed problems"), fix: L("Perbaiki soal kuis", "Fix quiz problems") };
     render(html`<header class="pv-bar"><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => go("#/")}>${icon("close")}</md-icon-button></header>
       <div class="pv-body end">

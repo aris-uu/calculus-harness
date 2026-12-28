@@ -17,12 +17,11 @@
       },
       "steps": [
         {
-          "do": "Cari suku berlawanan",
-          "line": "#a#-#a#=#0#",
+          "do": "Pasangkan yang saling menghapus",
+          "line": "#a#-#a#=0",
+          "boxes": "[[a]]-[[a]]",
           "why": "$+#a#$ dan $-#a#$ saling menghapus, walaupun tidak bersebelahan.",
-          "ask": "Dua suku mana yang jumlahnya nol?",
-          "a": "0",
-          "l": "#a#-#a# ="
+          "ask": "Dua suku mana yang jumlahnya nol?"
         },
         {
           "do": "Tulis yang tersisa",
@@ -30,7 +29,7 @@
           "why": "Menambah nol tidak mengubah nilainya.",
           "ask": "Suku mana yang belum dipakai?",
           "a": "b",
-          "l": "0+#b# ="
+          "l": "#a#+#b#-#a# ="
         }
       ],
       "work": {

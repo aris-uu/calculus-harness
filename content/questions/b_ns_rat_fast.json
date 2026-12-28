@@ -19,17 +19,18 @@
       "where": "gcd(k,n)==1",
       "steps": [
         {
-          "do": "Kalikan akar yang sama",
-          "line": "\\frac{#k#\\cdot\\sqrt{#n#}}{\\sqrt{#n#}\\cdot\\sqrt{#n#}}",
-          "skill": "b_rat_den",
-          "why": "$\\frac{\\sqrt{#n#}}{\\sqrt{#n#}}=1$, jadi nilainya tetap.",
-          "ask": "Akar apa yang dikalikan ke pembilang dan penyebut?"
+          "do": "Bagi angkanya dengan isi akar",
+          "line": "\\frac{#k#}{\\sqrt{#n#}}=\\frac{#k#}{#n#}\\cdot\\sqrt{#n#}",
+          "why": "Kalikan atas dan bawah dengan $\\sqrt{#n#}$. Penyebutnya menjadi $#n#$.",
+          "ask": "Berapa $#k#\\div#n#$?",
+          "a": "k/n",
+          "l": "#k#\\div#n# ="
         },
         {
-          "do": "Tulis hasilnya",
+          "do": "Kalikan dengan akarnya",
           "skill": "b_rad_mul",
           "why": "$\\sqrt{#n#}\\cdot\\sqrt{#n#}=#n#$. Akarnya pindah ke atas dan isinya tinggal di bawah.",
-          "ask": "Berapa penyebutnya setelah $\\sqrt{#n#}\\cdot\\sqrt{#n#}$ dihitung?",
+          "ask": "Kalikan hasil bagi tadi dengan $\\sqrt{#n#}$.",
           "a": "k*sqrt(n)/n",
           "l": "\\frac{#k#}{\\sqrt{#n#}} ="
         }
@@ -70,18 +71,19 @@
       "form": "ratden",
       "steps": [
         {
-          "do": "Pecah pembilangnya",
-          "line": "#m*n#=#m#\\cdot\\sqrt{#n#}\\cdot\\sqrt{#n#}",
-          "skill": "b_rad_sq",
-          "why": "$#m*n#=#m#\\cdot#n#$ dan $#n#=\\sqrt{#n#}\\cdot\\sqrt{#n#}$.",
-          "ask": "$#m*n#$ itu berapa kali $#n#$, dan $#n#$ itu akar apa dikali dirinya sendiri?"
+          "do": "Bagi angkanya dengan isi akar",
+          "line": "\\frac{#m*n#}{\\sqrt{#n#}}=\\frac{#m*n#}{#n#}\\cdot\\sqrt{#n#}",
+          "why": "Kalikan atas dan bawah dengan $\\sqrt{#n#}$. Penyebutnya menjadi $#n#$.",
+          "ask": "Berapa $#m*n#\\div#n#$?",
+          "a": "m*n/n",
+          "l": "#m*n#\\div#n# ="
         },
         {
-          "do": "Coret satu akar",
+          "do": "Kalikan dengan akarnya",
           "line": "\\frac{#m#\\cdot\\sqrt{#n#}\\cdot\\sqrt{#n#}}{\\sqrt{#n#}}=#m*sqrt(n)#",
           "skill": "a_fr_cancel",
           "why": "Satu $\\sqrt{#n#}$ di atas habis dengan $\\sqrt{#n#}$ di bawah.",
-          "ask": "Apa yang tersisa setelah satu $\\sqrt{#n#}$ dicoret?",
+          "ask": "Kalikan hasil bagi tadi dengan $\\sqrt{#n#}$.",
           "a": "m*sqrt(n)",
           "l": "\\frac{#m*n#}{\\sqrt{#n#}} ="
         }

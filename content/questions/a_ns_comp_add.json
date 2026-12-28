@@ -20,20 +20,17 @@
       },
       "steps": [
         {
-          "do": "Bulatkan yang dekat",
-          "line": "#a#+#d#=#t#",
-          "why": "$#a#$ hanya kurang $#d#$ dari $#t#$.",
-          "ask": "Bilangan berakhiran $0$ mana yang paling dekat dengan $#a#$?",
-          "a": "t",
-          "l": "#a#+#d# ="
+          "do": "Pecah $#b#$",
+          "boxes": "#a#+([[d]]+[[b-d]])",
+          "why": "$#a#$ kurang $#d#$ untuk menjadi $#t#$, jadi $#d#$ diambil dari $#b#$.",
+          "ask": "Ambil secukupnya supaya $#a#$ menjadi $#t#$.",
+          "mental": true
         },
         {
-          "do": "Ambil dari yang lain",
-          "line": "#b#-#d#=#b-d#",
-          "why": "Yang ditambahkan pada $#a#$ diambil dari $#b#$, jadi jumlahnya tetap.",
-          "ask": "Berapa sisa $#b#$ setelah diambil $#d#$?",
-          "a": "b-d",
-          "l": "#b#-#d# ="
+          "do": "Gabungkan yang jadi bulat",
+          "boxes": "[[t]]+[[b-d]]",
+          "why": "Jumlahnya tetap karena yang ditambahkan ke satu bilangan diambil dari yang lain.",
+          "ask": "$#a#$ ditambah $#d#$, lalu sisanya."
         },
         {
           "do": "Jumlahkan",
@@ -42,7 +39,7 @@
           "why": "$#a#+#b#$ dan $#t#+#b-d#$ sama nilainya.",
           "ask": "Berapa jumlahnya sekarang?",
           "a": "a+b",
-          "l": "#t#+#b-d# ="
+          "l": "#a#+#b# ="
         }
       ],
       "work": {
@@ -104,21 +101,28 @@
       },
       "steps": [
         {
+          "do": "Tulis $#a#$ sebagai pengurangan",
+          "boxes": "#b#+([[t]]-[[d]])",
+          "why": "$#a#$ hanya kurang $#d#$ dari $#t#$.",
+          "ask": "Mulai dari bilangan berakhiran $0$ terdekat."
+        },
+        {
           "do": "Tambah yang bulat",
           "line": "#b#+#t#=#b+t#",
           "skill": "a_place",
           "why": "$#a#=#t#-#d#$. Menambah $#t#$ lebih mudah.",
-          "ask": "Berapa hasilnya kalau $#a#$ diganti $#t#$?",
+          "ask": "Berapa $#b#+#t#$?",
           "a": "b+t",
-          "l": "#b#+#t# ="
+          "l": "#b#+#t# =",
+          "mental": true
         },
         {
           "do": "Kurangi kelebihannya",
           "line": "#b+t#-#d#=#a+b#",
           "why": "$#t#$ lebih besar $#d#$ daripada $#a#$.",
-          "ask": "Berapa yang harus dikurangi, dan berapa hasilnya?",
+          "ask": "Berapa hasilnya tanpa kelebihan $#d#$?",
           "a": "a+b",
-          "l": "#b+t#-#d# ="
+          "l": "#b#+#a# ="
         }
       ],
       "work": {

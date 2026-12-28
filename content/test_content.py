@@ -210,12 +210,12 @@ class Validation(unittest.TestCase):
                 linked = set(n.get("drill", []))
                 if "auto" in n:
                     auto = n["auto"]
-                    self.assertLessEqual(auto.keys(), {"q", "s", "u", "group", "grid", "probe"})
+                    self.assertLessEqual(auto.keys(), {"q", "s", "u", "group", "grid", "probe", "trick"})
                     self.assertEqual(auto["s"], source["auto"]["secs"])
                     self.assertTrue(set(auto["q"]) <= {q[0] for q in n["qs"]} and auto["q"])
                     self.assertLessEqual(set(auto.get("u", {})), set(auto["q"]))
                     linked.update(*auto.get("u", {}).values())
-                    for key in ("group", "grid", "probe"):
+                    for key in ("group", "grid", "probe", "trick"):
                         self.assertEqual(auto.get(key), source["auto"].get(key))
                 self.assertLessEqual(linked, macros - {n["id"]})
                 self.assertEqual(n.get("les") == 1, (ROOT / f"lessons/{n['id']}.json").exists())

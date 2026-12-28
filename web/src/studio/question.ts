@@ -1080,6 +1080,8 @@ function renderStepsEditor(q: QuestionTemplate, nodes: CurriculumNode[], markDir
             <input class="mono" .value=${s.l ?? ""} @input=${(e: Event) => update(i, { l: (e.target as HTMLInputElement).value || undefined })} /></label>
           <label class="studio-field"><span class="body-s muted">a (${L("nilai langkah", "step answer")})</span>
             <input class="mono" .value=${s.a ?? ""} @input=${(e: Event) => update(i, { a: (e.target as HTMLInputElement).value || undefined })} /></label>
+          <label class="studio-field"><span class="body-s muted">boxes (${L("baris dengan [[isian]]", "line with [[blanks]]")})</span>
+            <input class="mono" .value=${s.boxes ?? ""} @input=${(e: Event) => update(i, { boxes: (e.target as HTMLInputElement).value || undefined })} /></label>
           <label class="studio-field"><span class="body-s muted">ask (${L("pertanyaan pemandu", "guiding question")})</span>
             <input .value=${s.ask ?? ""} @input=${(e: Event) => update(i, { ask: (e.target as HTMLInputElement).value || undefined })} /></label>
           <label class="studio-field"><span class="body-s muted">why (${L("alasan / kenapa", "why")})</span>
