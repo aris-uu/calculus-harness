@@ -1,0 +1,7 @@
+{
+  "skill": "l_cont",
+  "idea": "$f$ kontinu di $c$ kalau tiga hal terpenuhi: $f(c)$ ada, limitnya di $c$ ada, dan keduanya sama. Kalau satu saja gagal, grafiknya terputus di sana: berlubang, melompat, atau punya titik yang terlepas.",
+  "rule": "\\lim_{x\\to c} f(x) = f(c)",
+  "ex": 2,
+  "trap": "Berhenti setelah menemukan limitnya. Limit yang ada belum cukup, nilainya harus sama dengan $f(c)$."
+}

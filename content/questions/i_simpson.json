@@ -1,0 +1,103 @@
+{
+  "owner": "i_simpson",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Nilai $f$ di $x=0,#h#,#2*h#,#3*h#,#4*h#$ berturut-turut $2,#a#,5,#b#,4$. Taksir $\\int_0^{#4*h#} f(x)\\,dx$ dengan aturan Simpson.",
+      "ans": "h*B/3",
+      "bad": {
+        "h*(6+2*(a+b+5))/2": [
+          "i_trap",
+          "Itu aturan trapesium. Untuk Simpson, bobotnya $1,4,2,4,1$."
+        ],
+        "h*(6+2*(a+b)+20)/3": [
+          "",
+          "Bobot $4$ dan $2$ tertukar. Titik kedua berbobot $4$."
+        ]
+      },
+      "let": {
+        "B": "16+4*(a+b)"
+      },
+      "where": "a+b!=8",
+      "steps": [
+        {
+          "do": "Cari jarak antartitik",
+          "why": "Lima titik membentuk empat bagian, masing-masing selebar $\\frac{#4*h#}{4}=#h#$.",
+          "ask": "Berapa jarak dari $x=0$ ke titik berikutnya?",
+          "a": "h",
+          "l": "h="
+        },
+        {
+          "do": "Jumlahkan dengan bobotnya",
+          "line": "2+4\\cdot #a#+2\\cdot5+4\\cdot #b#+4=#B#",
+          "why": "Kedua ujung berbobot $1$. Yang di tengah berselang-seling, mulai dari $4$.",
+          "ask": "Pasang bobot $1,4,2,4,1$. Berapa jumlahnya?",
+          "a": "B"
+        },
+        {
+          "do": "Kalikan dengan $\\frac h3$",
+          "line": "S_4=\\frac{#h#}{3}\\cdot #B#=#h*B/3#",
+          "why": "Faktor di depan aturan Simpson adalah $\\frac h3$.",
+          "ask": "Berapa jumlah tadi dikali $\\frac h3$?",
+          "a": "h*B/3",
+          "l": "S_4="
+        }
+      ],
+      "work": {
+        "vals": {
+          "h": "h",
+          "S_4": "h*B/3"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "6..9",
+        "h": "1..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Ada $#2*a#$ titik data dengan jarak yang sama. Bisakah aturan Simpson dipakai untuk semuanya sekaligus?",
+      "right": "Tidak, karena ada $#2*a-1#$ bagian, jumlahnya ganjil.",
+      "wrongs": [
+        [
+          "Bisa, karena jumlah titiknya genap.",
+          "",
+          "Yang harus genap jumlah bagiannya. Dari $#2*a#$ titik, ada berapa bagian?"
+        ],
+        [
+          "Bisa, asal kedua ujungnya berbobot satu.",
+          "",
+          "Bobot kedua ujungnya memang satu, tetapi bagiannya juga harus bisa dipasangkan dua-dua."
+        ]
+      ],
+      "msg": "Satu parabola memakai dua bagian. Di sini akan tersisa satu bagian tanpa pasangan.",
+      "params": {
+        "a": "3..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada aturan Simpson dengan $n=#2*a#$, berapa bobot $y_{#2*b#}$?",
+      "right": "$2$",
+      "wrongs": [
+        [
+          "$4$",
+          "",
+          "Bobot $4$ untuk indeks ganjil, sedangkan $#2*b#$ genap."
+        ],
+        [
+          "$1$",
+          "",
+          "Bobot $1$ hanya untuk kedua ujung, $y_0$ dan $y_{#2*a#}$."
+        ]
+      ],
+      "where": "b<a",
+      "msg": "Titik ini ujung parabola di kirinya dan ujung parabola di kanannya, jadi bobotnya $1+1=2$.",
+      "params": {
+        "a": "3..7",
+        "b": "1..6"
+      }
+    }
+  ]
+}

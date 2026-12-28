@@ -1,0 +1,7 @@
+{
+  "skill": "t_param",
+  "idea": "Konstanta seperti $k$ diperlakukan sebagai bilangan saat menurunkan terhadap $x$. Turunkan, masukkan nilai $x$ yang diberikan, lalu selesaikan persamaannya untuk $k$.",
+  "rule": "\\frac{d}{dx}(k\\,x^n) = k \\cdot n\\,x^{n-1}",
+  "trap": "Turunan $kx$ terhadap $x$ adalah $k$, bukan $x$ dan bukan $0$.",
+  "ex": 1
+}

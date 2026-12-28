@@ -1,0 +1,29 @@
+{
+  "owner": "m_fn4",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\dfrac{\\sqrt{x - #a#}}{x^2 - #b*b#}$ adalah",
+      "right": "$x \\geq #a#$ dan $x \\neq #b#$",
+      "wrongs": [
+        [
+          "$x \\neq #b#$ dan $x \\neq -#b#$",
+          "c_dom_rt"
+        ],
+        [
+          "$x \\geq #a#$",
+          "c_dom_fr"
+        ],
+        [
+          "$x > #a#$ dan $x \\neq #b#$",
+          "c_dom_rt"
+        ]
+      ],
+      "where": "a<b",
+      "params": {
+        "a": "1..5",
+        "b": "3..9"
+      }
+    }
+  ]
+}

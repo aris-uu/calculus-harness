@@ -1,0 +1,106 @@
+{
+  "owner": "b_rat_complex",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{\\frac{1}{x} - \\frac{1}{#a#}}{x - #a#}$",
+      "ans": "-1/(a*x)",
+      "bad": {
+        "1/(a*x)": [
+          "b_rat_opp",
+          "Tinggal tandanya. Pembilangnya $#a#-x$, penyebutnya $x-#a#$. Berapa hasil baginya?"
+        ],
+        "-1": [
+          "b_rat_add",
+          "$#a#-x$ dan $x-#a#$ memang memberi $-1$. Penyebut $#a*x#$ dari bagian atas masih ada."
+        ],
+        "-(x-a)**2/(a*x)": [
+          "a_fr_complex",
+          "Bagian atasnya sudah benar. Kamu mengalikan dengan $x-#a#$, padahal seharusnya membagi."
+        ]
+      },
+      "form": "single",
+      "steps": [
+        {
+          "do": "Gabungkan bagian atas",
+          "skill": "b_rat_add",
+          "why": "Penyebut bersamanya $#a*x#$.",
+          "ask": "Berapa bagian atasnya sebagai satu pecahan?",
+          "a": "(a-x)/(a*x)",
+          "l": "\\frac1x-\\frac{1}{#a#} ="
+        },
+        {
+          "do": "Bagi dengan bagian bawah",
+          "line": "\\frac{#a#-x}{#a*x#}\\cdot\\frac{1}{x-#a#}",
+          "skill": "a_fr_complex",
+          "why": "Bagian bawahnya masuk ke penyebut.",
+          "ask": "Bagaimana pembagian ini ditulis sebagai perkalian?"
+        },
+        {
+          "do": "Coret",
+          "skill": "b_rat_opp",
+          "why": "Keduanya berlawanan, jadi menyisakan $-1$.",
+          "ask": "Apa hasil bagi $#a#-x$ dengan $x-#a#$?",
+          "a": "-1/(a*x)",
+          "l": ""
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{\\frac{#p#}{x+h} - \\frac{#p#}{x}}{h}$",
+      "ans": "-p/(x*(x+h))",
+      "bad": {
+        "p/(x*(x+h))": [
+          "b_dist_sub",
+          "Tinggal tandanya. Berapa $#p*x#-#p#(x+h)$?"
+        ],
+        "-p*h**2/(x*(x+h))": [
+          "a_fr_complex",
+          "Bagian atasnya sudah benar. Kamu mengalikan dengan $h$, padahal seharusnya membagi."
+        ],
+        "-p*h/(x*(x+h))": [
+          "a_fr_complex",
+          "Itu baru bagian atasnya. Pembagian dengan $h$ belum dikerjakan."
+        ]
+      },
+      "form": "single",
+      "steps": [
+        {
+          "do": "Gabungkan bagian atas",
+          "skill": "b_rat_add",
+          "why": "$#p*x#-#p#(x+h)=#-p*h#$.",
+          "ask": "Berapa bagian atasnya sebagai satu pecahan?",
+          "a": "-p*h/(x*(x+h))",
+          "l": "\\frac{#p#}{x+h}-\\frac{#p#}{x} ="
+        },
+        {
+          "do": "Bagi dengan h",
+          "line": "\\frac{#-p*h#}{x(x+h)}\\cdot\\frac1h",
+          "skill": "a_fr_complex",
+          "why": "Membagi dengan $h$ sama dengan mengalikan dengan $\\frac1h$.",
+          "ask": "Bagaimana membagi pecahan dengan $h$?"
+        },
+        {
+          "do": "Coret h",
+          "skill": "b_rat_cancel",
+          "why": "$h$ sekarang mengalikan seluruh pembilang dan seluruh penyebut. Setelah ini $h$ boleh menuju nol.",
+          "ask": "Faktor apa yang habis?",
+          "a": "-p/(x*(x+h))",
+          "l": ""
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\frac{#p#}{x+h}-\\frac{#p#}{x}": "-p*h/(x*(x+h))"
+        }
+      },
+      "params": {
+        "p": "1..9"
+      }
+    }
+  ]
+}

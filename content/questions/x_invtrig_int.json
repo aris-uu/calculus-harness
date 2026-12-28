@@ -1,0 +1,238 @@
+{
+  "owner": "x_invtrig_int",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{#c#}{x^2 + #a**2#}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "c*atan(x/a)/a+C",
+      "bad": {
+        "c*atan(x/a)+C": [
+          "x_invtrig_int",
+          "Turunkan jawabanmu: $\\frac{x}{#a#}$ memberi faktor $\\frac{1}{#a#}$, dan penyebutnya menjadi $1 + \\frac{x^2}{#a**2#}$. Cocokkah dengan soal?"
+        ],
+        "c*log(x**2+a**2)+C": [
+          "x_ln_int",
+          "$\\ln$ memerlukan turunan penyebut, $2x$, di pembilang. Di sini tidak ada $x$."
+        ],
+        "c*atan(x/a**2)/a**2+C": [
+          "a_sqrt",
+          "$#a**2#$ adalah $a^2$. Berapa $a$?"
+        ],
+        "c*atan(x/a)/a": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "a!=c and gcd(a,c)==1",
+      "steps": [
+        {
+          "do": "Kenali bentuknya",
+          "line": "\\int \\frac{dx}{a^2 + x^2}",
+          "why": "Penyebutnya tidak bisa difaktorkan dan pembilangnya tidak memuat $x$.",
+          "ask": "Kuadrat ditambah konstanta: rumus mana?"
+        },
+        {
+          "do": "Cari $a$",
+          "skill": "a_sqrt",
+          "why": "Yang masuk ke rumus $a$, bukan $a^2$.",
+          "ask": "Berapa $a$ kalau $a^2 = #a**2#$?",
+          "a": "a",
+          "l": "a ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "#c/a#\\tan^{-1}\\frac{x}{#a#} + C",
+          "why": "$\\frac{1}{#a#}$ dari rumus, dikali $#c#$.",
+          "ask": "Berapa integralnya setelah $#c#$ dikeluarkan?",
+          "a": "c*atan(x/a)/a+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c/(x**2+a**2)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "c": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_0^{#m*sqrt(s[0])#} \\frac{#c#}{\\sqrt{#4*m*m# - x^2}}\\,dx$.",
+      "ans": "c*pi/s[1]",
+      "bad": {
+        "c*pi/(s[1]*2*m)": [
+          "x_invtrig_int",
+          "Faktor $\\frac{1}{a}$ hanya ada di rumus $\\tan^{-1}$."
+        ],
+        "Rational(180*c,s[1])": [
+          "d_rad",
+          "Rumus turunannya berlaku untuk sudut dalam radian, bukan derajat."
+        ],
+        "c*pi/(2*s[1])": [
+          "d_special_r",
+          "Periksa sudut yang sinusnya $\\frac{#m*sqrt(s[0])#}{#2*m#}$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kenali bentuknya",
+          "line": "#c#\\int \\frac{dx}{\\sqrt{a^2 - x^2}}, \\quad a = #2*m#",
+          "why": "$a^2 = #4*m*m#$.",
+          "ask": "Akar dari konstanta dikurangi kuadrat: rumus mana?"
+        },
+        {
+          "do": "Antiturunan",
+          "line": "#c#\\left[\\sin^{-1}\\frac{x}{#2*m#}\\right]_0^{#m*sqrt(s[0])#}",
+          "why": "Untuk $\\sin^{-1}$ tidak ada faktor $\\frac{1}{a}$ di depan.",
+          "ask": "Berapa antiturunannya?"
+        },
+        {
+          "do": "Isi batasnya",
+          "line": "#c#\\left(\\sin^{-1}#sqrt(s[0])/2# - \\sin^{-1}0\\right)",
+          "skill": "i_ftc2",
+          "why": "$\\frac{#m*sqrt(s[0])#}{#2*m#} = #sqrt(s[0])/2#$.",
+          "ask": "Berapa $\\frac{x}{#2*m#}$ di kedua batas?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "x_invtrig",
+          "why": "$\\sin #pi/s[1]# = #sqrt(s[0])/2#$, dan $\\sin^{-1}0 = 0$.",
+          "ask": "Sudut mana yang sinusnya $#sqrt(s[0])/2#$?",
+          "a": "c*pi/s[1]",
+          "l": ""
+        }
+      ],
+      "work": {
+        "integral": [
+          "c/sqrt(4*m*m-x**2)",
+          "x",
+          "0",
+          "m*sqrt(s[0])"
+        ]
+      },
+      "params": {
+        "m": "2..5",
+        "s": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "c": [
+          2,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{#c#}{x^2 + #2*p#x + #p*p+a*a#}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "c*atan((x+p)/a)/a+C",
+      "bad": {
+        "c*atan(x/a)/a+C": [
+          "b_q_csq",
+          "$x^2 + #2*p#x + #p*p+a*a#$ bukan $x^2 + #a*a#$. Ke mana suku $#2*p#x$?"
+        ],
+        "c*atan((x+p)/a)+C": [
+          "x_invtrig_int",
+          "Bentuk kuadratnya benar. Rumus $\\tan^{-1}$ masih punya faktor di depan."
+        ],
+        "c*log(x**2+2*p*x+p*p+a*a)+C": [
+          "x_ln_int",
+          "$\\ln$ memerlukan turunan penyebut, $2x + #2*p#$, di pembilang."
+        ],
+        "c*atan((x+p)/a)/a": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "a!=c and gcd(a,c)==1",
+      "steps": [
+        {
+          "do": "Lengkapkan kuadrat",
+          "line": "x^2 + #2*p#x + #p*p+a*a# = (x + #p#)^2 + #a*a#",
+          "skill": "b_q_csq",
+          "why": "Setengah dari $#2*p#$ adalah $#p#$, dan $#p*p+a*a# - #p*p# = #a*a#$.",
+          "ask": "Bagaimana menghilangkan suku $x$ yang tunggal?"
+        },
+        {
+          "do": "Substitusi",
+          "line": "u = x + #p#, \\quad du = dx",
+          "skill": "i_sub",
+          "why": "Turunannya $1$, jadi tidak ada konstanta tambahan.",
+          "ask": "Apa yang dikuadratkan sekarang?",
+          "a": "x+p",
+          "l": "u ="
+        },
+        {
+          "do": "Pakai rumus",
+          "line": "#c#\\int \\frac{du}{u^2 + #a#^2} = #c/a#\\tan^{-1}\\frac{u}{#a#} + C",
+          "why": "Kuadrat ditambah konstanta.",
+          "ask": "Rumus mana yang cocok?"
+        },
+        {
+          "do": "Kembalikan $u$",
+          "line": "#c/a#\\tan^{-1}\\frac{x + #p#}{#a#} + C",
+          "skill": "i_sub",
+          "why": "Jawaban integral tak tentu ditulis dalam variabel semula.",
+          "ask": "Bagaimana hasilnya dalam $x$?",
+          "a": "c*atan((x+p)/a)/a+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c/(x**2+2*p*x+p*p+a*a)",
+          "x"
+        ]
+      },
+      "params": {
+        "p": "1..4",
+        "a": "2..5",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan setiap integral dengan hasilnya, tanpa menulis $+C$.",
+      "pairs": [
+        [
+          "$\\displaystyle\\int \\frac{dx}{x^2 + #a**2#}$",
+          "$\\frac{1}{#a#}\\tan^{-1}\\frac{x}{#a#}$"
+        ],
+        [
+          "$\\displaystyle\\int \\frac{x\\,dx}{x^2 + #a**2#}$",
+          "$\\frac{1}{2}\\ln(x^2 + #a**2#)$"
+        ],
+        [
+          "$\\displaystyle\\int \\frac{dx}{\\sqrt{#a**2# - x^2}}$",
+          "$\\sin^{-1}\\frac{x}{#a#}$"
+        ],
+        [
+          "$\\displaystyle\\int \\frac{x\\,dx}{\\sqrt{#a**2# - x^2}}$",
+          "$-\\sqrt{#a**2# - x^2}$"
+        ]
+      ],
+      "extra": [
+        "$\\frac{1}{#a#}\\sin^{-1}\\frac{x}{#a#}$"
+      ],
+      "msg": "Kalau ada $x$ di pembilang, itu bagian dari turunan isinya: pakai substitusi. Kalau tidak ada, hasilnya invers trigonometri.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

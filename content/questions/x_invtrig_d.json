@@ -1,0 +1,222 @@
+{
+  "owner": "x_invtrig_d",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\tan^{-1}(#a*x**n#)$.",
+      "ans": "a*n*x**(n-1)/(1+a**2*x**(2*n))",
+      "bad": {
+        "1/(1+a**2*x**(2*n))": [
+          "t_chain",
+          "Turunan luarnya benar. Turunan isinya belum dikalikan."
+        ],
+        "a*n*x**(n-1)/(1+a*x**(2*n))": [
+          "b_coef_pow",
+          "$(#a*x**n#)^2$ juga mengkuadratkan $#a#$."
+        ],
+        "a*n*x**(n-1)/(1+x**2)": [
+          "t_chain",
+          "Turunan isinya benar. Di penyebut, $x$ harus diganti dengan isinya."
+        ],
+        "a*n*x**(n-1)/cos(a*x**n)**2": [
+          "x_invtrig",
+          "Itu turunan $\\tan$. Di sini $\\tan^{-1}$, inversnya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "c_decomp",
+          "why": "$\\tan^{-1}$ adalah satu fungsi, bukan $\\frac{1}{\\tan}$.",
+          "ask": "Apa isi $\\tan^{-1}$?",
+          "a": "a*x**n",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_pow",
+          "why": "Aturan pangkat.",
+          "ask": "Berapa turunan isinya?",
+          "a": "a*n*x**(n-1)",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\frac{1}{1 + u^2} = \\frac{1}{1 + #a**2*x**(2*n)#}",
+          "why": "$u^2 = (#a*x**n#)^2 = #a**2*x**(2*n)#$.",
+          "ask": "Berapa turunan $\\tan^{-1}u$ terhadap $u$?"
+        },
+        {
+          "do": "Kalikan",
+          "skill": "t_chain",
+          "why": "Aturan rantai.",
+          "ask": "Bagaimana kedua turunan digabung?",
+          "a": "a*n*x**(n-1)/(1+a**2*x**(2*n))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "atan(a*x**n)",
+          "y'": "a*n*x**(n-1)/(1+a**2*x**(2*n))"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "n": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $|x|<#a#$, turunkan $y = #x**n#\\sin^{-1}\\left(\\frac{x}{#a#}\\right)$.",
+      "ans": "n*x**(n-1)*asin(x/a)+x**n/sqrt(a**2-x**2)",
+      "bad": {
+        "n*x**(n-1)/sqrt(a**2-x**2)": [
+          "t_prod",
+          "Kamu mengalikan kedua turunan. Coba cara itu pada $x\\cdot x$: apakah hasilnya $2x$?"
+        ],
+        "n*x**(n-1)*asin(x/a)+x**n/sqrt(1-x**2/a**2)": [
+          "t_chain",
+          "Hampir. Turunan isinya, $\\frac{1}{#a#}$, belum dikalikan."
+        ],
+        "n*x**(n-1)*asin(x/a)+x**n/sqrt(1-x**2)": [
+          "t_chain",
+          "Di bawah akar harus ada kuadrat isinya, yaitu $\\left(\\frac{x}{#a#}\\right)^2$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Pilih aturan",
+          "line": "y' = (#x**n#)'\\sin^{-1}\\frac{x}{#a#} + #x**n#\\left(\\sin^{-1}\\frac{x}{#a#}\\right)'",
+          "skill": "t_prod",
+          "why": "Kedua faktor memuat $x$.",
+          "ask": "Aturan apa yang dipakai pertama?"
+        },
+        {
+          "do": "Turunkan invers sinus",
+          "line": "\\frac{\\frac{1}{#a#}}{\\sqrt{1 - \\frac{x^2}{#a**2#}}}",
+          "skill": "t_chain",
+          "why": "Isinya $\\frac{x}{#a#}$ dengan turunan $\\frac{1}{#a#}$.",
+          "ask": "Berapa turunan $\\sin^{-1}\\frac{x}{#a#}$?"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "\\frac{1}{#a#\\sqrt{1 - \\frac{x^2}{#a**2#}}} = \\frac{1}{\\sqrt{#a**2# - x^2}}",
+          "skill": "b_rad_mul",
+          "why": "$#a# = \\sqrt{#a**2#}$.",
+          "ask": "Bagaimana $#a#$ masuk ke dalam akar?"
+        },
+        {
+          "do": "Susun",
+          "skill": "t_prod",
+          "why": "Dua suku, dan suku pertama masih memuat $\\sin^{-1}$.",
+          "ask": "Bagaimana hasil akhirnya?",
+          "a": "n*x**(n-1)*asin(x/a)+x**n/sqrt(a**2-x**2)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x**n*asin(x/a)",
+          "y'": "n*x**(n-1)*asin(x/a)+x**n/sqrt(a**2-x**2)"
+        }
+      },
+      "params": {
+        "n": "1..3",
+        "a": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x > \\frac{1}{#a#}$, turunkan $y = \\sec^{-1}(#a#x)$.",
+      "ans": "1/(x*sqrt(a**2*x**2-1))",
+      "bad": {
+        "a/(x*sqrt(a**2*x**2-1))": [
+          "b_rat_cancel",
+          "$u'$ memberi faktor $#a#$ di atas, tetapi $u = #a#x$ di penyebut juga memberi $#a#$."
+        ],
+        "1/(x*sqrt(x**2-1))": [
+          "t_chain",
+          "Di bawah akar harus ada kuadrat isinya, yaitu $(#a#x)^2$."
+        ],
+        "-a*sin(a*x)": [
+          "x_invtrig",
+          "$\\sec^{-1}$ adalah invers, bukan $\\frac{1}{\\sec} = \\cos$."
+        ],
+        "a/sqrt(1-a**2*x**2)": [
+          "x_invtrig_d",
+          "Itu turunan $\\sin^{-1}(#a#x)$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Aturan dasarnya",
+          "line": "\\frac{d}{dx}\\sec^{-1}u = \\frac{u'}{|u|\\sqrt{u^2 - 1}}",
+          "why": "Dari $\\sec^{-1}u = \\cos^{-1}\\frac{1}{u}$ dan aturan rantai. Turunan terhadap $u$ positif pada kedua cabang $|u|>1$.",
+          "ask": "Berapa turunan $\\sec^{-1}u$?"
+        },
+        {
+          "do": "Isi $u = #a#x$",
+          "line": "y' = \\frac{#a#}{#a#x\\sqrt{#a**2#x^2 - 1}}",
+          "skill": "t_chain",
+          "why": "$u' = #a#$, $u^2 = #a**2#x^2$, dan $|u| = #a#x$ karena $x > 0$.",
+          "ask": "Berapa $u'$, $|u|$, dan $u^2$?",
+          "a": "1/(x*sqrt(a**2*x**2-1))",
+          "l": "y' ="
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "a_fr_simp",
+          "why": "Faktor $#a#$ ada di atas dan di bawah.",
+          "ask": "Apa yang bisa dicoret?",
+          "a": "1/(x*sqrt(a**2*x**2-1))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "1/(x*sqrt(a**2*x**2-1))"
+        }
+      },
+      "params": {
+        "a": "2..13"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Turunan $\\sin^{-1}x$ dan $\\cos^{-1}x$ hanya berbeda tanda. Apa artinya untuk $f(x) = \\sin^{-1}x + \\cos^{-1}x$ pada $(-1, 1)$?",
+      "right": "$f$ konstan, dan nilainya $\\frac{\\pi}{2}$",
+      "wrongs": [
+        [
+          "$f(x) = 0$ untuk semua $x$",
+          "p_mvt",
+          "Turunan yang nol berarti fungsinya konstan, belum tentu nol. Hitung $f(0)$."
+        ],
+        [
+          "$f$ selalu naik",
+          "p_mono",
+          "Jumlahkan kedua turunannya. Apa yang terjadi jika hasilnya nol di seluruh selang?"
+        ],
+        [
+          "$f(x) = 1$, seperti $\\sin^2x + \\cos^2x$",
+          "x_invtrig",
+          "Identitas itu untuk kuadrat sin dan cos. Hitung $f(0) = \\sin^{-1}0 + \\cos^{-1}0$."
+        ]
+      ],
+      "msg": "$f' = 0$, jadi $f$ konstan, dan $f(0) = 0 + \\frac{\\pi}{2}$."
+    }
+  ]
+}

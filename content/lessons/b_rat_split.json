@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_split",
+  "idea": "Penyebut membagi seluruh pembilang, jadi setiap suku di atas boleh dibagi sendiri-sendiri. Dengan begitu satu pecahan yang rumit menjadi beberapa suku sederhana.",
+  "rule": "\\frac{A+B}{C}=\\frac AC+\\frac BC",
+  "trap": "Penyebut tidak bisa dipecah. $\\frac{6}{1+2}=2$, tetapi $\\frac61+\\frac62=9$.",
+  "ex": 1
+}

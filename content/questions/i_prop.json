@@ -1,0 +1,125 @@
+{
+  "owner": "i_prop",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\int_0^2 f(x)\\,dx=#a#$ dan $\\int_5^2 f(x)\\,dx=#b#$. Berapa $\\int_0^5 f(x)\\,dx$?",
+      "ans": "a-b",
+      "bad": {
+        "a+b": [
+          "",
+          "Integral kedua berjalan mundur, dari $5$ ke $2$. Tukar dulu batasnya."
+        ],
+        "b-a": [
+          "",
+          "$\\int_0^2$ sudah berjalan maju. Yang perlu ditukar batasnya hanya integral kedua."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Tukar batas integral kedua",
+          "why": "Kalau batasnya ditukar, tandanya berubah.",
+          "ask": "Berapa integral dari $2$ ke $5$?",
+          "a": "-b",
+          "l": "\\int_2^5 f(x)\\,dx="
+        },
+        {
+          "do": "Sambung kedua selang",
+          "line": "\\int_0^5 f(x)\\,dx=#a#+(-#b#)=#a-b#",
+          "why": "Selang pertama berakhir di $2$, dan selang kedua mulai dari $2$.",
+          "ask": "Berapa integral dari $0$ ke $2$ ditambah integral dari $2$ ke $5$?",
+          "a": "a-b",
+          "l": "\\int_0^5 f(x)\\,dx="
+        }
+      ],
+      "params": {
+        "a": "2..8",
+        "b": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $\\int_1^{#h+1#} f(x)\\,dx=#a#$, berapa $\\int_1^{#h+1#}(#b#f(x)-3)\\,dx$?",
+      "ans": "b*a-3*h",
+      "bad": {
+        "b*a-3": [
+          "",
+          "$\\int_1^{#h+1#}3\\,dx$ lebih besar dari $3$. Berapa panjang selangnya?"
+        ]
+      },
+      "where": "a*b!=3*h",
+      "steps": [
+        {
+          "do": "Pisahkan kedua suku",
+          "line": "#b#\\int_1^{#h+1#} f(x)\\,dx-\\int_1^{#h+1#}3\\,dx",
+          "why": "Tiap suku boleh diintegralkan sendiri, dan pengali $#b#$ boleh dikeluarkan.",
+          "ask": "Bagaimana integralnya dipecah menjadi dua?"
+        },
+        {
+          "do": "Hitung bagian pertama",
+          "line": "#b#\\int_1^{#h+1#}f(x)\\,dx=#b#\\cdot #a#=#a*b#",
+          "why": "Dari soal, $\\int_1^{#h+1#} f(x)\\,dx=#a#$.",
+          "ask": "Integral $f$ sudah diketahui. Berapa $#b#$ kalinya?",
+          "a": "a*b",
+          "l": "#b#\\int_1^{#h+1#}f(x)\\,dx="
+        },
+        {
+          "do": "Hitung bagian kedua",
+          "line": "\\int_1^{#h+1#}3\\,dx=3\\cdot #h#=#3*h#",
+          "skill": "d_area",
+          "why": "Panjang selangnya $#h+1#-1=#h#$.",
+          "ask": "Berapa $3$ dikali panjang selangnya?",
+          "a": "3*h",
+          "l": "\\int_1^{#h+1#}3\\,dx="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#a*b#-#3*h#=#a*b-3*h#",
+          "why": "Di soal, $3$ dikurangkan dari $#b#f(x)$.",
+          "ask": "Berapa bagian pertama dikurangi bagian kedua?",
+          "a": "a*b-3*h"
+        }
+      ],
+      "params": {
+        "a": "3..8",
+        "b": "2..5",
+        "h": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Fungsi $f$ kontinu dan $2\\le f(x)\\le5$ pada $[1,#b+1#]$. Di antara nilai berapa $\\int_1^{#b+1#}f(x)\\,dx$ pasti berada?",
+      "right": "Antara $#2*b#$ dan $#5*b#$",
+      "wrongs": [
+        [
+          "Antara $2$ dan $5$",
+          "",
+          "Itu batas untuk tingginya. Kalikan dengan panjang selangnya."
+        ],
+        [
+          "Antara $#2*(b+1)#$ dan $#5*(b+1)#$",
+          "",
+          "Selangnya mulai dari $1$, jadi panjangnya $#b+1#-1$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari panjang selangnya",
+          "line": "#b+1#-1=#b#",
+          "why": "Ujung kanan dikurangi ujung kiri.",
+          "ask": "Berapa panjang selang $[1,#b+1#]$?"
+        },
+        {
+          "do": "Kalikan dengan tinggi terkecil dan terbesar",
+          "line": "2\\cdot #b#\\le\\int_1^{#b+1#}f(x)\\,dx\\le5\\cdot #b#",
+          "why": "Grafik $f$ berada di antara garis $y=2$ dan $y=5$, jadi luasnya juga di antara luas kedua persegi panjang.",
+          "ask": "Berapa luasnya kalau tingginya selalu $2$, dan berapa kalau selalu $5$?"
+        }
+      ],
+      "params": {
+        "b": "2..7"
+      }
+    }
+  ]
+}

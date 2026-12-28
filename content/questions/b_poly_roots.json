@@ -1,0 +1,77 @@
+{
+  "owner": "b_poly_roots",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#expand((x-a)*(x-b)*(x+c))# = 0$",
+      "ans": [
+        "a",
+        "b",
+        "-c"
+      ],
+      "bad": {
+        "Piecewise((c, And(Ne(c,a),Ne(c,b))),(nan,True))": [
+          "b_zero",
+          "Faktornya $x+#c#$. Berapa $x$ yang membuatnya nol?"
+        ],
+        "Piecewise((-a, Ne(a,c)),(nan,True))": [
+          "b_eval_neg",
+          "Masukkan $x=-#a#$ ke polinomnya. Hasilnya bukan nol. Coba pembagi yang positif."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$",
+        "$x_3 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Cari satu akar",
+          "line": "p(#a#)=0",
+          "skill": "b_remainder",
+          "why": "Mulai dari yang kecil: $\\pm1$, $\\pm2$, dan seterusnya.",
+          "ask": "Pembagi mana dari $#a*b*c#$ yang membuat polinomnya nol?"
+        },
+        {
+          "do": "Bagi dengan faktornya",
+          "skill": "b_pdiv",
+          "why": "Sisanya pasti nol karena $x-#a#$ sebuah faktor.",
+          "ask": "Berapa hasil bagi polinomnya oleh $x-#a#$?",
+          "a": "expand((x-b)*(x+c))",
+          "l": "p(x)\\div(x-#a#) ="
+        },
+        {
+          "do": "Faktorkan kuadratnya",
+          "line": "(x-#a#)(x-#b#)(x+#c#)=0",
+          "skill": "b_fac_tri",
+          "why": "Hasil kali kedua bilangannya $-#b*c#$, jumlahnya $#c-b#$.",
+          "ask": "Apa faktor dari hasil bagi itu?"
+        },
+        {
+          "do": "Baca ketiga akarnya",
+          "line": "x=#a#,\\quad x=#b#,\\quad x=-#c#",
+          "skill": "b_zero",
+          "why": "Hasil kali nol kalau salah satu faktornya nol.",
+          "ask": "Kapan setiap kurung bernilai nol?",
+          "a": "-c"
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "a",
+            "b",
+            "-c"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..2",
+        "b": "2..5",
+        "c": "1..4"
+      }
+    }
+  ]
+}

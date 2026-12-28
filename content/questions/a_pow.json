@@ -1,0 +1,47 @@
+{
+  "owner": "a_pow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#^{#n#}$",
+      "ans": "a**n",
+      "bad": {
+        "a*n": [
+          "",
+          "Itu hasil mengalikan bilangan pokok dengan pangkatnya. Coba tulis $#n#$ faktor yang semuanya $#a#$."
+        ],
+        "a**(n-1)": [
+          "",
+          "Cek banyak faktor $#a#$. Masih perlu satu faktor lagi."
+        ]
+      },
+      "let": {
+        "product_text": "product_text(a, n, False)"
+      },
+      "where": "a**n!=a*n and (a**n<=130 or a==10 and n<5)",
+      "steps": [
+        {
+          "do": "Tulis faktor",
+          "line": "#a#^{#n#}=#s:product_text#",
+          "why": "Pangkat menghitung salinan bilangan pokok, termasuk salinan pertama.",
+          "ask": "Ada berapa faktor $#a#$ dalam perkalian ini?",
+          "a": "n",
+          "l": "\\text{Banyak faktor} ="
+        },
+        {
+          "do": "Kalikan bertahap",
+          "line": "#a**(n-1)#\\times#a#=#a**n#",
+          "skill": "a_mulmulti",
+          "why": "Hasil dari $#n-1#$ faktor pertama adalah $#a**(n-1)#$. Kalikan sekali lagi dengan $#a#$.",
+          "ask": "Berapa hasil setelah faktor terakhir ikut dikalikan?",
+          "a": "a**n",
+          "l": "#a**(n-1)#\\times#a# ="
+        }
+      ],
+      "params": {
+        "a": "2..10",
+        "n": "2..5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "owner": "m_ex6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\sum_{k=1}^{#n#} (#a#k - #b#)$",
+      "ans": "a*n*(n+1)/2-b*n",
+      "bad": {
+        "a*n*(n+1)/2-b": "f_sigma_p",
+        "a*n-b": "f_sigma"
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..6",
+        "n": [
+          10,
+          20,
+          30,
+          40
+        ]
+      }
+    }
+  ]
+}

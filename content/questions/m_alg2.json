@@ -1,0 +1,22 @@
+{
+  "owner": "m_alg2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(x + #a#)^2 - (x - #b#)(x + #c#)$",
+      "ans": "expand((x+a)**2-(x-b)*(x+c))",
+      "bad": {
+        "expand(x**2+a**2-(x-b)*(x+c))": "b_sq",
+        "expand((x+a)**2-x**2-(c-b)*x-b*c)": "b_dist_sub",
+        "expand((x+a)**2-x**2+(c-b)*x-b*c)": "b_dist_sub"
+      },
+      "form": "expanded",
+      "where": "b!=c and 2*a!=c-b",
+      "params": {
+        "a": "2..6",
+        "b": "1..5",
+        "c": "1..6"
+      }
+    }
+  ]
+}

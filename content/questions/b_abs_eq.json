@@ -1,0 +1,98 @@
+{
+  "owner": "b_abs_eq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $|#p#x - #a#| = #b#$",
+      "ans": [
+        "Rational(a+b,p)",
+        "Rational(a-b,p)"
+      ],
+      "bad": {
+        "-Rational(a+b,p)": [
+          "",
+          "Kamu membalik tanda jawaban pertama. Yang bisa bernilai $#b#$ atau $-#b#$ adalah isinya, $#p#x-#a#$."
+        ],
+        "Rational(b-a,p)": [
+          "b_eq1",
+          "Dari $#p#x-#a#=#b#$, apa yang membatalkan $-#a#$?"
+        ],
+        "a+b": [
+          "b_eq2",
+          "Itu nilai $#p#x$. Masih perlu dibagi $#p#$."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Pecah menjadi dua",
+          "line": "#p#x-#a#=#b#\\quad\\text{atau}\\quad#p#x-#a#=-#b#",
+          "why": "$#b#$ dan $-#b#$ sama jauhnya dari nol.",
+          "ask": "Berapa saja nilai isinya supaya jaraknya ke nol $#b#$?"
+        },
+        {
+          "do": "Selesaikan yang pertama",
+          "skill": "b_eq2",
+          "why": "$#p#x=#a+b#$, lalu dibagi $#p#$.",
+          "ask": "Berapa $x$ dari persamaan pertama?",
+          "a": "Rational(a+b,p)",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Selesaikan yang kedua",
+          "skill": "b_eq2",
+          "why": "$#p#x=#a-b#$, lalu dibagi $#p#$.",
+          "ask": "Berapa $x$ dari persamaan kedua?",
+          "a": "Rational(a-b,p)",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "Rational(a+b,p)",
+            "Rational(a-b,p)"
+          ]
+        ]
+      },
+      "params": {
+        "p": "2..3",
+        "a": "1..7",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $|x + #a#| = -#b#$ adalah",
+      "right": "Tidak ada",
+      "wrongs": [
+        [
+          "$x = -#a+b#$",
+          "",
+          "Coba masukkan. $|-#b#|=#b#$, bukan $-#b#$."
+        ],
+        [
+          "$x = #b-a#$",
+          "",
+          "Coba masukkan. $|#b#|=#b#$, bukan $-#b#$."
+        ],
+        [
+          "Semua bilangan real",
+          "",
+          "Coba $x=0$. $|#a#|=#a#$. Apakah sama dengan $-#b#$?"
+        ]
+      ],
+      "msg": "Ruas kiri sebuah jarak, jadi paling kecil nol. Ia tidak pernah mencapai $-#b#$.",
+      "params": {
+        "a": "1..5",
+        "b": "6..9"
+      }
+    }
+  ]
+}

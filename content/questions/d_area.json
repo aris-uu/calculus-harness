@@ -1,0 +1,71 @@
+{
+  "owner": "d_area",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas segitiga dengan alas $#a#$ dan tinggi $#b#$?",
+      "ans": "Rational(a*b,2)",
+      "bad": {
+        "a*b": [
+          "",
+          "Itu luas persegi panjang dengan alas dan tinggi yang sama. Segitiga mengisi berapa bagiannya?"
+        ],
+        "a+b": [
+          "",
+          "Luas menghitung persegi satuan, jadi alas dan tinggi tidak dijumlahkan. Berapa isi persegi panjangnya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung persegi panjangnya",
+          "skill": "a_mulfact",
+          "why": "Ada $#b#$ baris yang masing-masing berisi $#a#$ persegi satuan.",
+          "ask": "Berapa luas persegi panjang dengan alas dan tinggi itu?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        },
+        {
+          "do": "Ambil separuhnya",
+          "skill": "a_fr_mul",
+          "why": "Dua segitiga yang sama besar tepat menyusun bangun dengan luas alas kali tinggi.",
+          "ask": "Berapa bagian yang ditempati segitiga?",
+          "a": "Rational(a*b,2)",
+          "l": "\\frac12\\times#a*b# ="
+        }
+      ],
+      "params": {
+        "a": "4..12",
+        "b": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Persegi panjang dengan luas $#a*b#$ m² memiliki lebar $#a#$ m. Berapa meter panjangnya?",
+      "ans": "b",
+      "bad": {
+        "a*a*b": [
+          "",
+          "Jika hasilmu dikalikan lagi dengan lebar, apakah kembali ke luas semula?"
+        ],
+        "a*b-a": [
+          "",
+          "Luas adalah hasil kali panjang dan lebar."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi dengan lebar",
+          "line": "p=\\frac{#a*b#}{#a#}=#b#",
+          "why": "Lebar kali panjang sama dengan luas.",
+          "ask": "Operasi apa yang membalik perkalian?",
+          "a": "b",
+          "l": "p="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..10"
+      }
+    }
+  ]
+}

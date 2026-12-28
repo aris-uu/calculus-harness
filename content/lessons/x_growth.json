@@ -1,0 +1,36 @@
+{
+  "skill": "x_growth",
+  "idea": "Kalau laju perubahan $y$ sebanding dengan $y$ sendiri, solusinya selalu $y = y_0e^{kt}$. Soalnya tinggal mencari $k$ dari data.",
+  "rule": "\\frac{dy}{dt} = ky \\quad\\Rightarrow\\quad y = y_0e^{kt}",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -0.5,
+      6
+    ],
+    "y": [
+      -0.5,
+      8
+    ],
+    "fns": [
+      "2*exp(k*x)"
+    ],
+    "sliders": [
+      [
+        "k",
+        -1,
+        1,
+        0.1,
+        0.3
+      ]
+    ],
+    "pts": [
+      [
+        "0",
+        "2",
+        "y₀"
+      ]
+    ]
+  },
+  "trap": "Menghitung seperti garis lurus. Dalam selang waktu yang sama, $y$ dikali bilangan yang sama, bukan ditambah bilangan yang sama."
+}

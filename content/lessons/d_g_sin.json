@@ -1,0 +1,47 @@
+{
+  "skill": "d_g_sin",
+  "idea": "Grafik ini mencatat koordinat titik lingkaran saat sudutnya bertambah. $\\sin$ mulai dari $0$ lalu naik, $\\cos$ (putus-putus) mulai dari $1$ lalu turun. Geser $t$ dan baca kedua tinggi.",
+  "rule": "\\sin0=0,\\qquad\\cos0=1",
+  "viz": {
+    "x": [
+      0,
+      "2*pi"
+    ],
+    "y": [
+      -2,
+      2
+    ],
+    "pi": true,
+    "fns": [
+      "sin(x)",
+      {
+        "e": "cos(x)",
+        "dash": 1
+      }
+    ],
+    "pts": [
+      [
+        "t",
+        "sin(t)"
+      ],
+      [
+        "t",
+        "cos(t)"
+      ]
+    ],
+    "vlines": [
+      "t"
+    ],
+    "sliders": [
+      [
+        "t",
+        0,
+        "2*pi",
+        "pi/12",
+        "pi/4"
+      ]
+    ]
+  },
+  "trap": "Untuk mengenali grafiknya, periksa tinggi di $x=0$, lalu lihat apakah grafik naik atau turun.",
+  "ex": 1
+}

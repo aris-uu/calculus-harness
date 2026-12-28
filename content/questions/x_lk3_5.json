@@ -1,0 +1,83 @@
+{
+  "owner": "x_lk3_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan panjang kurva $y = #a#\\cosh\\left(\\frac{x}{#a#}\\right)$ dari $x = 0$ sampai $x = #a#\\ln #m#$.",
+      "ans": "Rational(a*(m*m-1),2*m)",
+      "bad": {
+        "Rational(a*(m*m+1),2*m)": [
+          "x_hyp",
+          "Itu $#a#\\cosh(\\ln #m#)$, tinggi kurva di ujungnya. Antiturunan $\\cosh$ adalah $\\sinh$."
+        ],
+        "Rational(m*m-1,2*m)": [
+          "i_sub",
+          "Antiturunan $\\cosh\\frac{x}{#a#}$ bukan $\\sinh\\frac{x}{#a#}$ saja. Turunkan untuk memeriksa."
+        ],
+        "a*log(m)": [
+          "i_arclen",
+          "Itu jarak mendatarnya. Kurvanya melengkung, jadi lebih panjang."
+        ]
+      },
+      "labels": [
+        "$L =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "x_hyp_d",
+          "why": "Faktor $#a#$ di depan tercoret oleh $\\frac{1}{#a#}$ dari aturan rantai.",
+          "ask": "Berapa $y'$?",
+          "a": "sinh(x/a)",
+          "l": "y' ="
+        },
+        {
+          "do": "Rumus panjang kurva",
+          "line": "L = \\int_0^{#a#\\ln #m#} \\sqrt{1 + \\sinh^2\\frac{x}{#a#}}\\,dx",
+          "skill": "i_arclen",
+          "why": "$L = \\int \\sqrt{1 + (y')^2}\\,dx$.",
+          "ask": "Integral apa yang memberi panjang kurva?"
+        },
+        {
+          "do": "Sederhanakan akarnya",
+          "line": "\\sqrt{1 + \\sinh^2\\frac{x}{#a#}} = \\cosh\\frac{x}{#a#}",
+          "skill": "x_hyp",
+          "why": "$\\cosh^2 - \\sinh^2 = 1$, dan $\\cosh$ selalu positif.",
+          "ask": "Identitas apa yang menghilangkan akarnya?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "L = \\left[#a#\\sinh\\frac{x}{#a#}\\right]_0^{#a#\\ln #m#} = #a#\\sinh(\\ln #m#)",
+          "skill": "x_hyp_int",
+          "why": "$\\sinh 0 = 0$.",
+          "ask": "Apa antiturunan $\\cosh\\frac{x}{#a#}$?"
+        },
+        {
+          "do": "Hitung",
+          "line": "L = \\frac{#a#}{2}\\left(#m# - \\frac{1}{#m#}\\right)",
+          "skill": "e_inv",
+          "why": "$e^{\\ln #m#} = #m#$ dan $e^{-\\ln #m#} = \\frac{1}{#m#}$.",
+          "ask": "Berapa $\\sinh(\\ln #m#)$?",
+          "a": "Rational(a*(m*m-1),2*m)",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "sinh(x/a)",
+          "L": "Rational(a*(m*m-1),2*m)"
+        },
+        "integral": [
+          "cosh(x/a)",
+          "x",
+          "0",
+          "a*log(m)"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "m": "2..5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "owner": "m_ex5",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\ln(#a*a# - x^2)$ adalah",
+      "right": "$-#a# < x < #a#$",
+      "wrongs": [
+        [
+          "$x < #a#$",
+          "b_ineq_q"
+        ],
+        [
+          "$-#a# \\leq x \\leq #a#$",
+          "e_dom"
+        ],
+        [
+          "$x < -#a#$ atau $x > #a#$",
+          "b_ineq_q"
+        ],
+        [
+          "$x > 0$",
+          "e_dom"
+        ]
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

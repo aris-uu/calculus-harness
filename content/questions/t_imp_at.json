@@ -1,0 +1,369 @@
+{
+  "owner": "t_imp_at",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Titik $\\left(#sqrt(c*c+2*k*c)#, #c#\\right)$ ada pada kurva $#y**2+2*k*y# = x^2$. Berapa $\\dfrac{dy}{dx}$ di titik itu?",
+      "ans": "sqrt(c*c+2*k*c)/(c+k)",
+      "bad": {
+        "c/sqrt(c*c+2*k*c)": [
+          "t_notation",
+          "Itu $y$ dibagi $x$. $\\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurva di titik itu. Cari dulu rumusnya dengan menurunkan kedua ruas."
+        ],
+        "Rational(c*c+2*k*c,c+k)": [
+          "b_rad_mul",
+          "Yang dimasukkan $x^2$, padahal rumusnya memuat $x$."
+        ],
+        "sqrt(c*c+2*k*c)/c": [
+          "t_yofx",
+          "Turunan $#2*k#y$ terhadap $x$ juga memuat $y'$, jadi penyebutnya bukan $y$ saja."
+        ],
+        "2*sqrt(c*c+2*k*c)": [
+          "t_yofx",
+          "Itu turunan ruas kanan saja. Ruas kiri juga harus diturunkan."
+        ]
+      },
+      "form": "any",
+      "where": "int((c*c+2*k*c)**.5+.5)**2!=c*c+2*k*c",
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "2y\\,y' + #2*k#y' = 2x",
+          "skill": "t_yofx",
+          "why": "$y$ bergantung pada $x$, jadi setiap suku $y$ menghasilkan $y'$.",
+          "ask": "Berapa turunan tiap suku terhadap $x$?"
+        },
+        {
+          "do": "Selesaikan untuk y′",
+          "skill": "t_implicit",
+          "why": "$y'(2y + #2*k#) = 2x$, lalu bagi dan coret $2$.",
+          "ask": "Bagaimana $y'$ dibuat sendirian?",
+          "a": "x/(y+k)",
+          "l": "y' ="
+        },
+        {
+          "do": "Baru masukkan titiknya",
+          "line": "y' = \\dfrac{#sqrt(c*c+2*k*c)#}{#c# + #k#} = #sqrt(c*c+2*k*c)/(c+k)#",
+          "skill": "t_at",
+          "why": "Kedua koordinat dimasukkan paling akhir.",
+          "ask": "Berapa nilainya di $x = #sqrt(c*c+2*k*c)#$, $y = #c#$?",
+          "a": "sqrt(c*c+2*k*c)/(c+k)",
+          "l": "y'(P) ="
+        }
+      ],
+      "work": {
+        "curve": "y**2+2*k*y-x**2"
+      },
+      "first": {
+        "c": 1,
+        "k": 1
+      },
+      "params": {
+        "c": "1..4",
+        "k": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan persamaan garis singgung kurva $x^2 + xy + y^2 = #u[0]**2+u[0]*u[1]+u[1]**2#$ di titik $(#u[0]#, #u[1]#)$.",
+      "ans": "-Rational(2*u[0]+u[1],u[0]+2*u[1])*(x-u[0])+u[1]",
+      "bad": {
+        "Rational(2*u[0]+u[1],u[0]+2*u[1])*(x-u[0])+u[1]": [
+          "b_eq2",
+          "Titiknya benar. Periksa tanda kemiringannya: suku tanpa $y'$ dipindah ke ruas kanan."
+        ],
+        "-Rational(2*u[0]+u[1],u[0]+2*u[1])*x+u[1]": [
+          "c_line_pt",
+          "Kemiringannya benar. Coba masukkan $x = #u[0]#$: apakah garismu melewati titiknya?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "2x + y + x\\,y' + 2y\\,y' = 0",
+          "skill": "t_yofx",
+          "why": "$xy$ hasil kali: turunannya $y + x\\,y'$.",
+          "ask": "Berapa turunan tiap suku, termasuk $xy$?"
+        },
+        {
+          "do": "Selesaikan untuk y′",
+          "skill": "t_implicit",
+          "why": "$y'(x + 2y) = -(2x + y)$.",
+          "ask": "Bagaimana $y'$ dibuat sendirian?",
+          "a": "-(2*x+y)/(x+2*y)",
+          "l": "y' ="
+        },
+        {
+          "do": "Kemiringan di titik itu",
+          "skill": "b_eval_neg",
+          "why": "$2x + y = #2*u[0]+u[1]#$ dan $x + 2y = #u[0]+2*u[1]#$.",
+          "ask": "Berapa $y'$ di $(#u[0]#, #u[1]#)$?",
+          "a": "-Rational(2*u[0]+u[1],u[0]+2*u[1])",
+          "l": "m ="
+        },
+        {
+          "do": "Tulis garisnya",
+          "skill": "c_line_pt",
+          "why": "$y = #u[1]# + m\\,(x #+-u[0]#)$.",
+          "ask": "Garis lewat titik itu dengan kemiringan itu: apa persamaannya?",
+          "a": "-Rational(2*u[0]+u[1],u[0]+2*u[1])*(x-u[0])+u[1]",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "curve": "x**2+x*y+y**2-(u[0]**2+u[0]*u[1]+u[1]**2)"
+      },
+      "first": {
+        "u": [
+          {
+            "$expr": "3"
+          },
+          {
+            "$expr": "-1"
+          }
+        ]
+      },
+      "params": {
+        "u": [
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "-1"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "-1"
+            }
+          ],
+          [
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "0"
+            }
+          ],
+          [
+            {
+              "$expr": "0"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "-2"
+            }
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            {
+              "$expr": "-1"
+            }
+          ],
+          [
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            {
+              "$expr": "-1"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "-3"
+            },
+            {
+              "$expr": "1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Titik $P(#u[0]#, #u[1]#)$ ada pada lingkaran $x^2 + y^2 = 25$. Hitung $\\dfrac{dy}{dx}$ di $P$, lalu putar garisnya sampai kemiringannya tepat.",
+      "plot": {
+        "x": [
+          -7,
+          7
+        ],
+        "y": [
+          -7,
+          7
+        ],
+        "fns": [
+          "u[2]*sqrt(25-x**2)",
+          "-u[2]*sqrt(25-x**2)"
+        ],
+        "pts": [
+          [
+            "u[0]",
+            "u[1]",
+            "P"
+          ]
+        ]
+      },
+      "task": {
+        "t": "slope",
+        "at": "u[0]",
+        "ok": "-Rational(u[0],u[1])",
+        "tol": 0.12
+      },
+      "msg": "$2x + 2y\\,y' = 0$, jadi $y' = -\\dfrac{x}{y} = #-Rational(u[0],u[1])#$. Garis singgung tegak lurus dengan jari-jari ke $P$, yang kemiringannya $#Rational(u[1],u[0]) if u[0] else 0#$.",
+      "first": {
+        "u": [
+          3,
+          4,
+          1
+        ]
+      },
+      "params": {
+        "u": [
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            3,
+            -4,
+            -1
+          ],
+          [
+            -3,
+            4,
+            1
+          ],
+          [
+            -3,
+            -4,
+            -1
+          ],
+          [
+            4,
+            3,
+            1
+          ],
+          [
+            4,
+            -3,
+            -1
+          ],
+          [
+            -4,
+            3,
+            1
+          ],
+          [
+            -4,
+            -3,
+            -1
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Seorang teman memeriksa apakah $(\\sqrt{#a#}, #c#)$ ada pada kurva $y^2 + #Rational(a-c*c,c)#y = x^2$. Ketuk baris pertama yang salah.",
+      "lines": [
+        "\\text{ruas kiri} = #c#^2 + #Rational(a-c*c,c)# \\cdot #c# = #a#",
+        "\\text{ruas kanan} = (\\sqrt{#a#})^2 = #a*a#",
+        "#a# = #a*a#",
+        "\\text{jadi titiknya ada pada kurva}"
+      ],
+      "wrong": 1,
+      "fix": "\\text{ruas kanan} = (\\sqrt{#a#})^2 = #a#",
+      "tag": "b_rad_mul",
+      "where": "(a-c*c)%c==0 and a-c*c>c",
+      "msg": "$(\\sqrt{#a#})^2 = #a#$. Baris $#a# = #a*a#$ jelas salah: tanda $=$ berarti kedua ruas bernilai sama, jadi baris seperti itu adalah tanda untuk memeriksa langkah sebelumnya.",
+      "first": {
+        "a": 3,
+        "c": 1
+      },
+      "params": {
+        "a": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "c": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

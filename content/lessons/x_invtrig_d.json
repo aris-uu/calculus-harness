@@ -1,0 +1,7 @@
+{
+  "skill": "x_invtrig_d",
+  "idea": "Turunan invers sinus dan kosinus berlaku untuk $|u|<1$. Invers tangen dapat diturunkan untuk semua $u$ real. Untuk isi yang lain, ganti setiap $x$ dengan $u$ dan kalikan dengan $u'$.",
+  "rule": "\\frac{d}{dx}\\sin^{-1}u = \\frac{u'}{\\sqrt{1 - u^2}}, \\quad \\frac{d}{dx}\\cos^{-1}u = -\\frac{u'}{\\sqrt{1 - u^2}}, \\quad \\frac{d}{dx}\\tan^{-1}u = \\frac{u'}{1 + u^2}",
+  "ex": 1,
+  "trap": "Lupa mengkuadratkan seluruh isinya. Untuk $\\tan^{-1}(3x)$ penyebutnya $1 + 9x^2$, bukan $1 + 3x^2$."
+}

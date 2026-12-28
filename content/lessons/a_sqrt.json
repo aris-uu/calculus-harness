@@ -1,0 +1,7 @@
+{
+  "skill": "a_sqrt",
+  "idea": "Akar kuadrat suatu bilangan tak negatif adalah bilangan tak negatif yang kuadratnya sama dengan bilangan semula. Menguadratkan hasil akar mengembalikan bilangan itu, meski akarnya bukan bilangan bulat.",
+  "rule": "(\\sqrt a)^2=a\\quad(a\\ge0),\\qquad \\sqrt{x^2}=\\lvert x\\rvert",
+  "ex": 2,
+  "trap": "Pada $(\\sqrt3)^2$, yang dikalikan dengan dirinya sendiri adalah $\\sqrt3$. Hasilnya $3$, bukan $9$."
+}

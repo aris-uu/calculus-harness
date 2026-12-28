@@ -1,0 +1,59 @@
+{
+  "owner": "c_slope_g",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan garis ini?",
+      "ans": "Rational(n,d)",
+      "bad": {
+        "Rational(d,n)": [
+          "c_slope",
+          "Langkah mendatar menjadi penyebut."
+        ],
+        "-Rational(n,d)": [
+          "",
+          "Ikuti garis ke kanan. Apakah tingginya bertambah atau berkurang?"
+        ]
+      },
+      "fig": {
+        "$gen": "slope",
+        "args": {}
+      },
+      "where": "abs(n)!=d and gcd(n,d)==1",
+      "steps": [
+        {
+          "do": "Baca dua titik",
+          "line": "(0,1),\\quad (#d#,#1+n#)",
+          "skill": "c_coord",
+          "why": "Titik kiri berada tepat pada sumbu-$y$.",
+          "ask": "Apa koordinat kedua titik penuh?"
+        },
+        {
+          "do": "Bandingkan perubahan",
+          "line": "m=\\frac{#1+n#-1}{#d#-0}=#Rational(n,d)#",
+          "skill": "c_slope",
+          "why": "Perubahan tingginya $#n#$ untuk $#d#$ langkah ke kanan.",
+          "ask": "Berapa perubahan tinggi per langkah ke kanan?",
+          "a": "Rational(n,d)",
+          "l": "m ="
+        }
+      ],
+      "params": {
+        "n": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "d": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "owner": "p_opt_objective",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Kotak tanpa tutup beralas persegi sisi $x$ dan tinggi $h$ harus bervolume $#v#$ dm$^3$. Ukuran dalam dm. Untuk menghemat luas bahan, apa yang diminimumkan?",
+      "right": "$x^2+4xh$",
+      "wrongs": [
+        [
+          "$x^2h$",
+          "p_opt_constraint",
+          "Itu volume yang sudah ditetapkan. Satuan luas bahan apa?"
+        ],
+        [
+          "$2x^2+4xh$",
+          "d_surf",
+          "Empat dindingnya sudah terhitung. Berapa persegi yang dipakai untuk alas dan tutup?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hitung dinding",
+          "skill": "d_surf",
+          "why": "Tiap sisi tegak berupa persegi panjang $x$ kali $h$.",
+          "ask": "Berapa luas keempat sisi tegak?",
+          "a": "4*x*h",
+          "l": "A_{\\text{dinding}}="
+        },
+        {
+          "do": "Tambahkan alas",
+          "line": "A=x^2+4xh",
+          "why": "Hanya ada satu persegi untuk alas karena kotak terbuka di atas.",
+          "ask": "Bagian mana lagi yang perlu bahan?"
+        }
+      ],
+      "params": {
+        "v": "4..18"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bak tanpa tutup beralas persegi sisi $x$ m dan tinggi $h$ m. Harga per m$^2$ untuk alas $#a#$ kali harga untuk dinding. Dalam satuan harga satu m$^2$ dinding, berapa biaya bahan?",
+      "right": "$#a#x^2+4xh$",
+      "wrongs": [
+        [
+          "$x^2+#4*a#xh$",
+          "",
+          "Harga yang lebih tinggi berlaku untuk alas. Suku mana yang menyatakan luas alas?"
+        ],
+        [
+          "$#a#(x^2+4xh)$",
+          "",
+          "Dinding tetap memakai harga biasa. Bagian mana saja yang harus dikalikan?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hitung biaya alas",
+          "why": "Setiap meter persegi alas harganya $#a#$ satuan.",
+          "ask": "Berapa biaya untuk bagian persegi?",
+          "a": "a*x*x",
+          "l": "B_{\\text{alas}}="
+        },
+        {
+          "do": "Tambahkan biaya dinding",
+          "line": "B=#a#x^2+4xh",
+          "why": "Setiap sisi luasnya $xh$ dan harganya satu satuan per meter persegi.",
+          "ask": "Berapa tambahan untuk keempat sisi tegak?"
+        }
+      ],
+      "params": {
+        "a": "2..7"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Lahan persegi panjang $x$ m kali $y$ m akan dipagari di keempat sisi. Semua $#n#$ m pagar dipakai agar luasnya sebesar mungkin. Pasangkan peran dan rumusnya.",
+      "pairs": [
+        [
+          "Kendala",
+          "$2x+2y=#n#$"
+        ],
+        [
+          "Fungsi tujuan",
+          "$A=xy$"
+        ],
+        [
+          "Syarat ukuran",
+          "$x>0,\\ y>0$"
+        ]
+      ],
+      "msg": "Panjang pagar tetap, luas yang dimaksimumkan, dan kedua ukuran harus positif.",
+      "params": {
+        "n": [
+          16,
+          24,
+          32,
+          40
+        ]
+      }
+    }
+  ]
+}

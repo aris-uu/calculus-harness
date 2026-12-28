@@ -1,0 +1,27 @@
+{
+  "skill": "d_parity",
+  "idea": "Sudut $-t$ adalah cerminan sudut $t$ terhadap sumbu-$x$. Koordinat mendatar kedua titik sama, koordinat tegaknya berlawanan. Geser $t$ dan bandingkan $P$ dengan $Q$.",
+  "rule": "\\cos(-x)=\\cos x,\\qquad\\sin(-x)=-\\sin x",
+  "viz": {
+    "$gen": "circle",
+    "args": {
+      "pts": [
+        [
+          "cos(t)",
+          "sin(t)",
+          "P"
+        ],
+        [
+          "cos(t)",
+          "-sin(t)",
+          "Q"
+        ]
+      ],
+      "hi": "pi",
+      "at": "pi/4",
+      "h": null
+    }
+  },
+  "trap": "Tanda minus di dalam $\\cos$ hilang. Dari dalam $\\sin$, tandanya keluar ke depan.",
+  "ex": 1
+}

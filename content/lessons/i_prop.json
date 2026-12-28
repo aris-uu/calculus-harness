@@ -1,0 +1,7 @@
+{
+  "skill": "i_prop",
+  "idea": "Integral boleh dipecah di titik mana pun, lalu dijumlahkan. Kalau kedua batasnya ditukar, tandanya berubah. Pengali konstan boleh dikeluarkan, dan integral konstanta $m$ adalah $m$ dikali panjang selangnya.",
+  "rule": "\\begin{aligned}\\int_a^b f&=\\int_a^c f+\\int_c^b f\\\\ \\int_b^a f&=-\\int_a^b f\\\\ \\int_a^b (kf+m)&=k\\int_a^b f+m(b-a)\\end{aligned}",
+  "trap": "Menulis $\\int_1^5 3\\,dx=3$. Konstantanya dikali panjang selang: $3\\cdot(5-1)=12$.",
+  "ex": 1
+}

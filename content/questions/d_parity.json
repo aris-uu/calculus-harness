@@ -1,0 +1,87 @@
+{
+  "owner": "d_parity",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\cos(-#a*x#)$ sama dengan",
+      "right": "$\\cos #a*x#$",
+      "wrongs": [
+        [
+          "$-\\cos #a*x#$",
+          "",
+          "Coba $x=0$. $\\cos0=1$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$\\sin #a*x#$",
+          "",
+          "Coba $x=0$. $\\cos0=1$, sedangkan $\\sin0$ berapa?"
+        ],
+        [
+          "$-\\sin #a*x#$",
+          "",
+          "Coba $x=0$. $\\cos0=1$, sedangkan $-\\sin0$ berapa?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cerminkan titiknya",
+          "line": "(\\cos #a*x#,\\ \\sin #a*x#)\\mapsto(\\cos #a*x#,\\ -\\sin #a*x#)",
+          "skill": "c_refl",
+          "why": "Pencerminan terhadap sumbu-$x$ hanya mengubah tanda $y$.",
+          "ask": "Apa yang berubah kalau titik diputar ke arah sebaliknya?"
+        },
+        {
+          "do": "Baca koordinat x",
+          "line": "\\cos(-#a*x#)=\\cos #a*x#",
+          "skill": "d_uc",
+          "why": "$\\cos$ membaca koordinat $x$, dan koordinat itu tetap.",
+          "ask": "Koordinat mendatarnya menjadi berapa?"
+        }
+      ],
+      "params": {
+        "a": "1..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\sin(-#a*x#)$ sama dengan",
+      "right": "$-\\sin #a*x#$",
+      "wrongs": [
+        [
+          "$\\sin #a*x#$",
+          "",
+          "Coba sudut $90^\\circ$. Titik pada sudut $-90^\\circ$ ada di atas atau di bawah?"
+        ],
+        [
+          "$\\cos #a*x#$",
+          "",
+          "Coba $x=0$. $\\sin0=0$, sedangkan $\\cos0$ berapa?"
+        ],
+        [
+          "$-\\cos #a*x#$",
+          "",
+          "Coba $x=0$. $\\sin0=0$, sedangkan $-\\cos0$ berapa?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cerminkan titiknya",
+          "line": "(\\cos #a*x#,\\ \\sin #a*x#)\\mapsto(\\cos #a*x#,\\ -\\sin #a*x#)",
+          "skill": "c_refl",
+          "why": "Pencerminan terhadap sumbu-$x$ hanya mengubah tanda $y$.",
+          "ask": "Apa yang berubah kalau titik diputar ke arah sebaliknya?"
+        },
+        {
+          "do": "Baca koordinat y",
+          "line": "\\sin(-#a*x#)=-\\sin #a*x#",
+          "skill": "d_uc",
+          "why": "$\\sin$ membaca koordinat $y$, dan tandanya berbalik.",
+          "ask": "Koordinat tegaknya menjadi berapa?"
+        }
+      ],
+      "params": {
+        "a": "1..5"
+      }
+    }
+  ]
+}

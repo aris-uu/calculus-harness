@@ -1,0 +1,163 @@
+{
+  "owner": "p_anti",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int (#a*(n+1)*x**n-b#)\\,dx$. Sertakan konstanta $C$.",
+      "ans": "a*x**(n+1)-b*x+C",
+      "bad": {
+        "a*x**(n+1)-b*x": [
+          "",
+          "Itu satu antiturunan. Bagaimana menuliskan semua pergeseran vertikalnya?"
+        ],
+        "a*(n+1)*x**(n+1)-b*x+C": [
+          "",
+          "Pangkatnya sudah naik. Saat diturunkan, faktor $#n+1#$ muncul lagi. Bagaimana mengimbanginya?"
+        ],
+        "a*x**(n+1)-b+C": [
+          "t_lin",
+          "Jika $-#b#$ tetap konstanta, apa turunannya?"
+        ]
+      },
+      "labels": [
+        "$F(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Integralkan suku pangkat",
+          "why": "Naikkan pangkat menjadi $#n+1#$ dan bagi koefisien $#a*(n+1)#$ dengan $#n+1#$.",
+          "ask": "Pangkat mana yang turun menjadi $#n#$?",
+          "a": "a*x**(n+1)",
+          "l": "F_1(x)="
+        },
+        {
+          "do": "Integralkan konstanta",
+          "why": "Turunan $x$ adalah satu.",
+          "ask": "Fungsi linear mana yang turunannya $-#b#$?",
+          "a": "-b*x",
+          "l": "F_2(x)="
+        },
+        {
+          "do": "Gabungkan",
+          "why": "Tambahkan satu konstanta bebas karena jumlah beberapa konstanta juga konstanta.",
+          "ask": "Bagaimana menyertakan semua antiturunan?",
+          "a": "a*x**(n+1)-b*x+C",
+          "l": "F(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a*(n+1)*x**n-b",
+          "F(x)": "a*x**(n+1)-b*x+C"
+        },
+        "integral": [
+          "a*(n+1)*x**n-b",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "n": "2..5",
+        "b": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x>0$, hitung $\\int \\dfrac{#a#}{x^{#n#}}\\,dx$ dengan konstanta $C$.",
+      "ans": "a*x**(1-n)/(1-n)+C",
+      "bad": {
+        "a*x**(1-n)/(n-1)+C": [
+          "b_exp_negx",
+          "Periksa tanda pangkat baru $-#n#+1$. Apa tandanya saat dipakai sebagai pembagi?"
+        ],
+        "a*x**(n+1)/(n+1)+C": [
+          "b_exp_negx",
+          "Pangkat $#n#$ ada di penyebut. Bagaimana tandanya jika dipindah ke pembilang?"
+        ]
+      },
+      "labels": [
+        "$F(x)=$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Ubah pangkat",
+          "line": "#a#x^{-#n#}",
+          "skill": "b_exp_negx",
+          "why": "Pangkat pada penyebut berubah tanda saat dipindahkan ke pembilang.",
+          "ask": "Bagaimana menulisnya tanpa garis pecahan?",
+          "a": "a/x**n",
+          "l": "f(x)="
+        },
+        {
+          "do": "Naikkan pangkat",
+          "skill": "b_exp_fr_ops",
+          "why": "Tambahkan satu pada $-#n#$.",
+          "ask": "Berapa pangkat barunya?",
+          "a": "1-n",
+          "l": "-#n#+1="
+        },
+        {
+          "do": "Bagi dan lengkapi",
+          "why": "Bagi dengan pangkat baru $#1-n#$ agar saat diturunkan koefisiennya kembali menjadi $#a#$.",
+          "ask": "Apa pembagi koefisiennya?",
+          "a": "a*x**(1-n)/(1-n)+C",
+          "l": "F(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a/x**n",
+          "F(x)": "a*x**(1-n)/(1-n)+C"
+        },
+        "integral": [
+          "a/x**n",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..9",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di satu selang, $F'=G'$ dan $F(#a#)-G(#a#)=#b#$ dengan $#a#$ di selang itu. Berapa $F(x)-G(x)$ di seluruh selang?",
+      "right": "$#b#$",
+      "wrongs": [
+        [
+          "$0$",
+          "",
+          "Turunannya sama. Apakah nilai kedua fungsi di $#a#$ juga sama?"
+        ],
+        [
+          "$#b#x$",
+          "t_lin",
+          "Turunkan selisih itu. Seharusnya hasilnya $F'-G'=0$."
+        ]
+      ],
+      "where": "a!=b",
+      "msg": "Turunan selisihnya nol, jadi selisihnya konstan dan nilainya diketahui di $#a#$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..8"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Temukan baris pertama yang keliru saat mencari antiturunan untuk $x>0$.",
+      "lines": [
+        "f(x)=#a#\\sqrt{x}",
+        "f(x)=#a#x^{1/2}",
+        "F(x)=\\frac{#a#}{1/2}x^{3/2}+C"
+      ],
+      "wrong": 2,
+      "fix": "F(x)=\\frac{#a#}{3/2}x^{3/2}+C",
+      "tag": "p_anti",
+      "msg": "Pangkatnya sudah benar. Turunan $x^{3/2}$ membawa faktor $3/2$, jadi bagi dengan pangkat baru itu.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

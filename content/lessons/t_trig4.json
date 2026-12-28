@@ -1,0 +1,7 @@
+{
+  "skill": "t_trig4",
+  "idea": "Keempatnya pecahan dari $\\sin$ dan $\\cos$, jadi turunannya keluar dari aturan hasil bagi. Yang namanya berawalan “co” (cot, csc) turunannya memakai tanda minus, sama seperti $\\cos$.",
+  "rule": "\\begin{aligned} (\\tan x)' &= \\sec^2 x & (\\sec x)' &= \\sec x \\tan x \\\\ (\\cot x)' &= -\\csc^2 x & (\\csc x)' &= -\\csc x \\cot x \\end{aligned}",
+  "trap": "Tertukar antara $\\sec^2 x$ dan $\\sec x \\tan x$. $\\sec^2 x$ adalah turunan $\\tan x$, bukan turunan $\\sec x$.",
+  "ex": 1
+}

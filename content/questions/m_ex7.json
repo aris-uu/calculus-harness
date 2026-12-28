@@ -1,0 +1,31 @@
+{
+  "owner": "m_ex7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\log_{#b#} \\dfrac{1}{#b**n#} + #c#\\log_{#d#} #d**m# - \\log_{#b#} 1$",
+      "ans": "c*m-n",
+      "bad": {
+        "c*m+n": "e_log_val",
+        "c*m-n-1": "b_exp_zero",
+        "c+m-n": "a_order"
+      },
+      "where": "b!=d",
+      "params": {
+        "b": [
+          2,
+          3,
+          5
+        ],
+        "d": [
+          2,
+          3,
+          10
+        ],
+        "n": "2..3",
+        "m": "2..3",
+        "c": "2..4"
+      }
+    }
+  ]
+}

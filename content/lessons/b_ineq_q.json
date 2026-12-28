@@ -1,0 +1,22 @@
+{
+  "skill": "b_ineq_q",
+  "idea": "Kumpulkan semuanya di satu ruas dan faktorkan. Titik nolnya membagi garis bilangan menjadi beberapa selang, lalu pilih selang yang tandanya diminta.",
+  "rule": "(x-p)(x-q)>0,\\ p<q:\\quad x<p\\text{ atau }x>q",
+  "viz": {
+    "fns": [
+      "(x+2)*(x-3)/2"
+    ],
+    "pts": [
+      [
+        -2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  "trap": "$x^2<9$ tidak cukup dijawab $x<3$. Coba $x=-5$.",
+  "ex": 1
+}

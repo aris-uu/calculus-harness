@@ -1,0 +1,97 @@
+{
+  "owner": "a_fr_div",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#b#} \\div \\dfrac{#c#}{#d#}$",
+      "ans": "Rational(a*d,b*c)",
+      "bad": {
+        "Rational(a*c,b*d)": [
+          "",
+          "Itu hasil kali kedua pecahan semula. Pecahan apa yang jika dikalikan dengan pembagi menghasilkan satu?"
+        ],
+        "Rational(b*c,a*d)": [
+          "",
+          "Kebalikan yang dipakai berasal dari pecahan pertama. Mana yang menjadi pembagi?"
+        ]
+      },
+      "where": "a!=b and c!=d and gcd(a,b)==1 and gcd(c,d)==1",
+      "steps": [
+        {
+          "do": "Cari kebalikan",
+          "line": "\\frac{#c#}{#d#}\\times\\frac{#d#}{#c#}=1",
+          "skill": "a_fr_mul",
+          "why": "Pembilang dan penyebut hasil kali sama-sama $#c*d#$, sehingga hasilnya satu.",
+          "ask": "Dikalikan berapa agar pembagi menjadi satu?",
+          "a": "d/c",
+          "l": "\\text{Kebalikan} ="
+        },
+        {
+          "do": "Ubah pembagian",
+          "line": "\\frac{#a#}{#b#}\\div\\frac{#c#}{#d#}=\\frac{#a#}{#b#}\\times\\frac{#d#}{#c#}",
+          "why": "Kalikan keduanya dengan $#d#/#c#$ agar hasil bagi tetap. Pembagian dengan satu tak mengubah nilai.",
+          "ask": "Apa yang terjadi pada pecahan pertama jika pembaginya dijadikan satu?",
+          "a": "a*d/(b*c)",
+          "l": "\\frac{#a#}{#b#}\\div\\frac{#c#}{#d#} ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "\\frac{#a#\\times#d#}{#b#\\times#c#}=#a*d/(b*c)#",
+          "skill": "a_fr_mul",
+          "why": "Pembilang menghitung banyak bagian baru dan penyebut menentukan ukurannya.",
+          "ask": "Berapa hasil kali setelah pembagi dibalik?",
+          "a": "Rational(a*d,b*c)",
+          "l": "\\frac{#a#\\times#d#}{#b#\\times#c#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Kebalikan}": "d/c",
+          "\\frac{#a#}{#b#}\\div\\frac{#c#}{#d#}": "a*d/(b*c)",
+          "\\frac{#a#\\times#d#}{#b#\\times#c#}": "Rational(a*d,b*c)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "c": "2..5",
+        "d": "3..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\div \\dfrac{1}{#b#}$",
+      "ans": "n*b",
+      "bad": {
+        "Rational(n,b)": [
+          "",
+          "Itu nilai satu bagian dari $#n#$ jika dibagi rata menjadi $#b#$ bagian. Di sini yang dicari banyaknya potongan ukuran $1/#b#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung per satuan",
+          "line": "1\\div\\frac1{#b#}=#b#",
+          "skill": "a_fr_mean",
+          "why": "Tepat $#b#$ potongan ukuran itu menyusun satu utuh.",
+          "ask": "Berapa kali $1/#b#$ termuat dalam satu satuan?",
+          "a": "b",
+          "l": "1\\div\\frac1{#b#} ="
+        },
+        {
+          "do": "Hitung semua",
+          "line": "#n#\\times#b#=#n*b#",
+          "skill": "a_mulfact",
+          "why": "Pembagian oleh bilangan antara nol dan satu menghasilkan lebih banyak potongan daripada banyaknya satuan awal.",
+          "ask": "Ada berapa potongan dalam $#n#$ satuan?",
+          "a": "n*b",
+          "l": "#n#\\times#b# ="
+        }
+      ],
+      "params": {
+        "n": "2..7",
+        "b": "3..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "owner": "x_uas1_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kecepatan seorang pelari dicatat setiap $#h#$ detik: $#y[0]*1#$, $#y[1]*1#$, $#y[2]*1#$, $#y[3]*1#$, $#y[4]*1# \\text{ m/s}$. Perkirakan jarak yang ditempuh dengan aturan trapesium ($T$) dan dengan aturan Simpson ($S$), dalam meter.",
+      "ans": [
+        "Rational(h*(y[0]+2*y[1]+2*y[2]+2*y[3]+y[4]),2)",
+        "Rational(h*(y[0]+4*y[1]+2*y[2]+4*y[3]+y[4]),3)"
+      ],
+      "bad": {
+        "h*(y[0]+y[1]+y[2]+y[3]+y[4])": [
+          "i_trap",
+          "Ada lima data tetapi hanya empat selang. Kedua ujung masing-masing dihitung setengah."
+        ],
+        "Rational(h*(y[0]+2*y[1]+4*y[2]+2*y[3]+y[4]),3)": [
+          "i_simpson",
+          "Urutan pengali Simpson adalah $1, 4, 2, 4, 1$."
+        ],
+        "h*(y[0]+y[1]+y[2]+y[3])": [
+          "i_trap",
+          "Itu jumlah Riemann dengan titik ujung kiri, bukan trapesium."
+        ],
+        "Rational(h*(y[0]+4*y[1]+2*y[2]+4*y[3]+y[4]),2)": [
+          "i_simpson",
+          "Pengalinya benar, tetapi pembagi pada aturan Simpson adalah $3$."
+        ]
+      },
+      "labels": [
+        "$T =$",
+        "$S =$"
+      ],
+      "steps": [
+        {
+          "do": "Kenali selangnya",
+          "line": "h = #h#, \\quad n = 4",
+          "skill": "i_trap",
+          "why": "Satu lebih sedikit daripada banyaknya data.",
+          "ask": "Ada berapa selang di antara lima data?"
+        },
+        {
+          "do": "Tulis aturan trapesium",
+          "line": "T = \\frac{#h#}{2}\\left(#y[0]*1# + 2\\cdot #y[1]*1# + 2\\cdot #y[2]*1# + 2\\cdot #y[3]*1# + #y[4]*1#\\right)",
+          "skill": "i_trap",
+          "why": "Data di tengah menjadi sisi dua trapesium.",
+          "ask": "Data mana yang dihitung dua kali?",
+          "a": "Rational(h*(y[0]+2*y[1]+2*y[2]+2*y[3]+y[4]),2)",
+          "l": "T ="
+        },
+        {
+          "do": "Tulis aturan Simpson",
+          "line": "S = \\frac{#h#}{3}\\left(#y[0]*1# + 4\\cdot #y[1]*1# + 2\\cdot #y[2]*1# + 4\\cdot #y[3]*1# + #y[4]*1#\\right)",
+          "skill": "i_simpson",
+          "why": "$1, 4, 2, 4, 1$. Banyak selangnya harus genap.",
+          "ask": "Bagaimana urutan pengalinya?",
+          "a": "Rational(h*(y[0]+4*y[1]+2*y[2]+4*y[3]+y[4]),3)",
+          "l": "S ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "T": "Rational(h*(y[0]+2*y[1]+2*y[2]+2*y[3]+y[4]),2)",
+          "S": "Rational(h*(y[0]+4*y[1]+2*y[2]+4*y[3]+y[4]),3)"
+        }
+      },
+      "params": {
+        "y": [
+          [
+            0,
+            5,
+            8,
+            9,
+            8
+          ],
+          [
+            0,
+            4,
+            7,
+            8,
+            9
+          ],
+          [
+            2,
+            5,
+            7,
+            8,
+            8
+          ],
+          [
+            0,
+            3,
+            6,
+            8,
+            10
+          ],
+          [
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          [
+            0,
+            6,
+            9,
+            10,
+            7
+          ]
+        ],
+        "h": [
+          2,
+          3,
+          6
+        ]
+      }
+    }
+  ]
+}

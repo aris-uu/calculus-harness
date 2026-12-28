@@ -1,0 +1,34 @@
+{
+  "skill": "d_g_tan",
+  "idea": "$\\tan$ dan $\\sec$ sama-sama punya $\\cos$ di penyebut. Setiap kali $\\cos$ bernilai nol, muncul asimtot tegak. Geser $b$ dan lihat asimtot $\\tan(bx)$ merapat.",
+  "rule": "\\cos(bx)=0\\iff bx=\\frac\\pi2+k\\pi",
+  "viz": {
+    "x": [
+      "-pi",
+      "pi"
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "pi": true,
+    "fns": [
+      "tan(b*x)"
+    ],
+    "vlines": [
+      "pi/(2*b)",
+      "-pi/(2*b)"
+    ],
+    "sliders": [
+      [
+        "b",
+        0.5,
+        2,
+        0.5,
+        1
+      ]
+    ]
+  },
+  "trap": "$\\tan x=0$ saat $\\sin x=0$. Itu titik potong, bukan asimtot.",
+  "ex": 1
+}

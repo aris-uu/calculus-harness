@@ -1,0 +1,330 @@
+{
+  "owner": "p_sketch",
+  "questions": [
+    {
+      "kind": "signs",
+      "prompt": "Lengkapi tabel untuk membuat sketsa $f(x)=#expand(k*((x-a)**3-3*(x-a))+b)#$.",
+      "points": [
+        "a-1",
+        "a",
+        "a+1"
+      ],
+      "rows": [
+        [
+          "$f'(x)$",
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "+--+"
+            }
+          },
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "0-0"
+            }
+          }
+        ],
+        [
+          "$f''(x)$",
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "--++"
+            }
+          },
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "-0+"
+            }
+          }
+        ]
+      ],
+      "let": {
+        "s": "'+' if k>0 else '-'",
+        "t": "'-' if k>0 else '+'"
+      },
+      "steps": [
+        {
+          "do": "Cari titik stasioner",
+          "line": "f'(x)=#3*k#(#x-(a-1)#)(#x-(a+1)#)",
+          "skill": "p_crit",
+          "why": "Setelah diturunkan dan difaktorkan, akarnya $#a-1#$ dan $#a+1#$.",
+          "ask": "Di mana grafik mendatar?",
+          "a": "3*k*(x-a+1)*(x-a-1)",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Cari perubahan kecekungan",
+          "line": "f''(x)=#6*k#(#x-a#)",
+          "skill": "p_concave",
+          "why": "Hanya ada satu faktor linear, yang nol di $x=#a#$.",
+          "ask": "Di mana turunan kedua berganti tanda?",
+          "a": "6*k*(x-a)",
+          "l": "f''(x)="
+        },
+        {
+          "do": "Baca arah",
+          "line": "f':\\quad #s:s#\\ 0\\ #s:t#\\ #s:t#\\ #s:t#\\ 0\\ #s:s#",
+          "skill": "p_first",
+          "why": "Tanda $f'$ tidak berganti di $x=#a#$. Maksimum lokal di $(#a-k#, #b+2#)$ dan minimum lokal di $(#a+k#, #b-2#)$.",
+          "ask": "Di mana letak puncak dan lembah?"
+        },
+        {
+          "do": "Baca lengkungan",
+          "line": "f'':\\quad #s:t#\\ #s:t#\\ #s:t#\\ 0\\ #s:s#\\ #s:s#\\ #s:s#",
+          "skill": "p_inflect",
+          "why": "Tanda $-$ berarti cekung ke bawah, $+$ berarti cekung ke atas. Titik beloknya $(#a#, #b#)$.",
+          "ask": "Bagaimana kedua bagian kurva bertemu?"
+        }
+      ],
+      "params": {
+        "k": [
+          -1,
+          1
+        ],
+        "a": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "b": [
+          -2,
+          -1,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan setiap grafik $f$ di kiri dengan grafik $f'$ di kanan.",
+      "pairs": [
+        [
+          {
+            "$gen": "shifted_curve",
+            "args": {
+              "name": "up"
+            }
+          },
+          {
+            "$gen": "shifted_curve",
+            "args": {
+              "name": "identity"
+            }
+          }
+        ],
+        [
+          {
+            "$gen": "shifted_curve",
+            "args": {
+              "name": "down"
+            }
+          },
+          {
+            "$gen": "shifted_curve",
+            "args": {
+              "name": "negative"
+            }
+          }
+        ],
+        [
+          {
+            "$gen": "shifted_curve",
+            "args": {
+              "name": "cubic"
+            }
+          },
+          {
+            "$gen": "shifted_curve",
+            "args": {
+              "name": "square"
+            }
+          }
+        ]
+      ],
+      "msg": "Di $x=#a#$ ketiganya mendatar. Di lembah tanda $f'$ berubah dari negatif ke positif, di puncak sebaliknya. Pada kurva yang terus naik, $f'$ tetap positif di kedua sisi.",
+      "params": {
+        "a": [
+          -1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Sketsa $f(x)=x+\\dfrac{#a*a#}{x}$ punya asimtot tegak $x=0$. Bagaimana bentuk cabang untuk $x>0$?",
+      "right": "Turun lalu naik dengan lembah di $(#a#, #2*a#)$",
+      "wrongs": [
+        [
+          "Naik lalu turun dengan puncak di $(#a#, #2*a#)$",
+          "p_first",
+          "Cek tanda $1-#a*a#/x^2$ saat $x$ positif dan mendekati nol."
+        ],
+        [
+          "Turun lalu naik dengan lembah di $(#a#, 0)$",
+          "c_fn_eval",
+          "Yang nol di $#a#$ adalah $f'$ atau $f$?"
+        ],
+        [
+          "Terus naik dari titik asal",
+          "l_asym",
+          "Adakah titik pada grafik saat $x=0$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa kedua ujung",
+          "line": "\\lim_{x\\to0^+}f(x)=+\\infty,\\quad\\lim_{x\\to\\infty}(f(x)-x)=0",
+          "skill": "l_asym",
+          "why": "Suku pecahan membesar tanpa batas di dekat nol dari kanan, lalu mendekati nol saat $x$ membesar.",
+          "ask": "Dari mana cabang ini datang dan garis apa yang didekatinya?"
+        },
+        {
+          "do": "Baca arah",
+          "line": "f'(x)=1-\\frac{#a*a#}{x^2}:\\quad -\\ 0\\ +",
+          "skill": "p_mono",
+          "why": "Untuk $x>0$, turunan berganti tanda di $#a#$.",
+          "ask": "Di mana arah grafik berubah?"
+        },
+        {
+          "do": "Letakkan lembah",
+          "line": "(#a#,f(#a#))=(#a#,#2*a#)",
+          "skill": "p_first",
+          "why": "Grafik turun lalu naik. Kedua suku $f$ memberi nilai $#a#$ di sana.",
+          "ask": "Berapa tinggi saat kemiringan nol?"
+        }
+      ],
+      "params": {
+        "a": "2..7"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ini grafik $f'$. Ketuk semua absis titik belok grafik $f$.",
+      "plot": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          "(x-a)**3-3*(x-a)+b"
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "a-1",
+          "a+1"
+        ],
+        "tol": 0.28
+      },
+      "msg": "Kecekungan $f$ berganti ketika $f'$ beralih dari naik ke turun atau sebaliknya. Cari puncak dan lembah $f'$ di $#a-1#$ dan $#a+1#$.",
+      "params": {
+        "a": "-1..1",
+        "b": "-2..2"
+      }
+    },
+    {
+      "kind": "signs",
+      "prompt": "Lengkapi tabel untuk membuat sketsa $f(x)=#k*x##s:s#\\dfrac{#a*a#}{#x-b#}$.",
+      "points": [
+        "b-a",
+        "b",
+        "b+a"
+      ],
+      "rows": [
+        [
+          "$f'(x)$",
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "+--+"
+            }
+          },
+          "0u0"
+        ],
+        [
+          "$f''(x)$",
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "--++"
+            }
+          },
+          {
+            "$gen": "flip_signs",
+            "args": {
+              "row": "-u+"
+            }
+          }
+        ]
+      ],
+      "let": {
+        "s": "'+' if k>0 else '-'",
+        "t": "'-' if k>0 else '+'"
+      },
+      "steps": [
+        {
+          "do": "Catat daerah asal",
+          "line": "x\\ne #b#",
+          "skill": "l_asym",
+          "why": "Penyebut nol di $x=#b#$. Di sana ada asimtot tegak, jadi $f$, $f'$, dan $f''$ tidak ada.",
+          "ask": "Di mana $f$ tidak terdefinisi?"
+        },
+        {
+          "do": "Cari titik stasioner",
+          "skill": "t_pow",
+          "why": "Turunan $(#x-b#)^{-1}$ adalah $-(#x-b#)^{-2}$. Turunan $f'$ nol saat $(#x-b#)^2=#a*a#$, yaitu di $#b-a#$ dan $#b+a#$.",
+          "ask": "Kapan turunannya nol?",
+          "a": "k-k*a*a/(x-b)**2",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Baca arah",
+          "line": "f':\\quad #s:s#\\ 0\\ #s:t#\\ \\text{t.a.}\\ #s:t#\\ 0\\ #s:s#",
+          "skill": "p_first",
+          "why": "Di dekat $x=#b#$ suku pecahan lebih besar dari $1$. Jauh dari sana lebih kecil dari $1$. Singkatan t.a. berarti tidak ada.",
+          "ask": "Apa tanda $f'$ di dekat dan jauh dari asimtot?"
+        },
+        {
+          "do": "Turunkan lagi",
+          "skill": "t_high",
+          "why": "Pangkat tiga mengikuti tanda $#x-b#$, jadi kecekungan berganti saat melewati $x=#b#$. Tidak ada titik belok karena $f(#b#)$ tidak ada.",
+          "ask": "Bagaimana tanda turunan kedua di kedua sisi asimtot?",
+          "a": "2*k*a*a/(x-b)**3",
+          "l": "f''(x)="
+        },
+        {
+          "do": "Baca kecekungan",
+          "line": "f'':\\quad #s:t#\\ #s:t#\\ #s:t#\\ \\text{t.a.}\\ #s:s#\\ #s:s#\\ #s:s#",
+          "skill": "p_concave",
+          "why": "Di kanan asimtot penyebut positif, jadi tanda $f''$ sama dengan tanda $#2*k*a*a#$. Di kiri asimtot tandanya berlawanan.",
+          "ask": "Apa pengaruh tanda pembilang terhadap kecekungan tiap cabang?"
+        }
+      ],
+      "params": {
+        "k": [
+          -1,
+          1
+        ],
+        "a": "1..4",
+        "b": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

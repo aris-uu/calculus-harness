@@ -1,0 +1,211 @@
+{
+  "owner": "i_area_y",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas daerah yang dibatasi parabola $x=y^2+#a#$ dan garis $x=#a+b*b#$?",
+      "ans": "4*b**3/3",
+      "bad": {
+        "2*b**3/3": [
+          "",
+          "Itu baru bagian di atas sumbu-$x$. Di bawahnya ada bagian yang sama besar."
+        ],
+        "-4*b**3/3": [
+          "",
+          "Luas tidak mungkin negatif. Di $y=0$, mana yang lebih kanan: garis atau parabola?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari titik potongnya",
+          "line": "y^2+#a#=#a+b*b#\\ \\Rightarrow\\ y=\\pm #b#",
+          "skill": "c_meet",
+          "why": "Kurangi kedua ruas dengan $#a#$, jadi $y^2=#b*b#$.",
+          "ask": "Di titik potong, nilai $x$ keduanya sama. Berapa $y$-nya?"
+        },
+        {
+          "do": "Kanan dikurangi kiri",
+          "line": "#a+b*b#-(y^2+#a#)=#b*b#-y^2",
+          "why": "Coba $y=0$: garisnya di $x=#a+b*b#$, parabolanya di $x=#a#$. Jadi garisnya di kanan.",
+          "ask": "Kurva mana yang di kanan? Berapa selisihnya?",
+          "a": "b**2-y**2"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "A=\\int_{-#b#}^{#b#}(#b*b#-y^2)\\,dy",
+          "why": "Batasnya nilai $y$ di kedua titik potong.",
+          "ask": "Dari $y$ berapa sampai $y$ berapa daerahnya?"
+        },
+        {
+          "do": "Pakai simetri",
+          "line": "A=2\\int_0^{#b#}(#b*b#-y^2)\\,dy",
+          "skill": "i_sym",
+          "why": "Bagian di atas dan di bawah sumbu-$x$ sama besar.",
+          "ask": "$#b*b#-y^2$ fungsi genap. Bagaimana menghitungnya dari satu sisi saja?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "A=2\\left[#b*b#y-\\frac{y^3}{3}\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru.",
+          "ask": "Apa antiturunan $#b*b#-y^2$ terhadap $y$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "A=2\\left(#b**3#-\\frac{#b**3#}{3}\\right)=#4*b**3/3#",
+          "skill": "i_ftc2",
+          "why": "$#b*b#\\cdot #b#=#b**3#$. Di $y=0$ kedua sukunya nol.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "4*b**3/3",
+          "l": "A="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "4*b**3/3"
+        },
+        "solve": [
+          "y",
+          [
+            "-b",
+            "b"
+          ]
+        ],
+        "integral": [
+          "b**2-y**2",
+          "y",
+          "-b",
+          "b"
+        ]
+      },
+      "params": {
+        "a": "1..5",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Daerah di antara parabola $x=y^2$ dan garis $x=y+#a*(a+1)#$ diiris mendatar. Integral mana yang memberi luasnya?",
+      "right": "$\\int_{-#a#}^{#a+1#}(y+#a*(a+1)#-y^2)\\,dy$",
+      "wrongs": [
+        [
+          "$\\int_{-#a#}^{#a+1#}(y^2-y-#a*(a+1)#)\\,dy$",
+          "",
+          "Urutannya terbalik. Di $y=0$, garisnya di $x=#a*(a+1)#$ dan parabolanya di $x=0$."
+        ],
+        [
+          "$\\int_0^{#(a+1)**2#}2\\sqrt{x}\\,dx$",
+          "i_area",
+          "Itu irisan tegak yang hanya memakai parabola. Sisi kanan daerahnya dibatasi garis."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Samakan kedua kurva",
+          "line": "y^2=y+#a*(a+1)#\\ \\Rightarrow\\ y^2-y-#a*(a+1)#=0",
+          "skill": "c_meet",
+          "why": "Pindahkan semuanya ke satu ruas.",
+          "ask": "Di titik potong, nilai $x$ keduanya sama. Persamaan apa yang didapat?"
+        },
+        {
+          "do": "Cari titik potongnya",
+          "line": "(y+#a#)(y-#a+1#)=0\\ \\Rightarrow\\ y=-#a#\\ \\text{atau}\\ y=#a+1#",
+          "skill": "b_poly_roots",
+          "why": "Kedua nilai $y$ ini menjadi batas integral.",
+          "ask": "Faktorkan. Kapan hasilnya nol?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "A=\\int_{-#a#}^{#a+1#}(y+#a*(a+1)#-y^2)\\,dy",
+          "why": "Coba $y=0$: garisnya di $x=#a*(a+1)#$, parabolanya di $x=0$. Kanan dikurangi kiri.",
+          "ask": "Kurva mana yang di kanan?"
+        }
+      ],
+      "params": {
+        "a": "1..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa luas daerah di antara parabola $x=y^2$ dan garis $x=#a#y$?",
+      "ans": "a**3/6",
+      "bad": {
+        "-a**3/6": [
+          "",
+          "Luas tidak mungkin negatif. Di $y=1$, mana yang lebih kanan: garis atau parabola?"
+        ],
+        "a**3/2": [
+          "",
+          "Itu luas antara sumbu-$y$ dan garisnya. Di sebelah kiri, daerahnya dibatasi parabola."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Samakan kedua kurva",
+          "line": "y^2=#a#y\\ \\Rightarrow\\ y^2-#a#y=0",
+          "skill": "c_meet",
+          "why": "Pindahkan $#a#y$ ke kiri. Jangan dibagi $y$, karena $y=0$ akan hilang.",
+          "ask": "Di titik potong, nilai $x$ keduanya sama. Persamaan apa yang didapat?"
+        },
+        {
+          "do": "Cari titik potongnya",
+          "line": "y(y-#a#)=0\\ \\Rightarrow\\ y=0\\ \\text{atau}\\ y=#a#",
+          "skill": "b_poly_roots",
+          "why": "Perkalian bernilai nol kalau salah satu faktornya nol.",
+          "ask": "Faktorkan $y^2-#a#y$. Kapan hasilnya nol?"
+        },
+        {
+          "do": "Kanan dikurangi kiri",
+          "line": "#a#y-y^2",
+          "why": "Coba $y=1$: garisnya di $x=#a#$, parabolanya di $x=1$. Jadi garisnya di kanan.",
+          "ask": "Kurva mana yang di kanan? Berapa selisihnya?",
+          "a": "a*y-y**2"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "A=\\int_0^{#a#}(#a#y-y^2)\\,dy",
+          "why": "Batasnya nilai $y$ di kedua titik potong.",
+          "ask": "Dari $y$ berapa sampai $y$ berapa daerahnya?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "A=\\left[\\frac{#a#y^2}{2}-\\frac{y^3}{3}\\right]_0^{#a#}",
+          "skill": "p_anti",
+          "why": "Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru.",
+          "ask": "Apa antiturunan $#a#y-y^2$ terhadap $y$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "A=\\frac{#a**3#}{2}-\\frac{#a**3#}{3}=#a**3/6#",
+          "skill": "i_ftc2",
+          "why": "$\\frac{#a#\\cdot #a#^2}{2}=\\frac{#a**3#}{2}$. Di $y=0$ kedua sukunya nol.",
+          "ask": "Berapa hasilnya setelah $#a#$ dan $0$ dimasukkan?",
+          "a": "a**3/6",
+          "l": "A="
+        }
+      ],
+      "work": {
+        "vals": {
+          "w(y)": "a*y-y**2",
+          "A": "a**3/6"
+        },
+        "solve": [
+          "y",
+          [
+            0,
+            "a"
+          ]
+        ],
+        "integral": [
+          "a*y-y**2",
+          "y",
+          0,
+          "a"
+        ]
+      },
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

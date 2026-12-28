@@ -1,0 +1,95 @@
+{
+  "owner": "x_lk1_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\dfrac{#c#}{#x+a#}$. Dengan definisi turunan, sederhanakan $\\dfrac{f(x + h) - f(x)}{h}$ sampai $h$ di penyebut tercoret, lalu tentukan $f'(x)$.",
+      "ans": [
+        "-c/((x+h+a)*(x+a))",
+        "-c/(x+a)**2"
+      ],
+      "bad": {
+        "c/((x+h+a)*(x+a))": [
+          "b_dist_sub",
+          "Periksa tandanya: $(#x+a#) - (x + h #+a#)$ menyisakan $-h$."
+        ],
+        "c/(x+a)**2": [
+          "b_dist_sub",
+          "Periksa tandanya: $(#x+a#) - (x + h #+a#)$ menyisakan $-h$."
+        ],
+        "-c*h/((x+h+a)*(x+a))": [
+          "a_fr_div",
+          "Pembilangnya benar, tetapi semuanya masih dibagi $h$."
+        ],
+        "c/h**2": [
+          "c_fn_xh",
+          "$f(x + h) - f(x)$ tidak sama dengan $f(h)$. Ganti setiap $x$ di rumus $f$ dengan $x + h$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{f(x + h) - f(x)}{h} =$",
+        "$f'(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis $f(x + h)$",
+          "line": "f(x + h) = \\frac{#c#}{x + h #+a#}",
+          "skill": "c_fn_xh",
+          "why": "Setiap $x$ diganti dengan $x + h$.",
+          "ask": "Apa arti $f(x + h)$?"
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "f(x + h) - f(x) = \\frac{#c#(#x+a#) - #c#(x + h #+a#)}{(x + h #+a#)(#x+a#)}",
+          "skill": "b_rat_add",
+          "why": "Penyebut bersamanya hasil kali kedua penyebut.",
+          "ask": "Bagaimana kedua pecahan dikurangkan?"
+        },
+        {
+          "do": "Sederhanakan pembilang",
+          "line": "\\frac{-#c#h}{(x + h #+a#)(#x+a#)}",
+          "skill": "b_dist_sub",
+          "why": "Semua suku tanpa $h$ saling menghapus.",
+          "ask": "Apa yang tersisa di pembilang?"
+        },
+        {
+          "do": "Bagi dengan $h$",
+          "skill": "b_rat_cancel",
+          "why": "$h \\neq 0$ selama limitnya belum diambil.",
+          "ask": "Apa yang tercoret?",
+          "a": "-c/((x+h+a)*(x+a))",
+          "l": "\\frac{f(x + h) - f(x)}{h} ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "t_def",
+          "why": "$x + h #+a#$ menuju $#x+a#$.",
+          "ask": "Apa yang terjadi kalau $h \\to 0$?",
+          "a": "-c/(x+a)**2",
+          "l": "f'(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "c/(x+a)",
+          "f(x+h)": "c/(x+h+a)",
+          "D_h": "-c/((x+h+a)*(x+a))",
+          "f'(x)": "-c/(x+a)**2"
+        }
+      },
+      "params": {
+        "c": "2..7",
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

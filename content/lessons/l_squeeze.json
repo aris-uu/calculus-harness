@@ -1,0 +1,30 @@
+{
+  "skill": "l_squeeze",
+  "idea": "Kalau $g(x)$ selalu berada di antara $f(x)$ dan $h(x)$ di sekitar $c$, dan keduanya menuju $L$ yang sama, $g(x)$ ikut menuju $L$. Pada gambar, $x \\sin\\dfrac1x$ terus berayun, tetapi terjepit di antara $-|x|$ dan $|x|$.",
+  "rule": "f(x) \\leq g(x) \\leq h(x),\\ \\ \\lim_{x\\to c} f(x) = \\lim_{x\\to c} h(x) = L \\ \\Rightarrow\\ \\lim_{x\\to c} g(x) = L",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -1,
+      1
+    ],
+    "y": [
+      -1,
+      1
+    ],
+    "fns": [
+      "x*sin(1/x)",
+      {
+        "e": "abs(x)",
+        "dash": 1,
+        "c": 2
+      },
+      {
+        "e": "-abs(x)",
+        "dash": 1,
+        "c": 2
+      }
+    ]
+  },
+  "trap": "Memakai pengapit yang limitnya berbeda. Dari $-1 \\leq g(x) \\leq 1$ saja tidak bisa disimpulkan apa pun tentang limitnya."
+}

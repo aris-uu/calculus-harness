@@ -1,0 +1,99 @@
+{
+  "owner": "b_eval",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#x + #b#$ untuk $x = #v#$.",
+      "ans": "a*v+b",
+      "bad": {
+        "a*(v+b)": [
+          "a_order",
+          "Kamu menambahkan $#b#$ sebelum mengalikan. Adakah kurung yang meminta itu?"
+        ],
+        "a+v+b": [
+          "b_var",
+          "$#a#x$ kamu baca sebagai $#a#+x$. Apa arti angka yang menempel pada huruf?"
+        ],
+        "10*a+v+b": [
+          "b_var",
+          "$#a#x$ kamu baca sebagai $#10*a+v#$. Tulis dulu tanda kalinya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti x",
+          "line": "#a#\\cdot#v#+#b#",
+          "skill": "b_var",
+          "why": "$#a#x$ berarti $#a#$ kali $x$.",
+          "ask": "Seperti apa ekspresinya setelah $x$ diganti?"
+        },
+        {
+          "do": "Kalikan dulu",
+          "skill": "a_order",
+          "why": "$#b#$ hanya ditambahkan sekali. Ia bukan bagian dari yang dikali $#a#$.",
+          "ask": "Bagian mana yang dihitung lebih dulu?",
+          "a": "a*v",
+          "l": "#a#\\cdot#v# ="
+        },
+        {
+          "do": "Tambahkan",
+          "skill": "a_add",
+          "why": "Hanya penjumlahan yang tersisa.",
+          "ask": "Berapa setelah ditambah $#b#$?",
+          "a": "a*v+b",
+          "l": "#a#x+#b# ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "3..9",
+        "v": "3..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $x^2 + #a#x$ untuk $x = #v#$.",
+      "ans": "v**2+a*v",
+      "bad": {
+        "2*v+a*v": [
+          "a_pow",
+          "Suku $#a#x$ sudah benar. $#v#^2$ kamu hitung sebagai $2\\times#v#$. Apa yang dikalikan pada kuadrat?"
+        ],
+        "v**2+a+v": [
+          "b_var",
+          "Kuadratnya sudah benar. Pada $#a#x$ kamu menjumlahkan $#a#$ dan $#v#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung kuadratnya",
+          "skill": "a_pow",
+          "why": "$#v#^2$ berarti $#v#\\times#v#$.",
+          "ask": "Berapa $x^2$ untuk nilai $x$ ini?",
+          "a": "v**2",
+          "l": "#v#^2 ="
+        },
+        {
+          "do": "Hitung suku kedua",
+          "skill": "b_var",
+          "why": "Kedua $x$ mewakili bilangan yang sama, jadi keduanya diganti $#v#$.",
+          "ask": "Berapa $#a#x$ untuk nilai $x$ yang sama?",
+          "a": "a*v",
+          "l": "#a#\\cdot#v# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "a_add",
+          "why": "Penjumlahan dikerjakan setelah pangkat dan perkalian selesai.",
+          "ask": "Berapa jumlah kedua suku?",
+          "a": "v**2+a*v",
+          "l": "x^2+#a#x ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "v": "3..6"
+      }
+    }
+  ]
+}

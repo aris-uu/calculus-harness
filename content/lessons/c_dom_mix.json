@@ -1,0 +1,7 @@
+{
+  "skill": "c_dom_mix",
+  "idea": "Satu masukan harus memenuhi semua syarat sekaligus. Kalau akar menjadi penyebut, nilai akarnya juga harus tak nol.",
+  "rule": "\\frac1{\\sqrt{u}}\\ \\text{real dan terdefinisi}\\iff u>0",
+  "trap": "Periksa apakah akar ada di pembilang atau penyebut sebelum membuang titik batas.",
+  "ex": 1
+}

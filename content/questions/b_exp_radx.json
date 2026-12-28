@@ -1,0 +1,143 @@
+{
+  "owner": "b_exp_radx",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{1}{#s:r[0]#}$ sama dengan",
+      "right": "$#v#^{-1/#r[1]#}$",
+      "wrongs": [
+        [
+          "$#v#^{1/#r[1]#}$",
+          "b_exp_neg",
+          "Itu akarnya sendiri. Akarnya ada di penyebut, jadi apa tanda pangkatnya?"
+        ],
+        [
+          "$#v#^{-#r[1]#}$",
+          "b_exp_fr",
+          "Tanda minusnya sudah benar. Akar pangkat $#r[1]#$ sama dengan pangkat berapa?"
+        ],
+        [
+          "$-#v#^{1/#r[1]#}$",
+          "b_exp_neg",
+          "Pangkatnya sudah pecahan. Tanda minus seharusnya di pangkat. Coba $#v#=1$. Bentuk awal bernilai $1$."
+        ]
+      ],
+      "where": "str(v)==r[2]",
+      "steps": [
+        {
+          "do": "Ubah akarnya",
+          "line": "\\frac{1}{#s:r[0]#}=\\frac{1}{#v#^{1/#r[1]#}}",
+          "skill": "b_exp_fr",
+          "why": "Jenis akarnya menjadi penyebut pangkat.",
+          "ask": "Pangkat berapa yang sama dengan akar itu?"
+        },
+        {
+          "do": "Naikkan ke pembilang",
+          "line": "#v#^{-1/#r[1]#}",
+          "skill": "b_exp_negx",
+          "why": "Hanya tandanya yang berganti.",
+          "ask": "Apa yang berubah saat pangkat naik dari penyebut?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\sqrt{x}",
+            2,
+            "x"
+          ],
+          [
+            "\\sqrt[3]{x}",
+            3,
+            "x"
+          ],
+          [
+            "\\sqrt[4]{x}",
+            4,
+            "x"
+          ],
+          [
+            "\\sqrt{t}",
+            2,
+            "t"
+          ],
+          [
+            "\\sqrt[3]{t}",
+            3,
+            "t"
+          ],
+          [
+            "\\sqrt{u}",
+            2,
+            "u"
+          ],
+          [
+            "\\sqrt[3]{u}",
+            3,
+            "u"
+          ],
+          [
+            "\\sqrt[5]{u}",
+            5,
+            "u"
+          ]
+        ],
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "u"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{#a#}{\\sqrt[#n#]{x^#m#}}$ sama dengan",
+      "right": "$#a#x^{-#m#/#n#}$",
+      "wrongs": [
+        [
+          "$#a#x^{-#n#/#m#}$",
+          "b_exp_fr",
+          "Tanda dan koefisiennya sudah benar. Pecahannya terbalik: jenis akar menjadi penyebut."
+        ],
+        [
+          "$#a#x^{#m#/#n#}$",
+          "b_exp_neg",
+          "Pecahannya sudah benar. Akarnya ada di penyebut, jadi pangkatnya harus berganti tanda saat naik."
+        ],
+        [
+          "$\\dfrac{1}{#a#}x^{-#m#/#n#}$",
+          "b_exp_negx",
+          "Pangkatnya sudah benar. Angka $#a#$ sudah di pembilang. Apakah ia ikut pindah?"
+        ]
+      ],
+      "where": "m<n and gcd(m,n)==1",
+      "steps": [
+        {
+          "do": "Ubah akarnya",
+          "line": "\\frac{#a#}{x^{#m#/#n#}}",
+          "skill": "b_exp_fr",
+          "why": "$#m#$ tetap menjadi pembilang pangkat, dan jenis akar $#n#$ menjadi penyebutnya.",
+          "ask": "Bagaimana menulis akar itu sebagai pangkat pecahan?"
+        },
+        {
+          "do": "Naikkan ke pembilang",
+          "line": "#a#x^{-#m#/#n#}",
+          "skill": "b_exp_negx",
+          "why": "Bentuk seperti ini siap diturunkan dengan aturan pangkat.",
+          "ask": "Faktor mana yang pindah, dan apa yang berubah?"
+        }
+      ],
+      "params": {
+        "a": "2..12",
+        "m": "2..4",
+        "n": "3..5"
+      }
+    }
+  ]
+}

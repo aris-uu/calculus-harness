@@ -1,0 +1,90 @@
+{
+  "owner": "b_param",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $#a#x + k = #b#$ dan $x = #v#$ adalah penyelesaiannya, berapa $k$?",
+      "ans": "b-a*v",
+      "bad": {
+        "b+a*v": [
+          "b_eq2",
+          "Nilai $#a#x$ sudah benar. $#a*v#+k=#b#$, jadi apa yang harus dilakukan pada $#a*v#$?"
+        ],
+        "Piecewise((b-a-v, a*v-a-v>0),(nan,True))": [
+          "b_var",
+          "Kamu mengurangi $#a#$ dan $#v#$ satu per satu. $#a#x$ berarti $#a#$ kali $x$."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "steps": [
+        {
+          "do": "Masukkan x",
+          "skill": "b_eval",
+          "why": "Penyelesaian membuat persamaannya benar, jadi $x$ boleh diganti $#v#$.",
+          "ask": "Bagian mana yang nilainya sudah bisa dihitung?",
+          "a": "a*v",
+          "l": "#a#x ="
+        },
+        {
+          "do": "Selesaikan untuk k",
+          "skill": "b_eq1",
+          "why": "Sekarang hanya $k$ yang belum diketahui. Kurangi kedua ruas dengan $#a*v#$.",
+          "ask": "Berapa yang harus ditambahkan pada $#a*v#$ supaya menjadi $#b#$?",
+          "a": "b-a*v",
+          "l": "k ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..15",
+        "v": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $k$ agar $#a# - k + #b#x = 0$ ketika $x = 0$?",
+      "ans": "a",
+      "bad": {
+        "-a": [
+          "",
+          "Masukkan $k=-#a#$: $#a#-(-#a#)=#2*a#$, bukan nol."
+        ],
+        "0": [
+          "",
+          "Yang bernilai nol adalah $x$. Berapa $k$ supaya $#a#-k$ menjadi nol?"
+        ],
+        "a+b": [
+          "b_eval",
+          "Kamu menghitung $#b#x$ sebagai $#b#$. Berapa $#b#\\cdot0$?"
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "steps": [
+        {
+          "do": "Masukkan x",
+          "skill": "a_zero",
+          "why": "Suku itu hilang, dan tersisa $#a#-k=0$.",
+          "ask": "Berapa $#b#x$ saat $x=0$?",
+          "a": "0",
+          "l": "#b#x ="
+        },
+        {
+          "do": "Selesaikan untuk k",
+          "skill": "b_eq2",
+          "why": "Selisih dua bilangan nol tepat saat keduanya sama.",
+          "ask": "Kapan $#a#-k$ menjadi nol?",
+          "a": "a",
+          "l": "k ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..5"
+      }
+    }
+  ]
+}

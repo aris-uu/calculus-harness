@@ -1,0 +1,78 @@
+{
+  "owner": "c_decomp3",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$y = \\cos^{#n#}(#a#x)$ dihitung dengan urutan",
+      "right": "kali $#a#$, lalu $\\cos$, lalu pangkat $#n#$",
+      "wrongs": [
+        [
+          "kali $#a#$, lalu pangkat $#n#$, lalu $\\cos$",
+          "",
+          "Pangkat yang menempel pada nama fungsi berlaku pada hasilnya."
+        ],
+        [
+          "$\\cos$, lalu pangkat $#n#$, lalu kali $#a#$",
+          "",
+          "Faktor $#a#$ berada di dalam kurung. Kapan ia bekerja?"
+        ],
+        [
+          "pangkat $#n#$, lalu kali $#a#$, lalu $\\cos$",
+          "",
+          "Pangkat $#n#$ tidak menempel pada $x$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Baca sudut",
+          "line": "u=#a#x",
+          "skill": "d_trig_fn",
+          "why": "Angka $#a#$ mengalikan $x$ sebelum cosinus dihitung.",
+          "ask": "Ekspresi mana yang diterima cosinus?"
+        },
+        {
+          "do": "Baca pangkat",
+          "line": "v=\\cos u,\\qquad y=v^{#n#}",
+          "skill": "d_trig_pow",
+          "why": "Notasi $\\cos^{#n#}u$ berarti $(\\cos u)^{#n#}$.",
+          "ask": "Apa yang dipangkatkan setelah itu?"
+        }
+      ],
+      "params": {
+        "a": "3..7",
+        "n": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$y = \\sin(x^{#n#} + #a#)$. Fungsi paling luar adalah",
+      "right": "$\\sin$",
+      "wrongs": [
+        [
+          "pangkat $#n#$",
+          "",
+          "Pangkat itu bekerja lebih dulu pada $x$."
+        ],
+        [
+          "tambah $#a#$",
+          "",
+          "Setelah ditambah $#a#$, operasi apa yang masih tersisa?"
+        ],
+        [
+          "tidak ada, ini perkalian",
+          "",
+          "Nama fungsi $\\sin$ memerlukan satu masukan. Apa isi kurungnya?"
+        ]
+      ],
+      "msg": "Seluruh $x^{#n#}+#a#$ menjadi satu sudut, sehingga sinus dihitung terakhir.",
+      "params": {
+        "n": "2..4",
+        "a": "1..6"
+      }
+    }
+  ]
+}

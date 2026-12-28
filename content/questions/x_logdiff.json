@@ -1,0 +1,171 @@
+{
+  "owner": "x_logdiff",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x > 0$, $y = (x^2 + #a#)^{#m#}(x + #b#)^{#n#}$. Tentukan $\\dfrac{y'}{y}$ dengan turunan logaritmik.",
+      "ans": "2*m*x/(x**2+a)+n/(x+b)",
+      "bad": {
+        "m/(x**2+a)+n/(x+b)": [
+          "t_chain",
+          "Suku kedua benar. Turunan $x^2 + #a#$ belum dikalikan pada suku pertama."
+        ],
+        "2*m*x/(x**2+a)*n/(x+b)": [
+          "e_log_prod",
+          "$\\ln$ mengubah hasil kali menjadi jumlah, jadi kedua turunan dijumlahkan."
+        ],
+        "2*x/(x**2+a)+1/(x+b)": [
+          "e_log_pow",
+          "Pangkat $#m#$ dan $#n#$ turun ke depan $\\ln$ sebagai pengali. Ke mana perginya?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{y'}{y} =$"
+      ],
+      "where": "m!=n",
+      "steps": [
+        {
+          "do": "Ambil ln",
+          "line": "\\ln y = #m#\\ln(x^2 + #a#) + #n#\\ln(x + #b#)",
+          "skill": "e_log_exp",
+          "why": "Hasil kali menjadi jumlah, pangkat menjadi pengali.",
+          "ask": "Bagaimana $\\ln$ dari hasil kali dan pangkat diurai?",
+          "a": "m*log(x**2+a)+n*log(x+b)",
+          "l": "\\ln y ="
+        },
+        {
+          "do": "Turunkan ruas kiri",
+          "line": "\\frac{d}{dx}\\ln y = \\frac{y'}{y}",
+          "skill": "t_implicit",
+          "why": "Aturan rantai: $\\frac{1}{y}$ dikali turunan $y$.",
+          "ask": "$y$ bergantung pada $x$. Berapa turunan $\\ln y$?"
+        },
+        {
+          "do": "Turunkan ruas kanan",
+          "skill": "x_ln_d",
+          "why": "Turunan $\\ln u$ adalah $\\frac{u'}{u}$, dan $#m#\\cdot 2x = #2*m#x$.",
+          "ask": "Berapa turunan tiap suku di kanan?",
+          "a": "2*m*x/(x**2+a)+n/(x+b)",
+          "l": "\\frac{y'}{y} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\ln y": "m*log(x**2+a)+n*log(x+b)",
+          "\\frac{y'}{y}": "2*m*x/(x**2+a)+n/(x+b)"
+        }
+      },
+      "params": {
+        "a": "1..6",
+        "b": "1..6",
+        "m": "2..5",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $y = \\dfrac{(x + 1)^{#m#}\\sqrt{#2*b*j#x + #b*b#}}{(x^2 + 1)^{#n#}}$. Berapa $y'$ di $x = 0$?",
+      "ans": "m*b+j",
+      "bad": {
+        "m+Rational(j,b)": [
+          "x_logdiff",
+          "Itu $\\frac{y'}{y}$ di $x = 0$. Kalikan dengan nilai $y$ di sana."
+        ],
+        "m*b+2*j": [
+          "e_log_pow",
+          "Hampir. Akar memberi faktor $\\frac{1}{2}$ di depan $\\ln(#2*b*j#x + #b*b#)$."
+        ],
+        "b": [
+          "t_at",
+          "Itu nilai $y$ di $x = 0$, bukan turunannya."
+        ]
+      },
+      "labels": [
+        "$y'(0) =$"
+      ],
+      "steps": [
+        {
+          "do": "Ambil ln",
+          "line": "\\ln y = #m#\\ln(x + 1) + \\frac{1}{2}\\ln(#2*b*j#x + #b*b#) - #n#\\ln(x^2 + 1)",
+          "skill": "e_log_exp",
+          "why": "Akar menjadi pengali setengah, penyebut menjadi pengurang.",
+          "ask": "Bagaimana akar dan penyebut muncul setelah diambil $\\ln$?"
+        },
+        {
+          "do": "Turunkan",
+          "line": "\\frac{y'}{y} = \\frac{#m#}{x + 1} + \\frac{#b*j#}{#2*b*j#x + #b*b#} - \\frac{#2*n#x}{x^2 + 1}",
+          "skill": "x_ln_d",
+          "why": "Setiap suku memakai $\\frac{u'}{u}$.",
+          "ask": "Berapa turunan kedua ruas?",
+          "a": "m/(x+1)+b*j/(2*b*j*x+b*b)-2*n*x/(x**2+1)",
+          "l": "\\frac{y'}{y} ="
+        },
+        {
+          "do": "Isi $x = 0$",
+          "skill": "b_eval",
+          "why": "Suku terakhir menjadi $0$, dan $\\frac{#b*j#}{#b*b#} = #Rational(j,b)#$.",
+          "ask": "Berapa nilai ruas kanan di $x = 0$?",
+          "a": "m+Rational(j,b)",
+          "l": "\\frac{y'(0)}{y(0)} ="
+        },
+        {
+          "do": "Nilai $y$ di sana",
+          "skill": "a_sqrt",
+          "why": "$1^{#m#}\\cdot\\sqrt{#b*b#} = #b#$, dibagi $1$.",
+          "ask": "Berapa $y$ saat $x = 0$?",
+          "a": "b",
+          "l": "y(0) ="
+        },
+        {
+          "do": "Kalikan dengan $y$",
+          "why": "$#b#\\left(#m# + #Rational(j,b)#\\right)$.",
+          "ask": "Bagaimana mendapatkan $y'$ dari $\\frac{y'}{y}$?",
+          "a": "m*b+j",
+          "l": "y'(0) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y(0)": "b",
+          "\\frac{y'(0)}{y(0)}": "m+Rational(j,b)",
+          "y'(0)": "m*b+j",
+          "\\ln y": "m*log(x+1)+log(2*b*j*x+b*b)/2-n*log(x**2+1)"
+        }
+      },
+      "params": {
+        "m": "2..5",
+        "b": "2..4",
+        "j": "1..3",
+        "n": "2..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk fungsi mana mengambil $\\ln$ kedua ruas membuat turunannya lebih mudah?",
+      "right": "$y = \\dfrac{(x + #a#)^5\\sqrt{x + 1}}{x^#n#}$",
+      "wrongs": [
+        [
+          "$y = (x + #a#)^5 + \\sqrt{x + 1}$",
+          "e_log_not",
+          "$\\ln$ dari jumlah tidak bisa diurai. Turunkan saja suku demi suku."
+        ],
+        [
+          "$y = \\sin(x^#n# + #a#)$",
+          "c_decomp",
+          "Tidak ada hasil kali, hasil bagi, atau pangkat yang bisa diurai. Aturan rantai sudah cukup."
+        ],
+        [
+          "$y = x^#n# - #a#x$",
+          "e_log_not",
+          "$\\ln(x^#n# - #a#x)$ tidak menjadi $\\ln x^#n# - \\ln #a#x$. Turunkan langsung."
+        ]
+      ],
+      "msg": "Semuanya hasil kali, hasil bagi, dan pangkat, jadi $\\ln y$ terurai menjadi tiga suku sederhana.",
+      "params": {
+        "a": "2..9",
+        "n": "2..4"
+      }
+    }
+  ]
+}

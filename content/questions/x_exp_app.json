@@ -1,0 +1,239 @@
+{
+  "owner": "x_exp_app",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f(x) = #c#xe^{-x/#a#}$ punya satu titik maksimum. Tentukan $x$ dan nilai maksimumnya.",
+      "ans": [
+        "a",
+        "a*c/E"
+      ],
+      "bad": {
+        "0": [
+          "p_crit",
+          "$x = 0$ adalah tempat $f(x) = 0$. Titik maksimum dicari dari $f'(x) = 0$."
+        ],
+        "-a": [
+          "t_chain",
+          "Turunan $e^{-x/#a#}$ membawa tanda minus. Periksa tanda di dalam kurung."
+        ],
+        "1": [
+          "t_chain",
+          "Turunan pangkat $-\\frac{x}{#a#}$ adalah $-\\frac{1}{#a#}$, bukan $-1$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$x =$",
+        "$f_{\\text{maks}} =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan",
+          "line": "f'(x) = #c#e^{-x/#a#} - \\frac{#c#x}{#a#}e^{-x/#a#}",
+          "skill": "t_prod",
+          "why": "Hasil kali $#c#x$ dan $e^{-x/#a#}$. Turunan pangkatnya $-\\frac{1}{#a#}$.",
+          "ask": "Aturan apa yang dipakai?",
+          "a": "c*exp(-x/a)-c*x/a*exp(-x/a)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Faktorkan",
+          "line": "f'(x) = #c#e^{-x/#a#}\\left(1 - \\frac{x}{#a#}\\right)",
+          "skill": "b_fac_common",
+          "why": "Setelah difaktorkan, nol dan tandanya mudah dibaca.",
+          "ask": "Faktor apa yang ada di kedua suku?",
+          "a": "c*(1-x/a)*exp(-x/a)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Cari titik kritis",
+          "line": "1 - \\frac{x}{#a#} = 0 \\;\\Rightarrow\\; x = #a#",
+          "skill": "p_crit",
+          "why": "$e^{-x/#a#}$ tidak pernah nol.",
+          "ask": "Faktor mana yang bisa nol?",
+          "a": "a",
+          "l": "x ="
+        },
+        {
+          "do": "Periksa tanda",
+          "line": "x < #a#: f' > 0, \\qquad x > #a#: f' < 0",
+          "skill": "p_first",
+          "why": "Naik lalu turun, jadi maksimum.",
+          "ask": "Bagaimana tanda $f'$ di kiri dan kanan?"
+        },
+        {
+          "do": "Hitung nilainya",
+          "line": "f(#a#) = #c#\\cdot #a#\\cdot e^{-1} = \\frac{#a*c#}{e}",
+          "skill": "c_fn_eval",
+          "why": "Pangkatnya $-\\frac{#a#}{#a#} = -1$.",
+          "ask": "Berapa $f(#a#)$?",
+          "a": "a*c/E",
+          "l": "f(#a#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "c*(1-x/a)*exp(-x/a)"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..9",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f(x) = #c#x^{#n#}\\ln x$ dengan $x > 0$ punya satu titik minimum. Tentukan $x$ dan nilai minimumnya.",
+      "ans": [
+        "exp(Rational(-1,n))",
+        "-c/(n*E)"
+      ],
+      "bad": {
+        "1": [
+          "p_crit",
+          "$x = 1$ adalah nol dari $\\ln x$, yaitu tempat $f(x) = 0$. Cari nol dari $f'$."
+        ],
+        "exp(Rational(1,n))": [
+          "e_eq_log",
+          "$#n#\\ln x + 1 = 0$ memberi $\\ln x = -\\frac{1}{#n#}$. Periksa tandanya."
+        ],
+        "Rational(-1,n)": [
+          "e_eq_log",
+          "Itu $\\ln x$, belum $x$. Selain itu $x$ harus positif."
+        ],
+        "0": [
+          "e_dom",
+          "$x = 0$ tidak termasuk daerah asal $\\ln x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$x =$",
+        "$f_{\\min} =$"
+      ],
+      "where": "gcd(c,n)==1",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "line": "f'(x) = #c*n*x**(n-1)#\\ln x + #c*x**(n-1)#",
+          "skill": "x_ln_d",
+          "why": "Hasil kali. $x^{#n#}\\cdot\\frac{1}{x} = #x**(n-1)#$.",
+          "ask": "Aturan apa yang dipakai?",
+          "a": "c*n*x**(n-1)*log(x)+c*x**(n-1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Faktorkan",
+          "line": "f'(x) = #c*x**(n-1)#(#n#\\ln x + 1)",
+          "skill": "b_fac_common",
+          "why": "Untuk $x > 0$ faktor $#c*x**(n-1)#$ selalu positif.",
+          "ask": "Faktor apa yang ada di kedua suku?",
+          "a": "c*x**(n-1)*(n*log(x)+1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Cari titik kritis",
+          "line": "\\ln x = -\\frac{1}{#n#} \\;\\Rightarrow\\; x = e^{-1/#n#}",
+          "skill": "e_eq_log",
+          "why": "Pangkatkan $e$ di kedua ruas untuk membatalkan $\\ln$.",
+          "ask": "Kapan $#n#\\ln x + 1 = 0$?",
+          "a": "exp(Rational(-1,n))",
+          "l": "x ="
+        },
+        {
+          "do": "Periksa tanda",
+          "line": "x < e^{-1/#n#}: f' < 0, \\qquad x > e^{-1/#n#}: f' > 0",
+          "skill": "p_first",
+          "why": "$\\ln x$ selalu naik, jadi $#n#\\ln x + 1$ berganti dari negatif ke positif.",
+          "ask": "Bagaimana tanda $f'$ di kiri dan kanan?"
+        },
+        {
+          "do": "Hitung nilainya",
+          "line": "f_{\\min} = #c#\\left(e^{-1/#n#}\\right)^{#n#}\\cdot\\left(-\\frac{1}{#n#}\\right) = -\\frac{#c#}{#n#e}",
+          "skill": "b_exp_pow",
+          "why": "$\\left(e^{-1/#n#}\\right)^{#n#} = e^{-1}$.",
+          "ask": "Berapa $x^{#n#}$ dan $\\ln x$ di titik itu?",
+          "a": "-c/(n*E)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "c*x**(n-1)*(n*log(x)+1)"
+        },
+        "solve": [
+          "x",
+          [
+            "exp(Rational(-1,n))"
+          ]
+        ]
+      },
+      "params": {
+        "c": "2..7",
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "signs",
+      "prompt": "Turunan $f(x) = x^2e^{-x/#m#}$ adalah $f'(x) = \\dfrac{x(#2*m# - x)}{#m#}e^{-x/#m#}$. Lengkapi tabel tandanya.",
+      "points": [
+        "0",
+        "2*m"
+      ],
+      "rows": [
+        [
+          "x",
+          "-++",
+          "0+"
+        ],
+        [
+          "#2*m# - x",
+          "++-",
+          "+0"
+        ],
+        [
+          "$e^{-x/#m#}$",
+          "+++",
+          "++"
+        ],
+        [
+          "f'(x)",
+          "-+-",
+          "00"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari titik batas",
+          "line": "x = 0, \\quad x = #2*m#",
+          "skill": "p_crit",
+          "why": "$e^{-x/#m#}$ tidak pernah nol, jadi hanya kedua faktor lain yang menentukan.",
+          "ask": "Di mana $f'$ nol?"
+        },
+        {
+          "do": "Tanda tiap faktor",
+          "line": "x > 0 \\text{ dan } #2*m# - x > 0 \\iff 0 < x < #2*m#",
+          "skill": "b_sign",
+          "why": "Ambil satu titik uji di tiap selang, misalnya $x = -1$, $x = 1$, dan $x = #2*m+1#$.",
+          "ask": "Di selang mana tiap faktor positif?"
+        },
+        {
+          "do": "Kalikan tandanya",
+          "line": "f': \\; -,\\; +,\\; -",
+          "skill": "p_first",
+          "why": "$f$ turun, naik, lalu turun: minimum di $0$, maksimum di $#2*m#$.",
+          "ask": "Apa tanda hasil kalinya di tiap selang?"
+        }
+      ],
+      "params": {
+        "m": "2..13"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill": "a_neg_sub",
+  "idea": "Pengurangan membatalkan penjumlahan. Menambah $-3$ menggeser titik tiga satuan ke kiri, jadi mengurangi $-3$ menggesernya tiga satuan ke kanan.",
+  "rule": "a-b=a+(-b)",
+  "ex": 2,
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "ivs": [
+        [
+          -4,
+          -1,
+          true,
+          true
+        ]
+      ],
+      "lo": -5,
+      "hi": 1,
+      "pts": [
+        [
+          -4,
+          "Awal"
+        ],
+        [
+          -1,
+          "→"
+        ]
+      ]
+    }
+  },
+  "trap": "Pada $-16-9$, yang dikurangkan adalah $9$ positif. Dari $-16$ bergeraklah makin ke kiri."
+}

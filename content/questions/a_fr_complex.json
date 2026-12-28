@@ -1,0 +1,102 @@
+{
+  "owner": "a_fr_complex",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{\\frac{#a#}{#b#}}{#c#}$",
+      "ans": "Rational(a,b*c)",
+      "bad": {
+        "Rational(a*c,b)": [
+          "",
+          "Hasil itu mengalikan dengan $#c#$. Garis utama meminta pembagian dengan bilangan berapa?"
+        ]
+      },
+      "where": "gcd(a,b)==1 and gcd(a,c)==1",
+      "steps": [
+        {
+          "do": "Tentukan pembagi",
+          "line": "\\frac{\\frac{#a#}{#b#}}{#c#}=\\frac{#a#}{#b#}\\div#c#",
+          "skill": "a_fr_mean",
+          "why": "Garis yang lebih panjang membagi seluruh pecahan di atasnya dengan $#c#$.",
+          "ask": "Apa yang berada di bawah garis utama?",
+          "a": "c",
+          "l": "\\text{Pembagi} ="
+        },
+        {
+          "do": "Bagi rata",
+          "line": "\\frac{#a#}{#b#}\\times\\frac1{#c#}=\\frac{#a#}{#b*c#}",
+          "skill": "a_fr_div",
+          "why": "Membagi dengan $#c#$ sama dengan mengambil satu dari $#c#$ bagian sama besar.",
+          "ask": "Berapa hasil jika setiap bagian dibagi lagi menjadi $#c#$ bagian?",
+          "a": "Rational(a,b*c)",
+          "l": "\\frac{#a#}{#b#}\\times\\frac1{#c#} ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{1 + \\frac{#c#}{#a#}}{1 - \\frac{#c#}{#a#}}$",
+      "ans": "Rational(a+c,a-c)",
+      "bad": {
+        "-1": [
+          "",
+          "Kedua bagian positif karena $#c#/#a#<1$. Mungkinkah hasil baginya negatif?"
+        ],
+        "1": [
+          "",
+          "Bandingkan pembilang dan penyebut. Apakah menambah dan mengurangi pecahan yang sama memberi nilai yang sama?"
+        ],
+        "Rational(a-c,a+c)": [
+          "a_fr_div",
+          "Nilainya terbalik. Bagian atas lebih besar dari bagian bawah, jadi hasilnya harus lebih dari satu."
+        ]
+      },
+      "where": "c<a and gcd(a,c)==1",
+      "steps": [
+        {
+          "do": "Hitung pembilang",
+          "line": "1+\\frac{#c#}{#a#}=\\frac{#a#+#c#}{#a#}=\\frac{#a+c#}{#a#}",
+          "skill": "a_fr_addint",
+          "why": "Ganti satu utuh dengan $#a#/#a#$ agar bagian-bagiannya seukuran.",
+          "ask": "Berapa nilai bagian atas dengan penyebut $#a#$?",
+          "a": "(a+c)/a",
+          "l": "1+\\frac{#c#}{#a#} ="
+        },
+        {
+          "do": "Hitung penyebut",
+          "line": "1-\\frac{#c#}{#a#}=\\frac{#a#-#c#}{#a#}=\\frac{#a-c#}{#a#}",
+          "skill": "a_fr_addint",
+          "why": "Di sini bagian sebesar $#c#/#a#$ diambil dari satu utuh.",
+          "ask": "Berapa nilai bagian bawah dengan penyebut $#a#$?",
+          "a": "(a-c)/a",
+          "l": "1-\\frac{#c#}{#a#} ="
+        },
+        {
+          "do": "Bagi keduanya",
+          "line": "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#}=#(a+c)/(a-c)#",
+          "skill": "a_fr_div",
+          "why": "Membagi dua jumlah dalam satuan yang sama cukup dengan membandingkan banyaknya bagian. Faktor $#a#$ saling meniadakan.",
+          "ask": "Pecahan mana yang dibalik saat membagi?",
+          "a": "Rational(a+c,a-c)",
+          "l": "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "1+\\frac{#c#}{#a#}": "(a+c)/a",
+          "1-\\frac{#c#}{#a#}": "(a-c)/a",
+          "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#}": "Rational(a+c,a-c)"
+        }
+      },
+      "params": {
+        "a": "3..12",
+        "c": "1..4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_simp",
+  "idea": "Faktorkan dulu pembilang dan penyebutnya. Faktor yang sama di atas dan di bawah hasil baginya $1$, jadi boleh dicoret.",
+  "rule": "\\frac{(x-a)(x+b)}{(x-a)(x+c)}=\\frac{x+b}{x+c}\\quad(x\\ne a)",
+  "ex": 2,
+  "trap": "Yang dicoret harus faktor. Selama masih ada tanda tambah di luar kurung, belum boleh dicoret."
+}

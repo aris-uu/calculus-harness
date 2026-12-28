@@ -1,0 +1,334 @@
+{
+  "owner": "d_tan_val",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:r[0]#$",
+      "ans": "r[1]",
+      "bad": {
+        "1/r[1]": [
+          "d_tan",
+          "Itu $#s:r[3]#$. $\\sec$ dan $\\csc$ adalah satu dibagi nilai itu."
+        ],
+        "r[2]": [
+          "d_special_r",
+          "Cek lagi nilai $#s:r[3]#$. Hasilmu cocok untuk sudut istimewa yang lain."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari pasangannya",
+          "skill": "d_special_r",
+          "why": "$\\sec$ berpasangan dengan $\\cos$, dan $\\csc$ dengan $\\sin$.",
+          "ask": "Fungsi mana yang dibalik, $\\sin$ atau $\\cos$? Berapa nilainya?",
+          "a": "1/r[1]",
+          "l": "#s:r[3]# ="
+        },
+        {
+          "do": "Balik nilainya",
+          "skill": "b_rat_den",
+          "why": "Balik pecahannya. Kalau penyebutnya akar, rasionalkan.",
+          "ask": "Berapa satu dibagi nilai itu?",
+          "a": "r[1]",
+          "l": "#s:r[0]# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\sec \\dfrac{\\pi}{3}",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "2*sqrt(3)/3"
+            },
+            "\\cos \\dfrac{\\pi}{3}"
+          ],
+          [
+            "\\sec \\dfrac{\\pi}{4}",
+            {
+              "$expr": "sqrt(2)"
+            },
+            {
+              "$expr": "2"
+            },
+            "\\cos \\dfrac{\\pi}{4}"
+          ],
+          [
+            "\\sec \\dfrac{\\pi}{6}",
+            {
+              "$expr": "2*sqrt(3)/3"
+            },
+            {
+              "$expr": "2"
+            },
+            "\\cos \\dfrac{\\pi}{6}"
+          ],
+          [
+            "\\csc \\dfrac{\\pi}{3}",
+            {
+              "$expr": "2*sqrt(3)/3"
+            },
+            {
+              "$expr": "2"
+            },
+            "\\sin \\dfrac{\\pi}{3}"
+          ],
+          [
+            "\\csc \\dfrac{\\pi}{4}",
+            {
+              "$expr": "sqrt(2)"
+            },
+            {
+              "$expr": "2"
+            },
+            "\\sin \\dfrac{\\pi}{4}"
+          ],
+          [
+            "\\csc \\dfrac{\\pi}{6}",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "2*sqrt(3)/3"
+            },
+            "\\sin \\dfrac{\\pi}{6}"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:r[0]#$ adalah",
+      "right": "tidak terdefinisi",
+      "wrongs": [
+        [
+          "$0$",
+          "a_zero",
+          "Pecahan bernilai nol kalau pembilangnya nol. Di sini mana yang nol?"
+        ],
+        [
+          "$1$",
+          "a_zero",
+          "Tulis dengan $\\sin$ dan $\\cos$. Berapa penyebutnya di sudut ini?"
+        ],
+        [
+          "$\\sqrt{3}$",
+          "d_special_r",
+          "$\\sqrt3$ adalah $\\tan\\frac\\pi3$. Sudut di soal terletak tepat pada sumbu koordinat."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis dengan sin dan cos",
+          "line": "#s:r[0]#=#s:r[1]#",
+          "skill": "d_tan",
+          "why": "$\\tan$ dan $\\sec$ dibagi $\\cos$, sedangkan $\\cot$ dan $\\csc$ dibagi $\\sin$.",
+          "ask": "Fungsi mana yang ada di penyebut?"
+        },
+        {
+          "do": "Hitung penyebutnya",
+          "line": "#s:r[2]#=0",
+          "skill": "d_axis",
+          "why": "Baca koordinat titiknya pada lingkaran satuan.",
+          "ask": "Berapa nilai penyebut di sudut ini?"
+        },
+        {
+          "do": "Simpulkan",
+          "line": "\\text{tidak terdefinisi}",
+          "skill": "a_zero",
+          "why": "Tidak ada bilangan yang dikali nol menghasilkan bilangan bukan nol.",
+          "ask": "Bisakah dibagi dengan nilai itu?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\tan \\dfrac{\\pi}{2}",
+            "\\frac{\\sin \\dfrac{\\pi}{2}}{\\cos \\dfrac{\\pi}{2}}",
+            "\\cos \\dfrac{\\pi}{2}"
+          ],
+          [
+            "\\tan \\dfrac{3\\pi}{2}",
+            "\\frac{\\sin \\dfrac{3\\pi}{2}}{\\cos \\dfrac{3\\pi}{2}}",
+            "\\cos \\dfrac{3\\pi}{2}"
+          ],
+          [
+            "\\sec \\dfrac{\\pi}{2}",
+            "\\frac{1}{\\cos \\dfrac{\\pi}{2}}",
+            "\\cos \\dfrac{\\pi}{2}"
+          ],
+          [
+            "\\sec \\dfrac{3\\pi}{2}",
+            "\\frac{1}{\\cos \\dfrac{3\\pi}{2}}",
+            "\\cos \\dfrac{3\\pi}{2}"
+          ],
+          [
+            "\\csc \\pi",
+            "\\frac{1}{\\sin \\pi}",
+            "\\sin \\pi"
+          ],
+          [
+            "\\cot \\pi",
+            "\\frac{\\cos \\pi}{\\sin \\pi}",
+            "\\sin \\pi"
+          ],
+          [
+            "\\csc 0",
+            "\\frac{1}{\\sin 0}",
+            "\\sin 0"
+          ],
+          [
+            "\\cot 0",
+            "\\frac{\\cos 0}{\\sin 0}",
+            "\\sin 0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\tan \\dfrac{#a#\\pi}{#b#}$",
+      "ans": "tan(a*pi/b)",
+      "bad": {
+        "-tan(a*pi/b)": [
+          "d_quad",
+          "Besarnya sudah benar. Di kuadran #s:Q#, apakah $\\sin$ dan $\\cos$ bertanda sama?"
+        ],
+        "1/tan(a*pi/b)": [
+          "d_special_r",
+          "Itu $\\cot$. $\\tan$ adalah $\\sin$ dibagi $\\cos$, bukan sebaliknya."
+        ]
+      },
+      "let": {
+        "t": "Mod(Rational(a,b),2)",
+        "ref": "Min(t,Abs(t-1),2-t)",
+        "Q": "Piecewise((Symbol('I'),2*t<1),(Symbol('II'),t<1),(Symbol('III'),2*t<3),(Symbol('IV'),True))"
+      },
+      "where": "gcd(a,b)==1 and b<a*2 and a<2*b and b!=4",
+      "steps": [
+        {
+          "do": "Tentukan kuadran",
+          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "skill": "d_rad",
+          "why": "Satu putaran penuh tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+        },
+        {
+          "do": "Cari sudut acuan",
+          "skill": "a_fr_add",
+          "why": "Sumbu-$x$ ada di sudut $0$, $\\pi$, dan $2\\pi$.",
+          "ask": "Berapa jaraknya ke sumbu-$x$ terdekat?",
+          "a": "ref*pi",
+          "l": "\\text{Sudut acuan} ="
+        },
+        {
+          "do": "Hitung besarnya",
+          "skill": "d_special_r",
+          "why": "Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama.",
+          "ask": "Berapa $\\tan$ dari sudut acuannya?",
+          "a": "tan(ref*pi)",
+          "l": "\\tan #ref*pi# ="
+        },
+        {
+          "do": "Beri tanda",
+          "skill": "d_quad",
+          "why": "$\\tan$ positif kalau $x$ dan $y$ bertanda sama.",
+          "ask": "Apa tanda $\\tan$ di kuadran #s:Q#?",
+          "a": "tan(a*pi/b)",
+          "l": "\\tan #a*pi/b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Sudut acuan}": "ref*pi",
+          "\\tan #ref*pi#": "tan(ref*pi)",
+          "\\tan #a*pi/b#": "tan(a*pi/b)"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          11
+        ],
+        "b": [
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\tan \\dfrac{#a#\\pi}{4}$",
+      "ans": "tan(a*pi/4)",
+      "bad": {
+        "-tan(a*pi/4)": [
+          "d_quad",
+          "Besarnya sudah benar. Di kuadran #s:Q#, apakah $\\sin$ dan $\\cos$ bertanda sama?"
+        ]
+      },
+      "let": {
+        "b": "4",
+        "t": "Mod(Rational(a,b),2)",
+        "ref": "Min(t,Abs(t-1),2-t)",
+        "Q": "Piecewise((Symbol('I'),2*t<1),(Symbol('II'),t<1),(Symbol('III'),2*t<3),(Symbol('IV'),True))"
+      },
+      "steps": [
+        {
+          "do": "Tentukan kuadran",
+          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "skill": "d_rad",
+          "why": "Satu putaran penuh tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+        },
+        {
+          "do": "Cari sudut acuan",
+          "skill": "a_fr_add",
+          "why": "Sumbu-$x$ ada di sudut $0$, $\\pi$, dan $2\\pi$.",
+          "ask": "Berapa jaraknya ke sumbu-$x$ terdekat?",
+          "a": "ref*pi",
+          "l": "\\text{Sudut acuan} ="
+        },
+        {
+          "do": "Hitung besarnya",
+          "skill": "d_special_r",
+          "why": "Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama.",
+          "ask": "Berapa $\\tan$ dari sudut acuannya?",
+          "a": "tan(ref*pi)",
+          "l": "\\tan #ref*pi# ="
+        },
+        {
+          "do": "Beri tanda",
+          "skill": "d_quad",
+          "why": "$\\tan$ positif kalau $x$ dan $y$ bertanda sama.",
+          "ask": "Apa tanda $\\tan$ di kuadran #s:Q#?",
+          "a": "tan(a*pi/b)",
+          "l": "\\tan #a*pi/b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Sudut acuan}": "ref*pi",
+          "\\tan #ref*pi#": "tan(ref*pi)",
+          "\\tan #a*pi/b#": "tan(a*pi/b)"
+        }
+      },
+      "params": {
+        "a": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ]
+      }
+    }
+  ]
+}

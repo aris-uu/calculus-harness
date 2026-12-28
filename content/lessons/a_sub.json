@@ -1,0 +1,7 @@
+{
+  "skill": "a_sub",
+  "idea": "Kalau satuannya kurang, tukar satu puluhan menjadi sepuluh satuan. Nilai seluruh bilangan tetap.",
+  "rule": "42=4\\times10+2=3\\times10+12",
+  "trap": "Sesudah ditukar, jumlah puluhan berkurang satu.",
+  "ex": 1
+}

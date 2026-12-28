@@ -1,0 +1,223 @@
+{
+  "owner": "x_exp_int",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int #c#xe^{-#a#x^2}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "-c*exp(-a*x**2)/(2*a)+C",
+      "bad": {
+        "c*exp(-a*x**2)+C": [
+          "i_sub",
+          "Turunkan jawabanmu dengan aturan rantai. Faktor apa yang muncul di depan?"
+        ],
+        "c*x**2*exp(-a*x**2)/2+C": [
+          "i_prop",
+          "$#c#x$ dan $e^{-#a#x^2}$ tidak bisa diintegralkan sendiri-sendiri. $x\\,dx$ adalah bagian dari $du$."
+        ],
+        "c*exp(-a*x**2)/(2*a)+C": [
+          "i_sub",
+          "Besarnya benar. $du = -#2*a#x\\,dx$: ke mana tandanya?"
+        ],
+        "-c*exp(-a*x**2)/(2*a)": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "c!=2*a",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Turunan pangkatnya memuat $x$, dan $x$ ada di depan.",
+          "ask": "Bagian mana yang turunannya muncul di integran?",
+          "a": "-a*x**2",
+          "l": "u ="
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du = -#2*a#x\\,dx",
+          "skill": "t_pow",
+          "why": "Aturan pangkat.",
+          "ask": "Berapa $du$?"
+        },
+        {
+          "do": "Sesuaikan konstanta",
+          "line": "#c#x\\,dx = -#c/(2*a)#\\,du",
+          "skill": "b_formula",
+          "why": "Bagi dengan $-#2*a#$, lalu kalikan dengan $#c#$.",
+          "ask": "$#c#x\\,dx$ sama dengan berapa $du$?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "-#c/(2*a)#\\int e^{u}\\,du = -#c/(2*a)#e^{-#a#x^2} + C",
+          "why": "$e^u$ tidak berubah saat diintegralkan. Kembalikan $u$ di akhir.",
+          "ask": "Apa antiturunan $e^u$?",
+          "a": "-c*exp(-a*x**2)/(2*a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*x*exp(-a*x**2)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "c": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_0^{\\ln #m#} e^{#a#x}\\,dx$.",
+      "ans": "Rational(m**a-1,a)",
+      "bad": {
+        "Rational(m**a,a)": [
+          "b_exp_zero",
+          "Di batas bawah, $e^0 = 1$, bukan $0$. Jadi masih ada yang dikurangkan."
+        ],
+        "m**a-1": [
+          "i_sub",
+          "Turunan $e^{#a#x}$ adalah $#a#e^{#a#x}$. Antiturunannya perlu faktor pengimbang."
+        ],
+        "a*(m**a-1)": [
+          "x_exp_int",
+          "Faktor $#a#$ muncul saat menurunkan. Saat mengintegralkan, kita membagi dengan $#a#$."
+        ],
+        "Rational(a*m-1,a)": [
+          "e_inv",
+          "$e^{#a#\\ln #m#}$ sama dengan $#m#^{#a#}$, bukan $#a#\\cdot #m#$."
+        ]
+      },
+      "where": "m**a<=81",
+      "steps": [
+        {
+          "do": "Antiturunan",
+          "line": "\\int e^{#a#x}\\,dx = \\frac{1}{#a#}e^{#a#x} + C",
+          "skill": "i_sub",
+          "why": "Aturan rantai memberi faktor $#a#$, jadi dibagi $#a#$.",
+          "ask": "Fungsi apa yang turunannya $e^{#a#x}$?"
+        },
+        {
+          "do": "Isi batasnya",
+          "line": "\\frac{1}{#a#}\\left(e^{#a#\\ln #m#} - e^{0}\\right)",
+          "skill": "i_ftc2",
+          "why": "Nilai di batas atas dikurangi nilai di batas bawah.",
+          "ask": "Batas mana yang dikurangkan?"
+        },
+        {
+          "do": "Sederhanakan pangkatnya",
+          "line": "e^{#a#\\ln #m#} = #m#^{#a#} = #m**a#",
+          "skill": "e_inv",
+          "why": "$#a#\\ln #m# = \\ln #m#^{#a#}$, lalu $e$ dan $\\ln$ saling membatalkan.",
+          "ask": "Berapa $e^{#a#\\ln #m#}$?"
+        },
+        {
+          "do": "Hitung",
+          "line": "\\frac{#m**a# - 1}{#a#}",
+          "skill": "b_exp_zero",
+          "why": "Bilangan apa pun yang bukan nol, dipangkatkan nol, menjadi satu.",
+          "ask": "Berapa $e^0$?",
+          "a": "Rational(m**a-1,a)"
+        }
+      ],
+      "work": {
+        "integral": [
+          "exp(a*x)",
+          "x",
+          "0",
+          "log(m)"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "m": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{#c#e^x}{e^x + #a#}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "c*log(exp(x)+a)+C",
+      "bad": {
+        "c*x/(1+a)+C": [
+          "b_rat_cancel",
+          "$e^x$ di penyebut adalah suku, bukan faktor, jadi tidak bisa dicoret."
+        ],
+        "c*exp(x)*log(exp(x)+a)+C": [
+          "i_sub",
+          "$e^x\\,dx$ sudah terpakai sebagai $du$, jadi $e^x$ tidak ditulis lagi."
+        ],
+        "c*exp(x)/(exp(x)+a*x)+C": [
+          "i_prop",
+          "Pembilang dan penyebut tidak bisa diintegralkan sendiri-sendiri. Coba cara itu pada $\\int \\frac{x}{x}\\,dx$."
+        ],
+        "c*log(exp(x)+a)": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Turunan $e^x + #a#$ adalah $e^x$.",
+          "ask": "Turunan bagian mana yang ada di pembilang?",
+          "a": "exp(x)+a",
+          "l": "u ="
+        },
+        {
+          "do": "Ganti",
+          "line": "du = e^x\\,dx \\;\\Rightarrow\\; #c#\\int \\frac{1}{u}\\,du",
+          "skill": "i_sub",
+          "why": "Seluruh pembilang kecuali konstantanya menjadi $du$.",
+          "ask": "Apa yang tersisa setelah $e^x\\,dx$ diganti?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "#c#\\ln(e^x + #a#) + C",
+          "skill": "x_ln_int",
+          "why": "$e^x + #a#$ selalu positif, jadi nilai mutlak tidak diperlukan.",
+          "ask": "Berapa $\\int \\frac{1}{u}\\,du$?",
+          "a": "c*log(exp(x)+a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*exp(x)/(exp(x)+a)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "1..7",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Integral mana yang langsung menjadi kelipatan $\\int e^u\\,du$ dengan $u = #a#x^2$?",
+      "right": "$\\displaystyle\\int xe^{#a#x^2}\\,dx$",
+      "wrongs": [
+        [
+          "$\\displaystyle\\int e^{#a#x^2}\\,dx$",
+          "i_sub",
+          "$du = #2*a#x\\,dx$, tetapi di integran tidak ada $x$ untuk membentuknya."
+        ],
+        [
+          "$\\displaystyle\\int x^2e^{#a#x^2}\\,dx$",
+          "i_sub",
+          "Setelah $x\\,dx$ dipakai untuk $du$, masih tersisa satu $x$ yang tidak bisa ditulis dengan rapi dalam $u$."
+        ],
+        [
+          "$\\displaystyle\\int xe^{#a#x}\\,dx$",
+          "i_sub",
+          "Pangkatnya $#a#x$, bukan $#a#x^2$."
+        ]
+      ],
+      "msg": "$du = #2*a#x\\,dx$, dan $x\\,dx$ ada di integran. Tinggal konstanta yang disesuaikan.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

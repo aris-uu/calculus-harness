@@ -1,0 +1,95 @@
+{
+  "owner": "b_rad_eq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\sqrt{x + #a#} = #b#$",
+      "ans": "b*b-a",
+      "bad": {
+        "b-a": [
+          "",
+          "Akarnya kamu hapus, tetapi ruas kanan belum dikuadratkan."
+        ],
+        "b*b+a": [
+          "b_eq1",
+          "Kuadratnya sudah benar: $x+#a#=#b*b#$. Apa yang membatalkan $+#a#$?"
+        ],
+        "b*b": [
+          "b_eq1",
+          "Itu nilai $x+#a#$. Yang ditanya $x$."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Kuadratkan kedua ruas",
+          "why": "Kedua ruas positif, jadi pengkuadratan tidak menambah jawaban.",
+          "ask": "Operasi apa yang membatalkan akar?",
+          "a": "b*b",
+          "l": "x+#a# ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Cek: $\\sqrt{#b*b-a#+#a#}=\\sqrt{#b*b#}=#b#$.",
+          "ask": "Berapa $x$?",
+          "a": "b*b-a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "4..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\sqrt{x + #a#} = x$. Berapa $x$ yang benar-benar memenuhi?",
+      "ans": "s",
+      "bad": {
+        "1-s": [
+          "b_eq_sol",
+          "Itu memang akar persamaan kuadratnya. Masukkan ke persamaan awal: ruas kiri $#s-1#$, ruas kanan $#1-s#$."
+        ],
+        "Piecewise((a, Ne(a,s)),(nan,True))": [
+          "",
+          "Coba masukkan. $\\sqrt{#a#+#a#}$ tidak sama dengan $#a#$. Kuadratkan dulu kedua ruas."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "let": {
+        "a": "s*s-s"
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan kedua ruas",
+          "line": "x+#a#=x^2",
+          "why": "Ruas kanan bisa negatif, jadi jawaban palsu mungkin muncul.",
+          "ask": "Seperti apa persamaannya tanpa akar?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "x^2-x-#a#=(x-#s#)(x+#s-1#)=0",
+          "skill": "b_q_fac",
+          "why": "Semua suku dikumpulkan di satu ruas dulu.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#a#$ dan jumlahnya $-1$?"
+        },
+        {
+          "do": "Periksa di persamaan awal",
+          "skill": "b_eq_sol",
+          "why": "Untuk $x=#s#$: $\\sqrt{#s*s#}=#s#$. Untuk $x=#1-s#$, akar tidak mungkin negatif.",
+          "ask": "Akar mana yang membuat ruas kanan tidak negatif?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "s": "2..9"
+      }
+    }
+  ]
+}

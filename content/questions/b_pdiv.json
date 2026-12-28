@@ -1,0 +1,67 @@
+{
+  "owner": "b_pdiv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa hasil bagi $#expand((x-a)*(x**2+b*x+c))#$ oleh $x - #a#$?",
+      "ans": "x**2+b*x+c",
+      "bad": {
+        "x**2+(b-2*a)*x+c-2*a*b+2*a*a": [
+          "b_poly_add",
+          "Suku pertama sudah benar. Pada pengurangan pertama ada $#(b-a)*x**2#-(#-a*x**2#)$. Apa tanda yang kedua?"
+        ],
+        "x**2+b*x": [
+          "",
+          "Sejauh ini sudah benar. Sisanya masih $#c*x-a*c#$, dan itu masih bisa dibagi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi suku tertinggi",
+          "skill": "b_exp_quot",
+          "why": "Suku lain di pembagi diurus saat mengalikan kembali.",
+          "ask": "Berapa kali $x$ masuk ke suku tertinggi?",
+          "a": "x**2",
+          "l": "x^3\\div x ="
+        },
+        {
+          "do": "Kalikan dan kurangkan",
+          "skill": "b_poly_add",
+          "why": "$x^2(x-#a#)=#x**3-a*x**2#$. Suku $x^3$ habis.",
+          "ask": "Apa yang tersisa setelah $x^2(x-#a#)$ dikurangkan?",
+          "a": "b*x**2+(c-a*b)*x-a*c",
+          "l": "\\text{sisa}_1 ="
+        },
+        {
+          "do": "Ulangi",
+          "line": "#b#x^2\\div x=#b#x,\\quad\\text{sisa}_2=#c*x-a*c#",
+          "why": "Kurangkan $#b#x(x-#a#)=#b#x^2-#a*b#x$.",
+          "ask": "Berapa suku berikutnya, dan apa sisanya?"
+        },
+        {
+          "do": "Ulangi sekali lagi",
+          "line": "#c*x#\\div x=#c#,\\quad\\text{sisa}_3=0",
+          "why": "$#c#(x-#a#)$ tepat menghabiskan sisanya.",
+          "ask": "Berapa suku terakhirnya?"
+        },
+        {
+          "do": "Kumpulkan hasil baginya",
+          "why": "Cek dengan mengalikannya kembali dengan $x-#a#$.",
+          "ask": "Suku apa saja yang sudah didapat?",
+          "a": "x**2+b*x+c"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x^2(x-#a#)": "x**3-a*x**2",
+          "#b#x(x-#a#)": "b*x**2-a*b*x"
+        }
+      },
+      "params": {
+        "a": "1..3",
+        "b": "2..4",
+        "c": "1..5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "owner": "m_alg27",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jumlah dua bilangan adalah $#x+y#$ dan selisihnya $#x-y#$. Berapa hasil kali kedua bilangan itu?",
+      "ans": "x*y",
+      "bad": {
+        "x": "b_words",
+        "(x+y)*(x-y)": "b_sys"
+      },
+      "where": "x-y>1",
+      "params": {
+        "x": "5..12",
+        "y": "2..9"
+      }
+    }
+  ]
+}

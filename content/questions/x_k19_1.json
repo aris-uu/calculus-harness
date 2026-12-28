@@ -1,0 +1,89 @@
+{
+  "owner": "x_k19_1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\sin(#a#x)$ dan $g(x) = kx - #b*x**2#$. Tentukan $k$ supaya $(f - g)'(0) = #d#$.",
+      "ans": "a-d",
+      "bad": {
+        "1-d": [
+          "t_chain",
+          "Turunan $\\sin(#a#x)$ belum lengkap. Isi $\\sin$ adalah $#a#x$, bukan $x$."
+        ],
+        "d-a": [
+          "b_eq1",
+          "Turunannya benar. Selesaikan lagi $#a# - k = #d#$."
+        ],
+        "0": [
+          "t_at",
+          "Turunkan dulu, baru isi $x = 0$. Kalau $x = 0$ diisi lebih dulu, $k$ hilang dan tidak ada yang bisa dicari."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "where": "a>d and a!=2*d-1",
+      "steps": [
+        {
+          "do": "Tulis selisihnya",
+          "line": "(f - g)(x) = \\sin(#a#x) - kx + #b*x**2#",
+          "skill": "b_dist_sub",
+          "why": "Tanda minus mengenai kedua suku $g$, jadi $-(-#b*x**2#) = +#b*x**2#$.",
+          "ask": "Berapa $f(x) - g(x)$?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_chain",
+          "why": "$k$ konstanta, jadi turunan $kx$ adalah $k$. Turunan $\\sin(#a#x)$ mendapat faktor $#a#$.",
+          "ask": "Berapa turunannya terhadap $x$?",
+          "a": "a*cos(a*x)-k+2*b*x",
+          "l": "(f - g)'(x) ="
+        },
+        {
+          "do": "Isi $x = 0$",
+          "line": "(f - g)'(0) = #a#\\cos 0 - k + 0 = #a# - k",
+          "skill": "t_at",
+          "why": "$\\cos 0 = 1$.",
+          "ask": "Berapa turunan itu di $x = 0$?"
+        },
+        {
+          "do": "Selesaikan untuk $k$",
+          "line": "#a# - k = #d# \\;\\Rightarrow\\; k = #a-d#",
+          "skill": "b_eq1",
+          "why": "Soal meminta $(f - g)'(0) = #d#$.",
+          "ask": "Persamaan apa yang harus dipenuhi $k$?",
+          "a": "a-d",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "a*cos(a*x)",
+          "g'(x)": "k-2*b*x",
+          "(f - g)(x)": "sin(a*x)-k*x+b*x**2",
+          "(f - g)'(x)": "a*cos(a*x)-k+2*b*x"
+        },
+        "solve": [
+          "k",
+          [
+            "a-d"
+          ]
+        ]
+      },
+      "first": {
+        "a": 2,
+        "b": 1,
+        "d": 0
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..4",
+        "d": [
+          0,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

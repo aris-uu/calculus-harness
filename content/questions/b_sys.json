@@ -1,0 +1,147 @@
+{
+  "owner": "b_sys",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $y = #a#x - #b#$ dan $#c#x + y = #(a+c)*s-b#$.",
+      "ans": [
+        "s",
+        "a*s-b"
+      ],
+      "bad": {
+        "s-Rational(2*b,a+c)": [
+          "b_eq2",
+          "Penggantian $y$ sudah benar. Apa yang membatalkan $-#b#$ di ruas kiri?"
+        ],
+        "(a+c)*s": [
+          "b_eq1",
+          "Itu nilai $#a+c#x$. Masih perlu dibagi."
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Ganti y",
+          "line": "#c#x+(#a#x-#b#)=#(a+c)*s-b#",
+          "skill": "b_formula",
+          "why": "Persamaan pertama menyatakan $y$ sama dengan bentuk itu.",
+          "ask": "Apa yang bisa menggantikan $y$ di persamaan kedua?"
+        },
+        {
+          "do": "Gabungkan suku x",
+          "skill": "b_eq2",
+          "why": "Tambahkan $#b#$ ke kedua ruas.",
+          "ask": "Seperti apa persamaannya setelah suku sejenis digabung?",
+          "a": "(a+c)*s",
+          "l": "#a+c#x ="
+        },
+        {
+          "do": "Hitung x",
+          "skill": "b_eq1",
+          "why": "Sekarang satu huruf sudah diketahui.",
+          "ask": "Berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        },
+        {
+          "do": "Hitung y",
+          "skill": "b_eval",
+          "why": "Masukkan ke persamaan pertama, yang paling mudah.",
+          "ask": "Berapa $y$ untuk $x$ itu?",
+          "a": "a*s-b",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a+c#x": "(a+c)*s"
+        }
+      },
+      "params": {
+        "a": "2..4",
+        "b": "1..5",
+        "c": "2..5",
+        "s": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#x + #b#y = #a*s+b*t#$ dan $#c#x - #b#y = #c*s-b*t#$.",
+      "ans": [
+        "s",
+        "t"
+      ],
+      "bad": {
+        "(a+c)*s": [
+          "b_eq1",
+          "Itu nilai $#a+c#x$ setelah kedua persamaan dijumlahkan. Masih perlu dibagi."
+        ],
+        "Piecewise((-t, Ne(-t,s)),(nan,True))": [
+          "a_neg_sub",
+          "Besarnya sudah benar. Masukkan ke persamaan pertama dan periksa tanda $y$."
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "where": "c>1",
+      "steps": [
+        {
+          "do": "Jumlahkan kedua persamaan",
+          "skill": "b_like",
+          "why": "$+#b#y$ dan $-#b#y$ saling menghapus.",
+          "ask": "Huruf mana yang hilang kalau kedua persamaan dijumlahkan?",
+          "a": "(a+c)*s",
+          "l": "#a+c#x ="
+        },
+        {
+          "do": "Hitung x",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#a+c#$.",
+          "ask": "Berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        },
+        {
+          "do": "Masukkan ke persamaan pertama",
+          "skill": "b_eval",
+          "why": "$#a*s+b*t#-#a*s#=#b*t#$.",
+          "ask": "Apa yang tersisa untuk $y$ setelah $x$ diganti?",
+          "a": "b*t",
+          "l": "#b#y ="
+        },
+        {
+          "do": "Hitung y",
+          "skill": "b_eq1",
+          "why": "Cek di persamaan kedua: $#c#\\cdot#s#-#b#\\cdot(#t#)=#c*s-b*t#$.",
+          "ask": "Berapa $y$?",
+          "a": "t",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a+c#x": "(a+c)*s",
+          "#b#y": "b*t"
+        }
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5",
+        "c": "1..3",
+        "s": "2..5",
+        "t": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

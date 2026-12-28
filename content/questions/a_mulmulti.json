@@ -1,0 +1,68 @@
+{
+  "owner": "a_mulmulti",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #b#$",
+      "ans": "a*b",
+      "bad": {
+        "(floor(a/10)+a%10)*b": [
+          "a_place",
+          "Angka $#floor(a/10)#$ menempati puluhan. Berapa nilainya sebelum dikalikan?"
+        ],
+        "floor(a/10)*10*b": [
+          "",
+          "Bagian puluhan sudah dihitung. Berapa hasil kali untuk bagian satuannya?"
+        ]
+      },
+      "where": "a%10>1",
+      "steps": [
+        {
+          "do": "Kalikan satuan",
+          "line": "#a%10#\\times#b#=#(a%10)*b#",
+          "why": "Ada $#a%10#$ kelompok di luar puluhan penuh.",
+          "ask": "Berapa hasil kali angka satuan $#a#$ dengan $#b#$?",
+          "a": "(a%10)*b",
+          "l": "#a%10#\\times#b# ="
+        },
+        {
+          "do": "Kalikan puluhan",
+          "line": "#floor(a/10)*10#\\times#b#=#floor(a/10)*b#\\times10=#floor(a/10)*10*b#",
+          "why": "Hitung $#floor(a/10)#\\times#b#$ dalam puluhan, lalu ubah ke satuan.",
+          "ask": "Berapa hasil kali bagian puluhan dengan $#b#$?",
+          "a": "floor(a/10)*10*b",
+          "l": "#floor(a/10)*10#\\times#b# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#floor(a/10)*10*b#+#(a%10)*b#=#a*b#",
+          "skill": "a_add",
+          "why": "Kedua bagian bersama-sama mencakup semua $#a#$ kelompok.",
+          "ask": "Berapa jumlah kedua hasil kali?",
+          "a": "a*b",
+          "l": "#floor(a/10)*10*b#+#(a%10)*b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a%10#\\times#b#": "(a%10)*b",
+          "#floor(a/10)*10#\\times#b#": "floor(a/10)*10*b",
+          "#floor(a/10)*10*b#+#(a%10)*b#": "a*b"
+        }
+      },
+      "params": {
+        "a": "12..69",
+        "b": [
+          6,
+          7,
+          8,
+          12,
+          13,
+          14,
+          15,
+          21
+        ]
+      }
+    }
+  ]
+}

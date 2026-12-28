@@ -1,0 +1,46 @@
+{
+  "owner": "a_fr_of",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dari $#b*k#$ siswa, $\\dfrac{#a#}{#b#}$ naik motor. Berapa siswa yang naik motor?",
+      "ans": "a*k",
+      "bad": {
+        "k": [
+          "",
+          "Itu jumlah siswa dalam satu bagian. Ada berapa bagian yang naik motor?"
+        ],
+        "b*k-a*k": [
+          "",
+          "Itu jumlah siswa yang tidak naik motor. Bagian mana yang diminta?"
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Cari satu bagian",
+          "line": "#b*k#\\div#b#=#k#",
+          "skill": "a_divlong",
+          "why": "Penyebut menentukan banyaknya kelompok yang sama besar.",
+          "ask": "Berapa siswa dalam satu dari $#b#$ bagian sama besar?",
+          "a": "k",
+          "l": "#b*k#\\div#b# ="
+        },
+        {
+          "do": "Ambil bagian motor",
+          "line": "#a#\\times#k#=#a*k#",
+          "skill": "a_mulfact",
+          "why": "Pembilang menghitung kelompok siswa yang naik motor.",
+          "ask": "Berapa siswa dalam $#a#$ bagian?",
+          "a": "a*k",
+          "l": "#a#\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..8",
+        "k": "4..9"
+      }
+    }
+  ]
+}

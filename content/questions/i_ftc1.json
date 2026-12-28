@@ -1,0 +1,129 @@
+{
+  "owner": "i_ftc1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $F(x)=\\int_{#b#}^x \\sqrt{t^2+#a#}\\,dt$, tentukan $F'(x)$.",
+      "ans": "sqrt(x**2+a)",
+      "bad": {
+        "x/sqrt(x**2+a)": [
+          "",
+          "Kamu menurunkan akarnya. Turunan $F$ adalah fungsi di dalam integral itu sendiri."
+        ],
+        "sqrt(x**2+a)-sqrt(b**2+a)": [
+          "",
+          "Batas bawahnya konstanta, jadi tidak ada yang perlu dikurangkan."
+        ]
+      },
+      "labels": [
+        "$F'(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Lihat fungsi di dalam integral",
+          "why": "Batas bawahnya konstanta dan batas atasnya $x$, jadi teorema dasar kalkulus bisa langsung dipakai.",
+          "ask": "Fungsi apa yang diintegralkan?",
+          "a": "sqrt(t**2+a)",
+          "l": "f(t)="
+        },
+        {
+          "do": "Ganti $t$ dengan $x$",
+          "why": "Teorema dasar kalkulus: $F'(x)=f(x)$.",
+          "ask": "Menurut teorema dasar kalkulus, $F'(x)=f(x)$. Berapa $f(x)$?",
+          "a": "sqrt(x**2+a)",
+          "l": "F'(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(t)": "sqrt(t**2+a)",
+          "F'(x)": "sqrt(x**2+a)"
+        }
+      },
+      "params": {
+        "a": "2..8",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $G(x)=\\int_x^{#b#}(t^2+#a#)\\,dt$, berapa $G'(#c#)$?",
+      "ans": "-c**2-a",
+      "bad": {
+        "c**2+a": [
+          "i_prop",
+          "Angkanya benar, tandanya belum. Di sini $x$ ada di batas bawah."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tukar batasnya",
+          "line": "G(x)=-\\int_{#b#}^x(t^2+#a#)\\,dt",
+          "skill": "i_prop",
+          "why": "Kalau batasnya ditukar, tandanya berubah.",
+          "ask": "Bagaimana supaya $x$ menjadi batas atas?"
+        },
+        {
+          "do": "Turunkan",
+          "line": "G'(x)=-(x^2+#a#)",
+          "why": "Ganti $t$ dengan $x$. Tanda minus di depan tetap ada.",
+          "ask": "Pakai teorema dasar kalkulus. Apa $G'(x)$?",
+          "a": "-x**2-a",
+          "l": "G'(x)="
+        },
+        {
+          "do": "Masukkan $x=#c#$",
+          "line": "G'(#c#)=-(#c#^2+#a#)=#-c**2-a#",
+          "skill": "t_at",
+          "why": "$#c#^2+#a#=#c**2+a#$.",
+          "ask": "Berapa hasilnya di $x=#c#$?",
+          "a": "-c**2-a",
+          "l": "G'(#c#)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "G'(x)": "-x**2-a",
+          "G'(#c#)": "-c**2-a"
+        }
+      },
+      "params": {
+        "a": "2..7",
+        "b": "5..8",
+        "c": "1..4"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ini grafik $f$. Ketuk semua bagian tempat $A(x)=\\int_{-3}^x f(t)\\,dt$ naik.",
+      "plot": {
+        "x": [
+          -3,
+          3
+        ],
+        "y": [
+          -3,
+          3
+        ],
+        "fns": [
+          "x*(4-x**2)/5"
+        ]
+      },
+      "task": {
+        "t": "region",
+        "cuts": [
+          -3,
+          -2,
+          0,
+          2,
+          3
+        ],
+        "ok": [
+          0,
+          2
+        ]
+      },
+      "msg": "$A'=f$, jadi $A$ naik di bagian tempat grafik $f$ berada di atas sumbu-$x$. Tidak masalah kalau $f$ sendiri sedang turun."
+    }
+  ]
+}

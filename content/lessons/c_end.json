@@ -1,0 +1,7 @@
+{
+  "skill": "c_end",
+  "idea": "Untuk $x$ positif yang sangat besar, suku berpangkat tertinggi menentukan arah ujung grafik. Setelah pangkat tertinggi dikeluarkan, suku berpangkat lebih rendah menyumbang pecahan yang mendekati nol.",
+  "rule": "ax^2-x^3=x^3(a/x-1)",
+  "trap": "Koefisien besar bisa menunda perubahan arah, tetapi derajat lebih tinggi akhirnya menentukan.",
+  "ex": 1
+}

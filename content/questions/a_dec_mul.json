@@ -1,0 +1,58 @@
+{
+  "owner": "a_dec_mul",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:a/10# \\times #d:b/10#$",
+      "ans": "Rational(a*b,100)",
+      "bad": {
+        "Rational(a*b,10)": [
+          "",
+          "Baru satu pembagian dengan sepuluh yang terhitung. Kedua faktor semula masing-masing punya satu tempat desimal."
+        ],
+        "a*b": [
+          "",
+          "Hasil kali bilangan bulatnya sudah sesuai. Berapa kali kamu harus membaginya dengan sepuluh?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan angka",
+          "line": "#a#\\times#b#=#a*b#",
+          "skill": "a_mulmulti",
+          "why": "Kedua bilangan menyatakan banyaknya persepuluhan.",
+          "ask": "Berapa hasil kali jika kedua faktor dikali sepuluh dulu?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        },
+        {
+          "do": "Sesuaikan tempat",
+          "line": "\\frac{#a*b#}{10\\times10}=#d:a*b/100#",
+          "why": "Masing-masing faktor diperbesar sepuluh kali. Akibatnya hasil kali sementara seratus kali nilai semula.",
+          "ask": "Hasil tadi harus dibagi berapa?",
+          "a": "Rational(a*b,100)",
+          "l": "\\frac{#a*b#}{10\\times10} ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          12
+        ],
+        "b": [
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

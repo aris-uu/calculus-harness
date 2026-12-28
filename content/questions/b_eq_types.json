@@ -1,0 +1,96 @@
+{
+  "owner": "b_eq_types",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#a#(x + #b#) = #a#x + #c#$ adalah",
+      "right": "Tidak ada",
+      "wrongs": [
+        [
+          "Semua bilangan real",
+          "",
+          "Coba $x=0$. Ruas kiri $#a*b#$, ruas kanan $#c#$. Apakah sama?"
+        ],
+        [
+          "$x = 0$",
+          "",
+          "Masukkan $x=0$. Ruas kiri $#a*b#$, ruas kanan $#c#$."
+        ],
+        [
+          "$x = #c-a*b#$",
+          "",
+          "Suku $x$ habis di kedua ruas, jadi $#c-a*b#$ adalah selisih konstantanya. Masukkan ke persamaan. Apakah kedua ruas sama?"
+        ]
+      ],
+      "where": "a*b!=c",
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "line": "#a#x+#a*b#=#a#x+#c#",
+          "skill": "b_dist",
+          "why": "Baru sekarang terlihat bahwa koefisien $x$ di kedua ruas sama.",
+          "ask": "Seperti apa ruas kiri tanpa kurung?"
+        },
+        {
+          "do": "Kurangi suku x",
+          "line": "#a*b#=#c#",
+          "skill": "b_eq_both",
+          "why": "Selisih kedua ruas tidak bergantung pada $x$.",
+          "ask": "Apa yang tersisa setelah $#a#x$ dikurangkan dari kedua ruas?"
+        },
+        {
+          "do": "Nilai pernyataannya",
+          "line": "#a*b#\\ne#c#",
+          "why": "Pernyataan ini salah untuk $x$ berapa pun, jadi tidak ada penyelesaian.",
+          "ask": "Apakah pernyataan yang tersisa benar?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": "3..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#a#(x + #b#) = #a#x + #a*b#$ adalah",
+      "right": "Semua bilangan real",
+      "wrongs": [
+        [
+          "Tidak ada",
+          "",
+          "Coba $x=1$. Kedua ruas bernilai $#a+a*b#$, jadi paling tidak ada satu penyelesaian."
+        ],
+        [
+          "$x = 0$",
+          "",
+          "$x=0$ memang memenuhi. Coba juga $x=1$."
+        ],
+        [
+          "$x = #b#$",
+          "",
+          "$x=#b#$ memang memenuhi. Coba juga $x=0$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "line": "#a#x+#a*b#=#a#x+#a*b#",
+          "skill": "b_dist",
+          "why": "Pengali $#a#$ mengenai $x$ dan $#b#$.",
+          "ask": "Seperti apa ruas kiri tanpa kurung?"
+        },
+        {
+          "do": "Bandingkan",
+          "line": "#a*b#=#a*b#",
+          "why": "Pernyataan ini benar tanpa bergantung pada $x$, jadi setiap bilangan real memenuhi.",
+          "ask": "Apa yang tersisa setelah $#a#x$ dikurangkan dari kedua ruas?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    }
+  ]
+}

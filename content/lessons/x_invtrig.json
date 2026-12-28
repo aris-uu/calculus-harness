@@ -1,0 +1,7 @@
+{
+  "skill": "x_invtrig",
+  "idea": "$\\sin^{-1} x$ adalah sudut yang sinusnya $x$. Banyak sudut punya sinus yang sama, jadi disepakati satu selang hasil untuk tiap fungsi. Jawabannya harus berada di selang itu.",
+  "rule": "\\sin^{-1}x \\in \\left[-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right], \\quad \\cos^{-1}x \\in [0, \\pi], \\quad \\tan^{-1}x \\in \\left(-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right)",
+  "ex": 1,
+  "trap": "$\\sin^{-1}x$ (juga ditulis $\\arcsin x$) bukan $\\frac{1}{\\sin x}$."
+}

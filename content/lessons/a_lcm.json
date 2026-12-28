@@ -1,0 +1,7 @@
+{
+  "skill": "a_lcm",
+  "idea": "Mulai dari kelipatan bilangan yang lebih besar. Berhenti pada kelipatan positif pertama yang juga habis dibagi bilangan satunya.",
+  "rule": "\\operatorname{KPK}(6,8)=24",
+  "trap": "Mengalikan kedua bilangan bisa menghitung faktor bersama dua kali.",
+  "ex": 1
+}

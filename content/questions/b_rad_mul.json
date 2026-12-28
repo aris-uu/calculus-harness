@@ -1,0 +1,86 @@
+{
+  "owner": "b_rad_mul",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#\\sqrt{#b#} \\cdot \\sqrt{#b#}$",
+      "ans": "a*b",
+      "bad": {
+        "a*b**2": [
+          "a_sqrt",
+          "$\\sqrt{#b#}\\cdot\\sqrt{#b#}=\\sqrt{#b*b#}$. Akarnya belum kamu hitung."
+        ],
+        "a*sqrt(b)": [
+          "",
+          "Kedua akar masih kamu tulis sebagai satu $\\sqrt{#b#}$. Berapa $\\sqrt{#b#}$ dikali dirinya sendiri?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan akarnya",
+          "skill": "a_sqrt",
+          "why": "$\\sqrt{#b#}$ adalah bilangan yang kuadratnya $#b#$.",
+          "ask": "Berapa $\\sqrt{#b#}$ kalau dikuadratkan?",
+          "a": "b",
+          "l": "\\sqrt{#b#}\\cdot\\sqrt{#b#} ="
+        },
+        {
+          "do": "Kalikan angkanya",
+          "skill": "a_mulfact",
+          "why": "Angka di depan akar hanya sebuah pengali.",
+          "ask": "Berapa setelah dikali $#a#$?",
+          "a": "a*b",
+          "l": "#a#\\sqrt{#b#}\\cdot\\sqrt{#b#} ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": [
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{\\sqrt{#a*a*b#}}{\\sqrt{#b#}}$",
+      "ans": "a",
+      "bad": {
+        "a**2": [
+          "a_sqrt",
+          "Pembagiannya sudah benar: $#a*a*b#\\div#b#=#a*a#$. Hasilnya masih di bawah akar."
+        ],
+        "a*sqrt(b)": [
+          "b_rad_simp",
+          "Itu pembilangnya. Masih perlu dibagi $\\sqrt{#b#}$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gabungkan akarnya",
+          "line": "\\sqrt{\\frac{#a*a*b#}{#b#}}=\\sqrt{#a*a#}",
+          "why": "Akar juga boleh dipecah atau digabung pada pembagian.",
+          "ask": "Bagaimana menulis pembagian ini di bawah satu akar?"
+        },
+        {
+          "do": "Hitung akarnya",
+          "skill": "a_sqrt",
+          "why": "Cek: $#a#\\sqrt{#b#}=\\sqrt{#a*a*b#}$.",
+          "ask": "Berapa akarnya?",
+          "a": "a",
+          "l": "\\sqrt{#a*a#} ="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": [
+          2,
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

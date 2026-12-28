@@ -1,0 +1,170 @@
+{
+  "owner": "x_ode1_mu",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan faktor integrasi $\\mu$ untuk $xy' + #n#y = #c*x**m#$ dengan $x > 0$. Dalam bentuk baku dengan koefisien $y'$ satu, ambil konstanta integrasinya $0$.",
+      "ans": "x**n",
+      "bad": {
+        "exp(n*x)": [
+          "x_ode1_mu",
+          "Koefisien $y'$ masih $x$. Bagi dulu, baru baca $P(x)$."
+        ],
+        "n*x": [
+          "e_log_pow",
+          "$e^{#n#\\ln x}$ sama dengan $e^{\\ln x^{#n#}}$. Di mana $#n#$ seharusnya?"
+        ],
+        "exp(n/x)": [
+          "x_ode1_mu",
+          "$P(x) = \\frac{#n#}{x}$ sudah benar. $P$ harus diintegralkan dulu."
+        ],
+        "n*log(x)": [
+          "x_ode1_mu",
+          "Itu $\\int P\\,dx$. Faktor integrasinya $e$ pangkat itu."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\mu =$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Tulis bentuk baku",
+          "line": "y' + \\frac{#n#}{x}y = #c*x**(m-1)#",
+          "skill": "b_rat_simp",
+          "why": "Bagi semua suku dengan $x$, termasuk ruas kanan.",
+          "ask": "Apa yang harus dilakukan supaya koefisien $y'$ menjadi $1$?"
+        },
+        {
+          "do": "Baca $P$",
+          "why": "$P$ adalah pengali $y$ dalam bentuk baku.",
+          "ask": "Apa koefisien $y$ sekarang?",
+          "a": "n/x",
+          "l": "P(x) ="
+        },
+        {
+          "do": "Integralkan $P$",
+          "skill": "x_ln_int",
+          "why": "$x > 0$, jadi nilai mutlak tidak diperlukan.",
+          "ask": "Berapa $\\int \\frac{#n#}{x}\\,dx$?",
+          "a": "n*log(x)",
+          "l": "\\int P\\,dx ="
+        },
+        {
+          "do": "Pangkatkan",
+          "line": "\\mu = e^{#n#\\ln x} = x^{#n#}",
+          "skill": "e_inv",
+          "why": "$#n#\\ln x = \\ln x^{#n#}$, lalu $e$ dan $\\ln$ saling membatalkan.",
+          "ask": "Sederhanakan $e^{#n#\\ln x}$.",
+          "a": "x**n",
+          "l": "\\mu ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "P(x)": "n/x",
+          "\\int P\\,dx": "n*log(x)",
+          "\\mu": "x**n"
+        }
+      },
+      "params": {
+        "n": "2..6",
+        "m": "2..4",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan faktor integrasi $\\mu$ untuk $y' = #2*a#xy + #b*x**n#$. Dalam bentuk baku dengan koefisien $y'$ satu, ambil konstanta integrasinya $0$.",
+      "ans": "exp(-a*x**2)",
+      "bad": {
+        "exp(a*x**2)": [
+          "b_formula",
+          "Pindahkan dulu suku $y$ ke ruas kiri. Apa tanda $P(x)$?"
+        ],
+        "exp(-2*a*x)": [
+          "x_ode1_mu",
+          "$P(x)$ sudah benar, tetapi pangkatnya harus $\\int P\\,dx$, bukan $P$."
+        ],
+        "exp(-2*a)": [
+          "x_ode1_mu",
+          "Itu memakai turunan $P$. Yang dibutuhkan integralnya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\mu =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis bentuk baku",
+          "line": "y' - #2*a#xy = #b*x**n#",
+          "skill": "b_formula",
+          "why": "Semua suku yang memuat $y$ berada di kiri.",
+          "ask": "Suku mana yang harus pindah?"
+        },
+        {
+          "do": "Baca $P$",
+          "why": "Tandanya termasuk.",
+          "ask": "Apa koefisien $y$?",
+          "a": "-2*a*x",
+          "l": "P(x) ="
+        },
+        {
+          "do": "Integralkan $P$",
+          "skill": "p_anti",
+          "why": "Aturan pangkat. Konstanta integrasinya boleh diambil $0$, karena faktor tetap di kedua ruas akan tercoret.",
+          "ask": "Berapa $\\int -#2*a#x\\,dx$?",
+          "a": "-a*x**2",
+          "l": "\\int P\\,dx ="
+        },
+        {
+          "do": "Pangkatkan",
+          "why": "Turunan $e^{-#a#x^2}$ adalah $-#2*a#xe^{-#a#x^2}$, persis $\\mu P$.",
+          "ask": "Apa faktor integrasinya?",
+          "a": "exp(-a*x**2)",
+          "l": "\\mu ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "P(x)": "-2*a*x",
+          "\\int P\\,dx": "-a*x**2",
+          "\\mu": "exp(-a*x**2)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5",
+        "n": "1..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Persamaan $y' + \\frac{#n#}{x}y = Q(x)$ dikalikan dengan $x^{#n#}$. Ruas kiri $x^{#n#}y' + #n*x**(n-1)#y$ sama dengan",
+      "right": "$(x^{#n#}y)'$",
+      "wrongs": [
+        [
+          "$x^{#n#}(y' + y)$",
+          "b_fac_gcf",
+          "Kalau dijabarkan, suku keduanya $x^{#n#}y$, bukan $#n*x**(n-1)#y$."
+        ],
+        [
+          "$(#n*x**(n-1)#y)'$",
+          "t_prod",
+          "Turunkan dengan aturan hasil kali. Suku pertamanya $#n*x**(n-1)#y'$, bukan $x^{#n#}y'$."
+        ],
+        [
+          "$(x^{#n#})'\\cdot y'$",
+          "t_prod",
+          "Turunan hasil kali bukan hasil kali turunan. Ruas kiri punya dua suku."
+        ]
+      ],
+      "msg": "Aturan hasil kali dibaca terbalik: $(x^{#n#}y)' = x^{#n#}y' + #n*x**(n-1)#y$.",
+      "params": {
+        "n": "2..9"
+      }
+    }
+  ]
+}

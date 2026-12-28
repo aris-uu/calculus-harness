@@ -1,0 +1,7 @@
+{
+  "skill": "t_implicit2",
+  "idea": "Turunkan rumus $y'$ sekali lagi terhadap $x$. $y$ masih bergantung pada $x$, jadi $y'$ muncul lagi; ganti dengan rumus yang sudah didapat. Kalau yang diminta nilai di satu titik, masukkan bilangannya setelah turunan kedua selesai.",
+  "rule": "y'' = \\frac{d}{dx}(y') \\quad \\text{lalu ganti } y' \\text{ dengan rumusnya}",
+  "trap": "$y''$ bukan $(y')^2$, dan penyebut yang memuat $y$ bukan bilangan tetap.",
+  "ex": 1
+}

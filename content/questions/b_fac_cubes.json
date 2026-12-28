@@ -1,0 +1,57 @@
+{
+  "owner": "b_fac_cubes",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$x^3 #+-a**3#$ sama dengan",
+      "right": "$(x #+-a#)(x^2 #+a*x# + #a*a#)$",
+      "wrongs": [
+        [
+          "$(x #+-a#)(x^2 #+-a*x# + #a*a#)$",
+          "",
+          "Kalikan kembali dan lihat suku $x^2$. Jumlahnya $#-2*a*x**2#$, padahal seharusnya habis."
+        ],
+        [
+          "$(x #+-a#)^3$",
+          "b_cube",
+          "Pangkat tiga dari kurung masih punya suku $x^2$ dan $x$. Di soal kedua suku itu tidak ada."
+        ],
+        [
+          "$(x #+-a#)(x^2 + #a*a#)$",
+          "",
+          "Kalikan kembali. Muncul $#-a*x**2#$ yang tidak punya pasangan untuk menghapusnya."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis sebagai pangkat tiga",
+          "line": "#-a**3#=(#-a#)^3",
+          "skill": "a_cbrt",
+          "why": "Bilangan itu masuk ke kurung pertama bersama $x$.",
+          "ask": "Bilangan apa yang dipangkatkan tiga menjadi konstanta ini?"
+        },
+        {
+          "do": "Susun kurung kedua",
+          "line": "(x#+-a#)(x^2#+a*x#+#a*a#)",
+          "why": "Dari $x\\cdot(#a*x#)$ dan $#-a#\\cdot x^2$, suku $x^2$ berjumlah nol. Suku $x$ juga habis dengan cara yang sama.",
+          "ask": "Suku tengah apa yang membuat suku $x^2$ habis?"
+        }
+      ],
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      }
+    }
+  ]
+}

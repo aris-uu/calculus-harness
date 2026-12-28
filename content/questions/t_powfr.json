@@ -1,0 +1,198 @@
+{
+  "owner": "t_powfr",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{#a#}{x^{#n#}}$.",
+      "ans": "-a*n/x**(n+1)",
+      "bad": {
+        "a/(n*x**(n-1))": [
+          "b_exp_negx",
+          "Yang diturunkan baru penyebutnya. Tulis dulu $y = #a#x^{-#n#}$."
+        ],
+        "-a*n/x**(n-1)": [
+          "a_neg_sub",
+          "Pengalinya benar. Berapa $-#n# - 1$?"
+        ],
+        "a*n/x**(n+1)": [
+          "",
+          "Hampir. Pangkat yang turun ke depan adalah $-#n#$, lengkap dengan tandanya."
+        ],
+        "-a*n/x**n": [
+          "",
+          "Pengalinya benar. Pangkatnya masih harus dikurangi satu."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis sebagai pangkat",
+          "line": "y = #a#x^{-#n#}",
+          "skill": "b_exp_negx",
+          "why": "$\\frac{1}{x^{#n#}} = x^{-#n#}$.",
+          "ask": "Bagaimana $\\frac{1}{x^{#n#}}$ ditulis sebagai pangkat $x$?"
+        },
+        {
+          "do": "Aturan pangkat",
+          "line": "y' = #a# \\cdot (-#n#)\\,x^{-#n# - 1} = #-a*n#x^{#-n-1#}",
+          "skill": "t_pow",
+          "why": "$-#n#$ turun ke depan. Pangkatnya $-#n# - 1 = #-n-1#$.",
+          "ask": "Berapa pangkat yang baru?"
+        },
+        {
+          "do": "Tulis kembali",
+          "skill": "b_exp_neg",
+          "why": "$x^{#-n-1#} = \\frac{1}{x^{#n+1#}}$.",
+          "ask": "Bagaimana bentuk pecahannya?",
+          "a": "-a*n/x**(n+1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a/x**n",
+          "y'": "-a*n/x**(n+1)"
+        }
+      },
+      "first": {
+        "a": 4,
+        "n": 3
+      },
+      "params": {
+        "a": "2..6",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #a##s:r[0]#$.",
+      "ans": "a*Rational(r[1],r[2])*x**(Rational(r[1],r[2])-1)",
+      "bad": {
+        "a*Rational(r[1],r[2])*x**(Rational(r[1],r[2])+1)": [
+          "",
+          "Pengalinya benar. Pangkatnya dikurangi satu, bukan ditambah."
+        ],
+        "a*x**(Rational(r[1],r[2])-1)": [
+          "",
+          "Pangkat barunya benar. Pangkat lamanya, $#Rational(r[1],r[2])#$, seharusnya turun ke depan."
+        ],
+        "a*Rational(r[1],r[2])*x**Rational(r[1]-1,r[2])": [
+          "a_fr_addint",
+          "Yang dikurangi satu adalah seluruh pangkatnya: $#Rational(r[1],r[2])# - 1$. Berapa itu?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Tulis sebagai pangkat",
+          "line": "y = #a#x^{#Rational(r[1],r[2])#}",
+          "skill": "b_exp_radx",
+          "why": "$#s:r[0]# = x^{#Rational(r[1],r[2])#}$.",
+          "ask": "Pangkat berapa $#s:r[0]#$ itu?",
+          "a": "a*x**Rational(r[1],r[2])",
+          "l": "y ="
+        },
+        {
+          "do": "Kurangi pangkatnya",
+          "skill": "a_fr_addint",
+          "why": "Tulis $1$ sebagai $\\frac{#r[2]#}{#r[2]#}$, lalu kurangkan pembilangnya.",
+          "ask": "Berapa $#Rational(r[1],r[2])# - 1$?",
+          "a": "Rational(r[1],r[2])-1",
+          "l": "\\text{pangkat baru} ="
+        },
+        {
+          "do": "Turunkan",
+          "line": "y' = #a*Rational(r[1],r[2])#x^{#Rational(r[1],r[2])-1#}",
+          "skill": "t_pow",
+          "why": "Pengalinya $#a# \\cdot #Rational(r[1],r[2])# = #a*Rational(r[1],r[2])#$.",
+          "ask": "Berapa pengalinya setelah pangkat turun ke depan?",
+          "a": "a*Rational(r[1],r[2])*x**(Rational(r[1],r[2])-1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a*x**Rational(r[1],r[2])",
+          "y'": "a*Rational(r[1],r[2])*x**(Rational(r[1],r[2])-1)"
+        }
+      },
+      "first": {
+        "a": 6,
+        "r": [
+          "\\sqrt{x}",
+          1,
+          2
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "r": [
+          [
+            "\\sqrt{x}",
+            1,
+            2
+          ],
+          [
+            "\\sqrt[3]{x}",
+            1,
+            3
+          ],
+          [
+            "\\sqrt[3]{x^2}",
+            2,
+            3
+          ],
+          [
+            "\\sqrt[4]{x^3}",
+            3,
+            4
+          ],
+          [
+            "\\sqrt[5]{x^2}",
+            2,
+            5
+          ],
+          [
+            "x\\sqrt{x}",
+            3,
+            2
+          ],
+          [
+            "\\sqrt[4]{x}",
+            1,
+            4
+          ],
+          [
+            "\\sqrt[3]{x^4}",
+            4,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Ketuk baris pertama yang salah dalam menurunkan $y = \\dfrac{#2*a#}{\\sqrt{x}}$.",
+      "lines": [
+        "y = #2*a#x^{-1/2}",
+        "y' = #2*a# \\cdot \\left(-\\dfrac{1}{2}\\right) x^{1/2}",
+        "= #-a#x^{1/2}",
+        "= #-a#\\sqrt{x}"
+      ],
+      "wrong": 1,
+      "fix": "y' = #2*a# \\cdot \\left(-\\dfrac{1}{2}\\right) x^{-3/2}",
+      "tag": "a_fr_addint",
+      "msg": "$-\\frac{1}{2} - 1 = -\\frac{3}{2}$. Hasil akhirnya $-\\dfrac{#a#}{x\\sqrt{x}}$.",
+      "params": {
+        "a": "2..14"
+      }
+    }
+  ]
+}

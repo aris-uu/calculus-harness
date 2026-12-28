@@ -1,0 +1,7 @@
+{
+  "skill": "c_var",
+  "idea": "Perhatikan apa yang tetap saat $x$ berubah. Jika $y$ berbanding terbalik dengan $x$, hasil kali keduanya tetap. Jika $y$ sebanding dengan $x^2$, faktor perubahan $x$ ikut dikuadratkan.",
+  "rule": "y=kx,\\qquad y=k/x,\\qquad y=kx^2",
+  "trap": "Periksa jenis perbandingan sebelum mengalikan $y$ dengan faktor perubahan $x$.",
+  "ex": 1
+}

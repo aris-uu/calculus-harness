@@ -1,0 +1,345 @@
+{
+  "owner": "d_sum",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\sin(#s:v[0]# + #s:v[1]#)$ sama dengan",
+      "right": "$\\sin #s:v[0]# \\cos #s:v[1]# + \\cos #s:v[0]# \\sin #s:v[1]#$",
+      "wrongs": [
+        [
+          "$\\sin #s:v[0]# + \\sin #s:v[1]#$",
+          "d_trig_fn",
+          "Coba kedua sudut $90^\\circ$. $\\sin180^\\circ=0$. Berapa jumlah ini?"
+        ],
+        [
+          "$\\sin #s:v[0]# \\sin #s:v[1]# + \\cos #s:v[0]# \\cos #s:v[1]#$",
+          "",
+          "Coba kedua sudut $0$. $\\sin0=0$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$\\sin #s:v[0]# \\cos #s:v[1]# - \\cos #s:v[0]# \\sin #s:v[1]#$",
+          "",
+          "Itu $\\sin(#s:v[0]#-#s:v[1]#)$. Untuk $\\sin$, tanda di tengah mengikuti tanda di dalam kurung."
+        ]
+      ],
+      "msg": "Cek dengan $#s:v[1]#=0$: rumus ini menjadi $\\sin #s:v[0]#\\cdot1+\\cos #s:v[0]#\\cdot0=\\sin #s:v[0]#$.",
+      "params": {
+        "v": [
+          [
+            "x",
+            "h"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "\\alpha",
+            "\\beta"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\cos(#s:v[0]# + #s:v[1]#)$ sama dengan",
+      "right": "$\\cos #s:v[0]# \\cos #s:v[1]# - \\sin #s:v[0]# \\sin #s:v[1]#$",
+      "wrongs": [
+        [
+          "$\\cos #s:v[0]# + \\cos #s:v[1]#$",
+          "d_trig_fn",
+          "Coba kedua sudut $0$. $\\cos0=1$. Berapa jumlah ini?"
+        ],
+        [
+          "$\\cos #s:v[0]# \\cos #s:v[1]# + \\sin #s:v[0]# \\sin #s:v[1]#$",
+          "",
+          "Itu $\\cos(#s:v[0]#-#s:v[1]#)$. Untuk $\\cos$, tanda di tengah berlawanan dengan tanda di dalam kurung."
+        ],
+        [
+          "$\\sin #s:v[0]# \\cos #s:v[1]# + \\cos #s:v[0]# \\sin #s:v[1]#$",
+          "",
+          "Itu $\\sin(#s:v[0]#+#s:v[1]#)$."
+        ]
+      ],
+      "msg": "Cek dengan kedua sudut $90^\\circ$: rumus ini memberi $0\\cdot0-1\\cdot1=-1$, sama dengan $\\cos180^\\circ$.",
+      "params": {
+        "v": [
+          [
+            "x",
+            "h"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "\\alpha",
+            "\\beta"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tulis $#A#^\\circ #s:r[2]# #B#^\\circ=#C#^\\circ$, lalu hitung $#s:r[3]# #C#^\\circ$.",
+      "ans": "u+k*w",
+      "bad": {
+        "f(A)+(C-A)/B*f(B)": [
+          "d_trig_fn",
+          "Itu $#s:r[3]# #A#^\\circ #s:r[2]# #s:r[3]# #B#^\\circ$. Rumus sudutnya memerlukan $\\sin$ dan $\\cos$ dari kedua sudut."
+        ],
+        "u-k*w": [
+          "",
+          "Kedua hasil kalinya sudah sesuai. Periksa tanda di antara keduanya."
+        ]
+      },
+      "let": {
+        "A": "r[0]",
+        "B": "r[1]",
+        "C": "r[9]",
+        "k": "r[10]",
+        "F": "pi/180",
+        "u": "r[11](A*F)*r[12](B*F)",
+        "w": "r[13](A*F)*r[14](B*F)",
+        "f": "r[15]"
+      },
+      "steps": [
+        {
+          "do": "Tulis rumusnya",
+          "line": "#s:r[3]# #C#^\\circ=#s:r[4]# #A#^\\circ#s:r[5]# #B#^\\circ #s:r[8]# #s:r[6]# #A#^\\circ#s:r[7]# #B#^\\circ",
+          "why": "Untuk $\\sin$ tandanya mengikuti soal, untuk $\\cos$ tandanya berbalik.",
+          "ask": "Rumus mana yang cocok, dan apa tanda di tengahnya?"
+        },
+        {
+          "do": "Hitung hasil kali pertama",
+          "skill": "b_rad_mul",
+          "why": "Kalikan pembilang dan penyebut. $\\sqrt2\\cdot\\sqrt3=\\sqrt6$.",
+          "ask": "Berapa hasil kali kedua nilai istimewanya?",
+          "a": "u",
+          "l": "#s:r[4]# #A#^\\circ#s:r[5]# #B#^\\circ ="
+        },
+        {
+          "do": "Hitung hasil kali kedua",
+          "skill": "b_rad_mul",
+          "why": "Nilainya diambil dari tabel sudut istimewa.",
+          "ask": "Berapa hasil kali pada suku kedua?",
+          "a": "w",
+          "l": "#s:r[6]# #A#^\\circ#s:r[7]# #B#^\\circ ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "b_rad_add",
+          "why": "$\\sqrt6$ dan $\\sqrt2$ bukan akar sejenis, jadi keduanya dibiarkan terpisah.",
+          "ask": "Berapa jumlah atau selisihnya?",
+          "a": "u+k*w",
+          "l": "#s:r[3]# #C#^\\circ ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#s:r[4]# #A#^\\circ#s:r[5]# #B#^\\circ": "u",
+          "#s:r[6]# #A#^\\circ#s:r[7]# #B#^\\circ": "w",
+          "#s:r[3]# #C#^\\circ": "u+k*w"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            45,
+            30,
+            "+",
+            "\\sin",
+            "\\sin",
+            "\\cos",
+            "\\cos",
+            "\\sin",
+            "+",
+            75,
+            1,
+            {
+              "$fn": "sin"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$gen": "degrees",
+              "args": {
+                "fn": "sin"
+              }
+            }
+          ],
+          [
+            60,
+            45,
+            "+",
+            "\\sin",
+            "\\sin",
+            "\\cos",
+            "\\cos",
+            "\\sin",
+            "+",
+            105,
+            1,
+            {
+              "$fn": "sin"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$gen": "degrees",
+              "args": {
+                "fn": "sin"
+              }
+            }
+          ],
+          [
+            45,
+            30,
+            "-",
+            "\\sin",
+            "\\sin",
+            "\\cos",
+            "\\cos",
+            "\\sin",
+            "-",
+            15,
+            -1,
+            {
+              "$fn": "sin"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$gen": "degrees",
+              "args": {
+                "fn": "sin"
+              }
+            }
+          ],
+          [
+            45,
+            30,
+            "+",
+            "\\cos",
+            "\\cos",
+            "\\cos",
+            "\\sin",
+            "\\sin",
+            "-",
+            75,
+            -1,
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$gen": "degrees",
+              "args": {
+                "fn": "cos"
+              }
+            }
+          ],
+          [
+            60,
+            45,
+            "+",
+            "\\cos",
+            "\\cos",
+            "\\cos",
+            "\\sin",
+            "\\sin",
+            "-",
+            105,
+            -1,
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$gen": "degrees",
+              "args": {
+                "fn": "cos"
+              }
+            }
+          ],
+          [
+            45,
+            30,
+            "-",
+            "\\cos",
+            "\\cos",
+            "\\cos",
+            "\\sin",
+            "\\sin",
+            "+",
+            15,
+            1,
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "cos"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$fn": "sin"
+            },
+            {
+              "$gen": "degrees",
+              "args": {
+                "fn": "cos"
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

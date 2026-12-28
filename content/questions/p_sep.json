@@ -1,0 +1,170 @@
+{
+  "owner": "p_sep",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan solusi $y(x)$ untuk $\\dfrac{dy}{dx}=\\dfrac{#a#x}{y}$ dengan $y(0)=-#b#$.",
+      "ans": "-sqrt(a*x*x+b*b)",
+      "bad": {
+        "sqrt(a*x*x+b*b)": [
+          "p_ivp",
+          "Kuadratnya sudah sesuai. Cabang mana yang bernilai negatif di $x=0$?"
+        ],
+        "-sqrt(a*x*x+b)": [
+          "p_ivp",
+          "Jika $y(0)=-#b#$, berapa nilai $y(0)^2$?"
+        ]
+      },
+      "labels": [
+        "$y(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan variabel",
+          "line": "y\\,dy=#a#x\\,dx",
+          "why": "Persamaan semula mensyaratkan $y\\ne0$. Kalikan dengan $y$ untuk menyingkirkan penyebut.",
+          "ask": "Faktor apa yang harus pindah ke sisi $dy$?"
+        },
+        {
+          "do": "Integralkan kedua ruas",
+          "line": "\\frac{y^2}{2}=\\frac{#a#x^2}{2}+C",
+          "skill": "p_anti",
+          "why": "Dua konstanta bisa digabung dengan mengurangkannya.",
+          "ask": "Apa antiturunan tiap ruas terhadap variabelnya sendiri?"
+        },
+        {
+          "do": "Gunakan titik awal",
+          "line": "C=\\frac{#b*b#}{2}=#b*b/2#",
+          "skill": "p_ivp",
+          "why": "Kuadrat $-#b#$ adalah $#b*b#$.",
+          "ask": "Berapa konstanta saat $x=0$?",
+          "a": "b*b/2",
+          "l": "C="
+        },
+        {
+          "do": "Hilangkan pecahan",
+          "skill": "b_eq1",
+          "why": "Langkah ini menyisakan kuadrat fungsi yang dicari.",
+          "ask": "Apa hasil setelah kedua ruas dikalikan dua?",
+          "a": "a*x*x+b*b",
+          "l": "y^2="
+        },
+        {
+          "do": "Pilih cabang",
+          "why": "Nilai awal negatif. Isi akar selalu positif sehingga solusi ini tidak pernah menyentuh nol.",
+          "ask": "Tanda akar mana yang sesuai?",
+          "a": "-sqrt(a*x*x+b*b)",
+          "l": "y(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "a*x/y",
+          "y^2": "a*x*x+b*b",
+          "y": "-sqrt(a*x*x+b*b)",
+          "y(x)": "-sqrt(a*x*x+b*b)"
+        }
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $y'=#a#xy^2$ dengan $y\\ne0$, pemisahan variabel mana yang benar?",
+      "right": "$\\dfrac{dy}{y^2}=#a#x\\,dx$",
+      "wrongs": [
+        [
+          "$y^2\\,dy=#a#x\\,dx$",
+          "b_formula",
+          "Di ruas kanan $y^2$ mengalikan $x$. Bagaimana membatalkan perkalian itu?"
+        ],
+        [
+          "$\\dfrac{dy}{y}=#a#x\\,dx$",
+          "",
+          "Jika hanya dibagi $y$, faktor apa yang masih tersisa di kanan?"
+        ]
+      ],
+      "msg": "Bagi kedua ruas dengan $y^2$ sehingga koefisien $dx$ hanya memuat $x$.",
+      "params": {
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Temukan baris pertama yang keliru dalam pencarian semua solusi $y'=#a#xy^2$.",
+      "lines": [
+        "y=0\\Rightarrow #a#xy^2=0",
+        "y=0\\ \\text{boleh diabaikan karena konstan}",
+        "\\frac{dy}{y^2}=#a#x\\,dx"
+      ],
+      "wrong": 1,
+      "fix": "y(x)\\equiv0\\ \\text{adalah solusi juga}",
+      "msg": "Fungsi nol memenuhi kedua ruas untuk setiap $x$. Catat solusi itu sebelum membagi dengan $y^2$.",
+      "params": {
+        "a": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan solusi $y(x)$ untuk $\\dfrac{dy}{dx}=#2*a#xy^2$ dengan $y(0)=\\dfrac{1}{#b#}$.",
+      "ans": "1/(b-a*x*x)",
+      "bad": {
+        "1/(b+a*x*x)": [
+          "p_anti",
+          "Antiturunan $y^{-2}$ adalah $-y^{-1}$. Ke mana tanda minusnya?"
+        ],
+        "1/b-1/(a*x*x)": [
+          "b_rat_split",
+          "Coba hitung $y(0)$ dari jawabanmu. Kebalikan suatu jumlah bukan jumlah kebalikannya."
+        ]
+      },
+      "labels": [
+        "$y(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan variabel",
+          "line": "\\frac{dy}{y^2}=#2*a#x\\,dx",
+          "why": "Bagi dengan $y^2$. Ini boleh karena $y(0)\\ne0$.",
+          "ask": "Bagaimana memindahkan semua $y$ ke sisi $dy$?"
+        },
+        {
+          "do": "Integralkan kedua ruas",
+          "line": "-\\frac1y=#a*x**2#+C",
+          "skill": "p_anti",
+          "why": "$\\int y^{-2}\\,dy=\\frac{y^{-1}}{-1}$.",
+          "ask": "Apa antiturunan $y^{-2}$ dan $#2*a#x$?"
+        },
+        {
+          "do": "Gunakan titik awal",
+          "skill": "p_ivp",
+          "why": "Kebalikan $\\frac{1}{#b#}$ adalah $#b#$, dan tanda minusnya tetap.",
+          "ask": "Berapa $C$ jika $x=0$ dan $y=\\frac{1}{#b#}$?",
+          "a": "-b",
+          "l": "C="
+        },
+        {
+          "do": "Balik kedua ruas",
+          "skill": "b_formula2",
+          "why": "Kalikan dengan $-1$, lalu ambil kebalikan seluruh ruas kanan. Solusi berlaku selama $#a*x**2#<#b#$.",
+          "ask": "Berapa $y$ jika $-\\frac1y=#a*x**2-b#$?",
+          "a": "1/(b-a*x*x)",
+          "l": "y(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "2*a*x*y**2",
+          "y": "1/(b-a*x*x)",
+          "y(x)": "1/(b-a*x*x)"
+        }
+      },
+      "params": {
+        "a": "1..5",
+        "b": "2..6"
+      }
+    }
+  ]
+}

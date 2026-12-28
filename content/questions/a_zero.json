@@ -1,0 +1,71 @@
+{
+  "owner": "a_zero",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\dfrac{#a#}{0}$?",
+      "right": "Tidak terdefinisi",
+      "wrongs": [
+        [
+          "$0$",
+          "",
+          "Coba cek dengan perkalian. Apakah $0\\times0=#a#$?"
+        ],
+        [
+          "$#a#$",
+          "",
+          "Berapa hasil $#a#\\times0$?"
+        ],
+        [
+          "$1$",
+          "",
+          "Hasil bagi $1$ cocok untuk dua bilangan sama yang bukan nol. Apakah itu terjadi di sini?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Uji hasil bagi",
+          "line": "0\\times x=#a#",
+          "skill": "a_divfact",
+          "why": "Pembagi dikali hasil bagi harus mengembalikan bilangan yang dibagi.",
+          "ask": "Persamaan apa yang harus dipenuhi hasil bagi $x$?"
+        },
+        {
+          "do": "Periksa kemungkinan",
+          "line": "0\\times x=0\\ne#a#",
+          "why": "Sebanyak apa pun kelompok berisi nol, totalnya tetap nol. Jadi pembagian ini tidak terdefinisi.",
+          "ask": "Adakah nilai $x$ yang memenuhi persamaan itu?"
+        }
+      ],
+      "params": {
+        "a": "2..20"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa $\\dfrac{0}{#a#}$?",
+      "right": "$0$",
+      "wrongs": [
+        [
+          "Tidak terdefinisi",
+          "",
+          "Periksa letak nol. Bilangan mana yang menjadi pembagi?"
+        ],
+        [
+          "$#a#$",
+          "",
+          "Kalikan jawabanmu dengan $#a#$. Apakah hasilnya nol?"
+        ],
+        [
+          "$1$",
+          "",
+          "Kalau hasilnya $1$, pembilang dan penyebut harus sama. Cek keduanya."
+        ]
+      ],
+      "msg": "Hanya $0$ yang jika dikalikan dengan $#a#$ menghasilkan $0$.",
+      "params": {
+        "a": "2..20"
+      }
+    }
+  ]
+}

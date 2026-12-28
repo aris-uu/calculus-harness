@@ -1,0 +1,37 @@
+{
+  "skill": "x_hyp",
+  "idea": "$\\sinh$ dan $\\cosh$ hanyalah nama untuk gabungan $e^x$ dan $e^{-x}$. Semua sifatnya bisa dihitung dari definisi itu.",
+  "rule": "\\sinh x = \\frac{e^x - e^{-x}}{2}, \\quad \\cosh x = \\frac{e^x + e^{-x}}{2}, \\quad \\cosh^2x - \\sinh^2x = 1",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -4,
+      6
+    ],
+    "fns": [
+      "(exp(x)-exp(-x))/2",
+      "(exp(x)+exp(-x))/2",
+      {
+        "e": "exp(x)/2",
+        "dash": 1
+      }
+    ],
+    "pts": [
+      [
+        "0",
+        "1",
+        "cosh"
+      ],
+      [
+        "0",
+        "0",
+        "sinh"
+      ]
+    ]
+  },
+  "trap": "Memakai identitas trigonometri biasa. Di antara kedua kuadratnya ada tanda minus, bukan plus."
+}

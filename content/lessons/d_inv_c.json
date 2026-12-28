@@ -1,0 +1,16 @@
+{
+  "skill": "d_inv_c",
+  "idea": "Beri nama sudutnya, $y=\\arcsin x$, lalu gambar segitiga dengan sisi depan $x$ dan sisi miring $1$. Pythagoras memberi sisi ketiga. Dari gambar itu, fungsi trigonometri lain dari $y$ bisa dibaca.",
+  "rule": "\\cos(\\arcsin x)=\\sqrt{1-x^2}",
+  "fig": {
+    "$gen": "rtri",
+    "args": {
+      "base": "√(1−x²)",
+      "height": "x",
+      "hyp": "1",
+      "angle": "y"
+    }
+  },
+  "trap": "$\\cos(\\arcsin x)$ bukan $x$. Yang saling membatalkan adalah $\\sin$ dan $\\arcsin$.",
+  "ex": 1
+}

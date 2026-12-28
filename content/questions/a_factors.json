@@ -1,0 +1,59 @@
+{
+  "owner": "a_factors",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan faktor dari $#n#$?",
+      "right": "$#a#$",
+      "wrongs": [
+        [
+          "$#n*2#$",
+          "",
+          "Ini dua kali $#n#$. Kamu mencari bilangan yang membagi $#n#$ tanpa sisa."
+        ],
+        [
+          "$#a+1#$",
+          "",
+          "Coba bagi $#n#$ dengan $#a+1#$. Sisanya $#n%(a+1)#$."
+        ],
+        [
+          "$#n+a#$",
+          "",
+          "Bilangan ini sudah lebih besar dari $#n#$. Mungkinkah ini faktor positifnya?"
+        ]
+      ],
+      "let": {
+        "n": "a*m"
+      },
+      "where": "(a*m)%(a+1)!=0",
+      "steps": [
+        {
+          "do": "Cari pasangan",
+          "line": "#a#\\times#m#=#n#",
+          "skill": "a_mulmulti",
+          "why": "Salah satu faktor bisa ditemukan dengan mencoba perkalian yang menghasilkan $#n#$.",
+          "ask": "Pasangan bilangan bulat mana yang hasil kalinya $#n#$?",
+          "a": "n",
+          "l": "#a#\\times#m# ="
+        },
+        {
+          "do": "Cek pembagian",
+          "line": "#n#\\div#a#=#m#",
+          "why": "Hasil baginya bilangan bulat, jadi $#a#$ merupakan faktor $#n#$.",
+          "ask": "Pilihan mana yang membagi $#n#$ tanpa sisa?"
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "m": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ]
+      }
+    }
+  ]
+}

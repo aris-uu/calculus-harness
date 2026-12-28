@@ -1,0 +1,92 @@
+{
+  "owner": "x_k19_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\cos^{#n#}(#a#x^2 - #b#x)$.",
+      "ans": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)",
+      "bad": {
+        "n*cos(2*a*x-b)**(n-1)": [
+          "t_chain3",
+          "$#2*a#x - #b#$ memang turunan isinya. Apakah ia mengganti isi $\\cos$, atau mengalikan? Turunan $\\cos$ sendiri juga belum muncul."
+        ],
+        "n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)": [
+          "t_sincos",
+          "Lapis terluar dan terdalam benar. Lapis tengah, $\\cos$, juga punya turunan."
+        ],
+        "-n*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)": [
+          "t_chain3",
+          "Dua lapis benar. Isi $\\cos$, yaitu $#a#x^2 - #b#x$, juga punya turunan."
+        ],
+        "n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)": [
+          "t_sincos",
+          "Ketiga lapis ada. Periksa tanda turunan $\\cos$."
+        ],
+        "-n*(2*a*x-b)*sin(a*x**2-b*x)**(n-1)": [
+          "t_chain_pow",
+          "Saat pangkatnya diturunkan, isinya tetap $\\cos$. $\\sin$ muncul sebagai faktor tersendiri."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis lapisannya",
+          "line": "y = \\left[\\cos(#a#x^2 - #b#x)\\right]^{#n#}",
+          "skill": "d_trig_pow",
+          "why": "Dari luar: pangkat $#n#$, lalu $\\cos$, lalu $#a#x^2 - #b#x$.",
+          "ask": "Apa arti $\\cos^{#n#}(\\ldots)$?"
+        },
+        {
+          "do": "Turunkan pangkatnya",
+          "line": "#n#\\left[\\cos(#a#x^2 - #b#x)\\right]^{#n-1#}",
+          "skill": "t_chain_pow",
+          "why": "Isinya disalin tanpa diubah.",
+          "ask": "Berapa turunan lapis terluar?"
+        },
+        {
+          "do": "Turunkan cos",
+          "line": "-\\sin(#a#x^2 - #b#x)",
+          "skill": "t_sincos",
+          "why": "Turunan $\\cos u$ adalah $-\\sin u$. Isinya tetap.",
+          "ask": "Berapa turunan lapis tengah?"
+        },
+        {
+          "do": "Turunkan isinya",
+          "skill": "t_pow",
+          "why": "Aturan pangkat.",
+          "ask": "Berapa turunan $#a#x^2 - #b#x$?",
+          "a": "2*a*x-b",
+          "l": "u' ="
+        },
+        {
+          "do": "Kalikan ketiganya",
+          "line": "y' = -#n#(#2*a#x - #b#)\\cos^{#n-1#}(#a#x^2 - #b#x)\\sin(#a#x^2 - #b#x)",
+          "skill": "t_chain3",
+          "why": "Aturan rantai: turunan tiap lapis dikalikan.",
+          "ask": "Bagaimana ketiga turunan digabung?",
+          "a": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "cos(a*x**2-b*x)**n",
+          "y'": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)"
+        }
+      },
+      "first": {
+        "n": 3,
+        "a": 4,
+        "b": 2
+      },
+      "params": {
+        "n": "3..5",
+        "a": "2..5",
+        "b": "2..5"
+      }
+    }
+  ]
+}

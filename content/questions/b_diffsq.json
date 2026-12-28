@@ -1,0 +1,46 @@
+{
+  "owner": "b_diffsq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(#p#x - #a#)(#p#x + #a#)$",
+      "ans": "p**2*x**2-a**2",
+      "bad": {
+        "p**2*x**2+a**2": [
+          "a_neg_mul",
+          "Suku silangnya memang habis. Apa tanda $-#a#$ kali $#a#$?"
+        ],
+        "p*x**2-a**2": [
+          "b_coef_pow",
+          "Konstantanya sudah benar. Berapa $#p#x\\cdot#p#x$?"
+        ],
+        "p**2*x**2-2*a*p*x-a**2": [
+          "a_neg_add",
+          "Suku silangnya $+#a*p#x$ dan $-#a*p#x$. Berapa jumlahnya?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kalikan semua pasangan",
+          "line": "(#p#x)^2+#a*p#x-#a*p#x-#a*a#",
+          "skill": "b_foil",
+          "why": "Perhatikan tanda kedua suku silang.",
+          "ask": "Apa keempat hasil kalinya?"
+        },
+        {
+          "do": "Hapus suku silang",
+          "skill": "b_coef_pow",
+          "why": "$(#p#x)^2=#p*p#x^2$, dan konstantanya tetap negatif.",
+          "ask": "Apa yang tersisa setelah suku yang berlawanan digabung?",
+          "a": "p**2*x**2-a**2",
+          "l": "(#p#x-#a#)(#p#x+#a#) ="
+        }
+      ],
+      "params": {
+        "p": "2..5",
+        "a": "3..7"
+      }
+    }
+  ]
+}

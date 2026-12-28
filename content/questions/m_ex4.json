@@ -1,0 +1,22 @@
+{
+  "owner": "m_ex4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $e^{2x} - #a+b#e^{x} + #a*b# = 0$. Berapa penyelesaian yang lebih besar?",
+      "ans": "log(b)",
+      "bad": {
+        "b": "e_eq_exp",
+        "log(a)": "a_compare"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a<b",
+      "params": {
+        "a": "2..5",
+        "b": "3..9"
+      }
+    }
+  ]
+}

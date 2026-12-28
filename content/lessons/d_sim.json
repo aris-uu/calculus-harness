@@ -1,0 +1,16 @@
+{
+  "skill": "d_sim",
+  "idea": "Segitiga sebangun punya bentuk yang sama dengan ukuran berbeda. Semua sisinya dikalikan dengan faktor yang sama.",
+  "rule": "\\frac{y}{b}=\\frac{c}{a}",
+  "fig": {
+    "$gen": "similar",
+    "args": {
+      "a": "a",
+      "b": "b",
+      "c": "c",
+      "d": "y"
+    }
+  },
+  "trap": "Pasangkan sisi yang letaknya sama: alas dengan alas, tinggi dengan tinggi.",
+  "ex": 1
+}

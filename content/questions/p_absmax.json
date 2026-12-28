@@ -1,0 +1,243 @@
+{
+  "owner": "p_absmax",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai maksimum mutlak $f(x)=#x*x-2*a*x+b#$ pada $[0, #2*a+1#]$?",
+      "ans": "2*a+1+b",
+      "bad": {
+        "b-a*a": [
+          "",
+          "Itu nilai di titik stasioner. Bagaimana tingginya dibandingkan dengan kedua ujung?"
+        ],
+        "b": [
+          "",
+          "Itu nilai di ujung kiri. Hitung juga $f(#2*a+1#)$."
+        ],
+        "2*a+1": [
+          "",
+          "Itu absis ujung kanan. Berapa tinggi grafik di sana?"
+        ]
+      },
+      "labels": [
+        "$f_{\\max}=$"
+      ],
+      "where": "b!=a*a and b!=2*a+1",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Polinom punya turunan di seluruh bagian dalam selang.",
+          "ask": "Bagaimana mencari titik stasioner?",
+          "a": "2*x-2*a",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Nolkan turunan",
+          "skill": "p_crit",
+          "why": "Nilai ini ada di antara $0$ dan $#2*a+1#$.",
+          "ask": "Di mana $f'(x)=0$?",
+          "a": "a",
+          "l": "x="
+        },
+        {
+          "do": "Periksa bagian dalam",
+          "skill": "c_fn_eval",
+          "why": "Masukkan $#a#$ ke fungsi semula.",
+          "ask": "Berapa tinggi di titik stasioner?",
+          "a": "b-a*a",
+          "l": "f(#a#)="
+        },
+        {
+          "do": "Periksa kedua ujung",
+          "line": "f(0)=#b#,\\quad f(#2*a+1#)=#2*a+1+b#",
+          "skill": "c_fn_eval",
+          "why": "Tulis $f(x)=x(x-#2*a#)+#b#$. Di ujung kanan, isi kurung bernilai $1$.",
+          "ask": "Berapa tinggi kedua ujung?"
+        },
+        {
+          "do": "Bandingkan",
+          "why": "Nilai di ujung kanan mengalahkan dua nilai lainnya.",
+          "ask": "Mana nilai terbesar?",
+          "a": "2*a+1+b",
+          "l": "f_{\\max}="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x*x-2*a*x+b",
+          "f'(x)": "2*x-2*a",
+          "f(0)": "b",
+          "f(#a#)": "b-a*a",
+          "f(#2*a+1#)": "2*a+1+b",
+          "f_{\\max}": "2*a+1+b"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua titik tempat $f$ mencapai minimum mutlak pada $[-3,3]$.",
+      "plot": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -4,
+          6
+        ],
+        "fns": [
+          {
+            "e": "(x*x-4)**2/4+b",
+            "lo": -3,
+            "hi": 3
+          }
+        ],
+        "pts": [
+          [
+            -3,
+            "25/4+b"
+          ],
+          [
+            3,
+            "25/4+b"
+          ]
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          -2,
+          2
+        ],
+        "tol": 0.28
+      },
+      "msg": "Kedua lembah sama rendahnya, yaitu $f(-2)=f(2)=#b#$.",
+      "params": {
+        "b": [
+          -3,
+          -2,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada selang mana teorema maksimum–minimum langsung menjamin kedua ekstrem untuk $f(x)=1/(x-#a#)$?",
+      "right": "$[0, #a-1#]$",
+      "wrongs": [
+        [
+          "$[0, #a+1#]$",
+          "l_cont",
+          "Selangnya tertutup, tetapi bagaimana dengan $x=#a#$?"
+        ],
+        [
+          "$(0, #a-1#)$",
+          "",
+          "Fungsinya kontinu di situ. Apakah kedua ujung ikut?"
+        ]
+      ],
+      "msg": "Pada $[0, #a-1#]$ kedua ujung ikut dan penyebut tidak pernah nol.",
+      "params": {
+        "a": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan nilai maksimum dan minimum mutlak $f(x)=#x**3-3*a*a*x+b#$ pada $[0, #k#]$.",
+      "ans": [
+        "Max(b,E)",
+        "b-2*a**3"
+      ],
+      "bad": {
+        "b+2*a**3": [
+          "p_crit",
+          "Itu $f(-#a#)$. Apakah $-#a#$ ada di dalam selang?"
+        ],
+        "Min(b,E)": [
+          "",
+          "Itu nilai di salah satu ujung. Bandingkan $f(0)$ dengan $f(#k#)$."
+        ]
+      },
+      "labels": [
+        "$f_{\\max}=$",
+        "$f_{\\min}=$"
+      ],
+      "let": {
+        "E": "k**3-3*a*a*k+b"
+      },
+      "where": "k>a",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Konstanta hilang.",
+          "ask": "Berapa turunannya?",
+          "a": "3*x**2-3*a*a",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Saring titik stasioner",
+          "line": "x=\\pm #a#,\\quad 0<x<#k#\\Rightarrow x=#a#",
+          "skill": "p_crit",
+          "why": "$-#a#$ di luar $[0,#k#]$, jadi nilainya tidak ikut dibandingkan.",
+          "ask": "Akar mana yang ada di dalam selang?"
+        },
+        {
+          "do": "Hitung ketiga nilai",
+          "line": "f(0)=#b#,\\quad f(#a#)=#b-2*a**3#,\\quad f(#k#)=#E#",
+          "skill": "c_fn_eval",
+          "why": "Semua dimasukkan ke $f$, bukan ke $f'$.",
+          "ask": "Berapa tinggi di kedua ujung dan di titik stasioner?"
+        },
+        {
+          "do": "Pilih yang terbesar",
+          "why": "Salah satu dari ketiga nilai itu pasti maksimum mutlak karena selangnya tertutup dan polinom kontinu.",
+          "ask": "Mana yang terbesar?",
+          "a": "Max(b,E)",
+          "l": "f_{\\max}="
+        },
+        {
+          "do": "Pilih yang terkecil",
+          "why": "Dari tiga nilai tadi, yang terendah ada di $x=#a#$.",
+          "ask": "Mana yang terkecil?",
+          "a": "b-2*a**3",
+          "l": "f_{\\min}="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x**3-3*a*a*x+b",
+          "f'(x)": "3*x**2-3*a*a",
+          "f(0)": "b",
+          "f(#a#)": "b-2*a**3",
+          "f(#k#)": "E",
+          "f_{\\max}": "Max(b,E)",
+          "f_{\\min}": "b-2*a**3"
+        },
+        "solve": [
+          "x",
+          [
+            "-a",
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..3",
+        "k": "3..5",
+        "b": "1..6"
+      }
+    }
+  ]
+}

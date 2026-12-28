@@ -1,0 +1,234 @@
+{
+  "owner": "t_prod",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = (x^2 #+a#)(#b*x+c#)$ dengan aturan hasil kali.",
+      "ans": "2*x*(b*x+c)+b*(x**2+a)",
+      "bad": {
+        "2*b*x": [
+          "",
+          "Itu $f' \\cdot g'$. Uji aturanmu pada $x \\cdot x = x^2$: apakah hasilnya $2x$?"
+        ],
+        "2*x*(b*x+c)": [
+          "",
+          "Bagian pertama benar. Sekarang giliran faktor kedua yang diturunkan: $f \\cdot g'$."
+        ],
+        "b*(x**2+a)": [
+          "",
+          "Bagian ini benar, tetapi masih ada bagian lain: $f' \\cdot g$."
+        ],
+        "2*x*(b*x+c)-b*(x**2+a)": [
+          "t_quot",
+          "Kedua bagian benar, tetapi dijumlahkan. Minus dipakai pada aturan hasil bagi."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan faktor pertama",
+          "skill": "t_lin",
+          "why": "$f = x^2 #+a#$.",
+          "ask": "Berapa turunan $x^2 #+a#$?",
+          "a": "2*x",
+          "l": "f' ="
+        },
+        {
+          "do": "Turunkan faktor kedua",
+          "skill": "t_lin",
+          "why": "$g = #b*x+c#$.",
+          "ask": "Berapa turunan $#b*x+c#$?",
+          "a": "b",
+          "l": "g' ="
+        },
+        {
+          "do": "Susun f′g + fg′",
+          "line": "y' = 2x(#b*x+c#) + (x^2 #+a#) \\cdot #b#",
+          "why": "Setiap bagian punya satu faktor yang diturunkan dan satu yang dibiarkan.",
+          "ask": "Faktor mana yang dibiarkan ketika $f$ diturunkan?"
+        },
+        {
+          "do": "Jabarkan",
+          "skill": "b_poly_add",
+          "why": "$#2*b#x^2$ dan $#b#x^2$ sejenis. Menjabarkan $y$ dulu lalu menurunkannya memberi hasil yang sama.",
+          "ask": "Berapa hasilnya setelah suku sejenis digabung?",
+          "a": "expand(2*x*(b*x+c)+b*(x**2+a))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(x**2+a)*(b*x+c)",
+          "y'": "2*x*(b*x+c)+b*(x**2+a)"
+        }
+      },
+      "first": {
+        "a": 3,
+        "b": 2,
+        "c": -1
+      },
+      "params": {
+        "a": [
+          -5,
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          4
+        ],
+        "b": "2..5",
+        "c": [
+          -7,
+          -4,
+          -1,
+          1,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(#c#) = #p#$, $f'(#c#) = #r#$, $g(#c#) = #u#$, dan $g'(#c#) = #v#$. Berapa $(fg)'(#c#)$?",
+      "ans": "r*u+p*v",
+      "bad": {
+        "r*v": [
+          "",
+          "Itu $f'(#c#) \\cdot g'(#c#)$. Uji aturan itu pada $x \\cdot x$: apakah hasilnya $2x$?"
+        ],
+        "p*r+u*v": [
+          "",
+          "Setiap bagian memasangkan satu fungsi dengan turunan fungsi yang lain, bukan turunannya sendiri."
+        ],
+        "p*u": [
+          "t_notation",
+          "Itu $(fg)(#c#)$, hasil kalinya. Yang ditanya turunannya."
+        ],
+        "r*u-p*v": [
+          "t_quot",
+          "Kedua bagiannya benar, tetapi pada hasil kali keduanya dijumlahkan."
+        ]
+      },
+      "where": "p*r+u*v!=r*u+p*v",
+      "steps": [
+        {
+          "do": "Tulis aturannya",
+          "line": "(fg)'(#c#) = f'(#c#)\\,g(#c#) + f(#c#)\\,g'(#c#)",
+          "why": "Satu faktor diturunkan, yang lain dibiarkan, bergantian.",
+          "ask": "Apa bunyi aturan hasil kali?"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "line": "(fg)'(#c#) = (#r#)(#u#) + (#p#)(#v#) = #r*u+p*v#",
+          "skill": "a_order_neg",
+          "why": "$(#r#)(#u#) = #r*u#$ dan $(#p#)(#v#) = #p*v#$.",
+          "ask": "Berapa $f'(#c#)\\,g(#c#)$ dan $f(#c#)\\,g'(#c#)$?",
+          "a": "r*u+p*v",
+          "l": "(fg)'(#c#) ="
+        }
+      ],
+      "first": {
+        "c": 2,
+        "p": 3,
+        "r": 4,
+        "u": -2,
+        "v": 5
+      },
+      "params": {
+        "c": "1..4",
+        "p": [
+          2,
+          3,
+          5
+        ],
+        "r": [
+          -3,
+          -1,
+          4
+        ],
+        "u": [
+          -2,
+          3,
+          6
+        ],
+        "v": [
+          -4,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Seorang teman menduga $(fg)' = f' \\cdot g'$. Uji dugaan itu dengan $f(x) = x^{#m#}$ dan $g(x) = x^{#n#}$.",
+      "ans": [
+        "(m+n)*x**(m+n-1)",
+        "m*n*x**(m+n-2)"
+      ],
+      "bad": {
+        "m*n*x**(m+n-2)": [
+          "",
+          "Untuk $(fg)'$, kalikan dulu $x^{#m#} \\cdot x^{#n#}$, baru turunkan."
+        ],
+        "m*n*x**(m*n-1)": [
+          "b_exp_prod",
+          "$x^{#m#} \\cdot x^{#n#}$ pangkatnya dijumlahkan, bukan dikalikan."
+        ],
+        "m*x**(m-1)+n*x**(n-1)": [
+          "",
+          "Itu turunan $x^{#m#} + x^{#n#}$, jumlahnya."
+        ]
+      },
+      "labels": [
+        "$(fg)' =$",
+        "$f' \\cdot g' =$"
+      ],
+      "where": "m!=n",
+      "steps": [
+        {
+          "do": "Kalikan dulu",
+          "line": "fg = x^{#m#} \\cdot x^{#n#} = x^{#m+n#}",
+          "skill": "b_exp_prod",
+          "why": "Pangkat dijumlahkan saat dikalikan.",
+          "ask": "Berapa $x^{#m#} \\cdot x^{#n#}$?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_pow",
+          "why": "Ini turunan yang sebenarnya.",
+          "ask": "Berapa turunan $x^{#m+n#}$?",
+          "a": "(m+n)*x**(m+n-1)",
+          "l": "(fg)' ="
+        },
+        {
+          "do": "Hitung dugaannya",
+          "line": "f' \\cdot g' = #m*x**(m-1)# \\cdot #n*x**(n-1)# = #m*n*x**(m+n-2)#",
+          "skill": "t_pow",
+          "why": "Pangkatnya pun berbeda, jadi dugaan itu salah. Satu contoh sudah cukup untuk menjatuhkannya.",
+          "ask": "Berapa $f'$ dan $g'$ masing-masing?",
+          "a": "m*n*x**(m+n-2)",
+          "l": "f' \\cdot g' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "fg": "x**(m+n)",
+          "(fg)'": "(m+n)*x**(m+n-1)",
+          "f'g'": "m*n*x**(m+n-2)"
+        }
+      },
+      "first": {
+        "m": 2,
+        "n": 3
+      },
+      "params": {
+        "m": "2..5",
+        "n": "2..6"
+      }
+    }
+  ]
+}

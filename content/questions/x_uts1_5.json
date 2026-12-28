@@ -1,0 +1,116 @@
+{
+  "owner": "x_uts1_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tangga sepanjang $#r[2]*1# \\text{ m}$ bersandar pada dinding tegak. Ujung bawahnya ditarik menjauhi dinding dengan laju $#Rational(v,10)# \\text{ m/s}$. Misalkan $y$ tinggi ujung atasnya. Tentukan $y$ dan $\\dfrac{dy}{dt}$ ketika ujung bawah berjarak $#r[0]*1# \\text{ m}$ dari dinding.",
+      "ans": [
+        "r[1]",
+        "-Rational(r[0]*v,10*r[1])"
+      ],
+      "bad": {
+        "Rational(r[0]*v,10*r[1])": [
+          "t_related",
+          "Besarnya benar. Ujung atas bergerak turun, jadi apa tanda $\\frac{dy}{dt}$?"
+        ],
+        "-Rational(r[1]*v,10*r[0])": [
+          "b_formula",
+          "Dari $2xx' + 2yy' = 0$, siapa yang menjadi penyebut $y'$?"
+        ],
+        "-Rational(v,10)": [
+          "t_related",
+          "Kedua ujung tidak bergerak sama cepat. Turunkan $x^2 + y^2 = #r[2]**2#$ terhadap $t$."
+        ],
+        "r[2]-r[0]": [
+          "d_pyth",
+          "Tangga, dinding, dan lantai membentuk segitiga siku-siku. Sisinya tidak bisa langsung dikurangkan."
+        ]
+      },
+      "labels": [
+        "$y =$",
+        "$\\dfrac{dy}{dt} =$"
+      ],
+      "where": "(r[2]-r[0])!=r[1]",
+      "steps": [
+        {
+          "do": "Hubungkan $x$ dan $y$",
+          "line": "x^2 + y^2 = #r[2]**2#",
+          "skill": "t_rel_setup",
+          "why": "Panjang tangga tetap $#r[2]*1#$ m, sedangkan $x$ dan $y$ berubah.",
+          "ask": "Persamaan apa yang berlaku setiap saat?"
+        },
+        {
+          "do": "Turunkan terhadap $t$",
+          "line": "2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0",
+          "skill": "t_related",
+          "why": "$x$ dan $y$ bergantung pada $t$, jadi keduanya memakai aturan rantai.",
+          "ask": "Bagaimana laju kedua ujung berhubungan?"
+        },
+        {
+          "do": "Cari $y$ saat itu",
+          "line": "y = \\sqrt{#r[2]**2# - #r[0]**2#} = #r[1]*1#",
+          "skill": "d_pyth",
+          "why": "Teorema Pythagoras.",
+          "ask": "Seberapa tinggi ujung atas saat $x = #r[0]*1#$?",
+          "a": "r[1]",
+          "l": "y ="
+        },
+        {
+          "do": "Isi dan selesaikan",
+          "line": "#2*r[0]#\\cdot #Rational(v,10)# + #2*r[1]#\\cdot\\frac{dy}{dt} = 0 \\Rightarrow \\frac{dy}{dt}=#-Rational(r[0]*v,10*r[1])#",
+          "skill": "b_eq2",
+          "why": "Hasilnya negatif karena ujung atas bergerak turun.",
+          "ask": "Berapa $\\frac{dy}{dt}$?",
+          "a": "-Rational(r[0]*v,10*r[1])",
+          "l": "\\frac{dy}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y'": "-Rational(r[0]*v,10*r[1])"
+        }
+      },
+      "params": {
+        "r": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            8,
+            6,
+            10
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ]
+        ],
+        "v": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

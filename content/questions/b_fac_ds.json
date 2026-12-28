@@ -1,0 +1,79 @@
+{
+  "owner": "b_fac_ds",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $x^2 - #a*a#$",
+      "ans": "(x-a)*(x+a)",
+      "bad": {
+        "(x-a)**2": [
+          "b_sq",
+          "Coba jabarkan $(x-#a#)^2$. Muncul suku tengah $-#2*a#x$ yang tidak ada di soal."
+        ],
+        "(x-a**2)*(x+a**2)": [
+          "a_sqrt",
+          "Bentuknya sudah tepat. Konstantanya $#a*a#^2$ kalau dikalikan kembali. Berapa akar $#a*a#$?"
+        ]
+      },
+      "form": "factored",
+      "steps": [
+        {
+          "do": "Tulis sebagai dua kuadrat",
+          "line": "x^2-#a#^2",
+          "skill": "a_sqrt",
+          "why": "Polanya memerlukan bilangan sebelum dikuadratkan.",
+          "ask": "Bilangan apa yang kuadratnya $#a*a#$?"
+        },
+        {
+          "do": "Tulis faktornya",
+          "why": "Suku silang $+#a#x$ dan $-#a#x$ saling menghapus.",
+          "ask": "Apa kedua kurungnya?",
+          "a": "(x-a)*(x+a)"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#p*p#x^2 - #a*a#$",
+      "ans": "(p*x-a)*(p*x+a)",
+      "bad": {
+        "(p*x-a)**2": [
+          "b_sq",
+          "Kuadrat selisih punya suku tengah. Di soal tidak ada suku $x$."
+        ],
+        "(p**2*x-a)*(x+a)": [
+          "b_coef_pow",
+          "Kalikan kembali. Muncul suku $x$ yang tidak habis. Berapa akar $#p*p#x^2$ seluruhnya?"
+        ],
+        "(p*x-a**2)*(p*x+a**2)": [
+          "a_sqrt",
+          "Suku pertama sudah benar. Berapa akar $#a*a#$?"
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a,p)==1",
+      "steps": [
+        {
+          "do": "Tulis sebagai dua kuadrat",
+          "line": "(#p#x)^2-#a#^2",
+          "skill": "b_coef_pow",
+          "why": "Koefisien $#p*p#$ ikut diakarkan menjadi $#p#$.",
+          "ask": "Apa yang kuadratnya $#p*p#x^2$, dan apa yang kuadratnya $#a*a#$?"
+        },
+        {
+          "do": "Tulis faktornya",
+          "why": "Suku silang $+#a*p#x$ dan $-#a*p#x$ saling menghapus.",
+          "ask": "Apa kedua kurungnya?",
+          "a": "(p*x-a)*(p*x+a)"
+        }
+      ],
+      "params": {
+        "p": "2..5",
+        "a": "3..7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "owner": "l_def_lin",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\lim\\limits_{x\\to #c#} \\left(#m*x+b#\\right) = #m*c+b#$. Untuk $\\varepsilon = #d:abs(m)*Rational(j,100)#$, berapa $\\delta$ terbesar yang memenuhi definisi limit?",
+      "ans": "Rational(j,100)",
+      "bad": {
+        "abs(m)**2*Rational(j,100)": [
+          "l_def_lin",
+          "Cek dengan $\\delta$ itu: kalau $x$ berjarak hampir $\\delta$ dari $#c#$, keluarannya meleset $#abs(m)#$ kali lipatnya. Apakah masih kurang dari $\\varepsilon$?"
+        ],
+        "abs(m)*Rational(j,100)": [
+          "l_def_lin",
+          "Itu sama dengan $\\varepsilon$. Garis ini kemiringannya $#m#$, jadi keluaran bergerak $#abs(m)#$ kali lebih jauh daripada masukan."
+        ],
+        "Piecewise((-Rational(j,100),m<0),(nan,True))": [
+          "a_abs",
+          "$\\delta$ adalah jarak, jadi harus positif. Pakai $|#m#|$."
+        ]
+      },
+      "labels": [
+        "$\\delta =$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung selisihnya",
+          "skill": "b_poly_add",
+          "why": "Konstantanya bergabung menjadi $#-m*c#$.",
+          "ask": "Sederhanakan $f(x) - L$.",
+          "a": "m*x-m*c",
+          "l": "(#m*x+b#) - (#m*c+b#) ="
+        },
+        {
+          "do": "Keluarkan kemiringannya",
+          "line": "|#m*x-m*c#| = #abs(m)#\\,|#x-c#|",
+          "skill": "b_fac_gcf",
+          "why": "$|ab| = |a||b|$, dan $|#m#| = #abs(m)#$.",
+          "ask": "Tulis $|f(x) - L|$ sebagai bilangan kali $|#x-c#|$."
+        },
+        {
+          "do": "Batasi",
+          "line": "#abs(m)#\\,|#x-c#| < #d:abs(m)*Rational(j,100)#",
+          "skill": "b_ineq",
+          "why": "Kita ingin $|f(x) - L| < \\varepsilon$.",
+          "ask": "Syarat apa yang harus dipenuhi $|#x-c#|$?"
+        },
+        {
+          "do": "Bagi",
+          "line": "\\delta = #d:Rational(j,100)#",
+          "skill": "a_dec_div",
+          "why": "$\\delta = \\dfrac{\\varepsilon}{#abs(m)#}$. Kalau lebih besar, ada $x$ yang keluarannya melewati toleransi.",
+          "ask": "Bagi $\\varepsilon$ dengan $#abs(m)#$.",
+          "a": "Rational(j,100)",
+          "l": "\\delta ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)-L": "m*(x-c)",
+          "\\delta": "j/100"
+        }
+      },
+      "params": {
+        "m": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          -7,
+          -4,
+          -1,
+          1,
+          2,
+          5
+        ],
+        "c": [
+          -1,
+          1,
+          2,
+          3
+        ],
+        "j": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun bukti bahwa $\\lim\\limits_{x\\to #c#} (#m#x + #b#) = #m*c+b#$.",
+      "items": [
+        "Ambil sembarang $\\varepsilon > 0$.",
+        "Pilih $\\delta = \\dfrac{\\varepsilon}{#m#}$.",
+        "Misalkan $0 < |x - #c#| < \\delta$.",
+        "Maka $|(#m#x + #b#) - #m*c+b#| = |#m#x - #m*c#| = #m#|x - #c#|$.",
+        "Karena $|x - #c#| < \\delta$, nilai itu kurang dari $#m#\\delta = \\varepsilon$.",
+        "Jadi $|(#m#x + #b#) - #m*c+b#| < \\varepsilon$. Terbukti."
+      ],
+      "extra": [
+        "Pilih $\\varepsilon = #m#\\delta$.",
+        "Misalkan $|(#m#x + #b#) - #m*c+b#| < \\varepsilon$."
+      ],
+      "msg": "$\\delta$ dipilih setelah $\\varepsilon$ diketahui. Kesimpulan $|f(x) - L| < \\varepsilon$ muncul di akhir, tidak dianggap benar di awal.",
+      "params": {
+        "m": "2..6",
+        "b": "1..5",
+        "c": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk membuktikan $\\lim\\limits_{x\\to #c#} \\dfrac{#expand((x-c)*(p*x+r))#}{x - #c#} = #p*c+r#$ dengan definisi, $\\delta$ mana yang bisa dipakai?",
+      "right": "$\\delta = \\dfrac{\\varepsilon}{#p#}$",
+      "wrongs": [
+        [
+          "$\\delta = \\varepsilon$",
+          "l_def_lin",
+          "Untuk $x \\neq #c#$, $|f(x) - L| = #p#|x - #c#|$. Kalau $|x - #c#|$ hampir $\\varepsilon$, selisih ini hampir $#p#\\varepsilon$. Terlalu besar."
+        ],
+        [
+          "$\\delta = #p#\\varepsilon$",
+          "l_def_lin",
+          "Arahnya terbalik. Karena keluaran meleset $#p#$ kali lebih jauh, $x$ harus lebih dekat, bukan lebih longgar."
+        ],
+        [
+          "$\\delta = \\dfrac{\\varepsilon}{#p-1#}$",
+          "l_def_lin",
+          "Coretannya: $|(#p#x + #r#) - #p*c+r#| = #p#|x - #c#|$. Bilangan yang mengalikan $|x - #c#|$ berapa?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Sederhanakan fungsinya",
+          "skill": "l_factor",
+          "why": "Boleh, karena $0 < |x - #c#|$ berarti $x \\neq #c#$.",
+          "ask": "Coret faktor $x - #c#$.",
+          "a": "p*x+r",
+          "l": "\\dfrac{#expand((x-c)*(p*x+r))#}{x - #c#} ="
+        },
+        {
+          "do": "Hitung selisihnya",
+          "line": "|(#p#x + #r#) - #p*c+r#| = #p#|x - #c#|",
+          "skill": "b_fac_gcf",
+          "why": "$#p#x + #r# - #p*c+r# = #p#(x - #c#)$.",
+          "ask": "Tulis $|f(x) - L|$ sebagai bilangan kali $|x - #c#|$."
+        },
+        {
+          "do": "Pilih $\\delta$",
+          "line": "#p#|x - #c#| < #p#\\delta = \\varepsilon",
+          "why": "$\\delta = \\dfrac{\\varepsilon}{#p#}$, atau yang lebih kecil.",
+          "ask": "$\\delta$ berapa yang membuat $#p#\\delta = \\varepsilon$?"
+        }
+      ],
+      "params": {
+        "p": "3..5",
+        "c": "1..4",
+        "r": "1..5"
+      }
+    }
+  ]
+}

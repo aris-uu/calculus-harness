@@ -1,0 +1,80 @@
+{
+  "owner": "c_var",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$y$ berbanding terbalik dengan $x$. Jika $x = #a#$ maka $y = #b*c#$. Berapa $y$ ketika $x = #a*c#$?",
+      "ans": "b",
+      "bad": {
+        "b*c*c": [
+          "a_proportion",
+          "Itu untuk perbandingan lurus. Apakah hasil kali $xy$ tetap?"
+        ],
+        "b*c": [
+          "",
+          "Jika $x$ berubah dan $y$ tetap, apa yang terjadi pada $xy$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari hasil kali",
+          "line": "k=#a#\\cdot #b*c#=#a*b*c#",
+          "why": "Dari $y=k/x$, mengalikan kedua ruas dengan $x$ memberi $xy=k$.",
+          "ask": "Berapa nilai yang harus tetap?",
+          "a": "a*b*c",
+          "l": "k ="
+        },
+        {
+          "do": "Bagi dengan x",
+          "line": "y=\\frac{#a*b*c#}{#a*c#}=#b#",
+          "why": "Saat $x$ menjadi $#c#$ kali semula, $y$ dibagi $#c#$.",
+          "ask": "Berapa $y$ untuk $x$ yang baru?",
+          "a": "b",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Luas lingkaran sebanding dengan kuadrat jari-jari. Jika jari-jari menjadi $#k#$ kali, luas menjadi berapa kali?",
+      "ans": "k*k",
+      "bad": {
+        "k": [
+          "",
+          "Itu faktor perubahan panjang. Ada berapa faktor jari-jari dalam luas?"
+        ],
+        "2*k": [
+          "a_pow",
+          "Pangkat dua berarti mengalikan faktor dengan dirinya sendiri."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti jari-jari",
+          "line": "L_{\\rm baru}=\\pi(#k#r)^2",
+          "skill": "d_circ",
+          "why": "Kedua faktor $r$ pada $\\pi r^2$ ikut berubah.",
+          "ask": "Bagaimana luas setelah jari-jari berubah?",
+          "a": "pi*(k*r)**2",
+          "l": "L_{\\rm baru} ="
+        },
+        {
+          "do": "Bandingkan luas",
+          "line": "\\frac{\\pi(#k#r)^2}{\\pi r^2}=#k#^2=#k*k#",
+          "skill": "b_exp_dist",
+          "why": "Faktor $\\pi r^2$ sama di atas dan bawah.",
+          "ask": "Berapa perbandingan luas baru dengan luas awal?",
+          "a": "k*k"
+        }
+      ],
+      "params": {
+        "k": "2..10"
+      }
+    }
+  ]
+}

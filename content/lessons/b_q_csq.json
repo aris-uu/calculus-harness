@@ -1,0 +1,7 @@
+{
+  "skill": "b_q_csq",
+  "idea": "Kuadrat $(x+p)^2$ punya suku tengah $2px$ dan konstanta $p^2$, jadi $p$ adalah setengah koefisien $x$. Tambahkan $p^2$ untuk melengkapi kuadratnya, lalu kurangi lagi supaya nilainya tetap.",
+  "rule": "x^2+bx=\\left(x+\\tfrac b2\\right)^2-\\left(\\tfrac b2\\right)^2",
+  "trap": "Bagi dua dulu, baru kuadratkan.",
+  "ex": 1
+}

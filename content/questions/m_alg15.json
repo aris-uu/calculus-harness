@@ -1,0 +1,30 @@
+{
+  "owner": "m_alg15",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#p#x^2 - #p*(a+b)#x + #p*a*b# < 0$ adalah",
+      "right": "$#a# < x < #b#$",
+      "wrongs": [
+        [
+          "$x < #a#$ atau $x > #b#$",
+          "b_sign"
+        ],
+        [
+          "$-#b# < x < -#a#$",
+          "b_zero"
+        ],
+        [
+          "$x < #a#$",
+          "b_ineq_q"
+        ]
+      ],
+      "where": "a<b",
+      "params": {
+        "p": "2..4",
+        "a": "1..5",
+        "b": "3..9"
+      }
+    }
+  ]
+}

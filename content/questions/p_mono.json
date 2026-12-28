@@ -1,0 +1,184 @@
+{
+  "owner": "p_mono",
+  "questions": [
+    {
+      "kind": "signs",
+      "prompt": "Untuk menentukan selang naik dan turun $f(x)=#k*(x**3-3*a*a*x)+b#$, lengkapi tabel tanda turunannya.",
+      "points": [
+        "-a",
+        "a"
+      ],
+      "rows": [
+        [
+          "$f'(x)$",
+          {
+            "$gen": "outer_signs",
+            "args": {}
+          },
+          "00"
+        ]
+      ],
+      "let": {
+        "left": "'+' if k>0 else '-'",
+        "middle": "'-' if k>0 else '+'"
+      },
+      "steps": [
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Arah grafik ditentukan oleh kemiringan.",
+          "ask": "Fungsi mana yang tandanya perlu diperiksa?",
+          "a": "3*k*(x*x-a*a)",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Faktorkan",
+          "line": "f'(x)=#3*k#(x-#a#)(x+#a#)",
+          "skill": "b_fac_ds",
+          "why": "Faktor linear nol di $-#a#$ dan $#a#$.",
+          "ask": "Di mana turunan bisa berganti tanda?",
+          "a": "3*k*(x-a)*(x+a)",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Uji tanda",
+          "line": "#s:left#\\quad 0\\quad #s:middle#\\quad 0\\quad #s:left#",
+          "skill": "b_ineq_poly",
+          "why": "Di antara akar, tanda hasil kali kedua faktor linear berlawanan dengan tanda di luar. Setelah dikali $#3*k#$, tanda $+$ berarti naik dan $-$ berarti turun.",
+          "ask": "Kapan kedua faktor berlainan tanda?"
+        }
+      ],
+      "params": {
+        "k": [
+          -1,
+          1
+        ],
+        "a": "1..5",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Grafik ini menunjukkan $f'$. Ketuk semua bagian tempat $f$ naik.",
+      "plot": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          "(x+a)*(b-x)/2"
+        ]
+      },
+      "task": {
+        "t": "region",
+        "cuts": [
+          "-a",
+          "b"
+        ],
+        "ok": [
+          1
+        ]
+      },
+      "msg": "Grafik $f'$ berada di atas sumbu-$x$ tepat saat $-#a#<x<#b#$.",
+      "params": {
+        "a": "1..3",
+        "b": "1..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $f'(x)=-(x-#a#)^2$ untuk semua $x$, bagaimana perilaku $f$?",
+      "right": "Turun di seluruh garis real",
+      "wrongs": [
+        [
+          "Turun lalu naik di $x=#a#$",
+          "b_sign",
+          "Coba $x=#a-1#$ dan $x=#a+1#$. Apakah tandanya berubah?"
+        ],
+        [
+          "Naik di seluruh garis real",
+          "b_sign",
+          "Kuadratnya memang tak negatif. Perhatikan tanda di depannya."
+        ]
+      ],
+      "msg": "Turunan negatif pada kedua sisi $#a#$ dan $f$ kontinu di sana. Satu garis singgung mendatar tidak memutus penurunan.",
+      "params": {
+        "a": "1..9"
+      }
+    },
+    {
+      "kind": "signs",
+      "prompt": "Diketahui $f'(x)=(#x-a#)^2(#k*(x-b)#)$. Lengkapi tabel tandanya untuk menentukan di mana $f$ naik dan turun.",
+      "points": [
+        "lo",
+        "hi"
+      ],
+      "rows": [
+        [
+          "$f'(x)$",
+          {
+            "$gen": "double_root",
+            "args": {}
+          },
+          "00"
+        ]
+      ],
+      "let": {
+        "lo": "Min(a,b)",
+        "hi": "Max(a,b)",
+        "kiri": "'-' if k>0 else '+'",
+        "kanan": "'+' if k>0 else '-'"
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari nol",
+          "line": "x=#lo#,\\quad x=#hi#",
+          "skill": "p_crit",
+          "why": "Tanda turunan hanya mungkin berganti di titik-titik ini.",
+          "ask": "Kapan salah satu faktor nol?"
+        },
+        {
+          "do": "Periksa kuadrat",
+          "line": "(#x-a#)^2>0\\quad(x\\ne #a#)",
+          "skill": "b_sign",
+          "why": "Kuadrat tak negatif, jadi tanda tidak berganti saat melewati $x=#a#$.",
+          "ask": "Apakah $(#x-a#)^2$ bisa negatif?"
+        },
+        {
+          "do": "Baca faktor lainnya",
+          "line": "x<#b#:\\ #s:kiri#\\qquad x>#b#:\\ #s:kanan#",
+          "skill": "b_ineq_poly",
+          "why": "Tanda $f'$ mengikuti $(#k*(x-b)#)$ kecuali di $x=#a#$, tempat turunannya nol. Tanda $+$ berarti $f$ naik, $-$ berarti turun.",
+          "ask": "Di mana tanda $f'$ berganti?"
+        }
+      ],
+      "params": {
+        "k": [
+          -1,
+          1
+        ],
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "b": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

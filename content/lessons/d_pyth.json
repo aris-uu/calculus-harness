@@ -1,0 +1,15 @@
+{
+  "skill": "d_pyth",
+  "idea": "Pada segitiga siku-siku, kuadrat sisi miring sama dengan jumlah kuadrat dua sisi lainnya. Sisi miring adalah sisi terpanjang, di depan sudut siku-siku.",
+  "rule": "a^2+b^2=c^2",
+  "fig": {
+    "$gen": "rtri",
+    "args": {
+      "base": "a",
+      "height": "b",
+      "hyp": "c"
+    }
+  },
+  "trap": "$\\sqrt{a^2+b^2}$ tidak sama dengan $a+b$. Untuk $3$ dan $4$ hasilnya $5$, bukan $7$.",
+  "ex": 1
+}

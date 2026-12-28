@@ -1,0 +1,7 @@
+{
+  "skill": "d_trig_pow",
+  "idea": "Letak pangkat menentukan apa yang dipangkatkan. Pada $\\sin^2x$, hasil $\\sin x$ yang dikuadratkan. Pada $\\sin x^2$, sudutnya yang dikuadratkan.",
+  "rule": "\\sin^2x=(\\sin x)^2,\\qquad\\sin x^2=\\sin(x^2)",
+  "ex": 2,
+  "trap": "Saat mengkuadratkan nilainya, $(\\sqrt3)^2=3$, bukan $9$."
+}

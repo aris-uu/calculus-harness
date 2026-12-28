@@ -1,0 +1,20 @@
+{
+  "owner": "m_tr11",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#\\sin \\dfrac{\\pi}{6} - #b#\\cos \\pi + #c#\\tan \\dfrac{\\pi}{4}$",
+      "ans": "Rational(a,2)+b+c",
+      "bad": {
+        "Rational(a,2)-b+c": "d_axis",
+        "Rational(a,2)+c": "d_axis",
+        "a*sqrt(3)/2+b+c": "d_special_r"
+      },
+      "params": {
+        "a": "2..9",
+        "b": "2..7",
+        "c": "2..7"
+      }
+    }
+  ]
+}

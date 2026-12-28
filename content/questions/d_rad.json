@@ -1,0 +1,103 @@
+{
+  "owner": "d_rad",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah $#d#^\\circ$ ke radian. Tulis dalam $\\pi$.",
+      "ans": "pi*Rational(d,180)",
+      "bad": {
+        "pi*Rational(d,90)": [
+          "",
+          "Coba ubah $180^\\circ$ dengan cara yang sama. Apakah hasilnya $\\pi$?"
+        ],
+        "Rational(d,180)": [
+          "",
+          "Pecahannya sudah benar. Setengah putaran bernilai $\\pi$ radian, bukan $1$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bandingkan dengan 180",
+          "skill": "a_fr_simp",
+          "why": "Patokannya $180^\\circ=\\pi$ radian.",
+          "ask": "Sudut ini berapa bagian dari setengah putaran?",
+          "a": "Rational(d,180)",
+          "l": "\\frac{#d#}{180} ="
+        },
+        {
+          "do": "Kalikan pi",
+          "skill": "a_proportion",
+          "why": "Derajat dan radian mengukur sudut yang sama, jadi perbandingannya tetap.",
+          "ask": "Berapa bagian itu dari $\\pi$?",
+          "a": "pi*Rational(d,180)",
+          "l": "\\frac{#d#}{180}\\pi ="
+        }
+      ],
+      "params": {
+        "d": [
+          30,
+          45,
+          60,
+          90,
+          120,
+          135,
+          150,
+          210,
+          225,
+          240,
+          270,
+          300,
+          315,
+          330
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $\\dfrac{#a#\\pi}{#b#}$ radian ke derajat.",
+      "ans": "Rational(a*180,b)",
+      "bad": {
+        "Rational(a*360,b)": [
+          "",
+          "Itu memakai $\\pi=360^\\circ$. Berapa derajat setengah putaran?"
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Ganti pi",
+          "skill": "a_divlong",
+          "why": "$\\pi$ radian sama dengan $180^\\circ$.",
+          "ask": "Berapa derajat $\\frac{\\pi}{#b#}$?",
+          "a": "Rational(180,b)",
+          "l": "180\\div#b# ="
+        },
+        {
+          "do": "Kalikan pembilang",
+          "skill": "a_mulmulti",
+          "why": "$\\frac{#a#\\pi}{#b#}$ berisi $#a#$ kali $\\frac{\\pi}{#b#}$.",
+          "ask": "Ada berapa sudut seperti itu?",
+          "a": "Rational(a*180,b)",
+          "l": "#a#\\times#180/b# ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "b": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          12
+        ]
+      }
+    }
+  ]
+}

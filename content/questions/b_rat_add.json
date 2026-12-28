@@ -1,0 +1,96 @@
+{
+  "owner": "b_rat_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jadikan satu pecahan: $\\dfrac{1}{x} + \\dfrac{#a#}{x + #b#}$",
+      "ans": "((a+1)*x+b)/(x*(x+b))",
+      "bad": {
+        "(a+1)/(2*x+b)": [
+          "a_fr_add",
+          "Kamu menjumlahkan pembilang dan penyebutnya terpisah. Samakan dulu penyebutnya."
+        ],
+        "(1+a)/(x*(x+b))": [
+          "a_fr_add",
+          "Penyebutnya sudah benar. Saat penyebut dikalikan, pembilangnya harus ikut dikalikan."
+        ],
+        "Piecewise((((a+1)*x+a*b)/(x*(x+b)), Ne(a,1)),(nan,True))": [
+          "",
+          "Penyebutnya sudah benar. Pembilangnya tertukar: $\\frac1x$ kekurangan faktor $x+#b#$, bukan $x$."
+        ]
+      },
+      "form": "single",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "line": "\\frac{x+#b#}{x(x+#b#)}+\\frac{#a*x#}{x(x+#b#)}",
+          "skill": "a_fr_equiv",
+          "why": "Pecahan pertama belum punya $x+#b#$, pecahan kedua belum punya $x$.",
+          "ask": "Faktor apa yang belum ada di setiap penyebut?"
+        },
+        {
+          "do": "Gabungkan pembilangnya",
+          "skill": "b_like",
+          "why": "Suku $x$ digabung dengan suku $x$.",
+          "ask": "Berapa jumlah kedua pembilang?",
+          "a": "(a+1)*x+b",
+          "l": "(x+#b#)+#a*x# ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "skill": "b_rat_add1",
+          "why": "Penyebutnya boleh dibiarkan dalam bentuk faktor.",
+          "ask": "Seperti apa pecahan akhirnya?",
+          "a": "((a+1)*x+b)/(x*(x+b))"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jadikan satu pecahan: $\\dfrac{#p#}{x + h} - \\dfrac{#p#}{x}$",
+      "ans": "-p*h/(x*(x+h))",
+      "bad": {
+        "p*h/(x*(x+h))": [
+          "b_dist_sub",
+          "Besarnya sudah benar. Pembilangnya $#p*x#-(#p*x#+#p*h#)$. Apa tanda yang tersisa?"
+        ],
+        "0": [
+          "a_fr_add",
+          "Pembilangnya memang sama, tetapi penyebutnya berbeda. Coba $x=1$ dan $h=1$."
+        ]
+      },
+      "form": "single",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "line": "\\frac{#p*x#}{x(x+h)}-\\frac{#p#(x+h)}{x(x+h)}",
+          "skill": "a_fr_equiv",
+          "why": "Pecahan pertama belum punya $x$, pecahan kedua belum punya $x+h$.",
+          "ask": "Faktor apa yang belum ada di setiap penyebut?"
+        },
+        {
+          "do": "Kurangkan pembilangnya",
+          "skill": "b_dist_sub",
+          "why": "Suku $x$ habis. Tanda minus tetap menempel pada $h$.",
+          "ask": "Berapa selisih kedua pembilang?",
+          "a": "-p*h",
+          "l": "#p*x#-#p#(x+h) ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "skill": "b_rat_add1",
+          "why": "Hasilnya negatif untuk $x$ dan $h$ positif, karena penyebut yang lebih besar membuat pecahannya lebih kecil.",
+          "ask": "Seperti apa pecahan akhirnya?",
+          "a": "-p*h/(x*(x+h))"
+        }
+      ],
+      "params": {
+        "p": "1..9"
+      }
+    }
+  ]
+}

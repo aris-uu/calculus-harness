@@ -1,0 +1,7 @@
+{
+  "skill": "p_first",
+  "idea": "Ambil titik kritis di bagian dalam selang. Jika $f$ kontinu di sana, baca tanda $f'$ di kedua sisinya. Untuk ekstrem lokal, cukup bandingkan nilai di sekitar titik itu.",
+  "rule": "+\\to-:\\ \\text{maksimum lokal}\\qquad -\\to+:\\ \\text{minimum lokal}",
+  "trap": "Kalau tanda tetap positif di kedua sisi, grafik terus naik meski sesaat mendatar.",
+  "ex": 1
+}

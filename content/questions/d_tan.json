@@ -1,0 +1,133 @@
+{
+  "owner": "d_tan",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:r[0]# x$ sama dengan",
+      "right": "$#s:r[1]#$",
+      "wrongs": [
+        [
+          "$#s:r[2]#$",
+          "",
+          "#s:r[5]#"
+        ],
+        [
+          "$#s:r[3]#$",
+          "",
+          "#s:r[6]#"
+        ],
+        [
+          "$#s:r[4]#$",
+          "",
+          "#s:r[7]#"
+        ]
+      ],
+      "msg": "$\\sec$ dan $\\csc$ adalah satu dibagi $\\cos$ dan satu dibagi $\\sin$. $\\tan$ dan $\\cot$ adalah hasil bagi $\\sin$ dan $\\cos$.",
+      "params": {
+        "r": [
+          [
+            "\\sec",
+            "\\dfrac{1}{\\cos x}",
+            "\\dfrac{1}{\\sin x}",
+            "\\cos^{-1} x",
+            "\\dfrac{\\cos x}{\\sin x}",
+            "Itu $\\csc x$. Dengan fungsi mana $\\sec$ berpasangan?",
+            "$\\cos^{-1}x$ adalah sudut yang cosinusnya $x$. Itu berbeda dari satu dibagi $\\cos x$.",
+            "Itu $\\cot x$."
+          ],
+          [
+            "\\csc",
+            "\\dfrac{1}{\\sin x}",
+            "\\dfrac{1}{\\cos x}",
+            "\\sin^{-1} x",
+            "\\dfrac{\\cos x}{\\sin x}",
+            "Itu $\\sec x$. Dengan fungsi mana $\\csc$ berpasangan?",
+            "$\\sin^{-1}x$ adalah sudut yang sinusnya $x$. Itu berbeda dari satu dibagi $\\sin x$.",
+            "Itu $\\cot x$."
+          ],
+          [
+            "\\cot",
+            "\\dfrac{\\cos x}{\\sin x}",
+            "\\dfrac{\\sin x}{\\cos x}",
+            "\\tan^{-1} x",
+            "\\dfrac{1}{\\cos x}",
+            "Itu $\\tan x$. Bagaimana hubungan $\\cot x$ dengan $\\tan x$?",
+            "$\\tan^{-1}x$ adalah sudut yang tangennya $x$. Itu berbeda dari satu dibagi $\\tan x$.",
+            "Itu $\\sec x$."
+          ],
+          [
+            "\\tan",
+            "\\dfrac{\\sin x}{\\cos x}",
+            "\\dfrac{\\cos x}{\\sin x}",
+            "\\dfrac{1}{\\cos x}",
+            "\\sin x \\cos x",
+            "Itu $\\cot x$. Pada segitiga, $\\tan$ adalah depan dibagi samping. Mana yang menjadi pembilang?",
+            "Itu $\\sec x$.",
+            "$\\tan$ membandingkan $\\sin$ dengan $\\cos$. Operasi apa yang membandingkan?"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $\\sin\\theta = \\dfrac{#a#}{#c#}$ dan $\\cos\\theta = \\dfrac{#b#}{#c#}$, berapa $\\cot\\theta$?",
+      "ans": "Rational(b,a)",
+      "bad": {
+        "Rational(a,b)": [
+          "",
+          "Itu $\\tan\\theta$. Pada $\\cot\\theta$, mana yang menjadi pembilang?"
+        ],
+        "Rational(c,a)": [
+          "",
+          "Itu $\\csc\\theta$, satu dibagi $\\sin\\theta$. $\\cot\\theta$ memakai $\\sin$ dan $\\cos$ sekaligus."
+        ]
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Tulis sebagai hasil bagi",
+          "line": "\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}",
+          "why": "$\\cot$ adalah kebalikan $\\tan$, jadi $\\cos$ ada di atas.",
+          "ask": "Bagaimana $\\cot$ ditulis dengan $\\sin$ dan $\\cos$?"
+        },
+        {
+          "do": "Bagi pecahannya",
+          "line": "\\cot\\theta=\\frac{#b#}{#c#}\\div\\frac{#a#}{#c#}=#Rational(b,a)#",
+          "skill": "a_fr_div",
+          "why": "Kedua penyebutnya $#c#$, jadi saling menghapus.",
+          "ask": "Berapa hasil bagi kedua pecahan?",
+          "a": "Rational(b,a)",
+          "l": "\\cot\\theta ="
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          5,
+          8,
+          4,
+          12,
+          15,
+          7,
+          24
+        ],
+        "b": [
+          3,
+          5,
+          8,
+          4,
+          12,
+          15,
+          7,
+          24
+        ],
+        "c": [
+          5,
+          13,
+          17,
+          25
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "skill": "i_mvt",
+  "idea": "Nilai rata-rata $f$ adalah integralnya dibagi panjang selangnya. Itu tinggi persegi panjang yang luasnya sama dengan daerah di bawah grafik. Kalau $f$ kontinu, ada titik $c$ di selang itu dengan $f(c)$ sama dengan rata-ratanya.",
+  "rule": "\\begin{gathered}f_{\\text{rata}}=\\frac1{b-a}\\int_a^b f(x)\\,dx\\\\ f(c)=f_{\\text{rata}}\\end{gathered}",
+  "viz": {
+    "x": [
+      -0.5,
+      3.5
+    ],
+    "y": [
+      -1,
+      10
+    ],
+    "fns": [
+      "x**2"
+    ],
+    "hlines": [
+      3
+    ],
+    "pts": [
+      [
+        "sqrt(3)",
+        3
+      ]
+    ],
+    "fill_": {
+      "fn": 0,
+      "lo": 0,
+      "hi": 3
+    }
+  },
+  "trap": "Mengira $c$ selalu di tengah selang. Di gambar, $f(x)=x^2$ pada $[0,3]$ punya rata-rata $3$, dan $c=\\sqrt3\\approx1{,}73$.",
+  "ex": 1
+}

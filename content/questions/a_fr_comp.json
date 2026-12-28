@@ -1,0 +1,88 @@
+{
+  "owner": "a_fr_comp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang paling besar?",
+      "right": "$\\dfrac{#a#}{#b#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{#a#}{#b+2#}$",
+          "",
+          "Sama-sama $#a#$ potongan. Mana yang lebih besar, satu dari $#b#$ atau satu dari $#b+2#$?"
+        ],
+        [
+          "$\\dfrac{#a-1#}{#b#}$",
+          "",
+          "Ukuran potongannya sama. Bandingkan banyaknya potongan."
+        ],
+        [
+          "$\\dfrac{1}{#b+4#}$",
+          "",
+          "Ini hanya satu potongan dan ukurannya paling kecil. Bandingkan dengan $\\frac1{#b#}$."
+        ]
+      ],
+      "where": "a<b and b<=2*a",
+      "steps": [
+        {
+          "do": "Samakan pembilang",
+          "line": "\\frac{#a#}{#b#}>\\frac{#a#}{#b+2#}",
+          "why": "Mengambil sama banyak potongan yang lebih besar memberi bagian lebih besar.",
+          "ask": "Di antara dua pecahan berpembilang $#a#$, mana yang lebih besar?"
+        },
+        {
+          "do": "Bandingkan sisanya",
+          "line": "\\frac{#a#}{#b#}>\\frac{#a-1#}{#b#}>\\frac1{#b+4#}",
+          "why": "Pecahan tengah punya setidaknya satu potongan berukuran $1/#b#$, lebih besar dari $1/#b+4#$.",
+          "ask": "Apakah dua pecahan lain bisa mengalahkan pilihan tadi?"
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "4..11"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang lebih besar dari $\\dfrac{1}{2}$?",
+      "right": "$\\dfrac{#a+1#}{#2*a+1#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{#a#}{#2*a+1#}$",
+          "",
+          "Gandakan pembilangnya. Apakah sudah melebihi $#2*a+1#$?"
+        ],
+        [
+          "$\\dfrac{#a#}{#2*a#}$",
+          "",
+          "Nilainya tepat setengah. Soal meminta lebih dari setengah."
+        ],
+        [
+          "$\\dfrac{#a-1#}{#2*a#}$",
+          "",
+          "Setengah dari $#2*a#$ adalah $#a#$. Apakah pembilangnya lebih besar?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Gandakan pembilang",
+          "line": "2\\times#a+1#=#2*a+2#",
+          "skill": "a_mulfact",
+          "why": "Jika dua kali bagian yang diambil melebihi satu utuh, bagian itu melebihi setengah.",
+          "ask": "Berapa dua kali pembilang pada $\\frac{#a+1#}{#2*a+1#}$?",
+          "a": "2*(a+1)",
+          "l": "2\\times#a+1# ="
+        },
+        {
+          "do": "Bandingkan dengan penyebut",
+          "line": "#2*a+2#>#2*a+1#\\implies\\frac{#a+1#}{#2*a+1#}>\\frac12",
+          "why": "Pada tiga pilihan lain, dua kali pembilang paling besar sama dengan penyebut.",
+          "ask": "Apakah hasil tadi melebihi penyebut?"
+        }
+      ],
+      "params": {
+        "a": "3..12"
+      }
+    }
+  ]
+}

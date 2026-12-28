@@ -1,0 +1,20 @@
+{
+  "owner": "m_fn15",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^2 - #a#x$, jabarkan $f(x - #b#)$.",
+      "ans": "expand((x-b)**2-a*(x-b))",
+      "bad": {
+        "expand((x-b)**2-a*x-a*b)": "b_dist_neg",
+        "expand(x**2+b*b-a*(x-b))": "b_sq",
+        "expand(x**2-a*x-b)": "c_fn_expr"
+      },
+      "form": "expanded",
+      "params": {
+        "a": "2..7",
+        "b": "1..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "owner": "x_uas2_8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_0^{#a#} \\frac{2x + #c#}{x^2 + #a*a#}\\,dx$.",
+      "ans": "log(2)+c*pi/(4*a)",
+      "bad": {
+        "log(2)+c*pi/4": [
+          "x_invtrig_int",
+          "Rumus $\\tan^{-1}$ dengan $a = #a#$ masih punya faktor $\\frac{1}{#a#}$ di depan."
+        ],
+        "log(2*a*a)+c*pi/(4*a)": [
+          "i_ftc2",
+          "$\\ln(x^2 + #a*a#)$ di $x = 0$ bukan $0$."
+        ],
+        "log(2)": [
+          "b_rat_split",
+          "Itu baru dari suku $2x$. Suku $#c#$ di pembilang juga menyumbang."
+        ],
+        "(1+Rational(c,2*a))*log(2)": [
+          "x_ln_int",
+          "$\\ln$ hanya muncul kalau pembilangnya turunan dari penyebut. Untuk suku $#c#$ tidak begitu."
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Pecah pembilangnya",
+          "line": "\\int_0^{#a#} \\frac{2x}{x^2 + #a*a#}\\,dx + \\int_0^{#a#} \\frac{#c#}{x^2 + #a*a#}\\,dx",
+          "skill": "b_rat_split",
+          "why": "Suku $2x$ adalah turunan penyebutnya, suku $#c#$ bukan.",
+          "ask": "Mengapa dipecah menjadi dua?"
+        },
+        {
+          "do": "Bagian pertama",
+          "line": "\\Big[\\ln(x^2 + #a*a#)\\Big]_0^{#a#} = \\ln #2*a*a# - \\ln #a*a# = \\ln 2",
+          "skill": "x_ln_int",
+          "why": "$\\ln p - \\ln q = \\ln\\frac{p}{q}$.",
+          "ask": "Berapa integral $\\frac{u'}{u}$?"
+        },
+        {
+          "do": "Bagian kedua",
+          "line": "\\left[#Rational(c,a)#\\tan^{-1}\\frac{x}{#a#}\\right]_0^{#a#} = #Rational(c,a)#\\cdot\\frac{\\pi}{4}",
+          "skill": "x_invtrig_int",
+          "why": "$\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\frac{x}{a} + C$, dan $\\tan^{-1}1 = \\frac{\\pi}{4}$.",
+          "ask": "Rumus apa untuk konstanta dibagi kuadrat ditambah konstanta?"
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "\\ln 2 + #c*pi/(4*a)#",
+          "skill": "b_unlike",
+          "why": "$\\ln 2$ dan $\\pi$ tidak sejenis, jadi dibiarkan.",
+          "ask": "Bisakah keduanya digabung?",
+          "a": "log(2)+c*pi/(4*a)"
+        }
+      ],
+      "work": {
+        "integral": [
+          "(2*x+c)/(x**2+a*a)",
+          "x",
+          "0",
+          "a"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "c": "1..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "owner": "i_area",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas daerah yang dibatasi $y=#a#x$ dan $y=x^2-#b#x$?",
+      "ans": "d**3/6",
+      "bad": {
+        "-d**3/6": [
+          "c_meet",
+          "Besarnya benar, tetapi luas tidak mungkin negatif. Di $x=1$, kurva mana yang lebih tinggi?"
+        ],
+        "a*d**2/2": [
+          "",
+          "Itu luas antara garis dan sumbu-$x$. Di soal, daerahnya dibatasi kurva apa di bagian bawah?"
+        ]
+      },
+      "let": {
+        "d": "a+b"
+      },
+      "where": "b!=2*a",
+      "steps": [
+        {
+          "do": "Samakan kedua kurva",
+          "line": "#a#x=x^2-#b#x\\ \\Rightarrow\\ x^2-#d#x=0",
+          "skill": "c_meet",
+          "why": "Kurangi kedua ruas dengan $#a#x$, supaya salah satu ruasnya nol dan bisa difaktorkan.",
+          "ask": "Di titik potong, nilai $y$ kedua kurva sama. Persamaan apa yang didapat?"
+        },
+        {
+          "do": "Cari titik potongnya",
+          "line": "x(x-#d#)=0\\ \\Rightarrow\\ x=0\\ \\text{atau}\\ x=#d#",
+          "skill": "b_poly_roots",
+          "why": "Perkalian bernilai nol kalau salah satu faktornya nol. Kedua nilai $x$ ini menjadi batas integral.",
+          "ask": "Faktorkan $x^2-#d#x$. Kapan hasilnya nol?"
+        },
+        {
+          "do": "Cari kurva yang di atas",
+          "line": "x=1:\\quad \\underbrace{#a#}_{\\text{garis}}>\\underbrace{#1-b#}_{\\text{parabola}}",
+          "why": "Di antara $0$ dan $#d#$ kedua kurva tidak berpotongan lagi, jadi cukup coba satu titik.",
+          "ask": "Coba $x=1$. Kurva mana yang lebih tinggi?"
+        },
+        {
+          "do": "Atas dikurangi bawah",
+          "line": "#a#x-(x^2-#b#x)=#d#x-x^2",
+          "skill": "b_dist_sub",
+          "why": "Beri kurung pada $x^2-#b#x$, karena tanda minus mengenai kedua sukunya.",
+          "ask": "Berapa garis dikurangi parabola?",
+          "a": "d*x-x**2"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "A=\\int_0^{#d#}(#d#x-x^2)\\,dx",
+          "why": "Daerahnya di antara kedua titik potong, dari $x=0$ sampai $x=#d#$.",
+          "ask": "Dari $x$ berapa sampai $x$ berapa daerahnya?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "A=\\left[\\frac{#d#x^2}{2}-\\frac{x^3}{3}\\right]_0^{#d#}",
+          "skill": "p_anti",
+          "why": "Naikkan pangkat tiap suku satu, lalu bagi dengan pangkat yang baru.",
+          "ask": "Apa antiturunan $#d#x-x^2$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "A=\\frac{#d**3#}{2}-\\frac{#d**3#}{3}=#d**3/6#",
+          "skill": "i_ftc2",
+          "why": "Di $x=0$ kedua suku nol. Di $x=#d#$, $\\frac{#d#\\cdot #d#^2}{2}=\\frac{#d**3#}{2}$.",
+          "ask": "Berapa hasilnya setelah $#d#$ dan $0$ dimasukkan?",
+          "a": "d**3/6",
+          "l": "A="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "d**3/6"
+        },
+        "solve": [
+          "x",
+          [
+            0,
+            "d"
+          ]
+        ],
+        "integral": [
+          "d*x-x**2",
+          "x",
+          0,
+          "d"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua bagian tempat parabola berada di atas garis.",
+      "plot": {
+        "x": [
+          -3,
+          3
+        ],
+        "y": [
+          -3,
+          5
+        ],
+        "fns": [
+          "x**2/2-1",
+          "1"
+        ]
+      },
+      "task": {
+        "t": "region",
+        "cuts": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "ok": [
+          0,
+          2
+        ]
+      },
+      "msg": "Untuk $x<-2$ dan $x>2$, parabola lebih tinggi. Di bagian itu, luasnya dihitung dari parabola dikurangi garis."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $[0,#a#]$, daerah dibatasi $y=-x$ dan $y=-x-#b#$. Integral mana yang memberi luasnya?",
+      "right": "$\\int_0^{#a#}[-x-(-x-#b#)]\\,dx$",
+      "wrongs": [
+        [
+          "$\\int_0^{#a#}[(-x-#b#)-(-x)]\\,dx$",
+          "c_meet",
+          "Urutannya terbalik. Di $x=0$, mana yang lebih tinggi, $0$ atau $-#b#$?"
+        ],
+        [
+          "$\\int_0^{#a#}(2x+#b#)\\,dx$",
+          "",
+          "Itu menjumlahkan jarak kedua garis ke sumbu-$x$. Yang dicari jarak dari garis yang satu ke garis yang lain."
+        ]
+      ],
+      "msg": "Garis $y=-x$ selalu $#b#$ satuan lebih tinggi. Atas dikurangi bawah tetap berlaku walaupun daerahnya di bawah sumbu-$x$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "owner": "b_rad_simp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\sqrt{#a*a*b#}$ ke bentuk $m\\sqrt{n}$.",
+      "ans": "a*sqrt(b)",
+      "bad": {
+        "a**2*sqrt(b)": [
+          "",
+          "Faktornya sudah tepat. Yang keluar dari akar adalah $\\sqrt{#a*a#}$. Berapa itu?"
+        ],
+        "b*sqrt(a)": [
+          "",
+          "Coba kuadratkan jawabanmu: $#b#^2\\cdot#a#=#b*b*a#$. Seharusnya $#a*a*b#$."
+        ]
+      },
+      "form": "surd",
+      "where": "a*a*b<=300",
+      "steps": [
+        {
+          "do": "Cari faktor kuadrat",
+          "line": "#a*a*b#=#a*a#\\cdot#b#",
+          "skill": "a_factors",
+          "why": "Coba $4$, $9$, $16$, $25$, dan seterusnya. $#b#$ tidak punya faktor kuadrat lagi.",
+          "ask": "Kuadrat sempurna terbesar mana yang membagi $#a*a*b#$?"
+        },
+        {
+          "do": "Pecah akarnya",
+          "line": "\\sqrt{#a*a#}\\cdot\\sqrt{#b#}",
+          "why": "Kuadrat dari $\\sqrt a\\cdot\\sqrt b$ adalah $ab$.",
+          "ask": "Bagaimana akar dari sebuah perkalian ditulis?"
+        },
+        {
+          "do": "Hitung akarnya",
+          "skill": "a_sqrt",
+          "why": "Angka ditulis di depan akar, dan di antaranya ada tanda kali yang tersirat.",
+          "ask": "Berapa $\\sqrt{#a*a#}$?",
+          "a": "a*sqrt(b)",
+          "l": "\\sqrt{#a*a*b#} ="
+        }
+      ],
+      "params": {
+        "a": "2..10",
+        "b": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

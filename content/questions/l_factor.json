@@ -1,0 +1,348 @@
+{
+  "owner": "l_factor",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{#expand((x-c)*(x+b))#}{#x-c#}$.",
+      "ans": "c+b",
+      "bad": {
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Faktorkan pembilangnya, coret $#x-c#$, baru masukkan $x = #c#$."
+        ],
+        "c-b": [
+          "b_fac_tri",
+          "Periksa pemfaktoranmu dengan mengalikannya lagi. Apakah $(#x-c#)(#x-b#)$ kembali menjadi $#expand((x-c)*(x+b))#$?"
+        ],
+        "b": [
+          "l_factor",
+          "$#x+b#$ sudah tersisa dengan benar. Sekarang masukkan $x = #c#$, bukan $x = 0$."
+        ]
+      },
+      "where": "b+c!=0 and b!=c",
+      "steps": [
+        {
+          "do": "Masukkan $x = #c#$",
+          "line": "\\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "Pembilang dan penyebutnya $0$, jadi $#x-c#$ adalah faktor keduanya.",
+          "ask": "Apa yang keluar kalau $x = #c#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_tri",
+          "why": "Cari dua bilangan yang hasil kalinya $#-c*b#$ dan jumlahnya $#b-c#$.",
+          "ask": "Salah satu faktornya $#x-c#$. Faktor yang lain apa?",
+          "a": "(x-c)*(x+b)",
+          "l": "#expand((x-c)*(x+b))# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "why": "Ini berlaku untuk setiap $x \\neq #c#$, dan limit memang tidak memakai $x = #c#$.",
+          "ask": "Apa yang tersisa setelah $#x-c#$ dicoret?",
+          "a": "x+b",
+          "l": "\\dfrac{#expand((x-c)*(x+b))#}{#x-c#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$ lagi",
+          "skill": "l_subst",
+          "why": "Yang tersisa adalah polinom, jadi langsung dimasukkan.",
+          "ask": "Berapa $#x+b#$ di $x = #c#$?",
+          "a": "c+b",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{#expand((x-c)*(x+b))#}{#x-c#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "expand((x-c)*(x+b))/(x-c)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "c": [
+          -4,
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          -7,
+          -6,
+          -5,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{#expand((x-c)*(p*x+a))#}{#expand((x-c)*(x+b))#}$.",
+      "ans": "Rational(p*c+a,c+b)",
+      "bad": {
+        "p": [
+          "l_factor",
+          "Membandingkan koefisien $x^2$ adalah cara untuk $x \\to \\infty$. Di sini $x \\to #c#$, jadi faktorkan dulu."
+        ],
+        "Rational(a,b)": [
+          "l_factor",
+          "Itu nilai pecahannya di $x = 0$. Setelah $#x-c#$ dicoret, masukkan $x = #c#$."
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Pembilang dan penyebut punya faktor yang sama. Faktor apa?"
+        ]
+      },
+      "where": "c+b!=0 and p*c+a!=0 and a!=p*b and gcd(p,a)==1 and p*c+a!=c+b",
+      "steps": [
+        {
+          "do": "Masukkan $x = #c#$",
+          "line": "\\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "Keduanya $0$ di $x = #c#$, jadi $#x-c#$ adalah faktor pembilang dan penyebut.",
+          "ask": "Apa yang keluar kalau $x = #c#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_tri2",
+          "why": "Suku pertama $#p*x**2#$ memberi $#p*x#$, dan suku terakhir $#-a*c#$ dibagi $#-c#$ memberi $#a#$.",
+          "ask": "Satu faktornya $#x-c#$. Berapa kali $x$, dan ditambah berapa, faktor yang lain?",
+          "a": "(x-c)*(p*x+a)",
+          "l": "#expand((x-c)*(p*x+a))# ="
+        },
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_fac_tri",
+          "why": "Suku terakhir $#-b*c#$ dibagi $#-c#$ memberi $#b#$.",
+          "ask": "Faktorkan penyebutnya. Satu faktornya juga $#x-c#$.",
+          "a": "(x-c)*(x+b)",
+          "l": "#expand((x-c)*(x+b))# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "line": "\\dfrac{#p*x+a#}{#x+b#}",
+          "skill": "b_rat_simp",
+          "why": "Yang boleh dicoret hanya faktor $#x-c#$, karena $x \\neq #c#$.",
+          "ask": "Apa yang tersisa?"
+        },
+        {
+          "do": "Masukkan $x = #c#$ lagi",
+          "skill": "l_subst",
+          "why": "Penyebutnya sekarang $#c+b#$, bukan $0$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "Rational(p*c+a,c+b)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{#p*x+a#}{#x+b#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "expand((x-c)*(p*x+a))/expand((x-c)*(x+b))",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "c": [
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "p": [
+          1,
+          2,
+          3
+        ],
+        "a": [
+          -5,
+          -1,
+          1,
+          3,
+          5
+        ],
+        "b": [
+          -5,
+          -1,
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{h\\to 0} \\dfrac{(#a# + h)^2 - #a**2#}{#k*h#}$.",
+      "ans": "Rational(2*a,k)",
+      "bad": {
+        "0": [
+          "b_sq",
+          "Jabarkan $(#a# + h)^2$ selengkapnya. Selain $#a**2#$ dan $h^2$, masih ada satu suku lagi."
+        ],
+        "Rational(a,k)": [
+          "b_sq",
+          "Suku tengah dari $(#a# + h)^2$ adalah $2 \\cdot #a# \\cdot h$."
+        ],
+        "2*a": [
+          "b_rat_simp",
+          "Pembilangnya sudah benar. Penyebutnya $#k#h$, jadi bilangan $#k#$ masih tersisa setelah $h$ dicoret."
+        ]
+      },
+      "where": "gcd(a,k)<k",
+      "steps": [
+        {
+          "do": "Jabarkan kuadratnya",
+          "skill": "b_sq",
+          "why": "Kuadrat pertama, dua kali hasil kali, kuadrat kedua.",
+          "ask": "Jabarkan $(#a# + h)^2$.",
+          "a": "a**2+2*a*h+h**2",
+          "l": "(#a# + h)^2 ="
+        },
+        {
+          "do": "Kurangi",
+          "skill": "b_poly_add",
+          "why": "Kedua $#a**2#$ saling menghapus. Semua suku yang tersisa memuat $h$.",
+          "ask": "Apa yang tersisa setelah dikurangi $#a**2#$?",
+          "a": "2*a*h+h**2",
+          "l": "(#a# + h)^2 - #a**2# ="
+        },
+        {
+          "do": "Coret $h$",
+          "skill": "b_rat_simp",
+          "why": "$h(#2*a# + h)$ dibagi $#k*h#$. Boleh, karena $h \\neq 0$.",
+          "ask": "Keluarkan $h$ dari pembilang, lalu coret.",
+          "a": "(2*a+h)/k",
+          "l": "\\dfrac{(#a# + h)^2 - #a**2#}{#k*h#} ="
+        },
+        {
+          "do": "Masukkan $h = 0$",
+          "skill": "l_subst",
+          "why": "Setelah $h$ dicoret, penyebutnya tidak lagi $0$.",
+          "ask": "Berapa hasilnya di $h = 0$?",
+          "a": "Rational(2*a,k)",
+          "l": "\\lim\\limits_{h\\to 0} \\dfrac{(#a# + h)^2 - #a**2#}{#k*h#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "((a+h)**2-a**2)/(k*h)",
+          "h",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..9",
+        "k": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{x^3 #+-c**3#}{#x-c#}$.",
+      "ans": "3*c**2",
+      "bad": {
+        "0": [
+          "b_fac_cubes",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. $x^3 #+-c**3#$ bukan $(#x-c#)^3$. Periksa rumus selisih atau jumlah pangkat tiga."
+        ],
+        "2*c**2": [
+          "b_fac_cubes",
+          "Faktor keduanya punya tiga suku. Kalikan $(#x-c#)(x^2 + #c**2#)$: apakah hasilnya $x^3 #+-c**3#$?"
+        ],
+        "c**2": [
+          "b_fac_cubes",
+          "Faktor keduanya $#x**2+c*x+c**2#$. Masukkan $x = #c#$ ke ketiga sukunya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Masukkan $x = #c#$",
+          "line": "\\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "$(#c#)^3 = #c**3#$, jadi pembilangnya $0$.",
+          "ask": "Apa yang keluar kalau $x = #c#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_cubes",
+          "why": "$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ dengan $a = x$ dan $b = #c#$.",
+          "ask": "Tulis pembilangnya sebagai $(#x-c#)$ kali tiga suku.",
+          "a": "(x-c)*(x**2+c*x+c**2)",
+          "l": "x^3 #+-c**3# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "why": "Berlaku untuk $x \\neq #c#$.",
+          "ask": "Apa yang tersisa setelah $#x-c#$ dicoret?",
+          "a": "x**2+c*x+c**2",
+          "l": "\\dfrac{x^3 #+-c**3#}{#x-c#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$ lagi",
+          "skill": "l_subst",
+          "why": "Ketiga sukunya sama-sama bernilai $#c**2#$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "3*c**2",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{x^3 #+-c**3#}{#x-c#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(x**3-c**3)/(x-c)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "c": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Baris mana yang pertama salah?",
+      "lines": [
+        "\\lim\\limits_{x\\to #c#} \\dfrac{#expand((x-c)*(x+b))#}{x^2 - #c**2#}",
+        "= \\lim\\limits_{x\\to #c#} \\dfrac{(x - #c#)(x + #b#)}{(x - #c#)(x + #c#)}",
+        "= \\lim\\limits_{x\\to #c#} \\dfrac{x + #b#}{x + #c#}",
+        "= \\dfrac{#b#}{#c#}"
+      ],
+      "wrong": 3,
+      "fix": "= \\dfrac{#c# + #b#}{#c# + #c#} = #Rational(c+b,2*c)#",
+      "tag": "b_rat_cancel",
+      "where": "b!=c",
+      "msg": "$x$ pada $\\dfrac{x + #b#}{x + #c#}$ adalah suku, bukan faktor, jadi tidak bisa dicoret. Masukkan $x = #c#$.",
+      "params": {
+        "c": "2..6",
+        "b": "1..9"
+      }
+    }
+  ]
+}

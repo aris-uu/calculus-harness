@@ -1,0 +1,7 @@
+{
+  "skill": "t_pick",
+  "idea": "Bayangkan menghitung $y$ untuk satu nilai $x$, lalu lihat operasi yang dikerjakan terakhir. Operasi itu menentukan aturan yang dipakai pertama.",
+  "rule": "\\begin{array}{ll} f \\cdot g & \\text{hasil kali} \\\\ f / g & \\text{hasil bagi} \\\\ f(g(x)) & \\text{rantai} \\\\ x^n & \\text{pangkat} \\end{array}",
+  "ex": 1,
+  "trap": "$x \\sin x$ hasil kali, tetapi $\\sin(x^2)$ rantai: di situ $x^2$ masuk ke dalam $\\sin$."
+}

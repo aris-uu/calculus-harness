@@ -1,0 +1,167 @@
+{
+  "owner": "t_idea",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Posisi sebuah benda setelah $t$ detik adalah $s(t) = #a*t**2#$ meter. Kecepatan rata-ratanya dari $t = #c#$ sampai $t = #c# + h$ adalah $#2*a*c# + #a#h$ m/detik. Berapa kecepatan sesaat (m/detik) saat $t = #c#$?",
+      "ans": "2*a*c",
+      "bad": {
+        "a*c**2": [
+          "",
+          "Itu $s(#c#)$, posisinya dalam meter. Yang ditanya seberapa cepat posisi itu berubah."
+        ],
+        "a*c": [
+          "c_avg",
+          "Itu $s(#c#) : #c#$, kecepatan rata-rata sejak $t = 0$. Yang ditanya laju tepat saat $t = #c#$."
+        ],
+        "2*a*c+a": [
+          "",
+          "Itu kecepatan rata-rata selama satu detik, dengan $h = 1$. Bagaimana kalau $h$ dibuat makin dekat ke $0$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kecepatan rata-rata",
+          "line": "\\dfrac{s(#c# + h) - s(#c#)}{h} = #2*a*c# + #a#h",
+          "skill": "c_avg",
+          "why": "Laju rata-rata adalah perubahan posisi dibagi lamanya, $h$ detik.",
+          "ask": "Berapa kecepatan rata-rata pada selang sepanjang $h$?"
+        },
+        {
+          "do": "Perpendek selangnya",
+          "line": "h \\to 0 \\;\\Rightarrow\\; #a#h \\to 0",
+          "skill": "l_idea",
+          "why": "Laju sesaat adalah nilai yang didekati laju rata-rata saat selangnya makin pendek.",
+          "ask": "Apa yang terjadi pada $#a#h$ saat $h$ mendekati $0$?"
+        },
+        {
+          "do": "Kecepatan sesaat",
+          "why": "Yang tersisa hanya $#2*a*c#$.",
+          "ask": "Nilai berapa yang didekati $#2*a*c# + #a#h$?",
+          "a": "2*a*c",
+          "l": "s'(#c#) ="
+        }
+      ],
+      "first": {
+        "a": 3,
+        "c": 2
+      },
+      "params": {
+        "a": "2..7",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Putar garis itu sampai menjadi garis singgung grafik di titik $P$.",
+      "plot": {
+        "fns": [
+          "s*(x-m)**2/2+k"
+        ],
+        "pts": [
+          [
+            "c",
+            "s*(c-m)**2/2+k",
+            "P"
+          ]
+        ]
+      },
+      "task": {
+        "t": "slope",
+        "at": "c",
+        "ok": "s*(c-m)",
+        "tol": 0.25
+      },
+      "where": "abs(c-m) in (1,2) and s*k<=0",
+      "msg": "Kemiringan garis singgung di $P$ adalah $#s*(c-m)#$. Di dekat $P$, garis itu dan grafiknya hampir berimpit.",
+      "params": {
+        "s": [
+          1,
+          -1
+        ],
+        "m": [
+          -1,
+          0,
+          1
+        ],
+        "k": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "c": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua nilai $x$ tempat garis singgung grafik ini mendatar.",
+      "plot": {
+        "fns": [
+          "s*((x-c)**3-12*(x-c))/8+b"
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "c-2",
+          "c+2"
+        ],
+        "tol": 0.4
+      },
+      "msg": "Garis singgungnya mendatar di $x = #c-2#$ dan $x = #c+2#$, tempat grafik berbalik arah. Kemiringannya $0$, jadi turunannya $0$ di sana, walaupun $f(x)$ sendiri tidak $0$.",
+      "params": {
+        "s": [
+          1,
+          -1
+        ],
+        "c": [
+          -1,
+          0,
+          1
+        ],
+        "b": [
+          -1,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$V(t)$ adalah volume air dalam tangki (liter) setelah $t$ menit. Apa arti $V'(#a#) = -#b#$?",
+      "right": "Tepat saat $t = #a#$, volume air sedang berkurang dengan laju $#b#$ liter per menit",
+      "wrongs": [
+        [
+          "Saat $t = #a#$, isi tangki tinggal $#b#$ liter",
+          "t_notation",
+          "Isi tangki saat $t = #a#$ adalah $V(#a#)$. Tanda ′ menanyakan laju, bukan isinya."
+        ],
+        [
+          "Selama $#a#$ menit pertama, air berkurang $#b#$ liter",
+          "c_avg",
+          "Itu perubahan selama satu selang waktu. $V'(#a#)$ berlaku tepat pada satu saat."
+        ],
+        [
+          "Sejak $t = #a#$, air selalu berkurang $#b#$ liter setiap menit",
+          "",
+          "$V'(#a#)$ hanya berlaku saat $t = #a#$. Sesudahnya lajunya bisa berubah."
+        ]
+      ],
+      "where": "a!=b",
+      "msg": "Turunan adalah laju pada satu saat. Tanda negatif berarti volumenya sedang turun.",
+      "params": {
+        "a": "3..9",
+        "b": "2..12"
+      }
+    }
+  ]
+}

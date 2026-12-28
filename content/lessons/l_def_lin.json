@@ -1,0 +1,55 @@
+{
+  "skill": "l_def_lin",
+  "idea": "Untuk $f(x) = mx + b$ dengan $m \\ne 0$, jarak keluaran selalu $|m|$ kali jarak masukan. Jadi $\\delta = \\dfrac{\\varepsilon}{|m|}$ cukup. Pada gambar kemiringannya $2$: lebar $\\delta$ selalu separuh tinggi $\\varepsilon$.",
+  "rule": "|(mx + b) - (mc + b)| = |m|\\,|x - c| < |m|\\,\\delta = \\varepsilon",
+  "ex": 1,
+  "viz": {
+    "x": [
+      0,
+      4
+    ],
+    "y": [
+      -1,
+      7
+    ],
+    "fns": [
+      "2*x-1",
+      {
+        "e": "3+e",
+        "dash": 1,
+        "c": 2
+      },
+      {
+        "e": "3-e",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "pts": [
+      [
+        2,
+        3
+      ]
+    ],
+    "sliders": [
+      [
+        "e",
+        0.2,
+        3,
+        0.1,
+        1.6
+      ]
+    ],
+    "fill_": {
+      "fn": 1,
+      "g": 2,
+      "lo": "0",
+      "hi": "4"
+    },
+    "vlines": [
+      "2-e/2",
+      "2+e/2"
+    ]
+  },
+  "trap": "Memulai bukti dari $|f(x) - L| < \\varepsilon$. Itu coret-coretan untuk mencari $\\delta$. Buktinya berjalan dari $0 < |x - c| < \\delta$ menuju $|f(x) - L| < \\varepsilon$."
+}

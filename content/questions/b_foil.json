@@ -1,0 +1,117 @@
+{
+  "owner": "b_foil",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(x + #a#)(x - #b#)$",
+      "ans": "expand((x+a)*(x-b))",
+      "bad": {
+        "x**2-a*b": [
+          "",
+          "Kamu mengalikan suku pertama dengan pertama dan terakhir dengan terakhir. Masih ada dua hasil kali silang."
+        ],
+        "x**2+(a+b)*x-a*b": [
+          "a_neg_add",
+          "Suku pertama dan terakhir sudah benar. Suku silangnya $#a#x$ dan $-#b#x$. Berapa jumlahnya?"
+        ],
+        "x**2+(b-a)*x-a*b": [
+          "a_neg_add",
+          "Suku tengahmu terbalik tandanya. Hitung lagi $#a#x-#b#x$."
+        ],
+        "x**2+(a-b)*x+a*b": [
+          "a_neg_mul",
+          "Suku tengah sudah benar. Apa tanda $#a#$ kali $-#b#$?"
+        ]
+      },
+      "form": "expanded",
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Kalikan semua pasangan",
+          "line": "x^2-#b#x+#a#x-#a*b#",
+          "skill": "b_dist_neg",
+          "why": "$x$ dikali seluruh kurung kedua, lalu $#a#$ dikali seluruh kurung kedua.",
+          "ask": "Apa keempat hasil kalinya?"
+        },
+        {
+          "do": "Gabungkan suku silang",
+          "skill": "b_like",
+          "why": "Kedua suku silang sama-sama memuat $x$.",
+          "ask": "Suku mana yang sejenis?",
+          "a": "(a-b)*x",
+          "l": "-#b#x+#a#x ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Cek dengan $x=#b#$. Kedua bentuk bernilai nol.",
+          "ask": "Seperti apa hasil akhirnya?",
+          "a": "expand((x+a)*(x-b))",
+          "l": "(x+#a#)(x-#b#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(x+#a#)(x-#b#)": "expand((x+a)*(x-b))"
+        }
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(#p#x - #a#)(x - #b#)$",
+      "ans": "expand((p*x-a)*(x-b))",
+      "bad": {
+        "p*x**2+a*b": [
+          "",
+          "Suku pertama dan terakhir sudah benar. Dua hasil kali silangnya belum ada."
+        ],
+        "p*x**2-(a+b)*x+a*b": [
+          "",
+          "Pada suku silang, $-#b#$ dikali $#p#x$, bukan hanya $x$."
+        ],
+        "p*x**2-(p*b+a)*x-a*b": [
+          "a_neg_mul",
+          "Suku tengah sudah benar. Apa tanda $-#a#$ kali $-#b#$?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kalikan semua pasangan",
+          "line": "#p#x^2-#p*b#x-#a#x+#a*b#",
+          "skill": "b_dist_neg",
+          "why": "Tanda minus ikut dengan suku di belakangnya.",
+          "ask": "Apa keempat hasil kalinya?"
+        },
+        {
+          "do": "Gabungkan suku silang",
+          "skill": "b_like",
+          "why": "Keduanya negatif, jadi besarnya dijumlahkan.",
+          "ask": "Berapa jumlah kedua suku silang?",
+          "a": "-(p*b+a)*x",
+          "l": "-#p*b#x-#a#x ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Konstantanya positif karena berasal dari dua faktor negatif.",
+          "ask": "Seperti apa hasil akhirnya?",
+          "a": "expand((p*x-a)*(x-b))",
+          "l": "(#p#x-#a#)(x-#b#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(#p#x-#a#)(x-#b#)": "expand((p*x-a)*(x-b))"
+        }
+      },
+      "params": {
+        "p": "2..4",
+        "a": "2..5",
+        "b": "2..5"
+      }
+    }
+  ]
+}

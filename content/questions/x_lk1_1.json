@@ -1,0 +1,59 @@
+{
+  "owner": "x_lk1_1",
+  "questions": [
+    {
+      "kind": "numline",
+      "prompt": "Tandai himpunan penyelesaian $\\dfrac{#x+a#}{#x-b#} \\geq 2$.",
+      "sets": [
+        [
+          "b",
+          "a+2*b",
+          "(]"
+        ]
+      ],
+      "lo": -6,
+      "hi": 12,
+      "where": "a+b>0 and a+2*b!=0",
+      "steps": [
+        {
+          "do": "Pindahkan semua ke kiri",
+          "line": "\\frac{#x+a#}{#x-b#} - 2 \\geq 0",
+          "skill": "b_ineq_rat",
+          "why": "Tanda $#x-b#$ belum diketahui. Kalau negatif, arah pertidaksamaannya berbalik.",
+          "ask": "Mengapa tidak langsung dikalikan dengan $#x-b#$?"
+        },
+        {
+          "do": "Satukan penyebutnya",
+          "line": "\\frac{#x+a# - 2(#x-b#)}{#x-b#} = \\frac{#a+2*b# - x}{#x-b#} \\geq 0",
+          "skill": "b_rat_add",
+          "why": "Minus mengenai seluruh $2(#x-b#)$.",
+          "ask": "Bagaimana kedua suku digabung?"
+        },
+        {
+          "do": "Cari titik batas",
+          "line": "x = #a+2*b# \\text{ (pembilang nol)}, \\quad x = #b# \\text{ (penyebut nol)}",
+          "skill": "b_sign",
+          "why": "Di nol pembilang dan nol penyebut.",
+          "ask": "Di mana tandanya bisa berubah?"
+        },
+        {
+          "do": "Periksa tandanya",
+          "line": "#b# < x \\leq #a+2*b#",
+          "skill": "b_ineq_not",
+          "why": "Di antara kedua titik itu pembilang dan penyebut sama-sama positif. $x = #b#$ tidak ikut karena penyebutnya nol, $x = #a+2*b#$ ikut karena nilainya tepat $0$.",
+          "ask": "Di selang mana pecahannya positif atau nol?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

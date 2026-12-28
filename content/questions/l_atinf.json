@@ -1,0 +1,229 @@
+{
+  "owner": "l_atinf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #g1*oo#} \\dfrac{#a*x**2+b*x+c#}{#d*x**2-e#}$.",
+      "ans": "Rational(a,d)",
+      "bad": {
+        "-Rational(c,e)": [
+          "l_atinf",
+          "Itu nilainya di $x = 0$. Untuk $x$ yang sangat besar, suku mana yang paling menentukan?"
+        ],
+        "1": [
+          "l_atinf",
+          "$\\dfrac{\\infty}{\\infty}$ bukan $1$. Bagi pembilang dan penyebut dengan $x^2$."
+        ],
+        "0": [
+          "l_atinf",
+          "Pangkat tertinggi di pembilang dan penyebut sama-sama $2$, jadi keduanya membesar sebanding. Apa yang tersisa setelah dibagi $x^2$?"
+        ]
+      },
+      "where": "gcd(a,d)==1 and a!=d",
+      "steps": [
+        {
+          "do": "Bagi dengan $x^2$",
+          "line": "\\dfrac{#a*x**2+b*x+c#}{#d*x**2-e#} = \\dfrac{#a# #+b/x# + \\frac{#c#}{x^2}}{#d# - \\frac{#e#}{x^2}}",
+          "skill": "b_rat_split",
+          "why": "Pembilang dan penyebut dibagi bilangan yang sama, jadi nilainya tetap.",
+          "ask": "Pangkat tertinggi di penyebut berapa? Bagi setiap suku dengannya."
+        },
+        {
+          "do": "Limit pembilang",
+          "skill": "l_laws",
+          "why": "$\\dfrac1x$ dan $\\dfrac{1}{x^2}$ menuju $0$, jadi yang tersisa hanya $#a#$.",
+          "ask": "Suku mana yang menuju $0$?",
+          "a": "a",
+          "l": "\\lim\\limits_{x\\to #g1*oo#} \\left(#a# #+b/x# + \\dfrac{#c#}{x^2}\\right) ="
+        },
+        {
+          "do": "Limit penyebut",
+          "skill": "l_laws",
+          "why": "$\\dfrac{#e#}{x^2} \\to 0$.",
+          "ask": "Menuju berapa penyebutnya?",
+          "a": "d",
+          "l": "\\lim\\limits_{x\\to #g1*oo#} \\left(#d# - \\dfrac{#e#}{x^2}\\right) ="
+        },
+        {
+          "do": "Bagi",
+          "skill": "a_fr_simp",
+          "why": "Untuk $x$ yang sangat besar atau sangat negatif, hanya koefisien $x^2$ yang berpengaruh.",
+          "ask": "Berapa hasil baginya?",
+          "a": "Rational(a,d)",
+          "l": "\\lim\\limits_{x\\to #g1*oo#} \\dfrac{#a*x**2+b*x+c#}{#d*x**2-e#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(a*x**2+b*x+c)/(d*x**2-e)",
+          "x",
+          "g1*oo"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": [
+          -5,
+          -3,
+          -2,
+          2,
+          4
+        ],
+        "c": "1..5",
+        "d": "2..7",
+        "e": "1..6",
+        "g1": [
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Bandingkan pangkat tertinggi pembilang dan penyebut. Pasangkan tiap fungsi dengan limitnya untuk $x \\to \\infty$.",
+      "pairs": [
+        [
+          "$\\dfrac{#a#x + #c#}{x^2 + 1}$",
+          "$0$"
+        ],
+        [
+          "$\\dfrac{#a#x^2 + #c#}{#b#x^2 - 1}$",
+          "$#Rational(a,b)#$"
+        ],
+        [
+          "$\\dfrac{#a#x^3 - #c#}{x^2 + #b#}$",
+          "$\\infty$"
+        ],
+        [
+          "$\\dfrac{#c# - x^3}{#a#x^2 + 1}$",
+          "$-\\infty$"
+        ]
+      ],
+      "extra": [
+        "$#a#$"
+      ],
+      "where": "a!=b and a%b!=0",
+      "msg": "Penyebut berpangkat lebih tinggi: $0$. Pangkat sama: hasil bagi koefisiennya. Pembilang berpangkat lebih tinggi: $\\infty$ atau $-\\infty$, sesuai tanda koefisiennya.",
+      "params": {
+        "a": "2..7",
+        "b": "2..5",
+        "c": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to \\infty} \\dfrac{(#a#x + #b#)(#e# - x)}{#d*x**2+b*x#}$.",
+      "ans": "-Rational(a,d)",
+      "bad": {
+        "Rational(a,d)": [
+          "b_foil",
+          "Besarnya benar. Kalau pembilangnya dijabarkan, suku $x^2$-nya berasal dari $#a#x \\cdot (-x)$. Tandanya apa?"
+        ],
+        "Rational(a*e,d)": [
+          "b_foil",
+          "$#e#$ adalah konstanta, bukan koefisien $x$. Suku $x^2$ pada pembilang berasal dari mana?"
+        ]
+      },
+      "where": "gcd(a,d)==1",
+      "steps": [
+        {
+          "do": "Jabarkan pembilang",
+          "skill": "b_foil",
+          "why": "$#a#x \\cdot (-x) = -#a#x^2$.",
+          "ask": "Jabarkan pembilangnya. Suku pangkat dua-nya apa?",
+          "a": "expand((a*x+b)*(e-x))",
+          "l": "(#a#x + #b#)(#e# - x) ="
+        },
+        {
+          "do": "Bagi dengan $x^2$",
+          "line": "\\dfrac{-#a# + \\ldots}{#d# + \\frac{#b#}{x}}",
+          "skill": "b_rat_split",
+          "why": "Semua suku yang masih memuat $\\dfrac1x$ atau $\\dfrac{1}{x^2}$ menuju $0$.",
+          "ask": "Bagi semua suku dengan $x^2$. Suku mana yang tidak menuju $0$?"
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_laws",
+          "why": "Koefisien $x^2$ di pembilang dibagi koefisien $x^2$ di penyebut.",
+          "ask": "Apa yang tersisa?",
+          "a": "-Rational(a,d)",
+          "l": "\\lim\\limits_{x\\to \\infty} \\dfrac{(#a#x + #b#)(#e# - x)}{#d*x**2+b*x#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(a*x+b)*(e-x)/(d*x**2+b*x)",
+          "x",
+          "oo"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..5",
+        "d": "2..7",
+        "e": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{n\\to\\infty} \\left(\\dfrac{#a#n + #b#}{#d#n - #e#}\\right)^{#k#}$.",
+      "ans": "Rational(a,d)**k",
+      "bad": {
+        "Rational(a,d)": [
+          "l_laws",
+          "Itu limit isi kurungnya. Pangkat $#k#$-nya belum dihitung."
+        ],
+        "Rational(a,d)*k": [
+          "a_pow_frac",
+          "Pangkat $#k#$ berarti dikali dirinya sendiri, bukan dikali $#k#$."
+        ],
+        "1": [
+          "l_atinf",
+          "$\\dfrac{\\infty}{\\infty}$ bukan $1$. Bagi pembilang dan penyebut dengan $n$."
+        ]
+      },
+      "where": "gcd(a,d)==1 and a!=d",
+      "steps": [
+        {
+          "do": "Bagi dengan $n$",
+          "line": "\\dfrac{#a#n + #b#}{#d#n - #e#} = \\dfrac{#a# + \\frac{#b#}{n}}{#d# - \\frac{#e#}{n}}",
+          "skill": "b_rat_split",
+          "why": "Pangkat tertinggi di penyebut adalah $n$.",
+          "ask": "Kerjakan dulu isi kurungnya. Dibagi apa?"
+        },
+        {
+          "do": "Limit isi kurung",
+          "why": "$\\dfrac{#b#}{n}$ dan $\\dfrac{#e#}{n}$ menuju $0$. Barisan mengikuti aturan yang sama dengan fungsi.",
+          "ask": "Menuju berapa isi kurungnya?",
+          "a": "Rational(a,d)",
+          "l": "\\lim\\limits_{n\\to\\infty} \\dfrac{#a#n + #b#}{#d#n - #e#} ="
+        },
+        {
+          "do": "Pangkatkan",
+          "skill": "a_pow_frac",
+          "why": "Limit dari pangkat adalah pangkat dari limit.",
+          "ask": "Pangkatkan hasilnya dengan $#k#$.",
+          "a": "Rational(a,d)**k",
+          "l": "\\lim\\limits_{n\\to\\infty} \\left(\\dfrac{#a#n + #b#}{#d#n - #e#}\\right)^{#k#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "((a*n+b)/(d*n-e))**k",
+          "n",
+          "oo"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..5",
+        "d": "2..5",
+        "e": "1..4",
+        "k": [
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "owner": "m_tr2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin\\theta = \\dfrac{#a#}{#c#}$ dan $\\theta$ di kuadran II. Berapa $\\sin 2\\theta$?",
+      "ans": "-2*Rational(a*b,c*c)",
+      "bad": {
+        "2*Rational(a*b,c*c)": "d_quad",
+        "2*Rational(a,c)": "d_double"
+      },
+      "where": "a*a+b*b==c*c",
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          12,
+          8,
+          15
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          12,
+          8,
+          15
+        ],
+        "c": [
+          5,
+          13,
+          17
+        ]
+      }
+    }
+  ]
+}

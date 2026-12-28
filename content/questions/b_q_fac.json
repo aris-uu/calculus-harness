@@ -1,0 +1,130 @@
+{
+  "owner": "b_q_fac",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#expand((x-a)*(x+b))# = 0$",
+      "ans": [
+        "a",
+        "-b"
+      ],
+      "bad": {
+        "-a": [
+          "b_zero",
+          "$-#a#$ adalah bilangan di dalam kurung. Berapa $x$ supaya $x-#a#$ bernilai nol?"
+        ],
+        "b": [
+          "b_zero",
+          "$#b#$ adalah bilangan di dalam kurung. Berapa $x$ supaya $x+#b#$ bernilai nol?"
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Faktorkan",
+          "line": "(x-#a#)(x+#b#)=0",
+          "skill": "b_fac_tri",
+          "why": "Ruas kanannya sudah nol, jadi pemfaktoran langsung berguna.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#a*b#$ dan jumlahnya $#b-a#$?"
+        },
+        {
+          "do": "Nolkan kurung pertama",
+          "skill": "b_zero",
+          "why": "Hasil kalinya nol kalau salah satu kurungnya nol.",
+          "ask": "Berapa $x$ yang membuat kurung pertama nol?",
+          "a": "a",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Nolkan kurung kedua",
+          "skill": "b_zero",
+          "why": "Tandanya berlawanan dengan bilangan di dalam kurung.",
+          "ask": "Berapa $x$ yang membuat kurung kedua nol?",
+          "a": "-b",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "a",
+            "-b"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x^2 = #a#x$",
+      "ans": [
+        "0",
+        "a"
+      ],
+      "bad": {
+        "-a": [
+          "b_zero",
+          "Coba masukkan $x=-#a#$. Ruas kiri positif, ruas kanan negatif."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Nolkan ruas kanan",
+          "line": "x^2-#a#x=0",
+          "skill": "b_eq_both",
+          "why": "Kalau dibagi $x$, penyelesaian $x=0$ hilang, karena membagi dengan nol tidak boleh.",
+          "ask": "Bagaimana supaya salah satu ruas menjadi nol?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "x(x-#a#)=0",
+          "skill": "b_fac_gcf",
+          "why": "$x$ sendiri adalah sebuah faktor.",
+          "ask": "Faktor apa yang ada di kedua suku?"
+        },
+        {
+          "do": "Nolkan faktor pertama",
+          "skill": "b_zero",
+          "why": "Faktor pertamanya hanya $x$.",
+          "ask": "Kapan faktor pertama nol?",
+          "a": "0",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Nolkan faktor kedua",
+          "skill": "b_zero",
+          "why": "Kedua nilai memenuhi persamaan awal.",
+          "ask": "Kapan faktor kedua nol?",
+          "a": "a",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "0",
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..20"
+      }
+    }
+  ]
+}

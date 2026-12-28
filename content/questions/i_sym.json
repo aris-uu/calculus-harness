@@ -1,0 +1,134 @@
+{
+  "owner": "i_sym",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Manfaatkan simetri untuk menghitung $\\int_{-#b#}^{#b#}(x^5+#a#x^2)\\,dx$.",
+      "ans": "2*a*b**3/3",
+      "bad": {
+        "0": [
+          "c_even",
+          "Suku $x^5$ memang memberi $0$. Apakah $#a#x^2$ juga fungsi ganjil?"
+        ],
+        "a*b**3/3": [
+          "",
+          "Itu baru dari $0$ sampai $#b#$. Berapa bagian dari $-#b#$ sampai $0$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan kedua suku",
+          "line": "\\int_{-#b#}^{#b#}x^5\\,dx+\\int_{-#b#}^{#b#}#a#x^2\\,dx",
+          "skill": "c_even",
+          "why": "$x^5$ fungsi ganjil dan $#a#x^2$ fungsi genap, jadi dihitung dengan cara berbeda.",
+          "ask": "Suku mana yang ganjil, dan suku mana yang genap?"
+        },
+        {
+          "do": "Suku ganjil jadi nol",
+          "line": "\\int_{-#b#}^{#b#}x^5\\,dx=0",
+          "why": "$(-x)^5=-x^5$. Luas di bawah sumbu-$x$ sama besar dengan luas di atasnya, jadi saling menghapus.",
+          "ask": "Berapa integral fungsi ganjil pada selang simetris?",
+          "a": "0",
+          "l": "\\int_{-#b#}^{#b#}x^5\\,dx="
+        },
+        {
+          "do": "Suku genap: dua kali separuhnya",
+          "line": "\\int_{-#b#}^{#b#}#a#x^2\\,dx=2\\int_0^{#b#}#a#x^2\\,dx",
+          "why": "$(-x)^2=x^2$, jadi luas di kiri dan di kanan $0$ sama besar.",
+          "ask": "Luas di kiri dan di kanan $0$ sama. Bagaimana menghitungnya dari satu sisi saja?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "2\\left[\\frac{#a#x^3}{3}\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $3$, lalu dibagi $3$.",
+          "ask": "Apa antiturunan $#a#x^2$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "2\\left(\\frac{#a#\\cdot #b#^3}{3}-0\\right)=#2*a*b**3/3#",
+          "skill": "i_ftc2",
+          "why": "Nilai di batas atas dikurangi nilai di batas bawah. Suku $x^5$ tidak menambah apa-apa.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "2*a*b**3/3"
+        }
+      ],
+      "work": {
+        "integral": [
+          "x**5+a*x**2",
+          "x",
+          "-b",
+          "b"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Integral mana yang pasti nol karena simetri?",
+      "right": "$\\int_{-#a#}^{#a#}x\\cos x\\,dx$",
+      "wrongs": [
+        [
+          "$\\int_{-#a#}^{#a#}x\\sin x\\,dx$",
+          "c_even",
+          "$x$ dan $\\sin x$ sama-sama ganjil. Hasil kali dua fungsi ganjil adalah fungsi genap."
+        ],
+        [
+          "$\\int_0^{#a#}x\\cos x\\,dx$",
+          "",
+          "Fungsinya memang ganjil, tetapi selangnya mulai dari $0$. Tidak ada sisi kiri yang bisa menghapusnya."
+        ]
+      ],
+      "msg": "$x$ ganjil dan $\\cos x$ genap, jadi hasil kalinya ganjil. Selangnya juga simetris.",
+      "params": {
+        "a": "1..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Fungsi kontinu $f$ berperiode $#p#$, artinya grafiknya berulang setiap $#p#$ satuan. Jika $\\int_0^{#p#} f(x)\\,dx=#a#$, berapa $\\int_1^{#p+1#} f(x)\\,dx$?",
+      "right": "$#a#$",
+      "wrongs": [
+        [
+          "$#a*p#$",
+          "",
+          "$#a#$ sudah nilai untuk satu periode penuh. Selang dari $1$ sampai $#p+1#$ panjangnya berapa periode?"
+        ],
+        [
+          "$0$",
+          "",
+          "Berulang tidak berarti integralnya nol. Selang dari $1$ sampai $#p+1#$ juga satu periode penuh."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pecah di $x=#p#$",
+          "line": "\\int_1^{#p+1#} f(x)\\,dx=\\int_1^{#p#} f(x)\\,dx+\\int_{#p#}^{#p+1#} f(x)\\,dx",
+          "skill": "i_prop",
+          "why": "Mulai $x=#p#$, grafiknya mengulang bagian yang dimulai dari $x=0$.",
+          "ask": "Di mana grafiknya mulai berulang?"
+        },
+        {
+          "do": "Geser potongan kedua",
+          "line": "\\int_{#p#}^{#p+1#} f(x)\\,dx=\\int_0^1 f(x)\\,dx",
+          "why": "Karena $f(x+#p#)=f(x)$, kedua potongan itu sama bentuknya.",
+          "ask": "Grafik dari $#p#$ sampai $#p+1#$ sama dengan grafik di selang mana?"
+        },
+        {
+          "do": "Gabungkan",
+          "line": "\\int_0^1 f(x)\\,dx+\\int_1^{#p#} f(x)\\,dx=\\int_0^{#p#} f(x)\\,dx=#a#",
+          "skill": "i_prop",
+          "why": "Kedua selang bertemu di $x=1$, jadi integralnya bisa digabung.",
+          "ask": "Selang dari $0$ sampai $1$ dan dari $1$ sampai $#p#$ bersambung menjadi apa?"
+        }
+      ],
+      "params": {
+        "p": "2..6",
+        "a": "2..7"
+      }
+    }
+  ]
+}

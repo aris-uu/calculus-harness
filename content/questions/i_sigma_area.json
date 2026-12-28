@@ -1,0 +1,134 @@
+{
+  "owner": "i_sigma_area",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung jumlah kanan untuk $f(x)=x^2+#b#$ pada $[0,#3*h#]$ dengan tiga persegi panjang yang sama lebar.",
+      "ans": "h*T",
+      "bad": {
+        "T": [
+          "d_area",
+          "Itu jumlah ketiga tingginya. Berapa lebar tiap persegi panjang?"
+        ],
+        "h*(T-9*h**2)": [
+          "",
+          "Kamu memakai tinggi di $x=0$, jadi itu jumlah kiri. Di mana ujung kanan bagian pertama?"
+        ]
+      },
+      "let": {
+        "T": "14*h**2+3*b"
+      },
+      "steps": [
+        {
+          "do": "Cari lebarnya",
+          "line": "\\Delta x=\\frac{#3*h#}{3}=#h#",
+          "why": "Ketiga bagiannya sama lebar.",
+          "ask": "Selang sepanjang $#3*h#$ dibagi tiga. Berapa lebar tiap bagian?",
+          "a": "h",
+          "l": "\\Delta x="
+        },
+        {
+          "do": "Cari ujung kanannya",
+          "line": "x=#h#,\\quad x=#2*h#,\\quad x=#3*h#",
+          "why": "Mulai dari $0$, lalu maju $#h#$ setiap kali.",
+          "ask": "Di mana tiap bagian berakhir?"
+        },
+        {
+          "do": "Cari tingginya",
+          "line": "f(#h#)=#h**2+b#,\\ \\ f(#2*h#)=#4*h**2+b#,\\ \\ f(#3*h#)=#9*h**2+b#",
+          "skill": "c_fn_eval",
+          "why": "Masukkan tiap nilai $x$ ke $x^2+#b#$.",
+          "ask": "Berapa nilai $f$ di ketiga ujung kanan itu?"
+        },
+        {
+          "do": "Jumlahkan tingginya",
+          "line": "#h**2+b#+#4*h**2+b#+#9*h**2+b#=#T#",
+          "why": "Lebarnya sama semua, jadi tingginya boleh dijumlahkan dulu.",
+          "ask": "Berapa jumlah ketiga tinggi itu?",
+          "a": "T"
+        },
+        {
+          "do": "Kalikan dengan lebarnya",
+          "line": "R_3=#h#\\cdot #T#=#h*T#",
+          "skill": "d_area",
+          "why": "Luas persegi panjang adalah lebar dikali tinggi.",
+          "ask": "Berapa jumlah luasnya?",
+          "a": "h*T",
+          "l": "R_3="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\Delta x": "h",
+          "R_3": "h*T"
+        }
+      },
+      "params": {
+        "h": [
+          2,
+          3,
+          4
+        ],
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Selang $[#a#,#a+b#]$ dibagi menjadi $n$ bagian yang sama lebar. Di mana titik tengah bagian ke-$i$?",
+      "right": "$#a#+(i-\\tfrac12)\\dfrac{#b#}{n}$",
+      "wrongs": [
+        [
+          "$#a#+i\\dfrac{#b#}{n}$",
+          "",
+          "Itu ujung kanan bagian ke-$i$. Titik tengahnya setengah lebar lebih kiri."
+        ],
+        [
+          "$(i-\\tfrac12)\\dfrac{#b#}{n}$",
+          "",
+          "Itu benar kalau selangnya mulai dari $0$. Di sini mulainya dari $#a#$."
+        ],
+        [
+          "$#a#+(i-1)\\dfrac{#b#}{n}$",
+          "",
+          "Itu ujung kiri bagian ke-$i$. Titik tengahnya setengah lebar lebih kanan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari ujung kirinya",
+          "line": "#a#+(i-1)\\frac{#b#}{n}",
+          "why": "Sebelum bagian ke-$i$ ada $i-1$ bagian, masing-masing selebar $\\frac{#b#}{n}$.",
+          "ask": "Berapa bagian yang ada sebelum bagian ke-$i$?"
+        },
+        {
+          "do": "Tambah setengah lebar",
+          "line": "#a#+(i-1)\\frac{#b#}{n}+\\frac12\\cdot\\frac{#b#}{n}=#a#+(i-\\tfrac12)\\frac{#b#}{n}",
+          "why": "Lebar satu bagian $\\frac{#b#}{n}$, jadi titik tengahnya berjarak setengah dari itu.",
+          "ask": "Seberapa jauh titik tengah dari ujung kiri?"
+        }
+      ],
+      "params": {
+        "a": "1..4",
+        "b": "3..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Sebuah fungsi positif selalu naik. Bagaimana jumlah kiri $L_n$ dan jumlah kanan $R_n$ dibandingkan dengan luas sebenarnya, $A$?",
+      "right": "$L_n<A<R_n$",
+      "wrongs": [
+        [
+          "$R_n<A<L_n$",
+          "c_read_inc",
+          "Fungsinya naik. Di tiap bagian, mana yang lebih tinggi: ujung kiri atau ujung kanan?"
+        ],
+        [
+          "$L_n=A=R_n$",
+          "",
+          "Itu hanya terjadi pada fungsi konstan. Kalau fungsinya naik, selalu ada celah antara persegi panjang dan kurva."
+        ]
+      ],
+      "msg": "Karena fungsinya naik, ujung kiri adalah titik terendah di tiap bagian, dan ujung kanan titik tertingginya."
+    }
+  ]
+}

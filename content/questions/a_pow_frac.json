@@ -1,0 +1,62 @@
+{
+  "owner": "a_pow_frac",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\left(\\dfrac{#a#}{#b#}\\right)^{#n#}$",
+      "ans": "Rational(a,b)**n",
+      "bad": {
+        "Rational(a**n,b)": [
+          "",
+          "Pangkat pada pembilang sudah sesuai. Berapa kali penyebut muncul dalam perkalian?"
+        ],
+        "Rational(a*n,b*n)": [
+          "a_pow",
+          "Mengalikan atas dan bawah dengan $#n#$ menjaga nilai semula. Coba kalikan pecahannya dengan dirinya sendiri."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Pangkatkan pembilang",
+          "line": "#a#^{#n#}=#a**n#",
+          "skill": "a_pow",
+          "why": "Setiap salinan pecahan menyumbang satu faktor $#a#$ di pembilang.",
+          "ask": "Berapa hasil kali $#n#$ pembilang yang sama?",
+          "a": "a**n",
+          "l": "#a#^{#n#} ="
+        },
+        {
+          "do": "Pangkatkan penyebut",
+          "line": "#b#^{#n#}=#b**n#",
+          "skill": "a_pow",
+          "why": "Aturan perkalian pecahan juga mengalikan semua penyebut.",
+          "ask": "Berapa hasil kali semua penyebut?",
+          "a": "b**n",
+          "l": "#b#^{#n#} ="
+        },
+        {
+          "do": "Susun hasil",
+          "line": "\\frac{#a#^{#n#}}{#b#^{#n#}}=\\frac{#a**n#}{#b**n#}",
+          "skill": "a_fr_mul",
+          "why": "Perkalian berulang tidak mengubah posisi pembilang dan penyebut.",
+          "ask": "Berapa nilai pecahan dari kedua hasil tadi?",
+          "a": "Rational(a,b)**n",
+          "l": "\\frac{#a#^{#n#}}{#b#^{#n#}} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#^{#n#}": "a**n",
+          "#b#^{#n#}": "b**n",
+          "\\frac{#a#^{#n#}}{#b#^{#n#}}": "Rational(a,b)**n"
+        }
+      },
+      "params": {
+        "a": "1..5",
+        "b": "2..7",
+        "n": "2..3"
+      }
+    }
+  ]
+}

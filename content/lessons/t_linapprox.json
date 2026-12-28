@@ -1,0 +1,39 @@
+{
+  "skill": "t_linapprox",
+  "idea": "Di dekat $x = a$, grafik $f$ hampir berimpit dengan garis singgungnya. Jadi nilai $f(x)$ yang sulit dihitung bisa dihampiri dengan tinggi garis itu. Pilih $a$ yang dekat dengan $x$ dan mudah dihitung.",
+  "rule": "f(x) \\approx L(x) = f(a) + f'(a)(x - a)",
+  "viz": {
+    "x": [
+      0,
+      9
+    ],
+    "y": [
+      -1,
+      4
+    ],
+    "fns": [
+      "sqrt(x)"
+    ],
+    "sliders": [
+      [
+        "a",
+        1,
+        8,
+        ".5",
+        4
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "sqrt(a)"
+      ]
+    ]
+  },
+  "trap": "Lupa mengalikan dengan $x - a$, atau memakai $x$ langsung. Yang dikalikan kemiringan adalah seberapa jauh kita bergeser dari $a$.",
+  "ex": 1
+}

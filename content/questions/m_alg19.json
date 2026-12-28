@@ -1,0 +1,18 @@
+{
+  "owner": "m_alg19",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah segitiga siku-siku. Satu sisi siku-sikunya $#d#$ cm lebih panjang dari yang lain, dan luasnya $#w*(w+d)/2#$ cm². Berapa cm sisi siku-siku yang lebih pendek?",
+      "ans": "w",
+      "bad": {
+        "w+d": "b_words"
+      },
+      "where": "w*(w+d)%2==0",
+      "params": {
+        "w": "3..10",
+        "d": "1..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "owner": "x_lk2_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{dy}{dx} = #2*m*x#y^2$ dengan $y(0) = \\dfrac{1}{#b#}$.",
+      "ans": "1/(b-m*x**2)",
+      "bad": {
+        "1/(b+m*x**2)": [
+          "b_exp_neg",
+          "$\\int y^{-2}\\,dy = -y^{-1}$. Ke mana tanda minusnya?"
+        ],
+        "Rational(1,b)-1/(m*x**2)": [
+          "b_formula",
+          "$C$ berada di dalam penyebut. Kebalikan dari jumlah bukan jumlah kebalikannya."
+        ],
+        "m*x**2+Rational(1,b)": [
+          "p_sep",
+          "$y^2$ di ruas kanan bukan konstanta. Pindahkan ke ruas yang memuat $dy$ sebelum mengintegralkan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan variabel",
+          "line": "\\frac{dy}{y^2} = #2*m*x#\\,dx",
+          "skill": "p_sep",
+          "why": "Bagi dengan $y^2$. Ini boleh karena $y(0) \\neq 0$.",
+          "ask": "Bagaimana mengumpulkan $y$ di satu ruas dan $x$ di ruas lain?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "-\\frac{1}{y} = #m*x**2# + C",
+          "skill": "p_anti",
+          "why": "$\\int y^{-2}\\,dy = \\frac{y^{-1}}{-1}$.",
+          "ask": "Berapa antiturunan kedua ruas?"
+        },
+        {
+          "do": "Pakai syarat awal",
+          "line": "-#b# = 0 + C",
+          "skill": "p_ivp",
+          "why": "Di $x = 0$, $\\frac{1}{y} = #b#$.",
+          "ask": "Berapa $C$?",
+          "a": "-b",
+          "l": "C ="
+        },
+        {
+          "do": "Selesaikan untuk $y$",
+          "line": "\\frac{1}{y} = #b# - #m*x**2# \\;\\Rightarrow\\; y = \\frac{1}{#b# - #m*x**2#}",
+          "skill": "b_formula",
+          "why": "Balik kedua ruas setelah mengubah tanda. Selang solusi yang memuat nol adalah $|x|<\\sqrt{#b/m#}$ karena penyebut nol di kedua ujung.",
+          "ask": "Bagaimana mendapatkan $y$?",
+          "a": "1/(b-m*x**2)",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "1/(b-m*x**2)",
+          "-\\frac{1}{y}": "m*x**2-b",
+          "\\frac{1}{y}": "b-m*x**2"
+        }
+      },
+      "params": {
+        "m": "1..5",
+        "b": "2..7"
+      }
+    }
+  ]
+}

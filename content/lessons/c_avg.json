@@ -1,0 +1,7 @@
+{
+  "skill": "c_avg",
+  "idea": "Laju rata-rata adalah gradien garis melalui dua titik ujung grafik. Bagi perubahan keluaran dengan panjang selang dari $a$ ke $b$.",
+  "rule": "\\frac{f(b)-f(a)}{b-a},\\qquad b>a",
+  "trap": "Membagi dengan $b$ saja cocok jika selang dimulai dari nol.",
+  "ex": 1
+}

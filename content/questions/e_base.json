@@ -1,0 +1,32 @@
+{
+  "owner": "e_base",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\log_{#a#} #b#$ sama dengan",
+      "right": "$\\dfrac{\\ln #b#}{\\ln #a#}$",
+      "wrongs": [
+        "$\\dfrac{\\ln #a#}{\\ln #b#}$",
+        "$\\ln \\dfrac{#b#}{#a#}$",
+        "$\\ln #b# \\cdot \\ln #a#$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..11"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#a#^x$ sama dengan",
+      "right": "$e^{x\\ln #a#}$",
+      "wrongs": [
+        "$e^{#a#x}$",
+        "$e^{x + \\ln #a#}$",
+        "$x e^{\\ln #a#}$"
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

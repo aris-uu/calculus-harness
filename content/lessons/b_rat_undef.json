@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_undef",
+  "idea": "Pecahan tidak punya nilai saat penyebutnya nol. Jadi lihat penyebutnya saja, lalu cari $x$ yang membuatnya nol.",
+  "rule": "\\frac{x+2}{x-5}\\ \\text{tidak terdefinisi saat }x-5=0",
+  "trap": "Pembilang yang nol tidak masalah. Pecahannya hanya bernilai nol.",
+  "ex": 1
+}

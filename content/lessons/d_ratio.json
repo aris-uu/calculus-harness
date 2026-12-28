@@ -1,0 +1,16 @@
+{
+  "skill": "d_ratio",
+  "idea": "Semua segitiga siku-siku dengan sudut lancip yang sama saling sebangun. Karena itu perbandingan sisinya hanya bergantung pada sudut, bukan pada ukuran segitiganya.",
+  "rule": "\\sin\\theta=\\frac{\\text{depan}}{\\text{miring}},\\quad\\cos\\theta=\\frac{\\text{samping}}{\\text{miring}},\\quad\\tan\\theta=\\frac{\\text{depan}}{\\text{samping}}",
+  "fig": {
+    "$gen": "rtri",
+    "args": {
+      "base": "samping",
+      "height": "depan",
+      "hyp": "miring",
+      "angle": "θ"
+    }
+  },
+  "trap": "Depan dan samping ditentukan oleh sudut yang dipilih. Untuk sudut lancip yang lain, keduanya bertukar.",
+  "ex": 1
+}

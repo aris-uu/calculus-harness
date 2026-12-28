@@ -1,0 +1,7 @@
+{
+  "skill": "t_chain_tab",
+  "idea": "Tanpa rumus $f$ pun aturan rantai tetap berlaku. Yang perlu diperhatikan hanya masukannya: $f'$ dihitung di $g(x)$, karena itulah yang diterima $f$, sedangkan $g'$ dihitung di $x$.",
+  "rule": "F(x) = f(g(x)) \\;\\Rightarrow\\; F'(a) = f'(g(a)) \\cdot g'(a)",
+  "trap": "Memakai $f'(a)$. Masukan $f$ bukan $a$, melainkan $g(a)$.",
+  "ex": 1
+}

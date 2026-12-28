@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_den",
+  "idea": "Kalikan pembilang dan penyebut dengan akar yang sama. Nilainya tetap karena itu sama dengan dikali $1$, dan akar di penyebut hilang karena $\\sqrt b\\cdot\\sqrt b=b$.",
+  "rule": "\\frac{3}{\\sqrt2}=\\frac{3}{\\sqrt2}\\cdot\\frac{\\sqrt2}{\\sqrt2}=\\frac{3\\sqrt2}{2}",
+  "trap": "Mengalikan penyebutnya saja mengubah nilai pecahan.",
+  "ex": 1
+}

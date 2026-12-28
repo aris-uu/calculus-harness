@@ -1,0 +1,78 @@
+{
+  "owner": "x_uas2_6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Batang sepanjang $#L# \\text{ m}$ punya rapat massa $\\rho(x) = #a+b*x# \\text{ kg/m}$, dengan $x$ jarak dari ujung kiri. Tentukan massanya $m$ dan letak pusat massanya $\\bar{x}$.",
+      "ans": [
+        "a*L+Rational(b*L*L,2)",
+        "Rational(3*a*L+2*b*L*L,6*a+3*b*L)"
+      ],
+      "bad": {
+        "Rational(L,2)": [
+          "i_mass1",
+          "Batangnya lebih berat di kanan, jadi pusat massanya bukan di tengah."
+        ],
+        "Rational(3*a*L*L+2*b*L**3,6)": [
+          "i_mass1",
+          "Itu momennya. Bagi dengan massanya."
+        ],
+        "(a+b*L)*L": [
+          "i_mass1",
+          "Rapat massanya tidak tetap, jadi tidak bisa memakai rapat di ujung kanan untuk seluruh batang."
+        ]
+      },
+      "labels": [
+        "$m =$",
+        "$\\bar{x} =$"
+      ],
+      "where": "not {3*L,3*a*L*L+2*b*L**3,6*(a+b*L)*L} & {6*a*L+3*b*L*L} and (3*a*L+2*b*L*L)*6 not in {3*L*(6*a+3*b*L),(3*a*L*L+2*b*L**3)*(6*a+3*b*L),6*(a+b*L)*L*(6*a+3*b*L)}",
+      "steps": [
+        {
+          "do": "Hitung massanya",
+          "line": "m = \\int_0^{#L#} (#a+b*x#)\\,dx",
+          "skill": "i_mass1",
+          "why": "Potongan sepanjang $dx$ bermassa $\\rho(x)\\,dx$.",
+          "ask": "Bagaimana rapat yang berubah menjadi massa?",
+          "a": "a*L+Rational(b*L*L,2)",
+          "l": "m ="
+        },
+        {
+          "do": "Tulis momennya",
+          "line": "M = \\int_0^{#L#} x(#a+b*x#)\\,dx = \\int_0^{#L#} (#a*x+b*x**2#)\\,dx",
+          "skill": "i_mass1",
+          "why": "Jarak dari ujung kiri kali massanya.",
+          "ask": "Seberapa besar sumbangan tiap potongan?"
+        },
+        {
+          "do": "Hitung momennya",
+          "skill": "i_ftc2",
+          "why": "Antiturunannya $#a*x**2/2+b*x**3/3#$.",
+          "ask": "Berapa momennya?",
+          "a": "Rational(3*a*L*L+2*b*L**3,6)",
+          "l": "M ="
+        },
+        {
+          "do": "Bagi",
+          "line": "\\bar{x} = \\frac{M}{m} = \\frac{#Rational(3*a*L*L+2*b*L**3,6)#}{#a*L+Rational(b*L*L,2)#}",
+          "skill": "a_fr_div",
+          "why": "Hasilnya lebih besar dari $#Rational(L,2)#$, sesuai dengan ujung kanan yang lebih berat.",
+          "ask": "Bagaimana momen menjadi letak?",
+          "a": "Rational(3*a*L+2*b*L*L,6*a+3*b*L)",
+          "l": "\\bar{x} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "m": "a*L+Rational(b*L*L,2)",
+          "\\bar{x}": "Rational(3*a*L+2*b*L*L,6*a+3*b*L)"
+        }
+      },
+      "params": {
+        "L": "2..6",
+        "a": "1..4",
+        "b": "1..4"
+      }
+    }
+  ]
+}

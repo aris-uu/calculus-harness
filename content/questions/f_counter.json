@@ -1,0 +1,31 @@
+{
+  "owner": "f_counter",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai $x^2 - x$ saat $x = \\dfrac{1}{#b#}$? (Ini menyangkal “$x^2 \\geq x$ untuk semua $x$”.)",
+      "ans": "Rational(1-b,b*b)",
+      "bad": {
+        "Rational(b-1,b*b)": "a_fr_neg",
+        "0": ""
+      },
+      "params": {
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang menyangkal “$|a + b| = |a| + |b|$ untuk semua $a, b$”?",
+      "right": "$a = #a#$, $b = -#b#$",
+      "wrongs": [
+        "$a = #a#$, $b = #b#$",
+        "$a = -#a#$, $b = -#b#$",
+        "$a = 0$, $b = #b#$"
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "6..9"
+      }
+    }
+  ]
+}

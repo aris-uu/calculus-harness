@@ -1,0 +1,36 @@
+{
+  "owner": "m_tr16",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dua sisi segitiga $#a*k#$ dan $#b*k#$ mengapit sudut $#t#^\\circ$. Berapa panjang sisi ketiga?",
+      "ans": "c*k",
+      "bad": {
+        "k*(a+b)": "b_rad_sum",
+        "k*k*c*c": "a_sqrt",
+        "k*sqrt(a*a+b*b)": "d_cosl"
+      },
+      "where": "(a,b,c,t) in ((3,5,7,120),(5,8,7,60),(3,8,7,60),(7,8,13,120))",
+      "params": {
+        "a": [
+          3,
+          5,
+          7
+        ],
+        "b": [
+          5,
+          8
+        ],
+        "c": [
+          7,
+          13
+        ],
+        "t": [
+          60,
+          120
+        ],
+        "k": "1..3"
+      }
+    }
+  ]
+}

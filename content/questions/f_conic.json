@@ -1,0 +1,35 @@
+{
+  "owner": "f_conic",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#a#x^2 - #b#y^2 = #a*b#$ adalah persamaan",
+      "right": "hiperbola",
+      "wrongs": [
+        "elips",
+        "parabola",
+        "lingkaran"
+      ],
+      "where": "a!=b",
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#a#x^2 + #b#y^2 = #a*b#$ adalah persamaan",
+      "right": "elips",
+      "wrongs": [
+        "hiperbola",
+        "parabola",
+        "lingkaran"
+      ],
+      "where": "a!=b",
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    }
+  ]
+}

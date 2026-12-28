@@ -1,0 +1,174 @@
+{
+  "owner": "x_e_lim",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\lim_{n \\to \\infty}\\left(1 + \\frac{#a#}{n}\\right)^{#b#n}$.",
+      "ans": "exp(a*b)",
+      "bad": {
+        "1": [
+          "x_e_lim",
+          "Bilangan pokoknya memang menuju $1$, tetapi pangkatnya menuju $\\infty$. Coba $(1 + \\frac{1}{n})^n$ untuk $n = 1$ dan $n = 2$."
+        ],
+        "exp(a)": [
+          "b_exp_pow",
+          "Itu limitnya kalau pangkatnya $n$. Di sini pangkatnya $#b#n$."
+        ],
+        "exp(b)": [
+          "x_e_lim",
+          "$#a#$ di dalam kurung juga berpengaruh. Tulis $h = \\frac{#a#}{n}$."
+        ],
+        "exp(a+b)": [
+          "b_exp_pow",
+          "Pangkat dari pangkat: $\\left(e^{#a#}\\right)^{#b#}$ bukan $e^{#a# + #b#}$."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Samakan polanya",
+          "line": "h = \\frac{#a#}{n} \\to 0, \\qquad n = \\frac{#a#}{h}",
+          "skill": "x_e_lim",
+          "why": "Bagian itu yang berperan sebagai $h$.",
+          "ask": "Apa yang ditambahkan ke $1$?"
+        },
+        {
+          "do": "Tulis ulang",
+          "line": "(1 + h)^{#a*b#/h} = \\left[(1 + h)^{1/h}\\right]^{#a*b#}",
+          "skill": "b_exp_pow",
+          "why": "$#b#n = \\frac{#a*b#}{h}$.",
+          "ask": "Berapa pangkatnya, ditulis dengan $\\frac{1}{h}$?"
+        },
+        {
+          "do": "Ambil limitnya",
+          "why": "Bagian dalam menuju $e$, dan pangkat $#a*b#$ tetap.",
+          "ask": "Kurung sikunya mendekati berapa?",
+          "a": "exp(a*b)",
+          "l": ""
+        }
+      ],
+      "work": {
+        "vals": {
+          "L": "exp(a*b)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\lim_{x \\to 0}(1 - #a#x)^{#b#/x}$.",
+      "ans": "exp(-a*b)",
+      "bad": {
+        "1": [
+          "x_e_lim",
+          "Bilangan pokoknya menuju $1$, tetapi pangkatnya tidak terbatas. Bandingkan dengan $(1 + h)^{1/h}$."
+        ],
+        "exp(a*b)": [
+          "x_e_lim",
+          "Di sini $h = -#a#x$. Tandanya ikut masuk ke pangkat."
+        ],
+        "exp(-a)": [
+          "b_exp_pow",
+          "Itu limitnya kalau pangkatnya $\\frac{1}{x}$. Di sini $\\frac{#b#}{x}$."
+        ],
+        "exp(-Rational(b,a))": [
+          "b_formula",
+          "Kalau $h = -#a#x$, maka $\\frac{1}{x} = -\\frac{#a#}{h}$. Jadi $#a#$ mengalikan."
+        ]
+      },
+      "where": "a!=b and b!=a*a",
+      "steps": [
+        {
+          "do": "Samakan polanya",
+          "line": "h = -#a#x \\;\\Rightarrow\\; \\frac{1}{x} = -\\frac{#a#}{h}",
+          "skill": "b_formula",
+          "why": "Tanda minusnya termasuk.",
+          "ask": "Apa yang ditambahkan ke $1$?"
+        },
+        {
+          "do": "Tulis ulang",
+          "line": "(1 + h)^{-#a*b#/h} = \\left[(1 + h)^{1/h}\\right]^{-#a*b#}",
+          "skill": "b_exp_pow",
+          "why": "$\\frac{#b#}{x} = -\\frac{#a*b#}{h}$.",
+          "ask": "Berapa pangkatnya, ditulis dengan $\\frac{1}{h}$?"
+        },
+        {
+          "do": "Ambil limitnya",
+          "why": "Saat $x \\to 0$, $h \\to 0$ juga.",
+          "ask": "Kurung sikunya mendekati berapa?",
+          "a": "exp(-a*b)",
+          "l": ""
+        }
+      ],
+      "work": {
+        "vals": {
+          "L": "exp(-a*b)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tabungan $#P#$ juta rupiah berbunga $#r#\\%$ per tahun, dimajemukkan secara kontinu. Berapa juta rupiah saldonya setelah $#t#$ tahun? Tulis dengan $e$.",
+      "ans": "P*exp(Rational(r*t,100))",
+      "bad": {
+        "P*(1+Rational(r*t,100))": [
+          "e_growth",
+          "Itu bunga sederhana. Pada bunga majemuk, bunga ikut berbunga."
+        ],
+        "P*(1+Rational(r,100))**t": [
+          "x_e_lim",
+          "Itu bunga yang dimajemukkan sekali setahun. Kontinu berarti banyaknya kali per tahun menuju $\\infty$."
+        ],
+        "P*exp(r*t)": [
+          "a_pct",
+          "Rumusnya benar. $#r#\\%$ sama dengan berapa?"
+        ]
+      },
+      "labels": [
+        "$A =$"
+      ],
+      "steps": [
+        {
+          "do": "Dimajemukkan $n$ kali setahun",
+          "line": "A_n = #P#\\left(1 + \\frac{#d:r/100#}{n}\\right)^{#t#n}",
+          "skill": "e_comp",
+          "why": "Tiap kali bunganya $\\frac{#d:r/100#}{n}$, sebanyak $#t#n$ kali.",
+          "ask": "Berapa saldonya kalau bunga dihitung $n$ kali setahun?"
+        },
+        {
+          "do": "Ambil $n \\to \\infty$",
+          "why": "$\\left(1 + \\frac{r}{n}\\right)^n \\to e^r$, lalu dipangkatkan $#t#$: $#d:r/100#\\cdot #t# = #d:r*t/100#$.",
+          "ask": "Ke mana $A_n$ kalau $n \\to \\infty$?",
+          "a": "P*exp(Rational(r*t,100))",
+          "l": "A ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "P*exp(Rational(r*t,100))"
+        }
+      },
+      "params": {
+        "P": [
+          10,
+          20,
+          50
+        ],
+        "r": [
+          4,
+          5,
+          8,
+          10
+        ],
+        "t": "2..5"
+      }
+    }
+  ]
+}

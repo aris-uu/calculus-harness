@@ -1,0 +1,24 @@
+{
+  "owner": "m_fn5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Parabola $y = x^2 - #a+b-m#x$ dan garis $y = #m*x# - #a*b#$ berpotongan di $x$ berapa saja?",
+      "ans": [
+        "a",
+        "b"
+      ],
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "a<b and a+b-m>1",
+      "params": {
+        "a": "1..5",
+        "b": "2..7",
+        "m": "1..3"
+      }
+    }
+  ]
+}

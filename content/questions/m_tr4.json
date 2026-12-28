@@ -1,0 +1,18 @@
+{
+  "owner": "m_tr4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a#\\cot x \\sin x \\cos x + #a#\\sin^2 x$",
+      "ans": "a",
+      "bad": {
+        "2*a": "d_pyid",
+        "a*cos(x)**2": "d_simp",
+        "a*(cos(x)+sin(x)**2)": "d_tan"
+      },
+      "params": {
+        "a": "2..15"
+      }
+    }
+  ]
+}

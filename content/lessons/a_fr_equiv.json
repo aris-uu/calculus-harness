@@ -1,0 +1,14 @@
+{
+  "skill": "a_fr_equiv",
+  "idea": "Bagi setiap potongan menjadi beberapa bagian sama besar. Ukuran tiap bagian mengecil, tetapi banyaknya bagian bertambah dengan faktor yang sama.",
+  "rule": "\\frac23=\\frac{2\\times3}{3\\times3}=\\frac69",
+  "fig": {
+    "$gen": "frac_bar",
+    "args": {
+      "n": 6,
+      "d": 9
+    }
+  },
+  "trap": "Menambah bilangan yang sama pada pembilang dan penyebut bisa mengubah nilai pecahan.",
+  "ex": 1
+}

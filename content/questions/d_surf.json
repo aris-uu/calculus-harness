@@ -1,0 +1,96 @@
+{
+  "owner": "d_surf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kotak tanpa tutup beralas persegi bersisi $#a#$ dan bertinggi $#h#$. Berapa luas permukaannya?",
+      "ans": "a*a+4*a*h",
+      "bad": {
+        "2*a*a+4*a*h": [
+          "",
+          "Itu kotak yang punya tutup. Berapa persegi yang tersisa kalau tutupnya dilepas?"
+        ],
+        "a*a*h": [
+          "d_vol",
+          "Itu volumenya. Luas permukaan menghitung bahan untuk dinding dan alasnya."
+        ]
+      },
+      "where": "a!=4 and a!=h",
+      "steps": [
+        {
+          "do": "Hitung alas",
+          "skill": "d_area",
+          "why": "Karena tanpa tutup, persegi ini hanya dihitung sekali.",
+          "ask": "Berapa luas alas perseginya?",
+          "a": "a*a",
+          "l": "L_{\\text{alas}} ="
+        },
+        {
+          "do": "Hitung dinding",
+          "line": "L_{\\text{dinding}}=4\\times#a#\\times#h#=#4*a*h#",
+          "skill": "d_area",
+          "why": "Tiap dinding berukuran $#a#$ kali $#h#$.",
+          "ask": "Berapa luas keempat sisi tegaknya?",
+          "a": "4*a*h",
+          "l": "L_{\\text{dinding}} ="
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "a_add",
+          "why": "Hanya ada lima bagian: satu alas dan empat dinding.",
+          "ask": "Berapa luas semua bagian?",
+          "a": "a*a+4*a*h",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_{\\text{alas}}": "a*a",
+          "L_{\\text{dinding}}": "4*a*h",
+          "L": "a*a+4*a*h"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "h": "3..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa luas selimut tabung berjari-jari $#r#$ dan bertinggi $#h#$? Tulis dalam $\\pi$.",
+      "ans": "2*pi*r*h",
+      "bad": {
+        "pi*r**2*h": [
+          "",
+          "Itu volumenya. Bayangkan selimutnya dibuka menjadi persegi panjang."
+        ],
+        "pi*r*h": [
+          "",
+          "Lebar selimut yang dibuka adalah keliling alas. Berapa keliling lingkaran berjari-jari $#r#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari lebar selimut",
+          "skill": "d_circ",
+          "why": "Tepi selimut melingkari alas tepat satu kali.",
+          "ask": "Berapa keliling alasnya?",
+          "a": "2*pi*r",
+          "l": "2\\pi\\cdot#r# ="
+        },
+        {
+          "do": "Kalikan tinggi",
+          "skill": "d_area",
+          "why": "Tinggi persegi panjang itu sama dengan tinggi tabung.",
+          "ask": "Berapa luas persegi panjang yang terbentuk?",
+          "a": "2*pi*r*h",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "r": "3..6",
+        "h": "4..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "owner": "a_sub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b#$",
+      "ans": "a-b",
+      "bad": {
+        "a-b+10": [
+          "",
+          "Satuannya sudah sesuai. Apakah satu puluhan yang ditukar masih ikut dihitung?"
+        ],
+        "a-b+2*(b%10-a%10)": [
+          "",
+          "Urutan pengurangan satuan penting. Tukar satu puluhan dulu agar bisa mengurangi $#b%10#$ satuan."
+        ]
+      },
+      "where": "a-b>5 and 0<a%10<b%10",
+      "steps": [
+        {
+          "do": "Tukar satu puluhan",
+          "line": "#a#=#floor(a/10)-1#\\times10+#10+a%10#",
+          "skill": "a_place",
+          "why": "Semula ada $#floor(a/10)#$ puluhan dan $#a%10#$ satuan.",
+          "ask": "Berapa satuan yang tersedia setelah menukar satu puluhan?",
+          "a": "10+a%10",
+          "l": "\\text{Satuan} ="
+        },
+        {
+          "do": "Kurangi satuan",
+          "line": "#10+a%10#-#b%10#=#(a-b)%10#",
+          "why": "Kedua bilangan sekarang punya cukup satuan untuk dikurangkan langsung.",
+          "ask": "Berapa satuan yang tersisa?",
+          "a": "(a-b)%10",
+          "l": "#10+a%10#-#b%10# ="
+        },
+        {
+          "do": "Kurangi puluhan",
+          "line": "#floor(a/10)-1#-#floor(b/10)#=#floor((a-b)/10)#",
+          "why": "Puluhan yang sudah ditukar tidak bisa dipakai lagi.",
+          "ask": "Berapa puluhan yang tersisa?",
+          "a": "floor((a-b)/10)",
+          "l": "#floor(a/10)-1#-#floor(b/10)# ="
+        },
+        {
+          "do": "Susun hasil",
+          "line": "#floor((a-b)/10)#\\times10+#(a-b)%10#=#a-b#",
+          "skill": "a_add",
+          "why": "Cek dengan menambahkan $#b#$ kembali. Hasilnya harus $#a#$.",
+          "ask": "Berapa nilai gabungan puluhan dan satuan itu?",
+          "a": "a-b",
+          "l": "#floor((a-b)/10)#\\times10+#(a-b)%10# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Satuan}": "10+a%10",
+          "#10+a%10#-#b%10#": "(a-b)%10",
+          "#floor(a/10)-1#-#floor(b/10)#": "floor((a-b)/10)",
+          "#floor((a-b)/10)#\\times10+#(a-b)%10#": "a-b"
+        }
+      },
+      "params": {
+        "a": "41..340",
+        "b": "17..89"
+      }
+    }
+  ]
+}

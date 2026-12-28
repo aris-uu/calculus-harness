@@ -1,0 +1,92 @@
+{
+  "owner": "x_lk3_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x > 0$, selesaikan $xy' + #n#y = #(n+m)*j*x**m#$ dengan $y(1) = #s#$.",
+      "ans": "j*x**m+(s-j)*x**(-n)",
+      "bad": {
+        "j*x**m+s-j": [
+          "x_ode1",
+          "Syarat awalnya terpenuhi, tetapi $C$ harus ikut dibagi $x^{#n#}$. Masukkan jawabanmu ke persamaannya."
+        ],
+        "j*x**m+s*x**(-n)": [
+          "p_ivp",
+          "Isi $x = 1$ ke jawabanmu. Apakah hasilnya $#s#$?"
+        ],
+        "j*x**m+(s-j)*x**n": [
+          "b_formula",
+          "Kedua ruas dibagi $x^{#n#}$. Pangkatnya menjadi bertanda apa?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "pos": true,
+      "where": "s-j>1",
+      "steps": [
+        {
+          "do": "Bentuk baku",
+          "line": "y' + \\frac{#n#}{x}y = #(n+m)*j*x**(m-1)#",
+          "skill": "b_rat_simp",
+          "why": "Bagi semua suku dengan $x$.",
+          "ask": "Bagaimana membuat koefisien $y'$ menjadi $1$?"
+        },
+        {
+          "do": "Faktor integrasi",
+          "skill": "x_ode1_mu",
+          "why": "$\\int \\frac{#n#}{x}\\,dx = #n#\\ln x$, dan $e^{#n#\\ln x} = x^{#n#}$.",
+          "ask": "Berapa $e^{\\int P\\,dx}$?",
+          "a": "x**n",
+          "l": "\\mu ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "(x^{#n#}y)' = #(n+m)*j*x**(m+n-1)#",
+          "skill": "x_ode1_mu",
+          "why": "Aturan hasil kali dibaca terbalik.",
+          "ask": "Ruas kiri menjadi turunan dari apa?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "x^{#n#}y = #j*x**(m+n)# + C",
+          "skill": "p_anti",
+          "why": "$\\frac{#(n+m)*j#}{#n+m#} = #j#$.",
+          "ask": "Berapa antiturunan ruas kanan?"
+        },
+        {
+          "do": "Pakai $y(1) = #s#$",
+          "line": "#s# = #j# + C",
+          "skill": "p_ivp",
+          "why": "Di $x = 1$ semua pangkat $x$ bernilai $1$.",
+          "ask": "Berapa $C$?",
+          "a": "s-j",
+          "l": "C ="
+        },
+        {
+          "do": "Tulis solusinya",
+          "line": "y = #j*x**m# + #(s-j)*x**(-n)#",
+          "skill": "x_ode1",
+          "why": "$C$ ikut dibagi.",
+          "ask": "Berapa $y$ setelah dibagi $x^{#n#}$?",
+          "a": "j*x**m+(s-j)*x**(-n)",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\mu": "x**n",
+          "y": "j*x**m+(s-j)*x**(-n)",
+          "C": "s-j"
+        }
+      },
+      "params": {
+        "n": "2..4",
+        "m": "1..3",
+        "j": "2..4",
+        "s": "4..9"
+      }
+    }
+  ]
+}

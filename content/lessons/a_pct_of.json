@@ -1,0 +1,7 @@
+{
+  "skill": "a_pct_of",
+  "idea": "Tentukan dulu jumlah yang mewakili seratus persen. Satu persen adalah seperseratus jumlah itu. Kalikan dengan persen yang diminta.",
+  "rule": "p\\%\\text{ dari }N=\\frac{pN}{100}",
+  "trap": "Angka persen menyatakan bagian dari suatu nilai, jadi hasilnya bergantung pada nilai acuan.",
+  "ex": 1
+}

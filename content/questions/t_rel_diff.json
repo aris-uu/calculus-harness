@@ -1,0 +1,309 @@
+{
+  "owner": "t_rel_diff",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $#s:u[0]#$, dan keduanya berubah menurut waktu. Kalau ditulis $\\dfrac{d#s:u[1]#}{dt} = K \\cdot \\dfrac{d#s:u[2]#}{dt}$, apa $K$?",
+      "ans": "u[3]",
+      "bad": {
+        "u[4]": [
+          "t_pow",
+          "Itu $#s:u[1]#$ sendiri. Ruas kanan juga harus diturunkan."
+        ],
+        "u[3]/u[5]": [
+          "t_pow",
+          "Periksa pangkat $#s:u[2]#$ setelah diturunkan: pangkatnya berkurang satu saja."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$K =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan terhadap hurufnya",
+          "skill": "t_powfr",
+          "why": "Bilangan di depannya dibiarkan.",
+          "ask": "Berapa turunan ruas kanan terhadap $#s:u[2]#$?",
+          "a": "u[3]",
+          "l": "\\dfrac{d#s:u[1]#}{d#s:u[2]#} ="
+        },
+        {
+          "do": "Aturan rantai",
+          "line": "\\dfrac{d#s:u[1]#}{dt} = \\dfrac{d#s:u[1]#}{d#s:u[2]#} \\cdot \\dfrac{d#s:u[2]#}{dt}",
+          "skill": "t_chain",
+          "why": "$#s:u[2]#$ sendiri berubah menurut $t$.",
+          "ask": "Faktor apa yang muncul karena $#s:u[2]#$ bergantung pada $t$?"
+        },
+        {
+          "do": "Baca K",
+          "why": "Nilainya masih berubah menurut ukurannya, jadi belum berupa bilangan.",
+          "ask": "Apa yang mengalikan $\\dfrac{d#s:u[2]#}{dt}$?",
+          "a": "u[3]",
+          "l": "K ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#s:u[1]#": "u[4]",
+          "K": "u[3]"
+        }
+      },
+      "first": {
+        "u": [
+          "A = \\pi r^2",
+          "A",
+          "r",
+          {
+            "$expr": "2*pi*r"
+          },
+          {
+            "$expr": "pi*r**2"
+          },
+          {
+            "$expr": "r"
+          }
+        ]
+      },
+      "params": {
+        "u": [
+          [
+            "V = \\dfrac{4}{3}\\pi r^3",
+            "V",
+            "r",
+            {
+              "$expr": "4*pi*r**2"
+            },
+            {
+              "$expr": "4*pi*r**3/3"
+            },
+            {
+              "$expr": "r"
+            }
+          ],
+          [
+            "A = \\pi r^2",
+            "A",
+            "r",
+            {
+              "$expr": "2*pi*r"
+            },
+            {
+              "$expr": "pi*r**2"
+            },
+            {
+              "$expr": "r"
+            }
+          ],
+          [
+            "A = 4\\pi r^2",
+            "A",
+            "r",
+            {
+              "$expr": "8*pi*r"
+            },
+            {
+              "$expr": "4*pi*r**2"
+            },
+            {
+              "$expr": "r"
+            }
+          ],
+          [
+            "V = s^3",
+            "V",
+            "s",
+            {
+              "$expr": "3*s**2"
+            },
+            {
+              "$expr": "s**3"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            "A = 6s^2",
+            "A",
+            "s",
+            {
+              "$expr": "12*s"
+            },
+            {
+              "$expr": "6*s**2"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            "A = s^2",
+            "A",
+            "s",
+            {
+              "$expr": "2*s"
+            },
+            {
+              "$expr": "s**2"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            "V = \\dfrac{\\pi}{12}h^3",
+            "V",
+            "h",
+            {
+              "$expr": "pi*h**2/4"
+            },
+            {
+              "$expr": "pi*h**3/12"
+            },
+            {
+              "$expr": "h"
+            }
+          ],
+          [
+            "V = 5\\pi r^2",
+            "V",
+            "r",
+            {
+              "$expr": "10*pi*r"
+            },
+            {
+              "$expr": "5*pi*r**2"
+            },
+            {
+              "$expr": "r"
+            }
+          ],
+          [
+            "A = \\dfrac{\\sqrt{3}}{4}s^2",
+            "A",
+            "s",
+            {
+              "$expr": "sqrt(3)*s/2"
+            },
+            {
+              "$expr": "sqrt(3)*s**2/4"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            "V = \\dfrac{2}{3}\\pi r^3",
+            "V",
+            "r",
+            {
+              "$expr": "2*pi*r**2"
+            },
+            {
+              "$expr": "2*pi*r**3/3"
+            },
+            {
+              "$expr": "r"
+            }
+          ],
+          [
+            "P = \\dfrac{60}{V}",
+            "P",
+            "V",
+            {
+              "$expr": "-60/V**2"
+            },
+            {
+              "$expr": "60/V"
+            },
+            {
+              "$expr": "V"
+            }
+          ],
+          [
+            "y = \\sqrt{x}",
+            "y",
+            "x",
+            {
+              "$expr": "1/(2*sqrt(x))"
+            },
+            {
+              "$expr": "sqrt(x)"
+            },
+            {
+              "$expr": "x"
+            }
+          ],
+          [
+            "V = \\dfrac{\\pi}{27}h^3",
+            "V",
+            "h",
+            {
+              "$expr": "pi*h**2/9"
+            },
+            {
+              "$expr": "pi*h**3/27"
+            },
+            {
+              "$expr": "h"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$x$, $y$, dan $s$ berubah menurut waktu dan selalu memenuhi $x^2 + y^2 = s^2$. Mana hasil menurunkannya terhadap $t$?",
+      "right": "$x\\dfrac{dx}{dt} + y\\dfrac{dy}{dt} = s\\dfrac{ds}{dt}$",
+      "wrongs": [
+        [
+          "$2x + 2y = 2s$",
+          "t_yofx",
+          "Setiap huruf bergantung pada $t$, jadi masing-masing memunculkan turunannya sendiri."
+        ],
+        [
+          "$\\dfrac{dx}{dt} + \\dfrac{dy}{dt} = \\dfrac{ds}{dt}$",
+          "t_yofx",
+          "Itu turunan $x + y = s$. Turunan $x^2$ terhadap $t$ adalah $2x\\dfrac{dx}{dt}$."
+        ],
+        [
+          "$\\left(\\dfrac{dx}{dt}\\right)^2 + \\left(\\dfrac{dy}{dt}\\right)^2 = \\left(\\dfrac{ds}{dt}\\right)^2$",
+          "t_chain",
+          "Turunan $x^2$ bukan kuadrat dari turunan $x$. Turunkan pangkatnya, lalu kalikan turunan isinya."
+        ]
+      ],
+      "msg": "$2x\\dfrac{dx}{dt} + 2y\\dfrac{dy}{dt} = 2s\\dfrac{ds}{dt}$, lalu semua suku dibagi $2$."
+    },
+    {
+      "kind": "match",
+      "prompt": "$x$ dan $y$ bergantung pada $t$. Pasangkan dengan turunannya terhadap $t$. Tanda ′ di sini berarti turunan terhadap $t$.",
+      "pairs": [
+        [
+          "$#n#x^2$",
+          "$#2*n#x\\,x'$"
+        ],
+        [
+          "$#n#xy$",
+          "$#n#x'y + #n#x\\,y'$"
+        ],
+        [
+          "$#n#x$",
+          "$#n#x'$"
+        ],
+        [
+          "$#n#$",
+          "$0$"
+        ]
+      ],
+      "extra": [
+        "$#n#x'y'$",
+        "$#2*n#x$"
+      ],
+      "msg": "Setiap huruf memunculkan turunannya sendiri. Bilangan tetap turunannya $0$.",
+      "params": {
+        "n": "2..13"
+      }
+    }
+  ]
+}

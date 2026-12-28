@@ -1,0 +1,32 @@
+{
+  "owner": "e_comp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tabungan $#P#$ ribu rupiah berbunga majemuk $#r#\\%$ per tahun. Berapa saldonya setelah $2$ tahun (dalam ribu rupiah)?",
+      "ans": "P*(1+Rational(r,100))**2",
+      "bad": {
+        "P+2*Rational(P*r,100)": "a_pct_change",
+        "P+Rational(P*r,100)": ""
+      },
+      "where": "r%10==0 or P>=1000",
+      "params": {
+        "P": [
+          100,
+          200,
+          500,
+          1000,
+          2000
+        ],
+        "r": [
+          5,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      }
+    }
+  ]
+}

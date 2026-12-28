@@ -1,0 +1,21 @@
+{
+  "owner": "m_arith9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#^{-1} + #b**2#^{1/2} - #c#^0$",
+      "ans": "Rational(1,a)+b-1",
+      "bad": {
+        "-a+b-1": "b_exp_neg",
+        "Rational(1,a)+Rational(b*b,2)-1": "b_exp_fr_eval",
+        "Rational(1,a)+b": "b_exp_zero",
+        "Rational(1,a)+b-c": "b_exp_zero"
+      },
+      "params": {
+        "a": "2..9",
+        "b": "3..9",
+        "c": "2..9"
+      }
+    }
+  ]
+}

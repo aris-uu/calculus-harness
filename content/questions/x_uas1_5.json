@@ -1,0 +1,94 @@
+{
+  "owner": "x_uas1_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #m*x**(k*x)#$ untuk $x > 0$. Tentukan $f'(x)$ dan nilai $x$ yang membuat $f$ minimum.",
+      "ans": [
+        "m*k*x**(k*x)*(log(x)+1)",
+        "exp(-1)"
+      ],
+      "bad": {
+        "m*k*x**(k*x)": [
+          "x_powtower",
+          "Aturan pangkat hanya berlaku kalau pangkatnya konstan. Di sini pangkatnya memuat $x$."
+        ],
+        "m*k*x**(k*x)*log(x)": [
+          "x_powtower",
+          "Itu menganggap bilangan pokoknya konstan. Di sini keduanya memuat $x$. Pakai $\\ln$ dulu."
+        ],
+        "k*(log(x)+1)": [
+          "x_logdiff",
+          "Itu $\\frac{f'(x)}{f(x)}$. Kalikan dengan $f(x)$."
+        ],
+        "-1": [
+          "e_eq_log",
+          "Yang bernilai $-1$ adalah $\\ln x$. Bagaimana memperoleh $x$ positif?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$f'(x) =$",
+        "$x =$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Ambil ln",
+          "line": "\\ln f(x) = \\ln\\left(#m*x**(k*x)#\\right) = #log(m)+k*x*log(x)#",
+          "skill": "x_logdiff",
+          "why": "$\\ln$ membawa pangkatnya turun menjadi faktor.",
+          "ask": "Bagaimana menurunkan pangkat yang memuat $x$?"
+        },
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "\\frac{f'(x)}{f(x)} = #k#\\ln x + #k*x#\\cdot\\frac{1}{x} = #k#\\ln x + #k#",
+          "skill": "t_prod",
+          "why": "Aturan hasil kali di kanan, aturan rantai di kiri.",
+          "ask": "Berapa turunan $#k*x*log(x)#$?"
+        },
+        {
+          "do": "Kalikan dengan $f(x)$",
+          "line": "f'(x) = #m*k#x^{#k*x#}(\\ln x + 1)",
+          "skill": "x_powtower",
+          "why": "Jawaban harus ditulis dalam $x$ saja.",
+          "ask": "Bagaimana mendapatkan $f'(x)$?",
+          "a": "m*k*x**(k*x)*(log(x)+1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Selesaikan $f' = 0$",
+          "line": "\\ln x + 1 = 0 \\;\\Rightarrow\\; x = e^{-1}",
+          "skill": "e_eq_log",
+          "why": "$x^{#k*x#}$ selalu positif.",
+          "ask": "Faktor mana yang bisa nol?",
+          "a": "exp(-1)",
+          "l": "x ="
+        },
+        {
+          "do": "Pastikan minimum",
+          "line": "f' < 0 \\text{ untuk } x < \\frac{1}{e}, \\quad f' > 0 \\text{ untuk } x > \\frac{1}{e}",
+          "skill": "p_first",
+          "why": "$\\ln x$ naik, jadi $\\ln x + 1$ berganti dari negatif ke positif.",
+          "ask": "Mengapa minimum?"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "m*k*x**(k*x)*(log(x)+1)",
+          "\\ln f(x)": "log(m)+k*x*log(x)"
+        },
+        "solve": [
+          "x",
+          [
+            "exp(-1)"
+          ]
+        ]
+      },
+      "params": {
+        "m": "1..4",
+        "k": "2..5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill": "c_inv_g",
+  "idea": "Invers menukar peran masukan dan keluaran. Pada grafik, pertukaran itu adalah pencerminan terhadap garis $y=x$.",
+  "rule": "(a,b)\\mapsto(b,a)",
+  "viz": {
+    "fns": [
+      "2*x-1",
+      "(x+1)/2",
+      {
+        "e": "x",
+        "dash": 1
+      }
+    ],
+    "pts": [
+      [
+        "a",
+        "2*a-1"
+      ],
+      [
+        "2*a-1",
+        "a"
+      ]
+    ],
+    "sliders": [
+      [
+        "a",
+        -1.5,
+        2.5,
+        0.5,
+        2
+      ]
+    ]
+  },
+  "trap": "Menukar koordinat tidak mengubah tanda masing-masing bilangan.",
+  "ex": 1
+}

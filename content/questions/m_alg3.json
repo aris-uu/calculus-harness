@@ -1,0 +1,24 @@
+{
+  "owner": "m_alg3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{x + #a#}{#p#} = \\dfrac{x - #b#}{#r#}$",
+      "ans": "Rational(-(b*p+a*r),r-p)",
+      "bad": {
+        "-Rational(a+b,r-p)": "b_dist",
+        "Rational(b*p+a*r,r-p)": "b_eq_both"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "p!=r and (b*p+a*r)%(r-p)==0",
+      "params": {
+        "p": "2..5",
+        "r": "3..7",
+        "a": "1..6",
+        "b": "1..6"
+      }
+    }
+  ]
+}

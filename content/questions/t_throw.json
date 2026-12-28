@@ -1,0 +1,171 @@
+{
+  "owner": "t_throw",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Bola dilempar ke atas dari ketinggian $#d#$ m. Tingginya setelah $t$ detik adalah $s(t) = #d# + #10*m#t - 5t^2$ meter. Berapa tinggi maksimumnya (m)?",
+      "ans": "d+5*m*m",
+      "bad": {
+        "m": [
+          "",
+          "Itu waktunya, $t = #m#$ detik. Tingginya didapat dengan memasukkan $t$ itu ke $s(t)$."
+        ],
+        "d": [
+          "",
+          "Itu tinggi awal, saat $t = 0$."
+        ],
+        "5*m*m": [
+          "c_fn_eval",
+          "Itu kenaikannya dari titik lempar. Bola sudah mulai dari ketinggian $#d#$ m."
+        ],
+        "d+10*m*m": [
+          "c_fn_eval",
+          "Suku $-5t^2$ belum ikut dihitung di $t = #m#$."
+        ]
+      },
+      "where": "5*m*m!=d and m!=d",
+      "steps": [
+        {
+          "do": "Kecepatan",
+          "skill": "t_motion",
+          "why": "Selama $v > 0$ bola masih naik.",
+          "ask": "Berapa turunan $s(t)$?",
+          "a": "10*m-10*t",
+          "l": "v(t) ="
+        },
+        {
+          "do": "Kapan di puncak",
+          "line": "#10*m# - 10t = 0 \\;\\Rightarrow\\; t = #m#",
+          "skill": "b_eq2",
+          "why": "Di puncak bola berhenti sesaat: berhenti naik, belum turun.",
+          "ask": "Berapa kecepatannya di titik tertinggi, dan kapan itu?"
+        },
+        {
+          "do": "Hitung tingginya",
+          "line": "s(#m#) = #d# + #10*m*m# - #5*m*m# = #d+5*m*m#",
+          "skill": "c_fn_eval",
+          "why": "Waktu dimasukkan ke rumus tinggi, bukan ke rumus kecepatan.",
+          "ask": "Berapa $s(#m#)$?",
+          "a": "d+5*m*m",
+          "l": "s(#m#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "v(t)": "10*m-10*t",
+          "s(t)": "d+10*m*t-5*t**2",
+          "s(#m#)": "d+5*m*m"
+        }
+      },
+      "first": {
+        "m": 2,
+        "d": 15
+      },
+      "params": {
+        "m": "1..5",
+        "d": [
+          2,
+          10,
+          15,
+          20,
+          25,
+          40
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Batu dilempar ke atas dari tepi tebing. Tingginya di atas permukaan laut $s(t) = #5*w*w-10*m*w# + #10*m#t - 5t^2$ meter setelah $t$ detik. Dengan laju berapa (m/detik) batu itu mengenai laut?",
+      "ans": "10*w-10*m",
+      "bad": {
+        "10*m-10*w": [
+          "a_abs",
+          "Itu kecepatannya, dengan tanda yang menunjukkan arah ke bawah. Laju adalah nilai mutlaknya."
+        ],
+        "10*m": [
+          "",
+          "Itu laju saat dilempar, $t = 0$. Kapan batu itu mencapai laut?"
+        ],
+        "w": [
+          "",
+          "Itu waktunya. Masukkan ke $v(t)$."
+        ],
+        "0": [
+          "",
+          "Laju $0$ hanya terjadi di titik tertinggi. Tepat sebelum mengenai laut batu masih bergerak."
+        ]
+      },
+      "where": "w>2*m and w!=10*m",
+      "steps": [
+        {
+          "do": "Kapan sampai di laut",
+          "line": "#5*w*w-10*m*w# + #10*m#t - 5t^2 = 0 \\;\\Rightarrow\\; -5(t - #w#)(t #+w-2*m#) = 0",
+          "skill": "b_q_fac",
+          "why": "Tinggi $0$ berarti di permukaan laut. Yang dipakai $t = #w#$, karena waktu harus positif.",
+          "ask": "Berapa $s$ di permukaan laut, dan $t$ mana yang memenuhinya?"
+        },
+        {
+          "do": "Kecepatan",
+          "skill": "t_motion",
+          "why": "Turunan posisi.",
+          "ask": "Berapa turunan $s(t)$?",
+          "a": "10*m-10*t",
+          "l": "v(t) ="
+        },
+        {
+          "do": "Kecepatan saat itu",
+          "skill": "t_at",
+          "why": "Negatif, karena batunya bergerak turun.",
+          "ask": "Berapa $v(#w#)$?",
+          "a": "10*m-10*w",
+          "l": "v(#w#) ="
+        },
+        {
+          "do": "Laju",
+          "skill": "a_abs",
+          "why": "Laju tidak punya tanda.",
+          "ask": "Apa bedanya laju dengan kecepatan?",
+          "a": "10*w-10*m",
+          "l": "|v(#w#)| ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "v(t)": "10*m-10*t",
+          "v(#w#)": "10*m-10*w"
+        }
+      },
+      "first": {
+        "m": 1,
+        "w": 4
+      },
+      "params": {
+        "m": "1..4",
+        "w": "3..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bola dilempar tegak ke atas tanpa hambatan udara. Gunakan $g=10$ m/detik². Di titik tertinggi, bagaimana $v$ dan $a$ (arah atas positif)?",
+      "right": "$v = 0$ dan $a = -10$ m/detik²",
+      "wrongs": [
+        [
+          "$v = 0$ dan $a = 0$",
+          "t_motion",
+          "Kalau $a = 0$, kecepatannya tidak berubah dan bola akan diam di sana selamanya."
+        ],
+        [
+          "$v = -10$ m/detik dan $a = 0$",
+          "t_motion",
+          "$v = -10$ m/detik berarti bola sudah turun. Di puncak bola berhenti sesaat."
+        ],
+        [
+          "$v > 0$ dan $a = -10$ m/detik²",
+          "t_motion",
+          "Percepatannya benar. Tetapi kalau $v > 0$, bola masih naik, jadi belum di puncak."
+        ]
+      ],
+      "msg": "Kecepatannya sedang berganti tanda dari positif ke negatif, jadi tepat di puncak $v = 0$. Percepatannya tetap $-10$ sepanjang gerak."
+    }
+  ]
+}

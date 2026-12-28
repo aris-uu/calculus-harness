@@ -1,0 +1,98 @@
+{
+  "owner": "b_words_eq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jumlah tiga bilangan bulat berurutan adalah $#3*n+3#$. Berapa bilangan terkecil?",
+      "ans": "n",
+      "bad": {
+        "n+1": [
+          "",
+          "Itu bilangan yang di tengah. Yang ditanya yang terkecil."
+        ],
+        "n+2": [
+          "",
+          "Itu bilangan yang terbesar. Yang ditanya yang terkecil."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Beri nama",
+          "line": "n,\\quad n+1,\\quad n+2",
+          "skill": "b_words",
+          "why": "Bilangan bulat berurutan berselisih satu.",
+          "ask": "Kalau yang terkecil $n$, berapa dua bilangan berikutnya?"
+        },
+        {
+          "do": "Tulis jumlahnya",
+          "line": "3n+3=#3*n+3#",
+          "skill": "b_like",
+          "why": "Ada tiga $n$, ditambah $1$ dan $2$.",
+          "ask": "Berapa jumlah ketiganya dalam $n$?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "n=#n#",
+          "skill": "b_eq2",
+          "why": "Cek: $#n#+#n+1#+#n+2#=#3*n+3#$.",
+          "ask": "Berapa $n$ dari persamaan itu?",
+          "a": "n"
+        }
+      ],
+      "work": {
+        "solve": [
+          "n",
+          [
+            "n"
+          ]
+        ]
+      },
+      "params": {
+        "n": "8..40"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ali $#d#$ tahun lebih tua dari Budi. Jumlah umur mereka $#2*b+d#$ tahun. Berapa umur Budi?",
+      "ans": "b",
+      "bad": {
+        "b+d": [
+          "",
+          "Itu umur Ali. Siapa yang ditanya?"
+        ],
+        "Rational(2*b+d,2)": [
+          "",
+          "Itu umur mereka kalau sama. Ali $#d#$ tahun lebih tua, jadi totalnya tidak bisa dibagi rata."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Beri nama",
+          "line": "\\text{Budi}=x,\\quad\\text{Ali}=x+#d#",
+          "skill": "b_words",
+          "why": "Yang ditanya diberi nama $x$ supaya jawabannya langsung terbaca.",
+          "ask": "Kalau umur Budi $x$, berapa umur Ali?"
+        },
+        {
+          "do": "Tulis jumlahnya",
+          "line": "2x+#d#=#2*b+d#",
+          "skill": "b_like",
+          "why": "$x+(x+#d#)$ berisi dua $x$.",
+          "ask": "Berapa jumlah umur mereka dalam $x$?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "x=#b#",
+          "skill": "b_eq2",
+          "why": "Cek: umur Ali $#b+d#$, dan $#b#+#b+d#=#2*b+d#$.",
+          "ask": "Berapa $x$?",
+          "a": "b"
+        }
+      ],
+      "params": {
+        "b": "9..25",
+        "d": "2..9"
+      }
+    }
+  ]
+}

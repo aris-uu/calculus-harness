@@ -1,0 +1,60 @@
+{
+  "owner": "e_log",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\log_{#b#} #b**n# = #n#$ artinya",
+      "right": "$#b#^{#n#} = #b**n#$",
+      "wrongs": [
+        "$#n#^{#b#} = #b**n#$",
+        "$#b# \\cdot #n# = #b**n#$",
+        "$#b**n#^{#n#} = #b#$"
+      ],
+      "where": "b!=n and b**n!=n**b",
+      "params": {
+        "b": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          10
+        ],
+        "n": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\log_{#b#} x = #n#$",
+      "ans": "b**n",
+      "bad": {
+        "b*n": "",
+        "n**b": ""
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "b!=n and b*n!=b**n and b**n!=n**b",
+      "params": {
+        "b": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "n": [
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

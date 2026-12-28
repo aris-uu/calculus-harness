@@ -1,0 +1,59 @@
+{
+  "owner": "a_compare",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang paling besar?",
+      "right": "$#a#$",
+      "wrongs": [
+        [
+          "$#b#$",
+          "",
+          "Coba bandingkan angka ratusannya dengan angka ratusan pada $#a#$."
+        ],
+        [
+          "$#c#$",
+          "",
+          "Ribuannya sama dengan $#a#$. Mana yang punya lebih banyak ratusan?"
+        ],
+        [
+          "$#d#$",
+          "",
+          "Berapa angka yang diperlukan untuk menulis bilangan ini? Bandingkan dengan tiga pilihan lain."
+        ]
+      ],
+      "let": {
+        "a": "k*1000+m*100+10",
+        "b": "k*1000+m*100-1",
+        "c": "k*1000+90+m",
+        "d": "k*100+99"
+      },
+      "steps": [
+        {
+          "do": "Bandingkan ribuan",
+          "line": "#d#<1\\,000\\le #k*1000#",
+          "skill": "a_place",
+          "why": "Ketiga bilangan lain punya $#k#$ ribuan.",
+          "ask": "Pilihan mana yang belum mencapai seribu?"
+        },
+        {
+          "do": "Bandingkan ratusan",
+          "line": "#m#>#m-1#>0",
+          "skill": "a_place",
+          "why": "Angka ratusan pada $#a#$, $#b#$, dan $#c#$ berturut-turut $#m#$, $#m-1#$, dan $0$.",
+          "ask": "Di antara tiga sisanya, mana yang angka ratusannya terbesar?"
+        },
+        {
+          "do": "Pilih yang terbesar",
+          "line": "#a#>#b#>#c#>#d#",
+          "why": "Selisih satu ratusan pun tak bisa dikejar oleh puluhan dan satuan.",
+          "ask": "Bilangan mana yang paling besar?"
+        }
+      ],
+      "params": {
+        "k": "1..9",
+        "m": "2..8"
+      }
+    }
+  ]
+}

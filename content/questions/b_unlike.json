@@ -1,0 +1,58 @@
+{
+  "owner": "b_unlike",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Bentuk paling sederhana dari $#a#x - #b#$ adalah",
+      "right": "$#a#x - #b#$ (sudah sederhana)",
+      "wrongs": [
+        [
+          "$#a-b#x$",
+          "",
+          "Coba $x=0$. Bentuk awal bernilai $-#b#$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$#a-b#$",
+          "",
+          "Pilihan ini selalu $#a-b#$. Bentuk awal ikut berubah saat $x$ berubah. Coba $x=2$."
+        ],
+        [
+          "$-#a*b#x$",
+          "",
+          "Itu hasil mengalikan. Operasi di antara $#a#x$ dan $#b#$ adalah pengurangan."
+        ]
+      ],
+      "msg": "$#a#x$ berubah kalau $x$ berubah, sedangkan $#b#$ tetap. Keduanya tidak sejenis.",
+      "params": {
+        "a": "6..9",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk paling sederhana dari $x^2 + #a#x$ adalah",
+      "right": "$x^2 + #a#x$ (sudah sederhana)",
+      "wrongs": [
+        [
+          "$#a+1#x^3$",
+          "",
+          "Coba $x=2$. Bentuk awal bernilai $4+#2*a#=#4+2*a#$, pilihan ini $#8*(a+1)#$."
+        ],
+        [
+          "$#a#x^3$",
+          "b_exp_prod",
+          "Pangkatnya kamu jumlahkan. Itu berlaku untuk $x^2\\cdot#a#x$. Operasi apa yang ada di soal?"
+        ],
+        [
+          "$#a+1#x^2$",
+          "",
+          "Kamu menghitung $x$ seolah-olah $x^2$. Coba $x=2$. Apakah keduanya sama?"
+        ]
+      ],
+      "msg": "$x^2$ adalah $x\\cdot x$, sedangkan $#a#x$ adalah $#a#$ buah $x$. Pangkatnya berbeda, jadi tidak sejenis.",
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "owner": "t_input",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sin(#a#x)$ dan $#a#\\sin x$ di $x = #s:u[1]#$. Perhatikan apakah hasilnya sama.",
+      "ans": [
+        "sin(a*u[0])",
+        "a*sin(u[0])"
+      ],
+      "bad": {
+        "a*sin(u[0])": [
+          "d_trig_fn",
+          "Hitung dulu masukannya: $#a# \\cdot #s:u[1]# = #a*u[0]#$. Baru cari $\\sin$ dari bilangan itu."
+        ],
+        "sin(u[0])": [
+          "d_trig_fn",
+          "Masukannya $#a#x$, bukan $x$. Berapa $#a# \\cdot #s:u[1]#$?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\sin(#a#x) =$",
+        "$#a#\\sin x =$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung masukannya",
+          "skill": "a_fr_mul",
+          "why": "Yang masuk ke $\\sin$ adalah $#a#x$, seluruhnya.",
+          "ask": "Bilangan apa yang masuk ke $\\sin$?",
+          "a": "a*u[0]",
+          "l": "#a#x ="
+        },
+        {
+          "do": "Baru ambil sinusnya",
+          "line": "\\sin(#a#x) = \\sin #a*u[0]# = #sin(a*u[0])#",
+          "skill": "d_special_r",
+          "why": "Kali dulu, sinus kemudian.",
+          "ask": "Berapa $\\sin #a*u[0]#$?"
+        },
+        {
+          "do": "Urutan yang lain",
+          "line": "#a#\\sin x = #a# \\cdot #sin(u[0])# = #a*sin(u[0])#",
+          "skill": "d_special_r",
+          "why": "Di sini sinus dulu, kali kemudian. Hasilnya berbeda, jadi $\\sin(#a#x)$ bukan $#a#\\sin x$.",
+          "ask": "Berapa $\\sin #s:u[1]#$?"
+        }
+      ],
+      "first": {
+        "a": 2,
+        "u": [
+          {
+            "$expr": "pi/2"
+          },
+          "\\dfrac{\\pi}{2}"
+        ]
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "u": [
+          [
+            {
+              "$expr": "pi/6"
+            },
+            "\\dfrac{\\pi}{6}"
+          ],
+          [
+            {
+              "$expr": "pi/4"
+            },
+            "\\dfrac{\\pi}{4}"
+          ],
+          [
+            {
+              "$expr": "pi/3"
+            },
+            "\\dfrac{\\pi}{3}"
+          ],
+          [
+            {
+              "$expr": "pi/2"
+            },
+            "\\dfrac{\\pi}{2}"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "tap",
+      "prompt": "Ketuk masukan fungsi $#s:g[0]#$.",
+      "expr": "y = <<k:#a#>> \\, <<f:#s:g[0]#>> \\left( <<u:#b*x**2-c*x#>> \\right) <<p:+ #d#>>",
+      "right": "u",
+      "wrong": {
+        "f": [
+          "d_trig_fn",
+          "Itu nama fungsinya. Apa yang dimasukkan ke dalamnya?"
+        ],
+        "k": [
+          "",
+          "$#a#$ mengalikan hasilnya, setelah $#s:g[0]#$ selesai dihitung."
+        ],
+        "p": [
+          "",
+          "$#d#$ ditambahkan di akhir, setelah $#s:g[0]#$ selesai dihitung."
+        ]
+      },
+      "msg": "Masukannya seluruh isi kurung, $#b*x**2-c*x#$. Hasil $#s:g[0]#$ adalah satu bilangan antara $-1$ dan $1$, baru dikali $#a#$.",
+      "first": {
+        "a": 3,
+        "b": 4,
+        "c": 2,
+        "d": 5,
+        "g": [
+          "\\cos"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": "2..7",
+        "d": "1..6",
+        "g": [
+          [
+            "\\cos"
+          ],
+          [
+            "\\sin"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tanpa kalkulator: apa yang pasti benar tentang $#a#\\cos(#b#)$?",
+      "right": "Nilainya di antara $-#a#$ dan $#a#$",
+      "wrongs": [
+        [
+          "Nilainya $#a*b#$",
+          "d_trig_fn",
+          "$\\cos(#b#)$ adalah bilangan antara $-1$ dan $1$. Mungkinkah $#a#\\cos(#b#)$ bernilai $#a*b#$?"
+        ],
+        [
+          "Nilainya sama dengan $\\cos(#a*b#)$",
+          "d_trig_fn",
+          "$#a#$ mengalikan hasil $\\cos$, tidak masuk ke dalamnya. Coba bandingkan $2\\cos 0$ dan $\\cos(2 \\cdot 0)$."
+        ],
+        [
+          "Belum berupa bilangan, karena $\\cos$ tidak bisa dihitung",
+          "d_trig_fn",
+          "$#b#$ adalah masukan yang sah, dalam radian. $\\cos(#b#)$ satu bilangan, walaupun kita tidak tahu desimalnya."
+        ]
+      ],
+      "msg": "$\\cos$ dari bilangan apa pun ada di antara $-1$ dan $1$. Setelah dikali $#a#$, hasilnya di antara $-#a#$ dan $#a#$.",
+      "first": {
+        "a": 3,
+        "b": 14
+      },
+      "params": {
+        "a": "2..7",
+        "b": [
+          8,
+          10,
+          14,
+          15,
+          20,
+          25
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan bentuk yang artinya sama.",
+      "pairs": [
+        [
+          "$#s:g[0]#^{#n#} x$",
+          "$#s:g[1][0]#$"
+        ],
+        [
+          "$#s:g[0]#(x^{#n#})$",
+          "$#s:g[1][1]#$"
+        ],
+        [
+          "$#n##s:g[0]# x$",
+          "$#s:g[1][2]#$"
+        ],
+        [
+          "$#s:g[0]#(#n#x)$",
+          "$#s:g[1][3]#$"
+        ]
+      ],
+      "let": {
+        "n": "g[2]"
+      },
+      "msg": "Yang di dalam kurung terjadi sebelum fungsinya, yang di luar terjadi sesudahnya. Pangkat pada $#s:g[0]#^{#n#} x$ mengenai hasil fungsinya.",
+      "params": {
+        "g": [
+          [
+            "\\cos",
+            [
+              "\\cos x \\cdot \\cos x \\cdot \\cos x",
+              "\\cos(x \\cdot x \\cdot x)",
+              "\\cos x + \\cos x + \\cos x",
+              "\\cos(x + x + x)"
+            ],
+            3
+          ],
+          [
+            "\\cos",
+            [
+              "\\cos x \\cdot \\cos x",
+              "\\cos(x \\cdot x)",
+              "\\cos x + \\cos x",
+              "\\cos(x + x)"
+            ],
+            2
+          ],
+          [
+            "\\sin",
+            [
+              "\\sin x \\cdot \\sin x \\cdot \\sin x",
+              "\\sin(x \\cdot x \\cdot x)",
+              "\\sin x + \\sin x + \\sin x",
+              "\\sin(x + x + x)"
+            ],
+            3
+          ],
+          [
+            "\\sin",
+            [
+              "\\sin x \\cdot \\sin x",
+              "\\sin(x \\cdot x)",
+              "\\sin x + \\sin x",
+              "\\sin(x + x)"
+            ],
+            2
+          ],
+          [
+            "\\tan",
+            [
+              "\\tan x \\cdot \\tan x \\cdot \\tan x",
+              "\\tan(x \\cdot x \\cdot x)",
+              "\\tan x + \\tan x + \\tan x",
+              "\\tan(x + x + x)"
+            ],
+            3
+          ],
+          [
+            "\\tan",
+            [
+              "\\tan x \\cdot \\tan x",
+              "\\tan(x \\cdot x)",
+              "\\tan x + \\tan x",
+              "\\tan(x + x)"
+            ],
+            2
+          ]
+        ]
+      }
+    }
+  ]
+}

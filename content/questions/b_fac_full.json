@@ -1,0 +1,83 @@
+{
+  "owner": "b_fac_full",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan sampai tuntas: $#c#x^3 - #c*a*a#x$",
+      "ans": "c*x*(x-a)*(x+a)",
+      "bad": {
+        "c*x*(x-a)**2": [
+          "b_sq",
+          "Faktor depannya sudah benar. $x^2-#a*a#$ tidak punya suku tengah, jadi bukan kuadrat selisih."
+        ],
+        "c*(x-a)*(x+a)": [
+          "b_fac_gcf",
+          "Kedua kurungnya sudah benar. Kalau dikalikan kembali, pangkat tertingginya hanya $x^2$. Faktor apa yang hilang?"
+        ],
+        "x*(x-a)*(x+a)": [
+          "b_fac_gcf",
+          "Tinggal koefisiennya. $#c#$ yang dikeluarkan tetap menjadi faktor."
+        ]
+      },
+      "form": "factored",
+      "steps": [
+        {
+          "do": "Keluarkan faktor bersama",
+          "line": "#c#x(x^2-#a*a#)",
+          "skill": "b_fac_gcf",
+          "why": "$#c*a*a#=#c#\\cdot#a*a#$, dan kedua suku punya satu $x$.",
+          "ask": "Faktor apa yang ada di kedua suku?"
+        },
+        {
+          "do": "Periksa kurungnya",
+          "skill": "b_fac_ds",
+          "why": "$#a*a#$ adalah kuadrat $#a#$, jadi isinya selisih kuadrat.",
+          "ask": "Pola apa yang terlihat di dalam kurung?",
+          "a": "c*x*(x-a)*(x+a)"
+        }
+      ],
+      "params": {
+        "c": "2..5",
+        "a": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan sampai tuntas: $#c#x^2 - #c*(a+b)#x + #c*a*b#$",
+      "ans": "(x-a)*(x-b)*c",
+      "bad": {
+        "(x-a)*(x-b)": [
+          "b_fac_gcf",
+          "Kedua kurungnya sudah benar. Kalikan kembali: koefisien $x^2$ menjadi $1$. Di soal $#c#$."
+        ],
+        "(x+a)*(x+b)*c": [
+          "a_neg_mul",
+          "Faktor depannya sudah benar. Suku tengahnya negatif dan konstantanya positif. Apa tanda kedua bilangan?"
+        ]
+      },
+      "form": "factored",
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Keluarkan faktor bersama",
+          "line": "#c#(#expand((x-a)*(x-b))#)",
+          "skill": "b_fac_gcf",
+          "why": "Bilangan di dalam kurung mengecil, jadi lebih mudah dicari pasangannya.",
+          "ask": "Angka berapa yang membagi ketiga koefisien?"
+        },
+        {
+          "do": "Faktorkan kurungnya",
+          "skill": "b_fac_tri",
+          "why": "Keduanya negatif: $-#a#$ dan $-#b#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $#a*b#$ dan jumlahnya $-#a+b#$?",
+          "a": "(x-a)*(x-b)*c"
+        }
+      ],
+      "params": {
+        "c": "2..4",
+        "a": "1..3",
+        "b": "2..5"
+      }
+    }
+  ]
+}

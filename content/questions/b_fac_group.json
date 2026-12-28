@@ -1,0 +1,52 @@
+{
+  "owner": "b_fac_group",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan sampai tuntas: $#expand((x+a)*(x**2+b))#$",
+      "ans": "(x+a)*(x**2+b)",
+      "bad": {
+        "(x+a)*b*x**2": [
+          "b_unlike",
+          "Kurungnya sudah benar. Pengalinya $x^2$ dan $#b#$ dijumlahkan, bukan dikalikan."
+        ],
+        "Piecewise(((x+b)*(x**2+a), Ne(a,b)),(nan,True))": [
+          "",
+          "Coba jabarkan kembali. Suku $x^2$ menjadi $#b#x^2$. Coba tukar letak $#a#$ dan $#b#$."
+        ]
+      },
+      "form": "factored",
+      "steps": [
+        {
+          "do": "Pasangkan",
+          "line": "(x^3+#a#x^2)+(#b#x+#a*b#)",
+          "why": "Pasangan yang baik menghasilkan kurung yang sama.",
+          "ask": "Dua suku mana yang punya faktor bersama?"
+        },
+        {
+          "do": "Keluarkan faktor",
+          "line": "x^2(x+#a#)+#b#(x+#a#)",
+          "skill": "b_fac_gcf",
+          "why": "$#a*b#$ dibagi $#b#$ adalah $#a#$.",
+          "ask": "Faktor apa yang keluar dari setiap pasangan?"
+        },
+        {
+          "do": "Keluarkan kurungnya",
+          "skill": "b_fac_gcf",
+          "why": "$x^2+#b#$ selalu positif, jadi tidak bisa difaktorkan lagi.",
+          "ask": "Apa yang mengalikan kurung yang sama?",
+          "a": "(x+a)*(x**2+b)"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": [
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    }
+  ]
+}

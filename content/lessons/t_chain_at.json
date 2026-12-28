@@ -1,0 +1,7 @@
+{
+  "skill": "t_chain_at",
+  "idea": "Urutannya tetap: turunkan dulu dengan aturan rantai, baru masukkan bilangannya. Kalau $x$ diganti lebih dulu, yang tersisa bilangan tetap, dan turunannya selalu $0$.",
+  "rule": "y = f(g(x)) \\;\\Rightarrow\\; y'(a) = f'(g(a)) \\cdot g'(a)",
+  "trap": "Masuk ke $\\cos$ dulu, baru mengalikan. $\\cos\\frac{\\pi}{3}$ adalah $\\frac{1}{2}$: $\\cos$ tidak hilang, ia menghasilkan bilangan.",
+  "ex": 1
+}

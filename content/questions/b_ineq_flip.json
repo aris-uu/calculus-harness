@@ -1,0 +1,88 @@
+{
+  "owner": "b_ineq_flip",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $-#a#x < #a*s#$ adalah",
+      "right": "$x > -#s#$",
+      "wrongs": [
+        [
+          "$x < -#s#$",
+          "",
+          "Bilangannya sudah benar. Coba $x=0$: $0<#a*s#$ benar. Apakah $0$ ada di pilihanmu?"
+        ],
+        [
+          "$x > #s#$",
+          "a_neg_div",
+          "Arah tandanya sudah benar. Berapa $#a*s#$ dibagi $-#a#$?"
+        ],
+        [
+          "$x < #s#$",
+          "a_neg_div",
+          "Coba $x=-#s+1#$. Ruas kiri $#a*(s+1)#$, tidak lebih kecil dari $#a*s#$. Padahal bilangan itu ada di pilihanmu."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bagi dengan bilangan negatif",
+          "line": "\\frac{-#a#x}{-#a#}>\\frac{#a*s#}{-#a#}",
+          "why": "Pembaginya negatif, jadi urutannya terbalik.",
+          "ask": "Dibagi berapa supaya tersisa $x$, dan apa akibatnya pada tandanya?"
+        },
+        {
+          "do": "Hitung",
+          "line": "x>-#s#",
+          "skill": "a_neg_div",
+          "why": "Cek dengan $x=0$, yang memenuhi pertidaksamaan awal.",
+          "ask": "Berapa ruas kanannya?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "s": "2..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#b# - #a#x \\geq #b+a*s#$ adalah",
+      "right": "$x \\leq -#s#$",
+      "wrongs": [
+        [
+          "$x \\geq -#s#$",
+          "",
+          "Bilangannya sudah benar. Coba $x=0$: $#b#\\ge#b+a*s#$ salah. Padahal $0$ ada di pilihanmu."
+        ],
+        [
+          "$x \\leq #s#$",
+          "a_neg_div",
+          "Arah tandanya sudah benar. Coba $x=0$: $#b#\\ge#b+a*s#$ salah. Periksa tanda bilangannya."
+        ],
+        [
+          "$x \\geq #s#$",
+          "a_neg_div",
+          "Coba $x=#s#$. Ruas kiri $#b-a*s#$, lebih kecil dari $#b+a*s#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hilangkan konstantanya",
+          "line": "-#a#x\\ge#a*s#",
+          "skill": "b_ineq",
+          "why": "Mengurangi tidak mengubah arah tanda.",
+          "ask": "Bagaimana menghilangkan $#b#$ dari ruas kiri?"
+        },
+        {
+          "do": "Bagi dan balik tandanya",
+          "line": "x\\le-#s#",
+          "why": "Ruas kanan menjadi $#a*s#$ dibagi $-#a#$, dan urutannya terbalik.",
+          "ask": "Apa yang terjadi saat dibagi $-#a#$?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..6",
+        "s": "2..6"
+      }
+    }
+  ]
+}

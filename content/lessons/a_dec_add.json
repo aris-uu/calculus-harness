@@ -1,0 +1,7 @@
+{
+  "skill": "a_dec_add",
+  "idea": "Sejajarkan koma agar nilai tempat yang sama bertemu. Kamu bisa mengubah semua suku menjadi perseratusan, lalu menghitung seperti pada bilangan bulat.",
+  "rule": "0{,}7+0{,}08=0{,}70+0{,}08=0{,}78",
+  "trap": "Sejajarkan koma meski jumlah angka di belakangnya berbeda.",
+  "ex": 1
+}

@@ -1,0 +1,91 @@
+{
+  "owner": "x_lk2_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $F(x) = \\displaystyle\\int_1^{x^{#n#}} \\sqrt{t^2 + #b#}\\,dt$. Tentukan $F(1)$ dan $F'(1)$.",
+      "ans": [
+        "0",
+        "n*sqrt(1+b)"
+      ],
+      "bad": {
+        "sqrt(1+b)": [
+          "i_ftc1_chain",
+          "Batas atasnya $x^{#n#}$, bukan $x$. Turunannya ikut dikalikan."
+        ],
+        "n*1/sqrt(1+b)": [
+          "i_ftc1",
+          "Teorema dasar kalkulus: integrannya langsung diisi dengan batas atas, tidak diturunkan dulu."
+        ],
+        "n": [
+          "i_ftc1",
+          "Turunan batas atasnya benar. Kalikan dengan integran yang diisi batas atas."
+        ]
+      },
+      "labels": [
+        "$F(1) =$",
+        "$F'(1) =$"
+      ],
+      "where": "n*n!=1+b",
+      "steps": [
+        {
+          "do": "Hitung $F(1)$",
+          "line": "F(1) = \\int_1^{1} \\sqrt{t^2 + #b#}\\,dt = 0",
+          "skill": "i_def",
+          "why": "Kedua batasnya sama, jadi tidak ada luas.",
+          "ask": "Berapa batas atasnya saat $x = 1$?",
+          "a": "0",
+          "l": "F(1) ="
+        },
+        {
+          "do": "Fungsi dalam",
+          "skill": "t_layers",
+          "why": "$F$ adalah komposisi: $x$ masuk ke $u$, lalu $u$ menjadi batas integral.",
+          "ask": "Apa yang menjadi batas atas?",
+          "a": "x**n",
+          "l": "u ="
+        },
+        {
+          "do": "Teorema dasar",
+          "line": "\\frac{dF}{du} = \\sqrt{u^2 + #b#}",
+          "skill": "i_ftc1",
+          "why": "Hasilnya $g(u)$. Batas bawah yang konstan tidak berpengaruh.",
+          "ask": "Berapa turunan $\\int_1^{u} g(t)\\,dt$ terhadap $u$?"
+        },
+        {
+          "do": "Aturan rantai",
+          "line": "F'(x) = \\sqrt{x^{#2*n#} + #b#}\\cdot #n*x**(n-1)#",
+          "skill": "i_ftc1_chain",
+          "why": "$\\frac{du}{dx} = #n*x**(n-1)#$.",
+          "ask": "Apa yang masih harus dikalikan?",
+          "a": "n*x**(n-1)*sqrt(x**(2*n)+b)",
+          "l": "F'(x) ="
+        },
+        {
+          "do": "Isi $x = 1$",
+          "line": "F'(1) = #n#\\sqrt{#1+b#}",
+          "skill": "t_at",
+          "why": "$\\sqrt{#1+b#} = #sqrt(1+b)#$.",
+          "ask": "Berapa $F'(1)$?",
+          "a": "n*sqrt(1+b)",
+          "l": "F'(1) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "F'(x)": "n*x**(n-1)*sqrt(x**(2*n)+b)",
+          "F'(1)": "n*sqrt(1+b)"
+        }
+      },
+      "params": {
+        "n": "2..5",
+        "b": [
+          3,
+          8,
+          15,
+          24
+        ]
+      }
+    }
+  ]
+}

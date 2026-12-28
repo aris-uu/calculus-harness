@@ -1,0 +1,329 @@
+{
+  "owner": "t_implicit",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\dfrac{dy}{dx}$ untuk kurva $#y**2+a*y# = #b*x**2#$.",
+      "ans": "2*b*x/(2*y+a)",
+      "bad": {
+        "y/x": [
+          "t_notation",
+          "$\\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurvanya. Cari dulu rumusnya dengan menurunkan kedua ruas."
+        ],
+        "2*b*x-2*y-a": [
+          "t_yofx",
+          "$y'$ seharusnya muncul di setiap suku yang memuat $y$: turunan $y^2$ adalah $2y\\,y'$, turunan $#a#y$ adalah $#a#y'$."
+        ],
+        "(2*b*x-a)/(2*y)": [
+          "t_yofx",
+          "Turunan $y^2$ sudah benar. Turunan $#a#y$ terhadap $x$ juga memuat $y'$."
+        ],
+        "2*b*x/(2*y)+2*b*x/a": [
+          "b_rat_split",
+          "$\\dfrac{p}{q + r}$ tidak sama dengan $\\dfrac{p}{q} + \\dfrac{p}{r}$. Biarkan penyebutnya utuh."
+        ],
+        "(2*y+a)/(2*b*x)": [
+          "b_formula2",
+          "Terbalik. Dari $y'(2y + #a#) = #2*b*x#$, bagi kedua ruas dengan $2y + #a#$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{dy}{dx} =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "2y\\,y' + #a#y' = #2*b*x#",
+          "skill": "t_yofx",
+          "why": "Suku yang memuat $y$ menghasilkan faktor $y'$, karena $y$ bergantung pada $x$.",
+          "ask": "Berapa turunan $y^2$, $#a#y$, dan $#b*x**2#$ terhadap $x$?"
+        },
+        {
+          "do": "Keluarkan y′",
+          "line": "y'(2y + #a#) = #2*b*x#",
+          "skill": "b_formula2",
+          "why": "$y'$ adalah faktor di kedua suku ruas kiri.",
+          "ask": "Faktor apa yang sama di kedua suku ruas kiri?"
+        },
+        {
+          "do": "Bagi",
+          "skill": "b_formula2",
+          "why": "Hasilnya memuat $x$ dan $y$. Itu wajar: satu nilai $x$ bisa punya lebih dari satu titik pada kurva.",
+          "ask": "Bagaimana $y'$ dibuat sendirian?",
+          "a": "2*b*x/(2*y+a)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "curve": "y**2+a*y-b*x**2"
+      },
+      "first": {
+        "a": 4,
+        "b": 1
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\dfrac{dy}{dx}$ untuk kurva $#a*x**2+b*y**2# = #c#$.",
+      "ans": "-a*x/(b*y)",
+      "bad": {
+        "y/x": [
+          "t_notation",
+          "$\\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurvanya. Cari dulu rumusnya dengan menurunkan kedua ruas."
+        ],
+        "a*x/(b*y)": [
+          "b_eq2",
+          "Hampir. Saat $#2*a#x$ dipindah ke ruas kanan, tandanya berubah."
+        ],
+        "-b*y/(a*x)": [
+          "b_formula2",
+          "Terbalik. Dari $#2*b#y\\,y' = -#2*a#x$, bagi dengan yang mengalikan $y'$."
+        ],
+        "(c-2*a*x)/(2*b*y)": [
+          "t_pow",
+          "Ruas kanan juga diturunkan: $#c#$ adalah bilangan tetap."
+        ],
+        "-2*a*x-2*b*y": [
+          "t_yofx",
+          "Turunan $#b*y**2#$ terhadap $x$ memuat $y'$, karena $y$ bergantung pada $x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{dy}{dx} =$"
+      ],
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "#2*a*x# + #2*b*y#\\,y' = 0",
+          "skill": "t_yofx",
+          "why": "Ruas kanan bilangan tetap, jadi turunannya $0$.",
+          "ask": "Berapa turunan tiap suku, termasuk ruas kanan?"
+        },
+        {
+          "do": "Pindahkan suku tanpa y′",
+          "line": "#2*b*y#\\,y' = #-2*a*x#",
+          "skill": "b_eq2",
+          "why": "Yang tinggal di kiri hanya suku yang memuat $y'$.",
+          "ask": "Suku mana yang tidak memuat $y'$?"
+        },
+        {
+          "do": "Bagi",
+          "skill": "b_rat_simp",
+          "why": "Faktor $2$ habis dicoret.",
+          "ask": "Dibagi apa supaya $y'$ sendirian?",
+          "a": "-a*x/(b*y)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "curve": "a*x**2+b*y**2-c"
+      },
+      "first": {
+        "a": 4,
+        "b": 1,
+        "c": 20
+      },
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          4,
+          9
+        ],
+        "b": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "c": [
+          12,
+          16,
+          20,
+          36
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\dfrac{dy}{dx}$ untuk kurva $x^2 + #k*x*y# + y^2 = #c#$.",
+      "ans": "-(2*x+k*y)/(k*x+2*y)",
+      "bad": {
+        "y/x": [
+          "t_notation",
+          "$\\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurvanya. Cari dulu rumusnya dengan menurunkan kedua ruas."
+        ],
+        "-2*x/(k*x+2*y)": [
+          "t_prod",
+          "$#k*x*y#$ adalah hasil kali. Bagian $#k#y$ dari menurunkan $x$ belum ada."
+        ],
+        "-(2*x+k*y)/(2*y)": [
+          "t_prod",
+          "$#k*x*y#$ adalah hasil kali. Bagian $#k#x\\,y'$ dari menurunkan $y$ belum ada."
+        ],
+        "-2*x/(k+2*y)": [
+          "t_prod",
+          "Turunan $#k*x*y#$ bukan $#k#\\,y'$. $x$ dan $y$ adalah dua faktor: pakai aturan hasil kali."
+        ],
+        "(2*x+k*y)/(k*x+2*y)": [
+          "b_eq2",
+          "Hampir. Suku tanpa $y'$ dipindah ke ruas kanan, jadi tandanya berubah."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{dy}{dx} =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan suku hasil kali",
+          "line": "\\dfrac{d}{dx}(#k*x*y#) = #k#y + #k#x\\,y'",
+          "skill": "t_yofx",
+          "why": "Dua faktor yang sama-sama berubah: aturan hasil kali.",
+          "ask": "Berapa turunan $#k*x*y#$ terhadap $x$?"
+        },
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "2x + #k#y + #k#x\\,y' + 2y\\,y' = 0",
+          "skill": "t_yofx",
+          "why": "Turunan $y^2$ adalah $2y\\,y'$ dan turunan $#c#$ adalah $0$.",
+          "ask": "Bagaimana persamaannya setelah semua suku diturunkan?"
+        },
+        {
+          "do": "Kumpulkan y′",
+          "line": "y'(#k#x + 2y) = -(2x + #k#y)",
+          "skill": "b_formula2",
+          "why": "Suku dengan $y'$ di kiri, sisanya di kanan dengan tanda berubah.",
+          "ask": "Suku mana yang memuat $y'$?"
+        },
+        {
+          "do": "Bagi",
+          "skill": "b_formula2",
+          "why": "Tidak ada faktor bersama, jadi tidak ada yang dicoret.",
+          "ask": "Dibagi apa supaya $y'$ sendirian?",
+          "a": "-(2*x+k*y)/(k*x+2*y)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "curve": "x**2+k*x*y+y**2-c"
+      },
+      "first": {
+        "k": 3,
+        "c": 11
+      },
+      "params": {
+        "k": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "c": [
+          5,
+          9,
+          11,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\dfrac{dy}{dx}$ untuk kurva $#a#y + \\sin y = x^{#n#}$.",
+      "ans": "n*x**(n-1)/(a+cos(y))",
+      "bad": {
+        "n*x**(n-1)-a-cos(y)": [
+          "t_yofx",
+          "Turunan $#a#y$ dan $\\sin y$ terhadap $x$ masing-masing memuat $y'$."
+        ],
+        "(n*x**(n-1)-cos(y))/a": [
+          "t_yofx",
+          "Turunan $\\sin y$ terhadap $x$ adalah $\\cos y$ dikali $y'$."
+        ],
+        "n*x**(n-1)/(a+cos(x))": [
+          "t_input",
+          "Masukan $\\cos$ tetap $y$, sama seperti pada $\\sin y$."
+        ],
+        "n*x**(n-1)/(a-cos(y))": [
+          "t_sincos",
+          "Hampir. Berapa turunan $\\sin$, termasuk tandanya?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{dy}{dx} =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "#a#y' + \\cos y \\cdot y' = #n*x**(n-1)#",
+          "skill": "t_yofx",
+          "why": "$\\sin y$ adalah komposisi: luar $\\sin$, dalam $y$, dan turunan $y$ adalah $y'$.",
+          "ask": "Berapa turunan $\\sin y$ terhadap $x$?"
+        },
+        {
+          "do": "Keluarkan y′",
+          "line": "y'(#a# + \\cos y) = #n*x**(n-1)#",
+          "skill": "b_formula2",
+          "why": "$y'$ adalah faktor di kedua suku ruas kiri.",
+          "ask": "Faktor apa yang sama di ruas kiri?"
+        },
+        {
+          "do": "Bagi",
+          "skill": "b_formula2",
+          "why": "Persamaan ini tidak bisa diselesaikan untuk $y$, tetapi $y'$ tetap bisa dicari.",
+          "ask": "Dibagi apa supaya $y'$ sendirian?",
+          "a": "n*x**(n-1)/(a+cos(y))",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "curve": "a*y+sin(y)-x**n"
+      },
+      "first": {
+        "a": 2,
+        "n": 2
+      },
+      "params": {
+        "a": "2..6",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Urutkan langkah mencari $y'$ untuk kurva $x^2 + #k#xy = y^3$. Satu baris tidak dipakai.",
+      "items": [
+        "$2x + #k#y + #k#x\\,y' = 3y^2\\,y'$",
+        "$2x + #k#y = 3y^2\\,y' - #k#x\\,y'$",
+        "$2x + #k#y = y'(3y^2 - #k#x)$",
+        "$y' = \\dfrac{2x + #k#y}{3y^2 - #k#x}$"
+      ],
+      "extra": [
+        "$2x + #k#\\,y' = 3y^2\\,y'$"
+      ],
+      "msg": "Turunkan, kumpulkan $y'$ di satu ruas, keluarkan, bagi. Baris yang tidak dipakai menurunkan $#k#xy$ seolah-olah $x$ bilangan tetap $1$.",
+      "params": {
+        "k": "2..13"
+      }
+    }
+  ]
+}

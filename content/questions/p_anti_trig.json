@@ -1,0 +1,146 @@
+{
+  "owner": "p_anti_trig",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int (#a#\\sin x-#b#\\cos x)\\,dx$. Sertakan $C$.",
+      "ans": "-a*cos(x)-b*sin(x)+C",
+      "bad": {
+        "a*cos(x)-b*sin(x)+C": [
+          "t_sincos",
+          "Turunkan $#a#\\cos x$. Apakah tanda suku sinusnya sesuai?"
+        ],
+        "-a*cos(x)+b*sin(x)+C": [
+          "t_sincos",
+          "Antiturunan kosinus memang sinus. Periksa lagi tanda koefisien kosinus pada soal."
+        ]
+      },
+      "labels": [
+        "$F(x)=$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Balik turunan kosinus",
+          "why": "Dua tanda minus pada turunan $-\\cos x$ saling meniadakan.",
+          "ask": "Fungsi mana yang turunannya sinus positif?",
+          "a": "-a*cos(x)",
+          "l": "F_1(x)="
+        },
+        {
+          "do": "Balik turunan sinus",
+          "why": "Turunan sinus adalah kosinus. Pertahankan koefisien $-#b#$.",
+          "ask": "Dari mana suku kosinus negatif berasal?",
+          "a": "-b*sin(x)",
+          "l": "F_2(x)="
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "p_anti",
+          "why": "Semua nilai konstanta memberi turunan yang sama.",
+          "ask": "Apa yang masih bebas dipilih?",
+          "a": "-a*cos(x)-b*sin(x)+C",
+          "l": "F(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a*sin(x)-b*cos(x)",
+          "F(x)": "-a*cos(x)-b*sin(x)+C"
+        },
+        "integral": [
+          "a*sin(x)-b*cos(x)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int #a#\\cos(#b#x)\\,dx$ dengan konstanta $C$.",
+      "ans": "a*sin(b*x)/b+C",
+      "bad": {
+        "a*sin(b*x)+C": [
+          "t_chain",
+          "Saat $\\sin(#b#x)$ diturunkan, faktor apa yang muncul dari dalam?"
+        ],
+        "a*b*sin(b*x)+C": [
+          "t_chain",
+          "Perkalian dengan $#b#$ terjadi ketika menurunkan. Operasi apa yang membatalkannya?"
+        ]
+      },
+      "labels": [
+        "$F(x)=$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Uji bentuk sinus",
+          "skill": "t_chain",
+          "why": "Turunan sudut mengalikan kosinus dengan $#b#$.",
+          "ask": "Apa turunan sinus dengan sudut yang sama?",
+          "a": "b*cos(b*x)",
+          "l": "\\frac{d}{dx}\\sin(#b#x)="
+        },
+        {
+          "do": "Sesuaikan koefisien",
+          "skill": "b_eq1",
+          "why": "Koefisien sinus harus mengimbangi faktor $#b#$.",
+          "ask": "Berapa $k$ jika $#b#k=#a#$?",
+          "a": "a/b",
+          "l": "k="
+        },
+        {
+          "do": "Tulis hasil",
+          "why": "Tambahkan konstanta bebas pada kelipatan sinus tadi.",
+          "ask": "Bagaimana menuliskan seluruh keluarga fungsi?",
+          "a": "a*sin(b*x)/b+C",
+          "l": "F(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a*cos(b*x)",
+          "F(x)": "a*sin(b*x)/b+C"
+        },
+        "integral": [
+          "a*cos(b*x)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..9",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan integran dengan satu antiturunannya pada $(0,\\pi/2)$.",
+      "pairs": [
+        [
+          "$#a#\\sec^2 x$",
+          "$#a#\\tan x$"
+        ],
+        [
+          "$#a#\\csc^2 x$",
+          "$-#a#\\cot x$"
+        ],
+        [
+          "$#a#\\sec x\\tan x$",
+          "$#a#\\sec x$"
+        ],
+        [
+          "$#a#\\csc x\\cot x$",
+          "$-#a#\\csc x$"
+        ]
+      ],
+      "msg": "Turunkan pilihan di kanan. Turunan $\\cot$ dan $\\csc$ bertanda negatif sehingga keduanya perlu tanda minus di depan.",
+      "params": {
+        "a": "2..7"
+      }
+    }
+  ]
+}

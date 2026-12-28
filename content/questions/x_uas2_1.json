@@ -1,0 +1,89 @@
+{
+  "owner": "x_uas2_1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $A = \\displaystyle\\int_{-#a#}^{#a#} \\left(#3*p*x**2# + x^3\\cos x\\right)dx$ dan $B = \\displaystyle\\int_0^1 x^2(x^3 + #s#)^{#n#}\\,dx$.",
+      "ans": [
+        "2*p*a**3",
+        "Rational((s+1)**(n+1)-s**(n+1),3*(n+1))"
+      ],
+      "bad": {
+        "0": [
+          "i_sym",
+          "Hanya suku yang ganjil yang hilang. $#3*p*x**2#$ genap."
+        ],
+        "p*a**3": [
+          "i_sym",
+          "Itu baru dari $0$ sampai $#a#$. Bagian kirinya sama besar."
+        ],
+        "Rational((s+1)**(n+1)-s**(n+1),n+1)": [
+          "i_sub",
+          "$du = 3x^2\\,dx$, sedangkan yang tersedia hanya $x^2\\,dx$. Ke mana faktor $\\frac{1}{3}$?"
+        ],
+        "Rational(1,3*(n+1))": [
+          "i_sub_def",
+          "Batas $0$ dan $1$ milik $x$. Untuk $u$, batasnya $#s#$ dan $#s+1#$."
+        ]
+      },
+      "labels": [
+        "$A =$",
+        "$B =$"
+      ],
+      "where": "len({p*a**3*6*(n+1), 2*p*a**3*6*(n+1), 2*((s+1)**(n+1)-s**(n+1)), 6*((s+1)**(n+1)-s**(n+1)), 2})==5",
+      "steps": [
+        {
+          "do": "Pisahkan genap dan ganjil",
+          "line": "\\int_{-#a#}^{#a#} x^3\\cos x\\,dx = 0",
+          "skill": "c_even",
+          "why": "$x^3\\cos x$ berganti tanda, jadi fungsinya ganjil. Kedua sisinya saling menghapus.",
+          "ask": "Apa yang terjadi pada tiap suku kalau $x$ diganti $-x$?"
+        },
+        {
+          "do": "Hitung yang genap",
+          "line": "A = 2\\int_0^{#a#} #3*p*x**2#\\,dx = 2\\Big[#p*x**3#\\Big]_0^{#a#}",
+          "skill": "i_sym",
+          "why": "Untuk fungsi genap, kedua sisi sama besar.",
+          "ask": "Bagaimana memakai simetrinya?",
+          "a": "2*p*a**3",
+          "l": "A ="
+        },
+        {
+          "do": "Pilih $u$",
+          "line": "u = x^3 + #s#, \\quad du = 3x^2\\,dx",
+          "skill": "i_sub",
+          "why": "$x^2\\,dx = \\frac{1}{3}\\,du$.",
+          "ask": "Turunan bagian mana yang muncul di $B$?"
+        },
+        {
+          "do": "Ganti batasnya",
+          "line": "B = \\frac{1}{3}\\int_{#s#}^{#s+1#} u^{#n#}\\,du",
+          "skill": "i_sub_def",
+          "why": "$0 + #s# = #s#$ dan $1 + #s# = #s+1#$.",
+          "ask": "Berapa $u$ di $x = 0$ dan $x = 1$?"
+        },
+        {
+          "do": "Hitung",
+          "line": "B = \\frac{1}{#3*(n+1)#}\\left(#s+1#^{#n+1#} - #s#^{#n+1#}\\right)",
+          "skill": "i_ftc2",
+          "why": "Antiturunan $u^{#n#}$ adalah $\\frac{u^{#n+1#}}{#n+1#}$.",
+          "ask": "Berapa nilainya?",
+          "a": "Rational((s+1)**(n+1)-s**(n+1),3*(n+1))",
+          "l": "B ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "2*p*a**3",
+          "B": "Rational((s+1)**(n+1)-s**(n+1),3*(n+1))"
+        }
+      },
+      "params": {
+        "a": "1..3",
+        "p": "1..4",
+        "s": "1..3",
+        "n": "2..3"
+      }
+    }
+  ]
+}

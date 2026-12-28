@@ -1,0 +1,7 @@
+{
+  "skill": "a_divlong",
+  "idea": "Ambil sebanyak mungkin kelompok utuh, mulai dari kelipatan besar. Bagi lagi sisanya sampai tak cukup untuk satu kelompok.",
+  "rule": "n=bq+r,\\quad 0\\le r<b",
+  "trap": "Hasil bagi $q$ menghitung kelompok. Sisa $r$ menghitung yang belum masuk kelompok.",
+  "ex": 1
+}

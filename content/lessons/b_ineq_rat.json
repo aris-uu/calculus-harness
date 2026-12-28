@@ -1,0 +1,7 @@
+{
+  "skill": "b_ineq_rat",
+  "idea": "Jangan mengalikan silang dengan penyebut yang memuat $x$, karena tandanya belum diketahui. Kumpulkan semuanya di satu ruas, jadikan satu pecahan, lalu baca tandanya dari pembilang dan penyebut.",
+  "rule": "\\frac{A}{B}<0\\ \\Longleftrightarrow\\ A\\text{ dan }B\\text{ berlawanan tanda}",
+  "ex": 2,
+  "trap": "Nilai yang membuat penyebut nol tidak pernah ikut, walaupun tandanya $\\le$."
+}

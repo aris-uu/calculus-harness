@@ -1,0 +1,341 @@
+{
+  "owner": "t_yofx",
+  "questions": [
+    {
+      "kind": "match",
+      "prompt": "Turunkan terhadap $x$, dengan $y$ fungsi dari $x$. Pasangkan.",
+      "pairs": [
+        [
+          "$x^{#n#}$",
+          "$#n#x^{#n-1#}$"
+        ],
+        [
+          "$y^{#n#}$",
+          "$#n#y^{#n-1#}\\,y'$"
+        ],
+        [
+          "$#n#xy$",
+          "$#n#y + #n#x\\,y'$"
+        ],
+        [
+          "$#n#y$",
+          "$#n#\\,y'$"
+        ]
+      ],
+      "extra": [
+        "$#n#y^{#n-1#}$"
+      ],
+      "msg": "Hanya suku yang memuat $y$ yang menghasilkan $y'$. $#n#xy$ adalah hasil kali $x$ dan $y$, jadi ada dua bagian.",
+      "params": {
+        "n": "3..14"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$y$ adalah fungsi dari $x$. Apa hasil $\\dfrac{d}{dx}\\big(#s:t[0]#\\big)$?",
+      "right": "$#s:t[1]#\\,y'$",
+      "wrongs": [
+        [
+          "$#s:t[1]#$",
+          "t_chain",
+          "Itu turunan terhadap $y$. Karena $y$ sendiri berubah menurut $x$, masih ada satu faktor lagi."
+        ],
+        [
+          "$#s:t[2]#$",
+          "t_notation",
+          "$y$ tidak boleh diganti $x$. $y$ adalah fungsi lain, walaupun bergantung pada $x$."
+        ],
+        [
+          "$0$, karena tidak ada $x$",
+          "b_param",
+          "$y$ bukan konstanta. Pada kurva, $y$ ikut berubah kalau $x$ berubah."
+        ]
+      ],
+      "msg": "Luarnya diturunkan terhadap $y$, lalu dikali turunan $y$ terhadap $x$, yaitu $y'$.",
+      "params": {
+        "t": [
+          [
+            "y^2",
+            "2y",
+            "2x"
+          ],
+          [
+            "y^3",
+            "3y^2",
+            "3x^2"
+          ],
+          [
+            "y^4",
+            "4y^3",
+            "4x^3"
+          ],
+          [
+            "y^5",
+            "5y^4",
+            "5x^4"
+          ],
+          [
+            "\\sin y",
+            "\\cos y",
+            "\\cos x"
+          ],
+          [
+            "\\cos y",
+            "-\\sin y",
+            "-\\sin x"
+          ],
+          [
+            "\\tan y",
+            "\\sec^2 y",
+            "\\sec^2 x"
+          ],
+          [
+            "6y^2",
+            "12y",
+            "12x"
+          ],
+          [
+            "2y^3",
+            "6y^2",
+            "6x^2"
+          ],
+          [
+            "\\sin(3y)",
+            "3\\cos(3y)",
+            "3\\cos(3x)"
+          ],
+          [
+            "7y",
+            "7",
+            "7x"
+          ],
+          [
+            "3\\cos y",
+            "-3\\sin y",
+            "-3\\sin x"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$y$ adalah fungsi dari $x$, dan $\\dfrac{d}{dx}\\big(#s:t[0]#\\big) = A + B\\,y'$. Tentukan $A$ dan $B$.",
+      "ans": [
+        "m*x**(m-1)*y**n",
+        "n*x**m*y**(n-1)"
+      ],
+      "bad": {
+        "0": [
+          "t_prod",
+          "Ini hasil kali dua faktor. Bagian yang menurunkan faktor $x$ tidak memuat $y'$: itulah $A$."
+        ],
+        "n*x**m*y**(n-1)": [
+          "",
+          "Tertukar. $y'$ muncul dari faktor $y$, jadi bagian ini adalah $B$."
+        ],
+        "m*x**(m-1)": [
+          "t_prod",
+          "Saat faktor $x$ diturunkan, faktor $y$ dibiarkan, tidak hilang."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$A =$",
+        "$B =$"
+      ],
+      "let": {
+        "m": "t[1]",
+        "n": "t[2]"
+      },
+      "steps": [
+        {
+          "do": "Turunkan faktor x",
+          "skill": "t_prod",
+          "why": "Bagian pertama aturan hasil kali. Belum ada $y'$ di sini.",
+          "ask": "Berapa turunan faktor $x$, dengan faktor $y$ dibiarkan?",
+          "a": "m*x**(m-1)*y**n",
+          "l": "A ="
+        },
+        {
+          "do": "Turunkan faktor y",
+          "line": "#x**m# \\cdot \\dfrac{d}{dx}(#y**n#) = #x**m# \\cdot #n*y**(n-1)#\\,y'",
+          "skill": "t_chain",
+          "why": "$y$ bergantung pada $x$, jadi aturan rantai memunculkan $y'$.",
+          "ask": "Berapa turunan faktor $y$ terhadap $x$?"
+        },
+        {
+          "do": "Baca B",
+          "why": "Semua yang berdiri di depan $y'$.",
+          "ask": "Apa yang mengalikan $y'$?",
+          "a": "n*x**m*y**(n-1)",
+          "l": "B ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "m*x**(m-1)*y**n",
+          "B": "n*x**m*y**(n-1)"
+        }
+      },
+      "first": {
+        "t": [
+          "x^{2} y^{3}",
+          {
+            "$expr": "2"
+          },
+          {
+            "$expr": "3"
+          }
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            "x y",
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "x y^{2}",
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "x y^{3}",
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "x y^{4}",
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "x^{2} y",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "x^{2} y^{2}",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "x^{2} y^{3}",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "x^{2} y^{4}",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "x^{3} y",
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "x^{3} y^{2}",
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "x^{3} y^{3}",
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "x^{3} y^{4}",
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            "x^{4} y",
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "x^{4} y^{2}",
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "x^{4} y^{3}",
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            "x^{4} y^{4}",
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "4"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

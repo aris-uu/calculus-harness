@@ -1,0 +1,36 @@
+{
+  "owner": "m_arith11",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pelari menempuh $#v*t/60#$ km dalam $#t#$ menit. Jika kecepatannya naik $#p#\\%$, berapa km/jam kecepatannya sekarang?",
+      "ans": "v*(1+Rational(p,100))",
+      "bad": {
+        "v": "a_pct_change",
+        "Rational(v*t,60)*(1+Rational(p,100))": "a_rate",
+        "v+p": "a_pct_of"
+      },
+      "where": "v*t%60==0",
+      "params": {
+        "v": [
+          10,
+          12,
+          15,
+          20
+        ],
+        "t": [
+          15,
+          20,
+          30,
+          45
+        ],
+        "p": [
+          10,
+          20,
+          25,
+          50
+        ]
+      }
+    }
+  ]
+}

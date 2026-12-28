@@ -1,0 +1,43 @@
+{
+  "owner": "a_lcm",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan KPK dari $#a*g#$ dan $#b*g#$.",
+      "ans": "a*b*g",
+      "bad": {
+        "g": [
+          "a_gcf",
+          "Itu faktor bersama terbesar. KPK harus bisa dibagi oleh kedua bilangan."
+        ],
+        "a*b*g*g": [
+          "",
+          "Hasil kali ini kelipatan bersama. Coba bagi dengan faktor bersama $#g#$. Apakah masih kelipatan keduanya?"
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1 and a*b*g<=100",
+      "steps": [
+        {
+          "do": "Keluarkan faktor bersama",
+          "line": "#a*g#=#g#\\times#a#,\\quad#b*g#=#g#\\times#b#",
+          "skill": "a_factors",
+          "why": "Setelah $#g#$ dikeluarkan, $#a#$ dan $#b#$ tidak punya faktor bersama selain satu.",
+          "ask": "Faktor apa yang sama pada kedua bilangan?"
+        },
+        {
+          "do": "Lengkapi faktor",
+          "line": "#b*g#\\times#a#=#a*b*g#",
+          "why": "Faktor $#g#$ sudah ada. Karena $#b#$ tidak berbagi faktor prima dengan $#a#$, seluruh faktor $#a#$ masih diperlukan.",
+          "ask": "Berapa pengali positif terkecil agar $#b*g#$ habis dibagi $#a*g#$?",
+          "a": "a*b*g",
+          "l": "#b*g#\\times#a# ="
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "3..7",
+        "g": "2..6"
+      }
+    }
+  ]
+}

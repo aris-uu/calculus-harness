@@ -1,0 +1,19 @@
+{
+  "skill": "d_uc",
+  "idea": "Mulai dari $(1,0)$, sebuah titik berputar sejauh $t$ berlawanan arah jarum jam pada lingkaran berjari-jari $1$. Koordinat mendatarnya $\\cos t$, koordinat tegaknya $\\sin t$. Geser $t$ dan ikuti kedua garis bantunya.",
+  "rule": "P=(\\cos t,\\ \\sin t)",
+  "viz": {
+    "$gen": "circle",
+    "args": {
+      "pts": [
+        [
+          "cos(t)",
+          "sin(t)",
+          "P"
+        ]
+      ]
+    }
+  },
+  "trap": "Titiknya tidak pernah keluar dari lingkaran, jadi $\\sin t$ dan $\\cos t$ selalu antara $-1$ dan $1$.",
+  "ex": 1
+}

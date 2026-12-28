@@ -1,0 +1,193 @@
+{
+  "owner": "c_dq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{f(x + h) - f(x)}{h}$ untuk $f(x) = x^2 + #a#x$.",
+      "ans": "2*x+h+a",
+      "bad": {
+        "h+a": [
+          "c_fn_xh",
+          "Suku linear sudah diperhitungkan. Apa suku silang dari $(x+h)^2$?"
+        ],
+        "h": [
+          "c_fn_xh",
+          "Uraikan $(x+h)^2$ dan $#a#(x+h)$. Suku mana saja yang memuat $h$?"
+        ],
+        "1": [
+          "c_fn_notmul",
+          "Nilai $1$ mengandaikan $f(x+h)=f(x)+h$. Coba $x=0$ dan $h=1$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung nilai baru",
+          "line": "f(x+h)=(x+h)^2+#a#(x+h)",
+          "skill": "c_fn_xh",
+          "why": "Kedua $x$ menerima tambahan $h$ sebelum fungsi dihitung.",
+          "ask": "Bagaimana menulis fungsi di posisi baru?",
+          "a": "(x+h)**2+a*(x+h)",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Uraikan kuadrat",
+          "line": "f(x+h)=x^2+2xh+h^2+#a#x+#a#h",
+          "skill": "b_sq",
+          "why": "Dua suku silang memberi $2xh$. Faktor $#a#$ mengalikan $x$ dan $h$.",
+          "ask": "Suku apa saja yang muncul dari dua kurung?",
+          "a": "expand((x+h)**2+a*(x+h))",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Kurangi nilai awal",
+          "line": "\\Delta f=2xh+h^2+#a#h",
+          "skill": "b_poly_add",
+          "why": "Suku $x^2$ dan $#a#x$ ada pada kedua nilai sehingga habis dikurangkan.",
+          "ask": "Suku mana yang tersisa setelah dikurangi $f(x)$?",
+          "a": "2*x*h+h*h+a*h",
+          "l": "\\Delta f ="
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "line": "\\Delta f=h(2x+h+#a#)",
+          "skill": "b_fac_gcf",
+          "why": "Setiap suku memuat setidaknya satu faktor $h$.",
+          "ask": "Faktor apa yang dimiliki ketiga suku?",
+          "a": "h*(2*x+h+a)",
+          "l": "\\Delta f ="
+        },
+        {
+          "do": "Bagi dengan h",
+          "line": "\\frac{\\Delta f}{h}=\\frac{h(2x+h+#a#)}{h}=2x+h+#a#",
+          "skill": "b_rat_cancel",
+          "why": "Karena $h\\ne0$, hasil bagi $h/h$ adalah satu.",
+          "ask": "Faktor mana yang bisa dicoret?",
+          "a": "2*x+h+a",
+          "l": "\\frac{\\Delta f}{h} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x+h)": "expand((x+h)**2+a*(x+h))",
+          "\\Delta f": "h*(2*x+h+a)",
+          "\\frac{\\Delta f}{h}": "2*x+h+a"
+        }
+      },
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{f(x + h) - f(x)}{h}$ untuk $f(x) = #a#x - #b#$.",
+      "ans": "a",
+      "bad": {
+        "1": [
+          "c_fn_notmul",
+          "Perubahan masukan memang $h$. Berapa kali lipatnya perubahan keluaran?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti masukan",
+          "line": "f(x+h)=#a#x+#a#h-#b#",
+          "skill": "c_fn_xh",
+          "why": "Faktor $#a#$ mengalikan seluruh $x+h$.",
+          "ask": "Bagaimana bentuk nilai yang baru?",
+          "a": "a*(x+h)-b",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Kurangi nilai awal",
+          "line": "\\Delta f=#a#x+#a#h-#b#-(#a#x-#b#)=#a#h",
+          "skill": "b_dist_neg",
+          "why": "Tanda minus di depan kurung mengubah $-#b#$ menjadi $+#b#$.",
+          "ask": "Apa yang tersisa jika nilai awal dikurangkan?",
+          "a": "a*h",
+          "l": "\\Delta f ="
+        },
+        {
+          "do": "Bagi perubahan",
+          "line": "\\frac{\\Delta f}{h}=\\frac{#a#h}{h}=#a#",
+          "why": "Faktor $h$ dapat dicoret karena tak nol. Gradien garis lurus ini sama di setiap selang.",
+          "ask": "Berapa perubahan keluaran per satuan masukan?",
+          "a": "a",
+          "l": "\\frac{\\Delta f}{h} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x+h)": "a*(x+h)-b",
+          "\\Delta f": "a*h",
+          "\\frac{\\Delta f}{h}": "a"
+        }
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $f(x)=\\dfrac{#p#}{x}$, sederhanakan $\\dfrac{f(x+h)-f(x)}{h}$.",
+      "ans": "-p/(x*(x+h))",
+      "bad": {
+        "p/(x*(x+h))": [
+          "b_dist_neg",
+          "Periksa urutan pengurangan. Berapa $x-(x+h)$?"
+        ],
+        "p/h**2": [
+          "c_fn_xh",
+          "Coba $x=h=1$. Apakah $f(2)-f(1)$ sama dengan $f(1)$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti penyebut",
+          "skill": "c_fn_xh",
+          "why": "Penyebut memuat seluruh masukan. Di sini $x$, $x+h$, dan $h$ harus tak nol.",
+          "ask": "Bagian mana yang menerima masukan baru?",
+          "a": "p/(x+h)",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "\\Delta f=\\frac{#p#x-#p#(x+h)}{x(x+h)}",
+          "skill": "b_rat_add",
+          "why": "Kalikan pecahan pertama dengan $x/x$ dan yang kedua dengan $(x+h)/(x+h)$.",
+          "ask": "Bagaimana mengurangkan kedua pecahan?",
+          "a": "-p*h/(x*(x+h))",
+          "l": "\\Delta f ="
+        },
+        {
+          "do": "Uraikan pembilang",
+          "line": "\\Delta f=\\frac{#p#x-#p#x-#p#h}{x(x+h)}=\\frac{-#p#h}{x(x+h)}",
+          "skill": "b_dist_neg",
+          "why": "Tanda minus berlaku pada kedua suku di dalam kurung.",
+          "ask": "Apa yang tersisa di pembilang?",
+          "a": "-p*h/(x*(x+h))",
+          "l": "\\Delta f ="
+        },
+        {
+          "do": "Bagi dengan h",
+          "line": "\\frac{\\Delta f}{h}=\\frac{-#p#h}{x(x+h)}\\cdot\\frac1h=\\frac{-#p#}{x(x+h)}",
+          "skill": "b_rat_complex",
+          "why": "Membagi dengan $h$ sama dengan mengalikan dengan $1/h$. Faktor $h$ bisa dicoret karena tak nol.",
+          "ask": "Bagaimana membagi pecahan dengan $h$?",
+          "a": "-p/(x*(x+h))",
+          "l": "\\Delta f/h ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x+h)": "p/(x+h)",
+          "\\Delta f": "-p*h/(x*(x+h))",
+          "\\Delta f/h": "-p/(x*(x+h))"
+        }
+      },
+      "params": {
+        "p": "2..13"
+      }
+    }
+  ]
+}

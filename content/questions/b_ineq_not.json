@@ -1,0 +1,67 @@
+{
+  "owner": "b_ineq_not",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Selang mana yang digambarkan?",
+      "right": "$(#a#, #b#]$",
+      "wrongs": [
+        [
+          "$[#a#, #b#)$",
+          "",
+          "Kedua kurungnya tertukar. Titik di $#a#$ kosong. Apakah $#a#$ ikut?"
+        ],
+        [
+          "$[#a#, #b#]$",
+          "",
+          "Ujung kanannya sudah benar. Titik di $#a#$ kosong. Apakah $#a#$ ikut?"
+        ],
+        [
+          "$(#a#, #b#)$",
+          "",
+          "Ujung kirinya sudah benar. Titik di $#b#$ penuh. Apakah $#b#$ ikut?"
+        ]
+      ],
+      "fig": {
+        "$gen": "open_closed",
+        "args": {}
+      },
+      "msg": "Titik kosong di $#a#$ berarti kurung biasa, titik penuh di $#b#$ berarti kurung siku.",
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$x \\geq #a#$ dalam notasi selang adalah",
+      "right": "$[#a#, \\infty)$",
+      "wrongs": [
+        [
+          "$(#a#, \\infty)$",
+          "",
+          "Arahnya sudah benar. Tanda $\\ge$ berarti $x=#a#$ juga memenuhi. Kurung apa yang menyertakan ujungnya?"
+        ],
+        [
+          "$(-\\infty, #a#]$",
+          "",
+          "Selang ini berisi bilangan yang lebih kecil dari $#a#$. Ke arah mana $x$ boleh bergerak?"
+        ],
+        [
+          "$[#a#, \\infty]$",
+          "",
+          "Ujung kirinya sudah benar. Bisakah $x$ bernilai tepat $\\infty$?"
+        ]
+      ],
+      "msg": "$#a#$ ikut, jadi kurung siku. Ke kanan tidak ada batasnya, jadi $\\infty$ dengan kurung biasa.",
+      "params": {
+        "a": "-9..9"
+      }
+    }
+  ]
+}

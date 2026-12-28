@@ -1,0 +1,92 @@
+{
+  "owner": "b_fac_gcf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#g*a#x^2 + #g*b#x$ sampai tuntas.",
+      "ans": "g*x*(a*x+b)",
+      "bad": {
+        "g*(a*x+b)": [
+          "",
+          "Kalikan kembali: suku pertama menjadi $#g*a#x$, bukan $#g*a#x^2$. Faktor apa yang tertinggal?"
+        ],
+        "g*x*(a*x+b*x)": [
+          "b_exp_quot",
+          "Suku pertama di dalam kurung sudah benar. $#g*b#x$ dibagi $#g#x$ tidak lagi memuat $x$."
+        ],
+        "g*x*(a*x+g*b)": [
+          "",
+          "Suku kedua belum dibagi $#g#$. Kalikan kembali untuk memeriksa."
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Cari faktor terbesar",
+          "line": "#g*a#x^2=#g#x\\cdot#a#x,\\quad #g*b#x=#g#x\\cdot#b#",
+          "skill": "a_gcf",
+          "why": "FPB $#g*a#$ dan $#g*b#$ adalah $#g#$, dan kedua suku punya paling tidak satu $x$.",
+          "ask": "Angka dan pangkat $x$ mana yang ada di kedua suku?"
+        },
+        {
+          "do": "Tulis di depan kurung",
+          "line": "#g#x(#a*x+b#)",
+          "why": "$#a#$ dan $#b#$ tidak punya faktor bersama lagi, jadi sudah tuntas.",
+          "ask": "Apa yang tersisa dari setiap suku?",
+          "a": "g*x*(a*x+b)"
+        }
+      ],
+      "params": {
+        "g": "2..5",
+        "a": "2..5",
+        "b": "3..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#a#xh #+b*h**2#$",
+      "ans": "h*(a*x+b*h)",
+      "bad": {
+        "x*h*(a+b)": [
+          "b_unlike",
+          "Suku kedua memuat $h^2$, bukan $xh$. Apa saja yang ada di kedua suku?"
+        ],
+        "h*(a*x+b)": [
+          "b_exp_quot",
+          "Suku pertama sudah benar. $h^2$ dibagi $h$ masih menyisakan satu $h$."
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Cari faktor bersama",
+          "line": "#a#xh=h\\cdot#a#x,\\quad #b*h**2#=h\\cdot(#b*h#)",
+          "why": "$x$ hanya ada di suku pertama.",
+          "ask": "Huruf mana yang ada di kedua suku?"
+        },
+        {
+          "do": "Tulis di depan kurung",
+          "line": "h(#a*x+b*h#)",
+          "why": "Langkah ini yang membuat $h$ di pembilang bisa dicoret dengan $h$ di penyebut.",
+          "ask": "Apa yang tersisa dari setiap suku?",
+          "a": "h*(a*x+b*h)"
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": [
+          -7,
+          -5,
+          -3,
+          -1,
+          1,
+          3,
+          5,
+          7
+        ]
+      }
+    }
+  ]
+}

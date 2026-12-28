@@ -1,0 +1,7 @@
+{
+  "skill": "c_read_sign",
+  "idea": "Tanda keluaran ditentukan oleh posisi grafik terhadap sumbu mendatar. Mulai dengan menandai semua perpotongannya dengan sumbu itu.",
+  "rule": "f(x)>0\\iff\\text{grafik di atas sumbu-}x",
+  "trap": "Masukan negatif bisa menghasilkan keluaran positif.",
+  "ex": 1
+}

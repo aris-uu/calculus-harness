@@ -1,0 +1,32 @@
+{
+  "owner": "c_inv_g",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Titik $(#a#, #b#)$ ada pada grafik $f$. Titik mana yang ada pada grafik $f^{-1}$?",
+      "right": "$(#b#, #a#)$",
+      "wrongs": [
+        [
+          "$(-#a#, #b#)$",
+          "",
+          "Itu pencerminan terhadap sumbu-$y$."
+        ],
+        [
+          "$(#a#, -#b#)$",
+          "",
+          "Itu pencerminan terhadap sumbu-$x$."
+        ],
+        [
+          "$\\left(#a#, \\frac{1}{#b#}\\right)$",
+          "",
+          "Coba tukar peran kedua koordinat tanpa membagi."
+        ]
+      ],
+      "msg": "Karena $f(#a#)=#b#$, invers menerima $#b#$ dan menghasilkan $#a#$.",
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      }
+    }
+  ]
+}

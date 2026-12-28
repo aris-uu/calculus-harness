@@ -1,0 +1,77 @@
+{
+  "owner": "d_period",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos #2*k#\\pi$",
+      "ans": "1",
+      "bad": {
+        "-1": [
+          "",
+          "Itu $\\cos\\pi$, setelah setengah putaran. Di mana titiknya setelah $#k#$ putaran penuh?"
+        ],
+        "0": [
+          "",
+          "Itu $\\sin$, koordinat $y$. $\\cos$ membaca koordinat $x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung putarannya",
+          "skill": "a_divfact",
+          "why": "Satu putaran penuh adalah $2\\pi$.",
+          "ask": "Berapa putaran penuh yang ditempuh?",
+          "a": "k",
+          "l": "#2*k#\\pi\\div2\\pi ="
+        },
+        {
+          "do": "Baca koordinat x",
+          "line": "\\cos #2*k#\\pi=\\cos0=1",
+          "skill": "d_axis",
+          "why": "Setelah putaran penuh, titik kembali ke $(1,0)$.",
+          "ask": "Di mana titiknya sekarang?",
+          "a": "1",
+          "l": "\\cos #2*k#\\pi ="
+        }
+      ],
+      "params": {
+        "k": "2..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:f#(\\theta #s:k#)$ sama dengan",
+      "right": "$#s:f#\\theta$",
+      "wrongs": [
+        [
+          "$#s:f#\\theta #s:k#$",
+          "d_trig_fn",
+          "Yang berubah adalah sudut di dalam $#s:f#$. Apakah hasil $#s:f#$ ikut berubah sebesar itu?"
+        ],
+        [
+          "$-#s:f#\\theta$",
+          "",
+          "Tanda berbalik setelah setengah putaran. Berapa putaran yang ditempuh di sini?"
+        ],
+        [
+          "$2\\pi #s:f#\\theta$",
+          "d_trig_fn",
+          "$2\\pi$ ada di dalam masukan. Bisakah ia keluar menjadi pengali?"
+        ]
+      ],
+      "msg": "Putaran penuh, searah atau berlawanan jarum jam, mengembalikan titik ke tempat semula. Koordinatnya tidak berubah.",
+      "params": {
+        "f": [
+          "\\sin",
+          "\\cos"
+        ],
+        "k": [
+          "+ 2\\pi",
+          "- 2\\pi",
+          "+ 4\\pi",
+          "+ 6\\pi"
+        ]
+      }
+    }
+  ]
+}

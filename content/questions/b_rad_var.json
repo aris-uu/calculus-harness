@@ -1,0 +1,152 @@
+{
+  "owner": "b_rad_var",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Untuk semua bilangan real $x$, $\\sqrt{#s:r[0]#^2}$ sama dengan",
+      "right": "$|#s:r[1]#|$",
+      "wrongs": [
+        [
+          "$#s:r[1]#$",
+          "",
+          "Pilih $x$ yang membuat $#s:r[1]#$ negatif, misalnya $x=-20$. Bisakah akar menghasilkan bilangan negatif?"
+        ],
+        [
+          "$\\pm #s:r[0]#$",
+          "a_sqrt",
+          "Tanda akar menyatakan satu bilangan, yaitu yang tidak negatif. Dua jawaban muncul saat menyelesaikan persamaan."
+        ],
+        [
+          "$#s:r[2]#$",
+          "",
+          "Coba $x=20$. Apa tanda pilihan ini?"
+        ]
+      ],
+      "msg": "Kuadrat menghapus tanda, dan akar mengembalikan besarnya saja. Besar tanpa tanda adalah nilai mutlak.",
+      "params": {
+        "r": [
+          [
+            "x",
+            "x",
+            "-x"
+          ],
+          [
+            "(x - 1)",
+            "x - 1",
+            "1 - x"
+          ],
+          [
+            "(x - 2)",
+            "x - 2",
+            "2 - x"
+          ],
+          [
+            "(x - 3)",
+            "x - 3",
+            "3 - x"
+          ],
+          [
+            "(x - 4)",
+            "x - 4",
+            "4 - x"
+          ],
+          [
+            "(x - 5)",
+            "x - 5",
+            "5 - x"
+          ],
+          [
+            "(x - 6)",
+            "x - 6",
+            "6 - x"
+          ],
+          [
+            "(x - 7)",
+            "x - 7",
+            "7 - x"
+          ],
+          [
+            "(x - 8)",
+            "x - 8",
+            "8 - x"
+          ],
+          [
+            "(x - 9)",
+            "x - 9",
+            "9 - x"
+          ],
+          [
+            "(x - 10)",
+            "x - 10",
+            "10 - x"
+          ],
+          [
+            "(x + 1)",
+            "x + 1",
+            "-x - 1"
+          ],
+          [
+            "(x + 2)",
+            "x + 2",
+            "-x - 2"
+          ],
+          [
+            "(x + 3)",
+            "x + 3",
+            "-x - 3"
+          ],
+          [
+            "(x + 4)",
+            "x + 4",
+            "-x - 4"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sqrt{(#a# - #b#)^2}$",
+      "ans": "b-a",
+      "bad": {
+        "a-b": [
+          "",
+          "Kamu menghapus akar dan kuadrat begitu saja. Hitung dari dalam: berapa $(#a-b#)^2$?"
+        ],
+        "(a-b)**2": [
+          "a_sqrt",
+          "Kuadratnya sudah benar. Akarnya belum dihitung."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung isi kurung",
+          "skill": "a_neg_sub",
+          "why": "Isinya negatif, dan di sinilah tandanya penting.",
+          "ask": "Berapa selisih di dalam kurung?",
+          "a": "a-b",
+          "l": "#a#-#b# ="
+        },
+        {
+          "do": "Kuadratkan",
+          "skill": "a_pow_neg",
+          "why": "Tanda negatifnya hilang.",
+          "ask": "Berapa kuadratnya?",
+          "a": "(a-b)**2",
+          "l": "(#a-b#)^2 ="
+        },
+        {
+          "do": "Tarik akarnya",
+          "skill": "a_sqrt",
+          "why": "Hasilnya $|#a-b#|=#b-a#$.",
+          "ask": "Berapa akar yang tidak negatif?",
+          "a": "b-a",
+          "l": "\\sqrt{#(a-b)**2#} ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "8..13"
+      }
+    }
+  ]
+}

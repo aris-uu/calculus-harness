@@ -1,0 +1,40 @@
+{
+  "skill": "l_sinx",
+  "idea": "Untuk sudut kecil dalam radian, $\\sin u$ hampir sama dengan $u$, jadi $\\dfrac{\\sin u}{u} \\to 1$. Syaratnya: isi sinus dan penyebutnya sama persis, dan isinya menuju $0$.",
+  "rule": "\\lim_{u\\to 0} \\frac{\\sin u}{u} = 1",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -8,
+      8
+    ],
+    "y": [
+      -0.5,
+      1.5
+    ],
+    "fns": [
+      "sin(x)/x"
+    ],
+    "pts": [
+      [
+        0,
+        1,
+        "open"
+      ],
+      [
+        "t",
+        "sin(t)/t"
+      ]
+    ],
+    "sliders": [
+      [
+        "t",
+        -6.05,
+        5.95,
+        0.1,
+        4.05
+      ]
+    ]
+  },
+  "trap": "Mengeluarkan bilangan dari sinus: $\\sin 5x$ bukan $5 \\sin x$. Yang disesuaikan adalah penyebutnya."
+}

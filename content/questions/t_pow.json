@@ -1,0 +1,198 @@
+{
+  "owner": "t_pow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = x^{#n#}$.",
+      "ans": "n*x**(n-1)",
+      "bad": {
+        "n*x**n": [
+          "",
+          "Pengalinya benar. Pangkatnya juga harus berkurang satu."
+        ],
+        "x**(n-1)": [
+          "",
+          "Pangkatnya sudah berkurang satu. Ke mana $#n#$ yang tadi jadi pangkat?"
+        ],
+        "(n-1)*x**(n-1)": [
+          "",
+          "Yang turun ke depan adalah pangkat aslinya, $#n#$, sebelum dikurangi."
+        ],
+        "n*x": [
+          "t_notation",
+          "$x^{#n#}$ dan $#n#x$ berbeda. Turunkan pangkatnya ke depan, tetapi $x$ masih punya pangkat $#n-1#$."
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Pangkat ke depan",
+          "line": "y' = #n#x^{#n# - 1}",
+          "why": "Pangkat $#n#$ menjadi pengali, dan pangkatnya berkurang satu.",
+          "ask": "Bilangan apa yang turun ke depan, dan apa yang terjadi pada pangkatnya?"
+        },
+        {
+          "do": "Hitung pangkatnya",
+          "skill": "a_sub",
+          "why": "$#n# - 1 = #n-1#$.",
+          "ask": "Berapa $#n# - 1$?",
+          "a": "n*x**(n-1)",
+          "l": "y' ="
+        }
+      ],
+      "first": {
+        "n": 5
+      },
+      "params": {
+        "n": "3..20"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #s:t[0]#$ terhadap $x$.",
+      "ans": "0",
+      "bad": {
+        "t[1]": [
+          "",
+          "Apakah ada $x$ di dalamnya? $#s:t[0]#$ adalah satu bilangan. Seberapa cepat sebuah bilangan tetap berubah?"
+        ],
+        "1": [
+          "",
+          "Kemiringan $1$ dimiliki $y = x$. Grafik $y = #s:t[0]#$ garis mendatar."
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari x-nya",
+          "line": "y = #s:t[0]# \\text{ tidak memuat } x",
+          "skill": "b_terms",
+          "why": "Nilainya sama untuk semua $x$, jadi grafiknya garis mendatar.",
+          "ask": "Berubahkah nilai $y$ ketika $x$ berubah?"
+        },
+        {
+          "do": "Kemiringannya",
+          "skill": "c_hv",
+          "why": "Garis mendatar kemiringannya $0$.",
+          "ask": "Berapa kemiringan garis mendatar?",
+          "a": "0",
+          "l": "y' ="
+        }
+      ],
+      "first": {
+        "t": [
+          "\\pi^2",
+          {
+            "$expr": "2*pi"
+          }
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            "\\pi^2",
+            {
+              "$expr": "2*pi"
+            }
+          ],
+          [
+            "5^3",
+            {
+              "$expr": "75"
+            }
+          ],
+          [
+            "\\sqrt{7}",
+            {
+              "$expr": "sqrt(7)/14"
+            }
+          ],
+          [
+            "\\sin 2",
+            {
+              "$expr": "cos(2)"
+            }
+          ],
+          [
+            "2^{10}",
+            {
+              "$expr": "5120"
+            }
+          ],
+          [
+            "\\pi^3",
+            {
+              "$expr": "3*pi**2"
+            }
+          ],
+          [
+            "7^2",
+            {
+              "$expr": "14"
+            }
+          ],
+          [
+            "\\cos 1",
+            {
+              "$expr": "-sin(1)"
+            }
+          ],
+          [
+            "\\sqrt{\\pi}",
+            {
+              "$expr": "1/(2*sqrt(pi))"
+            }
+          ],
+          [
+            "4^3",
+            {
+              "$expr": "48"
+            }
+          ],
+          [
+            "3^4",
+            {
+              "$expr": "108"
+            }
+          ],
+          [
+            "\\dfrac{1}{9}",
+            {
+              "$expr": "-1/81"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Turunan dari $x^{#n#}$ adalah bilangan atau fungsi?",
+      "right": "Fungsi: $#n#x^{#n-1#}$, nilainya bergantung pada $x$",
+      "wrongs": [
+        [
+          "Bilangan: $#n#$",
+          "t_notation",
+          "$#n#$ hanya pengalinya. Apakah kemiringan $y = x^{#n#}$ sama di $x = 1$ dan di $x = 2$?"
+        ],
+        [
+          "Bilangan: $#n#^{#n-1#}$",
+          "t_notation",
+          "$x$ tidak diganti $#n#$. Yang turun ke depan pangkatnya, sedangkan $x$ tetap $x$."
+        ],
+        [
+          "Fungsi: $#n#x^{#n#}$, nilainya bergantung pada $x$",
+          "",
+          "Benar bahwa hasilnya fungsi. Tetapi pangkatnya harus berkurang satu."
+        ]
+      ],
+      "msg": "Kemiringan grafiknya berbeda di tiap $x$, jadi jawabannya fungsi. Baru menjadi satu bilangan setelah $x$ diberi nilai.",
+      "params": {
+        "n": "3..15"
+      }
+    }
+  ]
+}

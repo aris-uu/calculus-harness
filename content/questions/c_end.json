@@ -1,0 +1,101 @@
+{
+  "owner": "c_end",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $x$ makin besar tanpa batas, nilai $#a#x^2 - x^3$",
+      "right": "makin negatif tanpa batas",
+      "wrongs": [
+        [
+          "makin positif tanpa batas",
+          "",
+          "Bandingkan kedua suku saat $x>#a#$."
+        ],
+        [
+          "mendekati $0$",
+          "",
+          "Faktorkan $x^2$. Apakah faktor sisanya mendekati nol?"
+        ],
+        [
+          "mendekati $#a#$",
+          "",
+          "Angka $#a#$ mengalikan $x^2$, bukan suku tetap."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Faktorkan",
+          "line": "#a#x^2-x^3=x^2(#a#-x)",
+          "skill": "b_fac_gcf",
+          "why": "Bentuk hasil kali memperlihatkan tanda seluruh ekspresi.",
+          "ask": "Apa faktor bersama kedua suku?"
+        },
+        {
+          "do": "Periksa arah",
+          "line": "x\\to\\infty\\Rightarrow x^2(#a#-x)\\to-\\infty",
+          "why": "Faktor pertama positif dan membesar, sedangkan faktor kedua makin negatif tanpa batas.",
+          "ask": "Bagaimana tanda dan besar kedua faktor untuk $x$ besar?"
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          5,
+          8,
+          10,
+          50,
+          100,
+          1000
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $x$ makin besar tanpa batas, nilai $x^3 - #a#x^2$",
+      "right": "makin positif tanpa batas",
+      "wrongs": [
+        [
+          "makin negatif tanpa batas",
+          "",
+          "Periksa tanda suku kubik."
+        ],
+        [
+          "mendekati $0$",
+          "",
+          "Apakah selisihnya tetap kecil saat $x$ jauh melebihi $#a#$?"
+        ],
+        [
+          "mendekati $-#a#$",
+          "",
+          "Faktor $x^2$ juga berubah saat $x$ membesar."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Faktorkan",
+          "line": "x^3-#a#x^2=x^2(x-#a#)",
+          "skill": "b_fac_gcf",
+          "why": "Selisih dalam kurung memperlihatkan kapan hasilnya positif.",
+          "ask": "Apa yang tersisa setelah $x^2$ dikeluarkan?"
+        },
+        {
+          "do": "Periksa arah",
+          "line": "x\\to\\infty\\Rightarrow x^2(x-#a#)\\to\\infty",
+          "why": "Keduanya positif dan membesar tanpa batas setelah $x$ melewati $#a#$.",
+          "ask": "Bagaimana kedua faktor berubah untuk $x$ besar?"
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          5,
+          8,
+          10,
+          50,
+          100,
+          1000
+        ]
+      }
+    }
+  ]
+}

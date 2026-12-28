@@ -1,0 +1,120 @@
+{
+  "owner": "c_avg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa laju perubahan rata-rata $f(x) = x^2 + #a#$ dari $x = #b#$ ke $x = #c#$?",
+      "ans": "b+c",
+      "bad": {
+        "c**2-b**2": [
+          "",
+          "Itu perubahan keluaran. Berapa panjang selangnya?"
+        ],
+        "2*c": [
+          "",
+          "Itu laju sesaat di ujung kanan. Gunakan kedua ujung untuk laju rata-rata."
+        ]
+      },
+      "where": "c-b>1",
+      "steps": [
+        {
+          "do": "Hitung nilai awal",
+          "line": "f(#b#)=#b#^2+#a#=#b*b+a#",
+          "skill": "c_fn_eval",
+          "why": "Nilai awal diperlukan untuk mengukur perubahan.",
+          "ask": "Berapa nilai di ujung kiri?",
+          "a": "b*b+a",
+          "l": "f(#b#) ="
+        },
+        {
+          "do": "Hitung nilai akhir",
+          "line": "f(#c#)=#c#^2+#a#=#c*c+a#",
+          "skill": "c_fn_eval",
+          "why": "Gunakan aturan yang sama pada masukan kedua.",
+          "ask": "Berapa nilai di ujung kanan?",
+          "a": "c*c+a",
+          "l": "f(#c#) ="
+        },
+        {
+          "do": "Bandingkan selisih",
+          "line": "\\frac{#c*c+a#-#b*b+a#}{#c#-#b#}=\\frac{#c*c-b*b#}{#c-b#}=#b+c#",
+          "skill": "c_slope",
+          "why": "Konstanta $#a#$ hilang saat kedua nilai dikurangkan.",
+          "ask": "Berapa perubahan keluaran per satuan masukan?",
+          "a": "b+c",
+          "l": "\\frac{\\Delta f}{\\Delta x} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(#b#)": "b*b+a",
+          "f(#c#)": "c*c+a",
+          "\\frac{\\Delta f}{\\Delta x}": "b+c"
+        }
+      },
+      "params": {
+        "a": "1..5",
+        "b": "1..3",
+        "c": "4..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Posisi mobil $s(t) = #a#t^2$ meter. Berapa kecepatan rata-rata (m/detik) dari $t = 1$ sampai $t = #c#$?",
+      "ans": "a*(c+1)",
+      "bad": {
+        "a*c**2-a": [
+          "",
+          "Itu perpindahan dalam meter. Berapa detik yang berlalu?"
+        ],
+        "a*c": [
+          "",
+          "Itu rata-rata sejak $t=0$. Kapan pengamatan dimulai?"
+        ],
+        "a*c**2": [
+          "",
+          "Itu posisi akhir. Di mana mobil saat pengamatan dimulai?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung perpindahan",
+          "line": "\\Delta s=#a#\\cdot #c#^2-#a#\\cdot1^2=#a*(c*c-1)#",
+          "skill": "c_fn_eval",
+          "why": "Mobil sudah berada di posisi $#a#$ meter pada detik pertama.",
+          "ask": "Berapa selisih posisi akhir dan awal?",
+          "a": "a*(c*c-1)",
+          "l": "\\Delta s ="
+        },
+        {
+          "do": "Hitung durasi",
+          "line": "\\Delta t=#c#-1=#c-1#",
+          "skill": "a_sub",
+          "why": "Waktu pengamatan dihitung dari detik pertama.",
+          "ask": "Berapa detik yang berlalu?",
+          "a": "c-1",
+          "l": "\\Delta t ="
+        },
+        {
+          "do": "Bagi dengan durasi",
+          "line": "v_{\\text{rata-rata}}=\\frac{#a*(c*c-1)#}{#c-1#}=#a*(c+1)#",
+          "why": "Membagi meter dengan detik memberi satuan kecepatan.",
+          "ask": "Berapa meter perpindahan rata-rata tiap detik?",
+          "a": "a*(c+1)",
+          "l": "v_{\\text{rata-rata}} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\Delta s": "a*(c*c-1)",
+          "\\Delta t": "c-1",
+          "v_{\\text{rata-rata}}": "a*(c+1)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "c": "3..6"
+      }
+    }
+  ]
+}

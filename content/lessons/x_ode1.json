@@ -1,0 +1,7 @@
+{
+  "skill": "x_ode1",
+  "idea": "Setelah dikalikan faktor integrasi, ruas kirinya $(\\mu y)'$. Integralkan kedua ruas, tulis $C$, baru bagi dengan $\\mu$.",
+  "rule": "(\\mu y)' = \\mu Q \\quad\\Rightarrow\\quad y = \\frac{1}{\\mu}\\left(\\int \\mu Q\\,dx + C\\right)",
+  "ex": 1,
+  "trap": "Menambahkan $C$ setelah membagi. $C$ ikut dibagi $\\mu$."
+}

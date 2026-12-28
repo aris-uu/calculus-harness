@@ -1,0 +1,21 @@
+{
+  "owner": "m_tr10",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^#n#$, $g(x) = \\sin x$, dan $k(x) = #a#x$, berapa $f(g(k(x)))$?",
+      "ans": "sin(a*x)**n",
+      "bad": {
+        "sin((a*x)**n)": "c_decomp3",
+        "(a*sin(x))**n": "d_trig_fn",
+        "a*sin(x)**n": "d_trig_fn",
+        "sin(a*x**n)": "c_decomp3"
+      },
+      "form": "any",
+      "params": {
+        "n": "2..5",
+        "a": "2..7"
+      }
+    }
+  ]
+}

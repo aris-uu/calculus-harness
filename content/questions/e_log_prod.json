@@ -1,0 +1,35 @@
+{
+  "owner": "e_log_prod",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\ln #a# + \\ln #b#$ sama dengan",
+      "right": "$\\ln #a*b#$",
+      "wrongs": [
+        "$\\ln #a+b#$",
+        "$\\ln #a# \\cdot \\ln #b#$",
+        "$\\ln #a#^{#b#}$"
+      ],
+      "where": "a!=b",
+      "params": {
+        "a": "2..5",
+        "b": "3..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\ln #a*b# - \\ln #b#$ sama dengan",
+      "right": "$\\ln #a#$",
+      "wrongs": [
+        "$\\ln #a*b-b#$",
+        "$\\dfrac{\\ln #a*b#}{\\ln #b#}$",
+        "$#a#$"
+      ],
+      "where": "a*b-b!=a and a!=b",
+      "params": {
+        "a": "3..7",
+        "b": "2..6"
+      }
+    }
+  ]
+}

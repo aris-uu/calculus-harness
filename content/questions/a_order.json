@@ -1,0 +1,113 @@
+{
+  "owner": "a_order",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + #b# \\times #c#$",
+      "ans": "a+b*c",
+      "bad": {
+        "(a+b)*c": [
+          "",
+          "Kalau $#a#$ dan $#b#$ dijumlahkan dulu, di mana harus ada tanda kurung?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan",
+          "line": "#b#\\times#c#=#b*c#",
+          "skill": "a_mulfact",
+          "why": "Tanpa kurung, perkalian mengikat $#b#$ dan $#c#$ menjadi satu suku.",
+          "ask": "Operasi mana yang membentuk suku kedua?",
+          "a": "b*c",
+          "l": "#b#\\times#c# ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "#a#+#b*c#=#a+b*c#",
+          "skill": "a_add",
+          "why": "Hanya hasil kali tadi yang ditambahkan ke $#a#$.",
+          "ask": "Berapa jumlah kedua suku?",
+          "a": "a+b*c",
+          "l": "#a#+#b*c# ="
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "3..6",
+        "c": "4..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a*b*c# \\div #b# \\times #c#$",
+      "ans": "a*c*c",
+      "bad": {
+        "a": [
+          "",
+          "Hasil itu cocok jika pembaginya $(#b#\\times#c#)$. Apakah ada kurung seperti itu?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi dari kiri",
+          "line": "#a*b*c#\\div#b#=#a*c#",
+          "skill": "a_divlong",
+          "why": "Tanda bagi muncul sebelum tanda kali, jadi pembaginya hanya $#b#$.",
+          "ask": "Operasi setara mana yang muncul lebih dulu?",
+          "a": "a*c",
+          "l": "#a*b*c#\\div#b# ="
+        },
+        {
+          "do": "Kalikan hasil",
+          "line": "#a*c#\\times#c#=#a*c*c#",
+          "skill": "a_mulmulti",
+          "why": "Tanda kali berlaku pada hasil pembagian di sebelah kirinya.",
+          "ask": "Apa yang dikalikan dengan $#c#$?",
+          "a": "a*c*c",
+          "l": "#a*c#\\times#c# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..6",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - (#b# - #c#)$",
+      "ans": "a-b+c",
+      "bad": {
+        "a-b-c": [
+          "",
+          "Cek isi kurung. Yang dikurangkan dari $#a#$ lebih kecil atau lebih besar dari $#b#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung isi kurung",
+          "line": "#b#-#c#=#b-c#",
+          "skill": "a_sub",
+          "why": "Kurung menjadikan selisih ini satu bilangan.",
+          "ask": "Berapa nilai yang akan dikurangkan?",
+          "a": "b-c",
+          "l": "#b#-#c# ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#a#-#b-c#=#a-b+c#",
+          "skill": "a_sub",
+          "why": "Mengurangi $#b-c#$ sama dengan mengurangi $#b#$ lalu mengembalikan $#c#$.",
+          "ask": "Berapa hasilnya setelah isi kurung diganti nilainya?",
+          "a": "a-b+c",
+          "l": "#a#-#b-c# ="
+        }
+      ],
+      "params": {
+        "a": "15..20",
+        "b": "7..10",
+        "c": "2..5"
+      }
+    }
+  ]
+}

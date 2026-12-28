@@ -1,0 +1,81 @@
+{
+  "owner": "b_fac_tri",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((x-a)*(x+b))#$",
+      "ans": "(x-a)*(x+b)",
+      "bad": {
+        "(x+a)*(x-b)": [
+          "a_neg_add",
+          "Hasil kalinya sudah $-#a*b#$. Jumlahnya menjadi $#a-b#$, padahal koefisien $x$ adalah $#b-a#$."
+        ],
+        "(x-a)*(x-b)": [
+          "a_neg_mul",
+          "Dua bilangan negatif memberi konstanta positif. Di soal konstantanya $-#a*b#$."
+        ],
+        "(x+a)*(x+b)": [
+          "a_neg_mul",
+          "Dua bilangan positif memberi konstanta positif. Di soal konstantanya $-#a*b#$."
+        ]
+      },
+      "form": "factored",
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari dua bilangan",
+          "line": "(-#a#)\\cdot#b#=-#a*b#,\\quad -#a#+#b#=#b-a#",
+          "skill": "a_factors",
+          "why": "Daftar dulu pasangan faktor $#a*b#$, lalu atur tandanya. Hasil kalinya negatif, jadi tandanya berlawanan.",
+          "ask": "Dua bilangan mana yang hasil kalinya konstanta dan jumlahnya koefisien $x$?"
+        },
+        {
+          "do": "Tulis faktornya",
+          "why": "Setiap bilangan masuk bersama tandanya.",
+          "ask": "Bagaimana kedua bilangan itu masuk ke dalam kurung?",
+          "a": "(x-a)*(x+b)"
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((x-a)*(x-b))#$",
+      "ans": "(x-a)*(x-b)",
+      "bad": {
+        "(x+a)*(x+b)": [
+          "a_neg_mul",
+          "Hasil kalinya sudah $#a*b#$. Jumlahnya harus $-#a+b#$. Dua bilangan negatif juga memberi hasil kali positif."
+        ],
+        "(x-a)*(x+b)": [
+          "a_neg_mul",
+          "Tanda yang berlawanan memberi konstanta negatif. Di soal konstantanya $#a*b#$."
+        ]
+      },
+      "form": "factored",
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Cari dua bilangan",
+          "line": "(-#a#)(-#b#)=#a*b#,\\quad -#a#+(-#b#)=-#a+b#",
+          "skill": "a_neg_mul",
+          "why": "Hasil kalinya positif dan jumlahnya negatif, jadi keduanya negatif.",
+          "ask": "Dua bilangan mana yang hasil kalinya konstanta dan jumlahnya koefisien $x$?"
+        },
+        {
+          "do": "Tulis faktornya",
+          "why": "Cek suku tengahnya: $-#b#x-#a#x=-#a+b#x$.",
+          "ask": "Bagaimana kedua bilangan itu masuk ke dalam kurung?",
+          "a": "(x-a)*(x-b)"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "3..7"
+      }
+    }
+  ]
+}

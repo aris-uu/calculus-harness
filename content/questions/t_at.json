@@ -1,0 +1,242 @@
+{
+  "owner": "t_at",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #a*x**2+b*x#$. Berapa $f'(#c#)$?",
+      "ans": "2*a*c+b",
+      "bad": {
+        "a*c**2+b*c": [
+          "t_notation",
+          "Itu $f(#c#)$, tinggi grafiknya. Tanda ′ meminta kemiringan: turunkan dulu."
+        ],
+        "0": [
+          "",
+          "Sepertinya $x = #c#$ dimasukkan dulu, lalu bilangannya diturunkan. Urutannya dibalik: turunkan $f(x)$ dulu."
+        ],
+        "2*a*x+b": [
+          "t_notation",
+          "Itu $f'(x)$, masih berupa fungsi. Yang ditanya $f'(#c#)$, satu bilangan."
+        ],
+        "2*a*c": [
+          "t_lin",
+          "Turunan $#b*x#$ juga ikut dijumlahkan."
+        ]
+      },
+      "labels": [
+        "$f'(#c#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan dulu",
+          "skill": "t_lin",
+          "why": "Selama masih ada $x$, kita bisa melihat bagaimana $f$ berubah.",
+          "ask": "Apa rumus $f'(x)$?",
+          "a": "2*a*x+b",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Baru substitusi",
+          "line": "f'(#c#) = #2*a# \\cdot (#c#) #+b# = #2*a*c+b#",
+          "skill": "b_eval_neg",
+          "why": "Ganti $x$ dengan $#c#$ di rumus turunannya, bukan di $f(x)$.",
+          "ask": "Berapa $f'(x)$ kalau $x = #c#$?",
+          "a": "2*a*c+b",
+          "l": "f'(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "a*x**2+b*x",
+          "f'(x)": "2*a*x+b",
+          "f'(#c#)": "2*a*c+b"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": -5,
+        "c": 3
+      },
+      "params": {
+        "a": "1..4",
+        "b": [
+          -7,
+          -5,
+          -4,
+          -3,
+          2,
+          3,
+          5,
+          6
+        ],
+        "c": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #x**3+a*x+b#$. Berapa $f(0)$ dan $f'(0)$?",
+      "ans": [
+        "b",
+        "a"
+      ],
+      "bad": {
+        "a": [
+          "t_notation",
+          "Tertukar. $f(0)$ dihitung dari $f(x)$ langsung, $f'(0)$ dari turunannya."
+        ],
+        "0": [
+          "b_eval",
+          "Suku $x^3$ dan $#a*x#$ memang menjadi $0$, tetapi $#b#$ tetap ada."
+        ]
+      },
+      "labels": [
+        "$f(0) =$",
+        "$f'(0) =$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Hitung tingginya",
+          "line": "f(0) = 0 + 0 #+b# = #b#",
+          "skill": "c_fn_eval",
+          "why": "Masukkan $x = 0$ ke $f(x)$ langsung.",
+          "ask": "Berapa $f(x)$ kalau $x = 0$?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Konstanta $#b#$ hilang, $#a*x#$ menjadi $#a#$.",
+          "ask": "Apa rumus $f'(x)$?",
+          "a": "3*x**2+a",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Hitung kemiringannya",
+          "why": "$3 \\cdot 0^2 = 0$, tersisa $#a#$. Grafiknya memotong sumbu-$y$ di $#b#$ dengan kemiringan $#a#$.",
+          "ask": "Berapa $f'(x)$ kalau $x = 0$?",
+          "a": "a",
+          "l": "f'(0) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(0)": "b",
+          "f'(x)": "3*x**2+a",
+          "f'(0)": "a"
+        }
+      },
+      "first": {
+        "a": 3,
+        "b": 7
+      },
+      "params": {
+        "a": [
+          -7,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "b": [
+          -8,
+          -6,
+          -5,
+          1,
+          4,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Diketahui $f(x) = x^2 - #a#x$. Seorang teman mencari $f'(#c#)$. Ketuk baris pertama yang salah.",
+      "lines": [
+        "f(#c#) = #c#^2 - #a# \\cdot #c# = #c*c-a*c#",
+        "f'(#c#) = \\dfrac{d}{dx}(#c*c-a*c#)",
+        "f'(#c#) = 0"
+      ],
+      "wrong": 1,
+      "fix": "f'(x) = 2x - #a#, \\text{ jadi } f'(#c#) = #2*c-a#",
+      "tag": "t_at",
+      "where": "2*c!=a and c!=a",
+      "msg": "$f(#c#) = #c*c-a*c#$ memang benar, tetapi itu tinggi di satu titik. Dari satu bilangan, kemiringan tidak bisa dibaca. Turunkan $f(x)$ dulu.",
+      "first": {
+        "a": 5,
+        "c": 3
+      },
+      "params": {
+        "a": "3..9",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Urutkan langkah mencari $f'(#c#)$ untuk $f(x) = #x**3-a*x**2#$. Satu langkah tidak dipakai.",
+      "items": [
+        "Turunkan: $f'(x) = #3*x**2-2*a*x#$",
+        "Ganti $x$ dengan $#c#$: $f'(#c#) = 3 \\cdot #c#^2 - #2*a# \\cdot #c#$",
+        "Hitung: $f'(#c#) = #3*c*c-2*a*c#$"
+      ],
+      "extra": [
+        "Hitung $f(#c#) = #c**3-a*c*c#$, lalu turunkan hasilnya"
+      ],
+      "where": "a!=c",
+      "msg": "Turunan $#c**3-a*c*c#$ selalu $0$, karena itu bilangan. Bilangannya dimasukkan paling akhir.",
+      "params": {
+        "a": "2..7",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Diketahui $f(x) = #x**3+a*x#$. Sebelum menghitung: jawaban untuk $f'(#c#)$ akan berupa apa?",
+      "right": "satu bilangan, yaitu kemiringan grafik di $x = #c#$",
+      "wrongs": [
+        [
+          "fungsi dari $x$, yaitu $#3*x**2+a#$",
+          "t_notation",
+          "Itu $f'(x)$. Pada $f'(#c#)$, masukannya sudah ditentukan."
+        ],
+        [
+          "satu bilangan, yaitu tinggi grafik di $x = #c#$",
+          "t_notation",
+          "Benar satu bilangan. Tetapi tinggi grafik adalah $f(#c#)$, tanpa tanda ′."
+        ],
+        [
+          "selalu $0$, karena $#c#$ bilangan tetap",
+          "",
+          "$x = #c#$ dimasukkan setelah menurunkan. Coba: $f'(x) = #3*x**2+a#$, lalu ganti $x$ dengan $#c#$."
+        ]
+      ],
+      "where": "3*c*c+a!=0",
+      "msg": "$f'(x)$ adalah fungsi, $f'(#c#)$ adalah nilainya di satu tempat: $#3*c*c+a#$.",
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ],
+        "c": "2..4"
+      }
+    }
+  ]
+}

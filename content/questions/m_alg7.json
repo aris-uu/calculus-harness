@@ -1,0 +1,19 @@
+{
+  "owner": "m_alg7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jadikan satu pecahan: $\\dfrac{#p#}{x} - \\dfrac{#p#}{x + #a#}$",
+      "ans": "p*a/(x*(x+a))",
+      "bad": {
+        "-p*a/(x*(x+a))": "b_dist_sub",
+        "p*(2*x+a)/(x*(x+a))": "b_dist_sub"
+      },
+      "form": "single",
+      "params": {
+        "p": "1..6",
+        "a": "2..9"
+      }
+    }
+  ]
+}

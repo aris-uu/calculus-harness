@@ -1,0 +1,7 @@
+{
+  "skill": "x_ln_int",
+  "idea": "Kalau pembilang adalah turunan penyebut, mungkin dikali konstanta, integralnya $\\ln$ dari penyebut. Nilai mutlak ditulis karena penyebut boleh negatif, sedangkan $\\ln$ hanya menerima bilangan positif.",
+  "rule": "\\int \\frac{u'}{u}\\,dx = \\ln|u| + C",
+  "ex": 1,
+  "trap": "Memakai $\\ln$ untuk semua pecahan. $\\int \\frac{1}{x^2}\\,dx$ bukan $\\ln(x^2)$: turunan $x^2$ tidak ada di pembilang."
+}

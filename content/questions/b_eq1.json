@@ -1,0 +1,82 @@
+{
+  "owner": "b_eq1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x + #a# = #b#$",
+      "ans": "b-a",
+      "bad": {
+        "a+b": [
+          "",
+          "Coba masukkan. $#a+b#+#a#$ tidak menghasilkan $#b#$. Operasi apa yang membatalkan $+#a#$?"
+        ],
+        "a-b": [
+          "a_neg_sub",
+          "Operasinya sudah benar, urutannya terbalik. Ruas kanan mulai dari $#b#$ lalu dikurangi $#a#$."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Kurangi kedua ruas",
+          "line": "x+#a#-#a#=#b#-#a#",
+          "why": "Yang dilakukan di kiri dilakukan juga di kanan, supaya kedua ruas tetap sama.",
+          "ask": "Operasi apa yang membatalkan $+#a#$?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_neg_sub",
+          "why": "$#a#$ lebih besar dari $#b#$, jadi hasilnya di bawah nol.",
+          "ask": "Berapa $#b#-#a#$?",
+          "a": "b-a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "6..12",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#x = #b#$",
+      "ans": "Rational(b,a)",
+      "bad": {
+        "Rational(a,b)": [
+          "",
+          "Pembagiannya terbalik. Kedua ruas dibagi dengan pengali $x$, yaitu $#a#$."
+        ],
+        "b-a": [
+          "",
+          "Kamu mengurangi dengan $#a#$. Di sini $#a#$ mengalikan $x$. Apa kebalikannya?"
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "b%a!=0",
+      "steps": [
+        {
+          "do": "Bagi kedua ruas",
+          "line": "\\frac{#a#x}{#a#}=\\frac{#b#}{#a#}",
+          "why": "Setelah dibagi $#a#$, tersisa satu buah $x$.",
+          "ask": "Operasi apa yang membatalkan dikali $#a#$?"
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "a_fr_simp",
+          "why": "Jawaban pecahan tidak perlu diubah ke desimal.",
+          "ask": "Bisakah pecahannya disederhanakan?",
+          "a": "Rational(b,a)",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "b": "2..13"
+      }
+    }
+  ]
+}

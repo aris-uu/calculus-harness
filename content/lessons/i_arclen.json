@@ -1,0 +1,7 @@
+{
+  "skill": "i_arclen",
+  "idea": "Potong kurvanya menjadi ruas-ruas kecil yang hampir lurus. Menurut Pythagoras, panjang tiap ruas $\\sqrt{(dx)^2+(dy)^2}$, atau $\\sqrt{1+(y')^2}\\,dx$. Integral menjumlahkan semua ruas itu.",
+  "rule": "L=\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx",
+  "trap": "Memasukkan $f(x)$ ke dalam akar. Yang dikuadratkan adalah turunannya, $f'(x)$.",
+  "ex": 1
+}

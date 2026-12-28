@@ -1,0 +1,7 @@
+{
+  "skill": "a_compare",
+  "idea": "Sejajarkan satuannya. Baca dari kiri sampai menemukan angka pertama yang berbeda. Angka di tempat itu menentukan urutannya.",
+  "rule": "4\\,102>4\\,099",
+  "trap": "Sembilan puluh sembilan satuan masih kurang dari satu ratusan.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "d_solve",
+  "idea": "Pilih perbandingan yang memuat sisi yang diketahui dan sisi yang dicari. Setelah itu bebaskan sisi yang dicari seperti pada persamaan biasa.",
+  "rule": "\\sin\\theta=\\frac{\\text{depan}}{\\text{miring}}\\implies\\text{depan}=\\text{miring}\\cdot\\sin\\theta",
+  "trap": "Cek ukurannya. Sisi siku-siku selalu lebih pendek dari sisi miring.",
+  "ex": 1
+}

@@ -1,0 +1,162 @@
+{
+  "owner": "l_frac",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{\\frac{1}{#x+a#} - \\frac{1}{#k#}}{#x-c#}$.",
+      "ans": "-Rational(1,k**2)",
+      "bad": {
+        "Rational(1,k**2)": [
+          "b_rat_opp",
+          "Besarnya benar. Periksa tandanya: apakah $#c-x#$ dan $#x-c#$ sama?"
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Satukan dulu kedua pecahan di pembilang."
+        ],
+        "-Rational(1,k)": [
+          "b_rat_add",
+          "Penyebut bersamanya $#k#(#x+a#)$. Kedua faktor itu masih ada setelah $#x-c#$ dicoret."
+        ],
+        "-1": [
+          "b_rat_add",
+          "Setelah kedua pecahan disatukan, penyebutnya $#k#(#x+a#)$. Penyebut itu tidak hilang."
+        ]
+      },
+      "let": {
+        "c": "k-a"
+      },
+      "where": "k!=a",
+      "steps": [
+        {
+          "do": "Masukkan $x = #c#$",
+          "line": "\\dfrac{\\frac{1}{#k#} - \\frac{1}{#k#}}{0} = \\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "Bentuknya $\\dfrac00$ dan pembilangnya selisih dua pecahan.",
+          "ask": "Apa yang keluar kalau $x = #c#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "\\dfrac{1}{#x+a#} - \\dfrac{1}{#k#} = \\dfrac{#k# - (#x+a#)}{#k#(#x+a#)} = \\dfrac{#c-x#}{#k#(#x+a#)}",
+          "skill": "b_rat_add",
+          "why": "Penyebut bersamanya $#k#(#x+a#)$. Beri kurung pada $#x+a#$ saat dikurangkan.",
+          "ask": "Jadikan pembilangnya satu pecahan.",
+          "a": "(c-x)/(k*(x+a))",
+          "l": "\\dfrac{1}{#x+a#} - \\dfrac{1}{#k#} ="
+        },
+        {
+          "do": "Bagi dengan $#x-c#$",
+          "line": "\\dfrac{\\frac{1}{#x+a#} - \\frac{1}{#k#}}{#x-c#} = \\dfrac{#c-x#}{#k#(#x+a#)(#x-c#)} = -\\dfrac{1}{#k#(#x+a#)}",
+          "skill": "b_rat_opp",
+          "why": "$#c-x# = -(#x-c#)$, jadi yang tersisa di pembilang $-1$.",
+          "ask": "Bagi dengan $#x-c#$, lalu coret. Hati-hati dengan tandanya.",
+          "a": "-1/(k*(x+a))",
+          "l": "\\dfrac{\\frac{1}{#x+a#} - \\frac{1}{#k#}}{#x-c#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$ lagi",
+          "skill": "l_subst",
+          "why": "$#x+a#$ bernilai $#k#$, jadi penyebutnya $#k# \\cdot #k#$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "-Rational(1,k**2)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{\\frac{1}{#x+a#} - \\frac{1}{#k#}}{#x-c#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(1/(x+a)-1/k)/(x-c)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "k": "2..8",
+        "a": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{\\frac{#m*c#}{x} - #m#}{x - #c#}$.",
+      "ans": "-Rational(m,c)",
+      "bad": {
+        "Rational(m,c)": [
+          "b_rat_opp",
+          "Besarnya benar. Pembilangnya $#m*c# - #m#x = #m#(#c# - x)$. Apa hubungan $#c# - x$ dengan $x - #c#$?"
+        ],
+        "-m": [
+          "b_rat_complex",
+          "Setelah disatukan, pembilangnya $\\dfrac{#m*c# - #m#x}{x}$. Penyebut $x$ itu masih ada setelah dicoret."
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Satukan $\\dfrac{#m*c#}{x} - #m#$ menjadi satu pecahan."
+        ]
+      },
+      "where": "m!=c",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "skill": "b_rat_add",
+          "why": "$#m# = \\dfrac{#m#x}{x}$.",
+          "ask": "Tulis $\\dfrac{#m*c#}{x} - #m#$ sebagai satu pecahan.",
+          "a": "(m*c-m*x)/x",
+          "l": "\\dfrac{#m*c#}{x} - #m# ="
+        },
+        {
+          "do": "Faktorkan",
+          "line": "#m*c# - #m#x = -#m#(x - #c#)",
+          "skill": "b_fac_gcf",
+          "why": "Keluarkan $-#m#$ supaya faktornya sama persis dengan penyebut $x - #c#$.",
+          "ask": "Tulis pembilangnya sebagai bilangan kali $(x - #c#)$.",
+          "a": "-m*(x-c)",
+          "l": "#m*c# - #m#x ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_complex",
+          "why": "Penyebut $x$ dari pecahan kecil tetap ada.",
+          "ask": "Bagi dengan $x - #c#$. Apa yang tersisa?",
+          "a": "-m/x",
+          "l": "\\dfrac{\\frac{#m*c#}{x} - #m#}{x - #c#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$",
+          "skill": "l_subst",
+          "why": "Sekarang penyebutnya $#c#$, bukan $0$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "-Rational(m,c)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{\\frac{#m*c#}{x} - #m#}{x - #c#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(m*c/x-m)/(x-c)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "m": "2..7",
+        "c": "2..7"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Baris mana yang pertama salah?",
+      "lines": [
+        "\\lim\\limits_{x\\to #c#} \\dfrac{\\frac{1}{x} - \\frac{1}{#c#}}{x - #c#}",
+        "= \\lim\\limits_{x\\to #c#} \\dfrac{\\frac{#c# - x}{#c#x}}{x - #c#}",
+        "= \\lim\\limits_{x\\to #c#} \\dfrac{#c# - x}{#c#x(x - #c#)}",
+        "= \\lim\\limits_{x\\to #c#} \\dfrac{1}{#c#x}",
+        "= \\dfrac{1}{#c*c#}"
+      ],
+      "wrong": 3,
+      "fix": "= \\lim\\limits_{x\\to #c#} \\left(-\\dfrac{1}{#c#x}\\right)",
+      "tag": "b_rat_opp",
+      "msg": "$#c# - x = -(x - #c#)$, jadi mencoretnya menyisakan $-1$. Limitnya $-\\dfrac{1}{#c*c#}$.",
+      "params": {
+        "c": "2..12"
+      }
+    }
+  ]
+}

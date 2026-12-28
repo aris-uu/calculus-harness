@@ -1,0 +1,7 @@
+{
+  "skill": "b_q_fac",
+  "idea": "Kumpulkan semua suku di satu ruas sampai ruas lainnya nol. Setelah difaktorkan, setiap kurung memberi satu penyelesaian.",
+  "rule": "x^2-x-6=0\\ \\Rightarrow\\ (x-3)(x+2)=0\\ \\Rightarrow\\ x=3\\text{ atau }x=-2",
+  "trap": "Jangan membagi kedua ruas dengan $x$. Penyelesaian $x=0$ bisa hilang.",
+  "ex": 1
+}

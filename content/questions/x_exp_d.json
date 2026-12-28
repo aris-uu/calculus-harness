@@ -1,0 +1,259 @@
+{
+  "owner": "x_exp_d",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = e^{#a#x^2 + #b#x}$.",
+      "ans": "(2*a*x+b)*exp(a*x**2+b*x)",
+      "bad": {
+        "exp(a*x**2+b*x)": [
+          "t_chain",
+          "$e^u$ memang tidak berubah. Kalikan juga dengan turunan pangkatnya."
+        ],
+        "exp(2*a*x+b)": [
+          "t_chain",
+          "$#2*a#x + #b#$ memang turunan pangkatnya. Apakah ia mengganti pangkat, atau mengalikan?"
+        ],
+        "(a*x**2+b*x)*exp(a*x**2+b*x-1)": [
+          "x_exp_d",
+          "Aturan pangkat hanya untuk $x^n$ dengan $n$ tetap. Di sini variabelnya di pangkat."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "c_decomp",
+          "why": "Fungsi luarnya $e^{(\\ldots)}$, dan pangkat adalah masukannya.",
+          "ask": "Apa pangkatnya?",
+          "a": "a*x**2+b*x",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_pow",
+          "why": "Aturan pangkat, suku demi suku.",
+          "ask": "Berapa turunan pangkatnya?",
+          "a": "2*a*x+b",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\frac{d}{du}e^{u} = e^{u}",
+          "why": "Bilangan pokok $e$ dipilih supaya ini berlaku.",
+          "ask": "Berapa turunan $e^u$ terhadap $u$?"
+        },
+        {
+          "do": "Kalikan",
+          "skill": "t_chain",
+          "why": "Aturan rantai. Pangkatnya tetap yang semula.",
+          "ask": "Bagaimana kedua turunan digabung?",
+          "a": "(2*a*x+b)*exp(a*x**2+b*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "exp(a*x**2+b*x)",
+          "y'": "(2*a*x+b)*exp(a*x**2+b*x)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = x^{#n#}e^{-#a#x}$.",
+      "ans": "(n*x**(n-1)-a*x**n)*exp(-a*x)",
+      "bad": {
+        "-a*n*x**(n-1)*exp(-a*x)": [
+          "t_prod",
+          "Kamu mengalikan kedua turunan. Coba cara itu pada $x\\cdot x$: apakah hasilnya $2x$?"
+        ],
+        "(n*x**(n-1)+x**n)*exp(-a*x)": [
+          "t_chain",
+          "Aturan hasil kalinya benar. Berapa turunan pangkat $-#a#x$?"
+        ],
+        "n*x**(n-1)*exp(-a*x)": [
+          "t_prod",
+          "$e^{-#a#x}$ juga berubah terhadap $x$, jadi masih ada satu suku lagi."
+        ],
+        "(n*x**(n-1)+a*x**n)*exp(-a*x)": [
+          "a_neg_mul",
+          "Bentuknya benar. Periksa tanda turunan $-#a#x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Kenali bentuknya",
+          "line": "y = x^{#n#}\\cdot e^{-#a#x}",
+          "skill": "t_prod",
+          "why": "Dua faktor yang keduanya memuat $x$.",
+          "ask": "Aturan turunan mana yang dipakai pertama?"
+        },
+        {
+          "do": "Turunkan $e^{-#a#x}$",
+          "line": "\\frac{d}{dx}e^{-#a#x} = -#a#e^{-#a#x}",
+          "skill": "t_chain",
+          "why": "Turunan pangkatnya $-#a#$.",
+          "ask": "Berapa turunan $e^{-#a#x}$?"
+        },
+        {
+          "do": "Aturan hasil kali",
+          "line": "y' = #n*x**(n-1)#e^{-#a#x} - #a#x^{#n#}e^{-#a#x}",
+          "skill": "t_prod",
+          "why": "Turunan pertama kali kedua, ditambah pertama kali turunan kedua.",
+          "ask": "Bagaimana kedua suku disusun?",
+          "a": "n*x**(n-1)*exp(-a*x)-a*x**n*exp(-a*x)",
+          "l": "y' ="
+        },
+        {
+          "do": "Faktorkan",
+          "skill": "b_fac_common",
+          "why": "Bentuk ini berguna untuk mencari di mana $y' = 0$, karena $e^{-#a#x}$ tidak pernah nol.",
+          "ask": "Faktor apa yang ada di kedua suku?",
+          "a": "(n*x**(n-1)-a*x**n)*exp(-a*x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x**n*exp(-a*x)",
+          "y'": "(n*x**(n-1)-a*x**n)*exp(-a*x)"
+        }
+      },
+      "params": {
+        "n": "2..5",
+        "a": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada grafik $y = e^x$, berapa kemiringan garis singgung di titik yang tingginya $y = #a#$?",
+      "ans": "a",
+      "bad": {
+        "log(a)": [
+          "e_inv",
+          "Itu $x$ di titik tersebut. Yang ditanya kemiringannya."
+        ],
+        "exp(a)": [
+          "c_read",
+          "Itu kemiringan di $x = #a#$. Di soal, $#a#$ adalah nilai $y$."
+        ],
+        "1/a": [
+          "x_exp_d",
+          "$\\frac{1}{x}$ adalah turunan $\\ln x$. Fungsi di sini $e^x$."
+        ]
+      },
+      "labels": [
+        "$m =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan",
+          "line": "y' = e^x",
+          "why": "$e^x$ adalah turunannya sendiri.",
+          "ask": "Berapa turunan $e^x$?"
+        },
+        {
+          "do": "Bandingkan dengan $y$",
+          "line": "y' = y",
+          "why": "Di setiap titik, kemiringan sama dengan tinggi. Nilai $x$ tidak perlu dicari.",
+          "ask": "Apa hubungan $y'$ dan $y$?"
+        },
+        {
+          "do": "Baca nilainya",
+          "skill": "t_tangent",
+          "why": "Titiknya $(\\ln #a#, #a#)$.",
+          "ask": "Berapa tinggi titiknya?",
+          "a": "a",
+          "l": "m ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "exp(x)",
+          "y'": "exp(x)",
+          "m": "a"
+        }
+      },
+      "params": {
+        "a": "2..20"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan semua $k$ supaya $y = e^{kx}$ memenuhi $y'' - #p+r#y' + #p*r#y = 0$.",
+      "ans": [
+        "p",
+        "r"
+      ],
+      "bad": {
+        "-p": [
+          "b_zero",
+          "Persamaannya $(k - #p#)(k - #r#) = 0$. Kapan faktor pertama nol?"
+        ]
+      },
+      "labels": [
+        "$k_1 =$",
+        "$k_2 =$"
+      ],
+      "un": true,
+      "where": "p<r",
+      "steps": [
+        {
+          "do": "Turunkan dua kali",
+          "line": "y' = ke^{kx}, \\qquad y'' = k^2e^{kx}",
+          "skill": "t_high",
+          "why": "$k$ konstanta. Setiap kali diturunkan muncul satu faktor $k$.",
+          "ask": "Berapa $y'$ dan $y''$?"
+        },
+        {
+          "do": "Masukkan",
+          "line": "(k^2 - #p+r#k + #p*r#)e^{kx} = 0",
+          "skill": "b_fac_gcf",
+          "why": "Ketiga suku memuat $e^{kx}$.",
+          "ask": "Faktor apa yang ada di semua suku?"
+        },
+        {
+          "do": "Buang $e^{kx}$",
+          "line": "k^2 - #p+r#k + #p*r# = 0",
+          "skill": "b_zero",
+          "why": "$e^{kx} > 0$ untuk semua $x$.",
+          "ask": "Faktor mana yang bisa nol?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(k - #p#)(k - #r#) = 0 \\;\\Rightarrow\\; k = #p# \\text{ atau } k = #r#",
+          "skill": "b_q_fac",
+          "why": "Jadi $#exp(p*x)#$ dan $#exp(r*x)#$ keduanya solusi.",
+          "ask": "Dua bilangan mana yang jumlahnya $#p+r#$ dan hasil kalinya $#p*r#$?",
+          "a": "p",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "p",
+            "r"
+          ]
+        ]
+      },
+      "params": {
+        "p": "1..5",
+        "r": "2..7"
+      }
+    }
+  ]
+}

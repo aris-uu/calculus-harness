@@ -1,0 +1,7 @@
+{
+  "skill": "l_frac",
+  "idea": "Kalau pembilangnya selisih dua pecahan, satukan dulu dengan penyebut bersama. Setelah itu faktor yang membuat $\\dfrac00$ muncul di pembilang dan bisa dicoret.",
+  "rule": "\\frac{\\frac1x - \\frac1c}{x - c} = \\frac{c - x}{cx} \\cdot \\frac{1}{x - c} = -\\frac{1}{cx}",
+  "ex": 1,
+  "trap": "$c - x$ dan $x - c$ berlawanan tanda, jadi $\\dfrac{c - x}{x - c} = -1$, bukan $1$."
+}

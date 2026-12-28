@@ -1,0 +1,7 @@
+{
+  "skill": "p_motion",
+  "idea": "Antiturunan percepatan memberi kecepatan, lalu antiturunan kecepatan memberi posisi. Pakai satu syarat awal di setiap tahap.",
+  "rule": "v'=a,\\quad s'=v,\\quad v(0)=v_0,\\quad s(0)=s_0",
+  "trap": "Kecepatan awal memberi suku $v_0t$ pada posisi. Posisi awal memberi suku konstan.",
+  "ex": 1
+}

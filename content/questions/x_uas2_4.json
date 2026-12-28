@@ -1,0 +1,89 @@
+{
+  "owner": "x_uas2_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Gaya $#F# \\text{ N}$ menahan pegas teregang $#p# \\text{ cm}$ dari panjang alaminya. Tentukan konstanta pegas $k$ dalam N/m, lalu kerja (dalam joule) untuk meregangkannya dari $#p# \\text{ cm}$ menjadi $#r# \\text{ cm}$.",
+      "ans": [
+        "Rational(100*F,p)",
+        "Rational(F*(r*r-p*p),200*p)"
+      ],
+      "bad": {
+        "Rational(F,p)": [
+          "a_units",
+          "Itu dalam N/cm. Ubah $#p#$ cm menjadi meter dulu."
+        ],
+        "Rational(F*(r-p)**2,200*p)": [
+          "i_work_spring",
+          "Regangannya dimulai dari $#p#$ cm, bukan dari panjang alami. Pakai batas $#d:Rational(p,100)#$ dan $#d:Rational(r,100)#$."
+        ],
+        "Rational(F*r*r,200*p)": [
+          "i_work_spring",
+          "Itu kerja dari panjang alami. Pegasnya sudah teregang $#p#$ cm."
+        ],
+        "Rational(F*(r-p),100)": [
+          "i_work_spring",
+          "Gayanya tidak tetap. Makin teregang, makin besar."
+        ]
+      },
+      "labels": [
+        "$k =$",
+        "$W =$"
+      ],
+      "where": "r>p and r!=2*p and F!=p",
+      "steps": [
+        {
+          "do": "Pakai hukum Hooke",
+          "line": "#F# = k\\cdot #d:Rational(p,100)#",
+          "skill": "i_work_spring",
+          "why": "$F = kx$, dengan $x$ dalam meter dihitung dari panjang alami.",
+          "ask": "Bagaimana gaya bergantung pada regangan?",
+          "a": "Rational(100*F,p)",
+          "l": "k ="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "W = \\int_{#d:Rational(p,100)#}^{#d:Rational(r,100)#} #Rational(100*F,p)#x\\,dx",
+          "skill": "i_work_spring",
+          "why": "Kerja = integral gaya terhadap jarak.",
+          "ask": "Dari regangan berapa sampai berapa?"
+        },
+        {
+          "do": "Hitung",
+          "line": "W = #Rational(50*F,p)#\\left(#d:Rational(r,100)#^2 - #d:Rational(p,100)#^2\\right)",
+          "skill": "i_ftc2",
+          "why": "Antiturunan $x$ adalah $\\frac{x^2}{2}$.",
+          "ask": "Berapa kerjanya?",
+          "a": "Rational(F*(r*r-p*p),200*p)",
+          "l": "W ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "Rational(100*F,p)",
+          "W": "Rational(F*(r*r-p*p),200*p)"
+        }
+      },
+      "params": {
+        "F": [
+          10,
+          20,
+          30,
+          40,
+          60
+        ],
+        "p": [
+          5,
+          10,
+          20
+        ],
+        "r": [
+          10,
+          20,
+          30,
+          40
+        ]
+      }
+    }
+  ]
+}

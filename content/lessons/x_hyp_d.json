@@ -1,0 +1,7 @@
+{
+  "skill": "x_hyp_d",
+  "idea": "Turunan $\\sinh$ adalah $\\cosh$, dan turunan $\\cosh$ adalah $\\sinh$. Keduanya tanpa tanda minus. Aturan rantai berlaku seperti biasa.",
+  "rule": "\\frac{d}{dx}\\sinh u = \\cosh u\\cdot u', \\qquad \\frac{d}{dx}\\cosh u = \\sinh u\\cdot u'",
+  "ex": 1,
+  "trap": "Menulis minus pada turunan $\\cosh$. Minus itu milik $\\cos$."
+}

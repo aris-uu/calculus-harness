@@ -1,0 +1,7 @@
+{
+  "skill": "b_formula2",
+  "idea": "Kalau huruf yang dicari ada di dua suku, kumpulkan kedua suku itu di satu ruas. Keluarkan huruf itu sebagai faktor supaya tinggal muncul sekali, lalu bagi dengan isi kurungnya.",
+  "rule": "am+bm=c\\ \\Rightarrow\\ m(a+b)=c\\ \\Rightarrow\\ m=\\frac{c}{a+b}",
+  "trap": "Jawaban belum selesai kalau huruf yang dicari masih ada di ruas kanan.",
+  "ex": 1
+}

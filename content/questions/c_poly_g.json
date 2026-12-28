@@ -1,0 +1,84 @@
+{
+  "owner": "c_poly_g",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana grafik $y = #s:t[0]#(x - #r#)(x + #r#)$?",
+      "right": {
+        "$gen": "three_roots",
+        "args": {}
+      },
+      "wrongs": [
+        [
+          {
+            "$gen": "opposite_roots",
+            "args": {}
+          },
+          "",
+          "Akarnya cocok. Periksa tanda fungsi di kanan akar terbesar."
+        ],
+        [
+          {
+            "$gen": "repeated_zero",
+            "args": {}
+          },
+          "",
+          "Apakah grafik memotong sumbu di $x=-#r#$?"
+        ],
+        [
+          {
+            "$gen": "symmetric_roots",
+            "args": {}
+          },
+          "",
+          "Cek apakah grafik melalui titik asal."
+        ]
+      ],
+      "where": "t[2]==r",
+      "steps": [
+        {
+          "do": "Cari akar",
+          "line": "x=-#r#,\\ 0,\\ #r#",
+          "skill": "c_mult",
+          "why": "Tiap akar muncul sekali, sehingga grafik melintasi sumbu di ketiganya.",
+          "ask": "Apa saja pembuat nol ketiga faktor?"
+        },
+        {
+          "do": "Uji ujung kanan",
+          "line": "x>#r#\\Rightarrow (x-#r#)(x+#r#)>0",
+          "skill": "b_sign",
+          "why": "Kedua faktor dalam kurung positif. Ikuti tanda $#s:t[0]#$ untuk memilih arah yang sesuai.",
+          "ask": "Di sisi mana grafik berada setelah akar terbesar?"
+        }
+      ],
+      "params": {
+        "r": [
+          2,
+          3
+        ],
+        "t": [
+          [
+            "x",
+            1,
+            2
+          ],
+          [
+            "-x",
+            -1,
+            2
+          ],
+          [
+            "\\dfrac{1}{4}x",
+            0.25,
+            3
+          ],
+          [
+            "-\\dfrac{1}{4}x",
+            -0.25,
+            3
+          ]
+        ]
+      }
+    }
+  ]
+}

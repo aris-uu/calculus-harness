@@ -1,0 +1,74 @@
+{
+  "owner": "a_primefac",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Faktorisasi prima dari $#n#$ adalah",
+      "right": "$2^{#a#} \\times 3^{#b#} \\times #c#$",
+      "wrongs": [
+        [
+          "$2^{#b+2#} \\times 3^{#a#} \\times #c#$",
+          "",
+          "Hitung berapa kali $#n#$ bisa dibagi $2$ berturut-turut sebelum hasilnya ganjil."
+        ],
+        [
+          "$#2**a# \\times #3**b*c#$",
+          "",
+          "Hasil kalinya sudah sesuai. Apakah $#2**a#$ sendiri prima?"
+        ],
+        [
+          "$2 \\times 3 \\times #c#$",
+          "",
+          "Jenis faktor primanya sudah sesuai. Cek berapa kali setiap faktor muncul."
+        ]
+      ],
+      "let": {
+        "n": "2**a*3**b*c"
+      },
+      "where": "a!=b and 2**a*3**b*c<1200",
+      "steps": [
+        {
+          "do": "Keluarkan faktor dua",
+          "line": "#n#\\div#2**a#=#3**b*c#",
+          "skill": "a_divlong",
+          "why": "Pembagian dengan $#2**a#=2^{#a#}$ mewakili $#a#$ kali pembagian dengan $2$. Sisanya berupa bilangan ganjil.",
+          "ask": "Berapa kali bisa dibagi dua berturut-turut?",
+          "a": "3**b*c",
+          "l": "#n#\\div#2**a# ="
+        },
+        {
+          "do": "Keluarkan faktor tiga",
+          "line": "#3**b*c#\\div#3**b#=#c#",
+          "skill": "a_divlong",
+          "why": "Membagi dengan $#3**b#=3^{#b#}$ menyisakan $#c#$, yang sudah prima.",
+          "ask": "Berapa kali hasil tadi bisa dibagi tiga?",
+          "a": "c",
+          "l": "#3**b*c#\\div#3**b# ="
+        },
+        {
+          "do": "Catat pengulangan",
+          "line": "#n#=2^{#a#}\\times3^{#b#}\\times#c#",
+          "why": "Perkalian mengembalikan setiap faktor yang tadi dikeluarkan.",
+          "ask": "Bagaimana menulis semua faktor beserta banyaknya?"
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4
+        ],
+        "b": [
+          2,
+          3
+        ],
+        "c": [
+          5,
+          7,
+          11,
+          13
+        ]
+      }
+    }
+  ]
+}

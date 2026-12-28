@@ -1,0 +1,88 @@
+{
+  "owner": "x_uts1_6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan hampiran linear $L(x)$ dari $f(x) = \\sqrt{x}$ di $x = #n*n#$, lalu pakai untuk memperkirakan $\\sqrt{#n*n+k#}$.",
+      "ans": [
+        "n+(x-n*n)/(2*n)",
+        "n+Rational(k,2*n)"
+      ],
+      "bad": {
+        "n+(x-n*n)/n": [
+          "t_pow",
+          "Turunan $x^{1/2}$ mendapat faktor $\\frac{1}{2}$."
+        ],
+        "n+Rational(k,n)": [
+          "t_pow",
+          "Turunan $x^{1/2}$ mendapat faktor $\\frac{1}{2}$."
+        ],
+        "n+x/(2*n)": [
+          "t_linapprox",
+          "Garis singgungnya harus lewat $(#n*n#, #n#)$. Pakai $x - #n*n#$, bukan $x$."
+        ],
+        "sqrt(n*n+k)": [
+          "t_linapprox",
+          "Itu nilai yang mau diperkirakan. Isi $x = #n*n+k#$ ke $L(x)$, bukan ke $f(x)$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$L(x) =$",
+        "$\\sqrt{#n*n+k#} \\approx$"
+      ],
+      "steps": [
+        {
+          "do": "Hitung nilainya",
+          "skill": "a_sqrt",
+          "why": "Akarnya diketahui persis, dan $#n*n+k#$ dekat dengannya.",
+          "ask": "Mengapa $x = #n*n#$ dipilih?",
+          "a": "n",
+          "l": "f(#n*n#) ="
+        },
+        {
+          "do": "Turunkan",
+          "line": "f'(x) = \\frac{1}{2\\sqrt{x}}",
+          "skill": "t_pow",
+          "why": "$\\sqrt{x} = x^{1/2}$ dan $\\sqrt{#n*n#} = #n#$.",
+          "ask": "Berapa kemiringan grafik di $x = #n*n#$?",
+          "a": "Rational(1,2*n)",
+          "l": "f'(#n*n#) ="
+        },
+        {
+          "do": "Tulis garis singgungnya",
+          "line": "L(x) = #n# + \\frac{1}{#2*n#}(x - #n*n#)",
+          "skill": "t_linapprox",
+          "why": "$L(x) = f(a) + f'(a)(x - a)$.",
+          "ask": "Bagaimana menulis $L(x)$ dari nilai dan kemiringan itu?",
+          "a": "n+(x-n*n)/(2*n)",
+          "l": "L(x) ="
+        },
+        {
+          "do": "Isi $x = #n*n+k#$",
+          "line": "L(#n*n+k#) = #n# #+Rational(k,2*n)#",
+          "skill": "b_eval_fr",
+          "why": "Selisih $x$-nya $#k#$. Grafik akar melengkung ke bawah garis singgung, jadi perkiraan ini sedikit terlalu besar.",
+          "ask": "Berapa perkiraannya?",
+          "a": "n+Rational(k,2*n)",
+          "l": "L(#n*n+k#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'(x)": "1/(2*sqrt(x))",
+          "L(x)": "n+(x-n*n)/(2*n)"
+        }
+      },
+      "params": {
+        "n": "3..10",
+        "k": [
+          -2,
+          -1,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "a_neg_mul",
+  "idea": "Mengalikan dengan $-1$ membalik tanda. Dua pembalikan mengembalikan tanda semula, jadi dua faktor negatif menghasilkan perkalian positif.",
+  "rule": "(-a)(-b)=ab",
+  "trap": "Hitung semua faktor negatif, termasuk $-1$. Setiap pasangan menyisakan tanda positif.",
+  "ex": 1
+}

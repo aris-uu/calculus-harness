@@ -1,0 +1,36 @@
+{
+  "owner": "c_floor",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\lfloor x \\rfloor$ adalah bilangan bulat terbesar yang tidak melebihi $x$. Berapa $\\lfloor -#d:a/10# \\rfloor$?",
+      "ans": "floor(-Rational(a,10))",
+      "bad": {
+        "-floor(Rational(a,10))": [
+          "a_neg_order",
+          "Bandingkan hasilmu dengan $-#d:a/10#$ di garis bilangan. Apakah hasilmu lebih besar?"
+        ]
+      },
+      "where": "a%10!=0",
+      "steps": [
+        {
+          "do": "Apit masukan",
+          "line": "#floor(-a/10)#<-#d:a/10#<#ceiling(-a/10)#",
+          "skill": "a_neg_order",
+          "why": "Pada sisi negatif, bilangan dengan nilai mutlak lebih besar terletak lebih ke kiri.",
+          "ask": "Bilangan bulat mana yang mengapitnya?"
+        },
+        {
+          "do": "Pilih batas kiri",
+          "why": "Tidak ada bilangan bulat lain di antara dua bilangan bulat berurutan.",
+          "ask": "Mana yang tidak melebihi masukan?",
+          "a": "floor(-Rational(a,10))",
+          "l": "\\lfloor-#d:a/10#\\rfloor ="
+        }
+      ],
+      "params": {
+        "a": "11..98"
+      }
+    }
+  ]
+}

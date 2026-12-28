@@ -1,0 +1,89 @@
+{
+  "owner": "a_neg_add",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a# + #b#$",
+      "ans": "b-a",
+      "bad": {
+        "-(a+b)": [
+          "",
+          "Dari $-#a#$ kamu bergerak ke kiri. Ke arah mana kalau menambah bilangan positif?"
+        ],
+        "a-b": [
+          "",
+          "Jarak dari nol sudah sesuai. Apakah $#b#$ langkah ke kanan cukup untuk melewati nol?"
+        ],
+        "a+b": [
+          "",
+          "Coba mulai di $-#a#$, di sebelah kiri nol. Berapa langkah yang diperlukan untuk sampai ke nol?"
+        ]
+      },
+      "where": "a!=b and a>b",
+      "steps": [
+        {
+          "do": "Cari sisa jarak",
+          "line": "#a#-#b#=#a-b#",
+          "skill": "a_sub",
+          "why": "Setiap langkah ke kanan meniadakan satu langkah ke kiri sampai mencapai nol.",
+          "ask": "Setelah bergerak $#b#$ satuan ke kanan, berapa jarak ke nol?",
+          "a": "a-b",
+          "l": "#a#-#b# ="
+        },
+        {
+          "do": "Tentukan sisi",
+          "line": "-#a#+#b#=-#a-b#",
+          "skill": "a_neg_order",
+          "why": "Karena $#b#<#a#$, titik akhir masih di kiri nol.",
+          "ask": "Di sisi mana kamu berhenti?",
+          "a": "b-a",
+          "l": "-#a#+#b# ="
+        }
+      ],
+      "params": {
+        "a": "8..17",
+        "b": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a# + (-#b#)$",
+      "ans": "-a-b",
+      "bad": {
+        "b-a": [
+          "",
+          "Itu hasil jika bergerak ke kanan. Periksa tanda bilangan di dalam kurung."
+        ],
+        "a+b": [
+          "",
+          "Jaraknya sudah sesuai. Di sisi mana kedua gerakan berakhir?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Gabungkan jarak",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Gerakan searah membuat jaraknya dari nol bertambah.",
+          "ask": "Berapa jarak total jika kedua gerakan ke kiri?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Tentukan tanda",
+          "line": "-#a#+(-#b#)=-#a+b#",
+          "skill": "a_neg_order",
+          "why": "Kedua gerakan membawa titik ke kiri dari nol.",
+          "ask": "Apa tanda posisi akhirnya?",
+          "a": "-a-b",
+          "l": "-#a#+(-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "6..16",
+        "b": "3..9"
+      }
+    }
+  ]
+}

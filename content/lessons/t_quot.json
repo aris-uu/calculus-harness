@@ -1,0 +1,7 @@
+{
+  "skill": "t_quot",
+  "idea": "Turunan pembilang kali penyebut, dikurangi pembilang kali turunan penyebut, lalu semuanya dibagi kuadrat penyebut. Urutannya penting karena ada tanda minus.",
+  "rule": "\\left(\\frac{f}{g}\\right)' = \\frac{f'\\,g - f\\,g'}{g^2}",
+  "trap": "Menulis $\\dfrac{f'}{g'}$. Coba $\\dfrac{x^3}{x} = x^2$: turunannya $2x$, bukan $\\dfrac{3x^2}{1}$.",
+  "ex": 1
+}

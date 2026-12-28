@@ -1,0 +1,64 @@
+{
+  "owner": "b_eval_fr",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#x^2 + x$ untuk $x = \\dfrac{1}{#b#}$.",
+      "ans": "a*Rational(1,b)**2+Rational(1,b)",
+      "bad": {
+        "Rational(a,b)**2+Rational(1,b)": [
+          "b_coef_pow",
+          "Kamu mengalikan $#a#$ dulu, lalu mengkuadratkan. Pangkatnya menempel pada apa?"
+        ],
+        "Rational(a+1,b*b+b)": [
+          "a_fr_add",
+          "Kedua sukunya sudah benar, tetapi pembilang dan penyebutnya kamu jumlahkan. Samakan dulu penyebut $#b*b#$ dan $#b#$."
+        ],
+        "Rational(2*a+1,b)": [
+          "a_pow_frac",
+          "$\\left(\\frac{1}{#b#}\\right)^2$ kamu hitung sebagai $2\\cdot\\frac{1}{#b#}$. Berapa $\\frac{1}{#b#}\\cdot\\frac{1}{#b#}$?"
+        ]
+      },
+      "where": "a!=b and a!=0",
+      "steps": [
+        {
+          "do": "Kuadratkan pecahannya",
+          "skill": "a_pow_frac",
+          "why": "Pembilang dan penyebut sama-sama dikuadratkan.",
+          "ask": "Berapa $\\frac{1}{#b#}\\cdot\\frac{1}{#b#}$?",
+          "a": "Rational(1,b*b)",
+          "l": "x^2 ="
+        },
+        {
+          "do": "Kalikan koefisiennya",
+          "line": "#a#x^2=\\frac{#a#}{#b*b#}",
+          "skill": "a_fr_int",
+          "why": "Ada $#a#$ potong berukuran $\\frac{1}{#b*b#}$. Ukuran potongannya tidak berubah.",
+          "ask": "Berapa setelah dikali $#a#$?",
+          "a": "Rational(a,b*b)",
+          "l": "#a#x^2 ="
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "\\frac{#a#}{#b*b#}+\\frac{#b#}{#b*b#}=#Rational(a+b,b*b)#",
+          "skill": "a_fr_add",
+          "why": "Potongan hanya bisa dihitung bersama kalau ukurannya sama.",
+          "ask": "Bagaimana menulis $\\frac{1}{#b#}$ dengan penyebut $#b*b#$?",
+          "a": "Rational(a+b,b*b)",
+          "l": "#a#x^2+x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "x^2": "Rational(1,b*b)",
+          "#a#x^2": "Rational(a,b*b)",
+          "#a#x^2+x": "Rational(a+b,b*b)"
+        }
+      },
+      "params": {
+        "a": "1..8",
+        "b": "2..5"
+      }
+    }
+  ]
+}

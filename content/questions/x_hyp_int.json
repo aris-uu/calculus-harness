@@ -1,0 +1,185 @@
+{
+  "owner": "x_hyp_int",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int #c#x\\sinh(#a#x^2)\\,dx$. Tulis konstantanya $C$.",
+      "ans": "c*cosh(a*x**2)/(2*a)+C",
+      "bad": {
+        "-c*cosh(a*x**2)/(2*a)+C": [
+          "x_hyp_int",
+          "Minus muncul pada $\\int \\sin$. Turunan $\\cosh$ adalah $\\sinh$, tanpa minus."
+        ],
+        "c*cosh(a*x**2)+C": [
+          "i_sub",
+          "Turunkan jawabanmu. Faktor apa yang berlebih?"
+        ],
+        "c*x**2*cosh(a*x**2)/2+C": [
+          "i_prop",
+          "$#c#x$ dan $\\sinh(#a#x^2)$ tidak bisa diintegralkan sendiri-sendiri."
+        ],
+        "c*cosh(a*x**2)/(2*a)": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "where": "c!=2*a",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Turunan $#a#x^2$ memuat $x$.",
+          "ask": "Turunan bagian mana yang ada di depan?",
+          "a": "a*x**2",
+          "l": "u ="
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du = #2*a#x\\,dx \\;\\Rightarrow\\; #c#x\\,dx = #c/(2*a)#\\,du",
+          "skill": "i_sub",
+          "why": "Bagi dengan $#2*a#$, lalu kalikan dengan $#c#$.",
+          "ask": "$#c#x\\,dx$ sama dengan berapa $du$?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "#c/(2*a)#\\int \\sinh u\\,du = #c/(2*a)#\\cosh(#a#x^2) + C",
+          "why": "$(\\cosh u)' = \\sinh u$.",
+          "ask": "Apa antiturunan $\\sinh u$?",
+          "a": "c*cosh(a*x**2)/(2*a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*x*sinh(a*x**2)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "c": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan luas daerah di bawah $y = \\cosh #k*x#$ dan di atas sumbu-$x$, dari $x = 0$ sampai $x = \\ln #m#$.",
+      "ans": "Rational(m**(2*k)-1,2*k*m**k)",
+      "bad": {
+        "Rational(m**(2*k)+1,2*k*m**k)": [
+          "x_hyp_int",
+          "Antiturunannya $\\sinh$, dan definisi $\\sinh$ memakai minus di antara kedua sukunya."
+        ],
+        "Rational(m**(2*k)-1,k*m**k)": [
+          "x_hyp",
+          "$\\sinh$ masih dibagi $2$ menurut definisinya."
+        ],
+        "Rational((m-1)**2,2*m)": [
+          "x_hyp_int",
+          "Itu $\\cosh(\\ln #m#) - 1$, yaitu luas untuk $\\sinh x$."
+        ]
+      },
+      "labels": [
+        "$A =$"
+      ],
+      "where": "m**k<=27",
+      "steps": [
+        {
+          "do": "Tulis integralnya",
+          "line": "A = \\int_0^{\\ln #m#} \\cosh #k*x#\\,dx",
+          "skill": "i_area",
+          "why": "$\\cosh > 0$, jadi luasnya sama dengan integralnya.",
+          "ask": "Integral apa yang memberi luas itu?"
+        },
+        {
+          "do": "Antiturunan",
+          "line": "\\left[#sinh(k*x)/k#\\right]_0^{\\ln #m#}",
+          "skill": "x_hyp_int",
+          "why": "Batas bawah tidak menyumbang apa-apa karena $\\sinh 0 = 0$.",
+          "ask": "Apa antiturunan $\\cosh #k*x#$?"
+        },
+        {
+          "do": "Tulis dengan definisi",
+          "line": "A = \\frac{1}{#2*k#}\\left(#m**k# - \\frac{1}{#m**k#}\\right)",
+          "skill": "x_hyp",
+          "why": "$e^{#k*log(m)#} = #m**k#$.",
+          "ask": "Berapa $\\sinh #k*log(m)#$?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_fr_complex",
+          "why": "$#m**k# - \\frac{1}{#m**k#} = #Rational(m**(2*k)-1,m**k)#$.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "Rational(m**(2*k)-1,2*k*m**k)",
+          "l": "A ="
+        }
+      ],
+      "work": {
+        "integral": [
+          "cosh(k*x)",
+          "x",
+          "0",
+          "log(m)"
+        ]
+      },
+      "params": {
+        "k": "1..3",
+        "m": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{#c#\\sinh x}{#a# + \\cosh x}\\,dx$. Tulis konstantanya $C$.",
+      "ans": "c*log(a+cosh(x))+C",
+      "bad": {
+        "-c*log(a+cosh(x))+C": [
+          "x_hyp_d",
+          "Turunan $\\cosh x$ adalah $\\sinh x$, tanpa minus."
+        ],
+        "c*cosh(x)/(a*x+sinh(x))+C": [
+          "i_prop",
+          "Pembilang dan penyebut tidak bisa diintegralkan sendiri-sendiri."
+        ],
+        "c*log(a+cosh(x))": [
+          "p_anti",
+          "Antiturunannya sudah benar, tetapi bukan satu-satunya: turunan konstanta adalah $0$. Apa yang belum ditulis?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "Turunan $#a# + \\cosh x$ adalah $\\sinh x$.",
+          "ask": "Turunan bagian mana yang ada di pembilang?",
+          "a": "a+cosh(x)",
+          "l": "u ="
+        },
+        {
+          "do": "Ganti",
+          "line": "#c#\\int \\frac{1}{u}\\,du",
+          "skill": "i_sub",
+          "why": "$du = \\sinh x\\,dx$.",
+          "ask": "Seperti apa integralnya dalam $u$?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "#c#\\ln(#a# + \\cosh x) + C",
+          "skill": "x_ln_int",
+          "why": "$#a# + \\cosh x$ selalu positif, jadi nilai mutlak tidak diperlukan.",
+          "ask": "Berapa $\\int \\frac{1}{u}\\,du$?",
+          "a": "c*log(a+cosh(x))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*sinh(x)/(a+cosh(x))",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "1..6",
+        "c": "2..5"
+      }
+    }
+  ]
+}

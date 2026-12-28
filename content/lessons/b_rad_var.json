@@ -1,0 +1,25 @@
+{
+  "skill": "b_rad_var",
+  "idea": "Tanda akar selalu memberi hasil yang tidak negatif. Saat $x=-3$, $\\sqrt{x^2}=\\sqrt9=3$, bukan $-3$. Hasilnya jarak $x$ dari nol, yaitu $|x|$.",
+  "rule": "\\sqrt{x^2}=|x|",
+  "viz": {
+    "fns": [
+      "abs(x)",
+      {
+        "e": "x",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "x": [
+      -4,
+      4
+    ],
+    "y": [
+      -4,
+      4
+    ]
+  },
+  "trap": "$\\sqrt{x^2}=x$ hanya benar kalau $x\\ge0$.",
+  "ex": 1
+}

@@ -1,0 +1,57 @@
+{
+  "owner": "c_pw_g",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berdasarkan grafik, berapa $f(1)$? Titik penuh berarti termasuk, titik kosong berarti tidak.",
+      "ans": "a",
+      "bad": {
+        "b": [
+          "",
+          "Itu tinggi titik kosong. Apakah titik itu termasuk?"
+        ],
+        "a+b": [
+          "",
+          "Kedua tinggi tidak dijumlahkan. Titik mana yang termasuk?"
+        ]
+      },
+      "fig": {
+        "$gen": "piecewise",
+        "args": {}
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Bandingkan ujung",
+          "line": "(1,#b#)\\ \\circ,\\quad(1,#a#)\\ \\bullet",
+          "skill": "c_pw",
+          "why": "Lingkaran kosong menandai titik yang dikeluarkan dari potongan grafik.",
+          "ask": "Titik mana yang penuh pada $x=1$?"
+        },
+        {
+          "do": "Baca tinggi",
+          "skill": "c_read",
+          "why": "Tinggi titik yang termasuk memberi keluaran fungsi.",
+          "ask": "Apa koordinat kedua titik penuh?",
+          "a": "a",
+          "l": "f(1) ="
+        }
+      ],
+      "params": {
+        "a": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "b": [
+          -3,
+          -2,
+          -1,
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

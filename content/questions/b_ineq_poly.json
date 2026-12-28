@@ -1,0 +1,95 @@
+{
+  "owner": "b_ineq_poly",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $x(x - #a#)(x + #b#) \\geq 0$ adalah",
+      "right": "$[-#b#, 0] \\cup [#a#, \\infty)$",
+      "wrongs": [
+        [
+          "$(-\\infty, -#b#] \\cup [0, #a#]$",
+          "b_sign",
+          "Itu bagian yang negatif. Coba $x=#a+1#$. Ketiga faktornya positif. Apakah ia ada di pilihanmu?"
+        ],
+        [
+          "$[#a#, \\infty)$",
+          "",
+          "Bagian ini sudah benar. Coba juga $x=-\\frac12$. Ada berapa faktor yang negatif di sana?"
+        ],
+        [
+          "$[-#b#, #a#]$",
+          "",
+          "Coba $x=\\frac12$. Faktor $x$ dan $x+#b#$ positif, $x-#a#$ negatif. Apa tanda hasil kalinya?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tandai titik nol",
+          "line": "x=-#b#,\\quad x=0,\\quad x=#a#",
+          "skill": "b_zero",
+          "why": "Faktor $x$ sendiri nol di $x=0$.",
+          "ask": "Kapan setiap faktor nol?"
+        },
+        {
+          "do": "Isi tandanya",
+          "line": "-\\ (-#b#)\\ +\\ (0)\\ -\\ (#a#)\\ +",
+          "skill": "b_sign",
+          "why": "Setiap faktor berpangkat satu, jadi tandanya berganti di setiap titik nol.",
+          "ask": "Apa tanda di selang paling kanan, dan bagaimana seterusnya ke kiri?"
+        },
+        {
+          "do": "Ambil yang positif atau nol",
+          "line": "[-#b#,0]\\cup[#a#,\\infty)",
+          "skill": "b_set",
+          "why": "Tanda $\\ge$ menyertakan titik nolnya.",
+          "ask": "Selang mana yang diminta, dan apakah ujungnya ikut?"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $x^2(x - #a#) > 0$ adalah",
+      "right": "$x > #a#$",
+      "wrongs": [
+        [
+          "$x < 0$ atau $x > #a#$",
+          "b_sign",
+          "Coba $x=-1$. $x^2$ positif, tetapi $x-#a#$ negatif. Tanda tidak berganti di titik nol berpangkat genap."
+        ],
+        [
+          "$0 < x < #a#$",
+          "b_sign",
+          "Di selang ini $x^2$ positif dan $x-#a#$ negatif. Apa tanda hasil kalinya?"
+        ],
+        [
+          "$x > 0$",
+          "",
+          "Sebagian sudah benar. Untuk $x$ di antara $0$ dan $#a#$, apa tanda $x-#a#$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa faktor kuadrat",
+          "line": "x^2>0\\ \\text{ untuk }x\\ne0",
+          "skill": "a_pow_neg",
+          "why": "Faktor ini tidak pernah negatif, jadi tidak menentukan tandanya.",
+          "ask": "Apa tanda $x^2$?"
+        },
+        {
+          "do": "Periksa faktor sisanya",
+          "line": "x-#a#>0\\ \\Rightarrow\\ x>#a#",
+          "skill": "b_ineq",
+          "why": "Di $x=0$ hasil kalinya nol, dan nol tidak diminta.",
+          "ask": "Kapan faktor yang satunya positif?"
+        }
+      ],
+      "params": {
+        "a": "1..25"
+      }
+    }
+  ]
+}

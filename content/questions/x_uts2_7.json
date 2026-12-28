@@ -1,0 +1,101 @@
+{
+  "owner": "x_uts2_7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah mobil melaju $#v# \\text{ m/s}$ lalu direm dengan perlambatan tetap $#a# \\text{ m/s}^2$. Berapa detik sampai mobil berhenti, dan berapa meter jarak yang ditempuh selama itu?",
+      "ans": [
+        "Rational(v,a)",
+        "Rational(v*v,2*a)"
+      ],
+      "bad": {
+        "Rational(v*v,a)": [
+          "p_anti",
+          "Itu jaraknya kalau kecepatannya tetap $#v#$ m/s. Kecepatannya terus berkurang, jadi integralkan $v(t)$."
+        ],
+        "Rational(3*v*v,2*a)": [
+          "t_motion",
+          "Mobilnya melambat. Apa tanda percepatannya?"
+        ],
+        "Rational(a,v)": [
+          "b_eq1",
+          "Dari $#v# - #a#t = 0$, bagi dengan bilangan yang mana?"
+        ]
+      },
+      "labels": [
+        "$t =$",
+        "$s =$"
+      ],
+      "where": "v%a==0",
+      "steps": [
+        {
+          "do": "Tulis persamaannya",
+          "line": "\\frac{dv}{dt} = -#a#, \\quad v(0) = #v#",
+          "skill": "t_motion",
+          "why": "Perlambatan berarti percepatan yang negatif.",
+          "ask": "Apa yang diketahui tentang percepatannya?"
+        },
+        {
+          "do": "Integralkan percepatan",
+          "skill": "p_ivp",
+          "why": "$C = v(0) = #v#$.",
+          "ask": "Berapa $v(t)$?",
+          "a": "v-a*t",
+          "l": "v(t) ="
+        },
+        {
+          "do": "Cari saat berhenti",
+          "line": "#v# - #a#t = 0",
+          "skill": "b_eq1",
+          "why": "$v(t) = 0$.",
+          "ask": "Apa artinya berhenti?",
+          "a": "Rational(v,a)",
+          "l": "t ="
+        },
+        {
+          "do": "Integralkan kecepatan",
+          "skill": "p_anti",
+          "why": "$s(0) = 0$, jadi konstantanya $0$.",
+          "ask": "Berapa jarak yang ditempuh setelah $t$ detik?",
+          "a": "v*t-Rational(a,2)*t**2",
+          "l": "s(t) ="
+        },
+        {
+          "do": "Isi waktunya",
+          "line": "s(#Rational(v,a)#) = #Rational(v*v,a)# - #Rational(v*v,2*a)#",
+          "skill": "b_eval_fr",
+          "why": "Tepat setengah dari jarak kalau kecepatannya tetap.",
+          "ask": "Berapa jarak sampai berhenti?",
+          "a": "Rational(v*v,2*a)",
+          "l": "s ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "v(t)": "v-a*t",
+          "s(t)": "v*t-Rational(a,2)*t**2"
+        },
+        "solve": [
+          "t",
+          [
+            "Rational(v,a)"
+          ]
+        ]
+      },
+      "params": {
+        "v": [
+          10,
+          12,
+          15,
+          16,
+          18,
+          20,
+          24,
+          25,
+          30
+        ],
+        "a": "2..6"
+      }
+    }
+  ]
+}

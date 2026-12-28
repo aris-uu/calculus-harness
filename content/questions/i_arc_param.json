@@ -1,0 +1,86 @@
+{
+  "owner": "i_arc_param",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah titik bergerak dengan $x=#a#\\cos t$ dan $y=#a#\\sin t$, dari $t=0$ sampai $t=\\frac{\\pi}{#b#}$. Berapa panjang lintasannya?",
+      "ans": "a*pi/b",
+      "bad": {
+        "a**2*pi/b": [
+          "",
+          "Kuadrat kelajuannya $#a*a#$. Kelajuannya berapa?"
+        ],
+        "2*pi*a": [
+          "d_arc",
+          "Itu keliling satu lingkaran penuh. Titiknya hanya bergerak sampai $t=\\frac{\\pi}{#b#}$."
+        ]
+      },
+      "form": "any",
+      "where": "a!=2*b",
+      "steps": [
+        {
+          "do": "Turunkan $x$ dan $y$",
+          "line": "x'=-#a#\\sin t,\\qquad y'=#a#\\cos t",
+          "skill": "t_sincos",
+          "why": "Turunan $\\cos t$ adalah $-\\sin t$, dan turunan $\\sin t$ adalah $\\cos t$.",
+          "ask": "Berapa turunan $x$ dan $y$ terhadap $t$?"
+        },
+        {
+          "do": "Jumlahkan kuadratnya",
+          "line": "#a*a#\\sin^2t+#a*a#\\cos^2t=#a*a#",
+          "skill": "d_pyid",
+          "why": "$\\sin^2t+\\cos^2t=1$.",
+          "ask": "Berapa $(x')^2+(y')^2$?",
+          "a": "a**2",
+          "l": "(x')^2+(y')^2="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "L=\\int_0^{\\pi/#b#}\\sqrt{#a*a#}\\,dt=\\int_0^{\\pi/#b#}#a#\\,dt",
+          "why": "Kelajuannya $\\sqrt{#a*a#}=#a#$, sama sepanjang gerak.",
+          "ask": "Berapa kelajuannya?"
+        },
+        {
+          "do": "Hitung",
+          "line": "L=#a#\\cdot\\frac{\\pi}{#b#}=#a*pi/b#",
+          "skill": "i_prop",
+          "why": "Integral konstanta adalah konstanta dikali panjang selangnya.",
+          "ask": "Berapa integral konstanta $#a#$ dari $0$ sampai $\\frac{\\pi}{#b#}$?",
+          "a": "a*pi/b",
+          "l": "L="
+        }
+      ],
+      "work": {
+        "vals": {
+          "x'": "-a*sin(t)",
+          "y'": "a*cos(t)",
+          "v": "a",
+          "y(t)": "a*sin(t)",
+          "L": "a*pi/b"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Sebuah titik mengelilingi lingkaran berjari-jari $r$ satu putaran, lalu kembali satu putaran ke arah sebaliknya. Berapa panjang lintasannya?",
+      "right": "$4\\pi r$",
+      "wrongs": [
+        [
+          "$2\\pi r$",
+          "",
+          "Itu satu putaran. Titiknya berputar berapa kali?"
+        ],
+        [
+          "$0$",
+          "i_ftc2",
+          "Titiknya memang kembali ke tempat semula, tetapi panjang lintasannya tetap bertambah saat ia berbalik arah."
+        ]
+      ],
+      "msg": "Tiap putaran panjangnya $2\\pi r$, ke arah mana pun."
+    }
+  ]
+}

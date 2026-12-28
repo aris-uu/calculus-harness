@@ -1,0 +1,72 @@
+{
+  "owner": "x_uts2_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\dfrac{#x**2+(b-a)*x-a*b#}{|#x-a#|}$. Tentukan $\\displaystyle\\lim_{x \\to #a#^-} f(x)$ dan $\\displaystyle\\lim_{x \\to #a#^+} f(x)$.",
+      "ans": [
+        "-a-b",
+        "a+b"
+      ],
+      "bad": {
+        "0": [
+          "l_factor",
+          "Pembilang dan penyebut sama-sama menuju $0$. Faktorkan dulu."
+        ],
+        "a-b": [
+          "b_fac_tri",
+          "Faktornya $(#x-a#)(#x+b#)$. Isi $x = #a#$ ke $#x+b#$."
+        ],
+        "b-a": [
+          "b_fac_tri",
+          "Faktornya $(#x-a#)(#x+b#)$. Isi $x = #a#$ ke $#x+b#$."
+        ]
+      },
+      "labels": [
+        "dari kiri",
+        "dari kanan"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Faktorkan pembilang",
+          "line": "#x**2+(b-a)*x-a*b# = (#x-a#)(#x+b#)",
+          "skill": "b_fac_tri",
+          "why": "Hasil kali $#-a*b#$, jumlah $#b-a#$.",
+          "ask": "Faktor mana yang menjadi nol di $x = #a#$?"
+        },
+        {
+          "do": "Uraikan nilai mutlak",
+          "line": "|#x-a#| = \\begin{cases} #x-a#, & x > #a# \\\\ -(#x-a#), & x < #a# \\end{cases}",
+          "skill": "c_abs_pw",
+          "why": "Di kiri $#a#$, $#x-a#$ negatif, jadi tandanya dibalik.",
+          "ask": "Apa arti $|#x-a#|$ di kiri dan di kanan $#a#$?"
+        },
+        {
+          "do": "Limit dari kiri",
+          "line": "\\lim_{x \\to #a#^-}\\frac{(#x-a#)(#x+b#)}{-(#x-a#)} = \\lim_{x \\to #a#^-} -(#x+b#) = #-a-b#",
+          "skill": "l_onesided",
+          "why": "$\\frac{#x-a#}{-(#x-a#)} = -1$.",
+          "ask": "Apa yang tersisa setelah dicoret di sisi kiri?"
+        },
+        {
+          "do": "Limit dari kanan",
+          "line": "\\lim_{x \\to #a#^+}\\frac{(#x-a#)(#x+b#)}{#x-a#} = #a+b#",
+          "skill": "l_onesided",
+          "why": "Kedua limit berbeda, jadi $\\lim_{x \\to #a#} f(x)$ tidak ada.",
+          "ask": "Bagaimana di sisi kanan?"
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_-": "-a-b",
+          "L_+": "a+b"
+        }
+      },
+      "params": {
+        "a": "1..5",
+        "b": "1..7"
+      }
+    }
+  ]
+}

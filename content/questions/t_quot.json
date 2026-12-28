@@ -1,0 +1,277 @@
+{
+  "owner": "t_quot",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{#a*x+b#}{#c*x+d#}$.",
+      "ans": "(a*d-b*c)/(c*x+d)**2",
+      "bad": {
+        "Rational(a,c)": [
+          "",
+          "Itu $\\dfrac{f'}{g'}$. Uji aturanmu pada $\\dfrac{x^3}{x}$: apakah hasilnya $2x$?"
+        ],
+        "(b*c-a*d)/(c*x+d)**2": [
+          "",
+          "Urutannya terbalik: yang pertama adalah turunan pembilang kali penyebut."
+        ],
+        "(a*d-b*c)/(c*x+d)": [
+          "",
+          "Pembilangnya benar. Penyebutnya harus dikuadratkan."
+        ],
+        "(2*a*c*x+a*d+b*c)/(c*x+d)**2": [
+          "",
+          "Pada hasil bagi, kedua bagian dikurangkan, bukan dijumlahkan."
+        ],
+        "(a*d+b*c)/(c*x+d)**2": [
+          "b_dist_sub",
+          "Periksa tanda di pembilang: $-(#a*x+b#) \\cdot #c#$. Minusnya mengenai kedua suku."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "a*d!=b*c and gcd(gcd(a,abs(b)),gcd(c,abs(d)))==1 and a*c>1",
+      "steps": [
+        {
+          "do": "Turunkan atas dan bawah",
+          "line": "f' = #a#, \\quad g' = #c#",
+          "skill": "t_lin",
+          "why": "$f = #a*x+b#$ dan $g = #c*x+d#$.",
+          "ask": "Berapa turunan pembilang, dan berapa turunan penyebut?"
+        },
+        {
+          "do": "Masukkan ke aturan",
+          "line": "y' = \\dfrac{#a#(#c*x+d#) - (#a*x+b#) \\cdot #c#}{(#c*x+d#)^2}",
+          "why": "Beri kurung pada $f$, karena minusnya mengenai semua sukunya.",
+          "ask": "Bagaimana $\\dfrac{f'g - fg'}{g^2}$ dengan fungsi-fungsi ini?"
+        },
+        {
+          "do": "Jabarkan pembilang",
+          "line": "\\text{pembilang} = (#expand(a*(c*x+d))#) - (#expand(c*(a*x+b))#) = #a*d-b*c#",
+          "skill": "b_dist_sub",
+          "why": "Suku $#a*c#x$ habis.",
+          "ask": "Apa yang tersisa setelah kedua kurung dikurangkan?",
+          "a": "a*d-b*c",
+          "l": "\\text{pembilang} ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Penyebutnya dibiarkan dalam bentuk kuadrat.",
+          "ask": "Bagaimana hasil akhirnya?",
+          "a": "(a*d-b*c)/(c*x+d)**2",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(a*x+b)/(c*x+d)",
+          "y'": "(a*d-b*c)/(c*x+d)**2"
+        }
+      },
+      "first": {
+        "a": 3,
+        "b": 1,
+        "c": 2,
+        "d": 5
+      },
+      "params": {
+        "a": "1..5",
+        "b": [
+          -4,
+          -3,
+          -1,
+          1,
+          2,
+          5
+        ],
+        "c": "1..4",
+        "d": [
+          -5,
+          -3,
+          2,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = \\dfrac{x^2}{x #+a#}$.",
+      "ans": "(x**2+2*a*x)/(x+a)**2",
+      "bad": {
+        "2*x": [
+          "",
+          "Itu $\\dfrac{f'}{g'}$. Uji aturanmu pada $\\dfrac{x^3}{x}$: apakah hasilnya $2x$?"
+        ],
+        "-(x**2+2*a*x)/(x+a)**2": [
+          "",
+          "Urutannya terbalik: yang pertama adalah turunan pembilang kali penyebut."
+        ],
+        "(x**2+2*a*x)/(x+a)": [
+          "",
+          "Pembilangnya benar. Penyebutnya harus dikuadratkan."
+        ],
+        "(3*x**2+2*a*x)/(x+a)**2": [
+          "",
+          "Pada hasil bagi, kedua bagian dikurangkan, bukan dijumlahkan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan atas dan bawah",
+          "line": "f' = 2x, \\quad g' = 1",
+          "skill": "t_lin",
+          "why": "$f = x^2$ dan $g = x #+a#$.",
+          "ask": "Berapa turunan pembilang, dan berapa turunan penyebut?"
+        },
+        {
+          "do": "Masukkan ke aturan",
+          "line": "y' = \\dfrac{2x(x #+a#) - x^2 \\cdot 1}{(x #+a#)^2}",
+          "why": "$\\dfrac{f'g - fg'}{g^2}$.",
+          "ask": "Bagaimana aturannya dengan fungsi-fungsi ini?"
+        },
+        {
+          "do": "Sederhanakan pembilang",
+          "skill": "b_like",
+          "why": "$2x^2 #+2*a*x# - x^2 = x^2 #+2*a*x#$. $x #+a#$ bukan faktor pembilang, jadi tidak ada yang dicoret.",
+          "ask": "Berapa $2x(x #+a#) - x^2$?",
+          "a": "(x**2+2*a*x)/(x+a)**2",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x**2/(x+a)",
+          "y'": "(x**2+2*a*x)/(x+a)**2"
+        }
+      },
+      "first": {
+        "a": 3
+      },
+      "params": {
+        "a": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(#c#) = #p#$, $f'(#c#) = #r#$, $g(#c#) = #u#$, dan $g'(#c#) = #v#$. Berapa $\\left(\\dfrac{f}{g}\\right)'(#c#)$?",
+      "ans": "Rational(r*u-p*v,u*u)",
+      "bad": {
+        "Rational(r,v)": [
+          "",
+          "Itu $\\dfrac{f'}{g'}$. Uji aturan itu pada $\\dfrac{x^3}{x}$: apakah hasilnya $2x$?"
+        ],
+        "Rational(p*v-r*u,u*u)": [
+          "",
+          "Urutannya terbalik: mulai dari $f'g$."
+        ],
+        "r*u-p*v": [
+          "",
+          "Pembilangnya benar. Masih harus dibagi $g(#c#)^2$."
+        ],
+        "Rational(r*u-p*v,u)": [
+          "",
+          "Pembilangnya benar. Penyebutnya $g(#c#)^2$, bukan $g(#c#)$."
+        ]
+      },
+      "where": "r*u!=p*v",
+      "steps": [
+        {
+          "do": "Tulis aturannya",
+          "line": "\\left(\\dfrac{f}{g}\\right)' = \\dfrac{f'g - fg'}{g^2}",
+          "why": "Turunan pembilang disebut lebih dulu.",
+          "ask": "Apa bunyi aturan hasil bagi?"
+        },
+        {
+          "do": "Pembilang",
+          "line": "f'g - fg' = (#r#)(#u#) - (#p#)(#v#) = #r*u-p*v#",
+          "skill": "a_order_neg",
+          "why": "$(#r#)(#u#) = #r*u#$ dan $(#p#)(#v#) = #p*v#$.",
+          "ask": "Berapa $f'g$ dan $fg'$ di $x = #c#$?",
+          "a": "r*u-p*v",
+          "l": "f'g - fg' ="
+        },
+        {
+          "do": "Bagi kuadrat penyebut",
+          "skill": "a_fr_simp",
+          "why": "$g(#c#)^2 = #u*u#$.",
+          "ask": "Berapa $g(#c#)^2$?",
+          "a": "Rational(r*u-p*v,u*u)",
+          "l": "\\left(\\dfrac{f}{g}\\right)'(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f'g-fg'": "r*u-p*v",
+          "g^2": "u**2",
+          "(f/g)'(#c#)": "(r*u-p*v)/u**2"
+        }
+      },
+      "first": {
+        "c": 1,
+        "p": 5,
+        "r": 4,
+        "u": 2,
+        "v": 1
+      },
+      "params": {
+        "c": "1..4",
+        "p": [
+          2,
+          3,
+          5
+        ],
+        "r": [
+          -2,
+          1,
+          4
+        ],
+        "u": [
+          2,
+          3
+        ],
+        "v": [
+          -3,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Ketuk baris pertama yang salah dalam menurunkan $y = \\dfrac{x}{x^2 + #a#}$.",
+      "lines": [
+        "y' = \\dfrac{1 \\cdot (x^2 + #a#) - x \\cdot 2x}{(x^2 + #a#)^2}",
+        "= \\dfrac{(x^2 + #a#) - 2x^2}{(x^2 + #a#)^2}",
+        "= \\dfrac{1 - 2x^2}{x^2 + #a#}"
+      ],
+      "wrong": 2,
+      "fix": "= \\dfrac{#a# - x^2}{(x^2 + #a#)^2}",
+      "tag": "b_rat_cancel",
+      "msg": "$x^2 + #a#$ hanya muncul di satu suku pembilang, jadi bukan faktor dan tidak bisa dicoret. Gabungkan dulu: $x^2 + #a# - 2x^2 = #a# - x^2$.",
+      "params": {
+        "a": "2..14"
+      }
+    }
+  ]
+}

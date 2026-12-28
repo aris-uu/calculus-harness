@@ -1,0 +1,44 @@
+{
+  "skill": "d_amp",
+  "idea": "Faktor di luar mengalikan tinggi, faktor di dalam mempercepat sudut. Satu gelombang selesai saat $bx$ mencapai $2\\pi$, di garis bantu. Geser $a$ dan $b$ satu per satu.",
+  "rule": "y=a\\sin(bx):\\quad\\text{amplitudo}=\\lvert a\\rvert,\\quad\\text{periode}=\\frac{2\\pi}b\\ (b>0)",
+  "ex": 2,
+  "viz": {
+    "x": [
+      0,
+      "2*pi"
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "pi": true,
+    "fns": [
+      "a*sin(b*x)",
+      {
+        "e": "sin(x)",
+        "dash": 1
+      }
+    ],
+    "vlines": [
+      "2*pi/b"
+    ],
+    "sliders": [
+      [
+        "a",
+        -3,
+        3,
+        0.5,
+        2
+      ],
+      [
+        "b",
+        1,
+        4,
+        1,
+        2
+      ]
+    ]
+  },
+  "trap": "Makin besar $b$, makin rapat gelombangnya, jadi periodenya makin pendek."
+}

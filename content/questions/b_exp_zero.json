@@ -1,0 +1,75 @@
+{
+  "owner": "b_exp_zero",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#^0$",
+      "ans": "1",
+      "bad": {
+        "0": [
+          "",
+          "Coba bagi: $#a#^1\\div#a#^1$ bernilai berapa? Menurut aturan pembagian, itu juga $#a#^{1-1}$."
+        ],
+        "a": [
+          "",
+          "Itu $#a#^1$. Turunkan pangkatnya satu lagi. Apa yang terjadi pada nilainya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis sebagai pembagian",
+          "line": "#a#^0=#a#^{1-1}=\\frac{#a#^1}{#a#^1}",
+          "skill": "b_exp_quot",
+          "why": "Aturan pembagian pangkat harus tetap berlaku saat kedua pangkatnya sama.",
+          "ask": "Pembagian pangkat mana yang selisihnya nol?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_fr_simp",
+          "why": "Ini berlaku untuk semua bilangan pokok selain nol.",
+          "ask": "Berapa bilangan yang dibagi dirinya sendiri?",
+          "a": "1",
+          "l": "#a#^0 ="
+        }
+      ],
+      "params": {
+        "a": "3..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#x^0$ untuk $x \\neq 0$.",
+      "ans": "a",
+      "bad": {
+        "1": [
+          "b_coef_pow",
+          "$x^0$ memang $1$. Pangkat nol itu hanya milik $x$. Bagaimana dengan $#a#$?"
+        ],
+        "0": [
+          "",
+          "$x^0$ bukan nol. Berapa nilainya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung pangkatnya",
+          "why": "Tanpa kurung, pangkat hanya mengenai $x$.",
+          "ask": "Bagian mana yang berpangkat nol?",
+          "a": "1",
+          "l": "x^0 ="
+        },
+        {
+          "do": "Kalikan koefisiennya",
+          "skill": "b_coef_pow",
+          "why": "Mengalikan dengan $1$ tidak mengubah koefisiennya.",
+          "ask": "Berapa setelah dikali $#a#$?",
+          "a": "a",
+          "l": "#a#x^0 ="
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

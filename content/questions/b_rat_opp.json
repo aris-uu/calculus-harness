@@ -1,0 +1,82 @@
+{
+  "owner": "b_rat_opp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{#a# - x}{x - #a#}$",
+      "ans": "-1",
+      "bad": {
+        "1": [
+          "",
+          "Coba $x=0$. Pecahannya $\\frac{#a#}{-#a#}$. Berapa nilainya?"
+        ],
+        "0": [
+          "",
+          "Pembilang dan penyebutnya saling meniadakan dengan pembagian, bukan pengurangan. Coba $x=0$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Keluarkan tanda minus",
+          "line": "#a#-x=-(x-#a#)",
+          "skill": "b_dist_neg",
+          "why": "Kalau kurungnya dibuka kembali, hasilnya $-x+#a#$.",
+          "ask": "Bagaimana menulis pembilang supaya mirip penyebutnya?"
+        },
+        {
+          "do": "Coret",
+          "line": "\\frac{-(x-#a#)}{x-#a#}=-1",
+          "skill": "a_fr_simp",
+          "why": "Pengali $-1$ tetap ada. Ini berlaku untuk $x\\ne#a#$.",
+          "ask": "Apa yang tersisa setelah kurung yang sama dicoret?",
+          "a": "-1"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^2 - #a*a#}{#a# - x}$",
+      "ans": "-x-a",
+      "bad": {
+        "x+a": [
+          "",
+          "Kurungnya sudah benar. Coba $x=0$: $\\frac{-#a*a#}{#a#}=-#a#$. Bagaimana tandanya?"
+        ],
+        "a-x": [
+          "b_fac_ds",
+          "Tanda minusnya sudah kamu perhatikan. Kurung mana yang tersisa setelah $x-#a#$ dicoret?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_ds",
+          "why": "Ini selisih dua kuadrat.",
+          "ask": "Apa faktor pembilangnya?",
+          "a": "(x-a)*(x+a)",
+          "l": "x^2-#a*a# ="
+        },
+        {
+          "do": "Samakan penyebutnya",
+          "line": "#a#-x=-(x-#a#)",
+          "why": "Kedua selisih itu berlawanan.",
+          "ask": "Bagaimana menulis penyebut supaya mirip salah satu kurung?"
+        },
+        {
+          "do": "Coret",
+          "line": "\\frac{(x-#a#)(x+#a#)}{-(x-#a#)}=-(x+#a#)",
+          "skill": "a_neg_div",
+          "why": "Membagi dengan $-1$ membalik tanda seluruh hasilnya.",
+          "ask": "Apa yang tersisa, dan apa tandanya?",
+          "a": "-x-a"
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

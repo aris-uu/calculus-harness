@@ -1,0 +1,51 @@
+{
+  "owner": "a_fr_add1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#d#} + \\dfrac{#b#}{#d#}$",
+      "ans": "Rational(a+b,d)",
+      "bad": {
+        "Rational(a+b,2*d)": [
+          "",
+          "Banyaknya potongan sudah sesuai. Apakah ukuran tiap potongan berubah setelah digabung?"
+        ],
+        "Rational(a*b,d*d)": [
+          "",
+          "Itu hasil mengalikan pecahan. Coba hitung banyak potongan ukuran $1/#d#$ setelah digabung."
+        ]
+      },
+      "where": "a!=b and a<d and b<d",
+      "steps": [
+        {
+          "do": "Jumlahkan pembilang",
+          "line": "#a#+#b#=#a+b#",
+          "skill": "a_add",
+          "why": "Keduanya menghitung potongan berukuran $1/#d#$.",
+          "ask": "Ada berapa potongan seluruhnya?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
+        },
+        {
+          "do": "Tulis nilainya",
+          "line": "\\frac{#a+b#}{#d#}=#(a+b)/d#",
+          "why": "Penyebut tetap menyatakan banyak potongan per satuan. Pecahan senilai boleh ditulis dalam bentuk paling sederhana.",
+          "ask": "Berapa nilai semua potongan jika satu utuh terdiri dari $#d#$ potongan?",
+          "a": "Rational(a+b,d)",
+          "l": "\\frac{#a+b#}{#d#} ="
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5",
+        "d": [
+          5,
+          7,
+          8,
+          9,
+          11
+        ]
+      }
+    }
+  ]
+}

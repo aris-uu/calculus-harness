@@ -1,0 +1,38 @@
+{
+  "owner": "c_sh_v",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik $y = x^2 - #a#$ diperoleh dari $y = x^2$ dengan menggeser",
+      "right": "$#a#$ satuan ke bawah",
+      "wrongs": [
+        [
+          "$#a#$ satuan ke atas",
+          "",
+          "Berapa nilai baru di $x=0$?"
+        ],
+        [
+          "$#a#$ satuan ke kanan",
+          "",
+          "Angka di luar kuadrat mengubah tinggi."
+        ],
+        [
+          "$#a#$ satuan ke kiri",
+          "",
+          "Apakah posisi $x$ puncak berubah?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan tinggi",
+          "line": "y_{\\rm baru}-y_{\\rm lama}=(x^2-#a#)-x^2=-#a#",
+          "why": "Selisihnya negatif dan tetap untuk semua $x$, jadi grafik turun $#a#$ satuan.",
+          "ask": "Berapa selisih kedua tinggi pada $x$ yang sama?"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

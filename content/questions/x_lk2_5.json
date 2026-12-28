@@ -1,0 +1,85 @@
+{
+  "owner": "x_lk2_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan absis kedua titik potong kurva $y = x^2$ dan garis $y = #(p+r)*x-p*r#$, urut dari kiri, lalu luas daerah di antaranya.",
+      "ans": [
+        "p",
+        "r",
+        "Rational((r-p)**3,6)"
+      ],
+      "bad": {
+        "-Rational((r-p)**3,6)": [
+          "i_area",
+          "Luas tidak mungkin negatif. Kurva mana yang di atas? Isi satu nilai $x$ di antara kedua titik potong."
+        ],
+        "Rational(r**3-p**3,3)": [
+          "i_area",
+          "Itu luas di bawah parabola saja. Daerahnya terletak di antara dua kurva."
+        ],
+        "Rational((r-p)**3,3)": [
+          "i_ftc2",
+          "Titik potongnya benar. Hitung lagi antiturunannya: $\\int x^2\\,dx = \\frac{x^3}{3}$ dan $\\int x\\,dx = \\frac{x^2}{2}$."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$",
+        "$L =$"
+      ],
+      "where": "1<r-p<8 and r+p!=0 and p!=0 and 6*p!=(r-p)**3 and r**3-p**3 not in (3*p,3*r) and 2*(r**3-p**3)!=(r-p)**3 and (r-p)**3 not in (3*p,3*r) and -(r-p)**3 not in (6*p,6*r)",
+      "steps": [
+        {
+          "do": "Samakan kedua kurva",
+          "line": "x^2 = #(p+r)*x-p*r# \\;\\Rightarrow\\; #x**2-(p+r)*x+p*r# = 0",
+          "skill": "c_meet",
+          "why": "Di titik potong, nilai $y$ keduanya sama.",
+          "ask": "Di mana kedua grafik bertemu?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(#x-p#)(#x-r#) = 0 \\;\\Rightarrow\\; x = #p# \\text{ atau } x = #r#",
+          "skill": "b_q_fac",
+          "why": "Jumlahnya $#p+r#$, hasil kalinya $#p*r#$.",
+          "ask": "Berapa kedua akarnya?"
+        },
+        {
+          "do": "Tentukan yang di atas",
+          "line": "#(p+r)*x-p*r# \\geq x^2 \\text{ untuk } #p# \\leq x \\leq #r#",
+          "skill": "i_area",
+          "why": "Parabola yang terbuka ke atas berada di bawah tali busurnya.",
+          "ask": "Kurva mana yang lebih tinggi di antara kedua titik itu?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "L = \\int_{#p#}^{#r#} \\left(#(p+r)*x-p*r-x**2#\\right)dx",
+          "skill": "i_area",
+          "why": "Atas dikurangi bawah, dari kiri ke kanan.",
+          "ask": "Integral apa yang memberi luasnya?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "i_ftc2",
+          "why": "Antiturunannya $#(p+r)*x**2/2-p*r*x-x**3/3#$. Cek: luas antara parabola $x^2$ dan garis selalu $\\frac{(x_2 - x_1)^3}{6}$.",
+          "ask": "Berapa nilainya?",
+          "a": "Rational((r-p)**3,6)",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "p",
+            "r"
+          ]
+        ]
+      },
+      "params": {
+        "p": "-4..2",
+        "r": "1..5"
+      }
+    }
+  ]
+}

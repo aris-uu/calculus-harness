@@ -1,0 +1,166 @@
+{
+  "owner": "i_mass2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah lempeng homogen berbentuk daerah di bawah kurva $y=#a#x^2$, dari $x=0$ sampai $x=#b#$. Tentukan koordinat pusat massanya.",
+      "ans": [
+        "3*b/4",
+        "3*a*b**2/10"
+      ],
+      "bad": {
+        "b/2": [
+          "",
+          "Itu titik tengahnya. Lempengnya makin tinggi ke kanan, jadi pusat massanya lebih ke kanan."
+        ],
+        "3*a*b**2/5": [
+          "",
+          "Hasilmu dua kali yang benar. Pusat tiap pita ada di tengah tingginya, jadi ada faktor $\\frac12$."
+        ]
+      },
+      "labels": [
+        "$\\bar x=$",
+        "$\\bar y=$"
+      ],
+      "let": {
+        "A": "a*b**3/3",
+        "P": "a*b**4/4",
+        "Q": "a**2*b**5/10"
+      },
+      "steps": [
+        {
+          "do": "Cari luasnya",
+          "line": "A=\\int_0^{#b#}#a#x^2\\,dx=\\left[\\frac{#a#x^3}{3}\\right]_0^{#b#}=#A#",
+          "skill": "i_area",
+          "why": "Di bawahnya sumbu-$x$, jadi tinggi pitanya $#a#x^2$.",
+          "ask": "Berapa luas lempengnya?",
+          "a": "A",
+          "l": "A="
+        },
+        {
+          "do": "Hitung integral untuk $\\bar x$",
+          "line": "\\int_0^{#b#}x\\cdot #a#x^2\\,dx=\\left[\\frac{#a#x^4}{4}\\right]_0^{#b#}=#P#",
+          "skill": "i_ftc2",
+          "why": "$x\\cdot #a#x^2=#a#x^3$.",
+          "ask": "Kalikan tinggi pita dengan $x$. Berapa integralnya?",
+          "a": "P",
+          "l": "\\int_0^{#b#}x\\cdot #a#x^2\\,dx="
+        },
+        {
+          "do": "Bagi dengan luasnya",
+          "line": "\\bar x=\\frac{1}{A}\\cdot #P#=#3*b/4#",
+          "why": "Luasnya $A=#A#$.",
+          "ask": "Berapa $#P#$ dibagi luasnya?",
+          "a": "3*b/4",
+          "l": "\\bar x="
+        },
+        {
+          "do": "Hitung integral untuk $\\bar y$",
+          "line": "\\int_0^{#b#}\\frac{(#a#x^2)^2}{2}\\,dx=\\left[\\frac{#a*a#x^5}{10}\\right]_0^{#b#}=#Q#",
+          "skill": "i_ftc2",
+          "why": "Pusat pita ada di ketinggian $\\frac{#a#x^2}{2}$, dan tinggi pitanya $#a#x^2$.",
+          "ask": "Kalikan tinggi pita dengan setengah tingginya. Berapa integralnya?",
+          "a": "Q",
+          "l": "\\int_0^{#b#}\\frac{(#a#x^2)^2}{2}\\,dx="
+        },
+        {
+          "do": "Bagi dengan luasnya",
+          "line": "\\bar y=\\frac{1}{A}\\cdot #Q#=#3*a*b**2/10#",
+          "why": "Luasnya tetap $A=#A#$.",
+          "ask": "Berapa $#Q#$ dibagi luasnya?",
+          "a": "3*a*b**2/10",
+          "l": "\\bar y="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "A",
+          "\\bar x": "3*b/4",
+          "\\bar y": "3*a*b**2/10"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Lempeng homogen dengan luas $A$ berada di antara $y=f(x)$ (atas) dan $y=g(x)$ (bawah), dari $x=a$ sampai $x=b$. Rumus mana yang memberi $\\bar y$?",
+      "right": "$\\dfrac1{2A}\\int_a^b(f^2-g^2)\\,dx$",
+      "wrongs": [
+        [
+          "$\\dfrac1{2A}\\int_a^b(f-g)^2\\,dx$",
+          "",
+          "Itu benar hanya kalau $g=0$. Pusat pitanya di $\\frac{f+g}{2}$, sedangkan tingginya $f-g$."
+        ],
+        [
+          "$\\dfrac1A\\int_a^b x(f-g)\\,dx$",
+          "",
+          "Itu $\\bar x$, karena memakai posisi mendatar $x$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari pusat satu pita",
+          "line": "\\frac{f+g}{2}",
+          "skill": "c_mid",
+          "why": "Pitanya membentang dari $g$ sampai $f$.",
+          "ask": "Di ketinggian berapa titik tengah pitanya?"
+        },
+        {
+          "do": "Kalikan dengan luas pitanya",
+          "line": "\\frac{f+g}{2}\\,(f-g)\\,dx=\\frac{f^2-g^2}{2}\\,dx",
+          "skill": "b_fac_ds",
+          "why": "$(f+g)(f-g)=f^2-g^2$.",
+          "ask": "Berapa $(f+g)(f-g)$?"
+        },
+        {
+          "do": "Integralkan, lalu bagi luasnya",
+          "line": "\\bar y=\\frac1{2A}\\int_a^b(f^2-g^2)\\,dx",
+          "why": "Jumlahnya dibagi luas total, $A$.",
+          "ask": "Bagaimana mendapatkan $\\bar y$ dari jumlah semua pita?"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Lempeng homogen dibatasi $y=#a#-x^2$ dan sumbu-$x$. Tanpa menghitung integral, apa yang pasti benar?",
+      "right": "$\\bar x=0,\\ \\bar y>0$",
+      "wrongs": [
+        [
+          "$\\bar x>0,\\ \\bar y=0$",
+          "c_even",
+          "Lempengnya simetris terhadap sumbu-$y$, dan seluruhnya di atas sumbu-$x$."
+        ],
+        [
+          "$\\bar x=\\bar y=0$",
+          "",
+          "$\\bar x$ memang $0$. Tetapi seluruh lempengnya di atas sumbu-$x$, jadi $\\bar y$ tidak mungkin $0$."
+        ]
+      ],
+      "viz": {
+        "x": [
+          -3,
+          3
+        ],
+        "y": [
+          -1,
+          6
+        ],
+        "fns": [
+          "a-x**2"
+        ],
+        "fill_": {
+          "fn": 0,
+          "lo": "-sqrt(a)",
+          "hi": "sqrt(a)"
+        }
+      },
+      "msg": "Sisi kiri dan kanannya sama, jadi $\\bar x=0$. Seluruh lempengnya di atas sumbu-$x$, jadi $\\bar y>0$.",
+      "params": {
+        "a": "2..5"
+      }
+    }
+  ]
+}

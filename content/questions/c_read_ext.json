@@ -1,0 +1,57 @@
+{
+  "owner": "c_read_ext",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Di $x$ berapa grafik ini mencapai maksimum lokal?",
+      "ans": "c-2",
+      "bad": {
+        "c+2": [
+          "",
+          "Di sana grafik berubah dari turun menjadi naik. Ekstrem mana itu?"
+        ],
+        "2+b": [
+          "c_read",
+          "Itu tinggi puncak. Baca posisi mendatarnya."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "fig": {
+        "$gen": "shifted_cubic",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Temukan puncak",
+          "line": "P=(#c-2#,#2+b#)",
+          "skill": "c_read_inc",
+          "why": "Di dekat puncak ini, nilai di kiri dan kanan lebih kecil.",
+          "ask": "Di mana grafik beralih dari naik ke turun?"
+        },
+        {
+          "do": "Baca posisi",
+          "skill": "c_coord",
+          "why": "Yang diminta adalah masukan saat maksimum tercapai.",
+          "ask": "Koordinat mana yang menyatakan lokasi puncak?",
+          "a": "c-2",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "c": [
+          -1,
+          0,
+          1
+        ],
+        "b": [
+          -1,
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

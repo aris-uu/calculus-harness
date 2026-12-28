@@ -1,0 +1,19 @@
+{
+  "owner": "f_cx_root",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Akar-akar $x^2 - #2*a#x + #a*a+b*b# = 0$ adalah",
+      "right": "$#a# \\pm #b#i$",
+      "wrongs": [
+        "$-#a# \\pm #b#i$",
+        "$#a# \\pm #b#$",
+        "$#a# \\pm #b*b#i$"
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..5"
+      }
+    }
+  ]
+}

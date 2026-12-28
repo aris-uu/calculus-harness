@@ -1,0 +1,261 @@
+{
+  "owner": "x_ode1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $y' + #a#y = #a*q#$ dengan $y(0) = #s#$.",
+      "ans": "q+(s-q)*exp(-a*x)",
+      "bad": {
+        "q+s*exp(-a*x)": [
+          "p_ivp",
+          "Cek syarat awalnya: isi $x = 0$ ke jawabanmu. Apakah hasilnya $#s#$?"
+        ],
+        "q+(s-q)*exp(a*x)": [
+          "x_ode1",
+          "$C$ dibagi $e^{#a#x}$. Pangkatnya menjadi bertanda apa?"
+        ],
+        "s": [
+          "x_ode1",
+          "Fungsi konstan punya $y' = 0$. Apakah $#a#\\cdot #s# = #a*q#$?"
+        ],
+        "a*q+(s-a*q)*exp(-a*x)": [
+          "x_exp_int",
+          "$\\int #a*q#e^{#a#x}\\,dx$ perlu dibagi dengan turunan pangkatnya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "where": "s-q>1 and s!=a*q",
+      "steps": [
+        {
+          "do": "Faktor integrasi",
+          "skill": "x_ode1_mu",
+          "why": "Persamaannya sudah baku, dengan $P = #a#$.",
+          "ask": "Berapa $e^{\\int P\\,dx}$?",
+          "a": "exp(a*x)",
+          "l": "\\mu ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "(e^{#a#x}y)' = #a*q#e^{#a#x}",
+          "skill": "x_ode1_mu",
+          "why": "Ruas kanan juga dikalikan $e^{#a#x}$.",
+          "ask": "Ruas kiri menjadi turunan dari apa?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "e^{#a#x}y = #q#e^{#a#x} + C",
+          "skill": "x_exp_int",
+          "why": "$\\frac{#a*q#}{#a#} = #q#$. $C$ ditulis di langkah ini.",
+          "ask": "Berapa $\\int #a*q#e^{#a#x}\\,dx$?"
+        },
+        {
+          "do": "Bagi",
+          "line": "y = #q# + Ce^{-#a#x}",
+          "skill": "b_formula",
+          "why": "Semua suku di kanan ikut dibagi.",
+          "ask": "Apa yang terjadi pada $C$ saat dibagi $\\mu$?"
+        },
+        {
+          "do": "Pakai syarat awal",
+          "line": "#s# = #q# + C \\;\\Rightarrow\\; C = #s-q#",
+          "skill": "p_ivp",
+          "why": "$e^0 = 1$.",
+          "ask": "Berapa $C$ supaya $y(0) = #s#$?",
+          "a": "s-q",
+          "l": "C ="
+        },
+        {
+          "do": "Tulis solusinya",
+          "why": "Cek: untuk $x \\to \\infty$, $y \\to #q#$, yaitu nilai yang membuat $y' = 0$.",
+          "ask": "Apa solusi khususnya?",
+          "a": "q+(s-q)*exp(-a*x)",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\mu": "exp(a*x)",
+          "y": "q+(s-q)*exp(-a*x)",
+          "C": "s-q"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "q": "1..4",
+        "s": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan solusi umum $xy' + #n#y = #(n+m)*j*x**m#$ untuk $x > 0$. Tulis konstantanya $C$.",
+      "ans": "j*x**m+C*x**(-n)",
+      "bad": {
+        "j*x**m+C": [
+          "x_ode1",
+          "$C$ muncul saat mengintegralkan, sebelum dibagi $x^{#n#}$. Jadi $C$ ikut dibagi."
+        ],
+        "Rational((n+m)*j,m)*x**m+C*x**(-n)": [
+          "x_ode1_mu",
+          "Ruas kanan juga harus dikalikan faktor integrasi sebelum diintegralkan."
+        ],
+        "j*x**m": [
+          "x_ode1",
+          "Itu satu solusi. Solusi umum memuat satu konstanta sembarang."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Bentuk baku",
+          "line": "y' + \\frac{#n#}{x}y = #(n+m)*j*x**(m-1)#",
+          "skill": "b_rat_simp",
+          "why": "Bagi semua suku dengan $x$.",
+          "ask": "Bagaimana membuat koefisien $y'$ menjadi $1$?"
+        },
+        {
+          "do": "Faktor integrasi",
+          "skill": "x_ode1_mu",
+          "why": "$e^{#n#\\ln x} = x^{#n#}$.",
+          "ask": "Berapa $e^{\\int P\\,dx}$?",
+          "a": "x**n",
+          "l": "\\mu ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "(x^{#n#}y)' = #(n+m)*j*x**(m+n-1)#",
+          "skill": "b_exp_prod",
+          "why": "$x^{#n#}$ dikali ruas kanan bentuk baku. Pangkatnya dijumlahkan.",
+          "ask": "Berapa ruas kanan setelah dikalikan?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "x^{#n#}y = #j*x**(m+n)# + C",
+          "skill": "p_anti",
+          "why": "$\\frac{#(n+m)*j#}{#n+m#} = #j#$.",
+          "ask": "Berapa antiturunan ruas kanan?"
+        },
+        {
+          "do": "Bagi",
+          "line": "y = #j*x**m# + \\frac{C}{x^{#n#}}",
+          "skill": "x_ode1",
+          "why": "Setiap suku dibagi $x^{#n#}$, termasuk $C$.",
+          "ask": "Berapa $y$?",
+          "a": "j*x**m+C*x**(-n)",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\mu": "x**n",
+          "y": "j*x**m+C*x**(-n)"
+        }
+      },
+      "params": {
+        "n": "2..4",
+        "m": "2..4",
+        "j": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $y' - #a#y = #2*j#xe^{#a#x}$ dengan $y(0) = #s#$.",
+      "ans": "(j*x**2+s)*exp(a*x)",
+      "bad": {
+        "j*x**2*exp(a*x)+s": [
+          "x_ode1",
+          "$C$ ikut dikalikan $e^{#a#x}$ saat $y$ dipisahkan."
+        ],
+        "(j*x**2+s)*exp(-a*x)": [
+          "b_formula",
+          "Faktor integrasinya $e^{-#a#x}$. Membagi dengan itu sama dengan mengalikan dengan apa?"
+        ],
+        "(2*j*x**2+s)*exp(a*x)": [
+          "p_anti",
+          "Periksa $\\int #2*j#x\\,dx$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Faktor integrasi",
+          "skill": "x_ode1_mu",
+          "why": "$P = -#a#$, jadi $\\int P\\,dx = -#a#x$.",
+          "ask": "Apa $P(x)$, termasuk tandanya?",
+          "a": "exp(-a*x)",
+          "l": "\\mu ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "(e^{-#a#x}y)' = #2*j#x",
+          "skill": "b_exp_prod",
+          "why": "$e^{#a#x}\\cdot e^{-#a#x} = 1$.",
+          "ask": "Berapa $#2*j#xe^{#a#x}\\cdot e^{-#a#x}$?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "e^{-#a#x}y = #j*x**2# + C",
+          "skill": "p_anti",
+          "why": "Aturan pangkat.",
+          "ask": "Berapa antiturunan ruas kanan?"
+        },
+        {
+          "do": "Pakai syarat awal",
+          "skill": "p_ivp",
+          "why": "Di $x = 0$: $1\\cdot #s# = 0 + C$.",
+          "ask": "Berapa $C$?",
+          "a": "s",
+          "l": "C ="
+        },
+        {
+          "do": "Pisahkan $y$",
+          "skill": "b_formula",
+          "why": "Kalikan kedua ruas dengan $e^{#a#x}$, termasuk konstantanya.",
+          "ask": "Bagaimana memindahkan $e^{-#a#x}$?",
+          "a": "(j*x**2+s)*exp(a*x)",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\mu": "exp(-a*x)",
+          "y": "(j*x**2+s)*exp(a*x)",
+          "C": "s"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "j": "1..4",
+        "s": "2..7"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Diketahui $y' + #a#y = #a*q#$ dan $y(0) = #s#$. Baris mana yang pertama kali salah?",
+      "lines": [
+        "(e^{#a#x}y)' = #a*q#e^{#a#x}",
+        "e^{#a#x}y = #q#e^{#a#x} + C",
+        "y = #q# + C",
+        "C = #s-q#, \\quad y = #s#"
+      ],
+      "wrong": 2,
+      "fix": "y = #q# + Ce^{-#a#x}",
+      "tag": "x_ode1",
+      "msg": "Saat dibagi $e^{#a#x}$, suku $C$ juga dibagi. Tanda kesalahannya: $y = #s#$ konstan tidak memenuhi persamaan semula.",
+      "params": {
+        "a": "2..5",
+        "q": "1..4",
+        "s": "5..9"
+      }
+    }
+  ]
+}

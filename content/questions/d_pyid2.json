@@ -1,0 +1,123 @@
+{
+  "owner": "d_pyid2",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$1 + \\tan^2 #a*v#$ sama dengan",
+      "right": "$\\sec^2 #a*v#$",
+      "wrongs": [
+        [
+          "$\\csc^2 #a*v#$",
+          "d_tan",
+          "$\\tan$ punya penyebut $\\cos$. Fungsi mana yang juga satu dibagi $\\cos$?"
+        ],
+        [
+          "$\\cos^2 #a*v#$",
+          "",
+          "$1+\\tan^2 #a*v#$ tidak pernah kurang dari $1$. Bagaimana dengan $\\cos^2 #a*v#$?"
+        ],
+        [
+          "$1$",
+          "d_pyid",
+          "Coba sudut $45^\\circ$. Berapa $1+\\tan^245^\\circ$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Mulai dari identitas dasar",
+          "line": "\\sin^2 #a*v#+\\cos^2 #a*v#=1",
+          "skill": "d_pyid",
+          "why": "Identitas ini berlaku untuk sudut apa pun.",
+          "ask": "Identitas mana yang menghubungkan $\\sin$ dan $\\cos$?"
+        },
+        {
+          "do": "Bagi dengan kuadrat cos",
+          "line": "\\frac{\\sin^2 #a*v#}{\\cos^2 #a*v#}+1=\\frac{1}{\\cos^2 #a*v#}",
+          "skill": "b_rat_split",
+          "why": "$\\tan$ dan $\\sec$ sama-sama punya penyebut $\\cos$.",
+          "ask": "Apa yang terjadi kalau setiap suku dibagi $\\cos^2 #a*v#$?"
+        },
+        {
+          "do": "Ganti namanya",
+          "line": "\\tan^2 #a*v#+1=\\sec^2 #a*v#",
+          "skill": "d_tan",
+          "why": "$\\frac{\\sin}{\\cos}$ adalah $\\tan$, dan $\\frac1{\\cos}$ adalah $\\sec$.",
+          "ask": "Fungsi apa kedua pecahan itu?"
+        }
+      ],
+      "params": {
+        "a": "1..3",
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\sec^2 #a*v# - 1$ sama dengan",
+      "right": "$\\tan^2 #a*v#$",
+      "wrongs": [
+        [
+          "$\\cot^2 #a*v#$",
+          "d_tan",
+          "Coba sudut $0$. $\\sec^20-1=0$, sedangkan $\\cot0$ tidak terdefinisi."
+        ],
+        [
+          "$\\sin^2 #a*v#$",
+          "d_pyid",
+          "Coba sudut $45^\\circ$. $\\sec^245^\\circ-1=1$. Berapa $\\sin^245^\\circ$?"
+        ],
+        [
+          "$\\cos^2 #a*v#$",
+          "d_pyid",
+          "Coba sudut $0$. $\\sec^20-1=0$. Berapa $\\cos^20$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Mulai dari identitas dasar",
+          "line": "\\sin^2 #a*v#+\\cos^2 #a*v#=1",
+          "skill": "d_pyid",
+          "why": "Identitas ini berlaku untuk sudut apa pun.",
+          "ask": "Identitas mana yang menghubungkan $\\sin$ dan $\\cos$?"
+        },
+        {
+          "do": "Bagi dengan kuadrat cos",
+          "line": "\\frac{\\sin^2 #a*v#}{\\cos^2 #a*v#}+1=\\frac{1}{\\cos^2 #a*v#}",
+          "skill": "b_rat_split",
+          "why": "$\\tan$ dan $\\sec$ sama-sama punya penyebut $\\cos$.",
+          "ask": "Apa yang terjadi kalau setiap suku dibagi $\\cos^2 #a*v#$?"
+        },
+        {
+          "do": "Pindahkan satu",
+          "line": "\\tan^2 #a*v#=\\sec^2 #a*v#-1",
+          "skill": "b_eq1",
+          "why": "Kurangi kedua ruas dengan $1$.",
+          "ask": "Bagaimana membuat $\\sec^2-1$ di satu ruas?"
+        }
+      ],
+      "params": {
+        "a": "1..3",
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    }
+  ]
+}

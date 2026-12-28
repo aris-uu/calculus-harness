@@ -1,0 +1,97 @@
+{
+  "owner": "x_k19_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva $y^2 + #2*b*y# = x^2$ melalui titik $\\left(#sqrt(s*s+2*b*s)#, #s#\\right)$. Tentukan $y'$ dan $y''$ di titik itu.",
+      "ans": [
+        "sqrt(s*s+2*b*s)/(s+b)",
+        "Rational(b*b,(s+b)**3)"
+      ],
+      "bad": {
+        "s/sqrt(s*s+2*b*s)": [
+          "t_notation",
+          "$\\frac{dy}{dx}$ adalah satu lambang: kemiringan di titik itu, bukan $y$ dibagi $x$. Cari dulu rumusnya dari persamaan kurva."
+        ],
+        "sqrt(s*s+2*b*s)/s": [
+          "t_implicit",
+          "$#2*b*y#$ juga harus diturunkan terhadap $x$. Hasilnya memuat $y'$."
+        ],
+        "Rational((s+b)**2-(s*s+2*b*s)**2,(s+b)**3)": [
+          "a_sqrt",
+          "Periksa $\\left(#sqrt(s*s+2*b*s)#\\right)^2$. Kuadrat dan akarnya saling menghapus."
+        ],
+        "Rational(s*s,s*s+2*b*s)": [
+          "t_implicit2",
+          "$y''$ bukan kuadrat dari $y'$, melainkan turunan dari rumus $y'$. Turunkan $\\frac{x}{y + #b#}$ dulu, baru isi titiknya."
+        ],
+        "Rational(1,s+b)": [
+          "t_implicit2",
+          "Untuk $y''$, penyebut $y + #b#$ juga berubah terhadap $x$. Pakai aturan hasil bagi."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$",
+        "$y'' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "2yy' + #2*b#y' = 2x",
+          "skill": "t_implicit",
+          "why": "$y$ bergantung pada $x$, jadi setiap turunan suku $y$ membawa $y'$.",
+          "ask": "Berapa turunan tiap suku terhadap $x$?"
+        },
+        {
+          "do": "Pisahkan $y'$",
+          "line": "y' = \\frac{2x}{2y + #2*b#} = \\frac{x}{y + #b#}",
+          "skill": "b_formula2",
+          "why": "$y'(2y + #2*b#) = 2x$, lalu bagi.",
+          "ask": "Bagaimana mengeluarkan $y'$ dari kedua suku?"
+        },
+        {
+          "do": "Isi titiknya",
+          "skill": "t_at",
+          "why": "$x = #sqrt(s*s+2*b*s)#$ dan $y + #b# = #s+b#$.",
+          "ask": "Berapa $y'$ di titik itu?",
+          "a": "sqrt(s*s+2*b*s)/(s+b)",
+          "l": "y' ="
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "line": "y'' = \\frac{1\\cdot(y + #b#) - x\\cdot y'}{(y + #b#)^2}",
+          "skill": "t_quot",
+          "why": "Pembilang dan penyebutnya sama-sama bergantung pada $x$.",
+          "ask": "Aturan apa untuk $\\frac{x}{y + #b#}$?"
+        },
+        {
+          "do": "Isi titik dan $y'$",
+          "line": "y'' = \\frac{#s+b# - #sqrt(s*s+2*b*s)#\\cdot #sqrt(s*s+2*b*s)/(s+b)#}{#(s+b)**2#}",
+          "skill": "t_implicit2",
+          "why": "$\\left(#sqrt(s*s+2*b*s)#\\right)^2 = #s*s+2*b*s#$, jadi hasil kalinya $#Rational(s*s+2*b*s,s+b)#$.",
+          "ask": "Nilai apa saja yang dimasukkan?"
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "b_rat_complex",
+          "why": "$#s+b# - #Rational(s*s+2*b*s,s+b)# = #Rational(b*b,s+b)#$, lalu dibagi $#(s+b)**2#$.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "Rational(b*b,(s+b)**3)",
+          "l": "y'' ="
+        }
+      ],
+      "work": {
+        "curve": "y**2+2*b*y-x**2"
+      },
+      "first": {
+        "s": 1,
+        "b": 1
+      },
+      "params": {
+        "s": "1..3",
+        "b": "1..4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "owner": "b_exp_pow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(x^{#a#})^{#b#}$",
+      "ans": "x**(a*b)",
+      "bad": {
+        "x**(a+b)": [
+          "b_exp_prod",
+          "Pangkatnya kamu jumlahkan. Itu untuk $x^{#a#}\\cdot x^{#b#}$. Di sini $x^{#a#}$ muncul berapa kali?"
+        ],
+        "x**(a**b)": [
+          "",
+          "Kamu memangkatkan pangkatnya. Tulis $x^{#a#}$ sebanyak $#b#$ kali, lalu hitung faktornya."
+        ]
+      },
+      "where": "a+b!=a*b",
+      "steps": [
+        {
+          "do": "Tulis sebagai perkalian",
+          "line": "(x^{#a#})^{#b#}=\\underbrace{x^{#a#}\\cdots x^{#a#}}_{#b#\\text{ kali}}",
+          "skill": "a_pow",
+          "why": "Bilangan pokok dari pangkat luar adalah seluruh $x^{#a#}$.",
+          "ask": "Apa yang dikalikan berulang, dan berapa kali?"
+        },
+        {
+          "do": "Hitung faktornya",
+          "skill": "a_mulfact",
+          "why": "Setiap kelompok berisi $#a#$ faktor.",
+          "ask": "Berapa faktor $x$ semuanya?",
+          "a": "a*b",
+          "l": "#b#\\cdot#a# ="
+        },
+        {
+          "do": "Tulis satu pangkat",
+          "why": "Bilangan pokoknya tetap $x$.",
+          "ask": "Bagaimana menulisnya sebagai satu pangkat?",
+          "a": "x**(a*b)",
+          "l": "(x^{#a#})^{#b#} ="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "2..5"
+      }
+    }
+  ]
+}

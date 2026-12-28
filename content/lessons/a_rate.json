@@ -1,0 +1,7 @@
+{
+  "skill": "a_rate",
+  "idea": "Laju satuan menyatakan perubahan untuk setiap satu satuan waktu. Pada kecepatan tetap, jarak yang ditempuh setiap jam sama.",
+  "rule": "v=\\frac{s}{t},\\qquad s=vt",
+  "trap": "Bedakan jarak dalam beberapa jam dari jarak per jam.",
+  "ex": 1
+}

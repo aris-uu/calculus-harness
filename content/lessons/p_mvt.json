@@ -1,0 +1,42 @@
+{
+  "skill": "p_mvt",
+  "idea": "Jika $f$ kontinu pada $[a,b]$ dan terdiferensialkan pada $(a,b)$, ada laju sesaat yang sama dengan laju rata-rata. Geser $c$ sampai garis singgung sejajar garis yang menghubungkan kedua ujung.",
+  "rule": "f'(c)=\\frac{f(b)-f(a)}{b-a},\\qquad a<c<b",
+  "viz": {
+    "x": [
+      -2,
+      4
+    ],
+    "y": [
+      -2,
+      6
+    ],
+    "fns": [
+      {
+        "e": "x*x/2",
+        "lo": -1,
+        "hi": 3
+      }
+    ],
+    "sliders": [
+      [
+        "c",
+        -0.9,
+        2.9,
+        0.1,
+        2
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "c"
+    },
+    "secant": {
+      "fn": 0,
+      "a": "-1",
+      "h": "4"
+    }
+  },
+  "trap": "Yang sama adalah kemiringannya. Untuk parabola $c$ selalu di tengah selang, untuk fungsi lain belum tentu.",
+  "ex": 1
+}

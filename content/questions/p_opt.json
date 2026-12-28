@@ -1,0 +1,330 @@
+{
+  "owner": "p_opt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kebun persegi panjang berbatasan dengan tembok. Seluruh $#4*a#$ m pagar dipakai untuk tiga sisi lainnya. Berapa lebar tegak lurus tembok agar luas maksimum, dalam meter?",
+      "ans": "a",
+      "bad": {
+        "2*a": [
+          "p_opt_model",
+          "Itu panjang sisi sejajar tembok pada rancangan terbaik. Ada berapa sisi yang tegak lurus tembok?"
+        ],
+        "2*a*a": [
+          "",
+          "Itu luas maksimum dalam meter persegi. Ukuran panjang mana yang ditanyakan?"
+        ]
+      },
+      "labels": [
+        "$x=$"
+      ],
+      "steps": [
+        {
+          "do": "Tentukan sisi ketiga",
+          "skill": "p_opt_constraint",
+          "why": "Ada dua sisi selebar kebun.",
+          "ask": "Jika lebar $x$, berapa sisa pagar?",
+          "a": "4*a-2*x",
+          "l": "y="
+        },
+        {
+          "do": "Tulis luas",
+          "skill": "p_opt_model",
+          "why": "Luas sama dengan lebar kali panjang. Keduanya positif jika $0<x<#2*a#$.",
+          "ask": "Apa yang perlu dimaksimumkan?",
+          "a": "x*(4*a-2*x)",
+          "l": "A(x)="
+        },
+        {
+          "do": "Turunkan luas",
+          "skill": "t_lin",
+          "why": "Jabarkan dahulu menjadi $#4*a#x-2x^2$.",
+          "ask": "Berapa laju perubahan luas terhadap lebar?",
+          "a": "4*a-4*x",
+          "l": "A'(x)="
+        },
+        {
+          "do": "Uji maksimum",
+          "skill": "p_opt_check",
+          "why": "Turunan nol di $#a#$, positif di seluruh sisi kiri dan negatif di seluruh sisi kanan. Jadi $#a#$ m memberi luas terbesar di antara semua lebar yang mungkin.",
+          "ask": "Di mana tanda turunan beralih dari positif ke negatif?",
+          "a": "a",
+          "l": "x="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "4*a-2*x",
+          "A(x)": "x*(4*a-2*x)",
+          "A'(x)": "4*a-4*x"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "3..16"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Kotak tanpa tutup dengan alas persegi harus bervolume $#v#$ dm$^3$. Berapa tingginya dalam dm jika luas bahan sekecil mungkin?",
+      "ans": "a/2",
+      "bad": {
+        "a": [
+          "p_opt_constraint",
+          "Itu sisi alas $x$. Bagaimana mencari $h$ dari $x^2h=#v#$?"
+        ],
+        "a**2": [
+          "d_vol",
+          "Itu luas alas. Berapa hasil bagi volume dengan luas alas?"
+        ]
+      },
+      "labels": [
+        "$h=$"
+      ],
+      "pos": true,
+      "let": {
+        "v": "a**3/2"
+      },
+      "steps": [
+        {
+          "do": "Gunakan volume",
+          "skill": "p_opt_constraint",
+          "why": "Bagi volume dengan $x^2$.",
+          "ask": "Jika sisi alas $x>0$, berapa tingginya?",
+          "a": "v/x**2",
+          "l": "h(x)="
+        },
+        {
+          "do": "Hitung luas bahan",
+          "skill": "p_opt_model",
+          "why": "Ganti $h$ dalam $x^2+4xh$ dengan tinggi dari kendala.",
+          "ask": "Berapa luas alas dan keempat dinding?",
+          "a": "x**2+4*v/x",
+          "l": "A(x)="
+        },
+        {
+          "do": "Turunkan luas",
+          "skill": "t_pow",
+          "why": "Turunan $x^{-1}$ adalah $-x^{-2}$.",
+          "ask": "Apa turunan suku yang memuat $1/x$?",
+          "a": "2*x-4*v/x**2",
+          "l": "A'(x)="
+        },
+        {
+          "do": "Nolkan turunan",
+          "skill": "b_rat_eq",
+          "why": "Diperoleh $2x^3=#4*v#$. Bagi dengan dua.",
+          "ask": "Apa hasilnya jika $A'=0$ dikalikan $x^2$?",
+          "a": "a**3",
+          "l": "x^3="
+        },
+        {
+          "do": "Uji minimum",
+          "skill": "p_opt_check",
+          "why": "Tanda $A'$ sama dengan tanda $x^3-#a**3#$ untuk $x>0$. Luas turun sampai $x=#a#$ lalu naik terus, jadi ini minimum mutlak untuk $x>0$.",
+          "ask": "Di akar mana luas beralih dari turun ke naik?",
+          "a": "a",
+          "l": "x="
+        },
+        {
+          "do": "Kembali ke tinggi",
+          "skill": "p_opt_constraint",
+          "why": "Volume $#v#$ dm$^3$ dibagi luas alas $#a*a#$ dm$^2$ menghasilkan tinggi dalam dm.",
+          "ask": "Berapa tinggi untuk sisi alas ini?",
+          "a": "a/2",
+          "l": "h="
+        }
+      ],
+      "work": {
+        "vals": {
+          "h(x)": "v/x**2",
+          "A(x)": "x**2+4*v/x",
+          "A'(x)": "2*x-4*v/x**2",
+          "x": "a",
+          "h": "a/2"
+        },
+        "solve": [
+          "x",
+          [
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "3..14"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Sebuah bengkel ingin meminimumkan biaya $B(x)$ pada $[0,#a#]$. Temukan baris pertama yang keliru.",
+      "lines": [
+        "B(x)=(x-#a+2#)^2+#b#",
+        "B'(x)=2(x-#a+2#)",
+        "B'(x)=0\\iff x=#a+2#",
+        "B_{\\min}=B(#a+2#)",
+        "B_{\\min}=#b#"
+      ],
+      "wrong": 3,
+      "fix": "B_{\\min}=B(#a#)=#b+4#",
+      "tag": "p_opt_domain",
+      "msg": "Ukuran $#a+2#$ di luar batas. Biaya terus turun sampai ukuran terbesar yang diizinkan, yaitu $#a#$.",
+      "params": {
+        "a": "3..9",
+        "b": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Dari tiap sudut karton persegi bersisi $#6*a#$ cm dipotong persegi bersisi $x$ cm, lalu keempat sisinya dilipat menjadi kotak tanpa tutup. Berapa $x$ agar volume kotak sebesar mungkin?",
+      "ans": "a",
+      "bad": {
+        "3*a": [
+          "p_opt_domain",
+          "Turunannya memang nol di sana. Berapa sisi alas kotak jika $x=#3*a#$?"
+        ],
+        "4*a": [
+          "",
+          "Itu sisi alas kotak terbaik. Yang ditanyakan sisi potongan."
+        ],
+        "3*a/2": [
+          "p_opt_model",
+          "Turunkan $x(#6*a#-2x)^2$, dengan kuadrat. Alasnya persegi, bukan ruas garis."
+        ]
+      },
+      "labels": [
+        "$x=$"
+      ],
+      "where": "a!=1",
+      "steps": [
+        {
+          "do": "Tulis volume",
+          "skill": "p_opt_model",
+          "why": "Tingginya $x$. Tiap sisi alas berkurang $2x$.",
+          "ask": "Berapa tinggi dan sisi alasnya?",
+          "a": "x*(6*a-2*x)**2",
+          "l": "V(x)="
+        },
+        {
+          "do": "Batasi ukuran",
+          "line": "0<x<#3*a#",
+          "skill": "p_opt_domain",
+          "why": "Tinggi $x$ dan sisi alas $#6*a#-2x$ harus positif.",
+          "ask": "Nilai $x$ mana yang memberi kotak sungguhan?"
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Jabarkan dulu menjadi $4x^3-#24*a#x^2+#36*a*a#x$.",
+          "ask": "Berapa turunan volumenya?",
+          "a": "12*x**2-48*a*x+36*a*a",
+          "l": "V'(x)="
+        },
+        {
+          "do": "Faktorkan",
+          "line": "V'(x)=12(x-#a#)(x-#3*a#)",
+          "skill": "b_fac_tri",
+          "why": "Keluarkan $12$, lalu cari dua bilangan yang jumlahnya $#4*a#$ dan hasil kalinya $#3*a*a#$.",
+          "ask": "Kapan turunannya nol?"
+        },
+        {
+          "do": "Uji maksimum",
+          "skill": "p_opt_check",
+          "why": "$V'>0$ untuk $0<x<#a#$ dan $V'<0$ untuk $#a#<x<#3*a#$. Jadi $V$ terbesar di $x=#a#$.",
+          "ask": "Akar mana yang masuk batas, dan apa tanda turunan di kedua sisinya?",
+          "a": "a",
+          "l": "x="
+        }
+      ],
+      "work": {
+        "vals": {
+          "V(x)": "x*(6*a-2*x)**2",
+          "V'(x)": "12*(x-a)*(x-3*a)",
+          "x": "a"
+        },
+        "solve": [
+          "x",
+          [
+            "a",
+            "3*a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pagar sepanjang $#4*a#$ m dipakai seluruhnya untuk tiga sisi kebun persegi panjang di tepi tembok. Dua sisi tegak lurus tembok masing-masing panjangnya $x$ m. Karena ada jalan, $x$ paling besar $#b#$ m. Berapa luas maksimum kebun dalam m$^2$?",
+      "ans": "b*(4*a-2*b)",
+      "bad": {
+        "2*a*a": [
+          "p_opt_domain",
+          "Luas itu dicapai saat $x=#a#$. Apakah kebun selebar itu muat sebelum jalan?"
+        ],
+        "b": [
+          "p_opt_objective",
+          "Itu lebar kebun. Kalikan dengan panjang sisi sejajar tembok untuk memperoleh luas."
+        ],
+        "b*(4*a-b)": [
+          "p_opt_constraint",
+          "Ada dua sisi selebar $x$ yang menghabiskan pagar. Berapa sisa pagar untuk sisi ketiga?"
+        ]
+      },
+      "labels": [
+        "$A_{\\max}=$"
+      ],
+      "where": "b<a",
+      "steps": [
+        {
+          "do": "Tentukan batas",
+          "line": "0<x\\le #b#",
+          "skill": "p_opt_domain",
+          "why": "Jalan membatasi lebar, dan pada batas itu sisa pagar masih positif.",
+          "ask": "Apakah lebar terbesar yang diizinkan boleh dipakai?"
+        },
+        {
+          "do": "Susun luas",
+          "skill": "p_opt_model",
+          "why": "Sisi sejajar tembok panjangnya $#4*a#-2x$ meter.",
+          "ask": "Berapa panjang pagar yang tersisa setelah kedua sisi dipasang?",
+          "a": "x*(4*a-2*x)",
+          "l": "A(x)="
+        },
+        {
+          "do": "Periksa arah",
+          "skill": "p_mono",
+          "why": "Turunan baru nol di $x=#a#$, di luar selang yang diizinkan. Pada seluruh selang itu turunan positif.",
+          "ask": "Apakah turunan bisa nol sebelum mencapai jalan?",
+          "a": "4*a-4*x",
+          "l": "A'(x)="
+        },
+        {
+          "do": "Hitung luas maksimum",
+          "skill": "p_opt_check",
+          "why": "Luas terus naik sampai batas kanan. Ukuran kebun terbaik adalah $#b#$ m kali $#4*a-2*b#$ m.",
+          "ask": "Di ujung mana luas terbesar tercapai?",
+          "a": "b*(4*a-2*b)",
+          "l": "A(#b#)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "4*a-2*x",
+          "A(x)": "x*(4*a-2*x)",
+          "A'(x)": "4*a-4*x",
+          "A(#b#)": "b*(4*a-2*b)"
+        }
+      },
+      "params": {
+        "a": "4..9",
+        "b": "2..7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "d_area",
+  "idea": "Luas menghitung banyaknya persegi satuan di dalam bangun. Segitiga mengisi separuh persegi panjang dengan alas dan tinggi yang sama.",
+  "rule": "L_{\\text{persegi panjang}}=pl,\\qquad L_{\\text{segitiga}}=\\frac12at",
+  "fig": {
+    "$gen": "rtri",
+    "args": {
+      "base": "a",
+      "height": "t"
+    }
+  },
+  "trap": "Tinggi segitiga selalu tegak lurus dengan alasnya.",
+  "ex": 1
+}

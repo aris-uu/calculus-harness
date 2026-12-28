@@ -1,0 +1,7 @@
+{
+  "skill": "t_def2",
+  "idea": "Definisinya sama, tetapi $h$ di penyebut tersembunyi. Pada pecahan, samakan penyebutnya dulu. Pada akar, kalikan dengan bentuk sekawan. Setelah itu $h$ muncul sebagai faktor dan bisa dicoret.",
+  "rule": "f'(c) = \\lim_{h \\to 0} \\frac{f(c + h) - f(c)}{h}",
+  "trap": "$\\dfrac{1}{c+h} - \\dfrac{1}{c}$ bukan $\\dfrac{1}{h}$. Penyebutnya harus disamakan dulu.",
+  "ex": 1
+}

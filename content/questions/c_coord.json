@@ -1,0 +1,61 @@
+{
+  "owner": "c_coord",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Berapa koordinat titik $P$?",
+      "right": "$(#a#, #b#)$",
+      "wrongs": [
+        [
+          "$(#b#, #a#)$",
+          "",
+          "Urutan koordinatnya tertukar. Baca sumbu mendatar dulu."
+        ],
+        [
+          "$(#-a#, #b#)$",
+          "",
+          "Periksa posisi $P$ terhadap sumbu-$y$."
+        ],
+        [
+          "$(#a#, #-b#)$",
+          "",
+          "Apakah $P$ di atas atau di bawah sumbu-$x$?"
+        ]
+      ],
+      "fig": {
+        "$gen": "coordinate",
+        "args": {}
+      },
+      "where": "abs(a)!=abs(b)",
+      "steps": [
+        {
+          "do": "Baca posisi mendatar",
+          "line": "x=#a#",
+          "why": "Semua titik pada satu garis tegak punya koordinat $x$ yang sama.",
+          "ask": "Di mana proyeksi $P$ pada sumbu-$x$?"
+        },
+        {
+          "do": "Baca posisi tegak",
+          "line": "y=#b#,\\quad P=(#a#,#b#)",
+          "why": "Koordinat kedua diukur dari sumbu-$x$.",
+          "ask": "Berapa tinggi bertanda titik itu?"
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          2,
+          4
+        ],
+        "b": [
+          -3,
+          -2,
+          1,
+          3
+        ]
+      }
+    }
+  ]
+}

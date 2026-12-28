@@ -1,0 +1,94 @@
+{
+  "owner": "t_smooth",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\begin{cases} #a*x**2# & x \\leq #c# \\\\ mx + b & x > #c# \\end{cases}$. Tentukan $m$ dan $b$ supaya $f$ punya turunan di $x = #c#$.",
+      "ans": [
+        "2*a*c",
+        "-a*c*c"
+      ],
+      "bad": {
+        "a*c": [
+          "t_pow",
+          "Itu membuat tingginya cocok kalau $b = 0$. Kemiringan dari kiri adalah turunan $#a*x**2#$ di $x = #c#$."
+        ],
+        "a*c*c": [
+          "t_notation",
+          "Itu tinggi grafik di $x = #c#$. $m$ adalah kemiringan."
+        ]
+      },
+      "labels": [
+        "$m =$",
+        "$b =$"
+      ],
+      "steps": [
+        {
+          "do": "Samakan kemiringan",
+          "skill": "t_at",
+          "why": "Kemiringan dari kiri: turunan $#a*x**2#$ adalah $#2*a*x#$, lalu $x = #c#$. Kemiringan garis di kanan adalah $m$.",
+          "ask": "Berapa kemiringan $#a*x**2#$ di $x = #c#$?",
+          "a": "2*a*c",
+          "l": "m ="
+        },
+        {
+          "do": "Samakan tinggi",
+          "line": "#a# \\cdot #c#^2 = #2*a*c# \\cdot #c# + b",
+          "skill": "l_cont",
+          "why": "Kalau tingginya berbeda, grafiknya putus di $x = #c#$.",
+          "ask": "Berapa tinggi kedua rumus di $x = #c#$?"
+        },
+        {
+          "do": "Selesaikan b",
+          "line": "b = #a*c*c# - #2*a*c*c# = #-a*c*c#",
+          "skill": "b_eq1",
+          "why": "Garis $y = #2*a*c#x #+-a*c*c#$ adalah garis singgung $y = #a*x**2#$ di $x = #c#$.",
+          "ask": "Berapa $b$ kalau $#a*c*c# = #2*a*c*c# + b$?",
+          "a": "-a*c*c",
+          "l": "b ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "m": "2*a*c",
+          "b": "-a*c*c"
+        }
+      },
+      "first": {
+        "a": 1,
+        "c": 3
+      },
+      "params": {
+        "a": "1..4",
+        "c": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$f(x) = \\begin{cases} x^2 & x \\leq #c# \\\\ #2*c#x + #d# & x > #c# \\end{cases}$. Kemiringan kedua rumus di $x = #c#$ sama, yaitu $#2*c#$. Apakah $f$ punya turunan di sana?",
+      "right": "Tidak, karena $f$ tidak kontinu di $x = #c#$",
+      "wrongs": [
+        [
+          "Ya, karena kemiringan kiri dan kanan sama",
+          "",
+          "Hitung tinggi kedua rumus di $x = #c#$: $#c*c#$ dan $#2*c*c+d#$. Apakah grafiknya tersambung?"
+        ],
+        [
+          "Ya, turunannya $#2*c#$",
+          "",
+          "Hitung tinggi kedua rumus di $x = #c#$: $#c*c#$ dan $#2*c*c+d#$. Apakah grafiknya tersambung?"
+        ],
+        [
+          "Tidak, karena grafiknya patah di $x = #c#$",
+          "t_diffable",
+          "Benar bahwa turunannya tidak ada, tetapi kemiringannya sama. Coba bandingkan tingginya."
+        ]
+      ],
+      "msg": "Dari kiri tingginya $#c*c#$, dari kanan $#2*c*c+d#$. Grafiknya putus, jadi turunannya tidak ada walaupun kemiringannya sama.",
+      "params": {
+        "c": "1..4",
+        "d": "1..5"
+      }
+    }
+  ]
+}

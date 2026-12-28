@@ -1,0 +1,30 @@
+{
+  "owner": "m_tr13",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Amplitudo, periode, dan nilai terbesar $y = #c# - #a#\\sin(#b#x)$ adalah",
+      "right": "$#a#$, $#2*pi/b#$, dan $#a+c#$",
+      "wrongs": [
+        [
+          "$-#a#$, $#2*pi/b#$, dan $#c-a#$",
+          "d_amp"
+        ],
+        [
+          "$#a#$, $#2*b*pi#$, dan $#a+c#$",
+          "d_amp"
+        ],
+        [
+          "$#a#$, $#2*pi/b#$, dan $#a#$",
+          "c_sh_v"
+        ]
+      ],
+      "where": "a!=c",
+      "params": {
+        "a": "2..7",
+        "b": "2..6",
+        "c": "1..6"
+      }
+    }
+  ]
+}

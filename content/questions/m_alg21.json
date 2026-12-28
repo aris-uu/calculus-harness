@@ -1,0 +1,20 @@
+{
+  "owner": "m_alg21",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^2 - #a*a#}{x + #b#} \\cdot \\dfrac{x + #b#}{#a# - x}$",
+      "ans": "-x-a",
+      "bad": {
+        "x+a": "b_rat_opp",
+        "x-a": "b_fac_ds",
+        "a-x": "b_fac_ds"
+      },
+      "where": "a!=b",
+      "params": {
+        "a": "2..12",
+        "b": "1..9"
+      }
+    }
+  ]
+}

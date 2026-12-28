@@ -1,0 +1,35 @@
+{
+  "skill": "t_input",
+  "idea": "$\\cos$, $\\sin$ dan $\\sqrt{\\phantom{x}}$ adalah mesin: mereka menunggu masukan, lalu mengeluarkan satu bilangan. Semua yang ada di dalam kurung adalah masukannya, bukan faktor. Aturan rantai hanya masuk akal kalau ini sudah jelas.",
+  "rule": "x \\;\\to\\; 2x \\;\\to\\; \\sin(2x) \\qquad\\qquad \\sin(2x) \\neq 2\\sin x",
+  "viz": {
+    "x": [
+      "-pi",
+      "2*pi"
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "pi": true,
+    "fns": [
+      "sin(a*x)",
+      {
+        "e": "a*sin(x)",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        1,
+        3,
+        ".5",
+        2
+      ]
+    ]
+  },
+  "trap": "Mengeluarkan bilangan dari dalam $\\sin$, atau membuang $\\cos$ lalu mengalikan: $3\\cos(14)$ bukan $3 \\cdot 14$.",
+  "ex": 1
+}

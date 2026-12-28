@@ -1,0 +1,24 @@
+{
+  "owner": "m_alg25",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $(\\sqrt{#a*a*c#} - \\sqrt{#c#})(\\sqrt{#a*a*c#} + #b#\\sqrt{#c#})$",
+      "ans": "c*(a-1)*(a+b)",
+      "bad": {
+        "(a-1)*(a+b)*sqrt(c)": "b_rad_mul",
+        "a*a*c-b*c": "b_foil",
+        "c*(a+1)*(a+b)": "b_rad_add"
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": [
+          2,
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

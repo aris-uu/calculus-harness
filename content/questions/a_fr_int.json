@@ -1,0 +1,45 @@
+{
+  "owner": "a_fr_int",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $#a# = \\dfrac{\\ldots}{#b#}$",
+      "ans": "a*b",
+      "bad": {
+        "a": [
+          "",
+          "Coba bagi $#a#$ dengan $#b#$. Apakah hasilnya masih $#a#$?"
+        ],
+        "a+b": [
+          "",
+          "Setiap satuan menyumbang $#b#$ potongan. Apakah banyaknya potongan dijumlahkan sekali atau berulang?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Tulis satu utuh",
+          "line": "1=\\frac{#b#}{#b#}",
+          "skill": "a_fr_mean",
+          "why": "Mengambil seluruh bagian mengembalikan satu satuan.",
+          "ask": "Berapa bagian berukuran $1/#b#$ yang membentuk satu utuh?",
+          "a": "b",
+          "l": "\\text{Potongan per satuan} ="
+        },
+        {
+          "do": "Hitung potongan",
+          "line": "#a#\\times#b#=#a*b#",
+          "skill": "a_mulfact",
+          "why": "Ada $#a#$ kelompok, masing-masing berisi $#b#$ bagian.",
+          "ask": "Berapa bagian yang membentuk $#a#$ satuan utuh?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "3..8"
+      }
+    }
+  ]
+}

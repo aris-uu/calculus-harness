@@ -1,0 +1,187 @@
+{
+  "owner": "x_powtower",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x > 0$, turunkan $y = x^{#a#x + #b#}$.",
+      "ans": "x**(a*x+b)*(a*log(x)+(a*x+b)/x)",
+      "bad": {
+        "(a*x+b)*x**(a*x+b-1)": [
+          "x_powtower",
+          "Aturan pangkat menganggap pangkatnya tetap. Di sini $#a#x + #b#$ ikut berubah."
+        ],
+        "a*x**(a*x+b)*log(x)": [
+          "x_powtower",
+          "Itu aturan untuk bilangan pokok yang tetap. Di sini bilangan pokoknya $x$."
+        ],
+        "a*log(x)+(a*x+b)/x": [
+          "x_logdiff",
+          "Itu $\\frac{y'}{y}$. Kalikan kembali dengan $y$."
+        ],
+        "x**(a*x+b)*a/x": [
+          "t_prod",
+          "$(#a#x + #b#)\\ln x$ adalah hasil kali, jadi turunannya punya dua suku."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "pos": true,
+      "steps": [
+        {
+          "do": "Ambil ln",
+          "line": "\\ln y = (#a#x + #b#)\\ln x",
+          "skill": "e_log_pow",
+          "why": "$\\ln x^p = p\\ln x$, juga kalau $p$ memuat $x$.",
+          "ask": "Bagaimana pangkatnya bisa diturunkan ke bawah?",
+          "a": "(a*x+b)*log(x)",
+          "l": "\\ln y ="
+        },
+        {
+          "do": "Turunkan ruas kiri",
+          "line": "\\frac{d}{dx}\\ln y = \\frac{y'}{y}",
+          "skill": "x_logdiff",
+          "why": "$y$ bergantung pada $x$, jadi aturan rantai dipakai.",
+          "ask": "Berapa turunan $\\ln y$ terhadap $x$?"
+        },
+        {
+          "do": "Turunkan ruas kanan",
+          "line": "\\frac{y'}{y} = #a#\\ln x + (#a#x + #b#)\\cdot\\frac{1}{x}",
+          "skill": "t_prod",
+          "why": "Kedua faktor memuat $x$.",
+          "ask": "Aturan apa untuk $(#a#x + #b#)\\ln x$?",
+          "a": "a*log(x)+(a*x+b)/x",
+          "l": "\\frac{y'}{y} ="
+        },
+        {
+          "do": "Kalikan dengan $y$",
+          "line": "y' = x^{#a#x + #b#}\\left(#a#\\ln x + \\frac{#a#x + #b#}{x}\\right)",
+          "skill": "x_logdiff",
+          "why": "Ganti $y$ dengan rumus aslinya.",
+          "ask": "Bagaimana mendapatkan $y'$ dari $\\frac{y'}{y}$?",
+          "a": "x**(a*x+b)*(a*log(x)+(a*x+b)/x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\ln y": "(a*x+b)*log(x)",
+          "\\frac{y'}{y}": "a*log(x)+(a*x+b)/x",
+          "y'": "x**(a*x+b)*(a*log(x)+(a*x+b)/x)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = (x + #c-1#)^{#a#x}$. Berapa $f'(1)$?",
+      "ans": "c**a*(a*log(c)+Rational(a,c))",
+      "bad": {
+        "a*c**(a-1)": [
+          "x_powtower",
+          "Itu aturan pangkat, yang hanya berlaku kalau pangkatnya tetap. Di sini pangkatnya $#a#x$."
+        ],
+        "a*c**a*log(c)": [
+          "x_powtower",
+          "Itu aturan $a^x$, yang hanya berlaku kalau bilangan pokoknya tetap. Di sini bilangan pokoknya $x + #c-1#$."
+        ],
+        "a*log(c)+Rational(a,c)": [
+          "x_logdiff",
+          "Itu $\\frac{f'(1)}{f(1)}$. Kalikan dengan $f(1)$."
+        ],
+        "c**a": [
+          "t_at",
+          "Itu $f(1)$. Turunkan dulu, baru isi $x = 1$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$f'(1) =$"
+      ],
+      "where": "a!=c",
+      "steps": [
+        {
+          "do": "Ambil ln",
+          "line": "\\ln f(x) = #a#x\\ln(x + #c-1#)",
+          "skill": "e_log_pow",
+          "why": "Pangkatnya menjadi faktor biasa.",
+          "ask": "Apa yang terjadi pada pangkat setelah diambil $\\ln$?"
+        },
+        {
+          "do": "Turunkan",
+          "line": "\\frac{f'(x)}{f(x)} = #a#\\ln(x + #c-1#) + \\frac{#a#x}{x + #c-1#}",
+          "skill": "t_prod",
+          "why": "Turunan $\\ln(x + #c-1#)$ adalah $\\frac{1}{x + #c-1#}$.",
+          "ask": "Berapa turunan hasil kali di kanan?"
+        },
+        {
+          "do": "Isi $x = 1$",
+          "line": "\\frac{f'(1)}{f(1)} = #a#\\ln #c# + #Rational(a,c)#",
+          "skill": "t_at",
+          "why": "$1 + #c-1# = #c#$.",
+          "ask": "Berapa ruas kanan di $x = 1$?",
+          "a": "a*log(c)+Rational(a,c)",
+          "l": "\\frac{f'(1)}{f(1)} ="
+        },
+        {
+          "do": "Nilai $f$ di sana",
+          "skill": "a_pow",
+          "why": "Bilangan pokoknya $#c#$, pangkatnya $#a#$.",
+          "ask": "Berapa $f(1)$?",
+          "a": "c**a",
+          "l": "f(1) ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "f'(1) = #c**a#\\left(#a#\\ln #c# + #Rational(a,c)#\\right)",
+          "skill": "x_logdiff",
+          "why": "$f' = f\\cdot\\frac{f'}{f}$.",
+          "ask": "Berapa $f'(1)$?",
+          "a": "c**a*(a*log(c)+Rational(a,c))",
+          "l": "f'(1) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(1)": "c**a",
+          "\\frac{f'(1)}{f(1)}": "a*log(c)+Rational(a,c)",
+          "f'(1)": "c**a*(a*log(c)+Rational(a,c))"
+        }
+      },
+      "params": {
+        "c": "2..6",
+        "a": "2..4"
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan setiap fungsi dengan cara menurunkannya.",
+      "pairs": [
+        [
+          "$x^{#a#}$",
+          "aturan pangkat"
+        ],
+        [
+          "$#a#^x$",
+          "salin, lalu kalikan dengan $\\ln #a#$"
+        ],
+        [
+          "$x^{#a#x}$",
+          "ambil $\\ln$ kedua ruas"
+        ],
+        [
+          "$#a#^{#a+1#}$",
+          "turunannya nol"
+        ]
+      ],
+      "msg": "Yang menentukan adalah letak variabelnya: di bawah, di pangkat, di keduanya, atau tidak ada.",
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "owner": "t_lin",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #a*x**3+b*x**2+c*x+d#$.",
+      "ans": "3*a*x**2+2*b*x+c",
+      "bad": {
+        "3*a*x**2+2*b*x+c+d": [
+          "t_pow",
+          "Hampir. $#d#$ tidak memuat $x$. Berapa turunannya?"
+        ],
+        "3*a*x**2+2*b*x": [
+          "t_pow",
+          "Dua suku pertama benar. $#c*x#$ adalah garis dengan kemiringan berapa?"
+        ],
+        "3*a*x**2+2*b*x+c*x": [
+          "t_pow",
+          "Dua suku pertama benar. Turunan $#c*x#$ adalah kemiringannya saja, tanpa $x$."
+        ],
+        "a*x**2+b*x+c": [
+          "t_pow",
+          "Pangkatnya sudah turun satu. Pangkat lamanya juga harus menjadi pengali."
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "b!=c and abs(b)!=abs(d)",
+      "steps": [
+        {
+          "do": "Suku pangkat tiga",
+          "skill": "t_pow",
+          "why": "$3$ turun ke depan: $3 \\cdot #a# = #3*a#$.",
+          "ask": "Berapa turunan $#a*x**3#$?",
+          "a": "3*a*x**2",
+          "l": "\\dfrac{d}{dx}(#a*x**3#) ="
+        },
+        {
+          "do": "Suku kuadrat",
+          "skill": "t_pow",
+          "why": "$2 \\cdot (#b#) = #2*b#$ dan pangkatnya menjadi $1$.",
+          "ask": "Berapa turunan $#b*x**2#$?",
+          "a": "2*b*x",
+          "l": "\\dfrac{d}{dx}(#b*x**2#) ="
+        },
+        {
+          "do": "Suku linear",
+          "skill": "t_pow",
+          "why": "$x^1$ menjadi $1 \\cdot x^0 = 1$.",
+          "ask": "Berapa turunan $#c*x#$?",
+          "a": "c",
+          "l": "\\dfrac{d}{dx}(#c*x#) ="
+        },
+        {
+          "do": "Konstanta",
+          "skill": "t_pow",
+          "why": "Bilangan tetap tidak berubah, jadi lajunya $0$.",
+          "ask": "Berapa turunan bilangan $#d#$?",
+          "a": "0",
+          "l": "\\dfrac{d}{dx}(#d#) ="
+        },
+        {
+          "do": "Gabungkan",
+          "why": "Turunan jumlah adalah jumlah turunannya.",
+          "ask": "Apa hasilnya kalau semua suku dijumlahkan?",
+          "a": "3*a*x**2+2*b*x+c",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a*x**3+b*x**2+c*x+d",
+          "y'": "3*a*x**2+2*b*x+c"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": -4,
+        "c": 5,
+        "d": -9
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4
+        ],
+        "b": [
+          -5,
+          -4,
+          -3,
+          2,
+          3,
+          6
+        ],
+        "c": [
+          -7,
+          -4,
+          3,
+          5,
+          8
+        ],
+        "d": [
+          -9,
+          -6,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = (#a*x+b#)^2$ dengan menjabarkannya dulu.",
+      "ans": "2*a**2*x+2*a*b",
+      "bad": {
+        "2*a**2*x": [
+          "b_sq",
+          "Suku tengah pada $(#a*x+b#)^2$ hilang. Berapa $2 \\cdot #a#x \\cdot (#b#)$?"
+        ],
+        "2*(a*x+b)": [
+          "b_sq",
+          "Jabarkan dulu, lalu bandingkan koefisien $x^2$-nya: $(#a#x)^2 = #a*a#x^2$."
+        ],
+        "2*a*x+2*a*b": [
+          "b_coef_pow",
+          "$(#a#x)^2 = #a*a#x^2$, bukan $#a#x^2$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Jabarkan",
+          "line": "y = #expand((a*x+b)**2)#",
+          "skill": "b_sq",
+          "why": "$(p + q)^2 = p^2 + 2pq + q^2$ dengan $p = #a#x$ dan $q = #b#$.",
+          "ask": "Berapa $(#a*x+b#)^2$ setelah dijabarkan?",
+          "a": "expand((a*x+b)**2)",
+          "l": "y ="
+        },
+        {
+          "do": "Turunkan tiap suku",
+          "why": "Aturan pangkat berlaku untuk suku $x^2$. Aturan itu belum berlaku untuk kurungnya langsung, karena isinya bukan $x$ saja.",
+          "ask": "Berapa turunan tiap sukunya?",
+          "a": "2*a**2*x+2*a*b",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(a*x+b)**2",
+          "y'": "2*a**2*x+2*a*b"
+        }
+      },
+      "first": {
+        "a": 3,
+        "b": 1
+      },
+      "params": {
+        "a": "2..6",
+        "b": [
+          -5,
+          -4,
+          -3,
+          -2,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #a#x^2$ dan $g(x) = #b#x - x^3$. Tentukan turunan $f(x) - g(x)$.",
+      "ans": "2*a*x-b+3*x**2",
+      "bad": {
+        "2*a*x-b-3*x**2": [
+          "b_dist_sub",
+          "Minusnya baru sampai ke suku pertama. Coba buka kurungnya: $-(#b#x - x^3)$ sama dengan apa?"
+        ],
+        "2*a*x+b-3*x**2": [
+          "c_ops",
+          "Itu turunan $f(x) + g(x)$."
+        ],
+        "2*a*x-b*x+3*x**2": [
+          "t_pow",
+          "Turunan $#b#x$ adalah $#b#$, tanpa $x$."
+        ]
+      },
+      "where": "2*a!=b",
+      "steps": [
+        {
+          "do": "Tulis selisihnya",
+          "line": "f(x) - g(x) = #a#x^2 - (#b#x - x^3) = #a#x^2 - #b#x + x^3",
+          "skill": "b_dist_sub",
+          "why": "$g(x)$ dikurangkan seluruhnya, jadi tanda kedua sukunya berubah.",
+          "ask": "Bagaimana $-(#b#x - x^3)$ setelah kurungnya dibuka?",
+          "a": "a*x**2-b*x+x**3",
+          "l": "f(x) - g(x) ="
+        },
+        {
+          "do": "Turunkan tiap suku",
+          "why": "Turunan $#a#x^2$, $-#b#x$, dan $x^3$ dijumlahkan.",
+          "ask": "Berapa turunan tiap sukunya?",
+          "a": "2*a*x-b+3*x**2",
+          "l": "(f - g)'(x) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x) - g(x)": "a*x**2-b*x+x**3",
+          "(f - g)'(x)": "2*a*x-b+3*x**2"
+        }
+      },
+      "first": {
+        "a": 4,
+        "b": 5
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f'(#c#) = #p#$ dan $g'(#c#) = #r#$. Berapa turunan $#a#f(x) - #b#g(x)$ di $x = #c#$?",
+      "ans": "a*p-b*r",
+      "bad": {
+        "p-r": [
+          "",
+          "Pengali $#a#$ dan $#b#$ ikut terbawa ke turunannya."
+        ],
+        "a*p+b*r": [
+          "a_neg_mul",
+          "Pengalinya sudah ikut. Periksa tanda minus di depan $#b#g(x)$: $-#b# \\cdot (#r#)$."
+        ],
+        "0": [
+          "t_notation",
+          "$#a#$, $#b#$, $f'(#c#)$ dan $g'(#c#)$ memang bilangan, tetapi yang diturunkan fungsinya, bukan bilangan itu."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Turunkan suku demi suku",
+          "line": "\\big(#a#f - #b#g\\big)'(x) = #a#f'(x) - #b#g'(x)",
+          "why": "Pengali konstanta dibiarkan di depan.",
+          "ask": "Apa yang terjadi pada pengali saat diturunkan?"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "line": "\\big(#a#f - #b#g\\big)'(#c#) = #a# \\cdot (#p#) - #b# \\cdot (#r#) = #a*p-b*r#",
+          "skill": "a_order_neg",
+          "why": "Perkalian dulu, baru pengurangan.",
+          "ask": "Berapa $#a# \\cdot (#p#)$ dan $#b# \\cdot (#r#)$?",
+          "a": "a*p-b*r",
+          "l": "\\big(#a#f - #b#g\\big)'(#c#) ="
+        }
+      ],
+      "first": {
+        "a": 3,
+        "b": 2,
+        "c": 1,
+        "p": 4,
+        "r": -2
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4",
+        "c": "1..4",
+        "p": [
+          -3,
+          -1,
+          2,
+          4
+        ],
+        "r": [
+          -4,
+          -2,
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

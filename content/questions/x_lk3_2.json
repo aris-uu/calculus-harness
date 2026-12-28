@@ -1,0 +1,79 @@
+{
+  "owner": "x_lk3_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_{\\ln #a#}^{\\ln(#a*sqrt(3)#)} \\frac{#c#e^x}{e^{2x} + #a*a#}\\,dx$.",
+      "ans": "c*pi/(12*a)",
+      "bad": {
+        "c*pi/12": [
+          "x_invtrig_int",
+          "Sudutnya benar. Rumus $\\tan^{-1}$ dengan $a = #a#$ masih punya faktor di depan."
+        ],
+        "c*log(2)": [
+          "x_ln_int",
+          "Turunan $e^{2x} + #a*a#$ adalah $2e^{2x}$, sedangkan pembilangnya $e^x$. Jadi hasilnya bukan $\\ln$ dari penyebut."
+        ],
+        "c*pi/(3*a)": [
+          "i_ftc2",
+          "Batas bawahnya juga menyumbang: $\\tan^{-1}1$ bukan $0$."
+        ],
+        "Rational(15*c,a)": [
+          "d_rad",
+          "Sudutnya harus dalam radian, bukan derajat."
+        ]
+      },
+      "form": "any",
+      "where": "a!=c",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "i_sub",
+          "why": "$du = e^x\\,dx$ dan $e^{2x} = u^2$.",
+          "ask": "Bagian mana yang turunannya ada di pembilang?",
+          "a": "exp(x)",
+          "l": "u ="
+        },
+        {
+          "do": "Ganti batasnya",
+          "line": "x = \\ln #a# \\to u = #a#, \\quad x = \\ln(#a*sqrt(3)#) \\to u = #a*sqrt(3)#",
+          "skill": "i_sub_def",
+          "why": "$e^{\\ln p} = p$.",
+          "ask": "Berapa $u$ di kedua batas?"
+        },
+        {
+          "do": "Pakai rumus",
+          "line": "#c#\\int_{#a#}^{#a*sqrt(3)#} \\frac{du}{u^2 + #a#^2} = #c/a#\\left[\\tan^{-1}\\frac{u}{#a#}\\right]_{#a#}^{#a*sqrt(3)#}",
+          "skill": "x_invtrig_int",
+          "why": "$\\int \\frac{du}{u^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\frac{u}{a} + C$.",
+          "ask": "Kuadrat ditambah konstanta: rumus mana?"
+        },
+        {
+          "do": "Hitung",
+          "line": "#c/a#\\left(\\tan^{-1}\\sqrt{3} - \\tan^{-1}1\\right) = #c/a#\\left(\\frac{\\pi}{3} - \\frac{\\pi}{4}\\right)",
+          "skill": "x_invtrig",
+          "why": "$\\frac{\\pi}{3} - \\frac{\\pi}{4} = \\frac{\\pi}{12}$.",
+          "ask": "Sudut mana yang tangennya $\\sqrt{3}$ dan $1$?",
+          "a": "c*pi/(12*a)"
+        }
+      ],
+      "work": {
+        "integral": [
+          "c*exp(x)/(exp(2*x)+a*a)",
+          "x",
+          "log(a)",
+          "log(a*sqrt(3))"
+        ]
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "c": "2..7"
+      }
+    }
+  ]
+}

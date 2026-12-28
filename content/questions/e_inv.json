@@ -1,0 +1,30 @@
+{
+  "owner": "e_inv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $e^{\\ln #a#}$",
+      "ans": "a",
+      "bad": {
+        "exp(a)": "",
+        "log(a)": ""
+      },
+      "params": {
+        "a": "2..20"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $e^{#a#\\ln x}$ untuk $x > 0$.",
+      "ans": "x**a",
+      "bad": {
+        "a*x": "e_log_pow",
+        "x+a": ""
+      },
+      "pos": true,
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

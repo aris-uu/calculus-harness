@@ -1,0 +1,257 @@
+{
+  "owner": "p_mvt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Cari $c$ dalam teorema nilai rata-rata untuk $f(x)=#x*x+b*x#$ pada $[#a#, #a+2*d#]$.",
+      "ans": "a+d",
+      "bad": {
+        "2*a+2*d+b": [
+          "c_avg",
+          "Itu kemiringan rata-rata. Di mana $f'$ sama dengan nilai itu?"
+        ],
+        "2*d": [
+          "",
+          "Itu lebar selang. Masukkan ke $f'$ dan bandingkan dengan kemiringan rata-rata."
+        ]
+      },
+      "labels": [
+        "$c=$"
+      ],
+      "let": {
+        "z": "a+2*d",
+        "m": "a+z+b"
+      },
+      "where": "a!=d",
+      "steps": [
+        {
+          "do": "Periksa fungsi",
+          "line": "f\\ \\text{polinom pada }[#a#,#z#]",
+          "why": "Polinom kontinu di seluruh selang dan punya turunan di bagian dalam.",
+          "ask": "Apakah teorema berlaku?"
+        },
+        {
+          "do": "Hitung laju rata-rata",
+          "line": "m=\\frac{#z*z+b*z#-#a*a+b*a#}{#z#-#a#}=#m#",
+          "skill": "c_avg",
+          "why": "Selisih nilai ujung dibagi lebar selang.",
+          "ask": "Berapa perubahan nilai per satuan masukan?",
+          "a": "m",
+          "l": "m="
+        },
+        {
+          "do": "Hitung laju sesaat",
+          "skill": "t_lin",
+          "why": "Turunkan kedua suku.",
+          "ask": "Bagaimana mencari kemiringan garis singgung?",
+          "a": "2*x+b",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Samakan laju",
+          "why": "Selesaikan $2c+#b#=#m#$. Hasilnya ada di antara $#a#$ dan $#z#$.",
+          "ask": "Untuk $x$ mana kedua kemiringan sama?",
+          "a": "a+d",
+          "l": "c="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x*x+b*x",
+          "f'(x)": "2*x+b",
+          "m": "m",
+          "c": "a+d"
+        },
+        "solve": [
+          "c",
+          [
+            "a+d"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..4",
+        "d": "1..3",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Posisi kereta $s(t)$ kontinu pada $[0,#d#]$ dan terdiferensialkan di bagian dalam. Dalam $#d#$ detik posisinya berubah dari $#a#$ m menjadi $#a+d*v#$ m. Apa yang pasti terjadi?",
+      "right": "Ada saat di antara kedua waktu itu dengan kecepatan $#v#$ m/s.",
+      "wrongs": [
+        [
+          "Kecepatan selalu $#v#$ m/s.",
+          "",
+          "Kereta bisa mempercepat lalu memperlambat geraknya dengan rata-rata yang sama."
+        ],
+        [
+          "Kecepatan tepat $#v#$ m/s saat $t=#d/2#$.",
+          "",
+          "Teorema menjamin suatu saat di bagian dalam. Adakah syarat yang menentukan waktunya secara tepat?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hitung kecepatan rata-rata",
+          "skill": "c_avg",
+          "why": "Bagi perpindahan $#d*v#$ m dengan waktu $#d#$ detik.",
+          "ask": "Berapa perpindahan per detik?",
+          "a": "v",
+          "l": "v_{\\text{rata-rata}}="
+        },
+        {
+          "do": "Tafsirkan teorema",
+          "line": "\\exists c\\in(0,#d#):\\ s'(c)=#v#",
+          "why": "Karena kedua syarat terpenuhi, kecepatan sesaat mencapai nilai rata-rata setidaknya sekali di bagian dalam.",
+          "ask": "Apa yang dijamin tentang kecepatan sesaat?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "d": [
+          4,
+          6,
+          8
+        ],
+        "v": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Fungsi $f$ terdiferensialkan di seluruh garis real, $f(1)=#a#$, dan $f'(x)\\le #b#$. Berapa nilai terbesar yang mungkin untuk $f(#d+1#)$?",
+      "ans": "a+b*d",
+      "bad": {
+        "b*d": [
+          "",
+          "Itu batas kenaikan. Berapa nilai awal yang harus ikut dihitung?"
+        ],
+        "a+b*(d+1)": [
+          "c_avg",
+          "Mulai dari $x=1$, berapa lebar selang sampai $x=#d+1#$?"
+        ]
+      },
+      "labels": [
+        "$f(#d+1#)_{\\max}=$"
+      ],
+      "steps": [
+        {
+          "do": "Ukur selang",
+          "skill": "c_avg",
+          "why": "Kurangi $#d+1#$ dengan $1$.",
+          "ask": "Berapa perubahan masukan?",
+          "a": "d",
+          "l": "\\Delta x="
+        },
+        {
+          "do": "Batasi kenaikan",
+          "line": "f(#d+1#)-#a#=#d# f'(c)\\le #b*d#",
+          "why": "Untuk suatu $c$ di dalam selang, kenaikan sama dengan lebar selang dikali $f'(c)$.",
+          "ask": "Apa akibat batas atas turunan?"
+        },
+        {
+          "do": "Uji ketercapaian",
+          "why": "Tambahkan nilai awal. Garis $f(x)=#a#+#b#(x-1)$ mencapai batas itu.",
+          "ask": "Dapatkah batas itu dicapai?",
+          "a": "a+b*d",
+          "l": "f(#d+1#)_{\\max}="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\Delta x": "d",
+          "\\Delta f_{\\max}": "b*d"
+        }
+      },
+      "params": {
+        "a": "2..8",
+        "b": "2..6",
+        "d": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Cari $c$ dalam teorema nilai rata-rata untuk $f(x)=\\dfrac{#k#}{x}$ pada $[#m#, #n#]$.",
+      "ans": "m*t",
+      "bad": {
+        "(m+n)/2": [
+          "",
+          "Itu titik tengah selang. Bandingkan $f'$ di sana dengan kemiringan rata-rata."
+        ],
+        "-k/(m*n)": [
+          "c_avg",
+          "Itu kemiringan rata-rata. Di mana $f'$ sama dengan nilai itu?"
+        ],
+        "m*n": [
+          "a_sqrt",
+          "Itu $c^2$. Berapa $c$?"
+        ]
+      },
+      "labels": [
+        "$c=$"
+      ],
+      "pos": true,
+      "let": {
+        "n": "m*t*t"
+      },
+      "steps": [
+        {
+          "do": "Periksa syarat",
+          "line": "0\\notin[#m#,#n#]",
+          "why": "$f$ hanya bermasalah di $x=0$, yang ada di luar selang. Jadi $f$ kontinu dan punya turunan.",
+          "ask": "Apakah teorema berlaku?"
+        },
+        {
+          "do": "Hitung laju rata-rata",
+          "skill": "c_avg",
+          "why": "$\\frac{#k#}{#n#}-\\frac{#k#}{#m#}=-\\frac{#k*(n-m)#}{#m*n#}$, lalu bagi dengan $#n-m#$.",
+          "ask": "Berapa $\\frac{f(#n#)-f(#m#)}{#n#-#m#}$?",
+          "a": "-k/(m*n)",
+          "l": "m="
+        },
+        {
+          "do": "Hitung laju sesaat",
+          "skill": "t_pow",
+          "why": "Pangkat turun ke depan, lalu berkurang satu.",
+          "ask": "Berapa turunan $#k#x^{-1}$?",
+          "a": "-k/x**2",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Samakan laju",
+          "why": "Dari $-\\frac{#k#}{c^2}=-\\frac{#k#}{#m*n#}$, kedua penyebut harus sama.",
+          "ask": "Berapa $c^2$ jika $f'(c)=#-k/(m*n)#$?",
+          "a": "m*n",
+          "l": "c^2="
+        },
+        {
+          "do": "Pilih akar",
+          "skill": "a_sqrt",
+          "why": "$-#m*t#$ di luar $(#m#,#n#)$. Titik $c=#m*t#$ bukan titik tengah selang.",
+          "ask": "Akar mana yang ada di dalam selang?",
+          "a": "m*t",
+          "l": "c="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "k/x",
+          "f'(x)": "-k/x**2",
+          "m": "-k/(m*n)",
+          "c": "m*t"
+        },
+        "solve": [
+          "c",
+          [
+            "m*t"
+          ]
+        ]
+      },
+      "params": {
+        "m": "1..4",
+        "t": "2..3",
+        "k": "1..6"
+      }
+    }
+  ]
+}

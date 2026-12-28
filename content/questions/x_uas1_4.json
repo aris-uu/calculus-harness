@@ -1,0 +1,75 @@
+{
+  "owner": "x_uas1_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tangki tabung tegak berjari-jari $#r# \\text{ m}$ dan tingginya $#H# \\text{ m}$ berisi air sedalam $#d# \\text{ m}$. Berat per satuan volume air $10 \\text{ kN/m}^3$. Berapa kerja (kJ) untuk memompa semua air ke bibir atas tangki?",
+      "ans": "10*pi*r*r*(H*d-Rational(d*d,2))",
+      "bad": {
+        "5*pi*r*r*d*d": [
+          "i_work_pump",
+          "Lapisan di ketinggian $y$ diangkat sejauh $#H# - y$, bukan $y$."
+        ],
+        "10*pi*r*r*d*H": [
+          "i_work_pump",
+          "Tidak semua air diangkat sejauh $#H#$ m. Yang dekat permukaan menempuh jarak lebih pendek."
+        ],
+        "5*pi*r*r*H*H": [
+          "i_work_pump",
+          "Tangkinya tidak penuh. Lapisan air hanya ada dari $y = 0$ sampai $y = #d#$."
+        ],
+        "10*r*r*(H*d-Rational(d*d,2))": [
+          "d_vol_cyl",
+          "Luas lapisannya $\\pi r^2$. Ke mana $\\pi$?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$W =$"
+      ],
+      "where": "d<H and d*d!=2*H*d-H*H and H*H!=2*H*d-d*d",
+      "steps": [
+        {
+          "do": "Ambil satu lapisan",
+          "line": "\\Delta V = \\pi(#r#)^2\\,\\Delta y = #r*r#\\pi\\,\\Delta y",
+          "skill": "d_vol_cyl",
+          "why": "Ukur $y$ dari dasar tangki.",
+          "ask": "Berapa volume lapisan tipis setinggi $\\Delta y$?"
+        },
+        {
+          "do": "Berat dan jaraknya",
+          "line": "\\Delta F = #10*r*r#\\pi\\,\\Delta y, \\quad \\text{jarak} = #H# - y",
+          "skill": "i_work_pump",
+          "why": "Dari $y$ sampai bibir di $#H#$.",
+          "ask": "Seberapa jauh lapisan di ketinggian $y$ harus diangkat?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "W = #10*r*r#\\pi\\int_0^{#d#} (#H# - y)\\,dy",
+          "skill": "i_work_pump",
+          "why": "Dari dasar sampai kedalaman $#d#$ m.",
+          "ask": "Dari mana sampai mana ada air?"
+        },
+        {
+          "do": "Hitung",
+          "line": "W = #10*r*r#\\pi\\left[#H#y - \\frac{y^2}{2}\\right]_0^{#d#}",
+          "skill": "i_ftc2",
+          "why": "$#H*d# - #Rational(d*d,2)# = #H*d-Rational(d*d,2)#$. Satuannya $\\text{kN}\\cdot\\text{m} = \\text{kJ}$.",
+          "ask": "Berapa kerjanya?",
+          "a": "10*pi*r*r*(H*d-Rational(d*d,2))",
+          "l": "W ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "W": "10*pi*r*r*(H*d-Rational(d*d,2))"
+        }
+      },
+      "params": {
+        "r": "1..3",
+        "H": "3..6",
+        "d": "2..5"
+      }
+    }
+  ]
+}

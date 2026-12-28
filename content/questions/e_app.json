@@ -1,0 +1,33 @@
+{
+  "owner": "e_app",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Populasi $P(t) = #a#e^{#d:k/100#t}$. Kapan populasinya menjadi dua kali semula? Tulis dengan $\\ln$.",
+      "ans": "100*log(2)/k",
+      "bad": {
+        "Rational(200,k)": "",
+        "log(2)*k/100": "b_eq1"
+      },
+      "labels": [
+        "$t =$"
+      ],
+      "params": {
+        "a": [
+          100,
+          200,
+          500,
+          1000
+        ],
+        "k": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          20
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "owner": "t_chain_tab",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $g(#c#) = #d#$, $g'(#c#) = #p#$, $f'(#c#) = #r#$, $f(#d#) = #w#$, dan $f'(#d#) = #v#$. Jika $F(x) = f(g(x))$, berapa $F'(#c#)$?",
+      "ans": "v*p",
+      "bad": {
+        "r*p": [
+          "",
+          "Itu $f'(#c#) \\cdot g'(#c#)$. Masukan $f$ di sini bukan $#c#$: berapa $g(#c#)$?"
+        ],
+        "v": [
+          "t_chain",
+          "$f'(g(#c#))$ sudah benar. Masih harus dikali $g'(#c#)$."
+        ],
+        "w": [
+          "t_at",
+          "Itu $F(#c#)$, nilainya. Yang ditanya turunannya."
+        ],
+        "w*p": [
+          "t_chain",
+          "Fungsi luarnya juga harus diturunkan: pakai $f'(#d#)$, bukan $f(#d#)$."
+        ]
+      },
+      "where": "c!=d and r!=v",
+      "steps": [
+        {
+          "do": "Tulis aturannya",
+          "line": "F'(#c#) = f'(g(#c#)) \\cdot g'(#c#)",
+          "skill": "t_chain",
+          "why": "Turunkan luarnya dengan isi dibiarkan, lalu kalikan turunan dalamnya.",
+          "ask": "Bagaimana aturan rantai untuk $f(g(x))$ di $x = #c#$?"
+        },
+        {
+          "do": "Cari masukan f",
+          "line": "g(#c#) = #d#",
+          "skill": "c_comp",
+          "why": "$f$ menerima $g(#c#)$, bukan $#c#$.",
+          "ask": "Bilangan apa yang masuk ke $f$?"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "line": "F'(#c#) = f'(#d#) \\cdot g'(#c#) = (#v#)(#p#) = #v*p#",
+          "skill": "a_neg_mul",
+          "why": "$f'(#c#) = #r#$ tidak dipakai sama sekali.",
+          "ask": "Berapa $f'(#d#) \\cdot g'(#c#)$?",
+          "a": "v*p",
+          "l": "F'(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "g(#c#)": "d",
+          "f'(#d#)": "v",
+          "g'(#c#)": "p",
+          "F'(#c#)": "v*p"
+        }
+      },
+      "first": {
+        "c": 2,
+        "d": 5,
+        "p": 4,
+        "r": 6,
+        "v": 3,
+        "w": 8
+      },
+      "params": {
+        "c": "1..4",
+        "d": "1..6",
+        "p": [
+          -3,
+          2,
+          4,
+          5
+        ],
+        "r": [
+          -2,
+          3,
+          6
+        ],
+        "v": [
+          -4,
+          3,
+          7
+        ],
+        "w": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $F(x) = f(x^2)$ dan $f'(#c*c#) = #m#$. Berapa $F'(#c#)$?",
+      "ans": "2*c*m",
+      "bad": {
+        "m": [
+          "t_chain",
+          "$f'(#c*c#)$ sudah tepat. Isinya $x^2$, jadi masih harus dikali turunannya di $x = #c#$."
+        ],
+        "c*c*m": [
+          "t_chain",
+          "Yang mengalikan adalah turunan $x^2$, bukan $x^2$ itu sendiri."
+        ],
+        "2*c*c*m": [
+          "t_at",
+          "Turunan $x^2$ dihitung di $x = #c#$, bukan di $#c*c#$."
+        ],
+        "2*m": [
+          "t_pow",
+          "Turunan $x^2$ adalah $2x$. Berapa nilainya di $x = #c#$?"
+        ]
+      },
+      "where": "m!=c and m!=2*c",
+      "steps": [
+        {
+          "do": "Turunkan",
+          "line": "F'(x) = f'(x^2) \\cdot 2x",
+          "skill": "t_chain",
+          "why": "Luar: $f$. Dalam: $x^2$.",
+          "ask": "Apa rumus $F'(x)$?"
+        },
+        {
+          "do": "Masukkan x",
+          "line": "F'(#c#) = f'(#c*c#) \\cdot #2*c# = #m# \\cdot #2*c# = #2*c*m#",
+          "skill": "a_neg_mul",
+          "why": "Masukan $f'$ adalah $#c#^2 = #c*c#$, sedangkan $2x$ dihitung di $x = #c#$.",
+          "ask": "Berapa $x^2$ dan $2x$ di $x = #c#$?",
+          "a": "2*c*m",
+          "l": "F'(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "x**2",
+          "du/dx": "2*x",
+          "F'(#c#)": "2*c*m"
+        }
+      },
+      "first": {
+        "c": 3,
+        "m": 4
+      },
+      "params": {
+        "c": "2..6",
+        "m": [
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "$f$ sembarang fungsi yang punya turunan. Pasangkan dengan turunannya.",
+      "pairs": [
+        [
+          "$f(#n#x)$",
+          "$#n#f'(#n#x)$"
+        ],
+        [
+          "$#n#f(x)$",
+          "$#n#f'(x)$"
+        ],
+        [
+          "$\\big(f(x)\\big)^{#n#}$",
+          "$#n#\\big(f(x)\\big)^{#n-1#}f'(x)$"
+        ],
+        [
+          "$f(x^{#n#})$",
+          "$#n#x^{#n-1#}f'(x^{#n#})$"
+        ]
+      ],
+      "extra": [
+        "$f'(#n#x)$"
+      ],
+      "msg": "Tentukan mana yang di luar dan mana yang di dalam. Apa yang ada di dalam $f$ tetap ada di dalam $f'$.",
+      "params": {
+        "n": "3..14"
+      }
+    }
+  ]
+}

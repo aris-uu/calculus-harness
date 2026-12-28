@@ -1,0 +1,88 @@
+{
+  "owner": "d_verify",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan identitas (benar untuk semua $x$ yang terdefinisi)?",
+      "right": "$#s:r[0]#$",
+      "wrongs": [
+        [
+          "$\\sin x + \\cos x = 1$",
+          "d_pyid",
+          "Coba $x=45^\\circ$. Berapa jumlah kedua nilainya?"
+        ],
+        [
+          "$\\sin 2x = 2\\sin x$",
+          "d_trig_fn",
+          "Coba $x=90^\\circ$ pada kedua ruas."
+        ],
+        [
+          "$\\sqrt{1 - \\sin^2 x} = \\cos x$",
+          "b_rad_var",
+          "Coba $x=180^\\circ$. Bisakah akar kuadrat menghasilkan bilangan negatif?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bantah dengan contoh",
+          "line": "\\begin{aligned}x=45^\\circ&:\\ \\sin x+\\cos x=\\sqrt2\\\\x=90^\\circ&:\\ \\sin2x=0\\ne2\\\\x=180^\\circ&:\\ \\sqrt{1-0}=1\\ne-1\\end{aligned}",
+          "skill": "d_axis",
+          "why": "Satu sudut yang gagal sudah menggugurkan sebuah pilihan.",
+          "ask": "Sudut mana yang mudah dipakai untuk menguji tiap pilihan?"
+        },
+        {
+          "do": "Buktikan sisanya",
+          "line": "#s:r[1]#",
+          "skill": "d_simp",
+          "why": "Setiap langkah berlaku untuk semua $x$ yang terdefinisi.",
+          "ask": "Bagaimana mengubah ruas kiri menjadi ruas kanan?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "\\dfrac{\\sin x}{\\tan x} = \\cos x",
+            "\\frac{\\sin x}{\\tan x}=\\sin x\\cdot\\frac{\\cos x}{\\sin x}=\\cos x"
+          ],
+          [
+            "\\cos x \\tan x = \\sin x",
+            "\\cos x\\tan x=\\cos x\\cdot\\frac{\\sin x}{\\cos x}=\\sin x"
+          ],
+          [
+            "\\sec x \\cos x = 1",
+            "\\sec x\\cos x=\\frac{1}{\\cos x}\\cdot\\cos x=1"
+          ],
+          [
+            "(\\sin x + \\cos x)^2 = 1 + \\sin 2x",
+            "\\sin^2x+2\\sin x\\cos x+\\cos^2x=1+\\sin2x"
+          ],
+          [
+            "\\cos^2 x - \\sin^2 x = 1 - 2\\sin^2 x",
+            "\\cos^2x-\\sin^2x=(1-\\sin^2x)-\\sin^2x=1-2\\sin^2x"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana nilai $x$ yang membantah dugaan $\\sin(#a#x)=#a#\\sin x$ untuk semua $x$?",
+      "right": "$\\pi/2$",
+      "wrongs": [
+        [
+          "$0$",
+          "",
+          "Kedua ruas nol di sini."
+        ],
+        [
+          "$\\pi$",
+          "",
+          "Sinus setiap kelipatan bulat dari pi bernilai nol."
+        ]
+      ],
+      "msg": "Untuk $x=\\pi/2$, ruas kanan bernilai $#a#$, sementara nilai ruas kiri paling besar satu.",
+      "params": {
+        "a": "2..10"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "a_add",
+  "idea": "Jumlahkan satuan dengan satuan dan puluhan dengan puluhan. Setiap terkumpul sepuluh satuan, tukar dengan satu puluhan.",
+  "rule": "8+7=15=10+5",
+  "trap": "Kalau sudah menulis $5$ di tempat satuan, masih ada satu puluhan yang harus ikut dihitung.",
+  "ex": 1
+}

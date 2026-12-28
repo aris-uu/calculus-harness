@@ -1,0 +1,69 @@
+{
+  "owner": "p_opt_vars",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Kotak beralas persegi harus memuat tepat $#v#$ liter. Pasangan ukuran rusuk mana yang cukup untuk menggambarkan bentuknya sebelum memakai syarat volume?",
+      "right": "Sisi alas dan tinggi",
+      "wrongs": [
+        [
+          "Panjang dan lebar alas",
+          "",
+          "Keduanya sama panjang. Ukuran tegak mana yang belum tercatat?"
+        ],
+        [
+          "Tinggi dan volume",
+          "",
+          "Volume sudah ditetapkan dan bukan ukuran rusuk."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Baca bentuk alas",
+          "line": "\\text{panjang}=\\text{lebar}=x\\ \\text{dm}",
+          "why": "Satu ukuran cukup untuk alas persegi. Desimeter memudahkan karena satu liter sama dengan satu desimeter kubik.",
+          "ask": "Rusuk mana yang pasti sama?"
+        },
+        {
+          "do": "Lengkapi ukuran",
+          "line": "x,\\ x,\\ h\\quad(\\text{dm})",
+          "why": "Alas persegi tidak mengharuskan tinggi sama dengan sisi alas.",
+          "ask": "Apa yang belum diketahui dari alas?"
+        }
+      ],
+      "params": {
+        "v": "3..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dari tiap sudut karton $#a#\\times #b#$ cm dipotong persegi yang sama, lalu sisi karton dilipat ke atas. Besaran mana yang berubah dan langsung menjadi tinggi kotak?",
+      "right": "Sisi persegi yang dipotong",
+      "wrongs": [
+        [
+          "Luas satu potongan",
+          "a_units2",
+          "Luas diukur dalam sentimeter persegi. Satuan tinggi apa?"
+        ],
+        [
+          "Lebar karton semula",
+          "",
+          "Lebar awal sudah diketahui. Bagian mana yang terangkat saat dilipat?"
+        ]
+      ],
+      "msg": "Lipatan berjarak satu sisi potongan dari tepi. Jarak itulah tinggi setelah dilipat.",
+      "params": {
+        "a": [
+          20,
+          24,
+          28
+        ],
+        "b": [
+          30,
+          32,
+          36
+        ]
+      }
+    }
+  ]
+}

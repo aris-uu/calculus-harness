@@ -1,0 +1,142 @@
+{
+  "owner": "d_solve",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa tinggi segitiga ini?",
+      "ans": "Rational(c,2)",
+      "bad": {
+        "c*sqrt(3)/2": [
+          "d_special",
+          "Itu alasnya, yang memakai $\\cos30^\\circ$. Tinggi ada di depan sudut $30^\\circ$."
+        ],
+        "2*c": [
+          "",
+          "Sisi miringnya $#c#$. Bisakah tinggi melebihi sisi terpanjang?"
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "",
+          "height": "?",
+          "hyp": "#c#",
+          "angle": "30°"
+        }
+      },
+      "steps": [
+        {
+          "do": "Pilih perbandingan",
+          "line": "\\sin30^\\circ=\\frac{t}{#c#}",
+          "skill": "d_ratio",
+          "why": "Tinggi berada di depan sudut, dan sisi miringnya diketahui.",
+          "ask": "Perbandingan mana yang memuat sisi depan dan sisi miring?"
+        },
+        {
+          "do": "Masukkan nilai sinus",
+          "skill": "d_special",
+          "why": "Sisi di depan $30^\\circ$ selalu setengah sisi miring.",
+          "ask": "Berapa $\\sin30^\\circ$?",
+          "a": "Rational(1,2)",
+          "l": "\\sin30^\\circ ="
+        },
+        {
+          "do": "Bebaskan tinggi",
+          "line": "t=#c#\\cdot\\frac12=#c/2#",
+          "skill": "b_formula",
+          "why": "Mengalikan dengan $#c#$ membatalkan penyebutnya.",
+          "ask": "Dengan apa kedua ruas dikalikan?",
+          "a": "Rational(c,2)",
+          "l": "t ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\sin30^\\circ": "Rational(1,2)",
+          "t": "Rational(c,2)"
+        }
+      },
+      "params": {
+        "c": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          24,
+          30
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang menyatakan $h$ dalam $\\theta$?",
+      "right": "$h = #a#\\tan\\theta$",
+      "wrongs": [
+        [
+          "$h = #a#\\sin\\theta$",
+          "d_ratio",
+          "Rumus itu memakai $#a#$ sebagai sisi miring. Di mana letak $#a#$ pada gambar?"
+        ],
+        [
+          "$h = \\dfrac{#a#}{\\tan\\theta}$",
+          "b_formula",
+          "Mulai dari $\\tan\\theta=\\frac{h}{#a#}$. Operasi apa yang membebaskan $h$?"
+        ],
+        [
+          "$h = #a#\\cos\\theta$",
+          "d_ratio",
+          "$\\cos$ menghubungkan sisi samping dengan sisi miring. Apakah $h$ salah satunya?"
+        ]
+      ],
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#a#",
+          "height": "h",
+          "hyp": "",
+          "angle": "θ"
+        }
+      },
+      "steps": [
+        {
+          "do": "Kenali sisinya",
+          "line": "\\text{depan}=h,\\quad\\text{samping}=#a#",
+          "skill": "d_ratio",
+          "why": "Sisi miring tidak diketahui dan tidak ditanya.",
+          "ask": "Di mana letak $h$ dan $#a#$ terhadap $\\theta$?"
+        },
+        {
+          "do": "Pilih perbandingan",
+          "line": "\\tan\\theta=\\frac{h}{#a#}",
+          "skill": "d_ratio",
+          "why": "Hanya tangen dan kotangen yang tidak melibatkan sisi miring.",
+          "ask": "Perbandingan mana yang memakai kedua sisi itu?"
+        },
+        {
+          "do": "Bebaskan h",
+          "line": "h=#a#\\tan\\theta",
+          "skill": "b_formula",
+          "why": "Kalikan kedua ruas dengan $#a#$.",
+          "ask": "Bagaimana menghilangkan penyebutnya?"
+        }
+      ],
+      "params": {
+        "a": [
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          15,
+          20
+        ]
+      }
+    }
+  ]
+}

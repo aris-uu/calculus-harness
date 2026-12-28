@@ -1,0 +1,64 @@
+{
+  "owner": "c_one",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan fungsi satu-satu pada semua bilangan real?",
+      "right": "$y = x^3 #+a#$",
+      "wrongs": [
+        [
+          "$y = x^2 #+a#$",
+          "",
+          "Bandingkan nilai di $1$ dan $-1$."
+        ],
+        [
+          "$y = |x| #+a#$",
+          "",
+          "Apakah jarak $1$ dan $-1$ dari nol berbeda?"
+        ],
+        [
+          "$y = x^4 #+a#$",
+          "",
+          "Apa hasil memangkatkan $1$ dan $-1$ dengan empat?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Uji pasangan",
+          "line": "(-1)^2=1^2,\\quad\\lvert-1\\rvert=\\lvert1\\rvert,\\quad(-1)^4=1^4",
+          "why": "Menambah konstanta yang sama tidak membedakan dua hasil yang sama.",
+          "ask": "Pilihan mana yang memberi nilai sama di $1$ dan $-1$?"
+        },
+        {
+          "do": "Periksa kubik",
+          "line": "a<b\\Rightarrow a^3#+a#<b^3#+a#",
+          "skill": "c_read_inc",
+          "why": "Fungsi kubik $x^3$ terus naik di seluruh garis bilangan, begitu juga setelah digeser.",
+          "ask": "Mengapa fungsi yang tersisa tidak mengulang nilai?"
+        }
+      ],
+      "params": {
+        "a": [
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

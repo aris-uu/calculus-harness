@@ -1,0 +1,7 @@
+{
+  "skill": "b_rad_sum",
+  "idea": "Tanda akar bekerja seperti kurung, jadi jumlahkan dulu isinya. Bayangkan segitiga siku-siku: sisi miring $\\sqrt{a^2+b^2}$ selalu lebih pendek daripada $a+b$.",
+  "rule": "\\sqrt{9+16}=\\sqrt{25}=5,\\qquad\\sqrt9+\\sqrt{16}=7",
+  "trap": "Akar boleh dipecah pada perkalian, tidak pada penjumlahan.",
+  "ex": 1
+}

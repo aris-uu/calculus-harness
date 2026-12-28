@@ -1,0 +1,24 @@
+{
+  "owner": "f_geo",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Barisan $#a#, #a*r#, #a*r*r#, \\ldots$ Berapa suku ke-$#n#$?",
+      "ans": "a*r**(n-1)",
+      "bad": {
+        "a*r**n": "",
+        "a+(n-1)*(a*r-a)": "f_arith"
+      },
+      "where": "a*r**(n-1)<=330",
+      "params": {
+        "a": "1..7",
+        "r": "2..4",
+        "n": [
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

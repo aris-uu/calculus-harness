@@ -1,0 +1,43 @@
+{
+  "owner": "f_polar",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah titik polar $\\left(#r#, #t#\\right)$ ke koordinat Cartesius.",
+      "ans": [
+        "r*cos(t)",
+        "r*sin(t)"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "let": {
+        "t": "m*pi/2"
+      },
+      "params": {
+        "r": "2..12",
+        "m": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $r$ positif untuk titik Cartesius $(#a#, -#a#)$?",
+      "ans": "a*sqrt(2)",
+      "bad": {
+        "2*a": "b_rad_sum",
+        "0": ""
+      },
+      "labels": [
+        "$r =$"
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

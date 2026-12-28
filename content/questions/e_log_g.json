@@ -1,0 +1,35 @@
+{
+  "owner": "e_log_g",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana grafik $y = \\ln x$?",
+      "right": {
+        "$gen": "log_plot",
+        "args": {
+          "name": "log"
+        }
+      },
+      "wrongs": [
+        {
+          "$gen": "log_plot",
+          "args": {
+            "name": "exp"
+          }
+        },
+        {
+          "$gen": "log_plot",
+          "args": {
+            "name": "neg_log"
+          }
+        },
+        {
+          "$gen": "log_plot",
+          "args": {
+            "name": "log_neg"
+          }
+        }
+      ]
+    }
+  ]
+}

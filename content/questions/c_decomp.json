@@ -1,0 +1,82 @@
+{
+  "owner": "c_decomp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$y = (#a#x^2 - #b#)^{#n#}$ dapat ditulis $y = u^{#n#}$. Berapa $u$?",
+      "ans": "a*x**2-b",
+      "bad": {
+        "a*x**2": [
+          "",
+          "Apakah $-#b#$ juga berada dalam kurung yang dipangkatkan?"
+        ],
+        "x": [
+          "",
+          "Jika $u=x$, hasilnya hanya $x^{#n#}$. Bagian mana yang hilang?"
+        ]
+      },
+      "labels": [
+        "$u =$"
+      ],
+      "steps": [
+        {
+          "do": "Kenali operasi terakhir",
+          "line": "y=(\\,\\cdots\\,)^{#n#}",
+          "why": "Letak pangkat di luar kurung menunjukkan bahwa seluruh isi kurung dipangkatkan.",
+          "ask": "Operasi apa yang dilakukan terakhir?"
+        },
+        {
+          "do": "Baca isi kurung",
+          "why": "Memasukkan kembali $u$ ke $u^{#n#}$ harus memberi bentuk semula.",
+          "ask": "Apa yang harus menggantikan titik-titik?",
+          "a": "a*x**2-b",
+          "l": "u ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..7",
+        "n": "3..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $y = \\sqrt{x^2 + #a#}$, fungsi luar dan fungsi dalamnya adalah",
+      "right": "luar $\\sqrt{u}$, dalam $u = x^2 + #a#$",
+      "wrongs": [
+        [
+          "luar $u^2 + #a#$, dalam $u = \\sqrt{x}$",
+          "",
+          "Coba susun kembali. Apakah akar dilakukan paling akhir?"
+        ],
+        [
+          "luar $\\sqrt{u} + #a#$, dalam $u = x^2$",
+          "",
+          "Pada urutan itu $#a#$ berada di luar akar. Periksa panjang garis akar."
+        ],
+        [
+          "luar $u + #a#$, dalam $u = x^2$",
+          "",
+          "Urutan itu berhenti sebelum pengambilan akar."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tandai bagian dalam",
+          "line": "u=x^2+#a#",
+          "why": "Penjumlahan dilakukan sebelum akar diambil.",
+          "ask": "Apa saja yang dinaungi tanda akar?"
+        },
+        {
+          "do": "Baca bagian luar",
+          "line": "y=\\sqrt{u}",
+          "why": "Setelah seluruh isi akar diganti $u$, tinggal fungsi akar.",
+          "ask": "Operasi apa yang masih tersisa?"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    }
+  ]
+}

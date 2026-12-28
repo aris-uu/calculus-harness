@@ -1,0 +1,64 @@
+{
+  "owner": "x_uts1_3",
+  "questions": [
+    {
+      "kind": "order",
+      "prompt": "Urutkan bukti bahwa $\\displaystyle\\lim_{x \\to #c#} (#a*x+b#) = #a*c+b#$. Ada langkah yang tidak dipakai.",
+      "items": [
+        "Ambil $\\varepsilon > 0$ sebarang.",
+        "Pilih $\\delta = \\dfrac{\\varepsilon}{#a#}$.",
+        "Misalkan $0 < |#x-c#| < \\delta$.",
+        "Maka $|(#a*x+b#) - (#a*c+b#)| = |#a*x-a*c#| = #a#|#x-c#|$.",
+        "Karena $|#x-c#| < \\delta$, hasil itu kurang dari $#a#\\delta = \\varepsilon$."
+      ],
+      "extra": [
+        "Pilih $\\varepsilon = \\dfrac{\\delta}{#a#}$.",
+        "Pilih $\\delta = #a#\\varepsilon$."
+      ],
+      "where": "a*c+b>0",
+      "steps": [
+        {
+          "do": "Tentukan yang diberikan",
+          "line": "\\text{untuk setiap } \\varepsilon > 0",
+          "skill": "f_quant",
+          "why": "Definisinya: untuk setiap $\\varepsilon$ ada $\\delta$.",
+          "ask": "Mana yang diberikan lebih dulu, $\\varepsilon$ atau $\\delta$?"
+        },
+        {
+          "do": "Cari $\\delta$ di kertas buram",
+          "line": "|(#a*x+b#) - (#a*c+b#)| = #a#|#x-c#| < \\varepsilon \\iff |#x-c#| < \\frac{\\varepsilon}{#a#}",
+          "skill": "b_fac_gcf",
+          "why": "Keluarkan faktor $#a#$ dari selisihnya.",
+          "ask": "Seberapa dekat $x$ harus ke $#c#$?"
+        },
+        {
+          "do": "Pilih $\\delta$",
+          "line": "\\delta = \\frac{\\varepsilon}{#a#}",
+          "skill": "l_def",
+          "why": "Di bukti, $\\delta$ langsung disebut setelah $\\varepsilon$.",
+          "ask": "$\\delta$ mana yang cukup kecil?"
+        },
+        {
+          "do": "Tulis implikasinya",
+          "line": "0 < |#x-c#| < \\delta \\;\\Rightarrow\\; #a#|#x-c#| < #a#\\delta = \\varepsilon",
+          "skill": "l_def",
+          "why": "Bukti berjalan dari jarak $x$ ke jarak $f(x)$, bukan sebaliknya.",
+          "ask": "Apa yang harus dibuktikan dari pilihan itu?"
+        }
+      ],
+      "msg": "$\\varepsilon$ datang lebih dulu, karena $\\delta$ dipilih untuk menjawabnya. Dengan $\\delta = #a#\\varepsilon$, selisihnya hanya dijamin kurang dari $#a*a#\\varepsilon$.",
+      "params": {
+        "a": "2..6",
+        "b": [
+          -5,
+          -3,
+          -1,
+          1,
+          2,
+          4
+        ],
+        "c": "1..4"
+      }
+    }
+  ]
+}

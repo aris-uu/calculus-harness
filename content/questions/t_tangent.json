@@ -1,0 +1,237 @@
+{
+  "owner": "t_tangent",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan persamaan garis singgung $y = #x**2+b*x+d#$ di $x = #c#$.",
+      "ans": "(2*c+b)*(x-c)+c*c+b*c+d",
+      "bad": {
+        "(2*x+b)*(x-c)+c*c+b*c+d": [
+          "t_at",
+          "Kemiringannya masih memuat $x$, jadi itu bukan garis lurus. Hitung dulu $f'(#c#)$."
+        ],
+        "(2*c+b)*x+c*c+b*c+d": [
+          "c_line_pt",
+          "Kemiringannya benar. Coba masukkan $x = #c#$: apakah garismu melewati titik singgungnya?"
+        ],
+        "(c*c+b*c+d)*(x-c)+2*c+b": [
+          "t_notation",
+          "Tertukar: kemiringan adalah $f'(#c#)$, tinggi titiknya $f(#c#)$."
+        ],
+        "(2*c+b)*(x-c)": [
+          "c_line_pt",
+          "Kemiringannya benar, tetapi garis ini memotong sumbu-$x$ di $#c#$. Tinggi titik singgungnya $f(#c#)$ belum ditambahkan."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "where": "abs(2*c+b)>1 and c*c+b*c+d not in (0,2*c+b)",
+      "steps": [
+        {
+          "do": "Titik singgung",
+          "skill": "c_fn_eval",
+          "why": "Garisnya menyentuh grafik di $(#c#, #c*c+b*c+d#)$.",
+          "ask": "Berapa tinggi grafik di $x = #c#$?",
+          "a": "c*c+b*c+d",
+          "l": "f(#c#) ="
+        },
+        {
+          "do": "Turunan",
+          "skill": "t_lin",
+          "why": "Rumus kemiringan di setiap titik.",
+          "ask": "Apa rumus $f'(x)$?",
+          "a": "2*x+b",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Kemiringan di titik itu",
+          "skill": "t_at",
+          "why": "Kemiringan garis singgung harus satu bilangan.",
+          "ask": "Berapa $f'(x)$ kalau $x = #c#$?",
+          "a": "2*c+b",
+          "l": "f'(#c#) ="
+        },
+        {
+          "do": "Tulis garisnya",
+          "line": "y = #c*c+b*c+d# #+2*c+b#(x #+-c#)",
+          "skill": "c_line_pt",
+          "why": "Garis lewat $(#c#, #c*c+b*c+d#)$ dengan kemiringan $#2*c+b#$.",
+          "ask": "Garis lewat satu titik dengan kemiringan yang diketahui: bagaimana rumusnya?"
+        },
+        {
+          "do": "Rapikan",
+          "skill": "b_like",
+          "why": "Jabarkan kurungnya dan gabungkan bilangannya.",
+          "ask": "Bagaimana bentuk $y = mx + c$-nya?",
+          "a": "(2*c+b)*x-c*c+d",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(#c#)": "c*c+b*c+d",
+          "f'(x)": "2*x+b",
+          "f'(#c#)": "2*c+b",
+          "y": "(2*c+b)*(x-c)+c*c+b*c+d"
+        }
+      },
+      "first": {
+        "b": 3,
+        "c": 1,
+        "d": 2
+      },
+      "params": {
+        "b": [
+          -5,
+          -4,
+          -3,
+          -1,
+          2,
+          3
+        ],
+        "c": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "d": [
+          -3,
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan persamaan garis singgung $y = \\dfrac{#k*c*c#}{x}$ di $x = #c#$.",
+      "ans": "2*k*c-k*x",
+      "bad": {
+        "k*x": [
+          "t_powfr",
+          "Periksa tanda turunannya. Grafik $\\dfrac{#k*c*c#}{x}$ di $x = #c#$ sedang naik atau turun?"
+        ],
+        "k*c-k*x": [
+          "c_line_pt",
+          "Kemiringannya benar. Coba masukkan $x = #c#$: apakah garismu melewati titik singgungnya?"
+        ],
+        "k*c-k*c*c/x**2*(x-c)": [
+          "t_at",
+          "Kemiringannya masih memuat $x$. Masukkan dulu $x = #c#$ ke turunannya."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Titik singgung",
+          "skill": "c_fn_eval",
+          "why": "$\\frac{#k*c*c#}{#c#} = #k*c#$.",
+          "ask": "Berapa tinggi grafik di $x = #c#$?",
+          "a": "k*c",
+          "l": "f(#c#) ="
+        },
+        {
+          "do": "Turunan",
+          "skill": "t_powfr",
+          "why": "$#k*c*c#x^{-1}$ menjadi $-#k*c*c#x^{-2}$.",
+          "ask": "Apa turunan $#k*c*c#x^{-1}$?",
+          "a": "-k*c*c/x**2",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Kemiringan",
+          "skill": "t_at",
+          "why": "$-\\frac{#k*c*c#}{#c*c#} = #-k#$.",
+          "ask": "Berapa $f'(#c#)$?",
+          "a": "-k",
+          "l": "f'(#c#) ="
+        },
+        {
+          "do": "Tulis garisnya",
+          "line": "y = #k*c# #-k*x# + #k*c# = #2*k*c-k*x#",
+          "skill": "c_line_pt",
+          "why": "Garis lewat $(#c#, #k*c#)$ dengan kemiringan $#-k#$: $y = #k*c# + (#-k#)(x - #c#)$.",
+          "ask": "Garis lewat $(#c#, #k*c#)$ dengan kemiringan $#-k#$: apa persamaannya?",
+          "a": "2*k*c-k*x",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(#c#)": "k*c",
+          "f'(x)": "-k*c*c/x**2",
+          "f'(#c#)": "-k",
+          "y": "2*k*c-k*x"
+        }
+      },
+      "first": {
+        "k": 3,
+        "c": 2
+      },
+      "params": {
+        "k": "2..5",
+        "c": "1..4"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Hitung kemiringan garis singgung $y = #s:e[1]#$ di titik $P$, lalu putar garisnya sampai kemiringannya tepat.",
+      "plot": {
+        "x": [
+          -5,
+          5
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          "e[0]*(x**3/3-x)+b"
+        ],
+        "pts": [
+          [
+            "c",
+            "e[0]*(c**3/3-c)+b",
+            "P"
+          ]
+        ]
+      },
+      "task": {
+        "t": "slope",
+        "at": "c",
+        "ok": "e[0]*(c*c-1)",
+        "tol": 0.2
+      },
+      "msg": "Turunannya $#e[0]*(x**2-1)#$. Di $x = #c#$ nilainya $#e[0]*(c*c-1)#$.",
+      "params": {
+        "e": [
+          [
+            1,
+            "\\frac{1}{3}x^3 - x"
+          ],
+          [
+            -1,
+            "x - \\frac{1}{3}x^3"
+          ]
+        ],
+        "b": [
+          0
+        ],
+        "c": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

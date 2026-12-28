@@ -1,0 +1,22 @@
+{
+  "owner": "f_ellipse",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Di $x$ positif berapa elips $\\dfrac{x^2}{#a*a#} + \\dfrac{y^2}{#b*b#} = 1$ memotong sumbu-$x$?",
+      "ans": "a",
+      "bad": {
+        "a*a": "a_sqrt",
+        "b": ""
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a!=b",
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    }
+  ]
+}

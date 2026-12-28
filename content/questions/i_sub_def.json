@@ -1,0 +1,105 @@
+{
+  "owner": "i_sub_def",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Gunakan $u=x^2+#a#$ untuk menghitung $\\int_0^{#b#}2x(x^2+#a#)^2\\,dx$.",
+      "ans": "(B**3-a**3)/3",
+      "bad": {
+        "b**3/3": [
+          "",
+          "Kamu masih memakai batas $x$, yaitu $0$ dan $#b#$. Berapa $u$ di kedua batas itu?"
+        ],
+        "B**3/3": [
+          "i_ftc2",
+          "Nilai di batas atas benar. Di batas bawah $x=0$. Berapa $u$ di sana?"
+        ]
+      },
+      "let": {
+        "B": "a+b**2"
+      },
+      "steps": [
+        {
+          "do": "Cari $du$",
+          "line": "du=2x\\,dx",
+          "skill": "t_diff",
+          "why": "Turunan $x^2+#a#$ adalah $2x$. Di soal memang ada $2x\\,dx$.",
+          "ask": "Berapa $du$ kalau $u=x^2+#a#$?"
+        },
+        {
+          "do": "Ganti batasnya",
+          "line": "u(0)=#a#,\\qquad u(#b#)=#B#",
+          "why": "Masukkan ke $u=x^2+#a#$: $0^2+#a#=#a#$ dan $#b#^2+#a#=#B#$.",
+          "ask": "Berapa $u$ saat $x=0$, dan berapa saat $x=#b#$?"
+        },
+        {
+          "do": "Tulis semuanya dalam $u$",
+          "line": "\\int_0^{#b#}2x(x^2+#a#)^2\\,dx=\\int_{#a#}^{#B#}u^2\\,du",
+          "skill": "i_sub",
+          "why": "$(x^2+#a#)^2$ menjadi $u^2$, dan $2x\\,dx$ menjadi $du$.",
+          "ask": "Menjadi apa $(x^2+#a#)^2$, dan menjadi apa $2x\\,dx$?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "\\left[\\frac{u^3}{3}\\right]_{#a#}^{#B#}",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $3$, lalu dibagi $3$.",
+          "ask": "Apa antiturunan $u^2$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "\\frac{#B#^3-#a#^3}{3}=\\frac{#B**3#-#a**3#}{3}=#(B**3-a**3)/3#",
+          "skill": "i_ftc2",
+          "why": "Batasnya sudah dalam $u$, jadi langsung dimasukkan ke $u$.",
+          "ask": "Berapa hasilnya setelah $#B#$ dan $#a#$ dimasukkan?",
+          "a": "(B**3-a**3)/3"
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "x**2+a"
+        },
+        "integral": [
+          "2*x*(x**2+a)**2",
+          "x",
+          0,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "1..5",
+        "b": "1..3"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Ketuk baris pertama yang salah saat menghitung $I=\\int_0^1 #a#(#b#-#a#x)^3\\,dx$.",
+      "lines": [
+        "u=#b#-#a#x",
+        "du=-#a#\\,dx",
+        "I=-\\int_0^1 u^3\\,du"
+      ],
+      "wrong": 2,
+      "fix": "I=-\\int_{#b#}^{#b-a#}u^3\\,du",
+      "msg": "$0$ dan $1$ adalah batas $x$. Batas untuk $u=#b#-#a#x$ adalah $u(0)=#b#$ dan $u(1)=#b-a#$.",
+      "params": {
+        "a": "2..4",
+        "b": "5..9"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Urutkan langkah untuk menghitung $\\int_0^{\\pi/2}\\sin^{#j#}x\\cos x\\,dx$ dengan mengganti batasnya.",
+      "items": [
+        "Ambil $u=\\sin x$, jadi $du=\\cos x\\,dx$.",
+        "Ganti batasnya: $u(0)=0$ dan $u(\\pi/2)=1$.",
+        "Tulis integralnya dalam $u$: $\\int_0^1 u^{#j#}\\,du$.",
+        "Hitung $\\left[\\dfrac{u^{#j+1#}}{#j+1#}\\right]_0^1=#1/(j+1)#$."
+      ],
+      "msg": "Batas yang baru dihitung dari rumus $u$, jadi $u$ dipilih lebih dulu. Hasil akhirnya langsung didapat tanpa kembali ke $x$.",
+      "params": {
+        "j": "2..7"
+      }
+    }
+  ]
+}

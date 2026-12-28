@@ -1,0 +1,125 @@
+{
+  "owner": "x_k19_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah kotak tanpa tutup dengan alas persegi harus bervolume $#V# \\text{ m}^3$. Berapa ukuran kotak yang membutuhkan bahan paling sedikit? Tulis nilai eksak dalam meter.",
+      "ans": [
+        "(2*V)**Rational(1,3)",
+        "Rational(V,4)**Rational(1,3)"
+      ],
+      "bad": {
+        "V**Rational(1,3)": [
+          "d_surf",
+          "Itu ukuran terbaik untuk kotak yang bertutup. Kotak ini hanya punya satu alas dan empat sisi."
+        ],
+        "(4*V)**Rational(1,3)": [
+          "b_eq_frac",
+          "Persamaannya benar: $2x = \\frac{#4*V#}{x^2}$. Berapa $x^3$?"
+        ],
+        "sqrt(2*V)": [
+          "b_exp_quot",
+          "Kalikan $2x = \\frac{#4*V#}{x^2}$ dengan $x^2$. Pangkat berapa yang muncul di kiri?"
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "sisi alas $x =$",
+        "tinggi $h =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis kendalanya",
+          "line": "x^2h = #V# \\;\\Rightarrow\\; h = \\frac{#V#}{x^2}",
+          "skill": "c_model_c",
+          "why": "Volumenya harus tetap $#V#$. Yang boleh diubah hanya bentuk kotaknya.",
+          "ask": "Besaran apa yang tidak boleh berubah?"
+        },
+        {
+          "do": "Tulis tujuannya",
+          "line": "A = x^2 + 4xh",
+          "skill": "d_surf",
+          "why": "Bahan = luas satu alas ditambah empat sisi tegak. Tidak ada tutup.",
+          "ask": "Besaran apa yang dibuat sekecil mungkin?"
+        },
+        {
+          "do": "Jadikan satu variabel",
+          "line": "A = x^2 + \\frac{#4*V#}{x}",
+          "skill": "p_opt_model",
+          "why": "$4x\\cdot\\frac{#V#}{x^2} = \\frac{#4*V#}{x}$, dengan $x > 0$.",
+          "ask": "Bagaimana menghilangkan $h$?",
+          "a": "x**2+4*V/x",
+          "l": "A(x) ="
+        },
+        {
+          "do": "Turunkan",
+          "line": "A' = 2x - \\frac{#4*V#}{x^2}",
+          "skill": "t_pow",
+          "why": "$\\frac{#4*V#}{x} = #4*V#x^{-1}$.",
+          "ask": "Berapa $A'(x)$?",
+          "a": "2*x-4*V/x**2",
+          "l": "A'(x) ="
+        },
+        {
+          "do": "Selesaikan $A' = 0$",
+          "line": "2x^3 = #4*V# \\;\\Rightarrow\\; x = \\sqrt[3]{#2*V#}",
+          "skill": "a_cbrt",
+          "why": "Kalikan kedua ruas dengan $x^2$.",
+          "ask": "Berapa $x$?",
+          "a": "(2*V)**Rational(1,3)",
+          "l": "x ="
+        },
+        {
+          "do": "Pastikan minimum",
+          "line": "A'' = 2 + \\frac{#8*V#}{x^3} > 0",
+          "skill": "p_opt",
+          "why": "$A$ cekung ke atas untuk semua $x > 0$, dan titik kritisnya hanya satu.",
+          "ask": "Mengapa ini minimum, bukan maksimum?"
+        },
+        {
+          "do": "Hitung tingginya",
+          "line": "h = \\frac{#V#}{x^2} = \\frac{x}{2} = \\sqrt[3]{#Rational(V,4)#}",
+          "skill": "b_formula",
+          "why": "$x^3 = #2*V#$, jadi $\\frac{#V#}{x^2} = \\frac{x^3}{2x^2} = \\frac{x}{2}$.",
+          "ask": "Berapa $h$?",
+          "a": "Rational(V,4)**Rational(1,3)",
+          "l": "h ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "h": "V/x**2",
+          "A": "x**2+4*V/x",
+          "A'": "2*x-4*V/x**2"
+        },
+        "solve": [
+          "x",
+          [
+            "(2*V)**Rational(1,3)"
+          ]
+        ]
+      },
+      "first": {
+        "V": 9
+      },
+      "params": {
+        "V": [
+          9,
+          4,
+          32,
+          108,
+          3,
+          5,
+          6,
+          7,
+          10,
+          12,
+          14,
+          15,
+          18,
+          20
+        ]
+      }
+    }
+  ]
+}

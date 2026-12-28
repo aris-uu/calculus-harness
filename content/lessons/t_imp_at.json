@@ -1,0 +1,7 @@
+{
+  "skill": "t_imp_at",
+  "idea": "Cari dulu rumus $y'$, yang biasanya memuat $x$ dan $y$. Setelah itu baru masukkan kedua koordinat titiknya. Koordinat titik memberi tahu di mana, persamaan kurva memberi tahu seberapa miring.",
+  "rule": "\\text{kurva} \\;\\to\\; y' = \\ldots \\;\\to\\; \\text{masukkan } (x_0, y_0)",
+  "trap": "Membagi koordinatnya. Di $(3, 4)$ pada $x^2 + y^2 = 25$, $\\dfrac{4}{3}$ adalah kemiringan jari-jari, bukan kemiringan garis singgungnya.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "t_slopeat",
+  "idea": "Sekarang kemiringannya diketahui dan titiknya dicari. Samakan $f'(x)$ dengan kemiringan itu, lalu selesaikan untuk $x$. Garis singgung mendatar berarti $f'(x) = 0$.",
+  "rule": "f'(x) = m \\;\\Rightarrow\\; x = \\ldots",
+  "trap": "Menyelesaikan $f(x) = 0$. Itu mencari tempat grafik memotong sumbu-$x$, bukan tempat garis singgungnya mendatar.",
+  "ex": 1
+}

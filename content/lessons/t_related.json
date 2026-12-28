@@ -1,0 +1,7 @@
+{
+  "skill": "t_related",
+  "idea": "Dua besaran dihubungkan oleh satu persamaan yang berlaku setiap saat, jadi lajunya juga terhubung. Turunkan persamaannya terhadap $t$ dulu; nilai pada saat yang ditanya dimasukkan terakhir.",
+  "rule": "\\text{persamaan} \\;\\xrightarrow{\\ d/dt\\ }\\; \\text{hubungan antarlaju} \\;\\to\\; \\text{masukkan nilai saat itu}",
+  "trap": "Memasukkan $r = 5$ sebelum menurunkan. Luasnya lalu tampak tetap, dan turunannya $0$.",
+  "ex": 1
+}

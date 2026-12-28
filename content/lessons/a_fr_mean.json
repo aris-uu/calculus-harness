@@ -1,0 +1,14 @@
+{
+  "skill": "a_fr_mean",
+  "idea": "Penyebut menyatakan banyaknya bagian sama besar dalam satu utuh. Pembilang menghitung berapa bagian yang diambil. Garis pecahan juga berarti pembagian.",
+  "rule": "\\frac35=3\\div5",
+  "fig": {
+    "$gen": "frac_bar",
+    "args": {
+      "n": 3,
+      "d": 5
+    }
+  },
+  "trap": "Bagian yang diwarnai juga ikut dihitung saat menentukan penyebut.",
+  "ex": 1
+}

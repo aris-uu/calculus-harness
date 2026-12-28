@@ -1,0 +1,7 @@
+{
+  "skill": "c_fn_notmul",
+  "idea": "Pada $f(2x)$, hitung $2x$ dulu, lalu gunakan aturan $f$. Pada $2f(x)$, gunakan aturan dulu, lalu kalikan hasilnya dengan dua.",
+  "rule": "f(x)=x^2:\\quad f(2x)=4x^2,\\quad 2f(x)=2x^2",
+  "trap": "Nama fungsi tidak bisa dibagikan ke tiap suku seperti faktor di depan kurung.",
+  "ex": 1
+}

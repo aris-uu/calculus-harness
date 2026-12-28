@@ -1,0 +1,7 @@
+{
+  "skill": "d_circ",
+  "idea": "Keliling dibagi diameter menghasilkan bilangan yang sama untuk semua lingkaran, yaitu $\\pi$. Luasnya sebanding dengan kuadrat jari-jari.",
+  "rule": "K=\\pi d=2\\pi r,\\qquad L=\\pi r^2",
+  "trap": "Kalau bingung memilih rumus, lihat satuannya. $r^2$ memberi luas, $2r$ memberi panjang.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "b_q_form",
+  "idea": "Rumus ini adalah hasil melengkapkan kuadrat untuk $ax^2+bx+c=0$, jadi selalu bisa dipakai. Tulis dulu $a$, $b$, dan $c$ lengkap dengan tandanya.",
+  "rule": "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\quad(a\\ne0)",
+  "ex": 2,
+  "trap": "Seluruh pembilang dibagi $2a$, termasuk $-b$."
+}

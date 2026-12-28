@@ -1,0 +1,7 @@
+{
+  "skill": "t_implicit",
+  "idea": "Turunkan kedua ruas terhadap $x$, dengan ingat bahwa $y$ bergantung pada $x$. Kumpulkan semua suku yang memuat $y'$ di satu ruas, keluarkan $y'$, lalu bagi. $y$ tidak perlu dinyatakan dalam $x$ dulu.",
+  "rule": "y^2 + 2y = x^2 \\;\\Rightarrow\\; 2y\\,y' + 2y' = 2x \\;\\Rightarrow\\; y' = \\frac{x}{y + 1}",
+  "trap": "$\\dfrac{dy}{dx}$ bukan $\\dfrac{y}{x}$. Ia adalah satu lambang yang dicari dengan menurunkan persamaannya.",
+  "ex": 1
+}

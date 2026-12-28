@@ -1,0 +1,126 @@
+{
+  "owner": "i_slice",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Alas sebuah benda adalah daerah di bawah garis $y=#a#x$, dari $x=0$ sampai $x=#b#$. Setiap irisan yang tegak lurus sumbu-$x$ berbentuk persegi yang berdiri di atas alas. Berapa volumenya?",
+      "ans": "a**2*b**3/3",
+      "bad": {
+        "a*b**2/2": [
+          "d_area",
+          "Kamu mengintegralkan $#a#x$, yaitu panjang sisi perseginya. Berapa luas perseginya?"
+        ],
+        "a*b**3/3": [
+          "b_coef_pow",
+          "Hampir. Dalam $(#a#x)^2$, angka $#a#$ juga dikuadratkan."
+        ]
+      },
+      "fig": {
+        "$gen": "square_slices",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Cari sisi perseginya",
+          "why": "Sisi bawah persegi terletak di alas, dari sumbu-$x$ sampai garis $y=#a#x$.",
+          "ask": "Di posisi $x$, berapa jarak dari sumbu-$x$ ke garis $y=#a#x$?",
+          "a": "a*x",
+          "l": "s="
+        },
+        {
+          "do": "Cari luas satu persegi",
+          "line": "A(x)=(#a#x)^2=#a*a#x^2",
+          "skill": "d_area",
+          "why": "Luas persegi adalah sisi dikali sisi.",
+          "ask": "Berapa luas persegi yang sisinya $#a#x$?",
+          "a": "a**2*x**2",
+          "l": "A(x)="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=\\int_0^{#b#}#a*a#x^2\\,dx",
+          "why": "Volume satu irisan adalah $A(x)\\,dx$. Irisannya ada dari $x=0$ sampai $x=#b#$.",
+          "ask": "Bendanya ada dari $x$ berapa sampai $x$ berapa?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "V=\\left[\\frac{#a*a#x^3}{3}\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $3$, lalu dibagi $3$.",
+          "ask": "Apa antiturunan $#a*a#x^2$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "V=\\frac{#a*a#\\cdot #b#^3}{3}-0=#a**2*b**3/3#",
+          "skill": "i_ftc2",
+          "why": "Nilai di batas atas dikurangi nilai di batas bawah.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "a**2*b**3/3",
+          "l": "V="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A(x)": "a**2*x**2",
+          "V": "a**2*b**3/3"
+        },
+        "integral": [
+          "a**2*x**2",
+          "x",
+          0,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Alas sebuah benda adalah daerah di bawah garis $y=#a#-x$, dari $x=0$ sampai $x=#a#$. Setiap irisan yang tegak lurus sumbu-$x$ berbentuk setengah lingkaran yang diameternya terletak di alas. Integral mana yang memberi volumenya?",
+      "right": "$\\dfrac{\\pi}{8}\\int_0^{#a#}(#a#-x)^2\\,dx$",
+      "wrongs": [
+        [
+          "$\\dfrac{\\pi}{2}\\int_0^{#a#}(#a#-x)^2\\,dx$",
+          "d_circ",
+          "Di sini $#a#-x$ dipakai sebagai jari-jari, padahal itu diameternya."
+        ],
+        [
+          "$\\dfrac{\\pi}{4}\\int_0^{#a#}(#a#-x)^2\\,dx$",
+          "d_circ",
+          "Itu untuk lingkaran penuh. Irisannya setengah lingkaran."
+        ]
+      ],
+      "fig": {
+        "$gen": "semicircle_slices",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Cari jari-jarinya",
+          "line": "r=\\frac{#a#-x}{2}",
+          "skill": "d_circ",
+          "why": "Diameternya membentang dari sumbu-$x$ sampai garis $y=#a#-x$. Jari-jari adalah setengahnya.",
+          "ask": "Diameternya $#a#-x$. Berapa jari-jarinya?"
+        },
+        {
+          "do": "Cari luas setengah lingkaran",
+          "line": "A(x)=\\frac12\\pi r^2=\\frac12\\pi\\cdot\\frac{(#a#-x)^2}{4}=\\frac{\\pi}{8}(#a#-x)^2",
+          "skill": "d_circ",
+          "why": "Kuadrat dari $\\frac{#a#-x}{2}$ adalah $\\frac{(#a#-x)^2}{4}$.",
+          "ask": "Berapa luas setengah lingkaran dengan jari-jari itu?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=\\frac{\\pi}{8}\\int_0^{#a#}(#a#-x)^2\\,dx",
+          "why": "Volume satu irisan adalah $A(x)\\,dx$. Irisannya ada dari $x=0$ sampai $x=#a#$.",
+          "ask": "Bendanya ada dari $x$ berapa sampai $x$ berapa?"
+        }
+      ],
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "l_pw",
+  "idea": "Di titik pergantian rumus, hitung limit kiri dengan rumus yang berlaku di kiri dan limit kanan dengan rumus yang berlaku di kanan. Kalau sama, itulah limitnya. Kalau berbeda, limitnya tidak ada.",
+  "rule": "f(x) = \\begin{cases} g(x) & x < c \\\\ h(x) & x \\geq c \\end{cases} \\quad\\Rightarrow\\quad \\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^-} g(x),\\quad \\lim_{x\\to c^+} f(x) = \\lim_{x\\to c^+} h(x)",
+  "ex": 1,
+  "trap": "Memakai rumus yang memuat $\\leq$ atau $\\geq$ untuk kedua sisi. Tanda sama dengan hanya menentukan $f(c)$."
+}

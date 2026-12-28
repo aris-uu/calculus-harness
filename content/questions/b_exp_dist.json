@@ -1,0 +1,60 @@
+{
+  "owner": "b_exp_dist",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(#c#x^{#a#})^{#b#}$",
+      "ans": "c**b*x**(a*b)",
+      "bad": {
+        "c*x**(a*b)": [
+          "b_coef_pow",
+          "Pangkat $x$ sudah benar. Angka $#c#$ juga di dalam kurung. Berapa kali ia muncul?"
+        ],
+        "c*b*x**(a*b)": [
+          "a_pow",
+          "Pangkat $x$ sudah benar. $#c#^{#b#}$ kamu hitung sebagai $#c#\\times#b#$."
+        ],
+        "c**b*x**(a+b)": [
+          "b_exp_pow",
+          "Angkanya sudah benar. $x^{#a#}$ muncul $#b#$ kali. Berapa faktor $x$ semuanya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pangkatkan setiap faktor",
+          "line": "#c#^{#b#}\\cdot(x^{#a#})^{#b#}",
+          "why": "Isi kurung ditulis $#b#$ kali, jadi $#c#$ dan $x^{#a#}$ masing-masing muncul $#b#$ kali.",
+          "ask": "Faktor apa saja yang ada di dalam kurung?"
+        },
+        {
+          "do": "Hitung angkanya",
+          "skill": "a_pow",
+          "why": "Pangkat berarti perkalian berulang.",
+          "ask": "Berapa $#c#$ pangkat $#b#$?",
+          "a": "c**b",
+          "l": "#c#^{#b#} ="
+        },
+        {
+          "do": "Hitung pangkat x",
+          "skill": "b_exp_pow",
+          "why": "$#b#$ kelompok yang masing-masing berisi $#a#$ faktor.",
+          "ask": "Berapa faktor $x$ semuanya?",
+          "a": "x**(a*b)",
+          "l": "(x^{#a#})^{#b#} ="
+        },
+        {
+          "do": "Tulis bersama",
+          "why": "Angka kembali menjadi koefisien.",
+          "ask": "Seperti apa hasil akhirnya?",
+          "a": "c**b*x**(a*b)",
+          "l": "(#c#x^{#a#})^{#b#} ="
+        }
+      ],
+      "params": {
+        "c": "2..4",
+        "a": "3..5",
+        "b": "2..3"
+      }
+    }
+  ]
+}

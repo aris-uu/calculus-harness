@@ -1,0 +1,30 @@
+{
+  "owner": "m_alg16",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $|#p#x - #p*a#| < #p*d#$ adalah",
+      "right": "$#a-d# < x < #a+d#$",
+      "wrongs": [
+        [
+          "$x < #a+d#$",
+          "b_abs_ineq"
+        ],
+        [
+          "$x < #a-d#$ atau $x > #a+d#$",
+          "b_abs_ineq"
+        ],
+        [
+          "$#-a-d# < x < #d-a#$",
+          "b_ineq"
+        ]
+      ],
+      "where": "a!=d",
+      "params": {
+        "p": "2..5",
+        "a": "1..7",
+        "d": "1..6"
+      }
+    }
+  ]
+}

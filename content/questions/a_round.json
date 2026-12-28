@@ -1,0 +1,79 @@
+{
+  "owner": "a_round",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Bulatkan $#n#$ ke ratusan terdekat.",
+      "ans": "r",
+      "bad": {
+        "r2": [
+          "",
+          "Itu pembulatan ke puluhan. Hasil pembulatan ke ratusan harus berakhir dengan dua nol."
+        ],
+        "r3": [
+          "",
+          "Bandingkan jaraknya ke $#h*100#$ dan $#h*100+100#$. Mana yang lebih dekat?"
+        ]
+      },
+      "let": {
+        "n": "h*100+t",
+        "r": "floor((n+50)/100)*100",
+        "r2": "floor(n/10+Rational(1,2))*10",
+        "r3": "h*200+100-r"
+      },
+      "steps": [
+        {
+          "do": "Cari batas",
+          "line": "#h*100#<#n#<#h*100+100#",
+          "skill": "a_place",
+          "why": "Buang puluhan dan satuan untuk mendapat batas bawah. Batas berikutnya seratus lebih besar.",
+          "ask": "Kelipatan seratus mana yang mengapit $#n#$?"
+        },
+        {
+          "do": "Ukur dari bawah",
+          "line": "#n#-#h*100#=#t#",
+          "why": "Jarak ke titik tengah dari batas bawah adalah $50$.",
+          "ask": "Berapa jaraknya dari batas bawah?",
+          "a": "t",
+          "l": "#n#-#h*100# ="
+        },
+        {
+          "do": "Ukur dari atas",
+          "line": "#h*100+100#-#n#=#100-t#",
+          "why": "Kedua jarak itu jika dijumlahkan harus tepat $100$.",
+          "ask": "Berapa jaraknya dari batas atas?",
+          "a": "100-t",
+          "l": "#h*100+100#-#n# ="
+        },
+        {
+          "do": "Pilih yang dekat",
+          "line": "#n#\\approx#r#",
+          "why": "Jarak terpendek memberi galat pembulatan terkecil.",
+          "ask": "Batas mana yang jaraknya lebih pendek?",
+          "a": "r",
+          "l": "\\text{Ratusan terdekat} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#n#-#h*100#": "t",
+          "#h*100+100#-#n#": "100-t",
+          "\\text{Ratusan terdekat}": "r"
+        }
+      },
+      "params": {
+        "h": "8..95",
+        "t": [
+          12,
+          27,
+          38,
+          49,
+          51,
+          63,
+          74,
+          86
+        ]
+      }
+    }
+  ]
+}

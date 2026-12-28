@@ -1,0 +1,83 @@
+{
+  "owner": "x_uas1_8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Lempeng homogen menempati daerah di bawah $y = #k*x**2#$, di atas sumbu-$x$, dari $x = 0$ sampai $x = #b#$. Tentukan luasnya $L$ dan titik beratnya $(\\bar{x}, \\bar{y})$.",
+      "ans": [
+        "Rational(k*b**3,3)",
+        "Rational(3*b,4)",
+        "Rational(3*k*b*b,10)"
+      ],
+      "bad": {
+        "Rational(b,2)": [
+          "i_mass2",
+          "Lempengnya lebih tebal di kanan, jadi titik beratnya tidak di tengah. Hitung momennya."
+        ],
+        "Rational(3*k*b*b,5)": [
+          "i_mass2",
+          "Titik berat setiap pita tegak ada di tengah tingginya, jadi ada faktor $\\frac{1}{2}$ di momennya."
+        ],
+        "Rational(k*b**4,4)": [
+          "i_mass2",
+          "Itu momennya. Bagi dengan luasnya."
+        ]
+      },
+      "labels": [
+        "$L =$",
+        "$\\bar{x} =$",
+        "$\\bar{y} =$"
+      ],
+      "where": "not {30*b,36*k*b*b,15*k*b**4} & {20*k*b**3,45*b,18*k*b*b} and len({30*b,36*k*b*b,15*k*b**4})==3",
+      "steps": [
+        {
+          "do": "Hitung luasnya",
+          "line": "L = \\int_0^{#b#} #k*x**2#\\,dx",
+          "skill": "i_area",
+          "why": "Karena serba sama, rapat massanya tercoret dan luas menggantikan massa.",
+          "ask": "Berapa luas daerahnya?",
+          "a": "Rational(k*b**3,3)",
+          "l": "L ="
+        },
+        {
+          "do": "Momen terhadap sumbu-$y$",
+          "line": "M_y = \\int_0^{#b#} x\\cdot #k*x**2#\\,dx = #Rational(k*b**4,4)#",
+          "skill": "i_mass2",
+          "why": "Jarak kali luas pita, lalu dijumlahkan.",
+          "ask": "Pita di $x$ berjarak berapa dari sumbu-$y$?",
+          "a": "Rational(k*b**4,4)",
+          "l": "M_y ="
+        },
+        {
+          "do": "Momen terhadap sumbu-$x$",
+          "line": "M_x = \\int_0^{#b#} \\frac{1}{2}\\left(#k*x**2#\\right)^2dx = #Rational(k*k*b**5,10)#",
+          "skill": "i_mass2",
+          "why": "Setengah tingginya, jadi momennya $\\frac{y}{2}\\cdot y$.",
+          "ask": "Seberapa tinggi titik berat satu pita?",
+          "a": "Rational(k*k*b**5,10)",
+          "l": "M_x ="
+        },
+        {
+          "do": "Bagi dengan luas",
+          "line": "\\bar{x} = \\frac{M_y}{L} = #Rational(3*b,4)#, \\quad \\bar{y} = \\frac{M_x}{L} = #Rational(3*k*b*b,10)#",
+          "skill": "a_fr_complex",
+          "why": "$\\bar{x}$ memakai $M_y$ dan $\\bar{y}$ memakai $M_x$.",
+          "ask": "Bagaimana momen menjadi koordinat?",
+          "a": "Rational(3*k*b*b,10)",
+          "l": "\\bar{y} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L": "Rational(k*b**3,3)",
+          "\\bar{x}": "Rational(3*b,4)",
+          "\\bar{y}": "Rational(3*k*b*b,10)"
+        }
+      },
+      "params": {
+        "b": "1..5",
+        "k": "1..5"
+      }
+    }
+  ]
+}

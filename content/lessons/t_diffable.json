@@ -1,0 +1,34 @@
+{
+  "skill": "t_diffable",
+  "idea": "Turunan ada di suatu titik kalau grafiknya di sana punya satu garis singgung yang tidak tegak. Jadi turunan tidak ada di titik putus, di sudut patah, dan di titik yang garis singgungnya tegak.",
+  "rule": "f \\text{ punya turunan di } a \\;\\Rightarrow\\; f \\text{ kontinu di } a \\qquad (\\text{tidak berlaku sebaliknya})",
+  "ex": 2,
+  "viz": {
+    "x": [
+      -4,
+      4
+    ],
+    "y": [
+      -1,
+      5
+    ],
+    "fns": [
+      "abs(x)"
+    ],
+    "sliders": [
+      [
+        "h",
+        -3,
+        3,
+        ".1",
+        2
+      ]
+    ],
+    "secant": {
+      "fn": 0,
+      "a": "0",
+      "h": "h"
+    }
+  },
+  "trap": "Menganggap kontinu sudah cukup. $|x|$ kontinu di $0$, tetapi dari kiri kemiringannya $-1$ dan dari kanan $1$."
+}

@@ -1,0 +1,86 @@
+{
+  "owner": "x_uts1_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $A = \\displaystyle\\lim_{x \\to \\infty}\\left(\\sqrt{x^2 + #2*a*x#} - x\\right)$ dan $B = \\displaystyle\\lim_{x \\to 0}\\frac{1 - \\cos(#b#x)}{x^2}$.",
+      "ans": [
+        "a",
+        "Rational(b*b,2)"
+      ],
+      "bad": {
+        "0": [
+          "l_atinf",
+          "$\\infty - \\infty$ dan $\\frac{0}{0}$ adalah bentuk tak tentu. Hasilnya belum tentu $0$."
+        ],
+        "2*a": [
+          "l_atinf",
+          "Setelah dibagi $x$, penyebutnya $\\sqrt{1 + \\frac{#2*a#}{x}} + 1$. Berapa limitnya?"
+        ],
+        "b*b": [
+          "l_trig2",
+          "$1 + \\cos(#b#x)$ di penyebut menuju $2$, bukan $1$."
+        ],
+        "Rational(b,2)": [
+          "l_sinx",
+          "$\\frac{\\sin(#b#x)}{x} \\to #b#$, dan di sini ia dikuadratkan."
+        ]
+      },
+      "labels": [
+        "$A =$",
+        "$B =$"
+      ],
+      "where": "len({2*a, 2*b*b, b*b, b, 4*a})==5",
+      "steps": [
+        {
+          "do": "Kalikan sekawannya",
+          "line": "A = \\lim_{x \\to \\infty}\\frac{(x^2 + #2*a*x#) - x^2}{\\sqrt{x^2 + #2*a*x#} + x} = \\lim_{x \\to \\infty}\\frac{#2*a*x#}{\\sqrt{x^2 + #2*a*x#} + x}",
+          "skill": "b_conj",
+          "why": "$(p - q)(p + q) = p^2 - q^2$ menghilangkan akarnya.",
+          "ask": "Bentuknya $\\infty - \\infty$. Bagaimana mengubahnya menjadi pecahan?"
+        },
+        {
+          "do": "Bagi dengan $x$",
+          "line": "A = \\lim_{x \\to \\infty}\\frac{#2*a#}{\\sqrt{1 + \\frac{#2*a#}{x}} + 1}",
+          "skill": "b_rad_var",
+          "why": "Untuk $x > 0$, $x = \\sqrt{x^2}$, jadi pembagiannya masuk ke dalam akar sebagai $x^2$.",
+          "ask": "Apa yang terjadi pada akar kalau semuanya dibagi $x$?"
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_atinf",
+          "why": "Penyebutnya menuju $1 + 1 = 2$.",
+          "ask": "Berapa $\\frac{#2*a#}{x}$ saat $x \\to \\infty$?",
+          "a": "a",
+          "l": "A ="
+        },
+        {
+          "do": "Kalikan $1 + \\cos$",
+          "line": "B = \\lim_{x \\to 0}\\frac{\\sin^2(#b#x)}{x^2\\left(1 + \\cos(#b#x)\\right)}",
+          "skill": "l_trig2",
+          "why": "$1 - \\cos^2 u = \\sin^2 u$.",
+          "ask": "Bagaimana membuat $\\sin$ muncul?"
+        },
+        {
+          "do": "Pisahkan faktornya",
+          "line": "B = \\lim_{x \\to 0}\\left(\\frac{\\sin(#b#x)}{x}\\right)^2\\cdot\\frac{1}{1 + \\cos(#b#x)}",
+          "skill": "l_sinx",
+          "why": "$\\frac{\\sin(#b#x)}{x} \\to #b#$ dan $1 + \\cos 0 = 2$.",
+          "ask": "Berapa limit tiap faktornya?",
+          "a": "Rational(b*b,2)",
+          "l": "B ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "a",
+          "B": "Rational(b*b,2)"
+        }
+      },
+      "params": {
+        "a": "1..7",
+        "b": "2..7"
+      }
+    }
+  ]
+}

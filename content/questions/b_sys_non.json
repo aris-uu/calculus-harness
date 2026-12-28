@@ -1,0 +1,74 @@
+{
+  "owner": "b_sys_non",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva $y = x^2$ dan garis $y = #a-b#x + #a*b#$ berpotongan di $x$ berapa saja?",
+      "ans": [
+        "a",
+        "-b"
+      ],
+      "bad": {
+        "-a": [
+          "b_zero",
+          "Faktornya $x-#a#$. Berapa $x$ yang membuatnya nol?"
+        ],
+        "b": [
+          "b_zero",
+          "Faktornya $x+#b#$. Berapa $x$ yang membuatnya nol?"
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "a-b>1",
+      "steps": [
+        {
+          "do": "Samakan kedua y",
+          "line": "x^2=#a-b#x+#a*b#",
+          "skill": "b_sys",
+          "why": "Titik potong ada di kedua grafik, jadi kedua rumus memberi $y$ yang sama.",
+          "ask": "Apa yang sama di titik potong?"
+        },
+        {
+          "do": "Nolkan dan faktorkan",
+          "line": "x^2-#a-b#x-#a*b#=(x-#a#)(x+#b#)=0",
+          "skill": "b_q_fac",
+          "why": "Hasil kali kedua bilangannya $-#a*b#$, jumlahnya $-#a-b#$.",
+          "ask": "Seperti apa faktornya setelah semua dikumpulkan di kiri?"
+        },
+        {
+          "do": "Baca akar pertama",
+          "skill": "b_zero",
+          "why": "Di sini $y=#a*a#$ pada kedua grafik.",
+          "ask": "Kapan kurung pertama nol?",
+          "a": "a",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Baca akar kedua",
+          "skill": "b_zero",
+          "why": "Di sini $y=#b*b#$ pada kedua grafik.",
+          "ask": "Kapan kurung kedua nol?",
+          "a": "-b",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "a",
+            "-b"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "1..5"
+      }
+    }
+  ]
+}

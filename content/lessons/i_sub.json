@@ -1,0 +1,7 @@
+{
+  "skill": "i_sub",
+  "idea": "Cari bagian yang turunannya juga ada di dalam integral, lalu sebut bagian itu $u$. Ganti semuanya sampai hanya ada $u$ dan $du$. Setelah diintegralkan, tulis kembali dalam $x$.",
+  "rule": "\\begin{gathered}\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du\\\\ u=g(x)\\end{gathered}",
+  "trap": "Lupa mengganti $dx$. Untuk $u=x^2$, $du=2x\\,dx$, jadi $x\\,dx=\\frac12\\,du$ dan ada faktor $\\frac12$ di depan.",
+  "ex": 1
+}

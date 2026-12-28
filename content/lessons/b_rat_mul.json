@@ -1,0 +1,7 @@
+{
+  "skill": "b_rat_mul",
+  "idea": "Membagi dengan pecahan sama dengan mengalikan dengan kebalikannya. Faktorkan dulu semuanya sebelum mengalikan, supaya faktor yang sama bisa dicoret.",
+  "rule": "\\frac AB\\div\\frac CD=\\frac AB\\cdot\\frac DC",
+  "trap": "Yang dibalik hanya pecahan pembaginya.",
+  "ex": 1
+}

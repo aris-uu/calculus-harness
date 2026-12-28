@@ -1,0 +1,52 @@
+{
+  "owner": "a_fr_simp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan sampai paling sederhana: $\\dfrac{#a*g#}{#b*g#}$",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "Rational(a,b*g)": [
+          "a_fr_equiv",
+          "Pembilang sudah dibagi $#g#$. Apa yang harus dilakukan pada penyebut?"
+        ],
+        "Rational(a*g,b)": [
+          "a_fr_equiv",
+          "Penyebut sudah dibagi $#g#$. Periksa apakah pembilangnya juga sudah dibagi."
+        ]
+      },
+      "form": "lowest",
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Cari FPB",
+          "line": "\\operatorname{FPB}(#a*g#,#b*g#)=#g#",
+          "skill": "a_gcf",
+          "why": "Pasangan $#a#\\times#g#$ dan $#b#\\times#g#$ menunjukkan faktor yang sama. $#a#$ dan $#b#$ sudah relatif prima.",
+          "ask": "Berapa faktor terbesar yang membagi keduanya?",
+          "a": "g",
+          "l": "\\operatorname{FPB}(#a*g#,#b*g#) ="
+        },
+        {
+          "do": "Bagi keduanya",
+          "line": "\\frac{#a*g#\\div#g#}{#b*g#\\div#g#}=\\frac{#a#}{#b#}",
+          "skill": "a_fr_equiv",
+          "why": "Setiap kelompok baru memuat $#g#$ potongan lama, jadi bagian dari keseluruhan tetap sama.",
+          "ask": "Berapa pembilang dan penyebut setelah dibagi FPB?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#a*g#\\div#g#}{#b*g#\\div#g#} ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "5..9",
+        "g": [
+          4,
+          6,
+          7,
+          9
+        ]
+      }
+    }
+  ]
+}

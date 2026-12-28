@@ -1,0 +1,103 @@
+{
+  "owner": "c_parab",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan titik puncak parabola $y = x^2 - #2*a#x + #c#$.",
+      "ans": [
+        "a",
+        "c-a*a"
+      ],
+      "bad": {
+        "-a": [
+          "",
+          "Coba nolkan $x-#a#$."
+        ],
+        "2*a": [
+          "",
+          "Itu besar koefisien linear. Berapa setengahnya?"
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "where": "c!=a*a",
+      "steps": [
+        {
+          "do": "Lengkapi kuadrat",
+          "line": "y=(x-#a#)^2-#a*a#+#c#",
+          "skill": "b_q_csq",
+          "why": "Kuadrat $(x-#a#)^2$ memuat tambahan $#a*a#$, sehingga jumlah itu harus dikurangi kembali.",
+          "ask": "Berapa konstanta yang melengkapi kuadrat?",
+          "a": "x*x-2*a*x+c",
+          "l": "y ="
+        },
+        {
+          "do": "Cari posisi",
+          "why": "Kuadrat tak negatif, jadi nol adalah nilai terkecilnya.",
+          "ask": "Di mana suku kuadrat nol?",
+          "a": "a",
+          "l": "x ="
+        },
+        {
+          "do": "Baca tinggi",
+          "line": "y_{\\min}=#c#-#a*a#=#c-a*a#",
+          "why": "Hanya konstanta yang tersisa di puncak.",
+          "ask": "Berapa nilai fungsi di posisi itu?",
+          "a": "c-a*a",
+          "l": "y_{\\min} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "x*x-2*a*x+c",
+          "x": "a",
+          "y_{\\min}": "c-a*a"
+        }
+      },
+      "params": {
+        "a": "1..5",
+        "c": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa nilai maksimum $f(x) = -x^2 + #2*a#x + #c#$?",
+      "ans": "a*a+c",
+      "bad": {
+        "a": [
+          "",
+          "Itu posisi puncak. Berapa tinggi di sana?"
+        ],
+        "c": [
+          "",
+          "Itu tinggi di $x=0$. Apakah puncak di sana?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Lengkapi kuadrat",
+          "line": "f(x)=-(x-#a#)^2+#a*a#+#c#",
+          "skill": "b_q_csq",
+          "why": "Tanda minus di depan kuadrat membuat kita perlu menambahkan kembali $#a*a#$.",
+          "ask": "Bagaimana menulisnya sebagai negatif kuadrat ditambah konstanta?",
+          "a": "-x*x+2*a*x+c",
+          "l": "f(x) ="
+        },
+        {
+          "do": "Ambil nilai maksimum",
+          "line": "f(#a#)=#a*a#+#c#=#a*a+c#",
+          "why": "Suku itu paling besar saat bernilai nol, yaitu di $x=#a#$.",
+          "ask": "Kapan suku negatif kuadrat paling besar?",
+          "a": "a*a+c",
+          "l": "f(#a#) ="
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "c": "1..9"
+      }
+    }
+  ]
+}

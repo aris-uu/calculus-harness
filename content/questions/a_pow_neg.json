@@ -1,0 +1,99 @@
+{
+  "owner": "a_pow_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a#^2$",
+      "ans": "-a**2",
+      "bad": {
+        "a**2": [
+          "",
+          "Hasil itu sesuai untuk $(-#a#)^2$. Apakah ada kurung yang memasukkan tanda negatif ke dalam pangkat?"
+        ],
+        "-2*a": [
+          "a_pow",
+          "Pangkat dua meminta dua faktor yang sama. Apa bedanya $#a#^2$ dengan $2\\times#a#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tentukan bilangan pokok",
+          "line": "#a#^2=#a#\\times#a#=#a*a#",
+          "skill": "a_pow",
+          "why": "Tanpa kurung, pangkat hanya berlaku pada $#a#$.",
+          "ask": "Bagian mana yang terkena pangkat dua?",
+          "a": "a*a",
+          "l": "#a#^2 ="
+        },
+        {
+          "do": "Terapkan tanda",
+          "line": "-#a#^2=-(#a*a#)=-#a*a#",
+          "why": "Tanda di luar pangkat mengambil lawan dari hasil kuadrat.",
+          "ask": "Apa pengaruh tanda di depan kuadrat?",
+          "a": "-a**2",
+          "l": "-#a#^2 ="
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $(-#a#)^{#n#}$",
+      "ans": "(-a)**n",
+      "bad": {
+        "-(-a)**n": [
+          "a_neg_mul",
+          "Besar hasilnya sudah sesuai. Setelah tanda negatif dipasangkan, berapa yang tersisa?"
+        ],
+        "-a*n": [
+          "a_pow",
+          "Tulis $-#a#$ sebagai faktor sebanyak $#n#$ kali. Apakah itu sama dengan mengalikannya dengan $#n#$?"
+        ]
+      },
+      "let": {
+        "product_text": "product_text(a, n, True)"
+      },
+      "steps": [
+        {
+          "do": "Tulis semua faktor",
+          "line": "(-#a#)^{#n#}=#s:product_text#",
+          "skill": "a_pow",
+          "why": "Kurung memasukkan tanda negatif ke dalam bilangan pokok.",
+          "ask": "Apakah tanda negatif muncul pada setiap faktor?",
+          "a": "n",
+          "l": "\\text{Faktor negatif} ="
+        },
+        {
+          "do": "Pasangkan tanda",
+          "line": "#n#=2\\times#floor(n/2)#+#n%2#",
+          "skill": "a_neg_mul",
+          "why": "Setiap pasangan membalik tanda dua kali. Hanya tanda yang tidak berpasangan yang menentukan tanda akhir.",
+          "ask": "Berapa tanda negatif tersisa setelah dipasangkan?",
+          "a": "n%2",
+          "l": "\\text{Sisa tanda negatif} ="
+        },
+        {
+          "do": "Hitung hasil",
+          "line": "(-#a#)^{#n#}=#(-a)**n#",
+          "why": "Besarnya $#a#^{#n#}=#a**n#$. Sisanya nol untuk hasil positif dan satu untuk hasil negatif.",
+          "ask": "Apa hasil setelah tanda dan besarnya digabung?",
+          "a": "(-a)**n",
+          "l": "(-#a#)^{#n#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Faktor negatif}": "n",
+          "\\text{Sisa tanda negatif}": "n%2",
+          "(-#a#)^{#n#}": "(-a)**n"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "n": "2..4"
+      }
+    }
+  ]
+}

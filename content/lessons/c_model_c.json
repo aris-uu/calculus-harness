@@ -1,0 +1,7 @@
+{
+  "skill": "c_model_c",
+  "idea": "Kendala harus tetap terpenuhi saat ukuran berubah. Gunakan kendala untuk menulis besaran yang ingin diperkecil atau diperbesar dalam satu variabel.",
+  "rule": "V=x^2h,\\quad L=x^2+4xh\\quad\\text{(tanpa tutup)}",
+  "trap": "Menghemat bahan tidak boleh mengurangi volume yang diminta.",
+  "ex": 1
+}

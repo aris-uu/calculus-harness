@@ -1,0 +1,7 @@
+{
+  "skill": "c_rat_g",
+  "idea": "Cari asimtot tegak dan datar untuk membatasi pilihan. Lalu uji satu titik biasa untuk menentukan posisi cabang.",
+  "rule": " \\frac{x}{x-a}=1+\\frac a{x-a},\\quad x\\ne a",
+  "trap": "Periksa tanda pada penyebut ketika mencari letak asimtot tegak.",
+  "ex": 1
+}

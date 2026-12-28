@@ -1,0 +1,42 @@
+{
+  "skill": "c_str",
+  "idea": "Faktor di luar fungsi mengalikan tinggi. Faktor di dalam mengubah posisi yang memberi masukan lama. Geser $a$ dan $b$ pada $a f(bx)$ dengan $f(x)=\\lvert x-1\\rvert$.",
+  "rule": "f(u)=v\\Rightarrow (u/b,av),\\quad b>0",
+  "viz": {
+    "fns": [
+      {
+        "e": "Abs(x-1)",
+        "dash": 1
+      },
+      "a*Abs(b*x-1)"
+    ],
+    "pts": [
+      [
+        "1/b",
+        0
+      ],
+      [
+        "2/b",
+        "a"
+      ]
+    ],
+    "sliders": [
+      [
+        "a",
+        0.5,
+        3,
+        0.5,
+        2
+      ],
+      [
+        "b",
+        0.5,
+        3,
+        0.5,
+        1
+      ]
+    ]
+  },
+  "trap": "Jika $b=2$, tinggi lama pada $f(2x)$ dicapai di setengah posisi semula.",
+  "ex": 1
+}

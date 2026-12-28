@@ -1,0 +1,122 @@
+{
+  "owner": "a_divlong",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a*b# \\div #b#$",
+      "ans": "a",
+      "bad": {
+        "10*a": [
+          "",
+          "Coba kalikan kembali dengan $#b#$. Apakah ada kelebihan satu nol?"
+        ],
+        "floor(a/10)*10": [
+          "",
+          "Puluhannya sudah sesuai. Setelah dikalikan kembali, berapa yang masih tersisa untuk dibagi?"
+        ]
+      },
+      "where": "a%10>0 and a*b<1000",
+      "steps": [
+        {
+          "do": "Ambil puluhan",
+          "line": "#floor(a/10)*10#\\times#b#=#floor(a/10)*10*b#",
+          "why": "Setiap sepuluh kelompok memakai $#10*b#$ satuan. Ada $#floor(a/10)#$ puluhan kelompok.",
+          "ask": "Berapa puluhan kelompok penuh yang muat dalam $#a*b#$?",
+          "a": "floor(a/10)*10",
+          "l": "\\text{Kelompok awal} ="
+        },
+        {
+          "do": "Cari sisa",
+          "line": "#a*b#-#floor(a/10)*10*b#=#(a%10)*b#",
+          "skill": "a_sub",
+          "why": "Kurangi jumlah awal dengan isi kelompok yang sudah diambil.",
+          "ask": "Berapa yang belum terbagi?",
+          "a": "(a%10)*b",
+          "l": "#a*b#-#floor(a/10)*10*b# ="
+        },
+        {
+          "do": "Bagi sisa",
+          "line": "#(a%10)*b#\\div#b#=#a%10#",
+          "skill": "a_divfact",
+          "why": "Sisa sementara masih cukup untuk dibagi lagi.",
+          "ask": "Masih bisa dibuat berapa kelompok?",
+          "a": "a%10",
+          "l": "#(a%10)*b#\\div#b# ="
+        },
+        {
+          "do": "Gabungkan",
+          "line": "#floor(a/10)*10#+#a%10#=#a#",
+          "skill": "a_add",
+          "why": "Kelompok awal dan tambahan sama-sama berisi $#b#$ satuan.",
+          "ask": "Berapa kelompok seluruhnya?",
+          "a": "a",
+          "l": "#floor(a/10)*10#+#a%10# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Kelompok awal}": "floor(a/10)*10",
+          "#a*b#-#floor(a/10)*10*b#": "(a%10)*b",
+          "#(a%10)*b#\\div#b#": "a%10",
+          "#floor(a/10)*10#+#a%10#": "a"
+        }
+      },
+      "params": {
+        "a": "13..125",
+        "b": [
+          4,
+          6,
+          7,
+          8,
+          9,
+          12
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa sisa pembagian $#n#$ oleh $#b#$?",
+      "ans": "n - b*floor(n/b)",
+      "bad": {
+        "floor(n/b)": [
+          "",
+          "Itu banyak kelompok utuh. Berapa satuan yang tidak masuk kelompok?"
+        ],
+        "n-n%b": [
+          "",
+          "Itu isi semua kelompok utuh. Berapa yang tersisa dari $#n#$?"
+        ]
+      },
+      "where": "n%b!=0",
+      "steps": [
+        {
+          "do": "Cari kelipatan",
+          "line": "#floor(n/b)#\\times#b#=#n-n%b#",
+          "skill": "a_mulmulti",
+          "why": "Satu kelompok lagi perlu $#n-n%b+b#$ satuan seluruhnya.",
+          "ask": "Berapa kelipatan terbesar dari $#b#$ yang tidak melebihi $#n#$?",
+          "a": "n-n%b",
+          "l": "#floor(n/b)#\\times#b# ="
+        },
+        {
+          "do": "Hitung sisa",
+          "line": "#n#-#n-n%b#=#n%b#",
+          "skill": "a_sub",
+          "why": "Sisanya harus lebih kecil dari $#b#$ agar tak ada kelompok utuh yang terlewat.",
+          "ask": "Berapa yang belum masuk kelompok?",
+          "a": "n - b*floor(n/b)",
+          "l": "#n#-#n-n%b# ="
+        }
+      ],
+      "params": {
+        "n": "40..99",
+        "b": [
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

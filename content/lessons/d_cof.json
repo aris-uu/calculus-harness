@@ -1,0 +1,17 @@
+{
+  "skill": "d_cof",
+  "idea": "Kedua sudut lancip segitiga siku-siku berjumlah $\\frac\\pi2$. Sisi depan bagi sudut yang satu adalah sisi samping bagi yang lain, jadi $\\sin$ dan $\\cos$ bertukar.",
+  "rule": "\\sin\\theta=\\frac bc=\\cos\\alpha,\\qquad\\alpha=\\frac\\pi2-\\theta",
+  "fig": {
+    "$gen": "rtri",
+    "args": {
+      "base": "a",
+      "height": "b",
+      "hyp": "c",
+      "angle": "θ",
+      "top": "α"
+    }
+  },
+  "trap": "$\\cos\\left(\\frac\\pi2-x\\right)$ tidak bisa dipecah menjadi $\\cos\\frac\\pi2-\\cos x$.",
+  "ex": 1
+}

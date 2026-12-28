@@ -1,0 +1,131 @@
+{
+  "owner": "b_exp_negx",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{#a#}{x^{#n#}}$ sama dengan",
+      "right": "$#a#x^{-#n#}$",
+      "wrongs": [
+        [
+          "$#a#x^{1/#n#}$",
+          "b_exp_fr",
+          "Pangkat pecahan berarti akar. Untuk menaikkan faktor dari penyebut, apa yang berubah pada pangkatnya?"
+        ],
+        [
+          "$\\dfrac{1}{#a#}x^{-#n#}$",
+          "",
+          "Pangkatnya sudah benar. Angka $#a#$ sudah di pembilang sejak awal. Apakah ia perlu pindah?"
+        ],
+        [
+          "$-#a#x^{#n#}$",
+          "b_exp_neg",
+          "Tanda minusnya milik pangkat, bukan koefisien. Coba $x=1$. Bentuk awal bernilai $#a#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan koefisiennya",
+          "line": "\\frac{#a#}{x^{#n#}}=#a#\\cdot\\frac{1}{x^{#n#}}",
+          "skill": "a_fr_mul",
+          "why": "Hanya $x^{#n#}$ yang perlu dipindah.",
+          "ask": "Bagian mana yang ada di pembilang, dan mana di penyebut?"
+        },
+        {
+          "do": "Naikkan pangkatnya",
+          "line": "#a#\\cdot x^{-#n#}=#a#x^{-#n#}",
+          "skill": "b_exp_neg",
+          "why": "Membagi dengan $x^{#n#}$ sama dengan mengalikan dengan $x^{-#n#}$.",
+          "ask": "Bagaimana menulis $\\frac{1}{x^{#n#}}$ tanpa pecahan?"
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#a#x^{-#n#}$ sama dengan",
+      "right": "$\\dfrac{#a#}{x^{#n#}}$",
+      "wrongs": [
+        [
+          "$\\dfrac{1}{#a#x^{#n#}}$",
+          "b_coef_pow",
+          "$x$ memang turun ke penyebut. Pangkat $-#n#$ hanya menempel pada $x$. Bagaimana dengan $#a#$?"
+        ],
+        [
+          "$-#a#x^{#n#}$",
+          "b_exp_neg",
+          "Pangkat negatif tidak membuat hasilnya negatif. Coba $x=1$."
+        ],
+        [
+          "$\\dfrac{x^{#n#}}{#a#}$",
+          "",
+          "Posisinya tertukar: yang turun adalah $x^{#n#}$, sedangkan $#a#$ tetap di atas."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Lihat milik siapa pangkatnya",
+          "line": "#a#x^{-#n#}=#a#\\cdot(x^{-#n#})",
+          "skill": "b_coef_pow",
+          "why": "Tanpa kurung, angka $#a#$ tidak ikut dipangkatkan.",
+          "ask": "Apa yang langsung ditempeli pangkat negatifnya?"
+        },
+        {
+          "do": "Tulis sebagai pecahan",
+          "line": "#a#\\cdot\\frac{1}{x^{#n#}}=\\frac{#a#}{x^{#n#}}",
+          "skill": "b_exp_neg",
+          "why": "$#a#$ mengalikan pembilangnya, yaitu $1$.",
+          "ask": "Bagaimana menulis $x^{-#n#}$ sebagai pecahan?"
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{1}{#a#x^{#n#}}$ sama dengan",
+      "right": "$\\dfrac{1}{#a#}x^{-#n#}$",
+      "wrongs": [
+        [
+          "$#a#x^{-#n#}$",
+          "b_coef_pow",
+          "Coba $x=1$. Bentuk awal bernilai $\\frac{1}{#a#}$, pilihan ini $#a#$."
+        ],
+        [
+          "$-#a#x^{#n#}$",
+          "b_exp_neg",
+          "Coba $x=1$. Bentuk awal bernilai $\\frac{1}{#a#}$, yang positif."
+        ],
+        [
+          "$(#a#x)^{-#n#}$",
+          "b_exp_dist",
+          "Dengan kurung ini, $#a#$ ikut dipangkatkan $#n#$. Di soal, apakah $#a#$ punya pangkat?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pisahkan koefisiennya",
+          "line": "\\frac{1}{#a#x^{#n#}}=\\frac{1}{#a#}\\cdot\\frac{1}{x^{#n#}}",
+          "skill": "a_fr_mul",
+          "why": "$#a#$ dan $x^{#n#}$ keduanya faktor di penyebut.",
+          "ask": "Bagaimana memecahnya menjadi dua pecahan yang dikalikan?"
+        },
+        {
+          "do": "Naikkan pangkatnya",
+          "line": "\\frac{1}{#a#}x^{-#n#}",
+          "skill": "b_exp_neg",
+          "why": "$#a#$ tetap di penyebut karena pangkat $#n#$ bukan miliknya.",
+          "ask": "Faktor mana yang punya pangkat untuk dinaikkan?"
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "n": "2..5"
+      }
+    }
+  ]
+}

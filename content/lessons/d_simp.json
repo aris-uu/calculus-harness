@@ -1,0 +1,7 @@
+{
+  "skill": "d_simp",
+  "idea": "Tulis semuanya dengan $\\sin$ dan $\\cos$, lalu olah seperti pecahan aljabar. Di sini $\\sin x$ berperan seperti satu huruf.",
+  "rule": "1-\\sin^2x=(1-\\sin x)(1+\\sin x)",
+  "ex": 3,
+  "trap": "Yang boleh dicoret hanya faktor. Pada $\\frac{1-\\sin^2x}{1-\\sin x}$, angka $1$ adalah suku."
+}

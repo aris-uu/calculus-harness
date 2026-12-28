@@ -1,0 +1,87 @@
+{
+  "owner": "c_line_2pt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tulis persamaan garis melalui $(#a#, #b#)$ dan $(#a+d#, #b+m*d#)$.",
+      "ans": "m*(x-a)+b",
+      "bad": {
+        "m*x+b": [
+          "c_line_pt",
+          "Nilai $#b#$ terjadi saat $x=#a#$. Apakah itu titik potong sumbu-$y$?"
+        ],
+        "(x-a)/m+b": [
+          "c_slope",
+          "Bagilah perubahan $y$ dengan perubahan $x$."
+        ],
+        "-m*(x-a)+b": [
+          "c_slope",
+          "Apakah urutan titik untuk kedua selisih sama?"
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari gradien",
+          "line": "m=\\frac{#b+m*d#-(#b#)}{#a+d#-(#a#)}=\\frac{#m*d#}{#d#}=#m#",
+          "skill": "c_slope",
+          "why": "Selisih tegak dan mendatar diambil dalam arah yang sama.",
+          "ask": "Berapa gradien dari kedua titik?",
+          "a": "m",
+          "l": "m ="
+        },
+        {
+          "do": "Pakai titik pertama",
+          "line": "y-(#b#)=#m#(x#+-a#)",
+          "skill": "c_line_pt",
+          "why": "Di titik awal kedua selisih bernilai nol.",
+          "ask": "Bagaimana menyatakan perubahan tinggi dari titik pertama?",
+          "a": "m*(x-a)",
+          "l": "y-(#b#) ="
+        },
+        {
+          "do": "Pisahkan y",
+          "line": "y=#b##+m#(x#+-a#)=#m*(x-a)+b#",
+          "skill": "b_eq1",
+          "why": "Menambahkan konstanta yang sama pada kedua ruas menjaga persamaan.",
+          "ask": "Berapa $y$ setelah tinggi awal ditambahkan?",
+          "a": "m*(x-a)+b",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "m": "m",
+          "y-(#b#)": "m*(x-a)",
+          "y": "m*(x-a)+b"
+        }
+      },
+      "params": {
+        "m": [
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "a": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "b": [
+          -3,
+          1,
+          4
+        ],
+        "d": [
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

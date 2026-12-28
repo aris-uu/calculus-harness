@@ -1,0 +1,46 @@
+{
+  "owner": "b_abs_def",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $x < #a#$, maka $|x - #a#|$ sama dengan",
+      "right": "$#a# - x$",
+      "wrongs": [
+        [
+          "$x - #a#$",
+          "",
+          "Coba $x=#a-1#$, yang memenuhi syarat. Pilihan ini bernilai $-1$. Bisakah jarak negatif?"
+        ],
+        [
+          "$x + #a#$",
+          "",
+          "Coba $x=-20$. Jaraknya ke $#a#$ adalah $#20+a#$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$-x - #a#$",
+          "b_dist_neg",
+          "Tanda $x$ sudah berbalik. Tanda $-#a#$ juga harus berbalik."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa tanda isinya",
+          "line": "x-#a#<0",
+          "skill": "b_ineq",
+          "why": "Kurangi kedua ruas dari $x<#a#$ dengan $#a#$.",
+          "ask": "Positif atau negatifkah isinya kalau $x<#a#$?"
+        },
+        {
+          "do": "Balik tandanya",
+          "line": "-(x-#a#)=#a#-x",
+          "skill": "b_dist_neg",
+          "why": "Lawan dari bilangan negatif adalah positif. Kedua suku berganti tanda.",
+          "ask": "Bagaimana membuatnya positif?"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    }
+  ]
+}

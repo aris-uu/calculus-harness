@@ -1,0 +1,115 @@
+{
+  "owner": "d_half",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#s:f[0]#^2 #v#$ sama dengan",
+      "right": "$\\dfrac{1 #s:f[1]# \\cos 2#v#}{2}$",
+      "wrongs": [
+        [
+          "$\\dfrac{1 #s:f[2]# \\cos 2#v#}{2}$",
+          "",
+          "Coba $#v#=0$. $#s:f[0]#^20=#f[5]#$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$\\dfrac{1 #s:f[1]# \\sin 2#v#}{2}$",
+          "d_double",
+          "Coba $#v#=0$. $#s:f[0]#^20=#f[5]#$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$1 #s:f[1]# \\cos 2#v#$",
+          "b_formula",
+          "Nilai terbesar $#s:f[0]#^2 #v#$ adalah $1$. Berapa nilai terbesar pilihan ini?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih bentuk cos 2x",
+          "line": "\\cos2#v#=#s:f[3]# #v##s:f[4]#",
+          "skill": "d_double",
+          "why": "Dengan satu fungsi saja, kuadratnya bisa dibebaskan.",
+          "ask": "Bentuk $\\cos2#v#$ mana yang hanya memuat $#s:f[0]#^2 #v#$?"
+        },
+        {
+          "do": "Pisahkan kuadratnya",
+          "line": "2#s:f[0]#^2 #v#=1#s:f[1]#\\cos2#v#",
+          "skill": "b_formula",
+          "why": "Pindahkan suku satu per satu sambil menjaga tandanya.",
+          "ask": "Bagaimana memindahkan suku lainnya?"
+        },
+        {
+          "do": "Bagi dua",
+          "line": "#s:f[0]#^2 #v#=\\frac{1#s:f[1]#\\cos2#v#}{2}",
+          "skill": "b_formula",
+          "why": "Seluruh ruas kanan dibagi, bukan hanya satu suku.",
+          "ask": "Bagaimana menghilangkan faktor $2$?"
+        }
+      ],
+      "params": {
+        "f": [
+          [
+            "\\sin",
+            "-",
+            "+",
+            "1-2\\sin^2",
+            "",
+            0
+          ],
+          [
+            "\\cos",
+            "+",
+            "-",
+            "2\\cos^2",
+            "-1",
+            1
+          ]
+        ],
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $\\cos(2x)=\\dfrac{1}{#a#}$, berapa $\\sin^2 x$?",
+      "ans": "(a-1)/(2*a)",
+      "bad": {
+        "(a+1)/(2*a)": [
+          "",
+          "Tanda tambah memberi kuadrat cosinus."
+        ],
+        "(a-1)/a": [
+          "",
+          "Periksa koefisien kuadrat sinus dalam rumus sudut ganda."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gunakan sudut ganda",
+          "line": "1-2\\sin^2 x=\\frac1{#a#}",
+          "skill": "d_double",
+          "why": "Rumus ini langsung memuat kuadrat yang dicari.",
+          "ask": "Rumus mana yang hanya memuat sinus di ruas kiri?"
+        },
+        {
+          "do": "Isolasi kuadrat sinus",
+          "why": "Kurangkan nilai cosinus dari satu, lalu bagi dua.",
+          "ask": "Bagaimana menghilangkan faktor dua?",
+          "a": "(a-1)/(2*a)",
+          "l": "\\sin^2 x="
+        }
+      ],
+      "params": {
+        "a": "2..13"
+      }
+    }
+  ]
+}

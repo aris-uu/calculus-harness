@@ -1,0 +1,7 @@
+{
+  "skill": "d_special_r",
+  "idea": "Sudutnya sama, hanya satuannya berbeda. Penyebut yang lebih besar berarti sudut yang lebih kecil.",
+  "rule": "\\frac\\pi6=30^\\circ,\\qquad\\frac\\pi4=45^\\circ,\\qquad\\frac\\pi3=60^\\circ",
+  "trap": "$\\sin\\frac\\pi3$ bukan $\\frac13\\sin\\pi$. Seluruh $\\frac\\pi3$ adalah masukan $\\sin$.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "l_subst",
+  "idea": "Grafik polinom tidak punya lubang atau lompatan, jadi limitnya sama dengan nilainya: masukkan $x = c$. Fungsi rasional juga begitu, selama penyebutnya tidak $0$ di $c$.",
+  "rule": "\\lim_{x\\to c} \\frac{p(x)}{q(x)} = \\frac{p(c)}{q(c)} \\quad \\text{jika } q(c) \\neq 0",
+  "ex": 1,
+  "trap": "Masih menulis $\\lim$ setelah $x$ diganti bilangan, atau menghilangkannya selagi $x$ masih ada. $\\lim$ hilang tepat ketika $c$ dimasukkan."
+}

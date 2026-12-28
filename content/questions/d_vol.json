@@ -1,0 +1,82 @@
+{
+  "owner": "d_vol",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sebuah kotak beralas persegi bersisi $#a#$ dan bertinggi $#h#$. Berapa volumenya?",
+      "ans": "a*a*h",
+      "bad": {
+        "4*a*h": [
+          "",
+          "Itu luas keempat sisi tegaknya. Volume dimulai dari luas alas."
+        ],
+        "a*h": [
+          "",
+          "Itu luas satu sisi tegak. Berapa luas alasnya?"
+        ]
+      },
+      "where": "a!=4",
+      "steps": [
+        {
+          "do": "Hitung luas alas",
+          "skill": "d_area",
+          "why": "Itu juga banyaknya kubus satuan di lapisan paling bawah.",
+          "ask": "Berapa luas persegi bersisi $#a#$?",
+          "a": "a*a",
+          "l": "#a#^2 ="
+        },
+        {
+          "do": "Kalikan tinggi",
+          "skill": "a_mulmulti",
+          "why": "Ada $#h#$ lapisan yang sama.",
+          "ask": "Berapa isi semua lapisan?",
+          "a": "a*a*h",
+          "l": "#a*a#\\times#h# ="
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "h": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Prisma tegak setinggi $#h#$ cm memiliki alas segitiga dengan panjang alas $#a#$ cm dan tinggi $#2*b#$ cm. Berapa volumenya dalam cm³?",
+      "ans": "a*b*h",
+      "bad": {
+        "2*a*b*h": [
+          "d_area",
+          "Penampang alasnya segitiga. Periksa faktor setengah."
+        ],
+        "a*b": [
+          "",
+          "Ini luas satu penampang. Berapa tinggi prismanya?"
+        ]
+      },
+      "where": "h!=2*b",
+      "steps": [
+        {
+          "do": "Hitung luas alas",
+          "line": "A=\\tfrac12\\cdot #a#\\cdot #2*b#=#a*b#",
+          "skill": "d_area",
+          "why": "Panjang alas dan tinggi segitiga menentukan luas penampang.",
+          "ask": "Tinggi mana yang diukur dalam bidang alas?",
+          "a": "a*b",
+          "l": "A="
+        },
+        {
+          "do": "Kalikan tinggi prisma",
+          "why": "Penampang yang sejajar alas sama luasnya di setiap ketinggian.",
+          "ask": "Seberapa jauh alas diperpanjang?",
+          "a": "a*b*h",
+          "l": "V="
+        }
+      ],
+      "params": {
+        "a": "3..8",
+        "b": "2..5",
+        "h": "3..8"
+      }
+    }
+  ]
+}

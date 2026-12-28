@@ -1,0 +1,34 @@
+{
+  "owner": "m_tr1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $2\\sin^2 \\dfrac{#a#\\pi}{#b#} - \\cos \\dfrac{\\pi}{#c#}$",
+      "ans": "2*sin(a*pi/b)**2-cos(pi/c)",
+      "bad": {
+        "2*sin(a*pi/b)-cos(pi/c)": "d_trig_pow",
+        "2*sin(a*pi/b)**2-sin(pi/c)": "d_special_r",
+        "2*cos(a*pi/b)**2-cos(pi/c)": "d_special_r"
+      },
+      "where": "gcd(a,b)==1",
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "b": [
+          3,
+          4,
+          6
+        ],
+        "c": [
+          3,
+          6
+        ]
+      }
+    }
+  ]
+}

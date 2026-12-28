@@ -1,0 +1,203 @@
+{
+  "owner": "l_cont_fix",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$f(x) = \\dfrac{#a*x**2-a*c**2#}{#c# - x}$ belum terdefinisi di $x = #c#$. Berapa seharusnya $f(#c#)$ supaya $f$ kontinu di sana?",
+      "ans": "-2*a*c",
+      "bad": {
+        "2*a*c": [
+          "b_rat_opp",
+          "Besarnya benar. Bandingkan $#c# - x$ dengan $x - #c#$: apakah tandanya sama?"
+        ],
+        "0": [
+          "l_cont_fix",
+          "Nilai yang dicari adalah limitnya. Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Faktorkan pembilangnya."
+        ],
+        "-2*c": [
+          "b_fac_gcf",
+          "Pembilangnya $#a#(x^2 - #c*c#)$. Faktor $#a#$ masih ada setelah dicoret."
+        ]
+      },
+      "labels": [
+        "$f(#c#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tentukan yang dicari",
+          "line": "f(#c#) = \\lim\\limits_{x\\to #c#} f(x)",
+          "skill": "l_cont",
+          "why": "Kontinu di $#c#$ berarti nilai dan limitnya sama.",
+          "ask": "Supaya kontinu, $f(#c#)$ harus sama dengan apa?"
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "line": "#a*x**2-a*c**2# = #a#(x - #c#)(x + #c#)",
+          "skill": "b_fac_ds",
+          "why": "$x^2 - #c*c# = (x - #c#)(x + #c#)$.",
+          "ask": "Keluarkan $#a#$, lalu faktorkan selisih kuadratnya.",
+          "a": "a*(x-c)*(x+c)",
+          "l": "#a*x**2-a*c**2# ="
+        },
+        {
+          "do": "Coret faktor berlawanan",
+          "skill": "b_rat_opp",
+          "why": "$#c# - x = -(x - #c#)$, jadi muncul tanda minus.",
+          "ask": "Coret dengan penyebut $#c# - x$. Tandanya bagaimana?",
+          "a": "-a*(x+c)",
+          "l": "\\dfrac{#a*x**2-a*c**2#}{#c# - x} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$",
+          "skill": "l_subst",
+          "why": "$-#a# \\cdot #2*c#$.",
+          "ask": "Berapa nilainya di $x = #c#$?",
+          "a": "-2*a*c",
+          "l": "f(#c#) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(a*x**2-a*c**2)/(c-x)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "c": "1..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$f(x) = \\dfrac{\\sqrt{x} - #k#}{x - #k*k#}$ untuk $x \\geq 0$, $x \\neq #k*k#$. Berapa seharusnya $f(#k*k#)$ supaya $f$ kontinu di sana?",
+      "ans": "Rational(1,2*k)",
+      "bad": {
+        "0": [
+          "l_cont_fix",
+          "Nilai yang dicari adalah limitnya. Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Hilangkan dulu akarnya."
+        ],
+        "2*k": [
+          "l_conj",
+          "$\\sqrt{x} + #k#$ memang menuju $#2*k#$. Letaknya di pembilang atau penyebut?"
+        ],
+        "Rational(1,k)": [
+          "l_conj",
+          "Yang tersisa di penyebut $\\sqrt{x} + #k#$. Berapa $\\sqrt{#k*k#} + #k#$?"
+        ]
+      },
+      "labels": [
+        "$f(#k*k#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tentukan yang dicari",
+          "line": "f(#k*k#) = \\lim\\limits_{x\\to #k*k#} f(x)",
+          "skill": "l_cont",
+          "why": "Nilai dan limitnya harus sama.",
+          "ask": "Supaya kontinu, $f(#k*k#)$ harus sama dengan apa?"
+        },
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_diffsq",
+          "why": "$x = (\\sqrt{x})^2$ dan $#k*k# = #k#^2$. Mengalikan dengan sekawan juga boleh, hasilnya sama.",
+          "ask": "Tulis $x - #k*k#$ sebagai hasil kali dua bentuk akar.",
+          "a": "(sqrt(x)-k)*(sqrt(x)+k)",
+          "l": "x - #k*k# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "why": "$\\sqrt{x} - #k#$ ada di pembilang dan penyebut.",
+          "ask": "Apa yang tersisa?",
+          "a": "1/(sqrt(x)+k)",
+          "l": "\\dfrac{\\sqrt{x} - #k#}{x - #k*k#} ="
+        },
+        {
+          "do": "Masukkan $x = #k*k#$",
+          "skill": "l_subst",
+          "why": "$\\sqrt{#k*k#} = #k#$.",
+          "ask": "Berapa nilainya di $x = #k*k#$?",
+          "a": "Rational(1,2*k)",
+          "l": "f(#k*k#) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(sqrt(x)-k)/(x-k**2)",
+          "x",
+          "k**2"
+        ]
+      },
+      "params": {
+        "k": "2..13"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$f(x) = \\dfrac{x - #c#}{#expand((x-c)*(x-b))#}$ tidak kontinu di $x = #c#$ dan $x = #b#$. Mana yang dapat dihapus?",
+      "right": "Hanya $x = #c#$",
+      "wrongs": [
+        [
+          "Hanya $x = #b#$",
+          "l_cont_fix",
+          "Sederhanakan $f(x)$. Di titik mana penyebutnya masih $0$ setelah dicoret?"
+        ],
+        [
+          "Keduanya",
+          "l_cont_fix",
+          "Hitung limit di masing-masing titik. Di $x = #b#$, apakah limitnya berupa bilangan?"
+        ],
+        [
+          "Tidak satu pun",
+          "l_factor",
+          "Di $x = #c#$ bentuknya $\\dfrac00$. Coret faktor bersama: apakah limitnya ada?"
+        ]
+      ],
+      "where": "b!=c",
+      "steps": [
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_fac_tri",
+          "why": "Kedua nolnya adalah titik ketakkontinuan.",
+          "ask": "Faktorkan penyebutnya.",
+          "a": "(x-c)*(x-b)",
+          "l": "#expand((x-c)*(x-b))# ="
+        },
+        {
+          "do": "Limit di $#c#$",
+          "skill": "l_factor",
+          "why": "$f(x) = \\dfrac{1}{#x-b#}$ untuk $x \\neq #c#$. Limitnya ada, jadi dapat dihapus.",
+          "ask": "Berapa limitnya di $x = #c#$?",
+          "a": "Rational(1,c-b)",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        },
+        {
+          "do": "Limit di $#b#$",
+          "line": "\\lim\\limits_{x\\to #b#^{\\pm}} \\dfrac{1}{#x-b#} = \\pm\\infty",
+          "skill": "l_infinite",
+          "why": "Nilainya membesar tanpa batas, jadi tidak ada nilai yang bisa menyambungnya.",
+          "ask": "Bagaimana di $x = #b#$?"
+        }
+      ],
+      "params": {
+        "c": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}

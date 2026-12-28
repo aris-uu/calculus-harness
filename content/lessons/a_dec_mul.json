@@ -1,0 +1,7 @@
+{
+  "skill": "a_dec_mul",
+  "idea": "Setiap persepuluhan bernilai sepersepuluh satuan. Mengalikan dua persepuluhan menghasilkan perseratusan. Banyak tempat desimal kedua faktor dijumlahkan.",
+  "rule": "\\frac3{10}\\times\\frac4{10}=\\frac{12}{100}=0{,}12",
+  "trap": "Kalau hasil kali angkanya hanya satu digit, lengkapi tempat yang kosong dengan nol.",
+  "ex": 1
+}

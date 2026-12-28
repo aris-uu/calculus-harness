@@ -1,0 +1,7 @@
+{
+  "skill": "p_crit",
+  "idea": "Nilai ekstrem hanya bisa terjadi di titik kritis. Ada tiga jenisnya, yaitu ujung selang yang termasuk daerah asal, titik stasioner, dan titik tempat $f$ ada tetapi turunannya tidak ada.",
+  "rule": "c\\in D_f:\\quad c\\text{ ujung}\\ \\text{atau}\\ f'(c)=0\\ \\text{atau}\\ f'(c)\\text{ tidak ada}",
+  "trap": "Kalau $f(c)$ sendiri tidak ada, grafik tidak punya titik di sana.",
+  "ex": 1
+}

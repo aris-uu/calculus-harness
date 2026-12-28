@@ -1,0 +1,151 @@
+{
+  "owner": "t_param",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = x^3 + kx$. Tentukan $k$ supaya $f'(#c#) = #m#$.",
+      "ans": "m-3*c*c",
+      "bad": {
+        "Rational(m-c**3,c)": [
+          "t_notation",
+          "Itu membuat $f(#c#) = #m#$. Syaratnya tentang $f'(#c#)$, jadi turunkan dulu."
+        ],
+        "m+3*c*c": [
+          "b_eq1",
+          "Persamaannya $#3*c*c# + k = #m#$. Kurangi kedua ruas dengan $#3*c*c#$."
+        ],
+        "m": [
+          "",
+          "$k$ memang turunan suku $kx$, tetapi suku $x^3$ juga menyumbang $3 \\cdot #c#^2$."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "where": "m!=3*c*c",
+      "steps": [
+        {
+          "do": "Turunkan terhadap x",
+          "line": "f'(x) = 3x^2 + k",
+          "skill": "b_param",
+          "why": "$k$ bilangan tetap, jadi turunan $kx$ adalah $k$.",
+          "ask": "Berapa turunan $kx$ terhadap $x$?"
+        },
+        {
+          "do": "Masukkan syaratnya",
+          "line": "3 \\cdot #c#^2 + k = #m#",
+          "skill": "t_at",
+          "why": "$f'(#c#)$ harus sama dengan $#m#$.",
+          "ask": "Persamaan apa yang didapat dari $f'(#c#) = #m#$?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "k = #m# - #3*c*c# = #m-3*c*c#",
+          "skill": "b_eq1",
+          "why": "$3 \\cdot #c*c# = #3*c*c#$.",
+          "ask": "Berapa $k$ kalau $#3*c*c# + k = #m#$?",
+          "a": "m-3*c*c",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "m-3*c*c"
+          ]
+        ]
+      },
+      "first": {
+        "c": 2,
+        "m": 7
+      },
+      "params": {
+        "c": "1..4",
+        "m": [
+          -6,
+          -2,
+          1,
+          4,
+          5,
+          7,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #a#x^2$ dan $g(x) = kx - x^3$. Tentukan $k$ supaya $(f - g)'(#c#) = 0$.",
+      "ans": "2*a*c+3*c*c",
+      "bad": {
+        "2*a*c-3*c*c": [
+          "b_dist_sub",
+          "Periksa pembukaan kurungnya: $-(kx - x^3) = -kx + x^3$. Kedua tanda berubah."
+        ],
+        "a*c+c*c": [
+          "t_notation",
+          "Itu membuat $f(#c#) - g(#c#) = 0$. Syaratnya tentang turunannya, jadi turunkan dulu."
+        ],
+        "-2*a*c-3*c*c": [
+          "b_eq1",
+          "Persamaannya sudah benar sampai $#2*a*c+3*c*c# - k = 0$. Berapa $k$?"
+        ],
+        "3*c*c-2*a*c": [
+          "c_ops",
+          "Itu untuk $(f + g)'(#c#) = 0$."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis f − g",
+          "line": "f(x) - g(x) = #a#x^2 - kx + x^3",
+          "skill": "b_dist_sub",
+          "why": "Minus mengenai seluruh $g(x)$: $-(kx - x^3) = -kx + x^3$.",
+          "ask": "Bagaimana $-(kx - x^3)$ setelah kurungnya dibuka?"
+        },
+        {
+          "do": "Turunkan terhadap x",
+          "line": "(f - g)'(x) = #2*a#x - k + 3x^2",
+          "skill": "b_param",
+          "why": "$k$ bilangan tetap, jadi turunan $-kx$ adalah $-k$.",
+          "ask": "Berapa turunan tiap suku terhadap $x$?"
+        },
+        {
+          "do": "Masukkan x",
+          "line": "(f - g)'(#c#) = #2*a*c# - k + #3*c*c# = 0",
+          "skill": "t_at",
+          "why": "$x = #c#$ dimasukkan setelah menurunkan.",
+          "ask": "Berapa $(f - g)'(#c#)$, dinyatakan dalam $k$?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Pindahkan $k$ ke ruas kanan: $#2*a*c# + #3*c*c# = k$.",
+          "ask": "Berapa $k$?",
+          "a": "2*a*c+3*c*c",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "2*a*c+3*c*c"
+          ]
+        ]
+      },
+      "first": {
+        "a": 2,
+        "c": 1
+      },
+      "params": {
+        "a": "1..5",
+        "c": "1..4"
+      }
+    }
+  ]
+}

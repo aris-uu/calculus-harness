@@ -1,0 +1,7 @@
+{
+  "skill": "b_exp_neg",
+  "idea": "Teruskan polanya: $2^1=2$, $2^0=1$, lalu dibagi $2$ lagi menjadi $2^{-1}=\\frac12$. Pangkat negatif berarti membagi sebanyak itu, jadi hasilnya kebalikan dari pangkat positifnya.",
+  "rule": "a^{-n}=\\frac{1}{a^n}\\quad(a\\ne0)",
+  "trap": "Tanda minus di pangkat tidak membuat bilangannya negatif.",
+  "ex": 1
+}

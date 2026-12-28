@@ -1,0 +1,181 @@
+{
+  "owner": "i_sub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int x(x^2+#a#)^{#j#}\\,dx$. Sertakan $+C$.",
+      "ans": "U**(j+1)/(2*(j+1))+C",
+      "bad": {
+        "U**(j+1)/(j+1)+C": [
+          "",
+          "Coba turunkan jawabanmu: hasilnya dua kali fungsi di soal. Faktor apa yang kurang?"
+        ],
+        "U**(j+1)/(2*j)+C": [
+          "p_anti",
+          "Pangkatnya sekarang $#j+1#$. Baginya juga dengan pangkat yang baru."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "x**2+a"
+      },
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "c_decomp",
+          "why": "Turunan $x^2+#a#$ adalah $2x$, dan di soal ada faktor $x$.",
+          "ask": "Bagian mana yang turunannya mirip dengan faktor $x$ di depan?",
+          "a": "U",
+          "l": "u="
+        },
+        {
+          "do": "Cari pengganti $x\\,dx$",
+          "line": "du=2x\\,dx\\ \\Rightarrow\\ x\\,dx=\\tfrac12\\,du",
+          "skill": "t_diff",
+          "why": "Bagi kedua ruas $du=2x\\,dx$ dengan $2$.",
+          "ask": "Berapa $du$? Lalu berapa $x\\,dx$?"
+        },
+        {
+          "do": "Tulis semuanya dalam $u$",
+          "line": "\\int x(x^2+#a#)^{#j#}\\,dx=\\frac12\\int u^{#j#}\\,du",
+          "why": "$(x^2+#a#)^{#j#}$ menjadi $u^{#j#}$, dan $x\\,dx$ menjadi $\\frac12\\,du$.",
+          "ask": "Menjadi apa $(x^2+#a#)^{#j#}$, dan menjadi apa $x\\,dx$?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "\\frac12\\cdot\\frac{u^{#j+1#}}{#j+1#}+C=\\frac{u^{#j+1#}}{#2*(j+1)#}+C",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $#j+1#$, lalu dibagi $#j+1#$.",
+          "ask": "Apa antiturunan $u^{#j#}$?"
+        },
+        {
+          "do": "Tulis kembali dalam $x$",
+          "line": "\\frac{(x^2+#a#)^{#j+1#}}{#2*(j+1)#}+C",
+          "why": "$u=x^2+#a#$.",
+          "ask": "Ganti $u$ dengan bentuk semulanya. Apa hasilnya?",
+          "a": "U**(j+1)/(2*(j+1))+C"
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "U",
+          "u'": "2*x"
+        },
+        "integral": [
+          "x*U**j",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "j": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #b#x\\sin(#a#x^2)\\,dx$. Sertakan $+C$.",
+      "ans": "-b*cos(a*x**2)/(2*a)+C",
+      "bad": {
+        "b*cos(a*x**2)/(2*a)+C": [
+          "p_anti_trig",
+          "Tandanya terbalik. Turunan $\\cos u$ adalah $-\\sin u$."
+        ],
+        "-b*cos(a*x**2)+C": [
+          "",
+          "Faktor dari $du$ belum masuk. Kalau $du=#2*a#x\\,dx$, berapa $#b#x\\,dx$?"
+        ]
+      },
+      "form": "any",
+      "where": "b!=2*a",
+      "steps": [
+        {
+          "do": "Pilih $u$",
+          "skill": "c_decomp",
+          "why": "Turunan $#a#x^2$ adalah $#2*a#x$, dan di soal ada faktor $x$.",
+          "ask": "Apa isi $\\sin$?",
+          "a": "a*x**2",
+          "l": "u="
+        },
+        {
+          "do": "Cari pengganti $#b#x\\,dx$",
+          "line": "du=#2*a#x\\,dx\\ \\Rightarrow\\ #b#x\\,dx=#b/(2*a)#\\,du",
+          "skill": "t_diff",
+          "why": "Bagi $du=#2*a#x\\,dx$ dengan $#2*a#$, lalu kalikan $#b#$.",
+          "ask": "Berapa $du$? Lalu berapa $#b#x\\,dx$?"
+        },
+        {
+          "do": "Tulis semuanya dalam $u$",
+          "line": "\\int #b#x\\sin(#a#x^2)\\,dx=#b/(2*a)#\\int\\sin u\\,du",
+          "why": "$\\sin(#a#x^2)$ menjadi $\\sin u$, dan $#b#x\\,dx$ menjadi $#b/(2*a)#\\,du$.",
+          "ask": "Menjadi apa $\\sin(#a#x^2)$, dan menjadi apa $#b#x\\,dx$?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "-#b/(2*a)#\\cos u+C",
+          "skill": "p_anti_trig",
+          "why": "Turunan $-\\cos u$ adalah $\\sin u$.",
+          "ask": "Apa antiturunan $\\sin u$?"
+        },
+        {
+          "do": "Tulis kembali dalam $x$",
+          "line": "-#b/(2*a)#\\cos(#a#x^2)+C",
+          "why": "$u=#a#x^2$.",
+          "ask": "Ganti $u$ dengan bentuk semulanya. Apa hasilnya?",
+          "a": "-b*cos(a*x**2)/(2*a)+C"
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "a*x**2",
+          "u'": "2*a*x"
+        },
+        "integral": [
+          "b*x*sin(a*x**2)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "tap",
+      "prompt": "Supaya integralnya menjadi $\\int u^{#j#}\\,du$, bagian mana yang dipilih sebagai $u$? Ketuk bagian itu.",
+      "expr": "\\int <<factor:#3*a#x^2>>\\left(<<inside:#a#x^3+#b#>>\\right)^{<<power:#j#>>}\\,dx",
+      "right": "inside",
+      "wrong": {
+        "factor": [
+          "t_diff",
+          "Bagian ini bersama $dx$ menjadi $du$."
+        ],
+        "power": [
+          "c_decomp",
+          "Ini tetap menjadi pangkat $u$. Yang dipilih adalah yang dipangkatkan."
+        ]
+      },
+      "msg": "Turunan $#a#x^3+#b#$ adalah $#3*a#x^2$, dan faktor itu ada di depan. Jadi $du=#3*a#x^2\\,dx$.",
+      "params": {
+        "a": "2..5",
+        "b": "1..5",
+        "j": "2..4"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Dicari $\\int #a#\\cos(#a#x)\\,dx$. Ketuk baris pertama yang salah atau belum lengkap.",
+      "lines": [
+        "u=#a#x",
+        "du=#a#\\,dx",
+        "\\int #a#\\cos(#a#x)\\,dx=\\sin(#a#x)"
+      ],
+      "wrong": 2,
+      "fix": "\\int #a#\\cos(#a#x)\\,dx=\\sin(#a#x)+C",
+      "tag": "p_anti",
+      "msg": "Masih kurang $+C$. Semua fungsi $\\sin(#a#x)+C$ punya turunan yang sama.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

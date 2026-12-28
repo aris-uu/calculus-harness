@@ -1,0 +1,120 @@
+{
+  "owner": "x_lk3_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Suhu sebuah benda $#R+d[0]#^\\circ$C. Setelah $#h#$ menit di suatu ruangan suhunya $#R+d[0]*q#^\\circ$C, dan $#h#$ menit kemudian $#R+d[0]*q**2#^\\circ$C. Menurut hukum pendinginan Newton, berapa derajat Celsius suhu ruangannya?",
+      "ans": "R",
+      "bad": {
+        "R+2*d[0]*q**2-d[0]*q": [
+          "e_lin_exp",
+          "Itu menganggap suhunya turun sama banyak setiap $#h#$ menit. Yang tetap adalah perbandingan selisihnya dengan suhu ruangan."
+        ],
+        "Rational((R+d[0]*q)**2,R+d[0])": [
+          "x_cooling",
+          "Itu membuat perbandingan suhunya sendiri tetap. Yang perbandingannya tetap adalah $T - T_r$."
+        ],
+        "0": [
+          "x_cooling",
+          "$T = T_0e^{kt}$ hanya benar kalau suhu ruangannya $0$. Pakai $T - T_r$."
+        ]
+      },
+      "labels": [
+        "$T_r =$"
+      ],
+      "let": {
+        "q": "Rational(d[1],d[2])"
+      },
+      "steps": [
+        {
+          "do": "Tulis modelnya",
+          "line": "T - T_r = (#R+d[0]# - T_r)e^{kt}",
+          "skill": "x_cooling",
+          "why": "Selisih suhu benda dengan suhu ruangan.",
+          "ask": "Besaran apa yang meluruh secara eksponensial?"
+        },
+        {
+          "do": "Bandingkan selang yang sama",
+          "line": "\\frac{#R+d[0]*q# - T_r}{#R+d[0]# - T_r} = \\frac{#R+d[0]*q**2# - T_r}{#R+d[0]*q# - T_r}",
+          "skill": "a_ratio",
+          "why": "Dalam setiap $#h#$ menit, selisihnya dikali faktor yang sama.",
+          "ask": "Faktor $e^{#h#k}$ muncul dua kali. Di mana saja?"
+        },
+        {
+          "do": "Kali silang",
+          "line": "(#R+d[0]*q# - T_r)^2 = (#R+d[0]# - T_r)(#R+d[0]*q**2# - T_r)",
+          "skill": "b_eq_frac",
+          "why": "Suku $T_r^2$ muncul di kedua ruas dan akan saling menghapus.",
+          "ask": "Bagaimana menghilangkan pecahannya?"
+        },
+        {
+          "do": "Jabarkan",
+          "line": "#(R+d[0]*q)**2# - #2*(R+d[0]*q)#T_r = #(R+d[0])*(R+d[0]*q**2)# - #2*R+d[0]+d[0]*q**2#T_r",
+          "skill": "b_sq",
+          "why": "$(p - T_r)^2 = p^2 - 2pT_r + T_r^2$.",
+          "ask": "Apa yang tersisa setelah dijabarkan?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq_both",
+          "why": "$#d[0]*(1-q)**2#T_r = #R*d[0]*(1-q)**2#$. Cek: selisihnya $#d[0]*1#, #d[0]*q#, #d[0]*q**2#$ memang selalu dikali $#q#$.",
+          "ask": "Berapa $T_r$?",
+          "a": "R",
+          "l": "T_r ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "r",
+          [
+            "R"
+          ]
+        ]
+      },
+      "params": {
+        "R": [
+          10,
+          20,
+          25,
+          30
+        ],
+        "h": [
+          5,
+          10
+        ],
+        "d": [
+          [
+            40,
+            1,
+            2
+          ],
+          [
+            60,
+            1,
+            2
+          ],
+          [
+            20,
+            1,
+            2
+          ],
+          [
+            45,
+            2,
+            3
+          ],
+          [
+            36,
+            2,
+            3
+          ],
+          [
+            50,
+            3,
+            5
+          ]
+        ]
+      }
+    }
+  ]
+}

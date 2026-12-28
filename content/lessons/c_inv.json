@@ -1,0 +1,7 @@
+{
+  "skill": "c_inv",
+  "idea": "Fungsi invers mengembalikan masukan semula dari keluarannya. Ini bisa dilakukan pada daerah hasil jika setiap keluaran berasal dari satu masukan saja.",
+  "rule": "f(a)=b\\iff f^{-1}(b)=a",
+  "trap": "Bedakan $f^{-1}(x)$ dari $(f(x))^{-1}=1/f(x)$.",
+  "ex": 1
+}

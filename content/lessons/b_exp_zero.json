@@ -1,0 +1,7 @@
+{
+  "skill": "b_exp_zero",
+  "idea": "Setiap kali pangkat turun satu, nilainya dibagi bilangan pokoknya: $8$, $4$, $2$. Satu langkah lagi memberi $1$.",
+  "rule": "2^3=8,\\ 2^2=4,\\ 2^1=2,\\ 2^0=1\\qquad a^0=1\\ (a\\ne0)",
+  "ex": 2,
+  "trap": "Pangkat nol tidak membuat hasilnya nol."
+}

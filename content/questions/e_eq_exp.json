@@ -1,0 +1,47 @@
+{
+  "owner": "e_eq_exp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $e^{#a#x} = #b#$",
+      "ans": "log(b)/a",
+      "bad": {
+        "Rational(b,a)": "",
+        "log(Rational(b,a))": "e_log_not"
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": [
+          3,
+          5,
+          7,
+          11
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#e^{x} = #a*b#$",
+      "ans": "log(b)",
+      "bad": {
+        "b": "",
+        "b/E": ""
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": [
+          3,
+          5,
+          7,
+          11
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "owner": "d_circ",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas lingkaran berjari-jari $#r#$? Tulis dalam $\\pi$.",
+      "ans": "pi*r**2",
+      "bad": {
+        "2*pi*r": [
+          "",
+          "Itu kelilingnya. Rumus mana yang memberi satuan luas?"
+        ],
+        "pi*2*r**2": [
+          "",
+          "Bagian $#r#^2$ sudah ada. Faktor $2$ berasal dari rumus keliling."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan jari-jari",
+          "skill": "a_pow",
+          "why": "Hanya jari-jari yang dikuadratkan.",
+          "ask": "Berapa $#r#\\times#r#$?",
+          "a": "r**2",
+          "l": "#r#^2 ="
+        },
+        {
+          "do": "Kalikan pi",
+          "why": "Lingkaran memuat sekitar $3{,}14$ persegi yang sisinya sepanjang jari-jari.",
+          "ask": "Berapa luasnya dalam $\\pi$?",
+          "a": "pi*r**2",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "r": "3..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa keliling lingkaran berdiameter $#d#$? Tulis dalam $\\pi$.",
+      "ans": "pi*d",
+      "bad": {
+        "2*pi*d": [
+          "",
+          "Rumus $2\\pi r$ memakai jari-jari. Berapa jari-jari lingkaran ini?"
+        ],
+        "pi*Rational(d*d,4)": [
+          "",
+          "Itu luasnya. Yang ditanya panjang garis tepinya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari jari-jari",
+          "skill": "a_divfact",
+          "why": "Diameter melewati pusat, jadi panjangnya dua jari-jari.",
+          "ask": "Berapa setengah dari diameter?",
+          "a": "Rational(d,2)",
+          "l": "r ="
+        },
+        {
+          "do": "Hitung keliling",
+          "line": "K=2\\pi\\times#d/2#=#pi*d#",
+          "why": "Dua jari-jari sama dengan diameter, jadi $\\pi d$ langsung memberi hasil yang sama.",
+          "ask": "Berapa $2\\pi r$?",
+          "a": "pi*d",
+          "l": "K ="
+        }
+      ],
+      "params": {
+        "d": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          24,
+          30
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "owner": "d_sim_var",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kerucut terbalik bertinggi $#H#$ dan berjari-jari $#R#$ berisi air setinggi $h$. Nyatakan jari-jari permukaan air $r$ dalam $h$.",
+      "ans": "Rational(R,H)*h",
+      "bad": {
+        "Rational(H,R)*h": [
+          "",
+          "Coba $h=#H#$, saat kerucut penuh. Apakah rumusmu memberi $r=#R#$?"
+        ],
+        "h-(H-R)": [
+          "a_proportion",
+          "Coba $h=0$, saat kerucut kosong. Berapa jari-jari yang diberikan rumusmu?"
+        ]
+      },
+      "labels": [
+        "$r =$"
+      ],
+      "where": "R*2<=H",
+      "steps": [
+        {
+          "do": "Bandingkan jari-jari dan tinggi",
+          "line": "\\frac{r}{h}=\\frac{#R#}{#H#}=#Rational(R,H)#",
+          "skill": "d_sim",
+          "why": "Kerucut air dan wadahnya sebangun, jadi hasil baginya sama.",
+          "ask": "Berapa jari-jari dibagi tinggi untuk wadahnya?",
+          "a": "Rational(R,H)",
+          "l": "\\frac{r}{h} ="
+        },
+        {
+          "do": "Bebaskan r",
+          "skill": "b_formula",
+          "why": "Mengalikan dengan $h$ menyisakan $r$ di kiri. Cek: saat $h=#H#$ hasilnya $#R#$.",
+          "ask": "Dengan apa kedua ruas dikalikan?",
+          "a": "Rational(R,H)*h",
+          "l": "r ="
+        }
+      ],
+      "params": {
+        "H": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "R": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tiang tegak setinggi $#a#$ m memiliki bayangan sepanjang $#b#$ m. Pada saat yang sama di tanah datar, pohon tegak memiliki bayangan sepanjang $x$ m. Nyatakan tinggi pohon $h$ dalam meter sebagai fungsi $x$.",
+      "ans": "a*x/b",
+      "bad": {
+        "b*x/a": [
+          "",
+          "Coba $x=#b#$. Tinggi pohon seharusnya sama dengan tinggi tiang."
+        ],
+        "a*x": [
+          "",
+          "Perbandingannya memakai tinggi dan panjang bayangan tiang."
+        ]
+      },
+      "labels": [
+        "$h=$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Samakan rasio",
+          "line": "\\frac{h}{x}=\\frac{#a#}{#b#}",
+          "skill": "d_sim",
+          "why": "Sinar matahari membentuk sudut yang sama dengan tanah.",
+          "ask": "Sisi mana yang bersesuaian?"
+        },
+        {
+          "do": "Isolasi tinggi",
+          "why": "Kalikan kedua ruas dengan panjang bayangan pohon.",
+          "ask": "Apa yang menghilangkan penyebut di kiri?",
+          "a": "a*x/b",
+          "l": "h="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "2..6"
+      }
+    }
+  ]
+}

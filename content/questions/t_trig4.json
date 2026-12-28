@@ -1,0 +1,254 @@
+{
+  "owner": "t_trig4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #a#\\tan x #+b#\\cot x$.",
+      "ans": "a*sec(x)**2-b*csc(x)**2",
+      "bad": {
+        "a*sec(x)**2+b*csc(x)**2": [
+          "",
+          "Suku pertama benar. $\\cot x$ turun di setiap selangnya, jadi apa tanda turunannya?"
+        ],
+        "a*sec(x)*tan(x)-b*csc(x)*cot(x)": [
+          "",
+          "$\\sec x \\tan x$ adalah turunan $\\sec x$. Kalau lupa, turunkan $\\dfrac{\\sin x}{\\cos x}$ dengan aturan hasil bagi."
+        ],
+        "a*sec(x)-b*csc(x)": [
+          "",
+          "Fungsinya benar, kuadratnya hilang. Coba turunkan $\\dfrac{\\sin x}{\\cos x}$: penyebutnya $\\cos^2 x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "a!=abs(b)",
+      "steps": [
+        {
+          "do": "Turunan tan",
+          "why": "$\\left(\\dfrac{\\sin x}{\\cos x}\\right)' = \\dfrac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\dfrac{1}{\\cos^2 x}$.",
+          "ask": "Berapa turunan $\\tan x$?",
+          "a": "sec(x)**2",
+          "l": "(\\tan x)' ="
+        },
+        {
+          "do": "Turunan cot",
+          "why": "$\\left(\\dfrac{\\cos x}{\\sin x}\\right)' = \\dfrac{-\\sin^2 x - \\cos^2 x}{\\sin^2 x} = -\\dfrac{1}{\\sin^2 x}$.",
+          "ask": "Berapa turunan $\\cot x$?",
+          "a": "-csc(x)**2",
+          "l": "(\\cot x)' ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "t_lin",
+          "why": "Pengali konstanta dibiarkan di depan.",
+          "ask": "Apa hasilnya setelah dikalikan konstantanya?",
+          "a": "a*sec(x)**2-b*csc(x)**2",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a*tan(x)+b*cot(x)",
+          "y'": "a*sec(x)**2-b*csc(x)**2"
+        }
+      },
+      "first": {
+        "a": 3,
+        "b": 2
+      },
+      "params": {
+        "a": "2..6",
+        "b": [
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan tiap fungsi dengan turunannya.",
+      "pairs": [
+        [
+          "$#a#\\tan x$",
+          "$#a#\\sec^2 x$"
+        ],
+        [
+          "$#a#\\sec x$",
+          "$#a#\\sec x \\tan x$"
+        ],
+        [
+          "$#a#\\cot x$",
+          "$-#a#\\csc^2 x$"
+        ],
+        [
+          "$#a#\\csc x$",
+          "$-#a#\\csc x \\cot x$"
+        ]
+      ],
+      "extra": [
+        "$#a#\\csc^2 x$"
+      ],
+      "msg": "Yang berawalan “co” memakai tanda minus. Yang kuadrat adalah turunan $\\tan$ dan $\\cot$.",
+      "params": {
+        "a": "2..13"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun penurunan $(\\tan x)'$ dengan aturan hasil bagi. Satu baris tidak dipakai.",
+      "items": [
+        "$\\left(\\dfrac{\\sin x}{\\cos x}\\right)'$",
+        "$\\dfrac{\\cos x \\cdot \\cos x - \\sin x \\cdot (-\\sin x)}{\\cos^2 x}$",
+        "$\\dfrac{\\cos^2 x + \\sin^2 x}{\\cos^2 x}$",
+        "$\\dfrac{1}{\\cos^2 x} = \\sec^2 x$"
+      ],
+      "extra": [
+        "$\\dfrac{\\cos^2 x - \\sin^2 x}{\\cos^2 x}$"
+      ],
+      "msg": "Turunan $\\cos x$ adalah $-\\sin x$, jadi minusnya menjadi plus dan $\\cos^2 x + \\sin^2 x = 1$ bisa dipakai."
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan grafik $y = #a##s:u[0]#$ di $x = #s:u[2]#$?",
+      "ans": "a*u[3]",
+      "bad": {
+        "a*u[4]": [
+          "t_at",
+          "Itu tinggi grafiknya, $y$ di $x = #s:u[2]#$. Kemiringan datang dari turunannya."
+        ],
+        "-a*u[3]": [
+          "",
+          "Ukurannya benar. Periksa tanda turunan $#s:u[0]#$."
+        ]
+      },
+      "form": "any",
+      "where": "u[3]!=u[4]",
+      "steps": [
+        {
+          "do": "Turunkan dulu",
+          "line": "y' = #a# \\cdot \\left(#s:u[1]#\\right)",
+          "why": "Kemiringan adalah nilai turunannya, jadi turunkan sebelum memasukkan sudutnya.",
+          "ask": "Berapa turunan $#s:u[0]#$?"
+        },
+        {
+          "do": "Masukkan sudutnya",
+          "line": "#s:u[1]# = #u[3]# \\;\\text{ di }\\; x = #s:u[2]#",
+          "skill": "d_tan_val",
+          "why": "$\\sec$, $\\csc$, $\\cot$ dihitung dari nilai $\\sin$ dan $\\cos$ sudut itu.",
+          "ask": "Berapa nilai $#s:u[1]#$ di sudut itu?"
+        },
+        {
+          "do": "Kalikan",
+          "skill": "a_mulfact",
+          "why": "Pengali $#a#$ dibiarkan sejak awal.",
+          "ask": "Berapa hasilnya setelah dikali $#a#$?",
+          "a": "a*u[3]",
+          "l": "y' ="
+        }
+      ],
+      "first": {
+        "a": 3,
+        "u": [
+          "\\tan x",
+          "\\sec^2 x",
+          "\\dfrac{\\pi}{4}",
+          {
+            "$expr": "2"
+          },
+          {
+            "$expr": "1"
+          }
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "u": [
+          [
+            "\\tan x",
+            "\\sec^2 x",
+            "\\dfrac{\\pi}{4}",
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "\\tan x",
+            "\\sec^2 x",
+            "\\dfrac{\\pi}{3}",
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "sqrt(3)"
+            }
+          ],
+          [
+            "\\sec x",
+            "\\sec x \\tan x",
+            "\\dfrac{\\pi}{3}",
+            {
+              "$expr": "2*sqrt(3)"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            "\\sec x",
+            "\\sec x \\tan x",
+            "\\dfrac{\\pi}{4}",
+            {
+              "$expr": "sqrt(2)"
+            },
+            {
+              "$expr": "sqrt(2)"
+            }
+          ],
+          [
+            "\\cot x",
+            "-\\csc^2 x",
+            "\\dfrac{\\pi}{4}",
+            {
+              "$expr": "-2"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "\\cot x",
+            "-\\csc^2 x",
+            "\\dfrac{\\pi}{6}",
+            {
+              "$expr": "-4"
+            },
+            {
+              "$expr": "sqrt(3)"
+            }
+          ],
+          [
+            "\\csc x",
+            "-\\csc x \\cot x",
+            "\\dfrac{\\pi}{6}",
+            {
+              "$expr": "-2*sqrt(3)"
+            },
+            {
+              "$expr": "2"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

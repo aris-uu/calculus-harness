@@ -1,0 +1,7 @@
+{
+  "skill": "i_ftc1_chain",
+  "idea": "Kalau batas atasnya $v(x)$, masukkan $v(x)$ ke $f$, lalu kalikan dengan $v'(x)$. Ini aturan rantai. Kalau batas bawahnya juga memuat $x$, hitung dengan cara yang sama, lalu kurangkan.",
+  "rule": "\\begin{aligned}\\frac{d}{dx}\\int_a^{v(x)}f(t)\\,dt&=f(v(x))\\,v'(x)\\\\ \\frac{d}{dx}\\int_{u(x)}^{v(x)}f(t)\\,dt&=f(v(x))\\,v'(x)\\\\ &\\quad-f(u(x))\\,u'(x)\\end{aligned}",
+  "trap": "Turunan $\\int_0^{x^2}\\cos t\\,dt$ ditulis $\\cos(x^2)$ saja. Masih harus dikali turunan $x^2$, yaitu $2x$.",
+  "ex": 1
+}

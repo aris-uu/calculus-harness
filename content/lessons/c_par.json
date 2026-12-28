@@ -1,0 +1,7 @@
+{
+  "skill": "c_par",
+  "idea": "Garis sejajar punya arah yang sama. Jika arah $(a,b)$ diputar seperempat putaran, hasilnya $(-b,a)$.",
+  "rule": "m_{\\parallel}=m,\\qquad m_{\\perp}=-\\frac1m\\ (m\\ne0)",
+  "trap": "Garis yang tegak lurus garis mendatar adalah garis tegak.",
+  "ex": 1
+}

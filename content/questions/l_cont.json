@@ -1,0 +1,249 @@
+{
+  "owner": "l_cont",
+  "questions": [
+    {
+      "kind": "match",
+      "prompt": "Mengapa $f$ tidak kontinu di $x = #c#$? Pasangkan grafik dengan alasannya.",
+      "pairs": [
+        [
+          {
+            "$gen": "missing_point",
+            "args": {}
+          },
+          "$f(#c#)$ tidak ada"
+        ],
+        [
+          {
+            "$gen": "split_line",
+            "args": {}
+          },
+          "Limitnya di $#c#$ tidak ada"
+        ],
+        [
+          {
+            "$gen": "displaced_point",
+            "args": {}
+          },
+          "Limit dan $f(#c#)$ ada, tetapi berbeda"
+        ]
+      ],
+      "msg": "Tiga syarat, tiga cara gagal: nilai fungsinya tidak ada, limitnya tidak ada, atau keduanya ada tetapi tidak sama.",
+      "params": {
+        "c": [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        "k": [
+          -1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Diketahui $f(x) = \\begin{cases} \\dfrac{x^2 - #c*c#}{x - #c#} & x \\neq #c# \\\\ #k# & x = #c# \\end{cases}$. Apakah $f$ kontinu di $x = #c#$?",
+      "right": "Tidak, karena limitnya $#2*c#$ sedangkan $f(#c#) = #k#$",
+      "wrongs": [
+        [
+          "Ya, karena $f(#c#)$ ada",
+          "l_cont",
+          "$f(#c#)$ memang ada, yaitu $#k#$. Apakah nilai itu sama dengan limitnya?"
+        ],
+        [
+          "Ya, karena limitnya ada",
+          "l_cont",
+          "Limitnya memang ada. Hitung nilainya, lalu bandingkan dengan $f(#c#)$."
+        ],
+        [
+          "Tidak, karena $f(#c#)$ tidak ada",
+          "c_pw",
+          "Rumus pecahannya tidak dipakai di $x = #c#$. Baris kedua memberi $f(#c#) = #k#$."
+        ]
+      ],
+      "where": "k!=2*c",
+      "steps": [
+        {
+          "do": "Nilai di titik itu",
+          "skill": "c_pw",
+          "why": "Baris kedua.",
+          "ask": "Rumus mana yang berlaku di $x = #c#$?",
+          "a": "k",
+          "l": "f(#c#) ="
+        },
+        {
+          "do": "Limitnya",
+          "skill": "l_factor",
+          "why": "$\\dfrac{(x - #c#)(x + #c#)}{x - #c#} = x + #c#$, yang menuju $#2*c#$.",
+          "ask": "Berapa limit $\\dfrac{x^2 - #c*c#}{x - #c#}$?",
+          "a": "2*c",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        },
+        {
+          "do": "Bandingkan",
+          "line": "#2*c# \\neq #k#",
+          "why": "Berbeda, jadi $f$ tidak kontinu di $x = #c#$.",
+          "ask": "Apakah limit dan nilainya sama?"
+        }
+      ],
+      "params": {
+        "c": "2..6",
+        "k": "1..9"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua $x$ tempat $f$ tidak kontinu.",
+      "plot": {
+        "x": [
+          -5,
+          5
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "fns": [
+          {
+            "e": "x-p+k",
+            "lo": -5,
+            "hi": "p"
+          },
+          {
+            "e": "k-(x-p)/2",
+            "lo": "p",
+            "hi": "r"
+          },
+          {
+            "e": "g+(x-r)/2",
+            "lo": "r",
+            "hi": 5
+          }
+        ],
+        "pts": [
+          [
+            "r",
+            "g",
+            "open"
+          ],
+          [
+            "r",
+            "k-(r-p)/2"
+          ],
+          [
+            "p-2",
+            "k-2",
+            "open"
+          ],
+          [
+            "p-2",
+            "k"
+          ]
+        ]
+      },
+      "task": {
+        "t": "x",
+        "ok": [
+          "p-2",
+          "r"
+        ],
+        "tol": 0.35
+      },
+      "msg": "Di $x = #p-2#$ titik penuhnya terlepas dari kurva, dan di $x = #r#$ ada lompatan. Di $x = #p#$ grafiknya bersudut tetapi tersambung, jadi tetap kontinu.",
+      "params": {
+        "p": [
+          -2,
+          -1,
+          0
+        ],
+        "r": [
+          2,
+          3
+        ],
+        "k": [
+          -1,
+          0,
+          1
+        ],
+        "g": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$f$ kontinu di $x = #c#$ dan $\\lim\\limits_{x\\to #c#} \\left[#p#f(x) #+m#\\right] = #p*v+m#$. Berapa $f(#c#)$?",
+      "ans": "v",
+      "bad": {
+        "p*v+m": [
+          "l_cont",
+          "Itu limit seluruh bentuk $#p#f(x) #+m#$. Yang ditanyakan $f(#c#)$ saja."
+        ],
+        "Rational(p*v+m,p)": [
+          "b_eq2",
+          "Pindahkan dulu $#m#$, baru bagi dengan $#p#$."
+        ]
+      },
+      "labels": [
+        "$f(#c#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Pakai sifat limit",
+          "line": "#p# \\cdot \\lim\\limits_{x\\to #c#} f(x) #+m# = #p*v+m#",
+          "skill": "l_laws",
+          "why": "Konstanta boleh dikeluarkan dari limit.",
+          "ask": "Tulis limit itu dengan $\\lim f(x)$."
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq2",
+          "why": "$\\dfrac{#p*v+m# - (#m#)}{#p#}$.",
+          "ask": "Berapa $\\lim f(x)$?",
+          "a": "v",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        },
+        {
+          "do": "Pakai kekontinuan",
+          "why": "$f$ kontinu di $#c#$ berarti limitnya sama dengan $f(#c#)$. Tanpa itu, $f(#c#)$ tidak bisa ditentukan.",
+          "ask": "Apa hubungan $f(#c#)$ dengan limitnya?",
+          "a": "v",
+          "l": "f(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L": "v",
+          "f(#c#)": "v"
+        }
+      },
+      "params": {
+        "c": "1..5",
+        "p": "2..5",
+        "m": [
+          -7,
+          -5,
+          -3,
+          -1,
+          1,
+          2,
+          4,
+          6
+        ],
+        "v": [
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

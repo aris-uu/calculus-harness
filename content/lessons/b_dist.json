@@ -1,0 +1,34 @@
+{
+  "skill": "b_dist",
+  "idea": "$3(x+2)$ berarti tiga kelompok yang masing-masing berisi $x+2$. Jumlahnya tiga $x$ dan tiga kali $2$. Karena itu pengali di luar mengenai setiap suku di dalam.",
+  "rule": "a(b+c)=ab+ac",
+  "fig": {
+    "$gen": "area",
+    "args": {
+      "cols": [
+        [
+          "x",
+          3
+        ],
+        [
+          "2",
+          2
+        ]
+      ],
+      "rows": [
+        [
+          "3",
+          2
+        ]
+      ],
+      "cells": [
+        [
+          "3x",
+          "6"
+        ]
+      ]
+    }
+  },
+  "trap": "Suku kedua sering terlewat: $3(x+2)$ bukan $3x+2$.",
+  "ex": 1
+}

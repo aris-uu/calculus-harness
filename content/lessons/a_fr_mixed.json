@@ -1,0 +1,7 @@
+{
+  "skill": "a_fr_mixed",
+  "idea": "Pecahan campuran menyatakan bilangan bulat ditambah pecahan. Ubah setiap satuan utuh menjadi bagian seukuran pecahannya.",
+  "rule": "2\\tfrac35=\\frac{2\\times5+3}{5}",
+  "trap": "Pada pecahan campuran, penulisan berdampingan berarti penjumlahan.",
+  "ex": 1
+}

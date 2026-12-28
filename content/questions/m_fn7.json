@@ -1,0 +1,29 @@
+{
+  "owner": "m_fn7",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Asimtot tegak dan datar $y = \\dfrac{#p#x^2}{x^2 - #a*a#}$ adalah",
+      "right": "$x = \\pm #a#$ dan $y = #p#$",
+      "wrongs": [
+        [
+          "$x = \\pm #a#$ dan $y = 0$",
+          "c_ha"
+        ],
+        [
+          "$x = #a#$ dan $y = #p#$",
+          "b_q_sqrt"
+        ],
+        [
+          "$x = #p#$ dan $y = \\pm #a#$",
+          "c_va"
+        ]
+      ],
+      "where": "p!=a",
+      "params": {
+        "p": "2..6",
+        "a": "2..9"
+      }
+    }
+  ]
+}

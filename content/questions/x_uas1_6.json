@@ -1,0 +1,114 @@
+{
+  "owner": "x_uas1_6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tangki berisi $#V# \\text{ L}$ air dengan $#Q# \\text{ g}$ garam terlarut. Larutan berkadar $#c# \\text{ g/L}$ masuk $#Rational(V,n)# \\text{ L}$ per menit dan campuran yang teraduk rata keluar dengan laju yang sama. Tentukan massa garam $y(t)$ dalam gram, lalu massa yang didekati untuk $t \\to \\infty$.",
+      "ans": [
+        "c*V+(Q-c*V)*exp(-t/n)",
+        "c*V"
+      ],
+      "bad": {
+        "c*V*(1-exp(-t/n))": [
+          "p_ivp",
+          "Itu untuk tangki yang awalnya berisi air murni. Di sini $y(0) = #Q#$."
+        ],
+        "c*V+(Q-c*V)*exp(t/n)": [
+          "x_ode1",
+          "Massa garam tidak bisa tumbuh tanpa batas. Periksa tanda pangkatnya."
+        ],
+        "Q+Rational(c*V,n)*t": [
+          "x_ode1_mix",
+          "Garam juga keluar bersama campuran. Laju bersihnya adalah masuk dikurangi keluar."
+        ],
+        "c": [
+          "x_ode1_mix",
+          "Itu kadarnya, dalam g/L. Yang ditanyakan massa di seluruh tangki."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y(t) =$",
+        "$y$ menuju"
+      ],
+      "steps": [
+        {
+          "do": "Laju masuk",
+          "line": "#c#\\cdot #Rational(V,n)# = #Rational(c*V,n)# \\text{ g/menit}",
+          "skill": "x_ode1_mix",
+          "why": "Kadar kali debit.",
+          "ask": "Berapa gram garam yang masuk tiap menit?"
+        },
+        {
+          "do": "Laju keluar",
+          "line": "\\frac{y}{#V#}\\cdot #Rational(V,n)# = \\frac{y}{#n#}",
+          "skill": "x_ode1_mix",
+          "why": "Volumenya tetap $#V#$ L, jadi kadarnya $\\frac{y}{#V#}$.",
+          "ask": "Berapa kadar campuran yang keluar?"
+        },
+        {
+          "do": "Tulis persamaannya",
+          "line": "y' + \\frac{y}{#n#} = #Rational(c*V,n)#",
+          "skill": "x_ode1_mix",
+          "why": "Laju masuk dikurangi laju keluar.",
+          "ask": "Berapa $\\frac{dy}{dt}$?"
+        },
+        {
+          "do": "Kalikan faktor integrasi",
+          "line": "\\left(e^{t/#n#}y\\right)' = #Rational(c*V,n)#e^{t/#n#}",
+          "skill": "x_ode1_mu",
+          "why": "$\\mu = e^{\\int \\frac{1}{#n#}\\,dt} = e^{t/#n#}$.",
+          "ask": "Dengan apa kedua ruas dikalikan?"
+        },
+        {
+          "do": "Integralkan dan bagi",
+          "line": "y = #c*V# + Ce^{-t/#n#}",
+          "skill": "x_ode1",
+          "why": "$\\int #Rational(c*V,n)#e^{t/#n#}\\,dt = #c*V#e^{t/#n#} + C$.",
+          "ask": "Berapa $y$?"
+        },
+        {
+          "do": "Pakai $y(0) = #Q#$",
+          "line": "C = #Q# - #c*V# = #Q-c*V#",
+          "skill": "p_ivp",
+          "why": "$e^0 = 1$.",
+          "ask": "Berapa $C$?",
+          "a": "c*V+(Q-c*V)*exp(-t/n)",
+          "l": "y(t) ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "line": "\\lim_{t \\to \\infty} y(t) = #c*V#",
+          "skill": "l_atinf",
+          "why": "Lama-lama kadar di tangki sama dengan kadar yang masuk: $#c# \\cdot #V#$ gram.",
+          "ask": "Ke mana $e^{-t/#n#}$ menuju?",
+          "a": "c*V"
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "c*V+(Q-c*V)*exp(-t/n)",
+          "C": "Q-c*V"
+        }
+      },
+      "params": {
+        "V": [
+          100,
+          200
+        ],
+        "n": [
+          10,
+          20,
+          25,
+          50
+        ],
+        "c": "2..4",
+        "Q": [
+          40,
+          50,
+          80
+        ]
+      }
+    }
+  ]
+}

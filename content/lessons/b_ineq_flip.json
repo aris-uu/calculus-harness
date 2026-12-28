@@ -1,0 +1,30 @@
+{
+  "skill": "b_ineq_flip",
+  "idea": "Mengalikan dengan bilangan negatif mencerminkan garis bilangan terhadap nol. Yang tadinya di kanan menjadi di kiri: $2<5$, tetapi $-2>-5$. Karena itu tandanya berbalik.",
+  "rule": "-ax<b\\ \\Rightarrow\\ x>-\\frac ba\\quad(a>0)",
+  "ex": 2,
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "pts": [
+        [
+          -5,
+          "−5"
+        ],
+        [
+          -2,
+          "−2"
+        ],
+        [
+          2,
+          "2"
+        ],
+        [
+          5,
+          "5"
+        ]
+      ]
+    }
+  },
+  "trap": "Tandanya hanya berbalik saat mengalikan atau membagi, tidak saat menambah atau mengurangi."
+}

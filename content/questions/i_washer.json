@@ -1,0 +1,137 @@
+{
+  "owner": "i_washer",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah di antara garis $y=#a#$ dan $y=x+#a#$, dari $x=0$ sampai $x=#b#$, diputar mengelilingi sumbu-$x$. Berapa volumenya?",
+      "ans": "pi*(b**3/3+a*b**2)",
+      "bad": {
+        "pi*b**3/3": [
+          "",
+          "Kamu memakai $(R-r)^2$. Kuadratkan $R$ dan $r$ dulu, baru kurangkan."
+        ],
+        "pi*(b**3/3+a*b**2+a**2*b)": [
+          "",
+          "Itu volume tanpa lubang. Lubangnya berbentuk tabung dengan jari-jari $#a#$."
+        ]
+      },
+      "form": "any",
+      "fig": {
+        "$gen": "washer",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Cari kedua jari-jarinya",
+          "line": "R=x+#a#,\\qquad r=#a#",
+          "why": "$R$ adalah jarak dari sumbu-$x$ ke garis yang jauh, dan $r$ jarak ke garis yang dekat.",
+          "ask": "Berapa jarak tiap garis ke sumbu-$x$?"
+        },
+        {
+          "do": "Cari luas satu cincin",
+          "line": "A(x)=\\pi\\left[(x+#a#)^2-#a#^2\\right]",
+          "skill": "d_circ",
+          "why": "Luas lingkaran besar $\\pi R^2$ dikurangi luas lubang $\\pi r^2$.",
+          "ask": "Berapa luas lingkaran besar dikurangi luas lubangnya?",
+          "a": "pi*(x**2+2*a*x)",
+          "l": "A(x)="
+        },
+        {
+          "do": "Jabarkan kuadratnya",
+          "line": "A(x)=\\pi(x^2+#2*a#x)",
+          "skill": "b_sq",
+          "why": "$(x+#a#)^2=x^2+#2*a#x+#a*a#$, lalu $#a*a#$ habis dikurangi $#a#^2$.",
+          "ask": "Jabarkan $(x+#a#)^2$. Apa yang tersisa setelah dikurangi $#a#^2$?",
+          "a": "pi*(x**2+2*a*x)",
+          "l": "A(x)="
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=\\pi\\int_0^{#b#}(x^2+#2*a#x)\\,dx",
+          "skill": "i_slice",
+          "why": "Volume adalah integral dari luas irisannya. Daerahnya dari $x=0$ sampai $x=#b#$.",
+          "ask": "Cincinnya ada dari $x$ berapa sampai $x$ berapa?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "V=\\pi\\left[\\frac{x^3}{3}+#a#x^2\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Antiturunan $#2*a#x$ adalah $\\frac{#2*a#x^2}{2}=#a#x^2$.",
+          "ask": "Apa antiturunan $x^2+#2*a#x$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "V=\\pi\\left(\\frac{#b#^3}{3}+#a#\\cdot #b#^2\\right)=#pi*(b**3/3+a*b**2)#",
+          "skill": "i_ftc2",
+          "why": "Di $x=0$ kedua sukunya nol.",
+          "ask": "Berapa hasilnya setelah $#b#$ dan $0$ dimasukkan?",
+          "a": "pi*(b**3/3+a*b**2)",
+          "l": "V="
+        }
+      ],
+      "work": {
+        "vals": {
+          "R": "x+a",
+          "r": "a",
+          "A(x)": "pi*(x**2+2*a*x)",
+          "V": "pi*(b**3/3+a*b**2)"
+        },
+        "integral": [
+          "pi*(x**2+2*a*x)",
+          "x",
+          0,
+          "b"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Daerah di bawah garis $y=x$, dari $x=0$ sampai $x=#b#$, diputar mengelilingi garis $y=#a#$. Integral mana yang memberi volumenya?",
+      "right": "$\\pi\\int_0^{#b#}[#a*a#-(#a#-x)^2]\\,dx$",
+      "wrongs": [
+        [
+          "$\\pi\\int_0^{#b#}[(#a#-x)^2-#a*a#]\\,dx$",
+          "",
+          "Jari-jari luar dan dalamnya tertukar. Mana yang lebih jauh dari garis $y=#a#$: sumbu-$x$ atau garis $y=x$?"
+        ],
+        [
+          "$\\pi\\int_0^{#b#}x^2\\,dx$",
+          "i_disk",
+          "Itu kalau diputar mengelilingi sumbu-$x$. Di soal, sumbu putarnya $y=#a#$."
+        ]
+      ],
+      "fig": {
+        "$gen": "washer_below",
+        "args": {}
+      },
+      "steps": [
+        {
+          "do": "Cari jari-jari luarnya",
+          "line": "R=#a#",
+          "why": "Sisi daerah yang paling jauh dari sumbu putar adalah sumbu-$x$, yaitu $y=0$.",
+          "ask": "Berapa jarak dari garis $y=#a#$ ke sumbu-$x$?"
+        },
+        {
+          "do": "Cari jari-jari lubangnya",
+          "line": "r=#a#-x",
+          "why": "Garis $y=x$ berada di bawah $y=#a#$, jadi jaraknya $#a#-x$.",
+          "ask": "Berapa jarak dari garis $y=#a#$ ke garis $y=x$?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "V=\\pi\\int_0^{#b#}[#a*a#-(#a#-x)^2]\\,dx",
+          "why": "Luas satu cincin adalah $\\pi(R^2-r^2)$. Daerahnya dari $x=0$ sampai $x=#b#$.",
+          "ask": "Berapa luas satu cincin?"
+        }
+      ],
+      "params": {
+        "a": "4..7",
+        "b": "2..3"
+      }
+    }
+  ]
+}

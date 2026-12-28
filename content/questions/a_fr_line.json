@@ -1,0 +1,48 @@
+{
+  "owner": "a_fr_line",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Titik $P$ berada di bilangan berapa? Tulis sebagai pecahan.",
+      "ans": "Rational(n,d)",
+      "bad": {
+        "n": [
+          "a_fr_mean",
+          "Banyak langkahnya sudah sesuai. Apakah satu langkah bernilai satu satuan penuh?"
+        ],
+        "Rational(n,2*d)": [
+          "",
+          "Penyebutmu menghitung selang sampai $2$. Ada berapa selang sampai $1$?"
+        ]
+      },
+      "fig": {
+        "$gen": "fraction_point",
+        "args": {}
+      },
+      "where": "gcd(n,d)==1 and n<2*d",
+      "steps": [
+        {
+          "do": "Ukur satu langkah",
+          "line": "1\\div#d#=\\frac{1}{#d#}",
+          "skill": "a_fr_mean",
+          "why": "Satu satuan dibagi rata ke semua selang antara $0$ dan $1$.",
+          "ask": "Ada berapa selang sama panjang dari $0$ ke $1$?",
+          "a": "1/d",
+          "l": "1\\div#d# ="
+        },
+        {
+          "do": "Hitung dari nol",
+          "line": "P=#n#\\times\\frac{1}{#d#}=\\frac{#n#}{#d#}",
+          "why": "Setiap langkah menambah nilai yang sama, termasuk setelah melewati $1$.",
+          "ask": "Berapa langkah dari $0$ ke $P$?",
+          "a": "Rational(n,d)",
+          "l": "P ="
+        }
+      ],
+      "params": {
+        "n": "1..11",
+        "d": "2..6"
+      }
+    }
+  ]
+}

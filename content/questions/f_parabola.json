@@ -1,0 +1,20 @@
+{
+  "owner": "f_parabola",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Parabola $x^2 = #4*p#y$ punya fokus di $(0, p)$. Berapa $p$?",
+      "ans": "p",
+      "bad": {
+        "4*p": "",
+        "2*p": ""
+      },
+      "labels": [
+        "$p =$"
+      ],
+      "params": {
+        "p": "2..25"
+      }
+    }
+  ]
+}

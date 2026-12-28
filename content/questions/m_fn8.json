@@ -1,0 +1,22 @@
+{
+  "owner": "m_fn8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = |x - #a#| + #b#$, berapa $f(#c#) + f(-#c#)$?",
+      "ans": "2*a+2*b",
+      "bad": {
+        "2*b-2*a": "a_abs",
+        "2*c+2*b": "a_abs",
+        "2*a-2*c+2*b": "b_eval_neg",
+        "2*a+b": "c_fn_eval"
+      },
+      "where": "c<a",
+      "params": {
+        "a": "3..9",
+        "b": "1..7",
+        "c": "1..6"
+      }
+    }
+  ]
+}

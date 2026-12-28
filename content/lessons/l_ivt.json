@@ -1,0 +1,48 @@
+{
+  "skill": "l_ivt",
+  "idea": "Fungsi yang kontinu pada $[a, b]$ tidak bisa melompati nilai: setiap bilangan $W$ di antara $f(a)$ dan $f(b)$ pasti dicapai di suatu $c$ di antara $a$ dan $b$. Geser $W$: garis datarnya selalu memotong kurva, tetapi teorema ini tidak memberi tahu di mana atau berapa kali.",
+  "rule": "f \\text{ kontinu pada } [a, b],\\ W \\text{ di antara } f(a) \\text{ dan } f(b) \\ \\Rightarrow\\ f(c) = W \\text{ untuk suatu } c \\in (a, b)",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -1,
+      5
+    ],
+    "y": [
+      -1,
+      6
+    ],
+    "fns": [
+      {
+        "e": "1+x**3/16",
+        "lo": 0,
+        "hi": 4
+      },
+      {
+        "e": "W",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "pts": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sliders": [
+      [
+        "W",
+        1.1,
+        4.9,
+        0.1,
+        3
+      ]
+    ]
+  },
+  "trap": "Lupa memeriksa kekontinuan. $\\dfrac1x$ bernilai $-1$ di $x = -1$ dan $1$ di $x = 1$, tetapi tidak pernah $0$."
+}

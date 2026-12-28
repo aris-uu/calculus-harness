@@ -1,0 +1,80 @@
+{
+  "owner": "b_var",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$#a##v#$ artinya",
+      "right": "$#a# \\times #v#$",
+      "wrongs": [
+        [
+          "$#a# + #v#$",
+          "",
+          "$#a##v#$ adalah $#a#$ buah $#v#$. Kalau $#v#=10$, apakah itu sama dengan $#a#+10$?"
+        ],
+        [
+          "bilangan dua angka dengan angka depan $#a#$",
+          "",
+          "$#v#$ bisa bernilai $25$ atau $-1$. Apakah bilangan seperti itu bisa menjadi angka satuan?"
+        ],
+        [
+          "$#v#^{#a#}$",
+          "",
+          "Pangkat berarti $#v#$ dikali dirinya sendiri. Di mana angka $#a#$ ditulis pada soal?"
+        ]
+      ],
+      "msg": "Angka di depan huruf mengalikannya. $#a##v#$ adalah $#v#$ yang dijumlahkan sebanyak $#a#$ kali.",
+      "params": {
+        "a": "3..9",
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "y"
+          },
+          {
+            "$expr": "n"
+          },
+          {
+            "$expr": "t"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $x = #v#$, berapa $#a#x$?",
+      "ans": "a*v",
+      "bad": {
+        "10*a+v": [
+          "",
+          "Kamu menaruh $#v#$ sebagai angka satuan. Operasi apa yang tersembunyi di antara $#a#$ dan $x$?"
+        ],
+        "a+v": [
+          "",
+          "Kamu menjumlahkan. $#a#x$ berarti $#a#$ buah $x$. Berapa jumlah $#a#$ buah $#v#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis tanda kalinya",
+          "line": "#a#x=#a#\\times#v#",
+          "why": "Tanpa tanda kali, $#a#$ dan $#v#$ yang bersebelahan akan terbaca sebagai satu bilangan.",
+          "ask": "Operasi apa yang tersembunyi di antara angka dan hurufnya?"
+        },
+        {
+          "do": "Kalikan",
+          "skill": "a_mulfact",
+          "why": "$#a#$ kelompok yang masing-masing berisi $#v#$.",
+          "ask": "Berapa hasil kalinya?",
+          "a": "a*v",
+          "l": "#a#x ="
+        }
+      ],
+      "params": {
+        "a": "3..8",
+        "v": "4..9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "owner": "a_sqrt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sqrt{#a*a#}$",
+      "ans": "a",
+      "bad": {
+        "Rational(a*a,2)": [
+          "",
+          "Membagi dua berbeda dari mencari akar. Kalau jawabanmu dikuadratkan, apakah hasilnya $#a*a#$?"
+        ],
+        "-a": [
+          "",
+          "Kuadratnya memang sesuai. Tanda akar meminta hasil yang tidak negatif."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari faktor kembar",
+          "line": "#a#\\times#a#=#a*a#",
+          "skill": "a_pow",
+          "why": "Luas persegi adalah panjang sisi dikali panjang sisi.",
+          "ask": "Bilangan positif apa yang jika dikalikan dengan dirinya menghasilkan $#a*a#$?",
+          "a": "a",
+          "l": "\\text{Panjang sisi} ="
+        },
+        {
+          "do": "Pilih akar",
+          "line": "\\sqrt{#a*a#}=#a#",
+          "why": "Kedua tanda memberi kuadrat yang sama, tetapi simbol akar kuadrat memilih nilai tak negatif.",
+          "ask": "Mana yang dipilih oleh tanda akar, sisi positif atau lawannya?",
+          "a": "a",
+          "l": "\\sqrt{#a*a#} ="
+        }
+      ],
+      "params": {
+        "a": "3..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $(\\sqrt{#a#})^2$",
+      "ans": "a",
+      "bad": {
+        "a**2": [
+          "",
+          "Itu kuadrat dari $#a#$. Periksa apakah bilangan pokoknya $#a#$ atau $\\sqrt{#a#}$."
+        ],
+        "sqrt(a)": [
+          "",
+          "Itu baru satu faktor. Apa hasil jika dua faktor akar yang sama dikalikan?"
+        ]
+      },
+      "where": "a**0.5%1!=0",
+      "steps": [
+        {
+          "do": "Tulis dua faktor",
+          "line": "(\\sqrt{#a#})^2=\\sqrt{#a#}\\times\\sqrt{#a#}",
+          "skill": "a_pow",
+          "why": "Pangkat dua berlaku pada seluruh isi kurung, termasuk tanda akar.",
+          "ask": "Bilangan mana yang muncul dua kali sebagai faktor?",
+          "a": "sqrt(a)",
+          "l": "\\text{Satu faktor} ="
+        },
+        {
+          "do": "Gunakan arti akar",
+          "line": "\\sqrt{#a#}\\times\\sqrt{#a#}=#a#",
+          "why": "Justru sifat inilah yang mendefinisikan $\\sqrt{#a#}$. Nilai desimalnya tidak perlu dicari.",
+          "ask": "Kuadrat dari bilangan $\\sqrt{#a#}$ sama dengan apa?",
+          "a": "a",
+          "l": "\\sqrt{#a#}\\times\\sqrt{#a#} ="
+        }
+      ],
+      "params": {
+        "a": "2..30"
+      }
+    }
+  ]
+}

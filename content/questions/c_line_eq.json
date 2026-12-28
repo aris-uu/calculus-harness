@@ -1,0 +1,118 @@
+{
+  "owner": "c_line_eq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan garis $#a#x + #b#y = #c#$?",
+      "ans": "Rational(-a,b)",
+      "bad": {
+        "Rational(a,b)": [
+          "a_neg_div",
+          "Saat suku $x$ dikurangkan dari kedua ruas, bagaimana tandanya?"
+        ],
+        "a": [
+          "b_formula",
+          "Koefisien $y$ masih $#b#$. Buat menjadi satu dulu."
+        ],
+        "Rational(-b,a)": [
+          "",
+          "Coba nyatakan $y$ dalam $x$. Koefisien mana yang membagi ruas kanan?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Pisahkan suku y",
+          "line": "#b#y=#c#-#a#x",
+          "skill": "b_formula",
+          "why": "Mengurangi kedua ruas dengan besaran yang sama menjaga kesetaraan.",
+          "ask": "Bagaimana menghilangkan suku $x$ di kiri?"
+        },
+        {
+          "do": "Bagi kedua ruas",
+          "line": "y=#(c-a*x)/b#",
+          "skill": "b_formula",
+          "why": "Semua suku di kanan ikut dibagi $#b#$.",
+          "ask": "Bagaimana membuat koefisien $y$ menjadi satu?",
+          "a": "(c-a*x)/b",
+          "l": "y ="
+        },
+        {
+          "do": "Baca gradien",
+          "why": "Saat $x$ bertambah satu, suku tetap tidak berubah.",
+          "ask": "Koefisien mana yang menentukan kemiringan?",
+          "a": "Rational(-a,b)",
+          "l": "m ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(c-a*x)/b",
+          "m": "Rational(-a,b)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..7",
+        "c": "3..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Persamaan garis pada gambar adalah",
+      "right": "$y = #m*x+c#$",
+      "wrongs": [
+        [
+          "$y = #-m*x+c#$",
+          "",
+          "Periksa arah garis saat dibaca ke kanan."
+        ],
+        [
+          "$y = #c*x+m#$",
+          "",
+          "Coba $x=0$. Apakah hasilnya cocok dengan titik potong di gambar?"
+        ],
+        [
+          "$y = #m*x-c#$",
+          "",
+          "Baca tanda koordinat $y$ saat $x=0$."
+        ]
+      ],
+      "fig": {
+        "$gen": "line",
+        "args": {}
+      },
+      "where": "m!=c",
+      "steps": [
+        {
+          "do": "Cari titik potong",
+          "line": "(0,#c#)",
+          "skill": "c_intercept",
+          "why": "Nilai di sumbu-$y$ menentukan suku tetap.",
+          "ask": "Di mana garis memotong sumbu-$y$?"
+        },
+        {
+          "do": "Baca kemiringan",
+          "line": "m=#m#,\\quad y=#m*x+c#",
+          "skill": "c_slope_g",
+          "why": "Hitung perubahan tinggi antara dua titik kisi, lalu gabungkan dengan nilai awal.",
+          "ask": "Berapa perubahan $y$ per satu langkah ke kanan?"
+        }
+      ],
+      "params": {
+        "m": [
+          -3,
+          -2,
+          2,
+          3
+        ],
+        "c": [
+          -3,
+          -1,
+          1,
+          4
+        ]
+      }
+    }
+  ]
+}

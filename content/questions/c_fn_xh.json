@@ -1,0 +1,93 @@
+{
+  "owner": "c_fn_xh",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^2 - #a#x$, berapa $f(x + h)$?",
+      "ans": "(x+h)**2-a*(x+h)",
+      "bad": {
+        "x**2-a*x+h": [
+          "c_fn_notmul",
+          "Itu $f(x)+h$. Coba $x=0$ dan $h=1$ di kedua bentuk."
+        ],
+        "x**2+h**2-a*x-a*h": [
+          "b_sq",
+          "Kalikan $(x+h)(x+h)$. Di mana kedua suku silang?"
+        ],
+        "(x+h)**2-a*x+h": [
+          "b_dist_neg",
+          "Pada suku kedua, masukannya juga $x+h$. Berapa hasil $-#a#(x+h)$?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Tandai kedua tempat",
+          "line": "f(u)=u^2-#a#u",
+          "skill": "c_fn_expr",
+          "why": "Satu masukan dipakai untuk suku kuadrat dan suku linear.",
+          "ask": "Berapa kali masukan dipakai?"
+        },
+        {
+          "do": "Ganti keduanya",
+          "line": "f(x+h)=(x+h)^2-#a#(x+h)",
+          "why": "Kurung menjaga agar pangkat dan koefisien berlaku pada seluruh masukan. Bentuk ini sudah cukup.",
+          "ask": "Apa yang menggantikan kedua $u$?",
+          "a": "(x+h)**2-a*(x+h)",
+          "l": "f(x+h) ="
+        },
+        {
+          "do": "Uraikan bila perlu",
+          "line": "f(x+h)=x^2+2xh+h^2-#a#x-#a#h",
+          "skill": "b_sq",
+          "why": "Dua hasil kali silang $xh$ dan $hx$ bergabung menjadi $2xh$.",
+          "ask": "Jika diuraikan, dari mana suku campurannya?",
+          "a": "(x+h)**2-a*(x+h)",
+          "l": "f(x+h) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x+h)": "(x+h)**2-a*(x+h)"
+        }
+      },
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = \\dfrac{#p#}{x}$, berapa $f(x + h)$?",
+      "ans": "p/(x+h)",
+      "bad": {
+        "p/x+h": [
+          "",
+          "Pada bentuk itu $h$ ditambahkan setelah pembagian. Di mana letak masukan pada rumus awal?"
+        ],
+        "p/x+p/h": [
+          "c_fn_notmul",
+          "Coba $x=h=1$. Bandingkan satu pecahan berpenyebut dua dengan jumlah dua pecahan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari tempat masukan",
+          "line": "f(u)=\\frac{#p#}{u}",
+          "skill": "c_fn_expr",
+          "why": "Pembilang selalu $#p#$ berapa pun masukannya.",
+          "ask": "Apakah masukan ada di pembilang atau penyebut?"
+        },
+        {
+          "do": "Ganti penyebut",
+          "why": "Seluruh $x+h$ menjadi pembagi, sehingga $x+h\\ne0$.",
+          "ask": "Apa penyebut untuk masukan baru?",
+          "a": "p/(x+h)",
+          "l": "f(x+h) ="
+        }
+      ],
+      "params": {
+        "p": "1..12"
+      }
+    }
+  ]
+}

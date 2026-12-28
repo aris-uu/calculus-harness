@@ -1,0 +1,211 @@
+{
+  "owner": "t_chain_pow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #s:g[0]#^{#n#} x$.",
+      "ans": "n*g[1]**(n-1)*g[2]",
+      "bad": {
+        "n*g[1]**(n-1)": [
+          "t_chain",
+          "Pangkatnya sudah diturunkan dengan benar. Isinya $#s:g[0]# x$, bukan $x$: masih harus dikali turunannya."
+        ],
+        "n*g[2]**(n-1)": [
+          "t_layers",
+          "Pangkat dan $#s:g[0]#$ diturunkan sekaligus. Kerjakan satu lapis setiap kali: pangkatnya dulu, dengan $#s:g[0]# x$ dibiarkan di dalam."
+        ],
+        "g[2]**n": [
+          "t_layers",
+          "Yang diturunkan baru isinya. Tulis $(#s:g[0]# x)^{#n#}$: fungsi terluarnya pangkat $#n#$."
+        ],
+        "-n*g[1]**(n-1)*g[2]": [
+          "t_trig4",
+          "Semua faktornya benar. Periksa tanda turunan $#s:g[0]# x$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis lapisannya",
+          "line": "y = u^{#n#}, \\quad u = #s:g[0]# x",
+          "skill": "t_layers",
+          "why": "$#s:g[0]#^{#n#} x$ berarti $(#s:g[0]# x)^{#n#}$.",
+          "ask": "Apa yang dipangkatkan $#n#$?"
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = #n#u^{#n-1#} = #n*g[1]**(n-1)#",
+          "skill": "t_pow",
+          "why": "$u$ dibiarkan, jadi yang muncul masih $#s:g[0]# x$.",
+          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$?",
+          "a": "n*g[1]**(n-1)",
+          "l": "\\dfrac{dy}{du} ="
+        },
+        {
+          "do": "Turunan dalam",
+          "skill": "t_trig4",
+          "why": "Salah satu dari enam turunan trigonometri.",
+          "ask": "Berapa turunan $#s:g[0]# x$?",
+          "a": "g[2]",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "t_chain",
+          "why": "Laju luar dikali laju dalam.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "n*g[1]**(n-1)*g[2]",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "g[1]**n",
+          "y'": "n*g[1]**(n-1)*g[2]"
+        }
+      },
+      "first": {
+        "n": 3,
+        "g": [
+          "\\sin",
+          {
+            "$expr": "sin(x)"
+          },
+          {
+            "$expr": "cos(x)"
+          }
+        ]
+      },
+      "params": {
+        "n": "2..7",
+        "g": [
+          [
+            "\\sin",
+            {
+              "$expr": "sin(x)"
+            },
+            {
+              "$expr": "cos(x)"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$expr": "cos(x)"
+            },
+            {
+              "$expr": "-sin(x)"
+            }
+          ],
+          [
+            "\\tan",
+            {
+              "$expr": "tan(x)"
+            },
+            {
+              "$expr": "sec(x)**2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan tiap fungsi dengan turunannya.",
+      "pairs": [
+        [
+          "$\\sin^{#n#} x$",
+          "$#n#\\sin^{#n-1#}x \\cos x$"
+        ],
+        [
+          "$\\sin(x^{#n#})$",
+          "$#n#x^{#n-1#}\\cos(x^{#n#})$"
+        ],
+        [
+          "$\\sin(#n#x)$",
+          "$#n#\\cos(#n#x)$"
+        ],
+        [
+          "$#n#\\sin x$",
+          "$#n#\\cos x$"
+        ]
+      ],
+      "extra": [
+        "$#n#\\cos^{#n-1#}x$"
+      ],
+      "msg": "Tanyakan pada tiap fungsi: apa yang dikerjakan terakhir? Pangkat, $\\sin$, $\\sin$, dan perkalian dengan $#n#$.",
+      "params": {
+        "n": "3..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = #a#\\sin^2 x + #b#\\cos^2 x$ dan gabungkan sukunya.",
+      "ans": "2*(a-b)*sin(x)*cos(x)",
+      "bad": {
+        "2*(a+b)*sin(x)*cos(x)": [
+          "t_sincos",
+          "Suku pertama benar. Turunan $\\cos x$ memakai tanda minus."
+        ],
+        "2*a*sin(x)+2*b*cos(x)": [
+          "t_chain",
+          "Pangkatnya sudah diturunkan. Isinya $\\sin x$ dan $\\cos x$, jadi masing-masing masih dikali turunannya."
+        ],
+        "2*a*cos(x)-2*b*sin(x)": [
+          "t_layers",
+          "Pangkat dan isinya diturunkan sekaligus. Turunkan pangkatnya dulu, dengan isinya dibiarkan."
+        ],
+        "0": [
+          "d_pyid",
+          "$\\sin^2 x + \\cos^2 x = 1$ hanya berlaku kalau kedua pengalinya sama. Di sini $#a#$ dan $#b#$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Suku pertama",
+          "why": "$2 \\cdot #a#\\sin x$ dikali turunan $\\sin x$.",
+          "ask": "Berapa turunan $(\\sin x)^2$?",
+          "a": "2*a*sin(x)*cos(x)",
+          "l": "(#a*sin(x)**2#)' ="
+        },
+        {
+          "do": "Suku kedua",
+          "why": "$2 \\cdot #b#\\cos x$ dikali turunan $\\cos x$, yaitu $-\\sin x$.",
+          "ask": "Berapa turunan $(\\cos x)^2$?",
+          "a": "-2*b*sin(x)*cos(x)",
+          "l": "(#b*cos(x)**2#)' ="
+        },
+        {
+          "do": "Gabungkan",
+          "skill": "b_like",
+          "why": "Kedua suku sejenis: $#2*a# - #2*b# = #2*(a-b)#$. Kalau kedua pengalinya sama, hasilnya $0$, sesuai dengan $\\sin^2 x + \\cos^2 x = 1$.",
+          "ask": "Suku mana yang sejenis?",
+          "a": "2*(a-b)*sin(x)*cos(x)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "a*sin(x)**2+b*cos(x)**2",
+          "y'": "2*(a-b)*sin(x)*cos(x)"
+        }
+      },
+      "first": {
+        "a": 5,
+        "b": 2
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    }
+  ]
+}

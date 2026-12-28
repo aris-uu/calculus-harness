@@ -1,0 +1,126 @@
+{
+  "owner": "p_rolle",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $c$ yang memenuhi kesimpulan teorema Rolle untuk $f(x)=#expand(x*x*(x-3*a))#$ pada $[0,#3*a#]$.",
+      "ans": "2*a",
+      "bad": {
+        "0": [
+          "",
+          "Turunan memang nol di $0$. Apakah $0$ berada di selang terbuka?"
+        ],
+        "3*a/2": [
+          "",
+          "Itu titik tengah. Coba masukkan ke $f'$ dan periksa apakah hasilnya nol."
+        ]
+      },
+      "labels": [
+        "$c=$"
+      ],
+      "steps": [
+        {
+          "do": "Periksa syarat",
+          "line": "f(0)=f(#3*a#)=0",
+          "why": "Polinom kontinu dan terdiferensialkan. Bentuk $x^2(x-#3*a#)$ memperlihatkan kedua nilai ujung.",
+          "ask": "Mengapa Rolle berlaku?"
+        },
+        {
+          "do": "Turunkan dan faktorkan",
+          "skill": "t_lin",
+          "why": "Turunkan tiap suku lalu keluarkan faktor $3x$.",
+          "ask": "Kapan kemiringannya nol?",
+          "a": "3*x*(x-2*a)",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Cari akar",
+          "line": "x=0\\ \\text{atau}\\ x=#2*a#",
+          "skill": "b_q_fac",
+          "why": "Masing-masing faktor memberi satu akar.",
+          "ask": "Faktor mana saja yang bisa nol?"
+        },
+        {
+          "do": "Saring akar",
+          "why": "Ujung kiri $0$ tidak ikut dalam $(0,#3*a#)$.",
+          "ask": "Akar mana yang terletak di bagian dalam?",
+          "a": "2*a",
+          "l": "c="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "x*x*(x-3*a)",
+          "f'(x)": "3*x*(x-2*a)",
+          "c": "2*a"
+        },
+        "solve": [
+          "x",
+          [
+            "0",
+            "2*a"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mengapa teorema Rolle tidak bisa dipakai untuk $f(x)=|x-#a#|$ pada $[0,#2*a#]$?",
+      "right": "$f$ tidak terdiferensialkan di $#a#$.",
+      "wrongs": [
+        [
+          "$f$ tidak kontinu di $#a#$.",
+          "l_cont",
+          "Nilai fungsi dan kedua limit satu sisinya sama-sama nol di sana."
+        ],
+        [
+          "$f(0)\\ne f(#2*a#)$.",
+          "c_fn_eval",
+          "Kedua ujung sama jauh dari $#a#$. Hitung nilai mutlaknya."
+        ]
+      ],
+      "msg": "Di sudut $x=#a#$ kemiringan dari kiri $-1$ dan dari kanan $1$, jadi tidak ada turunan di titik dalam itu.",
+      "params": {
+        "a": "1..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Suatu polinom memiliki akar berbeda $-#a#$, $0$, dan $#b#$. Paling sedikit berapa akar berbeda yang dijamin untuk turunannya?",
+      "right": "Dua",
+      "wrongs": [
+        [
+          "Satu",
+          "",
+          "Coba pakai dua selang bertetangga dengan ujung bersama di nol."
+        ],
+        [
+          "Tiga",
+          "p_crit",
+          "Polinom kubik bisa punya tiga akar. Berapa derajat turunannya?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih dua selang",
+          "line": "[-#a#,0],\\quad[0,#b#]",
+          "why": "Nilai polinom di setiap akar adalah nol.",
+          "ask": "Ujung mana saja yang sama tinggi?"
+        },
+        {
+          "do": "Terapkan Rolle",
+          "line": "-#a#<c_1<0<c_2<#b#,\\quad f'(c_1)=f'(c_2)=0",
+          "why": "Kedua bagian dalam selang tidak beririsan. Polinom kubik dengan ketiga akar itu menunjukkan bahwa dua sudah cukup.",
+          "ask": "Bisakah kedua titik yang dijamin berimpit?"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..5"
+      }
+    }
+  ]
+}

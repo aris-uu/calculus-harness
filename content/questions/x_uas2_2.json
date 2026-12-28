@@ -1,0 +1,81 @@
+{
+  "owner": "x_uas2_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #k*x**3-k*m*m*x#$. Hitung $\\displaystyle\\int_{-#m#}^{#m#} f(x)\\,dx$, lalu luas seluruh daerah yang dibatasi grafik $f$ dan sumbu-$x$.",
+      "ans": [
+        "0",
+        "Rational(k*m**4,2)"
+      ],
+      "bad": {
+        "Rational(k*m**4,4)": [
+          "i_area",
+          "Itu luas satu bagian. Ada bagian lain di sisi sebelahnya."
+        ],
+        "-Rational(k*m**4,4)": [
+          "i_area",
+          "Di antara $0$ dan $#m#$ grafiknya di bawah sumbu-$x$. Integralnya negatif, tetapi luas selalu positif."
+        ],
+        "-Rational(k*m**4,2)": [
+          "i_area",
+          "Luas selalu positif. Periksa bagian mana yang di atas dan di bawah sumbu-$x$."
+        ]
+      },
+      "labels": [
+        "integral $=$",
+        "luas $=$"
+      ],
+      "steps": [
+        {
+          "do": "Cari titik potong",
+          "line": "#k*x#(#x-m#)(#x+m#) = 0 \\;\\Rightarrow\\; x = -#m#, 0, #m#",
+          "skill": "b_fac_full",
+          "why": "Keluarkan $#k*x#$, lalu selisih kuadrat.",
+          "ask": "Di mana grafik memotong sumbu-$x$?"
+        },
+        {
+          "do": "Tentukan tandanya",
+          "line": "f > 0 \\text{ di } (-#m#, 0), \\quad f < 0 \\text{ di } (0, #m#)",
+          "skill": "c_read_sign",
+          "why": "Isi satu nilai di tiap selang.",
+          "ask": "Bagian mana yang di atas sumbu?"
+        },
+        {
+          "do": "Hitung satu bagian",
+          "line": "\\int_{-#m#}^{0} f(x)\\,dx = \\left[#Rational(k,4)*x**4-Rational(k*m*m,2)*x**2#\\right]_{-#m#}^{0} = #Rational(k*m**4,4)#",
+          "skill": "i_ftc2",
+          "why": "Nilai antiturunannya di $x = -#m#$ adalah $#-Rational(k*m**4,4)#$.",
+          "ask": "Berapa integral bagian kiri?"
+        },
+        {
+          "do": "Pakai simetrinya",
+          "line": "\\int_{-#m#}^{#m#} f(x)\\,dx = #Rational(k*m**4,4)# - #Rational(k*m**4,4)# = 0",
+          "skill": "i_sym",
+          "why": "$f$ ganjil, jadi bagian kanan berlawanan tanda.",
+          "ask": "Berapa integral bagian kanan?"
+        },
+        {
+          "do": "Jumlahkan luasnya",
+          "line": "#Rational(k*m**4,4)# + #Rational(k*m**4,4)#",
+          "skill": "i_area",
+          "why": "Setiap bagian dihitung positif.",
+          "ask": "Bagaimana bagian yang di bawah sumbu dihitung?",
+          "a": "Rational(k*m**4,2)",
+          "l": "\\int_{-#m#}^{#m#} |f(x)|\\,dx ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "k*x**3-k*m**2*x",
+          "I": "0",
+          "L": "Rational(k*m**4,2)"
+        }
+      },
+      "params": {
+        "k": "1..5",
+        "m": "1..4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "owner": "e_log_pow",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\ln x^{#n#}$ untuk $x > 0$ sama dengan",
+      "right": "$#n#\\ln x$",
+      "wrongs": [
+        "$(\\ln x)^{#n#}$",
+        "$\\ln #n#x$",
+        "$\\ln x + #n#$"
+      ],
+      "params": {
+        "n": "2..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\ln #s:r[0]#$ untuk $x > 0$ sama dengan",
+      "right": "$\\dfrac{1}{#r[1]#}\\ln x$",
+      "wrongs": [
+        "$#s:r[2]#$",
+        "$\\ln \\dfrac{x}{#r[1]#}$",
+        "$#r[1]#\\ln x$"
+      ],
+      "params": {
+        "r": [
+          [
+            "\\sqrt{x}",
+            2,
+            "\\sqrt{\\ln x}"
+          ],
+          [
+            "\\sqrt[3]{x}",
+            3,
+            "\\sqrt[3]{\\ln x}"
+          ],
+          [
+            "\\sqrt[4]{x}",
+            4,
+            "\\sqrt[4]{\\ln x}"
+          ],
+          [
+            "\\sqrt[5]{x}",
+            5,
+            "\\sqrt[5]{\\ln x}"
+          ]
+        ]
+      }
+    }
+  ]
+}

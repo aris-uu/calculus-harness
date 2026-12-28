@@ -1,0 +1,19 @@
+{
+  "owner": "m_fn3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x) = x^2 - x$ dan $g(x) = x + #a#$, jabarkan $f(g(x))$.",
+      "ans": "expand((x+a)**2-(x+a))",
+      "bad": {
+        "x**2-x+a": "c_comp_f",
+        "expand((x+a)**2-x)": "c_fn_expr",
+        "expand(x**2+a*a-x-a)": "b_sq"
+      },
+      "form": "expanded",
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

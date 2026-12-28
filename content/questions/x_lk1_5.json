@@ -1,0 +1,128 @@
+{
+  "owner": "x_lk1_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan persamaan garis singgung kurva $x^2 + xy + y^2 = #r[0]**2+r[0]*r[1]+r[1]**2#$ di titik $(#r[0]*1#, #r[1]*1#)$.",
+      "ans": "r[1]-Rational(2*r[0]+r[1],r[0]+2*r[1])*(x-r[0])",
+      "bad": {
+        "r[1]-Rational(2*r[0],2*r[1]+r[0])*(x-r[0])": [
+          "t_prod",
+          "$xy$ adalah hasil kali. Turunannya $y + xy'$, dua suku."
+        ],
+        "r[1]+Rational(2*r[0]+r[1],r[0]+2*r[1])*(x-r[0])": [
+          "b_formula2",
+          "Garisnya melalui titik yang benar. Periksa tanda saat memindahkan suku tanpa $y'$."
+        ],
+        "-Rational(2*r[0]+r[1],r[0]+2*r[1])*x+r[1]": [
+          "c_line_pt",
+          "Kemiringannya benar. Apakah garis ini melalui $(#r[0]*1#, #r[1]*1#)$? Isi $x = #r[0]*1#$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan kedua ruas",
+          "line": "2x + (y + xy') + 2yy' = 0",
+          "skill": "t_implicit",
+          "why": "$xy$ memakai aturan hasil kali, $y^2$ memakai aturan rantai. Ruas kanan konstanta.",
+          "ask": "Berapa turunan tiap suku terhadap $x$?"
+        },
+        {
+          "do": "Pisahkan $y'$",
+          "line": "y' = -\\frac{2x + y}{x + 2y}",
+          "skill": "b_formula2",
+          "why": "$y'(x + 2y) = -(2x + y)$.",
+          "ask": "Suku mana yang memuat $y'$?"
+        },
+        {
+          "do": "Isi titiknya",
+          "skill": "t_at",
+          "why": "$2x + y = #2*r[0]+r[1]#$ dan $x + 2y = #r[0]+2*r[1]#$.",
+          "ask": "Berapa kemiringannya di titik itu?",
+          "a": "-Rational(2*r[0]+r[1],r[0]+2*r[1])",
+          "l": "m ="
+        },
+        {
+          "do": "Tulis garisnya",
+          "line": "y #+-r[1]*1# = #-Rational(2*r[0]+r[1],r[0]+2*r[1])#(x #+-r[0]*1#)",
+          "skill": "c_line_pt",
+          "why": "$y - y_1 = m(x - x_1)$.",
+          "ask": "Garis lewat satu titik dengan kemiringan itu: apa persamaannya?",
+          "a": "r[1]-Rational(2*r[0]+r[1],r[0]+2*r[1])*(x-r[0])",
+          "l": "y ="
+        }
+      ],
+      "work": {
+        "curve": "x**2+x*y+y**2-(r[0]**2+r[0]*r[1]+r[1]**2)"
+      },
+      "params": {
+        "r": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            -1,
+            3
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            3,
+            -2
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            -2,
+            4
+          ],
+          [
+            4,
+            -3
+          ]
+        ]
+      }
+    }
+  ]
+}

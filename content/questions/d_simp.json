@@ -1,0 +1,157 @@
+{
+  "owner": "d_simp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\tan #v# \\cos #v#$",
+      "ans": "sin(v)",
+      "bad": {
+        "1": [
+          "",
+          "$\\cos #v#$ memang habis. Apa yang tersisa di pembilang $\\tan #v#$?"
+        ],
+        "tan(v)": [
+          "",
+          "Coba sudut $45^\\circ$. Berapa nilai soalnya, dan berapa $\\tan45^\\circ$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis tan sebagai pecahan",
+          "line": "\\tan #v#\\cos #v#=\\frac{\\sin #v#}{\\cos #v#}\\cdot\\cos #v#",
+          "skill": "d_tan",
+          "why": "Dengan begitu $\\cos #v#$ terlihat di atas dan di bawah.",
+          "ask": "Bagaimana $\\tan$ ditulis dengan $\\sin$ dan $\\cos$?"
+        },
+        {
+          "do": "Coret faktor",
+          "skill": "b_rat_mul",
+          "why": "Ini berlaku untuk $\\cos #v#\\ne0$, yaitu di tempat $\\tan #v#$ terdefinisi.",
+          "ask": "Faktor apa yang saling menghapus?",
+          "a": "sin(v)",
+          "l": "\\tan #v#\\cos #v# ="
+        }
+      ],
+      "params": {
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{1 - \\cos^2 #v#}{\\sin #v#}$",
+      "ans": "sin(v)",
+      "bad": {
+        "1/sin(v)": [
+          "d_pyid",
+          "Itu menganggap pembilangnya $1$. Berapa $1-\\cos^2 #v#$?"
+        ],
+        "1": [
+          "",
+          "Pembilangnya $\\sin^2 #v#$, dua faktor. Berapa yang tersisa setelah dibagi satu faktor?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kenali pembilang",
+          "skill": "d_pyid",
+          "why": "$\\sin^2 #v#$ dan $\\cos^2 #v#$ berjumlah $1$.",
+          "ask": "Kuadrat apa yang sama dengan $1-\\cos^2 #v#$?",
+          "a": "sin(v)**2",
+          "l": "1-\\cos^2 #v# ="
+        },
+        {
+          "do": "Coret faktor",
+          "line": "\\frac{\\sin^2 #v#}{\\sin #v#}=\\sin #v#",
+          "skill": "b_rat_cancel",
+          "why": "$\\sin^2 #v#=\\sin #v#\\cdot\\sin #v#$.",
+          "ask": "Berapa faktor $\\sin #v#$ yang tersisa?",
+          "a": "sin(v)",
+          "l": "\\frac{\\sin^2 #v#}{\\sin #v#} ="
+        }
+      ],
+      "params": {
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{1 - #s:f[0]#^2 x}{1 #s:s[0]# #s:f[0]# x}$",
+      "ans": "1+s[1]*f[1](x)",
+      "bad": {
+        "f[1](x)": [
+          "b_rat_cancel",
+          "Angka $1$ di atas dan di bawah adalah suku, jadi tidak bisa dicoret. Faktorkan pembilangnya dulu."
+        ],
+        "1-s[1]*f[1](x)": [
+          "b_fac_ds",
+          "Itu penyebutnya, faktor yang tercoret. Faktor mana yang tersisa?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Faktorkan pembilang",
+          "line": "1-#s:f[0]#^2x=(1-#s:f[0]# x)(1+#s:f[0]# x)",
+          "skill": "b_fac_ds",
+          "why": "$1$ adalah kuadrat dari $1$, jadi ini $A^2-B^2$.",
+          "ask": "Bentuk selisih kuadrat apa yang terlihat?",
+          "a": "(1-f[1](x))*(1+f[1](x))",
+          "l": "1-#s:f[0]#^2x ="
+        },
+        {
+          "do": "Coret faktor",
+          "skill": "b_rat_cancel",
+          "why": "Seluruh penyebut muncul sebagai satu faktor di pembilang.",
+          "ask": "Faktor mana yang sama dengan penyebut?",
+          "a": "1+s[1]*f[1](x)",
+          "l": "\\frac{1-#s:f[0]#^2x}{1#s:s[0]##s:f[0]# x} ="
+        }
+      ],
+      "params": {
+        "f": [
+          [
+            "\\sin",
+            {
+              "$fn": "sin"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$fn": "cos"
+            }
+          ]
+        ],
+        "s": [
+          [
+            "-",
+            1
+          ],
+          [
+            "+",
+            -1
+          ]
+        ]
+      }
+    }
+  ]
+}

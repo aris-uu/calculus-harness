@@ -1,0 +1,123 @@
+{
+  "owner": "i_geom",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pakai luas dua segitiga untuk menghitung $\\int_{-#a#}^{#b#}x\\,dx$.",
+      "ans": "(b**2-a**2)/2",
+      "bad": {
+        "(b**2+a**2)/2": [
+          "",
+          "Kedua luasnya benar. Segitiga yang di bawah sumbu-$x$ dihitung positif atau negatif?"
+        ],
+        "(a**2-b**2)/2": [
+          "c_read_sign",
+          "Tandanya terbalik. Di kiri $0$, garis $y=x$ berada di atas atau di bawah sumbu-$x$?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari luas segitiga kiri",
+          "line": "A_1=\\frac12\\cdot #a#\\cdot #a#=#a**2/2#",
+          "skill": "d_area",
+          "why": "Alasnya $#a#$, dari $-#a#$ sampai $0$. Tingginya juga $#a#$.",
+          "ask": "Berapa luas segitiga di kiri $0$?",
+          "a": "a**2/2",
+          "l": "A_1="
+        },
+        {
+          "do": "Cari luas segitiga kanan",
+          "line": "A_2=\\frac12\\cdot #b#\\cdot #b#=#b**2/2#",
+          "skill": "d_area",
+          "why": "Alasnya $#b#$, dari $0$ sampai $#b#$. Tingginya juga $#b#$.",
+          "ask": "Berapa luas segitiga di kanan $0$?",
+          "a": "b**2/2",
+          "l": "A_2="
+        },
+        {
+          "do": "Yang di bawah sumbu dikurangkan",
+          "line": "\\int_{-#a#}^{#b#}x\\,dx=A_2-A_1=#(b**2-a**2)/2#",
+          "why": "Di kiri $0$, garis $y=x$ berada di bawah sumbu-$x$.",
+          "ask": "Segitiga mana yang dihitung negatif?",
+          "a": "(b**2-a**2)/2",
+          "l": "\\int_{-#a#}^{#b#}x\\,dx="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A_1": "a**2/2",
+          "A_2": "b**2/2"
+        }
+      },
+      "viz": {
+        "x": [
+          "-a-1",
+          "b+1"
+        ],
+        "y": [
+          "-a-1",
+          "b+1"
+        ],
+        "fns": [
+          "x"
+        ],
+        "fill_": {
+          "fn": 0,
+          "lo": "-a",
+          "hi": "b"
+        }
+      },
+      "params": {
+        "a": "1..5",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "graph",
+      "prompt": "Ketuk semua bagian yang dihitung negatif dalam $\\int_{-4}^4 f(x)\\,dx$.",
+      "plot": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -4,
+          4
+        ],
+        "fns": [
+          "(4-x**2)/3"
+        ]
+      },
+      "task": {
+        "t": "region",
+        "cuts": [
+          -4,
+          -2,
+          2,
+          4
+        ],
+        "ok": [
+          0,
+          2
+        ]
+      },
+      "msg": "Di kiri $-2$ dan di kanan $2$, grafiknya berada di bawah sumbu-$x$."
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Grafik $f$ pada $[0,#a#]$ adalah seperempat lingkaran di bawah sumbu-$x$. Pusatnya $(0,0)$ dan jari-jarinya $#a#$. Ketuk baris pertama yang salah.",
+      "lines": [
+        "A_{\\text{lingkaran}}=#a*a#\\pi",
+        "A_{\\text{seperempat}}=#pi*a*a/4#",
+        "\\int_0^{#a#}f(x)\\,dx=#pi*a*a/4#"
+      ],
+      "wrong": 2,
+      "fix": "\\int_0^{#a#}f(x)\\,dx=#-pi*a*a/4#",
+      "msg": "Luasnya benar. Grafiknya di bawah sumbu-$x$, jadi integralnya negatif.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

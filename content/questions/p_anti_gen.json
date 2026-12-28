@@ -1,0 +1,156 @@
+{
+  "owner": "p_anti_gen",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int #2*a#x(x^2+#b#)^{#n#}\\,dx$. Sertakan $C$.",
+      "ans": "a*(x*x+b)**(n+1)/(n+1)+C",
+      "bad": {
+        "2*a*(x*x+b)**(n+1)/(n+1)+C": [
+          "t_chain",
+          "Faktor $x$ sudah dipakai. Ingat bahwa turunan bagian dalam $2x$, bukan hanya $x$."
+        ],
+        "a*(x*x+b)**(n+1)+C": [
+          "p_anti",
+          "Bagian dalam sudah cocok. Setelah pangkat dinaikkan, koefisiennya perlu dibagi berapa?"
+        ]
+      },
+      "labels": [
+        "$F(x)=$"
+      ],
+      "where": "a!=n+1",
+      "steps": [
+        {
+          "do": "Pilih bagian dalam",
+          "skill": "c_decomp",
+          "why": "Seluruh isi kurung dapat diperlakukan sebagai satu variabel.",
+          "ask": "Bentuk apa yang dipangkatkan?",
+          "a": "x*x+b",
+          "l": "u="
+        },
+        {
+          "do": "Turunkan bagian dalam",
+          "skill": "t_lin",
+          "why": "Konstanta hilang saat diturunkan.",
+          "ask": "Faktor apa yang menyertai $dx$ dalam $du$?",
+          "a": "2*x",
+          "l": "u'="
+        },
+        {
+          "do": "Cocokkan faktor",
+          "line": "#2*a#x\\,dx=#a#\\,du",
+          "why": "Tulis $#2*a#x$ sebagai $#a#\\cdot 2x$.",
+          "ask": "Berapa kali $du$ yang tersedia?"
+        },
+        {
+          "do": "Naikkan pangkat",
+          "why": "Bagi dengan pangkat baru $#n+1#$ dan kembalikan isi kurung.",
+          "ask": "Apa hasil integral $#a#u^{#n#}$ setelah $u$ diganti kembali?",
+          "a": "a*(x*x+b)**(n+1)/(n+1)+C",
+          "l": "F(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "x*x+b",
+          "u'": "2*x",
+          "F(x)": "a*(x*x+b)**(n+1)/(n+1)+C"
+        },
+        "integral": [
+          "2*a*x*(x*x+b)**n",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..7",
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int \\sqrt{#a#x+#b#}\\,dx$ untuk $#a#x+#b#>0$. Sertakan $C$.",
+      "ans": "2*(a*x+b)**Rational(3,2)/(3*a)+C",
+      "bad": {
+        "2*(a*x+b)**Rational(3,2)/3+C": [
+          "t_chain",
+          "Turunkan jawabanmu. Faktor tambahan apa yang berasal dari $#a#x+#b#$?"
+        ],
+        "2*a*(a*x+b)**Rational(3,2)/3+C": [
+          "",
+          "Jika $du=#a#\\,dx$, berapa $dx$ dalam $du$?"
+        ]
+      },
+      "labels": [
+        "$F(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Pilih isi akar",
+          "skill": "c_decomp",
+          "why": "Akar kuadrat dapat ditulis sebagai $u^{1/2}$.",
+          "ask": "Bentuk apa yang berpangkat setengah?",
+          "a": "a*x+b",
+          "l": "u="
+        },
+        {
+          "do": "Ganti diferensial",
+          "line": "du=#a#\\,dx\\Rightarrow dx=\\frac{du}{#a#}",
+          "skill": "t_chain",
+          "why": "Turunan bagian dalam konstan, yaitu $#a#$.",
+          "ask": "Bagaimana hubungan $du$ dengan $dx$?"
+        },
+        {
+          "do": "Terapkan aturan pangkat",
+          "line": "\\frac{1}{#a#}\\int u^{1/2}\\,du=\\frac{1}{#a#}\\frac{2}{3}u^{3/2}+C",
+          "skill": "p_anti",
+          "why": "Membagi dengan $3/2$ sama dengan mengalikan dengan $2/3$.",
+          "ask": "Berapa kebalikan pangkat baru?"
+        },
+        {
+          "do": "Kembalikan variabel",
+          "why": "Ganti $u$ dengan isi akar semula.",
+          "ask": "Apa hasilnya dalam $x$?",
+          "a": "2*(a*x+b)**Rational(3,2)/(3*a)+C",
+          "l": "F(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "a*x+b",
+          "u'": "a",
+          "F(x)": "2*(a*x+b)**Rational(3,2)/(3*a)+C"
+        },
+        "integral": [
+          "sqrt(a*x+b)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $u=x^3+#b#$, integral mana yang langsung berbentuk kelipatan konstan dari $\\int u^4\\,du$?",
+      "right": "$\\int x^2(x^3+#b#)^4\\,dx$",
+      "wrongs": [
+        [
+          "$\\int x(x^3+#b#)^4\\,dx$",
+          "t_pow",
+          "Turunan $x^3$ memuat $x$ berpangkat berapa?"
+        ],
+        [
+          "$\\int (x^3+#b#)^4\\,dx$",
+          "",
+          "Isi kurung sudah cocok. Di mana faktor turunan bagian dalamnya?"
+        ]
+      ],
+      "msg": "Karena $du=3x^2\\,dx$, faktor $x^2\\,dx$ berubah menjadi $du/3$.",
+      "params": {
+        "b": "1..9"
+      }
+    }
+  ]
+}

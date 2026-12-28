@@ -1,0 +1,20 @@
+{
+  "owner": "m_ex2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $e^{#a#\\ln x + \\ln #b#}$ untuk $x > 0$.",
+      "ans": "b*x**a",
+      "bad": {
+        "x**a+b": "e_log_prod",
+        "a*b*x": "e_log_pow",
+        "(b*x)**a": "e_log_exp"
+      },
+      "pos": true,
+      "params": {
+        "a": "2..6",
+        "b": "2..9"
+      }
+    }
+  ]
+}

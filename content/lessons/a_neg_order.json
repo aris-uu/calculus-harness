@@ -1,0 +1,24 @@
+{
+  "skill": "a_neg_order",
+  "idea": "Nilai bertambah ke kanan pada garis bilangan. Di sebelah kiri nol, makin jauh dari nol berarti makin kecil.",
+  "rule": "-4<-1<0",
+  "fig": {
+    "$gen": "numline",
+    "args": {
+      "lo": -5,
+      "hi": 2,
+      "pts": [
+        [
+          -4,
+          "A"
+        ],
+        [
+          -1,
+          "B"
+        ]
+      ]
+    }
+  },
+  "trap": "Jarak $-4$ dari nol lebih besar daripada jarak $-1$, tetapi letak $-4$ lebih ke kiri.",
+  "ex": 1
+}

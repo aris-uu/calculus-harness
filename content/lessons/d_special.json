@@ -1,0 +1,7 @@
+{
+  "skill": "d_special",
+  "idea": "Nilai ini berasal dari dua segitiga istimewa. Makin besar sudutnya, makin tinggi titiknya di lingkaran, jadi $\\sin$ naik dan $\\cos$ turun.",
+  "rule": "\\begin{array}{c|ccc}&30^\\circ&45^\\circ&60^\\circ\\\\\\hline\\sin&\\frac12&\\frac{\\sqrt2}2&\\frac{\\sqrt3}2\\\\\\cos&\\frac{\\sqrt3}2&\\frac{\\sqrt2}2&\\frac12\\end{array}",
+  "trap": "$\\frac{\\sqrt3}2\\approx0{,}87$ lebih besar dari $\\frac12$. Untuk $\\sin$, nilai besar itu milik $60^\\circ$.",
+  "ex": 1
+}

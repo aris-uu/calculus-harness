@@ -1,0 +1,7 @@
+{
+  "skill": "b_poly_roots",
+  "idea": "Kalau koefisiennya bulat dan koefisien depannya $1$, setiap akar bulat pasti membagi konstantanya. Coba pembagi itu satu per satu sampai ketemu satu akar. Setelah dibagi dengan faktornya, tinggal persamaan kuadrat.",
+  "rule": "p(a)=0\\ \\Rightarrow\\ p(x)=(x-a)(x^2+\\cdots)",
+  "trap": "Coba juga pembagi yang negatif.",
+  "ex": 1
+}

@@ -1,0 +1,154 @@
+{
+  "owner": "t_def2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\dfrac{#a#}{x}$. Hitung $f'(#c#)$ dari definisi, dengan limit $h \\to 0$.",
+      "ans": "-Rational(a,c*c)",
+      "bad": {
+        "Rational(a,c*c)": [
+          "b_dist_neg",
+          "Ukurannya benar. Periksa tandanya: $#a*c# - #a#(#c# + h)$ bernilai berapa?"
+        ],
+        "-Rational(a,c)": [
+          "b_rat_complex",
+          "Setelah $h$ dicoret, penyebutnya $#c#(#c# + h)$. Berapa nilainya saat $h \\to 0$?"
+        ],
+        "0": [
+          "",
+          "$h = 0$ dimasukkan terlalu awal: itu memberi $\\frac{0}{0}$. Coret dulu $h$."
+        ],
+        "Rational(a,c)": [
+          "t_notation",
+          "Itu $f(#c#)$, tinggi grafiknya. Yang ditanya kemiringannya."
+        ]
+      },
+      "labels": [
+        "$f'(#c#) =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis hasil baginya",
+          "line": "\\dfrac{f(#c#+h) - f(#c#)}{h} = \\dfrac{1}{h}\\left(\\dfrac{#a#}{#c#+h} - \\dfrac{#a#}{#c#}\\right)",
+          "skill": "c_fn_xh",
+          "why": "Membagi dengan $h$ sama dengan mengalikan dengan $\\frac{1}{h}$. Bentuk ini lebih mudah ditulis daripada pecahan bertingkat.",
+          "ask": "Apa $f(#c# + h)$?"
+        },
+        {
+          "do": "Samakan penyebut",
+          "skill": "b_rat_add",
+          "why": "Pembilangnya $#a*c# - #a#(#c#+h) = -#a#h$.",
+          "ask": "Dengan penyebut $#c#(#c#+h)$, apa pembilangnya?",
+          "a": "-a*h/(c*(c+h))",
+          "l": "\\dfrac{#a#}{#c#+h} - \\dfrac{#a#}{#c#} ="
+        },
+        {
+          "do": "Coret h",
+          "skill": "b_rat_cancel",
+          "why": "$h$ adalah faktor di pembilang dan di penyebut.",
+          "ask": "Apa yang tersisa setelah $h$ dicoret?",
+          "a": "-a/(c*(c+h))",
+          "l": "\\dfrac{f(#c#+h) - f(#c#)}{h} ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_idea",
+          "why": "Saat $h \\to 0$, penyebutnya menuju $#c# \\cdot #c# = #c*c#$.",
+          "ask": "Berapa nilainya saat $h \\to 0$?",
+          "a": "-Rational(a,c*c)",
+          "l": "f'(#c#) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(a/(c+h)-Rational(a,c))/h",
+          "h",
+          "0"
+        ]
+      },
+      "first": {
+        "a": 3,
+        "c": 2
+      },
+      "params": {
+        "a": "1..7",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\sqrt{x #+r*r-c#}$. Hitung $f'(#c#)$ dari definisi, dengan limit $h \\to 0$.",
+      "ans": "Rational(1,2*r)",
+      "bad": {
+        "Rational(1,r)": [
+          "b_conj",
+          "Setelah $h$ dicoret, penyebutnya $\\sqrt{#r*r# + h} + #r#$. Berapa nilainya saat $h \\to 0$?"
+        ],
+        "0": [
+          "",
+          "$h = 0$ dimasukkan terlalu awal: itu memberi $\\frac{0}{0}$. Kalikan dulu dengan bentuk sekawan."
+        ],
+        "r": [
+          "t_notation",
+          "Itu $f(#c#)$, tinggi grafiknya. Yang ditanya kemiringannya."
+        ],
+        "1": [
+          "b_rad_sum",
+          "Sepertinya $\\sqrt{#r*r# + h}$ dianggap $#r# + \\sqrt{h}$ atau $#r# + h$. Coba $h = #(r+1)**2-r*r#$: apakah kedua ruas sama?"
+        ]
+      },
+      "labels": [
+        "$f'(#c#) =$"
+      ],
+      "where": "r*r-c>=1",
+      "steps": [
+        {
+          "do": "Tulis hasil baginya",
+          "skill": "c_fn_xh",
+          "why": "$f(#c#+h) = \\sqrt{#c# + h #+r*r-c#} = \\sqrt{#r*r# + h}$ dan $f(#c#) = \\sqrt{#r*r#} = #r#$.",
+          "ask": "Berapa $f(#c# + h)$ dan $f(#c#)$?",
+          "a": "(sqrt(r*r+h)-r)/h",
+          "l": "\\dfrac{f(#c#+h) - f(#c#)}{h} ="
+        },
+        {
+          "do": "Kalikan sekawan",
+          "line": "\\dfrac{(\\sqrt{#r*r#+h} - #r#)(\\sqrt{#r*r#+h} + #r#)}{h(\\sqrt{#r*r#+h} + #r#)} = \\dfrac{h}{h(\\sqrt{#r*r#+h} + #r#)}",
+          "skill": "b_conj",
+          "why": "$(p - q)(p + q) = p^2 - q^2$, jadi pembilangnya $#r*r# + h - #r*r# = h$.",
+          "ask": "Dengan bentuk apa pembilangnya dikalikan supaya akarnya hilang?"
+        },
+        {
+          "do": "Coret h",
+          "skill": "b_rat_cancel",
+          "why": "$h$ sekarang faktor di pembilang dan di penyebut.",
+          "ask": "Apa yang tersisa setelah $h$ dicoret?",
+          "a": "1/(sqrt(r*r+h)+r)",
+          "l": "\\dfrac{f(#c#+h) - f(#c#)}{h} ="
+        },
+        {
+          "do": "Ambil limitnya",
+          "skill": "l_idea",
+          "why": "$\\sqrt{#r*r#} + #r# = #2*r#$.",
+          "ask": "Berapa penyebutnya saat $h \\to 0$?",
+          "a": "Rational(1,2*r)",
+          "l": "f'(#c#) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(sqrt(r*r+h)-r)/h",
+          "h",
+          "0"
+        ]
+      },
+      "first": {
+        "r": 3,
+        "c": 4
+      },
+      "params": {
+        "r": "2..5",
+        "c": "1..8"
+      }
+    }
+  ]
+}

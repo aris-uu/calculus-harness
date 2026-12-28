@@ -1,0 +1,92 @@
+{
+  "owner": "x_uts2_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Persegi panjang dibuat dengan alas pada sumbu-$x$ dan dua titik sudut atasnya pada parabola $y = #3*k*m*m-k*x**2#$, di atas sumbu-$x$. Tentukan lebar, tinggi, dan luas persegi panjang yang terbesar.",
+      "ans": [
+        "2*m",
+        "2*k*m*m",
+        "4*k*m**3"
+      ],
+      "bad": {
+        "m": [
+          "c_model",
+          "$x = #m#$ hanya jarak dari sumbu-$y$ ke sisi kanan. Lebarnya dari $-#m#$ sampai $#m#$."
+        ],
+        "2*k*m**3": [
+          "c_model",
+          "Itu luas separuh kanannya saja."
+        ],
+        "3*k*m*m": [
+          "c_fn_eval",
+          "Itu tinggi puncak parabola. Tinggi persegi panjangnya adalah $y$ di $x = #m#$."
+        ]
+      },
+      "labels": [
+        "lebar $=$",
+        "tinggi $=$",
+        "luas $=$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis luasnya",
+          "line": "A(x) = 2x(#3*k*m*m-k*x**2#)",
+          "skill": "p_opt_model",
+          "why": "Parabolanya simetris, jadi lebarnya $2x$. Tingginya $y$.",
+          "ask": "Kalau sudut kanan atasnya $(x, y)$, berapa lebar dan tingginya?",
+          "a": "2*x*(3*k*m*m-k*x**2)",
+          "l": "A(x) ="
+        },
+        {
+          "do": "Turunkan",
+          "skill": "t_lin",
+          "why": "Jabarkan dulu: $A(x) = #6*k*m*m*x-2*k*x**3#$.",
+          "ask": "Berapa $A'(x)$?",
+          "a": "6*k*m*m-6*k*x**2",
+          "l": "A'(x) ="
+        },
+        {
+          "do": "Selesaikan $A' = 0$",
+          "line": "x^2 = #m*m# \\;\\Rightarrow\\; x = #m#",
+          "skill": "b_q_sqrt",
+          "why": "$x$ adalah jarak, jadi positif.",
+          "ask": "Nilai $x$ mana yang masuk akal?"
+        },
+        {
+          "do": "Pastikan maksimum",
+          "line": "A''(x) = #-12*k*x# < 0",
+          "skill": "p_opt",
+          "why": "Di kedua ujung, $x = 0$ dan $y = 0$, luasnya $0$.",
+          "ask": "Mengapa ini luas terbesar?"
+        },
+        {
+          "do": "Hitung ukurannya",
+          "line": "2x = #2*m#, \\quad y = #3*k*m*m# - #k*m*m# = #2*k*m*m#, \\quad A = #4*k*m**3#",
+          "skill": "c_fn_eval",
+          "why": "Luas = lebar kali tinggi.",
+          "ask": "Berapa lebar, tinggi, dan luasnya?",
+          "a": "4*k*m**3",
+          "l": "A(#m#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "A": "2*x*(3*k*m*m-k*x**2)",
+          "A'": "6*k*m*m-6*k*x**2"
+        },
+        "solve": [
+          "x",
+          [
+            "m",
+            "-m"
+          ]
+        ]
+      },
+      "params": {
+        "m": "2..6",
+        "k": "1..4"
+      }
+    }
+  ]
+}

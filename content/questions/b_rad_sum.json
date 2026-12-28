@@ -1,0 +1,93 @@
+{
+  "owner": "b_rad_sum",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sqrt{#a**2# + #b**2#}$",
+      "ans": "sqrt(a**2+b**2)",
+      "bad": {
+        "a+b": [
+          "",
+          "Kamu mengakarkan setiap suku. Jumlahkan dulu yang ada di bawah akar."
+        ],
+        "a**2+b**2": [
+          "a_sqrt",
+          "Jumlahnya sudah benar. Akarnya belum dihitung."
+        ]
+      },
+      "where": "(a*a+b*b)**0.5%1==0",
+      "steps": [
+        {
+          "do": "Jumlahkan isinya",
+          "skill": "a_order",
+          "why": "Garis di atas akar mengelompokkan isinya, sama seperti kurung.",
+          "ask": "Apa yang harus selesai sebelum akarnya dihitung?",
+          "a": "a*a+b*b",
+          "l": "#a*a#+#b*b# ="
+        },
+        {
+          "do": "Hitung akarnya",
+          "line": "\\sqrt{#a*a+b*b#}=#sqrt(a*a+b*b)#",
+          "skill": "a_sqrt",
+          "why": "Hasilnya lebih kecil dari $#a#+#b#=#a+b#$.",
+          "ask": "Bilangan positif apa yang kuadratnya sebesar itu?",
+          "a": "sqrt(a**2+b**2)"
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          16,
+          24
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          16,
+          24
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk paling sederhana dari $\\sqrt{x^2 + #a*a#}$ adalah",
+      "right": "$\\sqrt{x^2 + #a*a#}$ (sudah sederhana)",
+      "wrongs": [
+        [
+          "$x + #a#$",
+          "",
+          "Coba kuadratkan $x+#a#$. Selain $x^2$ dan $#a*a#$, suku apa yang muncul?"
+        ],
+        [
+          "$x + #a*a#$",
+          "",
+          "Coba $x=0$. Bentuk awal bernilai $#a#$, pilihan ini $#a*a#$."
+        ],
+        [
+          "$|x| + #a#$",
+          "",
+          "Coba $x=#a#$. Bentuk awal bernilai $\\sqrt{#2*a*a#}$, pilihan ini $#2*a#$. Apakah kuadratnya sama?"
+        ]
+      ],
+      "msg": "Kuadrat dari $x+#a#$ adalah $x^2+#2*a#x+#a*a#$. Suku tengahnya membuat keduanya berbeda.",
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

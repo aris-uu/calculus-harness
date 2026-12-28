@@ -1,0 +1,7 @@
+{
+  "skill": "i_ftc2",
+  "idea": "Cari satu fungsi $F$ yang turunannya $f$. Masukkan batas atas, masukkan batas bawah, lalu kurangkan. Limit jumlah Riemann tidak perlu dihitung lagi.",
+  "rule": "\\int_a^b f(x)\\,dx=[F(x)]_a^b=F(b)-F(a)",
+  "trap": "Lupa tanda kurung saat nilai di batas bawah negatif: $10-(-4)=14$, bukan $6$.",
+  "ex": 1
+}

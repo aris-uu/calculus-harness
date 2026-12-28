@@ -1,0 +1,33 @@
+{
+  "owner": "m_tr8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas juring berjari-jari $#r#$ dengan sudut pusat $#d#^\\circ$? Tulis dalam $\\pi$.",
+      "ans": "Rational(r*r*d,360)*pi",
+      "bad": {
+        "Rational(r*d,180)*pi": "d_arc",
+        "Rational(r*r*d,180)*pi": "d_arc",
+        "Rational(r*r*d,2)": "d_rad"
+      },
+      "where": "r!=2 and r*r*d%360==0",
+      "params": {
+        "r": [
+          2,
+          3,
+          4,
+          6,
+          9,
+          12
+        ],
+        "d": [
+          30,
+          45,
+          60,
+          90,
+          120
+        ]
+      }
+    }
+  ]
+}

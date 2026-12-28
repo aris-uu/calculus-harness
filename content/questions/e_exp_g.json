@@ -1,0 +1,67 @@
+{
+  "owner": "e_exp_g",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Grafik ini adalah grafik",
+      "right": "$#s:r[0]#$",
+      "wrongs": [
+        "$#s:r[1]#$",
+        "$#s:r[2]#$",
+        "$#s:r[3]#$"
+      ],
+      "fig": {
+        "$gen": "exponential",
+        "args": {}
+      },
+      "params": {
+        "r": [
+          [
+            "y = 2^x",
+            "y = 2^{-x}",
+            "y = x^2",
+            "y = -2^x",
+            "growth"
+          ],
+          [
+            "y = 2^{-x}",
+            "y = 2^x",
+            "y = x^2",
+            "y = -2^x",
+            "decay"
+          ],
+          [
+            "y = 3^x",
+            "y = 3^{-x}",
+            "y = x^3",
+            "y = -3^x",
+            "triple"
+          ],
+          [
+            "y = -2^x",
+            "y = 2^x",
+            "y = 2^{-x}",
+            "y = -x^2",
+            "negative"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Asimtot datar $y = 2^x - #a#$ adalah $y$ sama dengan berapa?",
+      "ans": "-a",
+      "bad": {
+        "0": "c_sh_v",
+        "a": "",
+        "1-a": ""
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "params": {
+        "a": "1..25"
+      }
+    }
+  ]
+}

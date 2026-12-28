@@ -1,0 +1,345 @@
+{
+  "owner": "l_sinx",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#b*x#}$.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "1": [
+          "l_sinx",
+          "Hasil $1$ hanya untuk isi sinus yang sama dengan penyebutnya. Di sini isinya $#a*x#$ dan penyebutnya $#b*x#$."
+        ],
+        "Rational(1,b)": [
+          "l_sinx",
+          "$\\dfrac{\\sin #a*x#}{x}$ tidak menuju $1$. Penyebut yang cocok untuk $\\sin #a*x#$ adalah $#a*x#$."
+        ],
+        "Rational(b,a)": [
+          "l_sinx",
+          "Terbalik. Untuk $x$ kecil, $\\sin #a*x#$ hampir sama dengan $#a*x#$. Berapa $#a*x#$ dibagi $#b*x#$?"
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Bandingkan seberapa cepat $\\sin #a*x#$ dan $#b*x#$ mengecil."
+        ]
+      },
+      "where": "a!=b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Tentukan isi sinus",
+          "skill": "d_trig_fn",
+          "why": "Penyebutnya harus sama dengan isi sinus, yaitu $#a*x#$.",
+          "ask": "Supaya muncul $\\dfrac{\\sin u}{u}$, penyebutnya harus apa?",
+          "a": "a*x",
+          "l": "u ="
+        },
+        {
+          "do": "Sesuaikan penyebut",
+          "line": "\\dfrac{\\sin #a*x#}{#b*x#} = \\dfrac{#a#}{#b#} \\cdot \\dfrac{\\sin #a*x#}{#a*x#}",
+          "skill": "a_fr_mul",
+          "why": "$\\dfrac{1}{#b*x#} = \\dfrac{#a#}{#b#} \\cdot \\dfrac{1}{#a*x#}$.",
+          "ask": "Dikali bilangan apa supaya nilainya tetap sama?"
+        },
+        {
+          "do": "Pakai limit dasar",
+          "why": "Kalau $x \\to 0$, $#a*x# \\to 0$ juga.",
+          "ask": "Menuju berapa $\\dfrac{\\sin #a*x#}{#a*x#}$?",
+          "a": "1",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#a*x#} ="
+        },
+        {
+          "do": "Kalikan",
+          "skill": "l_laws",
+          "why": "Konstanta boleh dikeluarkan dari limit.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "Rational(a,b)",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{#b*x#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sin(a*x)/(b*x)",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..9",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to 0} \\dfrac{#b*x# + \\sin #a*x#}{x}$.",
+      "ans": "a+b",
+      "bad": {
+        "b+1": [
+          "l_sinx",
+          "$\\dfrac{\\sin #a*x#}{x}$ tidak menuju $1$, karena penyebutnya bukan $#a*x#$."
+        ],
+        "b": [
+          "l_sinx",
+          "$\\sin #a*x#$ memang menuju $0$, tetapi masih dibagi $x$ yang juga menuju $0$."
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Pecah dulu pembilangnya menjadi dua pecahan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pecah pecahannya",
+          "line": "\\dfrac{#b*x# + \\sin #a*x#}{x} = #b# + \\dfrac{\\sin #a*x#}{x}",
+          "skill": "b_rat_split",
+          "why": "Pembilang boleh dipecah kalau penyebutnya satu suku.",
+          "ask": "Bagi tiap suku pembilang dengan $x$."
+        },
+        {
+          "do": "Limit suku sinus",
+          "why": "$\\dfrac{\\sin #a*x#}{x} = #a# \\cdot \\dfrac{\\sin #a*x#}{#a*x#}$.",
+          "ask": "Menuju berapa $\\dfrac{\\sin #a*x#}{x}$?",
+          "a": "a",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{\\sin #a*x#}{x} ="
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "l_laws",
+          "why": "Limit dari jumlah adalah jumlah limit.",
+          "ask": "Gabungkan kedua limitnya.",
+          "a": "a+b",
+          "l": "\\lim\\limits_{x\\to 0} \\dfrac{#b*x# + \\sin #a*x#}{x} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(b*x+sin(a*x))/x",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{\\sin(#x-c#)}{#expand((x-c)*(x+b))#}$.",
+      "ans": "Rational(1,c+b)",
+      "bad": {
+        "1": [
+          "l_sinx",
+          "$\\dfrac{\\sin(#x-c#)}{#x-c#}$ memang menuju $1$. Tetapi penyebutnya masih punya faktor lain. Faktor apa?"
+        ],
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Penyebutnya juga $0$ di $x = #c#$. Faktorkan dulu."
+        ]
+      },
+      "where": "c+b>1",
+      "steps": [
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_fac_tri",
+          "why": "Penyebutnya $0$ di $x = #c#$, jadi $#x-c#$ adalah faktornya.",
+          "ask": "Faktorkan penyebutnya. Faktor mana yang sama dengan isi sinus?",
+          "a": "(x-c)*(x+b)",
+          "l": "#expand((x-c)*(x+b))# ="
+        },
+        {
+          "do": "Pisahkan",
+          "line": "\\dfrac{\\sin(#x-c#)}{#expand((x-c)*(x+b))#} = \\dfrac{\\sin(#x-c#)}{#x-c#} \\cdot \\dfrac{1}{#x+b#}",
+          "skill": "b_rat_mul",
+          "why": "$u = #x-c#$, dan $u \\to 0$ ketika $x \\to #c#$.",
+          "ask": "Tulis sebagai $\\dfrac{\\sin u}{u}$ kali sesuatu."
+        },
+        {
+          "do": "Limit faktor sinus",
+          "why": "Isi sinus sama dengan penyebutnya, dan keduanya menuju $0$.",
+          "ask": "Menuju berapa faktor pertama?",
+          "a": "1",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{\\sin(#x-c#)}{#x-c#} ="
+        },
+        {
+          "do": "Masukkan $x = #c#$",
+          "skill": "l_subst",
+          "why": "Faktor kedua tidak lagi bermasalah di $x = #c#$.",
+          "ask": "Berapa $\\dfrac{1}{#x+b#}$ di $x = #c#$?",
+          "a": "Rational(1,c+b)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{\\sin(#x-c#)}{#expand((x-c)*(x+b))#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sin(x-c)/expand((x-c)*(x+b))",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "c": [
+          -2,
+          1,
+          2,
+          3,
+          4
+        ],
+        "b": [
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #pi*Rational(n,d)#} \\dfrac{\\sin x}{x}$.",
+      "ans": "sin(pi*Rational(n,d))/(pi*Rational(n,d))",
+      "bad": {
+        "1": [
+          "l_sinx",
+          "$\\dfrac{\\sin x}{x} \\to 1$ hanya untuk $x \\to 0$. Di sini $x \\to #pi*Rational(n,d)#$. Apakah penyebutnya $0$?"
+        ]
+      },
+      "let": {
+        "n": "t[0]",
+        "d": "t[1]"
+      },
+      "steps": [
+        {
+          "do": "Periksa penyebutnya",
+          "line": "x \\to #pi*Rational(n,d)# \\neq 0",
+          "skill": "l_form",
+          "why": "Tidak, jadi ini bukan bentuk $\\dfrac00$ dan boleh langsung dimasukkan.",
+          "ask": "Apakah penyebutnya menuju $0$?"
+        },
+        {
+          "do": "Hitung sinusnya",
+          "skill": "d_ref",
+          "why": "Ini sudut istimewa.",
+          "ask": "Berapa $\\sin #pi*Rational(n,d)#$?",
+          "a": "sin(pi*Rational(n,d))",
+          "l": "\\sin #pi*Rational(n,d)# ="
+        },
+        {
+          "do": "Bagi",
+          "skill": "a_fr_div",
+          "why": "Membagi dengan pecahan sama dengan mengalikan kebalikannya.",
+          "ask": "Bagi dengan $#pi*Rational(n,d)#$.",
+          "a": "sin(pi*Rational(n,d))/(pi*Rational(n,d))",
+          "l": "\\lim\\limits_{x\\to #pi*Rational(n,d)#} \\dfrac{\\sin x}{x} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sin(x)/x",
+          "x",
+          "pi*n/d"
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "6"
+            }
+          ],
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "6"
+            }
+          ],
+          [
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "3"
+            }
+          ],
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            {
+              "$expr": "7"
+            },
+            {
+              "$expr": "6"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "1"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

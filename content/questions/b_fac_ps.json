@@ -1,0 +1,67 @@
+{
+  "owner": "b_fac_ps",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((x-a)**2)#$",
+      "ans": "(x-a)**2",
+      "bad": {
+        "(x-a)*(x+a)": [
+          "b_fac_ds",
+          "Itu $x^2-#a*a#$, tanpa suku tengah. Di soal ada suku $#-2*a#x$."
+        ],
+        "(x+a)**2": [
+          "",
+          "Bilangannya sudah benar. Jabarkan kembali: suku tengahnya menjadi $#2*a#x$. Di soal $#-2*a#x$."
+        ]
+      },
+      "form": "factored",
+      "steps": [
+        {
+          "do": "Akarkan konstantanya",
+          "line": "#a*a#=#abs(a)#^2",
+          "skill": "a_sqrt",
+          "why": "Suku pertama adalah kuadrat dari $x$.",
+          "ask": "Kuadrat dari bilangan berapa konstantanya?"
+        },
+        {
+          "do": "Cocokkan suku tengah",
+          "line": "#-2*a#=2\\cdot(#-a#)",
+          "skill": "b_sq",
+          "why": "Tanda suku tengah menentukan tanda di dalam kurung.",
+          "ask": "Apakah koefisien $x$ dua kali bilangan itu, dan apa tandanya?"
+        },
+        {
+          "do": "Tulis kuadratnya",
+          "why": "Kedua faktornya sama, jadi ditulis sebagai pangkat dua.",
+          "ask": "Seperti apa kuadratnya?",
+          "a": "(x-a)**2"
+        }
+      ],
+      "params": {
+        "a": [
+          -12,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ]
+      }
+    }
+  ]
+}

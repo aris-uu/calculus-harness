@@ -1,0 +1,102 @@
+{
+  "owner": "b_ineq_rat",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $\\dfrac{x - #a#}{x + #b#} \\leq 0$ adalah",
+      "right": "$(-#b#, #a#]$",
+      "wrongs": [
+        [
+          "$[-#b#, #a#]$",
+          "b_rat_undef",
+          "Selangnya sudah benar. Masukkan $x=-#b#$. Berapa penyebutnya?"
+        ],
+        [
+          "$(-\\infty, -#b#) \\cup [#a#, \\infty)$",
+          "b_sign",
+          "Coba $x=0$. Nilainya $-\\frac{#a#}{#b#}$, jadi memenuhi. Apakah $0$ ada di pilihanmu?"
+        ],
+        [
+          "$(-\\infty, #a#]$",
+          "b_ineq_flip",
+          "Kamu mengalikan dengan penyebutnya seolah selalu positif. Coba $x=-#b+1#$. Pembilang dan penyebutnya negatif."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tandai titik penting",
+          "line": "x=#a#\\ (\\text{pembilang}),\\quad x=-#b#\\ (\\text{penyebut})",
+          "skill": "b_zero",
+          "why": "Tanda pecahan bisa berubah di kedua tempat itu.",
+          "ask": "Kapan pembilang atau penyebutnya nol?"
+        },
+        {
+          "do": "Isi tandanya",
+          "line": "+\\ (-#b#)\\ -\\ (#a#)\\ +",
+          "skill": "b_sign",
+          "why": "Pembagian mengikuti aturan tanda yang sama dengan perkalian.",
+          "ask": "Apa tanda pecahannya di setiap selang?"
+        },
+        {
+          "do": "Periksa ujungnya",
+          "line": "(-#b#,#a#]",
+          "skill": "b_rat_undef",
+          "why": "Di $#a#$ nilainya nol dan itu diminta. Di $-#b#$ pecahannya tidak terdefinisi.",
+          "ask": "Ujung mana yang boleh ikut?"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $\\dfrac{1}{x} < \\dfrac{1}{#a#}$ adalah",
+      "right": "$x < 0$ atau $x > #a#$",
+      "wrongs": [
+        [
+          "$x > #a#$",
+          "b_ineq_flip",
+          "Bagian ini sudah benar. Coba juga $x=-1$. Apakah $-1<\\frac{1}{#a#}$?"
+        ],
+        [
+          "$x < #a#$",
+          "",
+          "Coba $x=\\frac12$. Nilai $\\frac1x=2$. Apakah lebih kecil dari $\\frac{1}{#a#}$?"
+        ],
+        [
+          "$0 < x < #a#$",
+          "b_sign",
+          "Coba $x=\\frac12$. Nilai $\\frac1x=2$. Apakah lebih kecil dari $\\frac{1}{#a#}$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Kumpulkan di satu ruas",
+          "line": "\\frac1x-\\frac{1}{#a#}<0",
+          "skill": "b_eq_both",
+          "why": "Tanda $x$ belum diketahui, jadi mengalikan silang berbahaya.",
+          "ask": "Bagaimana supaya ruas kanannya nol?"
+        },
+        {
+          "do": "Jadikan satu pecahan",
+          "line": "\\frac{#a#-x}{#a*x#}<0",
+          "skill": "b_rat_add",
+          "why": "Penyebut bersamanya $#a*x#$.",
+          "ask": "Berapa selisihnya sebagai satu pecahan?"
+        },
+        {
+          "do": "Baca tandanya",
+          "line": "-\\ (0)\\ +\\ (#a#)\\ -\\quad\\Rightarrow\\quad x<0\\text{ atau }x>#a#",
+          "skill": "b_sign",
+          "why": "Pembilangnya positif di kiri $#a#$, penyebutnya positif di kanan $0$.",
+          "ask": "Di selang mana pembilang dan penyebutnya berlawanan tanda?"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

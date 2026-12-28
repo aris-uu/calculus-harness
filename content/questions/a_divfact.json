@@ -1,0 +1,43 @@
+{
+  "owner": "a_divfact",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a*b# \\div #b#$",
+      "ans": "a",
+      "bad": {
+        "a+1": [
+          "",
+          "Coba kalikan jawabanmu dengan $#b#$. Hasilnya kelebihan satu kelompok."
+        ],
+        "a-1": [
+          "",
+          "Kalikan lagi dengan $#b#$. Masih kurang berapa dari $#a*b#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari pasangan",
+          "line": "#b#\\times#a#=#a*b#",
+          "skill": "a_mulfact",
+          "why": "Setiap kelompok berisi $#b#$, jadi jumlah kelompok adalah faktor yang dicari.",
+          "ask": "Berapa kali $#b#$ menghasilkan $#a*b#$?",
+          "a": "a",
+          "l": "\\text{Banyak kelompok} ="
+        },
+        {
+          "do": "Baca hasil bagi",
+          "line": "#a*b#\\div#b#=#a#",
+          "why": "Perkalian tadi memakai semua $#a*b#$ satuan tanpa sisa.",
+          "ask": "Berapa kelompok yang bisa dibentuk?",
+          "a": "a",
+          "l": "#a*b#\\div#b# ="
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "b": "6..9"
+      }
+    }
+  ]
+}

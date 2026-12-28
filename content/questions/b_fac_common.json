@@ -1,0 +1,94 @@
+{
+  "owner": "b_fac_common",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan: $#a#(x + #b#)^2 \\cdot x + (x + #b#)^3$",
+      "ans": "(x+b)**2*((a+1)*x+b)",
+      "bad": {
+        "(x+b)**2*(a*x+1)": [
+          "b_exp_quot",
+          "Faktor depannya sudah benar. $(x+#b#)^3$ dibagi $(x+#b#)^2$ menyisakan apa?"
+        ],
+        "(x+b)**3*(a*x+1)": [
+          "",
+          "Suku pertama hanya punya dua faktor $(x+#b#)$, jadi yang bisa keluar paling banyak pangkat dua."
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a+1,b)==1",
+      "steps": [
+        {
+          "do": "Ambil pangkat terkecil",
+          "line": "(x+#b#)^2",
+          "skill": "b_fac_gcf",
+          "why": "Suku pertama punya dua, suku kedua punya tiga.",
+          "ask": "Berapa faktor $(x+#b#)$ yang dimiliki kedua suku?"
+        },
+        {
+          "do": "Tulis sisanya",
+          "line": "(x+#b#)^2\\left[#a#x+(x+#b#)\\right]",
+          "skill": "b_exp_quot",
+          "why": "Dari pangkat tiga masih tersisa satu faktor $(x+#b#)$.",
+          "ask": "Apa yang tersisa dari setiap suku?"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "(x+#b#)^2(#a+1#x+#b#)",
+          "skill": "b_like",
+          "why": "$#a#x+x=#a+1#x$.",
+          "ask": "Suku mana yang sejenis di dalam kurung siku?",
+          "a": "(x+b)**2*((a+1)*x+b)"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan: $x(x - #a#)^2 - #b#(x - #a#)$",
+      "ans": "(x-a)*(x**2-a*x-b)",
+      "bad": {
+        "(x-a)*(x-b)": [
+          "b_exp_quot",
+          "Faktor depannya sudah benar. $(x-#a#)^2$ dibagi $(x-#a#)$ masih menyisakan satu kurung, bukan $1$."
+        ],
+        "(x-a)*(x**2-a-b)": [
+          "b_dist",
+          "Tinggal satu tempat: $x(x-#a#)$. Apakah $x$ juga mengalikan $#a#$?"
+        ]
+      },
+      "form": "factored",
+      "where": "(a*a+4*b)**0.5%1!=0",
+      "steps": [
+        {
+          "do": "Keluarkan kurungnya",
+          "line": "(x-#a#)\\left[x(x-#a#)-#b#\\right]",
+          "skill": "b_fac_gcf",
+          "why": "Suku kedua hanya punya satu, jadi hanya satu yang keluar.",
+          "ask": "Berapa faktor $(x-#a#)$ yang dimiliki kedua suku?"
+        },
+        {
+          "do": "Sederhanakan",
+          "skill": "b_dist",
+          "why": "$x$ mengalikan kedua suku di dalam kurung.",
+          "ask": "Seperti apa isi kurung siku setelah dibuka?",
+          "a": "x**2-a*x-b",
+          "l": "x(x-#a#)-#b# ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Tidak ada dua bilangan bulat dengan hasil kali $-#b#$ dan jumlah $-#a#$, jadi berhenti di sini.",
+          "ask": "Seperti apa hasilnya, dan bisakah kurung kedua difaktorkan lagi?",
+          "a": "(x-a)*(x**2-a*x-b)"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..7"
+      }
+    }
+  ]
+}

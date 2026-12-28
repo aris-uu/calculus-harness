@@ -1,0 +1,129 @@
+{
+  "owner": "i_def",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int_0^{#b#}#a#x\\,dx$ sebagai limit jumlah kanan. Pakai $\\sum_{i=1}^n i=\\dfrac{n(n+1)}2$.",
+      "ans": "a*b**2/2",
+      "bad": {
+        "a*b": [
+          "c_fn_eval",
+          "Itu tinggi garisnya di $x=#b#$. Berapa luas di bawah garis?"
+        ],
+        "a*b**2": [
+          "d_area",
+          "Itu luas persegi panjang penuh. Daerah di bawah garis hanya segitiga."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari lebar dan ujung kanannya",
+          "line": "\\Delta x=\\frac{#b#}{n},\\qquad x_i=\\frac{#b#i}{n}",
+          "skill": "i_sigma_area",
+          "why": "Mulai dari $0$, ujung kanan bagian ke-$i$ sudah maju $i$ kali $\\Delta x$.",
+          "ask": "Selang $[0,#b#]$ dibagi $n$. Berapa lebar tiap bagian, dan di mana ujung kanan bagian ke-$i$?"
+        },
+        {
+          "do": "Cari luas satu persegi panjang",
+          "line": "f(x_i)\\,\\Delta x=\\frac{#a*b#i}{n}\\cdot\\frac{#b#}{n}=\\frac{#a*b*b#i}{n^2}",
+          "skill": "i_sigma_area",
+          "why": "Tingginya $f(x_i)=#a#\\cdot\\frac{#b#i}{n}=\\frac{#a*b#i}{n}$.",
+          "ask": "Berapa $f(x_i)$ dikali $\\Delta x$?"
+        },
+        {
+          "do": "Jumlahkan semuanya",
+          "line": "R_n=\\frac{#a*b*b#}{n^2}\\sum_{i=1}^n i",
+          "skill": "f_sigma_f",
+          "why": "$\\frac{#a*b*b#}{n^2}$ tidak memuat $i$, jadi boleh ditaruh di depan $\\sum$.",
+          "ask": "Faktor mana yang bisa dikeluarkan dari $\\sum$?"
+        },
+        {
+          "do": "Pakai rumus jumlah",
+          "line": "R_n=\\frac{#a*b*b#}{n^2}\\cdot\\frac{n(n+1)}{2}=#a*b**2/2#\\cdot\\frac{n+1}{n}",
+          "skill": "f_sigma_f",
+          "why": "Satu $n$ di atas dan satu $n$ di bawah dicoret.",
+          "ask": "Ganti $\\sum i$ dengan rumusnya. Apa hasilnya setelah disederhanakan?",
+          "a": "a*b**2*(n+1)/(2*n)",
+          "l": "R_n="
+        },
+        {
+          "do": "Ambil limitnya",
+          "line": "\\lim_{n\\to\\infty}#a*b**2/2#\\cdot\\frac{n+1}{n}=#a*b**2/2#",
+          "skill": "l_atinf",
+          "why": "$\\frac{n+1}{n}=1+\\frac1n$, dan $\\frac1n$ menuju nol.",
+          "ask": "Berapa limit $\\frac{n+1}{n}$?",
+          "a": "a*b**2/2"
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\Delta x": "b/n",
+          "R_n": "a*b**2*(n+1)/(2*n)"
+        }
+      },
+      "params": {
+        "a": "2..6",
+        "b": "3..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Integral mana yang sama dengan $\\lim_{n\\to\\infty}\\sum_{i=1}^n (#a#+\\tfrac{#b#i}{n})^2\\tfrac{#b#}{n}$?",
+      "right": "$\\int_{#a#}^{#a+b#}x^2\\,dx$",
+      "wrongs": [
+        [
+          "$\\int_{#a#}^{#b#}x^2\\,dx$",
+          "",
+          "$#b#$ itu panjang selangnya. Kalau mulai dari $#a#$, selangnya berakhir di mana?"
+        ],
+        [
+          "$\\int_0^{#b#}x^2\\,dx$",
+          "",
+          "Untuk integral itu, yang dikuadratkan $\\frac{#b#i}{n}$ saja. Di soal masih ada tambahan $#a#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Baca lebarnya",
+          "line": "\\Delta x=\\frac{#b#}{n}",
+          "why": "Kuadratnya adalah tinggi, dan faktor $\\frac{#b#}{n}$ di belakangnya adalah lebar.",
+          "ask": "Tiap suku adalah tinggi dikali lebar. Mana lebarnya?"
+        },
+        {
+          "do": "Baca batasnya",
+          "line": "x_0=#a#,\\qquad x_n=#a+b#",
+          "why": "$x_i=#a#+\\frac{#b#i}{n}$. Untuk $i=0$ didapat ujung kiri, untuk $i=n$ ujung kanan.",
+          "ask": "Berapa $#a#+\\frac{#b#i}{n}$ untuk $i=0$, dan berapa untuk $i=n$?"
+        },
+        {
+          "do": "Tulis integralnya",
+          "line": "\\int_{#a#}^{#a+b#}x^2\\,dx",
+          "why": "Tinggi persegi panjangnya $x_i^2$, jadi fungsinya $x^2$.",
+          "ask": "Tingginya $x_i^2$. Fungsi apa yang diintegralkan?"
+        }
+      ],
+      "params": {
+        "a": "1..3",
+        "b": "4..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Selang $[0,3]$ dibagi begini: $[0,1]$ dibiarkan utuh, dan $[1,3]$ dibagi rata menjadi $n$ bagian. Kenapa jumlah Riemann-nya belum tentu menuju $\\int_0^3 f(x)\\,dx$, walaupun $n\\to\\infty$?",
+      "right": "Lebar terbesarnya tetap $1$.",
+      "wrongs": [
+        [
+          "Semua bagian harus sama lebar.",
+          "",
+          "Lebarnya boleh berbeda-beda, asal yang terbesar menuju nol."
+        ],
+        [
+          "Titik contohnya harus di tengah.",
+          "",
+          "Titik contohnya boleh di mana saja: di kiri, di kanan, atau di tengah."
+        ]
+      ],
+      "msg": "Berapa pun besarnya $n$, bagian $[0,1]$ tetap diwakili satu persegi panjang. Hasilnya bergantung pada titik contoh yang dipilih di sana."
+    }
+  ]
+}

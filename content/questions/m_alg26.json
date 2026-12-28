@@ -1,0 +1,43 @@
+{
+  "owner": "m_alg26",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#a#x - #b#(x - #c#) > #b*c+k*s#$ adalah",
+      "right": "$x < #-s#$",
+      "wrongs": [
+        [
+          "$x > #-s#$",
+          "b_ineq_flip"
+        ],
+        [
+          "$x < #s#$",
+          "a_neg_div"
+        ],
+        [
+          "$x > #s#$",
+          "b_ineq_flip"
+        ]
+      ],
+      "let": {
+        "k": "b-a"
+      },
+      "where": "b-a>=2 and a>1",
+      "params": {
+        "a": "1..4",
+        "b": "4..8",
+        "c": "2..6",
+        "s": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

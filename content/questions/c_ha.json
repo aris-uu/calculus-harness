@@ -1,0 +1,82 @@
+{
+  "owner": "c_ha",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $x$ makin besar tanpa batas, $\\dfrac{#a#x^2 + x}{#b#x^2 - 5}$ mendekati berapa?",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "0": [
+          "",
+          "Derajat pembilang dan penyebut sama. Apa yang tersisa setelah dibagi $x^2$?"
+        ],
+        "-Rational(a,5)": [
+          "",
+          "Suku $-5$ menjadi $-5/x^2$. Bagaimana nilainya saat $x$ membesar?"
+        ],
+        "-Rational(1,5)": [
+          "",
+          "Bandingkan kedua suku berpangkat tertinggi."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Bagi dengan kuadrat",
+          "line": "\\frac{#a#+1/x}{#b#-5/x^2}",
+          "skill": "b_rat_split",
+          "why": "Membagi atas dan bawah dengan faktor tak nol yang sama menjaga nilai pecahan.",
+          "ask": "Bagaimana bentuknya setelah setiap suku dibagi $x^2$?",
+          "a": "(a*x**2+x)/(b*x**2-5)"
+        },
+        {
+          "do": "Ambil limit",
+          "why": "Kedua pecahan kecil menuju nol dan penyebut menuju $#b#$ yang tak nol.",
+          "ask": "Suku mana yang masih tersisa?",
+          "a": "Rational(a,b)",
+          "l": "\\lim_{x\\to\\infty}f(x) ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $x$ makin besar tanpa batas, $\\dfrac{#a#x}{x^2 + #b#}$ mendekati berapa?",
+      "ans": "0",
+      "bad": {
+        "a": [
+          "",
+          "Penyebut tumbuh lebih cepat. Coba bagi semua suku dengan $x^2$."
+        ],
+        "Rational(a,b)": [
+          "",
+          "Konstanta $#b#$ juga harus dibagi $x^2$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi dengan kuadrat",
+          "line": "\\frac{#a#/x}{1+#b#/x^2}",
+          "skill": "b_rat_split",
+          "why": "Pangkat $x$ di pembilang lebih rendah satu daripada di penyebut.",
+          "ask": "Apa bentuk pembilang setelah dibagi $x^2$?",
+          "a": "a*x/(x*x+b)"
+        },
+        {
+          "do": "Ambil limit",
+          "line": "\\frac{#a#/x}{1+#b#/x^2}\\to\\frac01=0",
+          "why": "Pembilang menuju nol dan penyebut menuju satu.",
+          "ask": "Ke mana nilai hasil bagi bergerak?",
+          "a": "0"
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "1..7"
+      }
+    }
+  ]
+}

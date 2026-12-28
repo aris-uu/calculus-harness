@@ -1,0 +1,85 @@
+{
+  "owner": "c_pw",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\begin{cases} x^2 & x < #a# \\\\ #b#x + 1 & x \\geq #a# \\end{cases}$. Berapa $f(#a#)$?",
+      "ans": "a*b+1",
+      "bad": {
+        "a*a": [
+          "b_ineq_not",
+          "Nilai itu berasal dari baris pertama. Apakah $#a#<#a#$ benar?"
+        ],
+        "a*a+a*b+1": [
+          "",
+          "Satu masukan hanya memakai satu baris. Periksa syarat yang memuat batas."
+        ]
+      },
+      "where": "a*a!=a*b+1",
+      "steps": [
+        {
+          "do": "Periksa batas",
+          "line": "#a#\\ge #a#",
+          "skill": "b_ineq_not",
+          "why": "Tanda $\\ge$ mencakup kesamaan, sedangkan $<$ tidak.",
+          "ask": "Syarat mana yang dipenuhi $x=#a#$?"
+        },
+        {
+          "do": "Gunakan baris kedua",
+          "line": "f(#a#)=#b#\\cdot #a#+1=#a*b+1#",
+          "skill": "c_fn_eval",
+          "why": "Syarat baris kedua terpenuhi, sehingga yang dihitung adalah $#b#x+1$.",
+          "ask": "Rumus mana yang berlaku di batas?",
+          "a": "a*b+1",
+          "l": "f(#a#) ="
+        }
+      ],
+      "params": {
+        "a": "1..4",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\begin{cases} #c# - x & x \\leq 0 \\\\ x^2 & x > 0 \\end{cases}$. Berapa $f(-#a#)$?",
+      "ans": "c+a",
+      "bad": {
+        "c-a": [
+          "a_neg_sub",
+          "Barisnya sesuai. Periksa hasil mengurangi bilangan negatif."
+        ],
+        "a*a": [
+          "",
+          "Itu hasil menguadratkan. Apakah masukan positif?"
+        ],
+        "-a*a": [
+          "",
+          "Periksa syarat sebelum menguadratkan. Baris mana yang memuat masukan negatif?"
+        ]
+      },
+      "where": "a*a!=a+c",
+      "steps": [
+        {
+          "do": "Pilih baris",
+          "line": "-#a#\\le0",
+          "skill": "b_ineq_not",
+          "why": "Semua masukan negatif ada pada baris pertama.",
+          "ask": "Syarat mana yang dipenuhi masukan ini?"
+        },
+        {
+          "do": "Hitung selisih",
+          "line": "f(-#a#)=#c#-(-#a#)=#c+a#",
+          "skill": "a_neg_sub",
+          "why": "Mengurangi bilangan negatif sama dengan menambah lawannya.",
+          "ask": "Bagaimana tanda masukan memengaruhi pengurangan?",
+          "a": "c+a",
+          "l": "f(-#a#) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "c": "3..9"
+      }
+    }
+  ]
+}

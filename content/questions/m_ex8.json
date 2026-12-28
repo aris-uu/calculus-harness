@@ -1,0 +1,22 @@
+{
+  "owner": "m_ex8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\log_b p = #a#$ dan $\\log_b q = #c#$. Berapa $\\log_b\\left(#p**m*q**n#\\right)$?",
+      "ans": "a*m+c*n",
+      "bad": {
+        "a**m*c**n": "e_log_prod",
+        "a**m+c**n": "e_log_pow",
+        "a+c": "e_log_pow"
+      },
+      "where": "a!=c and m+n>2",
+      "params": {
+        "a": "2..5",
+        "c": "3..8",
+        "m": "1..3",
+        "n": "1..2"
+      }
+    }
+  ]
+}

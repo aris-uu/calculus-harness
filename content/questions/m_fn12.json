@@ -1,0 +1,47 @@
+{
+  "owner": "m_fn12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Garis melalui $(#a#, #b#)$ dan $(#a+d#, #b+m*d#)$. Di $y$ berapa garis ini memotong sumbu-$y$?",
+      "ans": "b-m*a",
+      "bad": {
+        "b": "c_intercept",
+        "b+m*a": "b_dist_neg"
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "params": {
+        "m": [
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ],
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "b": [
+          -5,
+          -3,
+          -1,
+          2,
+          4,
+          6
+        ],
+        "d": [
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

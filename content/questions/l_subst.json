@@ -1,0 +1,309 @@
+{
+  "owner": "l_subst",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to -#c#} \\left(#a#x^2 - #b#x + #d#\\right)$.",
+      "ans": "a*c**2+b*c+d",
+      "bad": {
+        "a*c**2-b*c+d": [
+          "b_eval_neg",
+          "Periksa suku tengahnya: $-#b# \\cdot (-#c#)$. Tandanya apa?"
+        ],
+        "-a*c**2+b*c+d": [
+          "b_eval_neg",
+          "Suku tengahnya benar. Untuk suku pertama, berapa $(-#c#)^2$?"
+        ],
+        "(a*c)**2+b*c+d": [
+          "b_coef_pow",
+          "Pada $#a#x^2$, yang dikuadratkan hanya $x$."
+        ]
+      },
+      "where": "a*c*c!=b*c",
+      "steps": [
+        {
+          "do": "Masukkan nilai",
+          "line": "#a#(-#c#)^2 - #b#(-#c#) + #d#",
+          "skill": "b_eval_neg",
+          "why": "Untuk polinom, limit di $c$ sama dengan nilainya di $c$. Beri kurung pada bilangan negatif.",
+          "ask": "Ini polinom. Apa yang boleh langsung dilakukan?"
+        },
+        {
+          "do": "Hitung pangkatnya",
+          "line": "#a# \\cdot #c**2# + #b*c# + #d#",
+          "skill": "a_pow_neg",
+          "why": "Kuadrat bilangan negatif positif, dan negatif kali negatif juga positif.",
+          "ask": "Berapa $(-#c#)^2$ dan $-#b# \\cdot (-#c#)$?"
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "a_order_neg",
+          "why": "Kalikan dulu, baru jumlahkan.",
+          "ask": "Berapa jumlahnya?",
+          "a": "a*c**2+b*c+d",
+          "l": "\\lim\\limits_{x\\to -#c#} \\left(#a#x^2 - #b#x + #d#\\right) ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "a*x**2-b*x+d",
+          "x",
+          "-c"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..6",
+        "c": "1..4",
+        "d": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{x^2 + #a#}{#x+b#}$.",
+      "ans": "Rational(c**2+a,c+b)",
+      "bad": {
+        "c+Rational(a,b)": [
+          "b_rat_cancel",
+          "Sepertinya $x^2$ dibagi $x$ dan $#a#$ dibagi $#b#$ sendiri-sendiri. Coba dengan $x = 1$: apakah $\\dfrac{1 + #a#}{1 #+b#}$ sama dengan $1 #+Rational(a,b)#$?"
+        ],
+        "Rational(2*c+a,c+b)": [
+          "a_pow",
+          "$(#c#)^2$ berarti $#c#$ dikali $#c#$, bukan dikali $2$."
+        ]
+      },
+      "where": "c+b!=0 and abs(c+b)!=1 and b!=-1",
+      "steps": [
+        {
+          "do": "Periksa penyebutnya",
+          "skill": "b_rat_undef",
+          "why": "Penyebutnya tidak $0$, jadi $x = #c#$ boleh langsung dimasukkan.",
+          "ask": "Berapa nilai penyebut di $x = #c#$? Apakah $0$?",
+          "a": "c+b",
+          "l": "#x+b# ="
+        },
+        {
+          "do": "Hitung pembilangnya",
+          "skill": "b_eval",
+          "why": "$(#c#)^2 = #c**2#$.",
+          "ask": "Berapa pembilangnya di $x = #c#$?",
+          "a": "c**2+a",
+          "l": "x^2 + #a# ="
+        },
+        {
+          "do": "Bagi",
+          "skill": "a_fr_simp",
+          "why": "Limit hasil bagi adalah hasil bagi limit, karena limit penyebutnya tidak $0$.",
+          "ask": "Tulis hasil baginya sesederhana mungkin.",
+          "a": "Rational(c**2+a,c+b)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{x^2 + #a#}{#x+b#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(x**2+a)/(x+b)",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "c": [
+          -4,
+          -3,
+          -1,
+          1,
+          3,
+          4,
+          5
+        ],
+        "a": "1..7",
+        "b": [
+          -6,
+          -2,
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #c#} \\dfrac{\\sqrt{x^2 + #t[1]**2#}}{x}$.",
+      "ans": "Rational(t[2],c)",
+      "bad": {
+        "Rational(c+t[1],c)": [
+          "b_rad_sum",
+          "$\\sqrt{x^2 + #t[1]**2#}$ bukan $x + #t[1]#$. Hitung dulu isi akarnya di $x = #c#$."
+        ],
+        "Rational(-t[2],c)": [
+          "b_rad_var",
+          "Akarnya selalu positif, sedangkan penyebutnya $#c#$. Periksa lagi tandanya."
+        ],
+        "Rational(t[2]**2,c)": [
+          "a_sqrt",
+          "Isi akarnya memang $#t[2]**2#$. Akarnya belum diambil."
+        ]
+      },
+      "let": {
+        "c": "u*t[0]"
+      },
+      "steps": [
+        {
+          "do": "Periksa penyebutnya",
+          "line": "x \\to #c# \\neq 0",
+          "skill": "b_rat_undef",
+          "why": "Tidak, dan isi akarnya positif, jadi $x = #c#$ boleh langsung dimasukkan.",
+          "ask": "Apakah penyebutnya $0$ di $x = #c#$?"
+        },
+        {
+          "do": "Hitung isi akar",
+          "skill": "b_eval",
+          "why": "$#t[0]**2# + #t[1]**2# = #t[2]**2#$.",
+          "ask": "Berapa isi akarnya di $x = #c#$?",
+          "a": "t[2]**2",
+          "l": "x^2 + #t[1]**2# ="
+        },
+        {
+          "do": "Tarik akar dan bagi",
+          "skill": "a_sqrt",
+          "why": "Jumlahkan dulu di dalam akar, baru tarik akarnya.",
+          "ask": "Berapa $\\dfrac{\\sqrt{#t[2]**2#}}{#c#}$?",
+          "a": "Rational(t[2],c)",
+          "l": "\\lim\\limits_{x\\to #c#} \\dfrac{\\sqrt{x^2 + #t[1]**2#}}{x} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "sqrt(x**2+t[1]**2)/x",
+          "x",
+          "c"
+        ]
+      },
+      "params": {
+        "t": [
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "10"
+            }
+          ],
+          [
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "10"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "12"
+            },
+            {
+              "$expr": "13"
+            }
+          ],
+          [
+            {
+              "$expr": "12"
+            },
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "13"
+            }
+          ],
+          [
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "15"
+            },
+            {
+              "$expr": "17"
+            }
+          ],
+          [
+            {
+              "$expr": "15"
+            },
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "17"
+            }
+          ]
+        ],
+        "u": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Limit mana yang boleh langsung dihitung dengan memasukkan $x = #c#$?",
+      "right": "$\\lim\\limits_{x\\to #c#} \\dfrac{x - #c#}{x^2 + #c**2#}$",
+      "wrongs": [
+        [
+          "$\\lim\\limits_{x\\to #c#} \\dfrac{x^2 - #c**2#}{x - #c#}$",
+          "b_rat_undef",
+          "Di $x = #c#$ penyebutnya $0$, jadi rumus hasil bagi belum bisa dipakai."
+        ],
+        [
+          "$\\lim\\limits_{x\\to #c#} \\dfrac{x + #a#}{#c# - x}$",
+          "b_rat_undef",
+          "Berapa nilai $#c# - x$ di $x = #c#$?"
+        ],
+        [
+          "$\\lim\\limits_{x\\to #c#} \\dfrac{x + #a#}{#expand((x-c)*(x+c+a))#}$",
+          "b_rat_undef",
+          "Hitung penyebutnya di $x = #c#$: $#c**2# + #a*c# - #c*(c+a)#$."
+        ]
+      ],
+      "where": "a!=c",
+      "msg": "Penyebut $x^2 + #c**2#$ bernilai $#2*c**2#$ di $x = #c#$, bukan $0$. Pembilangnya boleh $0$: limitnya $0$.",
+      "params": {
+        "c": "2..6",
+        "a": "2..5"
+      }
+    }
+  ]
+}

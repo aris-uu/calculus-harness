@@ -1,0 +1,54 @@
+{
+  "owner": "b_rat_add1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{#a#x}{x + #c#} - \\dfrac{x - #b#}{x + #c#}$",
+      "ans": "((a-1)*x+b)/(x+c)",
+      "bad": {
+        "((a-1)*x-b)/(x+c)": [
+          "b_dist_neg",
+          "Suku $x$ sudah benar. Tanda minus juga mengenai $-#b#$."
+        ],
+        "((a+1)*x-b)/(x+c)": [
+          "",
+          "Itu hasil menjumlahkan. Operasi di antara kedua pecahan adalah pengurangan."
+        ],
+        "((a-1)*x+b)/(2*x+2*c)": [
+          "a_fr_add1",
+          "Pembilangnya sudah benar. Apakah penyebut ikut dijumlahkan?"
+        ]
+      },
+      "form": "single",
+      "where": "b!=(a-1)*c",
+      "steps": [
+        {
+          "do": "Gabungkan pembilangnya",
+          "line": "\\frac{#a#x-(x-#b#)}{x+#c#}",
+          "skill": "a_fr_add1",
+          "why": "Kurung menjaga supaya kedua suku dikurangkan.",
+          "ask": "Bagaimana kedua pembilang ditulis di atas satu garis?"
+        },
+        {
+          "do": "Buka kurung",
+          "skill": "b_dist_sub",
+          "why": "$-(x-#b#)=-x+#b#$.",
+          "ask": "Berapa pembilangnya setelah disederhanakan?",
+          "a": "(a-1)*x+b",
+          "l": "#a#x-(x-#b#) ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Pembilang dan penyebut tidak punya faktor bersama.",
+          "ask": "Seperti apa pecahan akhirnya?",
+          "a": "((a-1)*x+b)/(x+c)"
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "2..7",
+        "c": "1..5"
+      }
+    }
+  ]
+}

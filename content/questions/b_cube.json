@@ -1,0 +1,134 @@
+{
+  "owner": "b_cube",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(x #+a#)^3$",
+      "ans": "expand((x+a)**3)",
+      "bad": {
+        "x**3+a**3": [
+          "b_sq",
+          "Itu hanya suku pertama dan terakhir. Pangkat tiga berarti tiga kurung yang dikalikan."
+        ],
+        "x**3+3*a*x**2+3*a*x+a**3": [
+          "",
+          "Suku $x^2$ sudah benar. Pada suku $x$, bilangan $#a#$ dipakai dua kali: $3\\cdot(#a#)^2$."
+        ],
+        "x**3+a*x**2+a**2*x+a**3": [
+          "",
+          "Pangkatnya sudah benar semua. Berapa kali suku $x^2$ dan suku $x$ muncul?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kuadratkan dulu",
+          "skill": "b_sq",
+          "why": "Pangkat tiga adalah kuadrat dikali sekali lagi.",
+          "ask": "Berapa hasil kali dua kurung yang pertama?",
+          "a": "expand((x+a)**2)",
+          "l": "(x#+a#)^2 ="
+        },
+        {
+          "do": "Kalikan sekali lagi",
+          "line": "(#expand((x+a)**2)#)(x#+a#)",
+          "skill": "b_polymul",
+          "why": "Tinggal kurung ketiga.",
+          "ask": "Apa yang masih harus dikalikan?"
+        },
+        {
+          "do": "Kumpulkan",
+          "skill": "b_poly_add",
+          "why": "Suku $x^2$: $#2*a#+(#a#)=#3*a#$. Suku $x$: $#a*a#+#2*a*a#=#3*a*a#$.",
+          "ask": "Berapa jumlah suku $x^2$ dan suku $x$?",
+          "a": "expand((x+a)**3)",
+          "l": "(x#+a#)^3 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(x#+a#)^2": "expand((x+a)**2)",
+          "(x#+a#)^3": "expand((x+a)**3)"
+        }
+      },
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(#v# + h)^3 - #v**3#$",
+      "ans": "expand((v+h)**3-v**3)",
+      "bad": {
+        "h**3": [
+          "b_sq",
+          "Kamu menghitung $(#v#+h)^3$ sebagai $#v**3#+h^3$. Suku silangnya hilang."
+        ],
+        "3*v**2*h+3*v*h**2": [
+          "",
+          "Suku silangnya sudah benar. Setelah $#v**3#$ dikurangkan, $h^3$ masih ada."
+        ],
+        "v**2*h+v*h**2+h**3": [
+          "",
+          "Pangkatnya sudah benar. Berapa kali suku $#v**2#h$ muncul?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Jabarkan pangkat tiganya",
+          "why": "Koefisiennya $1, 3, 3, 1$.",
+          "ask": "Berapa hasil penjabaran $(a+b)^3$ dengan $a=#v#$ dan $b=h$?",
+          "a": "expand((v+h)**3)",
+          "l": "(#v#+h)^3 ="
+        },
+        {
+          "do": "Kurangkan",
+          "skill": "b_poly_add",
+          "why": "Semua yang tersisa memuat $h$. Ini yang membuat $h$ bisa dicoret saat menghitung turunan dari definisi.",
+          "ask": "Suku mana yang habis?",
+          "a": "expand((v+h)**3-v**3)",
+          "l": "(#v#+h)^3-#v**3# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(#v#+h)^3": "expand((v+h)**3)"
+        }
+      },
+      "params": {
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "u"
+          },
+          {
+            "$expr": "y"
+          },
+          {
+            "$expr": "z"
+          },
+          {
+            "$expr": "r"
+          }
+        ]
+      }
+    }
+  ]
+}

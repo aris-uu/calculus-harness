@@ -1,0 +1,20 @@
+{
+  "owner": "m_alg6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^2 - #a*a#}{x^2 #+(b-a)*x# - #a*b#}$",
+      "ans": "(x+a)/(x+b)",
+      "bad": {
+        "Rational(a,b)": "b_rat_cancel",
+        "(x-a)/(x+b)": "b_fac_ds",
+        "(x+a)/(x-b)": "b_fac_tri"
+      },
+      "where": "a!=b",
+      "params": {
+        "a": "2..7",
+        "b": "1..8"
+      }
+    }
+  ]
+}

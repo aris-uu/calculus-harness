@@ -1,0 +1,7 @@
+{
+  "skill": "p_anti_trig",
+  "idea": "Ingat pasangan fungsi dan turunannya. Turunkan kembali hasilmu untuk mengecek tanda.",
+  "rule": "\\int\\sin x\\,dx=-\\cos x+C,\\quad \\int\\cos x\\,dx=\\sin x+C",
+  "trap": "Karena $(\\cos x)'=-\\sin x$, tanda minus diperlukan untuk memperoleh $+\\sin x$.",
+  "ex": 1
+}

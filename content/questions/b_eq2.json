@@ -1,0 +1,105 @@
+{
+  "owner": "b_eq2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#x + #b# = #a*s+b#$",
+      "ans": "s",
+      "bad": {
+        "Rational(a*s+2*b,a)": [
+          "",
+          "Pembagiannya sudah benar. Sebelumnya kamu menambah ruas kanan dengan $#b#$. Apa yang membatalkan $+#b#$?"
+        ],
+        "a*s": [
+          "b_eq1",
+          "Itu nilai $#a#x$. Masih ada satu langkah untuk mendapat $x$."
+        ],
+        "a*s-a": [
+          "b_eq1",
+          "$#a#x=#a*s#$ sudah benar. Setelah itu kamu mengurangi $#a#$, padahal $#a#$ mengalikan $x$."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Kurangi kedua ruas dengan $#b#$. Kalau dibagi dulu, $#b#$ juga harus ikut dibagi.",
+          "ask": "Operasi mana yang terakhir dikenakan pada $x$?",
+          "a": "a*s",
+          "l": "#a#x ="
+        },
+        {
+          "do": "Bagi dengan koefisien",
+          "skill": "a_neg_div",
+          "why": "Cek: $#a#\\cdot(#s#)+#b#=#a*s+b#$.",
+          "ask": "Bagaimana dari $#a#x$ menjadi $x$?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "s"
+          ]
+        ]
+      },
+      "params": {
+        "a": "3..7",
+        "b": "4..9",
+        "s": [
+          -5,
+          -4,
+          -3,
+          -2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#b# - x = #c#$",
+      "ans": "b-c",
+      "bad": {
+        "c-b": [
+          "a_neg_div",
+          "Itu nilai $-x$. Yang ditanya $x$."
+        ],
+        "b+c": [
+          "",
+          "Coba masukkan: $#b#-#b+c#=-#c#$. Tandanya terbalik dari ruas kanan."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Kurangi kedua ruas dengan $#b#$. Tanda minus tetap menempel pada $x$.",
+          "ask": "Bagaimana menghilangkan $#b#$ dari ruas kiri?",
+          "a": "c-b",
+          "l": "-x ="
+        },
+        {
+          "do": "Balik tandanya",
+          "skill": "a_neg_div",
+          "why": "Kalikan kedua ruas dengan $-1$.",
+          "ask": "Kalau $-x$ diketahui, berapa $x$?",
+          "a": "b-c",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "b": "2..6",
+        "c": "8..14"
+      }
+    }
+  ]
+}

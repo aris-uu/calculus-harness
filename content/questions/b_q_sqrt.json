@@ -1,0 +1,133 @@
+{
+  "owner": "b_q_sqrt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#x^2 = #a*b*b#$",
+      "ans": [
+        "b",
+        "-b"
+      ],
+      "bad": {
+        "b*b": [
+          "a_sqrt",
+          "Itu nilai $x^2$. Bilangan apa yang kuadratnya $#b*b#$?"
+        ],
+        "a*b*b": [
+          "b_eq1",
+          "Itu ruas kanannya. Bagi dulu dengan $#a#$, lalu tarik akarnya."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Sendirikan kuadratnya",
+          "skill": "b_eq1",
+          "why": "Pangkat hanya mengenai $x$, jadi $#a#$ dibagi lebih dulu.",
+          "ask": "Bagaimana dari $#a#x^2$ menjadi $x^2$?",
+          "a": "b*b",
+          "l": "x^2 ="
+        },
+        {
+          "do": "Ambil akar positif",
+          "skill": "a_sqrt",
+          "why": "Ini $\\sqrt{#b*b#}$.",
+          "ask": "Bilangan positif apa yang kuadratnya $#b*b#$?",
+          "a": "b",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Ambil lawannya",
+          "skill": "a_pow_neg",
+          "why": "Kuadrat bilangan negatif juga positif.",
+          "ask": "Bilangan lain apa yang kuadratnya juga $#b*b#$?",
+          "a": "-b",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "b",
+            "-b"
+          ]
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $(x - #a#)^2 = #b*b#$",
+      "ans": [
+        "a+b",
+        "a-b"
+      ],
+      "bad": {
+        "b-a": [
+          "b_eq1",
+          "Dari $x-#a#=#b#$, tambahkan $#a#$ ke kedua ruas. Kamu mengurangkannya."
+        ],
+        "a+b*b": [
+          "a_sqrt",
+          "Akarnya belum ditarik. Berapa $x-#a#$ kalau kuadratnya $#b*b#$?"
+        ],
+        "Piecewise((b, Ne(a,2*b)),(nan,True))": [
+          "b_eq1",
+          "Itu nilai $x-#a#$. Yang ditanya $x$."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Tarik akarnya",
+          "line": "x-#a#=\\pm#b#",
+          "skill": "a_sqrt",
+          "why": "Kurungnya satu kesatuan, jadi tidak perlu dijabarkan.",
+          "ask": "Berapa saja nilai isi kurungnya?"
+        },
+        {
+          "do": "Pakai tanda tambah",
+          "skill": "b_eq1",
+          "why": "Tambahkan $#a#$ ke kedua ruas.",
+          "ask": "Berapa $x$ kalau isi kurungnya positif?",
+          "a": "a+b",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Pakai tanda kurang",
+          "skill": "b_eq1",
+          "why": "Kedua penyelesaian berjarak $#b#$ dari $#a#$.",
+          "ask": "Berapa $x$ kalau isi kurungnya negatif?",
+          "a": "a-b",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "a+b",
+            "a-b"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..6",
+        "b": "2..7"
+      }
+    }
+  ]
+}

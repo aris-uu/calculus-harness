@@ -1,0 +1,145 @@
+{
+  "owner": "d_pyid",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a# - #a##s:f[0]#^2 x$",
+      "ans": "a*f[1](x)**2",
+      "bad": {
+        "a*f[1](x)": [
+          "",
+          "Fungsinya sudah sesuai. Coba $x=60^\\circ$ di soal dan di jawabanmu. Apakah nilainya sama?"
+        ],
+        "0": [
+          "b_unlike",
+          "Coba $x$ yang membuat $#s:f[0]# x=0$. Berapa nilai soalnya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Keluarkan faktor",
+          "line": "#a#-#a##s:f[0]#^2x=#a#(1-#s:f[0]#^2x)",
+          "skill": "b_fac_gcf",
+          "why": "Setelah $#a#$ keluar, terlihat bentuk satu dikurangi kuadrat.",
+          "ask": "Faktor apa yang ada di kedua suku?"
+        },
+        {
+          "do": "Pakai identitas",
+          "why": "$\\sin^2x$ dan $\\cos^2x$ berjumlah $1$.",
+          "ask": "Kuadrat apa yang tersisa kalau $#s:f[0]#^2x$ diambil dari $1$?",
+          "a": "f[1](x)**2",
+          "l": "1-#s:f[0]#^2x ="
+        },
+        {
+          "do": "Susun hasil",
+          "skill": "b_dist",
+          "why": "Faktor di depan kurung tetap mengalikan.",
+          "ask": "Bagaimana hasilnya setelah faktor $#a#$ dikembalikan?",
+          "a": "a*f[1](x)**2",
+          "l": "#a#-#a##s:f[0]#^2x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "1-#s:f[0]#^2x": "f[1](x)**2",
+          "#a#-#a##s:f[0]#^2x": "a*f[1](x)**2"
+        }
+      },
+      "params": {
+        "a": "2..12",
+        "f": [
+          [
+            "\\sin",
+            {
+              "$fn": "cos"
+            }
+          ],
+          [
+            "\\cos",
+            {
+              "$fn": "sin"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin\\theta = \\dfrac{#a#}{#c#}$ dan $\\theta$ di kuadran II. Berapa $\\cos\\theta$?",
+      "ans": "-Rational(b,c)",
+      "bad": {
+        "Rational(b,c)": [
+          "d_quad",
+          "Besarnya sudah benar. Di kuadran II, titiknya di kiri atau di kanan sumbu-$y$?"
+        ],
+        "1-Rational(a,c)": [
+          "b_rad_sum",
+          "Itu memakai $\\sin\\theta+\\cos\\theta=1$. Yang berjumlah $1$ adalah kuadratnya."
+        ]
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Cari kuadratnya",
+          "line": "\\cos^2\\theta=1-\\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#",
+          "skill": "a_fr_addint",
+          "why": "Kuadratkan pembilang dan penyebut, lalu kurangkan dari $1$.",
+          "ask": "Berapa $1-\\sin^2\\theta$?",
+          "a": "Rational(b,c)**2",
+          "l": "\\cos^2\\theta ="
+        },
+        {
+          "do": "Ambil akar",
+          "skill": "a_sqrt",
+          "why": "Kuadrat menyembunyikan tanda, jadi akar baru memberi besarnya.",
+          "ask": "Berapa besar $\\cos\\theta$?",
+          "a": "Rational(b,c)",
+          "l": "\\lvert\\cos\\theta\\rvert ="
+        },
+        {
+          "do": "Beri tanda",
+          "skill": "d_quad",
+          "why": "Di kuadran II, koordinat $x$ negatif.",
+          "ask": "Apa tanda $\\cos$ di kuadran II?",
+          "a": "-Rational(b,c)",
+          "l": "\\cos\\theta ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\cos^2\\theta": "Rational(b,c)**2",
+          "\\lvert\\cos\\theta\\rvert": "Rational(b,c)",
+          "\\cos\\theta": "-Rational(b,c)"
+        }
+      },
+      "params": {
+        "a": [
+          3,
+          5,
+          8,
+          4,
+          12,
+          15,
+          7,
+          24
+        ],
+        "b": [
+          3,
+          5,
+          8,
+          4,
+          12,
+          15,
+          7,
+          24
+        ],
+        "c": [
+          5,
+          13,
+          17,
+          25
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "owner": "b_rat_simp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^2 - #a*a#}{x - #a#}$",
+      "ans": "x+a",
+      "bad": {
+        "x-a": [
+          "b_fac_ds",
+          "Kurung $x-#a#$ sudah habis dicoret dengan penyebut. Kurung mana yang tersisa?"
+        ],
+        "x-a**2": [
+          "b_rat_cancel",
+          "Kamu mencoret $x$ dengan $x$ di antara suku. Faktorkan dulu pembilangnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_ds",
+          "why": "$#a*a#$ adalah kuadrat $#a#$.",
+          "ask": "Pola apa yang cocok untuk pembilangnya?",
+          "a": "(x-a)*(x+a)",
+          "l": "x^2-#a*a# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "a_fr_simp",
+          "why": "$x-#a#$ dibagi dirinya sendiri adalah $1$, asalkan $x\\ne#a#$.",
+          "ask": "Faktor mana yang ada di atas dan di bawah?",
+          "a": "x+a",
+          "l": "\\frac{x^2-#a*a#}{x-#a#} ="
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{#expand((x-a)*(x+b))#}{#expand((x-a)*(x+c))#}$",
+      "ans": "(x+b)/(x+c)",
+      "bad": {
+        "Rational(b,c)": [
+          "b_rat_cancel",
+          "Dari $\\frac{x+#b#}{x+#c#}$ kamu mencoret $x$. Di sana $x$ hanya suku, bukan faktor."
+        ],
+        "(x+c)/(x+b)": [
+          "",
+          "Faktornya sudah benar, tetapi pembilang dan penyebutnya tertukar."
+        ]
+      },
+      "form": "single",
+      "where": "b!=c",
+      "steps": [
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_tri",
+          "why": "Hasil kali kedua bilangannya $-#a*b#$, jumlahnya $#b-a#$.",
+          "ask": "Apa faktor pembilangnya?",
+          "a": "(x-a)*(x+b)",
+          "l": "#expand((x-a)*(x+b))# ="
+        },
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "b_fac_tri",
+          "why": "Hasil kali kedua bilangannya $-#a*c#$, jumlahnya $#c-a#$.",
+          "ask": "Apa faktor penyebutnya?",
+          "a": "(x-a)*(x+c)",
+          "l": "#expand((x-a)*(x+c))# ="
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "a_fr_simp",
+          "why": "Setelah $x-#a#$ dicoret, tidak ada faktor bersama lagi. Syarat $x\\ne#a#$ tetap berlaku.",
+          "ask": "Faktor mana yang ada di atas dan di bawah?",
+          "a": "(x+b)/(x+c)"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..5",
+        "c": "1..6"
+      }
+    }
+  ]
+}

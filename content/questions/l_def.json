@@ -1,0 +1,176 @@
+{
+  "owner": "l_def",
+  "questions": [
+    {
+      "kind": "numline",
+      "prompt": "Tandai semua $x$ yang memenuhi $0 < |#x-c#| < #d#$.",
+      "sets": [
+        [
+          "c-d",
+          "c",
+          "()"
+        ],
+        [
+          "c",
+          "c+d",
+          "()"
+        ]
+      ],
+      "where": "abs(c)+d<6",
+      "msg": "$|#x-c#| < #d#$ berarti jarak $x$ ke $#c#$ kurang dari $#d#$: dari $#c-d#$ sampai $#c+d#$ tanpa ujungnya. $0 < |#x-c#|$ membuang $x = #c#$ sendiri.",
+      "params": {
+        "c": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "d": [
+          1,
+          2,
+          3
+        ]
+      },
+      "lo": -6,
+      "hi": 6
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk suatu $\\varepsilon$, $|f(x) - L| < \\varepsilon$ berlaku tepat pada $#d:c-Rational(u,100)# < x < #d:c+Rational(v,100)#$. Berapa $\\delta$ terbesar yang bisa dipakai untuk $x \\to #c#$?",
+      "ans": "Rational(min(u,v),100)",
+      "bad": {
+        "Rational(max(u,v),100)": [
+          "l_def",
+          "Dengan $\\delta$ sebesar itu, sisi yang lebih sempit terlewati. $\\delta$ harus aman di kiri dan di kanan $#c#$."
+        ],
+        "Rational(u+v,100)": [
+          "l_def",
+          "Itu lebar seluruh selangnya. $\\delta$ adalah jarak dari $#c#$ ke satu sisi."
+        ],
+        "Rational(u+v,200)": [
+          "l_def",
+          "Itu setengah lebar selang, tetapi $#c#$ tidak berada tepat di tengahnya. Ukur jarak dari $#c#$ ke tiap ujung."
+        ]
+      },
+      "labels": [
+        "$\\delta =$"
+      ],
+      "where": "u!=v",
+      "steps": [
+        {
+          "do": "Jarak ke ujung kiri",
+          "line": "#c# - #d:c-Rational(u,100)# = #d:Rational(u,100)#",
+          "skill": "a_dec_add",
+          "why": "Ke kiri, $x$ boleh bergerak paling jauh $#d:Rational(u,100)#$.",
+          "ask": "Seberapa jauh ujung kiri dari $#c#$?",
+          "a": "Rational(u,100)",
+          "l": "#c# - #d:c-Rational(u,100)# ="
+        },
+        {
+          "do": "Jarak ke ujung kanan",
+          "line": "#d:c+Rational(v,100)# - #c# = #d:Rational(v,100)#",
+          "skill": "a_dec_add",
+          "why": "Ke kanan, $x$ boleh bergerak paling jauh $#d:Rational(v,100)#$.",
+          "ask": "Seberapa jauh ujung kanan dari $#c#$?",
+          "a": "Rational(v,100)",
+          "l": "#d:c+Rational(v,100)# - #c# ="
+        },
+        {
+          "do": "Ambil yang lebih kecil",
+          "line": "\\delta = #d:Rational(min(u,v),100)#",
+          "why": "Selang $0 < |x - #c#| < \\delta$ simetris, jadi harus muat di sisi yang lebih sempit.",
+          "ask": "Mana yang aman untuk kedua sisi sekaligus?",
+          "a": "Rational(min(u,v),100)",
+          "l": "\\delta ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\delta_-": "u/100",
+          "\\delta_+": "v/100",
+          "\\delta": "Min(u,v)/100"
+        }
+      },
+      "params": {
+        "c": "1..5",
+        "u": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "v": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Susun definisi $\\lim\\limits_{x\\to #c#} f(x) = #L#$.",
+      "items": [
+        "Untuk setiap $\\varepsilon > 0$",
+        "ada $\\delta > 0$",
+        "sehingga untuk semua $x$ dengan $0 < |x - #c#| < \\delta$",
+        "berlaku $|f(x) - #L#| < \\varepsilon$"
+      ],
+      "extra": [
+        "ada $\\varepsilon > 0$",
+        "berlaku $|f(x) - #c#| < \\varepsilon$"
+      ],
+      "where": "c!=L",
+      "msg": "$\\varepsilon$ datang lebih dulu dan berlaku untuk setiap nilai positif. $\\delta$ dicari setelahnya.",
+      "params": {
+        "c": "1..6",
+        "L": "2..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk suatu $\\varepsilon$, $\\delta = #d:Rational(d,100)#$ sudah memenuhi definisi limit. $\\delta$ mana yang pasti juga memenuhi, untuk $\\varepsilon$ yang sama?",
+      "right": "$\\delta = #d:Rational(d,200)#$",
+      "wrongs": [
+        [
+          "$\\delta = #d:Rational(2*d,100)#$",
+          "l_def",
+          "$\\delta$ yang lebih besar mengizinkan $x$ lebih jauh dari $c$. Belum tentu $f(x)$ di sana masih dalam toleransi."
+        ],
+        [
+          "Tidak ada, hanya $\\delta = #d:Rational(d,100)#$",
+          "l_def",
+          "Kalau semua $x$ berjarak kurang dari $#d:Rational(d,100)#$ sudah aman, bagaimana dengan $x$ yang jaraknya kurang dari separuhnya?"
+        ],
+        [
+          "Semua $\\delta > 0$",
+          "l_def",
+          "$\\delta$ yang sangat besar mengizinkan $x$ jauh dari $c$. Untuk $f(x) = x^2$ di $c = 0$ dan $\\varepsilon = 1$, apakah $\\delta = 100$ cukup?"
+        ]
+      ],
+      "msg": "Memperkecil $\\delta$ hanya mengurangi $x$ yang harus diperiksa, jadi selalu tetap aman. Karena itu $\\delta$ tidak tunggal.",
+      "params": {
+        "d": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          20,
+          30,
+          40,
+          60
+        ]
+      }
+    }
+  ]
+}

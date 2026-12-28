@@ -1,0 +1,75 @@
+{
+  "owner": "a_neg_div",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{-#a*b#}{-#b#}$",
+      "ans": "a",
+      "bad": {
+        "-a": [
+          "",
+          "Coba kalikan $-#a#$ dengan $-#b#$. Apakah tandanya sesuai dengan pembilang?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi besarnya",
+          "line": "#a*b#\\div#b#=#a#",
+          "skill": "a_divfact",
+          "why": "Banyaknya kelompok tidak berubah saat kedua tanda dibalik.",
+          "ask": "Berapa hasil bagi tanpa tanda negatif?",
+          "a": "a",
+          "l": "#a*b#\\div#b# ="
+        },
+        {
+          "do": "Cek tanda",
+          "line": "\\frac{-#a*b#}{-#b#}=#a#",
+          "skill": "a_neg_mul",
+          "why": "Pengali positif mempertahankan tanda negatif pembagi.",
+          "ask": "Apa tanda pengali agar $-#b#$ menghasilkan $-#a*b#$?",
+          "a": "a",
+          "l": "\\frac{-#a*b#}{-#b#} ="
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "4..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a*b# \\div (-#b#)$",
+      "ans": "-a",
+      "bad": {
+        "a": [
+          "",
+          "Kalikan jawabanmu dengan $-#b#$. Hasilnya harus positif."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Bagi besarnya",
+          "line": "#a*b#\\div#b#=#a#",
+          "skill": "a_divfact",
+          "why": "Hitung besarnya dulu, lalu cocokkan tandanya dengan perkalian balik.",
+          "ask": "Berapa kali $#b#$ termuat dalam $#a*b#$?",
+          "a": "a",
+          "l": "#a*b#\\div#b# ="
+        },
+        {
+          "do": "Cek tanda",
+          "line": "#a*b#\\div(-#b#)=-#a#",
+          "skill": "a_neg_mul",
+          "why": "Pembagi sudah negatif, jadi perlu satu faktor negatif lagi.",
+          "ask": "Pengali bertanda apa yang diperlukan agar hasil kalinya positif?",
+          "a": "-a",
+          "l": "#a*b#\\div(-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "4..8"
+      }
+    }
+  ]
+}

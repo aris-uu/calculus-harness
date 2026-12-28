@@ -1,0 +1,19 @@
+{
+  "owner": "m_tr7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\cos\\left(2\\arcsin \\dfrac{#a#}{#c#}\\right)$",
+      "ans": "1-2*Rational(a*a,c*c)",
+      "bad": {
+        "2*sqrt(1-Rational(a*a,c*c))": "d_double",
+        "1-Rational(a*a,c*c)": "d_double"
+      },
+      "where": "a<c and gcd(a,c)==1",
+      "params": {
+        "a": "1..5",
+        "c": "2..7"
+      }
+    }
+  ]
+}

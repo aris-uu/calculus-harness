@@ -1,0 +1,27 @@
+{
+  "owner": "f_binom",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa koefisien $x^2$ pada $(x #+a#)^4$?",
+      "ans": "6*a*a",
+      "bad": {
+        "a*a": "b_sq",
+        "4*a*a": "",
+        "6*a": ""
+      },
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

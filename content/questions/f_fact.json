@@ -1,0 +1,29 @@
+{
+  "owner": "f_fact",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#n#!}{#n-2#!}$",
+      "ans": "n*(n-1)",
+      "bad": {
+        "n": "",
+        "2": "",
+        "Rational(n,n-2)": "b_rat_cancel"
+      },
+      "params": {
+        "n": "4..20"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\cdot 0!$",
+      "ans": "a",
+      "bad": {
+        "0": ""
+      },
+      "params": {
+        "a": "2..12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "b_param",
+  "idea": "Parameter adalah huruf yang nilainya tetap selama satu soal, sedangkan $x$ boleh berubah. Kalau nilai $x$ diketahui, masukkan dulu. Yang tersisa adalah persamaan biasa dalam parameter itu.",
+  "rule": "2x+k=11,\\ x=4\\ \\Rightarrow\\ 8+k=11\\ \\Rightarrow\\ k=3",
+  "trap": "Baca dulu huruf mana yang ditanya.",
+  "ex": 1
+}

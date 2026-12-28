@@ -1,0 +1,129 @@
+{
+  "owner": "b_sign",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Pada selang $(-#a#, #b#)$, tanda dari $(x + #a#)(x - #b#)$ adalah",
+      "right": "Negatif",
+      "wrongs": [
+        [
+          "Positif",
+          "a_neg_mul",
+          "Coba $x=0$, yang ada di selang ini. Kurungnya bernilai $#a#$ dan $-#b#$."
+        ],
+        [
+          "Nol",
+          "b_zero",
+          "Nilainya nol hanya di $x=-#a#$ dan $x=#b#$. Kedua ujung itu tidak ikut."
+        ],
+        [
+          "Berubah-ubah",
+          "",
+          "Tanda hanya berubah saat melewati titik nol. Adakah titik nol di dalam selang ini?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih bilangan uji",
+          "line": "x=0",
+          "why": "Tidak ada titik nol di dalamnya, jadi satu bilangan mewakili seluruh selang.",
+          "ask": "Bilangan mudah mana yang ada di selang ini?"
+        },
+        {
+          "do": "Lihat tanda setiap faktor",
+          "line": "(#a#)(-#b#)<0",
+          "skill": "a_neg_mul",
+          "why": "Satu faktor positif dan satu negatif.",
+          "ask": "Apa tanda setiap kurung di sana?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Saat $x$ melewati $#a#$ dari kiri ke kanan, tanda dari $(x - #a#)^2(x + #b#)$",
+      "right": "Tetap positif",
+      "wrongs": [
+        [
+          "Berubah dari $-$ ke $+$",
+          "a_pow_neg",
+          "$x-#a#$ memang berubah tanda, tetapi ia dikuadratkan. Apa tanda kuadratnya di kiri $#a#$?"
+        ],
+        [
+          "Berubah dari $+$ ke $-$",
+          "",
+          "Kuadratnya positif di kedua sisi, dan $x+#b#$ di dekat $#a#$ tidak berubah tanda."
+        ],
+        [
+          "Tetap negatif",
+          "",
+          "Tandanya memang tidak berubah. Berapa kira-kira $x+#b#$ di dekat $x=#a#$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa faktor kuadrat",
+          "line": "(x-#a#)^2>0\\ \\text{ di kiri dan kanan }#a#",
+          "skill": "a_pow_neg",
+          "why": "Kuadrat bilangan negatif juga positif.",
+          "ask": "Apa tanda kuadratnya di kedua sisi?"
+        },
+        {
+          "do": "Periksa faktor lainnya",
+          "line": "x+#b#\\approx#a+b#>0",
+          "skill": "b_eval",
+          "why": "Titik nolnya jauh di $-#b#$. Jadi kedua faktor positif di kedua sisi.",
+          "ask": "Apa tanda $x+#b#$ di dekat $x=#a#$?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada selang $(-\\infty, -#a#)$, tanda dari $(x + #a#)(x - #b#)$ adalah",
+      "right": "Positif",
+      "wrongs": [
+        [
+          "Negatif",
+          "a_neg_mul",
+          "Coba $x=-#a+1#$. Kurungnya bernilai $-1$ dan $-#a+b+1#$. Apa tanda hasil kalinya?"
+        ],
+        [
+          "Nol",
+          "b_zero",
+          "Nilainya nol hanya di $x=-#a#$ dan $x=#b#$. Keduanya tidak ada di selang ini."
+        ],
+        [
+          "Berubah-ubah",
+          "",
+          "Tanda hanya berubah saat melewati titik nol. Adakah titik nol di sebelah kiri $-#a#$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pilih bilangan uji",
+          "line": "x=-#a+1#",
+          "why": "Satu bilangan mewakili seluruh selang.",
+          "ask": "Bilangan mana yang ada di kiri $-#a#$?"
+        },
+        {
+          "do": "Lihat tanda setiap faktor",
+          "line": "(-1)(-#a+b+1#)>0",
+          "skill": "a_neg_mul",
+          "why": "Dua faktor negatif memberi hasil positif.",
+          "ask": "Apa tanda setiap kurung di sana?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..6"
+      }
+    }
+  ]
+}

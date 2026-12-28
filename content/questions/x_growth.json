@@ -1,0 +1,248 @@
+{
+  "owner": "x_growth",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Banyak bakteri tumbuh dengan laju sebanding dengan banyaknya saat itu. Awalnya ada $#P#$, dan setelah $#h#$ jam menjadi $#P*m#$. Berapa banyaknya setelah $#h*n#$ jam?",
+      "ans": "P*m**n",
+      "bad": {
+        "P+n*(P*m-P)": [
+          "e_lin_exp",
+          "Itu menambah $#P*m-P#$ setiap $#h#$ jam, berarti lajunya tetap. Di soal, lajunya ikut membesar."
+        ],
+        "P*m*n": [
+          "e_lin_exp",
+          "Setelah $#h#$ jam jumlahnya dikali $#m#$. Dikali berapa lagi pada $#h#$ jam berikutnya?"
+        ]
+      },
+      "labels": [
+        "$y(#h*n#) =$"
+      ],
+      "where": "m**n<=64",
+      "steps": [
+        {
+          "do": "Tulis solusinya",
+          "line": "\\frac{dy}{dt} = ky \\;\\Rightarrow\\; y = #P#e^{kt}",
+          "skill": "p_sep",
+          "why": "$y_0 = #P#$ dari keadaan awal.",
+          "ask": "Bentuk fungsi apa yang lajunya sebanding dengan dirinya?"
+        },
+        {
+          "do": "Cari $k$",
+          "line": "#P#e^{#h#k} = #P*m# \\;\\Rightarrow\\; k = \\frac{\\ln #m#}{#h#}",
+          "skill": "e_eq_exp",
+          "why": "$e^{#h#k} = #m#$, lalu ambil $\\ln$.",
+          "ask": "Data mana yang menentukan $k$?",
+          "a": "log(m)/h",
+          "l": "k ="
+        },
+        {
+          "do": "Isi $t = #h*n#$",
+          "line": "y = #P#e^{#n#\\ln #m#} = #P#\\cdot #m#^{#n#}",
+          "skill": "e_inv",
+          "why": "$\\frac{#h*n#}{#h#} = #n#$, dan $e^{#n#\\ln #m#} = #m#^{#n#}$.",
+          "ask": "Berapa $kt$ untuk $t = #h*n#$?",
+          "a": "P*m**n",
+          "l": "y(#h*n#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "log(m)/h",
+          "y(t)": "P*exp(log(m)*t/h)",
+          "y(#h*n#)": "P*m**n"
+        }
+      },
+      "params": {
+        "P": [
+          100,
+          200,
+          500
+        ],
+        "m": "2..4",
+        "h": "2..5",
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Suatu zat radioaktif punya waktu paruh $#h#$ tahun. Setelah berapa tahun zat yang tersisa tinggal $\\frac{1}{#m#}$ dari semula?",
+      "ans": "h*log(m)/log(2)",
+      "bad": {
+        "Rational(h*m,2)": [
+          "e_lin_exp",
+          "Itu perbandingan lurus. Setelah $#h#$ tahun tersisa $\\frac{1}{2}$, setelah $#2*h#$ tahun tersisa $\\frac{1}{4}$, bukan habis."
+        ],
+        "h*log(m)": [
+          "x_growth",
+          "Untuk waktu paruh $#h#$, $k = -\\frac{\\ln 2}{#h#}$. Ke mana $\\ln 2$?"
+        ],
+        "h*log(2)/log(m)": [
+          "e_eq_exp",
+          "Periksa ukurannya: $\\frac{1}{#m#}$ lebih kecil daripada $\\frac{1}{2}$, jadi waktunya harus lebih dari $#h#$ tahun."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$t =$"
+      ],
+      "steps": [
+        {
+          "do": "Tulis modelnya",
+          "line": "y = y_0e^{kt}",
+          "skill": "p_sep",
+          "why": "Peluruhan radioaktif sebanding dengan zat yang masih ada.",
+          "ask": "Laju peluruhan sebanding dengan apa?"
+        },
+        {
+          "do": "Cari $k$",
+          "line": "e^{#h#k} = \\frac{1}{2} \\;\\Rightarrow\\; k = -\\frac{\\ln 2}{#h#}",
+          "skill": "e_eq_exp",
+          "why": "$y_0$ tercoret, dan $\\ln\\frac{1}{2} = -\\ln 2$.",
+          "ask": "Apa arti waktu paruh dalam rumus itu?",
+          "a": "-log(2)/h",
+          "l": "k ="
+        },
+        {
+          "do": "Tulis syarat akhirnya",
+          "line": "e^{kt} = \\frac{1}{#m#} \\;\\Rightarrow\\; kt = -\\ln #m#",
+          "skill": "e_eq_exp",
+          "why": "Yang tersisa $\\frac{1}{#m#}y_0$.",
+          "ask": "Persamaan apa untuk $t$?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Bagi $-\\ln #m#$ dengan $-\\frac{\\ln 2}{#h#}$. Kedua minus hilang.",
+          "ask": "Berapa $t$?",
+          "a": "h*log(m)/log(2)",
+          "l": "t ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "-log(2)/h"
+        },
+        "solve": [
+          "t",
+          [
+            "h*log(m)/log(2)"
+          ]
+        ]
+      },
+      "params": {
+        "h": [
+          5,
+          6,
+          8,
+          12,
+          30
+        ],
+        "m": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Fungsi $y$ memenuhi $\\dfrac{dy}{dt} = ky$, dengan $y(#a#) = #P*m**a#$ dan $y(#a+d#) = #P*m**(a+d)#$. Berapa $y(0)$?",
+      "ans": "P",
+      "bad": {
+        "P*m**a-a*Rational(P*m**(a+d)-P*m**a,d)": [
+          "e_lin_exp",
+          "Itu menarik garis lurus lewat kedua titik. Kurvanya eksponensial, jadi yang tetap adalah perbandingannya."
+        ],
+        "Rational(P*m**a,m**d)": [
+          "b_exp_pow",
+          "Faktor $#m**d#$ berlaku untuk selang $#d#$ satuan waktu. Dari $t = #a#$ ke $0$ selangnya $#a#$."
+        ],
+        "P*m**a": [
+          "x_growth",
+          "Itu $y(#a#)$, bukan nilai awalnya."
+        ]
+      },
+      "labels": [
+        "$y(0) =$"
+      ],
+      "where": "a!=d",
+      "steps": [
+        {
+          "do": "Bagi kedua data",
+          "line": "\\frac{y(#a+d#)}{y(#a#)} = e^{#d#k} = #m**d#",
+          "skill": "b_exp_quot",
+          "why": "$y_0$ tercoret saat dibagi, dan pangkatnya dikurangkan.",
+          "ask": "Bagaimana menghilangkan $y_0$ dari kedua persamaan?"
+        },
+        {
+          "do": "Cari $k$",
+          "skill": "e_eq_exp",
+          "why": "$e^{k} = #m#$, karena $#m#^{#d#} = #m**d#$.",
+          "ask": "Berapa $e^k$?",
+          "a": "log(m)",
+          "l": "k ="
+        },
+        {
+          "do": "Mundur ke $t = 0$",
+          "line": "y_0 = \\frac{#P*m**a#}{#m**a#} = #P#",
+          "skill": "b_formula",
+          "why": "$y(#a#) = y_0#exp(a*k)# = y_0\\cdot #m**a#$, karena $e^k = #m#$.",
+          "ask": "$y(#a#)$ sama dengan $y_0$ kali berapa?",
+          "a": "P",
+          "l": "y(0) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "k": "log(m)",
+          "y(0)": "P"
+        }
+      },
+      "params": {
+        "P": [
+          5,
+          10,
+          20,
+          30
+        ],
+        "m": "2..3",
+        "a": "1..2",
+        "d": "2..3"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "#s:c# berubah dengan laju yang sebanding dengan nilainya saat itu. Persamaan mana yang cocok?",
+      "right": "$\\dfrac{dy}{dt} = ky$",
+      "wrongs": [
+        [
+          "$\\dfrac{dy}{dt} = kt$",
+          "b_words",
+          "Di sini lajunya sebanding dengan waktu, bukan dengan nilai $y$."
+        ],
+        [
+          "$\\dfrac{dy}{dt} = k$",
+          "e_lin_exp",
+          "Laju tetap menghasilkan garis lurus. Di soal, lajunya ikut berubah."
+        ],
+        [
+          "$y = kt$",
+          "b_words",
+          "Laju adalah $\\frac{dy}{dt}$. Persamaan ini tidak memuat laju."
+        ]
+      ],
+      "msg": "Laju adalah $\\frac{dy}{dt}$, dan sebanding dengan $y$ berarti sama dengan konstanta kali $y$.",
+      "params": {
+        "c": [
+          "Banyak bakteri",
+          "Massa zat radioaktif",
+          "Saldo tabungan berbunga kontinu",
+          "Banyak penduduk"
+        ]
+      }
+    }
+  ]
+}

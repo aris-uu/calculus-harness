@@ -1,0 +1,114 @@
+{
+  "owner": "d_double",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\sin 2#v#$ sama dengan",
+      "right": "$2\\sin #v#\\cos #v#$",
+      "wrongs": [
+        [
+          "$2\\sin #v#$",
+          "d_trig_fn",
+          "Coba $#v#=90^\\circ$ pada kedua bentuk. Apakah nilainya sama?"
+        ],
+        [
+          "$\\sin^2 #v#$",
+          "d_trig_pow",
+          "Coba $#v#=90^\\circ$. $\\sin180^\\circ=0$. Berapa $\\sin^290^\\circ$?"
+        ],
+        [
+          "$\\sin^2 #v# - \\cos^2 #v#$",
+          "",
+          "Coba $#v#=0$. $\\sin0=0$. Berapa nilai pilihan ini?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Pecah sudutnya",
+          "line": "\\sin2#v#=\\sin(#v#+#v#)",
+          "why": "Rumus jumlah berlaku untuk dua sudut apa pun, termasuk dua sudut yang sama.",
+          "ask": "Bagaimana $2#v#$ ditulis sebagai jumlah?"
+        },
+        {
+          "do": "Pakai rumus jumlah",
+          "line": "\\sin #v#\\cos #v#+\\cos #v#\\sin #v#",
+          "skill": "d_sum",
+          "why": "Setiap suku memuat satu $\\sin$ dan satu $\\cos$.",
+          "ask": "Apa hasil rumus jumlah kalau kedua sudutnya sama?"
+        },
+        {
+          "do": "Gabungkan",
+          "line": "2\\sin #v#\\cos #v#",
+          "skill": "b_like",
+          "why": "Urutan perkalian tidak mengubah hasil, jadi kedua sukunya sama.",
+          "ask": "Apakah kedua suku itu sejenis?"
+        }
+      ],
+      "params": {
+        "v": [
+          {
+            "$expr": "x"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "theta"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $\\cos x = \\dfrac{#a#}{#b#}$, berapa $\\cos 2x$?",
+      "ans": "2*Rational(a,b)**2-1",
+      "bad": {
+        "2*Rational(a,b)": [
+          "d_trig_fn",
+          "Itu $2\\cos x$. Angka $2$ ada di dalam $\\cos$, bukan di depannya."
+        ],
+        "Rational(a,b)**2": [
+          "",
+          "Itu $\\cos^2x$. Menggandakan sudut berbeda dari mengkuadratkan nilainya."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Pilih rumus",
+          "line": "\\cos2x=2\\cos^2x-1",
+          "why": "$\\sin x$ tidak diketahui, jadi pakai bentuk tanpa $\\sin$.",
+          "ask": "Bentuk mana yang hanya memerlukan $\\cos x$?"
+        },
+        {
+          "do": "Kuadratkan",
+          "skill": "a_pow_frac",
+          "why": "Pembilang dan penyebut sama-sama dikuadratkan.",
+          "ask": "Berapa kuadrat $\\cos x$?",
+          "a": "Rational(a,b)**2",
+          "l": "\\cos^2x ="
+        },
+        {
+          "do": "Selesaikan",
+          "line": "\\cos2x=2\\cdot#Rational(a,b)**2#-1=#2*Rational(a,b)**2-1#",
+          "skill": "a_fr_addint",
+          "why": "Hasilnya boleh negatif, tetapi harus antara $-1$ dan $1$.",
+          "ask": "Berapa hasil setelah dikali $2$ dan dikurangi $1$?",
+          "a": "2*Rational(a,b)**2-1",
+          "l": "\\cos2x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\cos^2x": "Rational(a,b)**2",
+          "2\\cos^2x": "2*Rational(a,b)**2",
+          "\\cos2x": "2*Rational(a,b)**2-1"
+        }
+      },
+      "params": {
+        "a": "1..6",
+        "b": "2..7"
+      }
+    }
+  ]
+}

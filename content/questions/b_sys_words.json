@@ -1,0 +1,77 @@
+{
+  "owner": "b_sys_words",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tiket dewasa $#p#$ ribu dan tiket anak $#r#$ ribu rupiah. Terjual $#m+n#$ tiket seharga $#p*m+r*n#$ ribu rupiah. Berapa tiket dewasa yang terjual?",
+      "ans": "m",
+      "bad": {
+        "n": [
+          "",
+          "Itu banyaknya tiket anak. Yang ditanya tiket dewasa."
+        ],
+        "Rational(p*m+r*n,p+r)": [
+          "",
+          "Itu kalau kedua jenis tiket terjual sama banyak. Soal hanya memberi jumlah keduanya, $#m+n#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis kedua persamaan",
+          "line": "x+y=#m+n#,\\quad #p#x+#r#y=#p*m+r*n#",
+          "skill": "b_words_eq",
+          "why": "Satu untuk banyaknya tiket, satu untuk uangnya.",
+          "ask": "Kalau ada $x$ tiket dewasa dan $y$ tiket anak, apa dua persamaannya?"
+        },
+        {
+          "do": "Ganti y",
+          "line": "#p#x+#r#(#m+n#-x)=#p*m+r*n#",
+          "skill": "b_sys",
+          "why": "Tiket anak adalah semua tiket yang bukan tiket dewasa.",
+          "ask": "Bagaimana menyatakan $y$ dengan $x$?"
+        },
+        {
+          "do": "Gabungkan suku x",
+          "line": "#p-r#x=#p*m+r*n#-#r*(m+n)#=#(p-r)*m#",
+          "skill": "b_eq_paren",
+          "why": "$#r#$ kali seluruh tiket pindah ke kanan. Sisanya selisih harga yang dibayar tiket dewasa.",
+          "ask": "Seperti apa persamaannya setelah kurung dibuka?"
+        },
+        {
+          "do": "Hitung x",
+          "line": "x=#m#",
+          "skill": "b_eq1",
+          "why": "Cek: $#p#\\cdot#m#+#r#\\cdot#n#=#p*m+r*n#$.",
+          "ask": "Berapa tiket dewasa?",
+          "a": "m"
+        }
+      ],
+      "params": {
+        "p": [
+          20,
+          30,
+          40,
+          50
+        ],
+        "r": [
+          10,
+          15
+        ],
+        "m": [
+          5,
+          8,
+          12,
+          15,
+          20
+        ],
+        "n": [
+          6,
+          10,
+          16,
+          25,
+          30
+        ]
+      }
+    }
+  ]
+}

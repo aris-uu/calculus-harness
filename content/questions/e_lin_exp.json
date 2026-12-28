@@ -1,0 +1,32 @@
+{
+  "owner": "e_lin_exp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Nilai $y$ untuk $x = 0, 1, 2, 3$ adalah $#a#, #a*r#, #a*r*r#, #a*r**3#$. Hubungannya",
+      "right": "eksponensial, dikali $#r#$ setiap langkah",
+      "wrongs": [
+        "linear, ditambah $#a*r-a#$ setiap langkah",
+        "kuadrat",
+        "bukan salah satu dari ini"
+      ],
+      "params": {
+        "a": "2..5",
+        "r": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan fungsi eksponen?",
+      "right": "$y = #a#^x$",
+      "wrongs": [
+        "$y = x^{#a#}$",
+        "$y = #a#x$",
+        "$y = \\sqrt[#a#]{x}$"
+      ],
+      "params": {
+        "a": "3..12"
+      }
+    }
+  ]
+}

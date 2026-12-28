@@ -1,0 +1,109 @@
+{
+  "owner": "b_eval_neg",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $x^2 - #a#x$ untuk $x = -#v#$.",
+      "ans": "v**2+a*v",
+      "bad": {
+        "-v**2+a*v": [
+          "a_pow_neg",
+          "Suku kedua sudah benar. Apa tanda $(-#v#)(-#v#)$?"
+        ],
+        "v**2-a*v": [
+          "a_neg_mul",
+          "Kuadratnya sudah benar. Pada suku kedua, $-#a#$ dikali $-#v#$. Ada berapa tanda negatif?"
+        ],
+        "-v**2-a*v": [
+          "a_pow_neg",
+          "Kedua suku kamu buat negatif. Hitung satu per satu: $(-#v#)(-#v#)$, lalu $-#a#(-#v#)$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Masukkan dengan kurung",
+          "line": "(-#v#)^2-#a#(-#v#)",
+          "skill": "b_eval",
+          "why": "Kurung menandai bahwa seluruh $-#v#$ menggantikan $x$.",
+          "ask": "Bagaimana menulisnya supaya tanda minusnya ikut dipangkatkan?"
+        },
+        {
+          "do": "Hitung kuadratnya",
+          "skill": "a_pow_neg",
+          "why": "Dua faktor negatif menghasilkan bilangan positif.",
+          "ask": "Apa tanda bilangan negatif yang dikuadratkan?",
+          "a": "v**2",
+          "l": "(-#v#)^2 ="
+        },
+        {
+          "do": "Hitung suku kedua",
+          "skill": "a_neg_mul",
+          "why": "Tanda minus di depan $#a#$ berpasangan dengan tanda minus pada $-#v#$.",
+          "ask": "Berapa $-#a#$ kali $-#v#$?",
+          "a": "a*v",
+          "l": "-#a#(-#v#) ="
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "a_add",
+          "why": "Kedua suku ternyata positif.",
+          "ask": "Berapa jumlah kedua hasil tadi?",
+          "a": "v**2+a*v",
+          "l": "x^2-#a#x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(-#v#)^2": "v**2",
+          "-#a#(-#v#)": "a*v",
+          "x^2-#a#x": "v**2+a*v"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "v": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-x^2 + #b#$ untuk $x = -#v#$.",
+      "ans": "b-v**2",
+      "bad": {
+        "b+v**2": [
+          "a_pow_neg",
+          "$(-#v#)^2$ memang positif. Di depannya masih ada satu tanda minus. Sudah kamu pakai?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung kuadratnya",
+          "skill": "a_pow_neg",
+          "why": "Pangkat didahulukan. Tanda minus di depan $x^2$ tidak ikut dikuadratkan.",
+          "ask": "Berapa $x^2$ sebelum tanda minus di depannya dipakai?",
+          "a": "v**2",
+          "l": "(-#v#)^2 ="
+        },
+        {
+          "do": "Pakai tanda minusnya",
+          "skill": "a_order_neg",
+          "why": "Yang dibalik tandanya adalah hasil kuadratnya.",
+          "ask": "Apa pengaruh tanda minus di depan $x^2$?",
+          "a": "-v**2",
+          "l": "-x^2 ="
+        },
+        {
+          "do": "Tambahkan",
+          "skill": "a_neg_add",
+          "why": "Mulai dari $-#v**2#$, bergerak $#b#$ ke kanan.",
+          "ask": "Berapa setelah ditambah $#b#$?",
+          "a": "b-v**2",
+          "l": "-x^2+#b# ="
+        }
+      ],
+      "params": {
+        "b": "3..9",
+        "v": "2..5"
+      }
+    }
+  ]
+}

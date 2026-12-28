@@ -1,0 +1,7 @@
+{
+  "skill": "i_area_split",
+  "idea": "Kalau kedua kurva berpotongan di tengah selang, kurva yang di atas berganti. Pecah integralnya di titik potong itu, hitung atas dikurangi bawah di tiap bagian, lalu jumlahkan.",
+  "rule": "A=\\int_a^b |f(x)-g(x)|\\,dx",
+  "trap": "Menghitung satu integral, lalu diberi nilai mutlak. Bagian positif dan negatifnya sudah telanjur saling mengurangi.",
+  "ex": 1
+}

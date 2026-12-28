@@ -1,0 +1,63 @@
+{
+  "owner": "b_q_words",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Panjang sebuah persegi panjang $#d#$ m lebih dari lebarnya, dan luasnya $#w*(w+d)#\\ \\text{m}^2$. Berapa meter lebarnya?",
+      "ans": "w",
+      "bad": {
+        "w+d": [
+          "",
+          "Itu panjangnya. Yang ditanya lebarnya."
+        ],
+        "-w-d": [
+          "",
+          "Itu memang akar persamaannya. Bisakah lebar bernilai negatif?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Beri nama",
+          "line": "\\text{lebar}=x,\\quad\\text{panjang}=x+#d#",
+          "skill": "b_words",
+          "why": "Yang ditanya diberi nama $x$.",
+          "ask": "Kalau lebarnya $x$, berapa panjangnya?"
+        },
+        {
+          "do": "Susun persamaan",
+          "line": "x(x+#d#)=#w*(w+d)#",
+          "skill": "b_words_eq",
+          "why": "Luas adalah lebar kali panjang.",
+          "ask": "Bagaimana luasnya ditulis dengan $x$?"
+        },
+        {
+          "do": "Nolkan dan faktorkan",
+          "line": "x^2+#d*x#-#w*(w+d)#=(x-#w#)(x+#w+d#)=0",
+          "skill": "b_q_fac",
+          "why": "Kurung dibuka dulu, lalu semua suku dikumpulkan di satu ruas.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#w*(w+d)#$ dan selisihnya $#d#$?"
+        },
+        {
+          "do": "Pilih akar yang mungkin",
+          "line": "x=#w#",
+          "why": "Cek: $#w#\\cdot#w+d#=#w*(w+d)#$.",
+          "ask": "Akar mana yang bisa menjadi lebar?",
+          "a": "w"
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "w",
+            "-w-d"
+          ]
+        ]
+      },
+      "params": {
+        "w": "3..9",
+        "d": "1..6"
+      }
+    }
+  ]
+}

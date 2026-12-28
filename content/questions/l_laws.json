@@ -1,0 +1,265 @@
+{
+  "owner": "l_laws",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\lim\\limits_{x\\to #c#} f(x) = #A#$ dan $\\lim\\limits_{x\\to #c#} g(x) = #B#$. Berapa $\\lim\\limits_{x\\to #c#} \\left[#p#f(x) - #r#g(x)\\right]$?",
+      "ans": "p*A-r*B",
+      "bad": {
+        "p*A+r*B": [
+          "a_neg_sub",
+          "Suku keduanya $-#r# \\cdot (#B#)$. Bilangan negatif dikali bilangan negatif menghasilkan tanda apa?"
+        ],
+        "A-B": [
+          "l_laws",
+          "Pengali $#p#$ dan $#r#$ ikut dihitung: $\\lim #p#f(x) = #p# \\cdot \\lim f(x)$."
+        ]
+      },
+      "where": "p!=r",
+      "steps": [
+        {
+          "do": "Pecah selisihnya",
+          "line": "\\lim\\limits_{x\\to #c#} #p#f(x) - \\lim\\limits_{x\\to #c#} #r#g(x)",
+          "why": "Limit selisih adalah selisih limit, karena kedua limitnya ada.",
+          "ask": "Limit dari selisih bisa ditulis sebagai apa?"
+        },
+        {
+          "do": "Keluarkan konstanta",
+          "line": "#p# \\cdot (#A#) - #r# \\cdot (#B#)",
+          "why": "$\\lim k f(x) = k \\lim f(x)$. Setelah itu masukkan limit yang diketahui.",
+          "ask": "Apa yang terjadi dengan bilangan pengali?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_neg_sub",
+          "why": "Mengurangi bilangan negatif sama dengan menambah.",
+          "ask": "Berapa $#p*A# - (#r*B#)$?",
+          "a": "p*A-r*B",
+          "l": "\\lim\\limits_{x\\to #c#} \\left[#p#f(x) - #r#g(x)\\right] ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#p#L_f": "p*A",
+          "#r#L_g": "r*B",
+          "L": "p*A-r*B"
+        }
+      },
+      "params": {
+        "c": "1..4",
+        "A": "2..6",
+        "B": [
+          -5,
+          -4,
+          -3,
+          -2
+        ],
+        "p": "2..5",
+        "r": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\lim\\limits_{x\\to #c#} f(x) = #t[0]*u#$ dan $\\lim\\limits_{x\\to #c#} g(x) = #t[1]*v#$. Berapa $\\lim\\limits_{x\\to #c#} \\sqrt{f(x)^2 + g(x)^2}$?",
+      "ans": "t[2]",
+      "bad": {
+        "t[0]+t[1]": [
+          "b_rad_sum",
+          "Akar tidak bisa dibagi ke penjumlahan. Hitung dulu $#t[0]**2# + #t[1]**2#$, baru tarik akarnya."
+        ],
+        "t[2]**2": [
+          "a_sqrt",
+          "$#t[2]**2#$ benar untuk jumlah kuadratnya. Akarnya belum diambil."
+        ]
+      },
+      "where": "u+v<2",
+      "steps": [
+        {
+          "do": "Kuadratkan limitnya",
+          "line": "(#t[0]*u#)^2 = #t[0]**2#,\\quad (#t[1]*v#)^2 = #t[1]**2#",
+          "skill": "a_pow_neg",
+          "why": "Limit dari pangkat adalah pangkat dari limit.",
+          "ask": "Menuju berapa $f(x)^2$ dan $g(x)^2$?"
+        },
+        {
+          "do": "Jumlahkan",
+          "why": "Limit dari jumlah adalah jumlah limit.",
+          "ask": "Menuju berapa isi akarnya?",
+          "a": "t[2]**2",
+          "l": "\\lim\\limits_{x\\to #c#} \\left[f(x)^2 + g(x)^2\\right] ="
+        },
+        {
+          "do": "Tarik akarnya",
+          "skill": "a_sqrt",
+          "why": "Limit boleh masuk ke dalam akar karena isinya menuju bilangan positif.",
+          "ask": "Berapa $\\sqrt{#t[2]**2#}$?",
+          "a": "t[2]",
+          "l": "\\lim\\limits_{x\\to #c#} \\sqrt{f(x)^2 + g(x)^2} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_f^2": "t[0]**2",
+          "L_g^2": "t[1]**2",
+          "L": "t[2]"
+        }
+      },
+      "params": {
+        "c": "1..3",
+        "t": [
+          [
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "4"
+            },
+            {
+              "$expr": "3"
+            },
+            {
+              "$expr": "5"
+            }
+          ],
+          [
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "10"
+            }
+          ],
+          [
+            {
+              "$expr": "5"
+            },
+            {
+              "$expr": "12"
+            },
+            {
+              "$expr": "13"
+            }
+          ],
+          [
+            {
+              "$expr": "8"
+            },
+            {
+              "$expr": "6"
+            },
+            {
+              "$expr": "10"
+            }
+          ]
+        ],
+        "u": [
+          -1,
+          1
+        ],
+        "v": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $\\lim\\limits_{x\\to #c#} f(x) = #A#$. Berapa $\\lim\\limits_{x\\to #c#} \\left[(x^2 + #k#)\\,f(x)\\right]$?",
+      "ans": "(c**2+k)*A",
+      "bad": {
+        "(A**2+k)*A": [
+          "l_laws",
+          "Yang menuju $#A#$ adalah $f(x)$. $x$ sendiri menuju $#c#$."
+        ],
+        "c**2+k+A": [
+          "l_laws",
+          "$(x^2 + #k#)\\,f(x)$ adalah hasil kali, jadi limitnya dikalikan, bukan dijumlahkan."
+        ],
+        "c**2+k*A": [
+          "b_dist",
+          "$f(x)$ mengalikan seluruh isi kurung, bukan hanya $#k#$."
+        ]
+      },
+      "where": "A!=c",
+      "steps": [
+        {
+          "do": "Limit faktor pertama",
+          "why": "$x$ menuju $#c#$, jadi $x^2$ menuju $#c**2#$.",
+          "ask": "Menuju berapa $x^2 + #k#$ jika $x \\to #c#$?",
+          "a": "c**2+k",
+          "l": "\\lim\\limits_{x\\to #c#} (x^2 + #k#) ="
+        },
+        {
+          "do": "Limit faktor kedua",
+          "why": "Ini diberikan di soal.",
+          "ask": "Faktor yang lain sudah diketahui limitnya. Berapa?",
+          "a": "A",
+          "l": "\\lim\\limits_{x\\to #c#} f(x) ="
+        },
+        {
+          "do": "Kalikan",
+          "why": "Limit dari hasil kali adalah hasil kali limit, karena keduanya ada.",
+          "ask": "Bagaimana kedua limit itu digabung?",
+          "a": "(c**2+k)*A",
+          "l": "\\lim\\limits_{x\\to #c#} \\left[(x^2 + #k#)\\,f(x)\\right] ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "L_1": "c**2+k",
+          "L_2": "A",
+          "L": "(c**2+k)*A"
+        }
+      },
+      "params": {
+        "c": "2..4",
+        "k": "1..5",
+        "A": [
+          -3,
+          -2,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Diketahui $\\lim\\limits_{x\\to #c#} f(x) = 0$ dan $\\lim\\limits_{x\\to #c#} g(x) = 0$. Berapa $\\lim\\limits_{x\\to #c#} \\dfrac{f(x)}{g(x)}$?",
+      "right": "Belum bisa ditentukan dari kedua limit itu saja",
+      "wrongs": [
+        [
+          "$1$",
+          "l_laws",
+          "Coba $f(x) = #k#(x - #c#)$ dan $g(x) = x - #c#$. Keduanya menuju $0$. Berapa hasil baginya?"
+        ],
+        [
+          "$0$",
+          "l_laws",
+          "Coba $f(x) = #k#(x - #c#)$ dan $g(x) = x - #c#$. Keduanya menuju $0$. Berapa hasil baginya?"
+        ],
+        [
+          "Tidak ada",
+          "l_laws",
+          "Coba $f(x) = #k#(x - #c#)$ dan $g(x) = x - #c#$. Hasil baginya $#k#$ untuk setiap $x \\neq #c#$, jadi limitnya ada."
+        ]
+      ],
+      "msg": "Aturan hasil bagi tidak berlaku kalau limit penyebutnya $0$. Tergantung rumusnya, hasilnya bisa bilangan apa saja atau tidak ada.",
+      "params": {
+        "c": "1..5",
+        "k": "2..5"
+      }
+    }
+  ]
+}

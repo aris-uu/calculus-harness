@@ -1,0 +1,80 @@
+{
+  "owner": "b_terms",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa koefisien $x$ pada $#a#x^2 - #b#x + #c#$?",
+      "ans": "-b",
+      "bad": {
+        "b": [
+          "",
+          "Sukunya sudah benar. Tanda apa yang ada di depannya?"
+        ],
+        "a": [
+          "",
+          "Itu koefisien $x^2$. Cari suku yang memuat $x$ tanpa pangkat."
+        ],
+        "c": [
+          "",
+          "Itu konstanta. Tidak ada $x$ yang dikalikan dengannya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan sukunya",
+          "line": "#a#x^2,\\quad -#b#x,\\quad #c#",
+          "why": "Mengurangi $#b#x$ sama dengan menambah $-#b#x$, jadi tanda minusnya ikut.",
+          "ask": "Apa saja suku-sukunya, lengkap dengan tandanya?"
+        },
+        {
+          "do": "Ambil pengali x",
+          "why": "Suku $x^2$ dihitung terpisah karena pangkatnya berbeda.",
+          "ask": "Bilangan apa yang mengalikan $x$?",
+          "a": "-b"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..9",
+        "c": "10..14"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa koefisien $x$ pada $#a# - x$?",
+      "ans": "-1",
+      "bad": {
+        "1": [
+          "",
+          "Besarnya sudah benar. Apa tanda di depan $x$?"
+        ],
+        "0": [
+          "",
+          "Kalau koefisiennya nol, suku $x$ tidak ada. Berapa buah $x$ yang dikurangkan?"
+        ],
+        "a": [
+          "",
+          "$#a#$ berdiri sendiri, tidak mengalikan $x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis pengalinya",
+          "line": "#a#-x=#a#+(-1)\\cdot x",
+          "skill": "b_var",
+          "why": "Angka $1$ di depan huruf biasanya tidak ditulis.",
+          "ask": "Berapa buah $x$ yang dikurangkan?"
+        },
+        {
+          "do": "Baca koefisiennya",
+          "why": "$-x$ adalah lawan dari $x$, dan itu sama dengan $x$ dikali $-1$.",
+          "ask": "Bilangan apa yang mengalikan $x$, termasuk tandanya?",
+          "a": "-1"
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

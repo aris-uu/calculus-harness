@@ -1,0 +1,34 @@
+{
+  "skill": "c_line_eq",
+  "idea": "Saat $x=0$, nilai $y$ adalah $c$. Setiap langkah ke kanan menambah $y$ sebesar $m$. Coba ubah keduanya secara terpisah.",
+  "rule": "y=mx+c",
+  "viz": {
+    "fns": [
+      "m*x+c"
+    ],
+    "pts": [
+      [
+        0,
+        "c"
+      ]
+    ],
+    "sliders": [
+      [
+        "m",
+        -3,
+        3,
+        0.5,
+        1
+      ],
+      [
+        "c",
+        -3,
+        3,
+        1,
+        2
+      ]
+    ]
+  },
+  "trap": "Baca koefisien $x$ setelah $y$ berdiri sendiri.",
+  "ex": 1
+}

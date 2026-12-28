@@ -1,0 +1,7 @@
+{
+  "skill": "p_sep",
+  "idea": "Kumpulkan faktor yang memuat $y$ bersama $dy$ dan faktor yang memuat $x$ bersama $dx$. Integralkan kedua ruas, lalu periksa syarat awal dan daerah berlakunya.",
+  "rule": "g(y)y'=f(x)\\quad\\Rightarrow\\quad\\int g(y)\\,dy=\\int f(x)\\,dx",
+  "trap": "Sebelum membagi dengan fungsi $y$, periksa apakah nilai yang membuat pembagi nol memberi solusi konstan.",
+  "ex": 1
+}

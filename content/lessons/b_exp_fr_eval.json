@@ -1,0 +1,7 @@
+{
+  "skill": "b_exp_fr_eval",
+  "idea": "Kerjakan akarnya dulu supaya bilangannya mengecil, baru pangkatnya. Kalau ada tanda minus, ambil kebalikannya di akhir.",
+  "rule": "8^{2/3}=(\\sqrt[3]{8})^2=2^2=4,\\qquad8^{-2/3}=\\frac14",
+  "trap": "$8^{2/3}$ tidak dihitung sebagai $8\\times\\frac23$.",
+  "ex": 1
+}

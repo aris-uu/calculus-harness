@@ -1,0 +1,33 @@
+{
+  "owner": "m_fn18",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Daerah asal $f(x) = \\sqrt{#x-a#} + \\ln(#b# - x)$ adalah",
+      "right": "$#a# \\leq x < #b#$",
+      "wrongs": [
+        [
+          "$#a# < x < #b#$",
+          "c_dom_rt"
+        ],
+        [
+          "$#a# \\leq x \\leq #b#$",
+          "e_dom"
+        ],
+        [
+          "$x \\geq #a#$",
+          "c_dom_mix"
+        ],
+        [
+          "$x \\leq #a#$ atau $x > #b#$",
+          "b_set"
+        ]
+      ],
+      "where": "b-a>1 and a!=0",
+      "params": {
+        "a": "-5..5",
+        "b": "1..9"
+      }
+    }
+  ]
+}

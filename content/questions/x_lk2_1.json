@@ -1,0 +1,86 @@
+{
+  "owner": "x_lk2_1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tangki berbentuk kerucut terbalik dengan jari-jari atas $#R# \\text{ m}$ dan tinggi $#k*R# \\text{ m}$. Air masuk dengan laju $#c# \\text{ m}^3$ per menit. Seberapa cepat permukaan air naik ketika kedalamannya $#s# \\text{ m}$? Jawab dalam meter per menit.",
+      "ans": "k*k*c/(pi*s*s)",
+      "bad": {
+        "c/(pi*R*R)": [
+          "d_sim_var",
+          "Jari-jari permukaan air bukan $#R#$, kecuali kalau tangkinya penuh. Pakai kesebangunan."
+        ],
+        "3*k*k*c/(pi*s**3)": [
+          "t_related",
+          "Itu dari $\\frac{V}{t}$, bukan dari turunannya. Turunkan $V$ terhadap $t$ dulu, baru isi $h = #s#$."
+        ],
+        "3*k*k*c/(pi*s*s)": [
+          "t_pow",
+          "Hampir. Turunan $h^3$ memberi faktor $3$ yang mencoret $\\frac{1}{3}$ dari rumus volume."
+        ],
+        "c/(pi*s*s)": [
+          "d_sim_var",
+          "Kamu memakai $r = h$. Di tangki ini $\\frac{r}{h} = \\frac{#R#}{#k*R#}$."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$\\dfrac{dh}{dt} =$"
+      ],
+      "where": "s<k*R and s!=R",
+      "steps": [
+        {
+          "do": "Hubungkan $V$, $r$, dan $h$",
+          "line": "V = \\frac{1}{3}\\pi r^2h",
+          "skill": "d_vol_cyl",
+          "why": "Air di dalam tangki juga berbentuk kerucut, dengan $r$ dan $h$ yang berubah.",
+          "ask": "Rumus apa yang menghubungkan volume dan kedalaman air?"
+        },
+        {
+          "do": "Hilangkan $r$",
+          "line": "\\frac{r}{h} = \\frac{#R#}{#k*R#} \\;\\Rightarrow\\; r = \\frac{h}{#k#}",
+          "skill": "d_sim_var",
+          "why": "Kerucut air sebangun dengan tangkinya.",
+          "ask": "Bagaimana $r$ bergantung pada $h$?"
+        },
+        {
+          "do": "Tulis $V$ dalam $h$",
+          "line": "V = \\frac{\\pi h^3}{#3*k*k#}",
+          "skill": "t_rel_setup",
+          "why": "$\\frac{1}{3}\\pi\\left(\\frac{h}{#k#}\\right)^2h$.",
+          "ask": "Berapa $V$ kalau hanya memuat $h$?",
+          "a": "pi*h**3/(3*k*k)",
+          "l": "V ="
+        },
+        {
+          "do": "Turunkan terhadap $t$",
+          "line": "\\frac{dV}{dt} = \\frac{\\pi h^2}{#k*k#}\\cdot\\frac{dh}{dt}",
+          "skill": "t_related",
+          "why": "$h$ bergantung pada $t$, jadi aturan rantai memberi faktor $\\frac{dh}{dt}$.",
+          "ask": "Bagaimana kedua laju berhubungan?"
+        },
+        {
+          "do": "Isi dan selesaikan",
+          "line": "#c# = \\frac{#s*s#\\pi}{#k*k#}\\cdot\\frac{dh}{dt}",
+          "skill": "b_eq1",
+          "why": "$\\frac{dV}{dt} = #c#$ dan $h = #s#$. Angka diisi setelah menurunkan, bukan sebelumnya.",
+          "ask": "Nilai apa yang dimasukkan sekarang?",
+          "a": "k*k*c/(pi*s*s)",
+          "l": "\\frac{dh}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "V": "pi*h**3/(3*k*k)",
+          "\\frac{dh}{dt}": "k*k*c/(pi*s*s)"
+        }
+      },
+      "params": {
+        "k": "2..3",
+        "R": "2..4",
+        "s": "2..6",
+        "c": "2..5"
+      }
+    }
+  ]
+}

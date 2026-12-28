@@ -1,0 +1,7 @@
+{
+  "skill": "i_rod",
+  "idea": "Kalau massanya tersebar di sepanjang batang, potong batangnya tipis-tipis. Massa satu potong adalah $\\rho(x)\\,dx$, dengan $\\rho(x)$ massa per meter di titik $x$. Jumlah di rumus pusat massa berubah menjadi integral.",
+  "rule": "\\begin{gathered}m=\\int_a^b\\rho(x)\\,dx\\\\ M=\\int_a^b x\\,\\rho(x)\\,dx\\\\ \\bar x=\\frac Mm\\end{gathered}",
+  "trap": "Lupa faktor $x$ saat menghitung $M$. Tanpa $x$, integralnya hanya memberi massa.",
+  "ex": 1
+}

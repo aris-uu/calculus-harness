@@ -1,0 +1,29 @@
+{
+  "owner": "f_seq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Barisan $a_n = n^2 - #a#n$. Berapa $a_{#n#}$?",
+      "ans": "n*n-a*n",
+      "bad": {
+        "n*n-a": "b_eval"
+      },
+      "params": {
+        "a": "2..5",
+        "n": "4..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Barisan $a_1 = #a#$ dan $a_{n+1} = 2a_n + 1$. Berapa $a_3$?",
+      "ans": "4*a+3",
+      "bad": {
+        "2*a+1": "",
+        "2*a+2": ""
+      },
+      "params": {
+        "a": "2..25"
+      }
+    }
+  ]
+}

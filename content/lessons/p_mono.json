@@ -1,0 +1,33 @@
+{
+  "skill": "p_mono",
+  "idea": "Geser $a$ dan lihat kemiringan garis singgung. Tanda turunan di sepanjang selang menentukan arah gerak grafik dari kiri ke kanan.",
+  "rule": "f'>0\\Rightarrow f\\text{ naik},\\qquad f'<0\\Rightarrow f\\text{ turun}",
+  "viz": {
+    "x": [
+      -3,
+      3
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "fns": [
+      "x**3-3*x"
+    ],
+    "sliders": [
+      [
+        "a",
+        -2,
+        2,
+        0.1,
+        0
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    }
+  },
+  "trap": "Grafik yang berada di bawah sumbu-$x$ pun bisa naik.",
+  "ex": 1
+}

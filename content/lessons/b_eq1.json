@@ -1,0 +1,7 @@
+{
+  "skill": "b_eq1",
+  "idea": "Persamaan tetap benar kalau kedua ruas diperlakukan sama. Supaya $x$ sendirian, pakai kebalikan dari operasi yang menempel padanya.",
+  "rule": "x+a=b\\Rightarrow x=b-a,\\qquad ax=b\\Rightarrow x=\\frac ba\\ \\ (a\\ne0)",
+  "trap": "Pada $3x=12$, angka $3$ mengalikan $x$. Kebalikannya membagi, bukan mengurangi.",
+  "ex": 1
+}

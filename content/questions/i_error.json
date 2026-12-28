@@ -1,0 +1,85 @@
+{
+  "owner": "i_error",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pada $[0,#b#]$, $f''$ kontinu dan $|f''(x)|\\le #12*a#$. Integral $f$ ditaksir dengan $#b*k#$ trapesium. Menurut rumus, paling besar berapa galatnya?",
+      "ans": "a*b/k**2",
+      "bad": {
+        "a*b/k": [
+          "",
+          "Di rumusnya $h$ dikuadratkan."
+        ],
+        "a/k**2": [
+          "",
+          "Masih kurang satu faktor: panjang seluruh selang, $b-a=#b#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari lebar satu bagian",
+          "line": "h=\\frac{#b#}{#b*k#}=#1/k#",
+          "skill": "i_trap",
+          "why": "$h=\\frac{b-a}{n}$, dengan $b-a=#b#$ dan $n=#b*k#$.",
+          "ask": "Selang sepanjang $#b#$ dibagi $#b*k#$. Berapa lebarnya?",
+          "a": "1/k",
+          "l": "h="
+        },
+        {
+          "do": "Masukkan ke rumus",
+          "line": "\\frac{M_2(b-a)h^2}{12}=\\frac{#12*a#\\cdot #b#}{12}\\cdot\\left(#1/k#\\right)^2",
+          "why": "$M_2=#12*a#$ adalah batas untuk $|f''|$.",
+          "ask": "Berapa $M_2$, $b-a$, dan $h$ di soal ini?"
+        },
+        {
+          "do": "Hitung",
+          "line": "#a*b#\\cdot #1/k**2#=#a*b/k**2#",
+          "why": "$\\frac{#12*a#\\cdot #b#}{12}=#a*b#$ dan $\\left(#1/k#\\right)^2=#1/k**2#$.",
+          "ask": "Berapa hasilnya setelah disederhanakan?",
+          "a": "a*b/k**2"
+        }
+      ],
+      "work": {
+        "vals": {
+          "h": "1/k"
+        }
+      },
+      "params": {
+        "a": "1..4",
+        "b": "2..5",
+        "k": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jumlah bagian pada aturan Simpson dijadikan dua kali lipat. Batas galatnya menjadi berapa kali semula?",
+      "right": "$\\dfrac1{16}$",
+      "wrongs": [
+        [
+          "$\\dfrac14$",
+          "",
+          "Itu untuk aturan trapesium, yang memakai $h^2$. Aturan Simpson memakai $h^4$."
+        ],
+        [
+          "$\\dfrac12$",
+          "",
+          "Itu perubahan $h$. Di rumusnya, $h$ dipangkatkan empat."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Lihat perubahan $h$",
+          "line": "h\\ \\to\\ \\frac h2",
+          "why": "Selangnya tetap, jadi tiap bagian menjadi setengah lebar semula.",
+          "ask": "Jumlah bagiannya dua kali lipat. Menjadi berapa lebarnya?"
+        },
+        {
+          "do": "Pangkatkan empat",
+          "line": "\\left(\\frac h2\\right)^4=\\frac{h^4}{16}",
+          "why": "$M_4$ dan $b-a$ tidak berubah, jadi hanya $h^4$ yang berpengaruh.",
+          "ask": "Menjadi berapa $h^4$?"
+        }
+      ]
+    }
+  ]
+}

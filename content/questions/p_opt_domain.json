@@ -1,0 +1,97 @@
+{
+  "owner": "p_opt_domain",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Setiap sudut karton $#2*a#\\times #2*b#$ cm dipotong persegi sisi $x$ cm. Setelah dilipat, kotak harus bervolume positif. Apa selang semua ukuran potongan yang mungkin?",
+      "right": "$(0, #a#)$",
+      "wrongs": [
+        [
+          "$[0, #a#]$",
+          "",
+          "Periksa tinggi saat $x=0$ dan lebar alas di ujung kanan."
+        ],
+        [
+          "$(0, #b#)$",
+          "",
+          "Bagaimana dengan sisi karton yang lebih pendek saat $x=#a#$?"
+        ],
+        [
+          "$(0, #2*a#)$",
+          "p_opt_constraint",
+          "Sepanjang sisi pendek ada potongan di kedua ujung. Berapa total yang hilang?"
+        ]
+      ],
+      "where": "b!=2*a",
+      "steps": [
+        {
+          "do": "Tulis ukuran alas",
+          "line": "#2*a#-2x,\\quad #2*b#-2x",
+          "skill": "p_opt_model",
+          "why": "Dua potongan mengurangi tiap ukuran sebesar $2x$.",
+          "ask": "Berapa sisa panjang tiap sisi?"
+        },
+        {
+          "do": "Batasi tiap ukuran",
+          "line": "x>0,\\quad x<#a#,\\quad x<#b#",
+          "skill": "b_ineq_comp",
+          "why": "Tinggi sama dengan sisi potongan. Kedua ukuran alas juga harus positif.",
+          "ask": "Kapan tinggi dan kedua sisi alas positif?"
+        },
+        {
+          "do": "Ambil irisan",
+          "line": "0<x<#a#",
+          "why": "Sisi pendek habis lebih dulu.",
+          "ask": "Batas atas mana yang lebih ketat?"
+        }
+      ],
+      "params": {
+        "a": "4..7",
+        "b": "9..13"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bak berkapasitas $#k*a*a#$ dm$^3$ punya alas persegi sisi $x$ dm. Tingginya paling banyak $#k#$ dm. Nilai $x$ mana saja yang mungkin?",
+      "right": "$x\\ge #a#$",
+      "wrongs": [
+        [
+          "$0<x\\le #a#$",
+          "",
+          "Jika alas diperkecil dengan volume tetap, tinggi bertambah atau berkurang?"
+        ],
+        [
+          "$x>#a#$",
+          "b_ineq_not",
+          "Jika tingginya tepat $#k#$ dm, apakah batas tinggi dilanggar?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Gunakan batas tinggi",
+          "line": "\\frac{#k*a*a#}{x^2}\\le #k#",
+          "skill": "p_opt_constraint",
+          "why": "Tinggi sama dengan volume dibagi luas alas.",
+          "ask": "Bagaimana menulis tinggi dalam $x$?"
+        },
+        {
+          "do": "Kalikan dan bagi",
+          "line": "x^2\\ge #a*a#",
+          "skill": "b_ineq_flip",
+          "why": "Kalikan dengan $x^2>0$, lalu bagi dengan $#k#>0$.",
+          "ask": "Apakah arah pertaksamaan berubah?"
+        },
+        {
+          "do": "Batasi sisi alas",
+          "line": "x\\ge #a#",
+          "why": "Ukuran panjang positif dan batas tinggi boleh dicapai.",
+          "ask": "Akar mana yang sesuai?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "k": "2..4"
+      }
+    }
+  ]
+}

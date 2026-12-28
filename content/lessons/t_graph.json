@@ -1,0 +1,44 @@
+{
+  "skill": "t_graph",
+  "idea": "Di setiap $x$, baca kemiringan grafik $f$. Bilangan itulah tinggi grafik $f'$ di $x$ yang sama. Kemiringan positif menempatkan grafik $f'$ di atas sumbu-$x$, kemiringan negatif di bawahnya. Garis singgung $f$ mendatar: $f'$ memotong atau menyentuh sumbu-$x$.",
+  "rule": "\\text{tinggi grafik } f' \\text{ di } x = \\text{kemiringan grafik } f \\text{ di } x",
+  "viz": {
+    "x": [
+      -4,
+      4
+    ],
+    "y": [
+      -4,
+      4
+    ],
+    "fns": [
+      "x**3/6-x",
+      {
+        "e": "x**2/2-1",
+        "dash": 1,
+        "c": 2
+      }
+    ],
+    "sliders": [
+      [
+        "a",
+        -3,
+        3,
+        ".1",
+        -2
+      ]
+    ],
+    "tangent": {
+      "fn": 0,
+      "at": "a"
+    },
+    "pts": [
+      [
+        "a",
+        "a**2/2-1"
+      ]
+    ]
+  },
+  "trap": "Menebak bahwa $f'$ negatif karena grafik $f$ di bawah sumbu-$x$. Yang menentukan tanda $f'$ adalah arah grafik $f$, bukan tingginya.",
+  "ex": 1
+}

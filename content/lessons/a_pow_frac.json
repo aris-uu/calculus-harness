@@ -1,0 +1,7 @@
+{
+  "skill": "a_pow_frac",
+  "idea": "Kalau seluruh pecahan dipangkatkan, setiap faktor memuat pembilang dan penyebut. Keduanya muncul berulang sebanyak pangkatnya.",
+  "rule": "\\left(\\frac ab\\right)^n=\\frac{a^n}{b^n}\\quad(b\\ne0)",
+  "trap": "Mengalikan pembilang dan penyebut dengan $n$ hanya menghasilkan pecahan senilai untuk $n$ positif.",
+  "ex": 1
+}

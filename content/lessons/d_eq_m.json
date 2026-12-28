@@ -1,0 +1,33 @@
+{
+  "skill": "d_eq_m",
+  "idea": "Saat $x$ menempuh satu putaran, $nx$ menempuh $n$ putaran. Cari semua nilai $nx$ dulu, baru bagi dengan $n$. Geser $n$ dan hitung berapa kali grafik menyentuh garis $y=1$.",
+  "rule": "0\\le x<2\\pi\\iff0\\le nx<2n\\pi",
+  "viz": {
+    "x": [
+      0,
+      "2*pi"
+    ],
+    "y": [
+      -2,
+      2
+    ],
+    "pi": true,
+    "fns": [
+      "sin(n*x)"
+    ],
+    "hlines": [
+      "1"
+    ],
+    "sliders": [
+      [
+        "n",
+        1,
+        6,
+        1,
+        2
+      ]
+    ]
+  },
+  "trap": "Kalau $nx$ hanya dicari dalam satu putaran, sebagian penyelesaian hilang.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "a_primefac",
+  "idea": "Bagi berulang kali dengan faktor prima sampai yang tersisa juga prima. Pangkat mencatat berapa kali faktor yang sama muncul.",
+  "rule": "72=2\\times2\\times2\\times3\\times3=2^3\\times3^2",
+  "trap": "Hasil kali bisa tepat meski faktornya belum semua prima.",
+  "ex": 1
+}

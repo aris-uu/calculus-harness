@@ -1,0 +1,83 @@
+{
+  "owner": "x_uas2_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Alas sebuah benda adalah daerah di atas sumbu-$x$ dan di bawah $y = #k*sqrt(x)#$ dari $x = 0$ sampai $x = #b#$. Tentukan volumenya kalau irisan tegak lurus sumbu-$x$ berbentuk persegi ($V_1$), dan kalau berbentuk setengah lingkaran dengan diameter pada alas ($V_2$).",
+      "ans": [
+        "Rational(k*k*b*b,2)",
+        "pi*k*k*b*b/16"
+      ],
+      "bad": {
+        "pi*k*k*b*b/4": [
+          "i_slice",
+          "$#k*sqrt(x)#$ adalah diameter setengah lingkarannya. Berapa jari-jarinya?"
+        ],
+        "pi*k*k*b*b/8": [
+          "d_circ",
+          "Itu untuk lingkaran penuh. Irisannya setengah lingkaran."
+        ],
+        "pi*k*k*b*b/2": [
+          "i_slice",
+          "Bendanya tidak diputar. Pakai luas irisan yang disebut di soal."
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$V_1 =$",
+        "$V_2 =$"
+      ],
+      "steps": [
+        {
+          "do": "Sisi irisannya",
+          "line": "s(x) = #k*sqrt(x)#",
+          "skill": "i_slice",
+          "why": "Dari sumbu-$x$ sampai kurva.",
+          "ask": "Seberapa lebar alasnya di $x$?"
+        },
+        {
+          "do": "Luas persegi",
+          "line": "A_1(x) = s^2 = #k*k*x#",
+          "skill": "b_exp_dist",
+          "why": "$\\left(#k*sqrt(x)#\\right)^2 = #k*k*x#$.",
+          "ask": "Berapa luas irisan persegi?"
+        },
+        {
+          "do": "Integralkan",
+          "line": "V_1 = \\int_0^{#b#} #k*k*x#\\,dx",
+          "skill": "i_slice",
+          "why": "Volume = integral luas irisan.",
+          "ask": "Bagaimana luas irisan menjadi volume?",
+          "a": "Rational(k*k*b*b,2)",
+          "l": "V_1 ="
+        },
+        {
+          "do": "Luas setengah lingkaran",
+          "line": "A_2(x) = \\frac{1}{2}\\pi\\left(\\frac{s}{2}\\right)^2 = \\frac{\\pi}{8}s^2",
+          "skill": "d_circ",
+          "why": "Jari-jarinya $\\frac{s}{2}$.",
+          "ask": "Berapa luas irisan setengah lingkaran?"
+        },
+        {
+          "do": "Integralkan lagi",
+          "line": "V_2 = \\frac{\\pi}{8}\\int_0^{#b#} #k*k*x#\\,dx = \\frac{\\pi}{8}\\cdot #Rational(k*k*b*b,2)#",
+          "skill": "i_ftc2",
+          "why": "Setiap irisannya $\\frac{\\pi}{8}$ kali irisan persegi.",
+          "ask": "Bagaimana memakai $V_1$?",
+          "a": "pi*k*k*b*b/16",
+          "l": "V_2 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "V_1": "Rational(k*k*b*b,2)",
+          "V_2": "pi*k*k*b*b/16"
+        }
+      },
+      "params": {
+        "k": "1..4",
+        "b": "2..6"
+      }
+    }
+  ]
+}

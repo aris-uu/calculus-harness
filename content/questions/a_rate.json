@@ -1,0 +1,66 @@
+{
+  "owner": "a_rate",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Mobil menempuh $#v*t#$ km dalam $#t#$ jam dengan kecepatan tetap. Berapa km yang ditempuh dalam $#s#$ jam?",
+      "ans": "v*s",
+      "bad": {
+        "v": [
+          "",
+          "Itu jarak dalam satu jam. Berapa jam yang diminta?"
+        ],
+        "v*t*s": [
+          "",
+          "Jarak $#v*t#$ km ditempuh dalam $#t#$ jam. Berapa jarak untuk satu jam saja?"
+        ],
+        "v*t+s-t": [
+          "a_proportion",
+          "Selisih jam dan selisih kilometer punya satuan berbeda. Berapa kilometer perubahan jarak untuk tiap jam?"
+        ]
+      },
+      "where": "s!=t",
+      "steps": [
+        {
+          "do": "Cari laju",
+          "line": "#v*t#\\div#t#=#v#",
+          "skill": "a_divlong",
+          "why": "Karena kecepatannya tetap, jarak total terbagi rata ke dalam $#t#$ jam.",
+          "ask": "Berapa kilometer yang ditempuh tiap jam?",
+          "a": "v",
+          "l": "#v*t#\\div#t# ="
+        },
+        {
+          "do": "Hitung jarak",
+          "line": "#v#\\times#s#=#v*s#",
+          "skill": "a_proportion",
+          "why": "Setiap jam menyumbang $#v#$ km. Satuan jam pada waktu dan pada penyebut laju saling menghapus.",
+          "ask": "Berapa jarak yang ditempuh dalam $#s#$ jam?",
+          "a": "v*s",
+          "l": "#v#\\times#s# ="
+        }
+      ],
+      "params": {
+        "v": [
+          40,
+          45,
+          50,
+          60,
+          70,
+          80
+        ],
+        "t": [
+          2,
+          3,
+          4
+        ],
+        "s": [
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

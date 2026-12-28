@@ -1,0 +1,65 @@
+{
+  "owner": "a_realset",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan bilangan irasional?",
+      "right": "$\\sqrt{#p#}$",
+      "wrongs": [
+        [
+          "$\\sqrt{#a*a#}$",
+          "",
+          "Coba kuadratkan $#a#$. Apakah akar ini menghasilkan bilangan bulat?"
+        ],
+        [
+          "$\\dfrac{#a#}{7}$",
+          "",
+          "Ini sudah berbentuk hasil bagi dua bilangan bulat dengan penyebut tak nol."
+        ],
+        [
+          "$0{,}333\\ldots$",
+          "",
+          "Desimal berulang ini sama dengan $1/3$. Desimal tak berujung masih bisa rasional."
+        ]
+      ],
+      "where": "p**0.5%1!=0",
+      "steps": [
+        {
+          "do": "Periksa kuadrat",
+          "line": "\\sqrt{#a*a#}=#a#",
+          "skill": "a_sqrt",
+          "why": "Kuadrat $#a#$ tepat $#a*a#$, sehingga akar ini rasional.",
+          "ask": "Akar mana yang menghasilkan bilangan bulat?",
+          "a": "a",
+          "l": "\\sqrt{#a*a#} ="
+        },
+        {
+          "do": "Kenali pengulangan",
+          "line": "0{,}333\\ldots=\\frac13",
+          "skill": "a_dec_fr",
+          "why": "Saat satu dibagi tiga, sisa satu muncul terus sehingga angka tiga berulang. Pecahan $#a#/7$ juga rasional.",
+          "ask": "Pecahan apa yang menghasilkan desimal berulang ini?",
+          "a": "1/3",
+          "l": "0{,}333\\ldots ="
+        },
+        {
+          "do": "Periksa akar lain",
+          "line": "#floor(sqrt(p))#^2<#p#<#floor(sqrt(p))+1#^2",
+          "why": "Kuadrat pecahan paling sederhana dengan penyebut lebih dari satu tetap berpenyebut lebih dari satu. Jadi akar bilangan bulat yang bukan kuadrat sempurna, seperti $\\sqrt{#p#}$, irasional.",
+          "ask": "Apakah $#p#$ kuadrat sempurna?"
+        }
+      ],
+      "params": {
+        "p": "2..20",
+        "a": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

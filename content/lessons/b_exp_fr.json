@@ -1,0 +1,7 @@
+{
+  "skill": "b_exp_fr",
+  "idea": "Kuadratkan $x^{1/2}$ dan kamu dapat $x^1$. Jadi $x^{1/2}$ adalah bilangan yang kuadratnya $x$, yaitu $\\sqrt x$. Penyebut pangkat menjadi jenis akar, pembilangnya tetap pangkat.",
+  "rule": "x^{m/n}=\\sqrt[n]{x^m}\\quad(x>0)",
+  "trap": "Akar biasa adalah akar pangkat dua, jadi penyebutnya $2$ meski tidak tertulis.",
+  "ex": 1
+}

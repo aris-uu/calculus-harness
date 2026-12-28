@@ -1,0 +1,164 @@
+{
+  "owner": "t_rel_trig",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Balon udara naik tegak dengan laju $#v#$ m/detik. Kamu berdiri $#d#$ m dari titik lepasnya. Seberapa cepat sudut elevasinya $\\theta$ bertambah (rad/detik) saat $\\theta = #s:u[1]#$?",
+      "ans": "v/(d*u[2])",
+      "bad": {
+        "Rational(v,d)": [
+          "t_trig4",
+          "Turunan $\\tan\\theta$ terhadap waktu adalah $\\sec^2\\theta \\cdot \\dfrac{d\\theta}{dt}$. Faktor $\\sec^2\\theta$ belum ada."
+        ],
+        "v*u[2]/d": [
+          "b_formula",
+          "$\\sec^2\\theta$ mengalikan $\\dfrac{d\\theta}{dt}$, jadi saat $\\dfrac{d\\theta}{dt}$ dibuat sendirian ia membagi."
+        ],
+        "v/(d*sqrt(u[2]))": [
+          "t_trig4",
+          "Turunan $\\tan\\theta$ adalah $\\sec^2\\theta$. Kuadratnya hilang."
+        ],
+        "v": [
+          "t_rel_setup",
+          "Itu laju ketinggiannya, dalam m/detik. Yang ditanya laju sudutnya."
+        ]
+      },
+      "form": "any",
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#d#",
+          "height": "y",
+          "hyp": "",
+          "angle": "θ"
+        }
+      },
+      "steps": [
+        {
+          "do": "Terjemahkan",
+          "line": "\\dfrac{dy}{dt} = #v#, \\quad \\dfrac{d\\theta}{dt} = \\,? \\;\\text{ saat }\\; \\theta = #s:u[1]#",
+          "skill": "t_rel_setup",
+          "why": "$y$ adalah ketinggian balon.",
+          "ask": "Laju apa yang diketahui, dan laju apa yang ditanya?"
+        },
+        {
+          "do": "Persamaannya",
+          "line": "\\tan\\theta = \\dfrac{y}{#d#}",
+          "skill": "d_ratio",
+          "why": "Jarak mendatar $#d#$ m tetap, jadi boleh langsung ditulis.",
+          "ask": "Perbandingan mana yang memuat $y$ dan $#d#$?"
+        },
+        {
+          "do": "Turunkan terhadap t",
+          "line": "\\sec^2\\theta \\cdot \\dfrac{d\\theta}{dt} = \\dfrac{1}{#d#} \\cdot \\dfrac{dy}{dt}",
+          "skill": "t_rel_diff",
+          "why": "$\\theta$ bergantung pada $t$, jadi aturan rantai memunculkan $\\dfrac{d\\theta}{dt}$.",
+          "ask": "Berapa turunan $\\tan\\theta$ terhadap waktu?"
+        },
+        {
+          "do": "Nilai sec² saat itu",
+          "line": "\\sec^2 #s:u[1]# = #u[2]#",
+          "skill": "d_tan_val",
+          "why": "$\\sec^2\\theta = 1 + \\tan^2\\theta$.",
+          "ask": "Berapa $\\sec^2\\theta$ di sudut itu?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "\\dfrac{d\\theta}{dt} = \\dfrac{#v#}{#d#} : #u[2]# = #v/(d*u[2])#",
+          "skill": "a_fr_div",
+          "why": "Bagi kedua ruas dengan $\\sec^2\\theta$.",
+          "ask": "Berapa $\\dfrac{d\\theta}{dt}$?",
+          "a": "v/(d*u[2])",
+          "l": "\\dfrac{d\\theta}{dt} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "dy/dt": "v",
+          "dy/d\\theta": "d*u[2]",
+          "d\\theta/dt": "v/(d*u[2])"
+        }
+      },
+      "first": {
+        "v": 3,
+        "d": 30,
+        "u": [
+          {
+            "$expr": "pi/4"
+          },
+          "\\dfrac{\\pi}{4}",
+          {
+            "$expr": "2"
+          }
+        ]
+      },
+      "params": {
+        "v": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "d": [
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "u": [
+          [
+            {
+              "$expr": "pi/4"
+            },
+            "\\dfrac{\\pi}{4}",
+            {
+              "$expr": "2"
+            }
+          ],
+          [
+            {
+              "$expr": "pi/3"
+            },
+            "\\dfrac{\\pi}{3}",
+            {
+              "$expr": "4"
+            }
+          ],
+          [
+            {
+              "$expr": "pi/6"
+            },
+            "\\dfrac{\\pi}{6}",
+            {
+              "$expr": "4/3"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Balon naik tegak dengan laju tetap dari permukaan tanah. Pengamat diam di tanah, beberapa meter dari titik lepasnya. Bagaimana laju perubahan sudut elevasinya $\\theta$?",
+      "right": "Makin lama makin kecil, karena $\\sec^2\\theta$ makin besar",
+      "wrongs": [
+        [
+          "Tetap, karena laju naiknya tetap",
+          "t_trig4",
+          "$\\dfrac{dy}{dt}$ yang tetap. Dari $\\sec^2\\theta \\cdot \\dfrac{d\\theta}{dt} = \\dfrac{1}{d} \\cdot \\dfrac{dy}{dt}$, apa yang terjadi kalau $\\sec^2\\theta$ membesar?"
+        ],
+        [
+          "Makin lama makin besar, karena sudutnya makin besar",
+          "t_notation",
+          "Sudutnya memang membesar, tetapi itu nilainya. $\\theta$ tidak pernah melewati $\\frac{\\pi}{2}$: mungkinkah ia bertambah makin cepat terus?"
+        ],
+        [
+          "$0$, karena jarak mendatarnya tetap",
+          "t_rel_setup",
+          "Yang tetap jaraknya, bukan sudutnya. Pandanganmu harus terus naik mengikuti balon."
+        ]
+      ],
+      "msg": "$\\dfrac{d\\theta}{dt} = \\dfrac{1}{d}\\cos^2\\theta \\cdot \\dfrac{dy}{dt}$. Saat balon tinggi, sudutnya mendekati $\\frac{\\pi}{2}$ dan hampir tidak berubah lagi."
+    }
+  ]
+}

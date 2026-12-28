@@ -1,0 +1,111 @@
+{
+  "owner": "b_sq",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(x + #a#)^2$",
+      "ans": "expand((x+a)**2)",
+      "bad": {
+        "x**2+a**2": [
+          "",
+          "Coba $x=1$. Bentuk awal bernilai $#(1+a)**2#$, jawabanmu $#1+a*a#$. Bagian mana yang hilang?"
+        ],
+        "x**2+a*x+a**2": [
+          "",
+          "Suku pertama dan terakhir sudah benar. Suku silang $#a#x$ muncul berapa kali?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Tulis sebagai perkalian",
+          "line": "(x+#a#)(x+#a#)=x^2+#a#x+#a#x+#a*a#",
+          "skill": "b_foil",
+          "why": "Kuadrat adalah perkalian dua kurung yang sama.",
+          "ask": "Apa saja hasil kalinya kalau kurungnya ditulis dua kali?"
+        },
+        {
+          "do": "Gabungkan suku silang",
+          "skill": "b_like",
+          "why": "Keduanya sama, dari sinilah angka $2$ di rumus.",
+          "ask": "Berapa jumlah kedua suku silang?",
+          "a": "2*a*x",
+          "l": "#a#x+#a#x ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Konstantanya $#a#^2=#a*a#$.",
+          "ask": "Seperti apa hasil akhirnya?",
+          "a": "expand((x+a)**2)",
+          "l": "(x+#a#)^2 ="
+        }
+      ],
+      "params": {
+        "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jabarkan $(#p#x - #a#)^2$",
+      "ans": "expand((p*x-a)**2)",
+      "bad": {
+        "p**2*x**2-a**2": [
+          "",
+          "Itu hasil $(#p#x-#a#)(#p#x+#a#)$. Di sini kedua kurungnya sama."
+        ],
+        "p**2*x**2+a**2": [
+          "",
+          "Kuadrat setiap suku sudah benar. Dua suku silangnya belum ada."
+        ],
+        "p*x**2-2*a*p*x+a**2": [
+          "b_coef_pow",
+          "Suku tengah dan terakhir sudah benar. Pada $(#p#x)^2$, angka $#p#$ juga dikuadratkan."
+        ],
+        "p**2*x**2-a*p*x+a**2": [
+          "",
+          "Hampir benar. Suku silang $-#a*p#x$ muncul dua kali."
+        ],
+        "p**2*x**2+2*a*p*x+a**2": [
+          "a_neg_mul",
+          "Besarnya sudah benar semua. Apa tanda $#p#x$ kali $-#a#$?"
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Kuadratkan suku pertama",
+          "skill": "b_coef_pow",
+          "why": "Koefisiennya ada di dalam kurung, jadi ikut dikuadratkan.",
+          "ask": "Berapa kuadrat seluruh suku pertama?",
+          "a": "p**2*x**2",
+          "l": "(#p#x)^2 ="
+        },
+        {
+          "do": "Hitung suku tengah",
+          "why": "$-#a*p#x$ muncul dua kali.",
+          "ask": "Berapa jumlah kedua hasil kali silang?",
+          "a": "-2*a*p*x",
+          "l": "-2\\cdot#p#x\\cdot#a# ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "$(-#a#)^2=#a*a#$ positif.",
+          "ask": "Apa suku terakhirnya, dan seperti apa hasil lengkapnya?",
+          "a": "expand((p*x-a)**2)",
+          "l": "(#p#x-#a#)^2 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "(#p#x)^2": "p**2*x**2",
+          "2\\cdot#p#x\\cdot#a#": "2*a*p*x",
+          "(#p#x-#a#)^2": "expand((p*x-a)**2)"
+        }
+      },
+      "params": {
+        "p": "2..6",
+        "a": "2..7"
+      }
+    }
+  ]
+}

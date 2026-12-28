@@ -1,0 +1,23 @@
+{
+  "owner": "m_alg9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#a#x(x - #b#)^2 + #a#x^2(x - #b#)$",
+      "ans": "(x-b)*(2*x-b)*x*a",
+      "bad": {
+        "(x-b)*x*a": "b_fac_common"
+      },
+      "form": "factored",
+      "params": {
+        "a": "2..6",
+        "b": [
+          1,
+          3,
+          5,
+          7
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "owner": "c_model",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Persegi panjang berkeliling $#2*k#$ cm dan lebarnya $x$. Nyatakan luasnya dalam $x$.",
+      "ans": "x*(k-x)",
+      "bad": {
+        "x*(2*k-x)": [
+          "d_perim",
+          "Keliling memuat dua panjang dan dua lebar. Berapa jumlah satu panjang dan satu lebar?"
+        ],
+        "2*k*x": [
+          "",
+          "Luas adalah lebar kali panjang. Apakah keliling sama dengan panjang?"
+        ]
+      },
+      "labels": [
+        "$L =$"
+      ],
+      "steps": [
+        {
+          "do": "Bagi dua keliling",
+          "line": "p+x=\\frac{#2*k#}{2}=#k#",
+          "skill": "d_perim",
+          "why": "Sisi berhadapan pada persegi panjang sama panjang.",
+          "ask": "Berapa jumlah panjang dan lebar?",
+          "a": "k",
+          "l": "p+x ="
+        },
+        {
+          "do": "Nyatakan panjang",
+          "skill": "b_formula",
+          "why": "Kurangi jumlah tadi dengan lebar.",
+          "ask": "Jika lebarnya $x$, berapa panjangnya?",
+          "a": "k-x",
+          "l": "p ="
+        },
+        {
+          "do": "Kalikan kedua sisi",
+          "line": "L=x(#k#-x)",
+          "skill": "d_area",
+          "why": "Luas adalah panjang kali lebar. Keduanya positif untuk $0<x<#k#$.",
+          "ask": "Bagaimana menulis luas dengan $x$ saja?",
+          "a": "x*(k-x)",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "p+x": "k",
+          "p": "k-x",
+          "L": "x*(k-x)"
+        }
+      },
+      "params": {
+        "k": "5..30"
+      }
+    }
+  ]
+}

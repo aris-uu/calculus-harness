@@ -1,0 +1,119 @@
+{
+  "owner": "d_area_comp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas bangun ini?",
+      "ans": "a*b-c*d",
+      "bad": {
+        "a*b": [
+          "",
+          "Itu luas persegi panjang utuh. Apakah sudut kanan atasnya terisi?"
+        ],
+        "a*b-c-d": [
+          "",
+          "Yang hilang adalah persegi panjang kecil. Berapa luas potongan berukuran $#c#$ kali $#d#$?"
+        ]
+      },
+      "fig": {
+        "$gen": "lshape",
+        "args": {
+          "a": "#a#",
+          "b": "#b#",
+          "c": "#c#",
+          "d": "#d#"
+        }
+      },
+      "steps": [
+        {
+          "do": "Hitung bangun utuh",
+          "why": "Persegi panjang utuh lebih mudah dihitung daripada bentuk L.",
+          "ask": "Berapa luasnya kalau sudut yang hilang diisi?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        },
+        {
+          "do": "Hitung potongan",
+          "why": "Potongannya juga persegi panjang.",
+          "ask": "Berapa luas sudut yang hilang?",
+          "a": "c*d",
+          "l": "#c#\\times#d# ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "L=#a*b#-#c*d#=#a*b-c*d#",
+          "skill": "a_sub",
+          "why": "Cek dengan memotong bentuk L menjadi dua persegi panjang. Jumlah luasnya harus sama.",
+          "ask": "Berapa yang tersisa?",
+          "a": "a*b-c*d",
+          "l": "L ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#\\times#b#": "a*b",
+          "#c#\\times#d#": "c*d",
+          "L": "a*b-c*d"
+        }
+      },
+      "params": {
+        "a": [
+          8,
+          9,
+          10,
+          12
+        ],
+        "b": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "c": [
+          3,
+          4,
+          5
+        ],
+        "d": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Dari karton persegi bersisi $#a#$ cm dipotong satu persegi bersisi $#b#$ cm di sudutnya. Berapa luas sisanya dalam cm²?",
+      "ans": "a*a-b*b",
+      "bad": {
+        "(a-b)**2": [
+          "",
+          "Dua sisi karton yang berseberangan dengan sudut potongan masih utuh."
+        ],
+        "a*a+b*b": [
+          "",
+          "Setelah dipotong, luas harus lebih kecil daripada luas semula."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung kedua luas",
+          "line": "L_1=#a*a#,\\quad L_2=#b*b#",
+          "skill": "d_area",
+          "why": "Luas persegi sama dengan kuadrat sisi.",
+          "ask": "Berapa luas setiap persegi?"
+        },
+        {
+          "do": "Buang potongan",
+          "why": "Kurangkan luas potongan satu kali.",
+          "ask": "Berapa luas yang tersisa?",
+          "a": "a*a-b*b",
+          "l": "L="
+        }
+      ],
+      "params": {
+        "a": "6..11",
+        "b": "2..5"
+      }
+    }
+  ]
+}

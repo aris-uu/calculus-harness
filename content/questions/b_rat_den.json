@@ -1,0 +1,56 @@
+{
+  "owner": "b_rat_den",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Rasionalkan penyebut $\\dfrac{#a#}{\\sqrt{#b#}}$",
+      "ans": "a*sqrt(b)/b",
+      "bad": {
+        "a*sqrt(b)": [
+          "",
+          "Pembilangnya sudah benar. Penyebutnya sekarang $\\sqrt{#b#}\\cdot\\sqrt{#b#}$. Berapa itu?"
+        ],
+        "Rational(a,b)": [
+          "",
+          "Penyebutnya sudah benar. Pembilang juga harus dikali $\\sqrt{#b#}$ supaya nilainya tetap."
+        ]
+      },
+      "form": "ratden",
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Kalikan dengan satu",
+          "line": "\\frac{#a#}{\\sqrt{#b#}}\\cdot\\frac{\\sqrt{#b#}}{\\sqrt{#b#}}",
+          "skill": "a_fr_equiv",
+          "why": "$\\frac{\\sqrt{#b#}}{\\sqrt{#b#}}=1$, jadi nilai pecahannya tidak berubah.",
+          "ask": "Akar apa yang harus dikalikan supaya penyebutnya menjadi bilangan bulat?"
+        },
+        {
+          "do": "Hitung penyebutnya",
+          "skill": "b_rad_mul",
+          "why": "Akar yang dikuadratkan kembali ke isinya.",
+          "ask": "Berapa penyebutnya sekarang?",
+          "a": "b",
+          "l": "\\sqrt{#b#}\\cdot\\sqrt{#b#} ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "$#a#$ dan $#b#$ tidak punya faktor bersama, jadi ini sudah paling sederhana.",
+          "ask": "Berapa pembilangnya sekarang?",
+          "a": "a*sqrt(b)/b",
+          "l": "\\frac{#a#}{\\sqrt{#b#}} ="
+        }
+      ],
+      "params": {
+        "a": "1..9",
+        "b": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

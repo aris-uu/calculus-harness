@@ -1,0 +1,186 @@
+{
+  "owner": "t_notation",
+  "questions": [
+    {
+      "kind": "match",
+      "prompt": "Diketahui $f(x) = x^2 + #a#x$. Pasangkan tiap lambang dengan artinya.",
+      "pairs": [
+        [
+          "$f(#c#)$",
+          "bilangan: tinggi grafik di $x = #c#$"
+        ],
+        [
+          "$f'(#c#)$",
+          "bilangan: kemiringan grafik di $x = #c#$"
+        ],
+        [
+          "$f'(x)$",
+          "fungsi: kemiringan grafik di setiap $x$"
+        ],
+        [
+          "$\\dfrac{d}{dx}$",
+          "perintah: turunkan terhadap $x$"
+        ]
+      ],
+      "where": "a!=c",
+      "steps": [
+        {
+          "do": "Baca masukan",
+          "line": "f(#c#),\\quad f'(#c#)",
+          "why": "Pada $x=#c#$, nilai fungsi dan kemiringan masing-masing berupa bilangan.",
+          "ask": "Lambang mana yang sudah memakai masukan tertentu?"
+        },
+        {
+          "do": "Bedakan perintah dan hasil",
+          "line": "\\frac{d}{dx}f(x)=f'(x)",
+          "why": "Operator $\\frac{d}{dx}$ bekerja pada $f(x)$. Hasilnya memberi kemiringan untuk tiap $x$.",
+          "ask": "Mana perintah untuk menurunkan dan mana fungsi hasilnya?"
+        }
+      ],
+      "msg": "Dengan tanda ′ berarti kemiringan, tanpa tanda ′ berarti tinggi. Kalau di dalam kurung ada bilangan, hasilnya satu bilangan; kalau ada $x$, hasilnya fungsi.",
+      "params": {
+        "a": "2..9",
+        "c": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Titik $(\\sqrt{#a#}, #b#)$ ada pada sebuah kurva. Nilai $\\dfrac{dy}{dx}$ di titik itu adalah",
+      "right": "kemiringan garis singgung di titik itu, yang belum bisa ditentukan dari koordinat saja",
+      "wrongs": [
+        [
+          "$\\dfrac{#b#}{\\sqrt{#a#}}$, yaitu $y$ dibagi $x$",
+          "",
+          "$\\dfrac{dy}{dx}$ adalah satu lambang: kemiringan kurva di titik itu. Yang kamu hitung adalah kemiringan garis dari titik asal ke titik itu."
+        ],
+        [
+          "$\\dfrac{\\sqrt{#a#}}{#b#}$, yaitu $x$ dibagi $y$",
+          "",
+          "Koordinat titik tidak dibagi satu sama lain. $\\dfrac{dy}{dx}$ menanyakan seberapa miring kurvanya di sana."
+        ],
+        [
+          "$#b#$, yaitu nilai $y$ di titik itu",
+          "",
+          "$#b#$ adalah tinggi titiknya. Kemiringan adalah hal lain."
+        ]
+      ],
+      "msg": "Dua kurva bisa lewat titik yang sama dengan kemiringan berbeda. Jadi kemiringan tidak bisa dihitung dari koordinat titik saja.",
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "b": "1..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:t[0]#$ adalah fungsi dari $#s:t[1]#$. Mana yang bukan lambang untuk turunan $#s:t[0]#$ terhadap $#s:t[1]#$?",
+      "right": "$\\dfrac{#s:t[0]#}{#s:t[1]#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{d#s:t[0]#}{d#s:t[1]#}$",
+          "",
+          "Ini memang lambang turunan. Yang mana yang cuma pembagian biasa?"
+        ],
+        [
+          "$D_{#s:t[1]#}\\, #s:t[0]#$",
+          "",
+          "$D$ dengan indeks $#s:t[1]#$ berarti turunan terhadap $#s:t[1]#$. Buku teks sering memakainya."
+        ],
+        [
+          "$#s:t[0]#'$",
+          "",
+          "Tanda ′ juga berarti turunan. Yang mana yang cuma pembagian biasa?"
+        ]
+      ],
+      "msg": "$\\dfrac{#s:t[0]#}{#s:t[1]#}$ adalah pembagian dua nilai. $\\dfrac{d#s:t[0]#}{d#s:t[1]#}$ adalah satu lambang untuk laju perubahan.",
+      "params": {
+        "t": [
+          [
+            "y",
+            "x"
+          ],
+          [
+            "s",
+            "t"
+          ],
+          [
+            "V",
+            "r"
+          ],
+          [
+            "A",
+            "r"
+          ],
+          [
+            "P",
+            "V"
+          ],
+          [
+            "L",
+            "x"
+          ],
+          [
+            "V",
+            "h"
+          ],
+          [
+            "z",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "tap",
+      "prompt": "$#s:t[2]#$. Ketuk variabel masukannya: yang diubah sedikit untuk melihat akibatnya.",
+      "expr": "\\dfrac{d<<top:#s:t[0]#>>}{d<<bot:#s:t[1]#>>}",
+      "right": "bot",
+      "wrong": {
+        "top": [
+          "",
+          "$#s:t[0]#$ adalah keluarannya, yang ikut berubah. Variabel mana yang menyebabkan perubahan itu?"
+        ]
+      },
+      "msg": "Yang di bawah adalah masukannya: turunan ini menanyakan seberapa cepat $#s:t[0]#$ berubah ketika $#s:t[1]#$ berubah.",
+      "params": {
+        "t": [
+          [
+            "V",
+            "r",
+            "V = \\frac{4}{3}\\pi r^3"
+          ],
+          [
+            "A",
+            "s",
+            "A = s^2"
+          ],
+          [
+            "s",
+            "t",
+            "s = 5t^2"
+          ],
+          [
+            "P",
+            "V",
+            "P = \\frac{12}{V}"
+          ],
+          [
+            "A",
+            "r",
+            "A = \\pi r^2"
+          ],
+          [
+            "V",
+            "x",
+            "V = x^3"
+          ]
+        ]
+      }
+    }
+  ]
+}

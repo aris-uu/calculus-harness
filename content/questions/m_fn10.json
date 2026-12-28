@@ -1,0 +1,23 @@
+{
+  "owner": "m_fn10",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Salah satu sisi persegi panjang adalah $x$ dan diagonalnya $#d#$. Nyatakan luasnya dalam $x$.",
+      "ans": "x*sqrt(d*d-x*x)",
+      "bad": {
+        "x*(d-x)": "b_rad_sum",
+        "x*sqrt(d*d+x*x)": "d_pyth",
+        "d*x": "d_pyth"
+      },
+      "form": "any",
+      "labels": [
+        "$L =$"
+      ],
+      "pos": true,
+      "params": {
+        "d": "3..20"
+      }
+    }
+  ]
+}

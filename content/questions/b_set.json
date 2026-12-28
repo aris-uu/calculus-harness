@@ -1,0 +1,82 @@
+{
+  "owner": "b_set",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$(-\\infty, #b#] \\cap (#a#, \\infty)$ sama dengan",
+      "right": "$(#a#, #b#]$",
+      "wrongs": [
+        [
+          "$(-\\infty, \\infty)$",
+          "",
+          "Itu gabungannya. Coba $x=#b+1#$. Apakah ia ada di kedua selang?"
+        ],
+        [
+          "$[#a#, #b#)$",
+          "b_ineq_not",
+          "Letaknya sudah benar. Periksa ujungnya: $#a#$ tidak ada di selang kedua, dan $#b#$ ada di keduanya."
+        ],
+        [
+          "$\\varnothing$",
+          "",
+          "Coba $x=#a+1#$. Apakah ia ada di selang pertama dan juga di selang kedua?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis kedua syarat",
+          "line": "x\\le#b#\\quad\\text{dan}\\quad x>#a#",
+          "skill": "b_ineq_not",
+          "why": "Kurung siku menyertakan ujung, kurung biasa tidak.",
+          "ask": "Apa syarat untuk berada di setiap selang?"
+        },
+        {
+          "do": "Ambil yang memenuhi keduanya",
+          "line": "#a#<x\\le#b#\\ \\Rightarrow\\ (#a#,#b#]",
+          "why": "Setiap ujung membawa kurungnya sendiri.",
+          "ask": "Bilangan mana yang memenuhi kedua syarat?"
+        }
+      ],
+      "params": {
+        "a": [
+          -3,
+          -1,
+          0,
+          2
+        ],
+        "b": "3..7"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$x < #a#$ atau $x > #b#$ dalam notasi selang adalah",
+      "right": "$(-\\infty, #a#) \\cup (#b#, \\infty)$",
+      "wrongs": [
+        [
+          "$(-\\infty, #a#) \\cap (#b#, \\infty)$",
+          "",
+          "Kedua selangnya sudah benar. Adakah bilangan yang lebih kecil dari $#a#$ dan sekaligus lebih besar dari $#b#$?"
+        ],
+        [
+          "$(#a#, #b#)$",
+          "",
+          "Itu bagian di antaranya. Coba $x=#b+1#$, yang memenuhi syarat. Apakah ia ada di pilihanmu?"
+        ],
+        [
+          "$(-\\infty, #a#] \\cup [#b#, \\infty)$",
+          "b_ineq_not",
+          "Arahnya sudah benar. Tanda $<$ dan $>$ tidak menyertakan ujungnya."
+        ]
+      ],
+      "msg": "Kata “atau” berarti cukup salah satu syarat yang benar, jadi kedua selang digabung.",
+      "params": {
+        "a": [
+          -3,
+          -1,
+          0
+        ],
+        "b": "2..6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill": "c_slope",
+  "idea": "Gradien mengukur perubahan $y$ per satu satuan perubahan $x$. Geser $m$ dan perhatikan tinggi garis saat $x=1$.",
+  "rule": "m=\\frac{y_2-y_1}{x_2-x_1},\\quad x_2\\ne x_1",
+  "viz": {
+    "fns": [
+      "m*x"
+    ],
+    "pts": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        "m"
+      ]
+    ],
+    "sliders": [
+      [
+        "m",
+        -4,
+        4,
+        0.5,
+        2
+      ]
+    ]
+  },
+  "trap": "Kurangi kedua koordinat dalam urutan titik yang sama.",
+  "ex": 1
+}

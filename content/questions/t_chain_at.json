@@ -1,0 +1,293 @@
+{
+  "owner": "t_chain_at",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = (#a*x+b#)^{#n#}$. Berapa $f'(#c#)$?",
+      "ans": "n*a*(a*c+b)**(n-1)",
+      "bad": {
+        "(a*c+b)**n": [
+          "t_at",
+          "Itu $f(#c#)$. Turunkan dulu, baru masukkan $x = #c#$."
+        ],
+        "0": [
+          "t_at",
+          "Sepertinya $x = #c#$ dimasukkan dulu, lalu bilangannya diturunkan. Urutannya dibalik."
+        ],
+        "n*(a*c+b)**(n-1)": [
+          "t_chain",
+          "Luarnya sudah benar. Masih harus dikali turunan $#a*x+b#$."
+        ],
+        "n*a**(n-1)": [
+          "t_chain",
+          "$#a#$ memang turunan dalamnya, tetapi ia mengalikan dari luar. Isi kurungnya tetap $#a*x+b#$."
+        ]
+      },
+      "labels": [
+        "$f'(#c#) =$"
+      ],
+      "where": "a*c+b in (-2,-1,2) and gcd(a,abs(b))==1",
+      "steps": [
+        {
+          "do": "Turunkan dulu",
+          "line": "f'(x) = #n#(#a*x+b#)^{#n-1#} \\cdot #a#",
+          "skill": "t_chain",
+          "why": "Luar: pangkat $#n#$. Dalam: $#a*x+b#$ dengan turunan $#a#$.",
+          "ask": "Apa rumus $f'(x)$?",
+          "a": "n*a*(a*x+b)**(n-1)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Hitung isinya",
+          "line": "#a# \\cdot (#c#) #+b# = #a*c+b#",
+          "skill": "b_eval_neg",
+          "why": "Masukkan $x = #c#$ ke dalam kurung lebih dulu.",
+          "ask": "Berapa $#a*x+b#$ di $x = #c#$?"
+        },
+        {
+          "do": "Selesaikan",
+          "line": "f'(#c#) = #n*a# \\cdot (#a*c+b#)^{#n-1#} = #n*a*(a*c+b)**(n-1)#",
+          "skill": "a_order_neg",
+          "why": "Pangkat dikerjakan sebelum perkalian.",
+          "ask": "Berapa $(#a*c+b#)^{#n-1#}$, lalu hasil akhirnya?",
+          "a": "n*a*(a*c+b)**(n-1)",
+          "l": "f'(#c#) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "(a*x+b)**n",
+          "f'(x)": "n*a*(a*x+b)**(n-1)",
+          "f'(#c#)": "n*a*(a*c+b)**(n-1)"
+        }
+      },
+      "first": {
+        "a": 3,
+        "b": -4,
+        "c": 2,
+        "n": 3
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          -9,
+          -7,
+          -5,
+          -4,
+          -3,
+          1,
+          3,
+          5
+        ],
+        "c": [
+          -1,
+          1,
+          2,
+          3
+        ],
+        "n": "3..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = #p#\\sin(#a#x)$ dan $g(x) = kx - x^2$. Tentukan $k$ supaya $(f - g)'(0) = 0$.",
+      "ans": "a*p",
+      "bad": {
+        "p": [
+          "t_chain",
+          "Turunan $\\sin(#a#x)$ bukan $\\cos(#a#x)$ saja. Bagaimana dengan $#a#x$ di dalamnya?"
+        ],
+        "-a*p": [
+          "b_eq1",
+          "Persamaannya sudah benar sampai $#a*p# - k = 0$. Berapa $k$?"
+        ],
+        "0": [
+          "t_at",
+          "Sepertinya $x = 0$ dimasukkan sebelum menurunkan. Semua suku memang jadi $0$, tetapi itu $(f - g)(0)$, bukan turunannya."
+        ]
+      },
+      "labels": [
+        "$k =$"
+      ],
+      "where": "a!=p",
+      "steps": [
+        {
+          "do": "Tulis f − g",
+          "line": "f(x) - g(x) = #p#\\sin(#a#x) - kx + x^2",
+          "skill": "b_dist_sub",
+          "why": "Minus mengenai seluruh $g(x)$: $-(kx - x^2) = -kx + x^2$.",
+          "ask": "Bagaimana $-(kx - x^2)$ setelah kurungnya dibuka?"
+        },
+        {
+          "do": "Turunkan",
+          "line": "(f - g)'(x) = #a*p#\\cos(#a#x) - k + 2x",
+          "skill": "t_chain",
+          "why": "$\\sin(#a#x)$ menjadi $#a#\\cos(#a#x)$. $k$ bilangan tetap, jadi $-kx$ menjadi $-k$.",
+          "ask": "Berapa turunan tiap suku terhadap $x$?"
+        },
+        {
+          "do": "Baru masukkan x = 0",
+          "line": "#a*p#\\cos 0 - k + 0 = #a*p# - k = 0",
+          "skill": "d_axis",
+          "why": "$\\cos 0 = 1$.",
+          "ask": "Berapa $\\cos 0$, dan apa yang tersisa?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "$#a*p# - k = 0$ hanya kalau $k = #a*p#$.",
+          "ask": "Berapa $k$?",
+          "a": "a*p",
+          "l": "k ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "k",
+          [
+            "a*p"
+          ]
+        ]
+      },
+      "first": {
+        "a": 3,
+        "p": 4
+      },
+      "params": {
+        "a": "2..7",
+        "p": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x) = \\cos^{#n#}(#a#x)$. Berapa $f'\\left(#u[0]/a#\\right)$?",
+      "ans": "-n*a*cos(u[0])**(n-1)*sin(u[0])",
+      "bad": {
+        "-n*cos(u[0])**(n-1)*sin(u[0])": [
+          "t_chain3",
+          "Dua lapis luar sudah benar. Lapis paling dalam, $#a#x$, belum menyumbang faktor."
+        ],
+        "n*a*cos(u[0])**(n-1)*sin(u[0])": [
+          "t_sincos",
+          "Ukurannya benar. Berapa turunan $\\cos u$, termasuk tandanya?"
+        ],
+        "n*a*cos(u[0])**(n-1)": [
+          "t_chain3",
+          "Lapisan tengahnya, $\\cos$, belum diturunkan."
+        ],
+        "cos(u[0])**n": [
+          "t_at",
+          "Itu nilai $f$ di titik itu. Turunkan dulu, baru masukkan sudutnya."
+        ],
+        "0": [
+          "t_at",
+          "Sepertinya sudutnya dimasukkan sebelum menurunkan. Urutannya dibalik."
+        ]
+      },
+      "form": "any",
+      "where": "n!=a",
+      "steps": [
+        {
+          "do": "Turunkan dulu",
+          "skill": "t_chain3",
+          "why": "Tiga lapis: pangkat $#n#$, $\\cos$, dan $#a#x$.",
+          "ask": "Apa rumus $f'(x)$?",
+          "a": "-n*a*cos(a*x)**(n-1)*sin(a*x)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Hitung masukannya",
+          "line": "#a#x = #a# \\cdot #u[0]/a# = #u[0]#",
+          "skill": "a_fr_mul",
+          "why": "Masukan $\\cos$ dan $\\sin$ adalah $#a#x$, bukan $x$.",
+          "ask": "Berapa $#a#x$ di titik itu?"
+        },
+        {
+          "do": "Nilai cos dan sin",
+          "line": "\\cos #u[0]# = #cos(u[0])#, \\quad \\sin #u[0]# = #sin(u[0])#",
+          "skill": "d_special_r",
+          "why": "$\\cos$ dan $\\sin$ menghasilkan bilangan, jadi keduanya tidak hilang.",
+          "ask": "Berapa $\\cos$ dan $\\sin$ dari $#u[0]#$?"
+        },
+        {
+          "do": "Kalikan",
+          "line": "-#n*a# \\cdot \\left(#cos(u[0])#\\right)^{#n-1#} \\cdot #sin(u[0])# = #-n*a*cos(u[0])**(n-1)*sin(u[0])#",
+          "skill": "b_rad_mul",
+          "why": "Pangkat dulu, baru kalikan semuanya.",
+          "ask": "Berapa hasil kalinya?",
+          "a": "-n*a*cos(u[0])**(n-1)*sin(u[0])",
+          "l": "f'(x_0) ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "f(x)": "cos(a*x)**n",
+          "f'(x)": "-n*a*cos(a*x)**(n-1)*sin(a*x)"
+        }
+      },
+      "first": {
+        "n": 3,
+        "a": 2,
+        "u": [
+          {
+            "$expr": "pi/3"
+          },
+          "\\dfrac{\\pi}{3}"
+        ]
+      },
+      "params": {
+        "n": [
+          2,
+          3,
+          4
+        ],
+        "a": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "u": [
+          [
+            {
+              "$expr": "pi/3"
+            },
+            "\\dfrac{\\pi}{3}"
+          ],
+          [
+            {
+              "$expr": "pi/6"
+            },
+            "\\dfrac{\\pi}{6}"
+          ],
+          [
+            {
+              "$expr": "pi/4"
+            },
+            "\\dfrac{\\pi}{4}"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Diketahui $f(x) = \\sin(#a#x)$ dan $g(x) = kx - x^2$. Yang dicari $k$ supaya $(f - g)'(0) = 0$. Ketuk baris pertama yang salah.",
+      "lines": [
+        "f(x) - g(x) = \\sin(#a#x) - kx + x^2",
+        "x = 0: \\quad f(0) - g(0) = \\sin 0 - 0 + 0 = 0",
+        "(f - g)'(0) = (0)' = 0",
+        "\\text{jadi } k \\text{ boleh berapa saja}"
+      ],
+      "wrong": 2,
+      "fix": "(f - g)'(x) = #a#\\cos(#a#x) - k + 2x",
+      "tag": "t_at",
+      "msg": "Baris kedua benar, tetapi hanya memberi tinggi di $x = 0$. Turunkan dulu selagi $x$ masih ada, baru masukkan $x = 0$: hasilnya $#a# - k = 0$, jadi $k = #a#$.",
+      "first": {
+        "a": 5
+      },
+      "params": {
+        "a": "2..13"
+      }
+    }
+  ]
+}

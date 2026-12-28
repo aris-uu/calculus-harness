@@ -1,0 +1,99 @@
+{
+  "owner": "b_like",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a#x - #b#x$",
+      "ans": "(a-b)*x",
+      "bad": {
+        "(b-a)*x": [
+          "a_neg_sub",
+          "Selisihnya sudah benar, urutannya terbalik. Kamu mulai dari $#a#$ lalu mengurangi $#b#$."
+        ],
+        "a-b": [
+          "",
+          "Koefisiennya sudah benar. Yang dihitung adalah banyaknya $x$. Ke mana $x$-nya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kumpulkan koefisien",
+          "line": "#a#x-#b#x=(#a#-#b#)x",
+          "why": "Keduanya menghitung benda yang sama, yaitu $x$.",
+          "ask": "Apa yang sama pada kedua suku?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_neg_sub",
+          "why": "Yang dikurangkan lebih banyak, jadi koefisiennya negatif.",
+          "ask": "Berapa $#a#-#b#$?",
+          "a": "(a-b)*x",
+          "l": "#a#x-#b#x ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "7..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $#a#x + #b# - #c#x - #d#$",
+      "ans": "(a-c)*x+b-d",
+      "bad": {
+        "(a+c)*x+b+d": [
+          "a_neg_sub",
+          "Semua angka kamu jumlahkan. Tanda apa yang ada di depan $#c#x$ dan $#d#$?"
+        ],
+        "(a-c)*x+b+d": [
+          "b_terms",
+          "Suku $x$ sudah benar. Pada konstanta, tanda minus di depan $#d#$ ikut dengannya."
+        ],
+        "(a-c)*x+d-b": [
+          "a_neg_sub",
+          "Suku $x$ sudah benar. Konstantanya $#b#-#d#$, dan urutannya berpengaruh."
+        ],
+        "(a-c+b-d)*x": [
+          "",
+          "Kamu memasukkan konstanta ke dalam suku $x$. Apakah $#b#$ menghitung banyaknya $x$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kelompokkan",
+          "line": "(#a#x-#c#x)+(#b#-#d#)",
+          "skill": "b_terms",
+          "why": "Saat suku dipindah tempat, tanda di depannya ikut.",
+          "ask": "Suku mana saja yang sejenis?"
+        },
+        {
+          "do": "Gabungkan suku x",
+          "why": "Dari $#a#$ buah $x$ diambil $#c#$ buah.",
+          "ask": "Berapa $x$ yang tersisa?",
+          "a": "(a-c)*x",
+          "l": "#a#x-#c#x ="
+        },
+        {
+          "do": "Gabungkan konstanta",
+          "skill": "a_neg_sub",
+          "why": "Bilangan tanpa huruf sejenis satu sama lain.",
+          "ask": "Berapa selisih kedua konstanta?",
+          "a": "b-d",
+          "l": "#b#-#d# ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Suku $x$ dan konstanta tidak sejenis, jadi berhenti di sini.",
+          "ask": "Seperti apa bentuk akhirnya?",
+          "a": "(a-c)*x+b-d"
+        }
+      ],
+      "params": {
+        "a": "6..9",
+        "b": "2..4",
+        "c": "2..4",
+        "d": "5..9"
+      }
+    }
+  ]
+}
