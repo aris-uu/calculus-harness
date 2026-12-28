@@ -199,8 +199,10 @@ export async function show(root: HTMLElement, arg: string): Promise<() => void> 
       return html`<div class="studio-page"><p class="body-m muted">${L("Memuat...", "Loading...")}</p></div>`;
     }
     const isSkill = skillBundle.kind === "skill";
+    const nodeKind = metaState.node?.kind;
+    const isAtomic = nodeKind === "skill" && !!metaState.node?.auto?.group;
     const tabs: { id: SkillTab; label: string }[] = [
-      { id: "konsep", label: L("Konsep", "Concept") },
+      { id: "konsep", label: L("Metadata", "Metadata") },
       ...(isSkill ? [{ id: "pelajaran" as SkillTab, label: L("Pelajaran", "Lesson") }] : []),
       { id: "soal", label: `${L("Soal", "Questions")} (${questionState.questions.length})` },
     ];
@@ -210,7 +212,10 @@ export async function show(root: HTMLElement, arg: string): Promise<() => void> 
       <div class="studio-skill-head">
         <div class="studio-actions">
           <md-text-button @click=${() => { location.hash = "#/studio"; }}>${icon("back", "icon")}${L("Semua kurikulum", "All curriculum")}</md-text-button>
-          <span class="studio-badge">${skillBundle.kind}</span>
+          ${isSkill && nodeKind
+            ? html`<span class="studio-pill ${nodeKind}">${nodeKind === "skill" ? L("Keterampilan", "Skill") : L("Konsep", "Concept")}</span>`
+            : html`<span class="studio-badge">${skillBundle.kind}</span>`}
+          ${isAtomic ? html`<span class="studio-pill atomic">${L("Atomik", "Atomic")}</span>` : nothing}
           <h2 class="title-l mono">${id}</h2>
         </div>
         <div class="studio-actions">

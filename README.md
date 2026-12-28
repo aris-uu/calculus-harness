@@ -13,7 +13,7 @@ npm run build      # static site in web/dist
 npm test           # answer checker and every baked question
 ```
 
-Screens: `#/` start and probe, `#/kelola` admin page (Cloudflare only), `#/hasil` results, `#/graf` skill graph with every question and its key.
+Screens: `#/` start and probe, `#/keterampilan` automaticity skills & fluency grids (`#/dasar` alias), `#/kelola` admin page (Cloudflare only), `#/hasil` results, `#/graf` skill graph with every question and its key.
 
 ## Names
 
@@ -88,13 +88,15 @@ To try it on this PC with made-up students: `node dev/seed-admin.mjs <empty fold
 ## Content & local Content Studio
 
 All curriculum, lessons, and question templates live in version-controlled source JSON under `content/`:
-- `content/curriculum.json` — strands, topics (`gates`), basic fluency targets, skills (`nodes`), combos, exams, and quizzes
-- `content/lessons/<skill_id>.json` — skill lessons
+- `content/curriculum.json` (`version: 2`) — strands, topics (`gates`), unified `nodes[]` where every node has `kind: "concept" | "skill"` (with `auto: { secs, qs?, group?, grid?, probe? }` on `skill` nodes replacing the legacy `basics[]` array), combos, exams, and quizzes
+- `content/lessons/<skill_id>.json` — lessons for concepts and skills
 - `content/questions/<owner_id>.json` — question templates (all 9 kinds)
 - `content/generators/` — Python SVG figure and math helper generators
 - `content/schema.py` & `content/studio_cli.py` — validation, preview, single-skill rebuild, and generator catalog CLI
 
-In local development (`npm run dev`), open `#/studio` (or the link in Setelan) to edit the curriculum, lessons, question templates, steps, hints, and run validation, Git commits (scoped to `content/`), and builds. Content Studio is dev-only and is never bundled into production builds or the Cloudflare Worker.
+Atomic fluency facts (e.g. fact grids) use `kind: "skill"` with `auto.group` (parent family), `auto.grid: [row, col]` (matrix placement on `#/keterampilan`), and `auto.probe: false` so they are excluded from the MCMC diagnostic probe while retaining full automaticity tracking.
+
+In local development (`npm run dev`), open `#/studio` (or the link in Setelan) to browse and filter nodes (`Semua` / `Konsep` / `Keterampilan` / `Fakta atomik` / `Tanpa pelajaran`), edit Concept/Skill metadata and `auto` configuration, lessons, question templates, steps, hints, and run validation, Git commits (scoped to `content/`), and builds. Content Studio is dev-only and is never bundled into production builds or the Cloudflare Worker.
 
 ```
 python content/build.py                     # writes web/public/graph.json, l/*.json, and q/*.json
@@ -108,7 +110,7 @@ Unchanged content is cached as JSON under `content/.cache` (no `pickle`). After 
 - `mc(...)`: choice, right option first.
 - `combo(...)`: a question that needs several skills at once.
 - Numbers are drawn at random within constraints (`where`), so one template gives many questions. Up to 40 versions of each are baked; raise `VARIANTS` for more.
-- `gates.py`: the topics and their skills, and the basic skills that should become quick. The probe covers every skill.
+- The MCMC diagnostic probe covers all probe-eligible nodes (`auto.probe !== false`), excluding atomic fact-grid skills so diagnostics stay fast.
 
 ## How the probe works
 

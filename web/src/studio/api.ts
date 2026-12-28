@@ -7,9 +7,17 @@ import type { Verdict } from "../math.ts";
 
 export interface CurriculumStrand { id: string; title: string; en: string }
 export interface CurriculumGate { id: string; title: string; en: string }
-export interface CurriculumBasic { skill: string; qs: string[] | null; secs: number }
+export type NodeKind = "concept" | "skill";
+export interface AutoConfig {
+  secs: number;
+  qs?: string[] | null;
+  group?: string;
+  grid?: [number, number];
+  probe?: boolean;
+}
 export interface CurriculumNode {
   id: string;
+  kind: NodeKind;
   strand: string;
   title: string;
   en: string;
@@ -18,6 +26,7 @@ export interface CurriculumNode {
   lv: number;
   conf: string[];
   topic: string;
+  auto?: AutoConfig;
 }
 export interface CurriculumCombo { id: string; uses: string[] }
 export interface CurriculumExam { id: string; topics: string[]; uses: string[]; pts: number }
@@ -34,7 +43,6 @@ export interface CurriculumDoc {
   version: number;
   strands: CurriculumStrand[];
   gates: CurriculumGate[];
-  basics: CurriculumBasic[];
   nodes: CurriculumNode[];
   combos: CurriculumCombo[];
   exams: CurriculumExam[];
@@ -177,11 +185,19 @@ export interface ValidationIssue {
   message: string;
 }
 
+export interface ValidateStats {
+  concepts?: number;
+  skills?: number;
+  atomicSkills?: number;
+  basics?: number;
+  [key: string]: number | string | undefined;
+}
+
 export interface ValidateResponse {
   ok: boolean;
   errors: ValidationIssue[];
   warnings?: ValidationIssue[];
-  stats?: Record<string, number | string>;
+  stats?: ValidateStats;
   coverage?: Record<string, unknown>;
 }
 

@@ -54,7 +54,7 @@ function sendReq(
 
 function baseCurriculum(): CurriculumDoc {
   return {
-    version: 1,
+    version: 2,
     strands: [
       { id: "A", title: "Aljabar", en: "Algebra" },
       { id: "L", title: "Limit", en: "Limits" },
@@ -63,10 +63,9 @@ function baseCurriculum(): CurriculumDoc {
       { id: "g_alg", title: "Aljabar Dasar", en: "Basic Algebra" },
       { id: "g_lim", title: "Limit", en: "Limits" },
     ],
-    basics: [{ skill: "alg_lin", qs: null, secs: 4 }],
     nodes: [
-      { id: "alg_lin", strand: "A", topic: "g_alg", title: "Persamaan linear", en: "Linear equations", description: "", req: [], lv: 1.0, conf: [] },
-      { id: "lim_sub", strand: "L", topic: "g_lim", title: "Limit substitusi", en: "Direct substitution", description: "", req: ["alg_lin"], lv: 2.0, conf: [] },
+      { id: "alg_lin", kind: "skill", strand: "A", topic: "g_alg", title: "Persamaan linear", en: "Linear equations", description: "", req: [], lv: 1.0, conf: [], auto: { secs: 4, qs: null } },
+      { id: "lim_sub", kind: "concept", strand: "L", topic: "g_lim", title: "Limit substitusi", en: "Direct substitution", description: "", req: ["alg_lin"], lv: 2.0, conf: [] },
     ],
     combos: [{ id: "m_mix", uses: ["alg_lin", "lim_sub"] }],
     exams: [{ id: "x_uts1", topics: ["g_lim"], uses: ["lim_sub"], pts: 5 }],
@@ -213,7 +212,7 @@ describe("studio backend API", () => {
       curBad.nodes[0].id = reserved;
       const rCur = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(curBad) });
       assert.equal(rCur.status, 400, `expected 400 for reserved curriculum id ${reserved}`);
-      const rCreate = await sendReq(port, { method: "POST", path: "/api/studio/skill", body: JSON.stringify({ kind: "skill", meta: { id: reserved, strand: "A", topic: "g_alg", title: "X", en: "X", req: [], lv: 1, conf: [] }, questions: [{ kind: "input", prompt: "x", ans: "1" }] }) });
+      const rCreate = await sendReq(port, { method: "POST", path: "/api/studio/skill", body: JSON.stringify({ kind: "skill", meta: { id: reserved, kind: "concept", strand: "A", topic: "g_alg", title: "X", en: "X", req: [], lv: 1, conf: [] }, questions: [{ kind: "input", prompt: "x", ans: "1" }] }) });
       assert.equal(rCreate.status, 400, `expected 400 for reserved skill id ${reserved}`);
     }
 
@@ -299,6 +298,111 @@ describe("studio backend API", () => {
     assert.equal(files.some((f) => f.endsWith(".tmp")), false);
   });
 
+  test("curriculum v2 validation: enforces version 2, rejects legacy basics, validates kind and auto fields", async () => {
+    // Reject version 1
+    const v1 = { ...baseCurriculum(), version: 1 };
+    const rV1 = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(v1) });
+    assert.equal(rV1.status, 400);
+    assert.match(rV1.json.error, /version/i);
+
+    // Reject legacy top-level basics array
+    const withBasics = { ...baseCurriculum(), basics: [] };
+    const rBasics = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(withBasics) });
+    assert.equal(rBasics.status, 400);
+    assert.match(rBasics.json.error, /basics/i);
+
+    // Reject missing or invalid node.kind
+    const badKind = baseCurriculum() as any;
+    badKind.nodes[0].kind = "basic";
+    const rBadKind = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(badKind) });
+    assert.equal(rBadKind.status, 400);
+
+    // Reject kind="skill" without auto
+    const skillNoAuto = baseCurriculum();
+    delete skillNoAuto.nodes[0].auto;
+    const rNoAuto = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(skillNoAuto) });
+    assert.equal(rNoAuto.status, 400);
+    assert.match(rNoAuto.json.error, /auto/i);
+
+    // Reject kind="concept" with auto
+    const conceptWithAuto = baseCurriculum();
+    conceptWithAuto.nodes[1].auto = { secs: 4 };
+    const rConceptAuto = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(conceptWithAuto) });
+    assert.equal(rConceptAuto.status, 400);
+    assert.match(rConceptAuto.json.error, /auto/i);
+
+    // Reject invalid auto.secs
+    for (const badSecs of [0, -3, "4"]) {
+      const cur = baseCurriculum() as any;
+      cur.nodes[0].auto = { secs: badSecs };
+      const r = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(cur) });
+      assert.equal(r.status, 400, `expected 400 for auto.secs=${JSON.stringify(badSecs)}`);
+    }
+
+    // Reject invalid auto.qs
+    for (const badQs of [[], [""], [123]]) {
+      const cur = baseCurriculum() as any;
+      cur.nodes[0].auto = { secs: 4, qs: badQs };
+      const r = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(cur) });
+      assert.equal(r.status, 400, `expected 400 for auto.qs=${JSON.stringify(badQs)}`);
+    }
+
+    // Reject invalid auto.grid
+    for (const badGrid of [[1], [1, 2, 3], [0, 2], [-1, 3], [1.5, 2], ["1", "2"]]) {
+      const cur = baseCurriculum() as any;
+      cur.nodes[0].auto = { secs: 4, grid: badGrid };
+      const r = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(cur) });
+      assert.equal(r.status, 400, `expected 400 for auto.grid=${JSON.stringify(badGrid)}`);
+    }
+
+    // Reject invalid auto.probe
+    const badProbe = baseCurriculum() as any;
+    badProbe.nodes[0].auto = { secs: 4, probe: "false" };
+    const rProbe = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(badProbe) });
+    assert.equal(rProbe.status, 400);
+
+    // Reject unknown auto.group
+    const missingGroup = baseCurriculum();
+    missingGroup.nodes[0].auto = { secs: 4, group: "nonexistent_parent" };
+    const rMissingGroup = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(missingGroup) });
+    assert.equal(rMissingGroup.status, 400);
+
+    // Reject self-referencing auto.group
+    const selfGroup = baseCurriculum();
+    selfGroup.nodes[0].auto = { secs: 4, group: "alg_lin" };
+    const rSelfGroup = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(selfGroup) });
+    assert.equal(rSelfGroup.status, 400);
+
+    // Reject circular auto.group chain (a -> b -> a)
+    const groupCycle = baseCurriculum();
+    groupCycle.nodes.push(
+      { id: "grp_a", kind: "skill", strand: "A", topic: "g_alg", title: "A", en: "A", req: [], lv: 1, conf: [], auto: { secs: 3, group: "grp_b", probe: false } },
+      { id: "grp_b", kind: "skill", strand: "A", topic: "g_alg", title: "B", en: "B", req: [], lv: 1, conf: [], auto: { secs: 3, group: "grp_a", probe: false } },
+    );
+    const rGroupCycle = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(groupCycle) });
+    assert.equal(rGroupCycle.status, 400);
+    assert.match(rGroupCycle.json.error, /cycle/i);
+
+    // Accept valid atomic skill with group, grid, qs, probe: false (then restore clean fixture)
+    const validAtomic = baseCurriculum();
+    validAtomic.nodes.push({
+      id: "alg_fact_2_3",
+      kind: "skill",
+      strand: "A",
+      topic: "g_alg",
+      title: "Fakta 2x3",
+      en: "Fact 2x3",
+      req: [],
+      lv: 1,
+      conf: [],
+      auto: { secs: 2.5, qs: ["alg_fact_2_3.1"], group: "alg_lin", grid: [2, 3], probe: false },
+    });
+    const rValid = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(validAtomic) });
+    assert.equal(rValid.status, 200);
+    const rRestore = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(baseCurriculum()) });
+    assert.equal(rRestore.status, 200);
+  });
+
   test("skill CRUD: create, duplicate 409, update lesson/questions, delete blocked by dependents (409), delete unreferenced", async () => {
     // GET existing skill
     const rGet = await sendReq(port, { path: "/api/studio/skill/alg_lin" });
@@ -306,10 +410,10 @@ describe("studio backend API", () => {
     assert.equal(rGet.json.kind, "skill");
     assert.equal(rGet.json.lesson.skill, "alg_lin");
 
-    // POST new skill
+    // POST new concept node
     const newSkill = {
       kind: "skill",
-      meta: { id: "der_pow", strand: "L", topic: "g_lim", title: "Aturan pangkat", en: "Power rule", description: "", req: ["lim_sub"], lv: 3.0, conf: [] },
+      meta: { id: "der_pow", kind: "concept", strand: "L", topic: "g_lim", title: "Aturan pangkat", en: "Power rule", description: "", req: ["lim_sub"], lv: 3.0, conf: [] },
       lesson: { skill: "der_pow", idea: "Turunan $x^n$ adalah $nx^{n-1}$.", ex: 1 },
       questions: [{ kind: "input", prompt: "Turunan $x^2$.", ans: "2x" }],
     };
@@ -347,12 +451,40 @@ describe("studio backend API", () => {
     assert.equal((await readdir(join(contentDir, "lessons"))).some((f) => f.endsWith(".tmp")), false);
     assert.equal((await readdir(join(contentDir, "questions"))).some((f) => f.endsWith(".tmp")), false);
 
-    // DELETE alg_lin is blocked by dependents (lim_sub.req, combos, basics) -> 409
+    // DELETE alg_lin is blocked by dependents (lim_sub.req, combos) -> 409
     const rBlocked = await sendReq(port, { method: "DELETE", path: "/api/studio/skill/alg_lin" });
     assert.equal(rBlocked.status, 409);
     assert.ok(rBlocked.json.dependents.req.includes("lim_sub"));
 
-    // DELETE unreferenced der_pow succeeds -> 200 and cleans up files
+    // Create atomic child referencing der_pow via auto.group -> deleting der_pow is blocked with dependents.children
+    const childSkill = {
+      kind: "skill",
+      meta: {
+        id: "der_pow_fact",
+        kind: "skill",
+        strand: "L",
+        topic: "g_lim",
+        title: "Fakta turunan x^2",
+        en: "Derivative fact x^2",
+        description: "",
+        req: [],
+        lv: 3.0,
+        conf: [],
+        auto: { secs: 3, group: "der_pow", grid: [1, 2], probe: false },
+      },
+      questions: [{ kind: "input", prompt: "Turunan $x^2$.", ans: "2x" }],
+    };
+    const rChild = await sendReq(port, { method: "POST", path: "/api/studio/skill", body: JSON.stringify(childSkill) });
+    assert.equal(rChild.status, 201);
+
+    const rParentBlocked = await sendReq(port, { method: "DELETE", path: "/api/studio/skill/der_pow" });
+    assert.equal(rParentBlocked.status, 409);
+    assert.deepEqual(rParentBlocked.json.dependents.children, ["der_pow_fact"]);
+
+    // Delete child first, then parent succeeds -> 200 and cleans up files
+    const rDelChild = await sendReq(port, { method: "DELETE", path: "/api/studio/skill/der_pow_fact" });
+    assert.equal(rDelChild.status, 200);
+
     const rDel = await sendReq(port, { method: "DELETE", path: "/api/studio/skill/der_pow" });
     assert.equal(rDel.status, 200);
     assert.equal(existsSync(join(contentDir, "questions", "der_pow.json")), false);
@@ -492,7 +624,7 @@ describe("studio backend API", () => {
     }
     try {
       const cur = baseCurriculum();
-      cur.nodes.push({ id: "sym_bad", strand: "A", topic: "g_alg", title: "Sym", en: "Sym", description: "", req: [], lv: 1, conf: [] });
+      cur.nodes.push({ id: "sym_bad", kind: "concept", strand: "A", topic: "g_alg", title: "Sym", en: "Sym", description: "", req: [], lv: 1, conf: [] });
       await writeFile(join(contentDir, "curriculum.json"), JSON.stringify(cur, null, 2));
       const r = await sendReq(port, { path: "/api/studio/skill/sym_bad" });
       assert.equal(r.status, 400);
