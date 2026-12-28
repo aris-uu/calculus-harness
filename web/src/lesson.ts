@@ -67,7 +67,7 @@ export async function mountGuided(page: HTMLElement, a: Extract<Activity, { t: "
   const got = (d.value ??= { ok: [], shown: [] }) as { ok: number[]; shown: number[] };
   let input: MathInput | undefined, said = "", done = false, dead = false;
   slot.className = "slot";
-  /** Thinking time of the steps that were right at once, and the basic skills among them that took far too long. */
+  /** Thinking time of the steps that were right at once, and the skills among them that took far too long. */
   const took = new Map<number, number>(), late: string[] = [];
   let whole = !d0?.ms; // a step seen before the page was left has no fair time
   const store = () => { d.ms = time.ms(); if (input) d.lines = input.values().map((x) => ({ l: "", x })); c.save(d); };

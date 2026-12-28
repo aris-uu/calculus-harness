@@ -15,8 +15,8 @@
 .found-st.start { color: var(--md-sys-color-tertiary); }
 
 /* filters are also the legend */
-.graf .filters { flex: none; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; }
-.graf .filters md-chip-set { flex-wrap: nowrap; width: max-content; }
+.graf .filters { flex: none; display: flex; gap: 8px; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; }
+.graf .filters md-chip-set { flex: none; flex-wrap: nowrap; width: max-content; }
 .graf .filters.over { position: absolute; z-index: 2; left: 0; bottom: 8px; max-width: calc(100% - 72px); }
 .graf .filters.over md-filter-chip { background: var(--md-sys-color-surface); border-radius: 8px; }
 
@@ -53,6 +53,13 @@
 .graf.known .node:not(.yes, .unsure, .no) { background: none; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); }
 .graf .node.start { background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); box-shadow: none; }
 .graf .node.sel, .graf.known .node.sel { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: none; }
+/* a skill for speed: a dashed edge and a bolt on the corner */
+.graf .node.skill, .graf.known .node.skill:not(.yes, .unsure, .no) { border: 2px dashed var(--md-sys-color-outline); box-shadow: none; }
+.graf .node.skill.yes { border-color: var(--md-sys-color-on-primary-container); }
+.graf .node.skill.unsure { border-color: var(--md-sys-color-tertiary); }
+.graf .node.skill.start { border-color: var(--md-sys-color-on-tertiary); }
+.graf .node.skill.sel, .graf.known .node.skill.sel { border-color: var(--md-sys-color-on-primary); }
+.graf .node .bolt { position: absolute; top: -8px; right: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
 .graf .node.dim { opacity: .28; }
 .graf .far .node > * { visibility: hidden; }
 .graf .tools { position: absolute; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 2; }
@@ -77,6 +84,10 @@
 .graf .sheet h3 { margin-bottom: 8px; }
 .graf .state { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .graf .state .start { margin-left: 8px; }
+.graf .nature { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; color: var(--md-sys-color-on-surface-variant); }
+.graf .nature .fl { display: inline-flex; align-items: center; gap: 4px; }
+.graf .nature .mark, .graf .nature .fl md-icon { --md-icon-size: 20px; width: 20px; height: 20px; }
+.graf .kind-icon { display: grid; color: var(--md-sys-color-on-surface-variant); }
 .graf article { padding: 12px 0 20px; border-top: 1px solid var(--md-sys-color-outline-variant); display: grid; gap: 12px; }
 .graf article > * { min-width: 0; }
 .graf article .prompt { overflow-x: auto; overflow-y: hidden; }

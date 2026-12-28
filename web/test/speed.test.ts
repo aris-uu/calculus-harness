@@ -50,7 +50,9 @@ test("quick in the test is fluent at once and needs no warm-up; slow gets one", 
   assert.equal(known.filter((k) => l0.fluency(k)!.state === "fluent").length, 0);
   s = play(run({ events, started: s.started, paced: 1 }), l0.known, () => 0.5);
   const l = await learner(g);
-  assert.ok(known.filter((k) => l.fluency(k)!.state === "fluent").length >= 0.9 * known.length);
+  const asked = known.filter((k) => measured(g, s).timed.has(k)); // the questions are limited, so not every skill gets one
+  assert.ok(asked.length >= 45, `${asked.length} of ${known.length} measured`);
+  assert.ok(asked.every((k) => l.fluency(k)!.state === "fluent"));
   assert.ok(!(await today(g)).tasks.some((t) => t.kind === "warm"));
   s = play(run({ events, started: s.started, paced: 1 }), l0.known, () => 6); me = "b"; await log.start();
   const slow = await learner(g);

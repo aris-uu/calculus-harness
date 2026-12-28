@@ -1,5 +1,6 @@
 // The skill graph: columns by prerequisite depth, bands by strand, topics in the last column.
 // Lines are drawn for the selected skill's chain only. A list view shows the same content.
+// The facts of a family are not on it: the family stands for them.
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/chips/assist-chip.js";
 import "@material/web/chips/chip-set.js";
@@ -14,13 +15,13 @@ import "@material/web/tabs/tabs.js";
 import "@material/web/textfield/filled-text-field.js";
 import { html, nothing, render, svg as svgTpl } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import { before, isChoice, loadGraph, loadQuestions, type Graph, type Question, type Skill } from "./data.ts";
+import { before, isAtomic, isChoice, loadGraph, loadQuestions, type Graph, type NodeKind, type Question, type Skill } from "./data.ts";
 import { key } from "./answers.ts";
 import { L, title as named } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Verdict } from "./learn/types.ts";
 import { learn } from "./learning.ts";
-import { goBack } from "./parts.ts";
+import { fluencyMark, fluencyName, goBack, gridSummary, kindName, nodeKindBadge } from "./parts.ts";
 import { STATE, stateIcon } from "./results.ts";
 import { rich, svg, text } from "./tex.ts";
 import "./graph.css";
@@ -31,17 +32,25 @@ const W = 168, HGT = 40, COL = W + 44, ROW = HGT + 8, HEAD = 60, PAD = 20, GAP =
 interface Box { x: number; y: number }
 interface Layout { at: Map<string, Box>; bands: { id: string; y: number; h: number }[]; w: number; h: number }
 
-function layout(g: Graph, ids: Set<string>): Layout {
+/** What stands for a skill on the map: itself, or the family of a fact. */
+const place = (g: Graph, id: string) => { const n = g.byId.get(id); return n && isAtomic(n) && g.byId.has(n.auto!.group!) ? n.auto!.group! : id; };
+/** What each skill on the map needs, among those on it. */
+const needs = (g: Graph) => new Map(g.nodes.filter((n) => !isAtomic(n)).map((n) => [n.id, [...new Set(n.req.map((r) => place(g, r)))].filter((r) => r !== n.id)]));
+
+function layout(g: Graph, req: Map<string, string[]>, ids: Set<string>): Layout {
   const depth = new Map<string, number>();
   const dep = (id: string): number => {
     let d = depth.get(id);
-    if (d === undefined) depth.set(id, (d = Math.max(-1, ...g.byId.get(id)!.req.filter((r) => ids.has(r)).map(dep)) + 1));
+    if (d === undefined) {
+      depth.set(id, 0); // a family that needs what one of its own facts opens must not go round
+      depth.set(id, (d = Math.max(-1, ...req.get(id)!.filter((r) => ids.has(r)).map(dep)) + 1));
+    }
     return d;
   };
   ids.forEach(dep);
   // rows follow neighbours in the same band; those in other bands would only pull everything to one edge
   const near = new Map<string, string[]>([...ids].map((i) => [i, []]));
-  for (const i of ids) for (const r of g.byId.get(i)!.req) if (ids.has(r) && g.byId.get(r)!.strand === g.byId.get(i)!.strand) { near.get(i)!.push(r); near.get(r)!.push(i); }
+  for (const i of ids) for (const r of req.get(i)!) if (ids.has(r) && g.byId.get(r)!.strand === g.byId.get(i)!.strand) { near.get(i)!.push(r); near.get(r)!.push(i); }
 
   const last = Math.max(0, ...depth.values()), at = new Map<string, Box>(), bands: Layout["bands"] = [];
   const cells: { col: string[]; top: number; rows: number }[] = [];
@@ -58,7 +67,7 @@ function layout(g: Graph, ids: Set<string>): Layout {
   }
   const mean = (v: string[], or: number) => { const ys = v.flatMap((i) => at.get(i)?.y ?? []); return ys.length ? ys.reduce((a, b) => a + b) / ys.length : or; };
   /** Puts items as near to their wished row as the order allows. */
-  const place = (want: [string, number][], x: number | undefined, top: number, rows: number) => {
+  const settle = (want: [string, number][], x: number | undefined, top: number, rows: number) => {
     want.sort((a, b) => a[1] - b[1]);
     const r = want.map(([, w]) => Math.round((w - top) / ROW));
     const r0 = [...r];
@@ -68,7 +77,7 @@ function layout(g: Graph, ids: Set<string>): Layout {
     for (let i = r.length - 1; i >= 0; i--) r[i] = Math.min(r[i], i < r.length - 1 ? r[i + 1] - 1 : rows - 1);
     want.forEach(([id], i) => at.set(id, { x: x ?? at.get(id)!.x, y: top + r[i] * ROW }));
   };
-  for (let k = 0; k < 10; k++) for (const c of k % 2 ? [...cells].reverse() : cells) place(c.col.map((id) => [id, mean(near.get(id)!, at.get(id)!.y)]), undefined, c.top, c.rows);
+  for (let k = 0; k < 10; k++) for (const c of k % 2 ? [...cells].reverse() : cells) settle(c.col.map((id) => [id, mean(near.get(id)!, at.get(id)!.y)]), undefined, c.top, c.rows);
 
   return { at, bands, w: PAD + (last + 1) * COL, h: Math.max(HEAD, y - GAP) };
 }
@@ -92,17 +101,18 @@ export async function show(root: HTMLElement, arg: string) {
   render(nothing, root);
   view ??= wide.matches ? "map" : "list";
 
-  const kids = new Map<string, string[]>(g.nodes.map((n) => [n.id, []]));
-  for (const n of g.nodes) for (const r of n.req) kids.get(r)!.push(n.id);
+  const nodes = g.nodes.filter((n) => !isAtomic(n)), req = needs(g), on = (ids: string[]) => [...new Set(ids.map((i) => place(g, i)))];
+  const kids = new Map<string, string[]>(nodes.map((n) => [n.id, []]));
+  for (const [id, rs] of req) for (const r of rs) kids.get(r)!.push(id);
   const gate = new Map(g.gates.map((t) => [t.id, t])), combo = new Map(g.combos.map((c, i) => [c.id, { ...c, i }]));
   const comboQ = new Map(combos.map((q) => [q.id, q]));
-  const full = layout(g, new Set(g.nodes.map((n) => n.id)));
+  const full = layout(g, req, new Set(req.keys()));
 
   let lay = full, only = false, query = "", dead = false;
   let sel: string | undefined;
   let chain = new Set<string>();
   let qs: Question[] | undefined;
-  const filter = new Set<Verdict | "start">();
+  const filter = new Set<Verdict | "start">(), kinds = new Set<NodeKind>();
   const pick = new Map<string, number>(); // question → version shown
   const has = (id: string) => g.byId.has(id) || gate.has(id) || combo.has(id);
   const title = (id: string) => { const n = g.byId.get(id) ?? gate.get(id); return n ? named(n) : `${L("Soal gabungan", "Combined problem")} ${combo.get(id)!.i + 1}`; };
@@ -118,12 +128,12 @@ export async function show(root: HTMLElement, arg: string) {
     return out;
   }
   function select(id: string | undefined, move = true) {
-    if (id && !has(id)) id = undefined;
+    if (id) id = has(id) ? place(g, id) : undefined;
     sel = id; qs = undefined; pick.clear();
     chain = new Set();
     if (id) {
-      const t = gate.get(id), base = t ? t.skills : combo.get(id)?.uses;
-      chain = walk(base ?? [id], (i) => g.byId.get(i)!.req);
+      const t = gate.get(id), base = t ? t.skills : combo.has(id) ? on(combo.get(id)!.uses) : undefined;
+      chain = walk(base ?? [id], (i) => req.get(i)!);
       if (!base) {
         const up = walk([id], (i) => kids.get(i)!);
         up.forEach((i) => chain.add(i));
@@ -139,7 +149,7 @@ export async function show(root: HTMLElement, arg: string) {
     if (id && move) requestAnimationFrame(() => reveal(id!));
   }
   function relayout(fitting = true) {
-    lay = only && sel ? layout(g, new Set([...chain].filter((i) => g.byId.has(i)))) : full;
+    lay = only && sel ? layout(g, req, new Set([...chain].filter((i) => g.byId.has(i)))) : full;
     if (fitting) update();
   }
 
@@ -159,7 +169,7 @@ export async function show(root: HTMLElement, arg: string) {
       const x = Math.max(12, cam!.x + +n.dataset.x! * cam!.k + 12);
       const y = cam!.y + +n.dataset.y! * cam!.k + 6;
       n.style.transform = `translate(${x}px,${y}px)`;
-      n.style.visibility = known && y > h - 76 ? "hidden" : ""; // under the filter chips
+      n.style.visibility = y > h - 76 ? "hidden" : ""; // under the filter chips
     });
   }
   function fly(to: Cam) {
@@ -185,7 +195,7 @@ export async function show(root: HTMLElement, arg: string) {
     fly({ k, x: w / 2 - (b.x + W / 2) * k, y: h / 2 - (b.y + HGT / 2) * k });
   }
   function fit() {
-    const { w, h: h0 } = free(), h = known && h0 === port()!.clientHeight ? h0 - 48 : h0, k = Math.max(K0, Math.min(1, (w - 32) / lay.w, (h - 32) / lay.h));
+    const { w, h: h0 } = free(), h = h0 === port()!.clientHeight ? h0 - 48 : h0, k = Math.max(K0, Math.min(1, (w - 32) / lay.w, (h - 32) / lay.h));
     fly({ k, x: (w - lay.w * k) / 2, y: (h - lay.h * k) / 2 });
   }
   function zoom(f: number, cx?: number, cy?: number, smooth = false) {
@@ -234,9 +244,9 @@ export async function show(root: HTMLElement, arg: string) {
   // ---- canvas ----
 
   const cls = (id: string) => {
-    const s = stateOf(id), hit = !filter.size || (s && filter.has(s)) || (filter.has("start") && starts(id));
+    const s = stateOf(id), hit = passes(id);
     const dim = !hit || (sel && (lay.at.has(sel) || combo.has(sel) || gate.has(sel)) ? !chain.has(id) : false);
-    return `node ${s ?? ""} ${starts(id) ? "start" : ""} ${id === sel ? "sel" : ""} ${dim ? "dim" : ""}`;
+    return `node ${g.byId.get(id)!.kind} ${s ?? ""} ${starts(id) ? "start" : ""} ${id === sel ? "sel" : ""} ${dim ? "dim" : ""}`;
   };
   const line = (a: string, b: string) => {
     const p = lay.at.get(a)!, q = lay.at.get(b)!, x = p.x + W, y = p.y + HGT / 2, Y = q.y + HGT / 2, c = Math.min(90, (q.x - x) / 2 + 10);
@@ -251,7 +261,7 @@ export async function show(root: HTMLElement, arg: string) {
       else if (g.byId.get(a)!.strand === g.byId.get(b)!.strand) all += line(a, b);
       else across += line(a, b);
     };
-    for (const n of g.nodes) for (const r of n.req) add(r, n.id);
+    for (const [id, rs] of req) for (const r of rs) add(r, id);
     return svgTpl`<path class=${sel ? "across back" : "across"} d=${across}/><path class=${sel ? "all back" : "all"} d=${all}/><path class="rest" d=${rest}/><path class="direct" d=${direct}/>`;
   }
   /** Arrow keys: along the prerequisites, or up and down a column. */
@@ -260,7 +270,7 @@ export async function show(root: HTMLElement, arg: string) {
     if (!id) return;
     const a = lay.at.get(id)!, ids = [...lay.at.keys()];
     const near = (v: string[]) => v.filter((i) => lay.at.has(i)).sort((x, y) => Math.abs(lay.at.get(x)!.y - a.y) - Math.abs(lay.at.get(y)!.y - a.y))[0];
-    const to = e.key === "ArrowLeft" ? near(g.byId.get(id)!.req)
+    const to = e.key === "ArrowLeft" ? near(req.get(id)!)
       : e.key === "ArrowRight" ? near(kids.get(id)!)
       : e.key === "ArrowUp" ? near(ids.filter((i) => lay.at.get(i)!.x === a.x && lay.at.get(i)!.y < a.y))
       : e.key === "ArrowDown" ? near(ids.filter((i) => lay.at.get(i)!.x === a.x && lay.at.get(i)!.y > a.y)) : undefined;
@@ -281,10 +291,10 @@ export async function show(root: HTMLElement, arg: string) {
         ${lay.bands.map((b) => html`<div class="band" style="top:${b.y}px;height:${b.h}px;width:${lay.w}px"></div>`)}
         <svg class="lines" width=${lay.w} height=${lay.h} aria-hidden="true">${lines()}</svg>
         ${repeat(ids, (i) => i, (id) => {
-          const b = lay.at.get(id)!, s = stateOf(id);
+          const b = lay.at.get(id)!, s = stateOf(id), kind = g.byId.get(id)!.kind;
           return html`<button class=${cls(id)} data-id=${id} title=${title(id)} style="transform:translate(${b.x}px,${b.y}px)" tabindex=${id === tabbable ? 0 : -1}
-              aria-pressed=${id === sel} aria-label=${s ? `${title(id)}, ${STATE[s].label}` : title(id)}>
-            ${starts(id) ? icon("flag") : s ? icon(STATE[s].icon) : nothing}<span>${title(id)}</span></button>`;
+              aria-pressed=${id === sel} aria-label=${[title(id), kindName(kind), s && STATE[s].label].filter(Boolean).join(", ")}>
+            ${starts(id) ? icon("flag") : s ? icon(STATE[s].icon) : nothing}<span>${title(id)}</span>${kind === "skill" ? html`<i class="bolt">${icon("bolt")}</i>` : nothing}</button>`;
         })}
       </div>
       ${lay.bands.map((b) => html`<div class="band-name title-s" data-x="0" data-y=${b.y}>${named(g.strands.find((s) => s.id === b.id)!)}</div>`)}
@@ -302,8 +312,11 @@ export async function show(root: HTMLElement, arg: string) {
 
   const norm = (s: string) => s.toLowerCase();
   const match = (n: { id: string; title: string; en: string }) => norm(query).split(/\s+/).every((w) => norm(`${n.title} ${n.en} ${n.id}`).includes(w));
-  const passes = (id: string) => !filter.size || filter.has(stateOf(id)!) || (filter.has("start") && starts(id));
+  const isKind = (id: string) => !kinds.size || !g.byId.has(id) || kinds.has(g.byId.get(id)!.kind);
+  const passes = (id: string) => isKind(id) && (!filter.size || filter.has(stateOf(id)!) || (filter.has("start") && starts(id)));
+  const kindIcon = (k: NodeKind) => html`<span slot="start" class="kind-icon" role="img" aria-label=${kindName(k)} title=${kindName(k)}>${icon(k === "skill" ? "bolt" : "bulb")}</span>`;
   const item = (id: string, move = true) => html`<md-list-item type="button" class=${id === sel ? "on" : ""} @click=${() => { if (view === "map") query = ""; select(id, move); }}>
+    ${g.byId.has(id) ? kindIcon(g.byId.get(id)!.kind) : query && view === "map" ? html`<span slot="start" class="kind-icon" role="img" aria-label=${L("Topik", "Topic")} title=${L("Topik", "Topic")}>${icon("book")}</span>` : nothing}
     <div slot="headline">${title(id)}</div>
     ${starts(id) ? html`<span slot="end" class="found-st start" role="img" aria-label=${L("Mulai dari sini", "Start here")} title=${L("Mulai dari sini", "Start here")}>${icon("flag")}</span>` : nothing}
     ${gate.has(id) && stateOf(id) === "no" ? html`<span slot="end" class="found-st no" role="img" aria-label=${L("Belum siap", "Not ready")} title=${L("Belum siap", "Not ready")}>${icon("lock")}</span>` : stateOf(id) ? stateIcon(stateOf(id)!, "end") : nothing}
@@ -311,8 +324,8 @@ export async function show(root: HTMLElement, arg: string) {
   const none = () => html`<p class="none muted">${icon("search")}<span>${L("Tidak ditemukan", "Nothing found")}</span></p>`;
   const lists: Record<Tab, () => unknown> = {
     skills: () => {
-      const all = !!query || !!filter.size;
-      const parts = g.strands.map((s) => ({ s, ns: g.nodes.filter((n) => n.strand === s.id && match(n) && passes(n.id)) })).filter((p) => p.ns.length);
+      const all = !!query || !!filter.size || !!kinds.size;
+      const parts = g.strands.map((s) => ({ s, ns: nodes.filter((n) => n.strand === s.id && match(n) && passes(n.id)) })).filter((p) => p.ns.length);
       return parts.length ? parts.map(({ s, ns }) => {
         const on = all || opened.has(s.id);
         return html`<section>
@@ -335,13 +348,16 @@ export async function show(root: HTMLElement, arg: string) {
   const listing = () => html`
     <md-tabs aria-label=${L("Isi", "Contents")} @change=${(e: Event) => { const t = TABS[(e.target as any).activeTabIndex]?.[0]; if (t && t !== tab) { tab = t; update(); root.querySelector(".rows")?.scrollTo(0, 0); } }}>
       ${TABS.map(([id, label]) => html`<md-primary-tab id="tab-${id}" aria-controls="rows" ?active=${tab === id}>${label}</md-primary-tab>`)}</md-tabs>
-    ${known && tab !== "combos" ? html`<div class="filters">${chips()}</div>` : nothing}
+    ${tab === "skills" || (known && tab === "topics") ? html`<div class="filters">${chips(tab === "skills")}</div>` : nothing}
     <div class="rows" id="rows" role="tabpanel" aria-labelledby="tab-${tab}">${lists[tab]()}</div>`;
-  const chips = () => html`<md-chip-set aria-label=${L("Penguasaan", "State")}>${(["start", "yes", "unsure", "no"] as const).filter((k) => k !== "start" || begin.length).map((k) => html`
+  const chips = (kind = true) => html`${kind ? html`<md-chip-set aria-label=${L("Jenis materi", "Material type")}>${(["concept", "skill"] as const).map((k) => html`
+    <md-filter-chip class=${k} label=${kindName(k)} ?selected=${kinds.has(k)}
+      @click=${(e: Event) => { const on = (e.currentTarget as any).selected; queueMicrotask(() => { on ? kinds.add(k) : kinds.delete(k); update(); }); }}>${icon(k === "skill" ? "bolt" : "bulb", "icon")}</md-filter-chip>`)}</md-chip-set>` : nothing}
+    ${known ? html`<md-chip-set aria-label=${L("Penguasaan", "State")}>${(["start", "yes", "unsure", "no"] as const).filter((k) => k !== "start" || begin.length).map((k) => html`
     <md-filter-chip class=${k} label=${k === "start" ? L("Mulai dari sini", "Start here") : STATE[k].label} ?selected=${filter.has(k)}
-      @click=${(e: Event) => { const on = (e.currentTarget as any).selected; queueMicrotask(() => { on ? filter.add(k) : filter.delete(k); update(); }); }}>${icon(k === "start" ? "flag" : STATE[k].icon, "icon")}</md-filter-chip>`)}</md-chip-set>`;
+      @click=${(e: Event) => { const on = (e.currentTarget as any).selected; queueMicrotask(() => { on ? filter.add(k) : filter.delete(k); update(); }); }}>${icon(k === "start" ? "flag" : STATE[k].icon, "icon")}</md-filter-chip>`)}</md-chip-set>` : nothing}`;
   const results = () => {
-    const hits = [...g.nodes, ...g.gates].filter(match).sort((a, b) => +!norm(named(a)).startsWith(norm(query)) - +!norm(named(b)).startsWith(norm(query))).slice(0, 8);
+    const hits = [...nodes, ...g.gates].filter(match).sort((a, b) => +!norm(named(a)).startsWith(norm(query)) - +!norm(named(b)).startsWith(norm(query))).slice(0, 8);
     return html`<div class="hits">${hits.length ? html`<md-list>${hits.map((n) => item(n.id))}</md-list>` : none()}</div>`;
   };
 
@@ -364,6 +380,13 @@ export async function show(root: HTMLElement, arg: string) {
         : html`<div class="key"><span role="img" aria-label=${L("Jawaban", "Answer")} title=${L("Jawaban", "Answer")}>${icon("check")}</span><div class="scroll">${key(v)}</div></div>`}
     </article>`;
   };
+  /** Set once it goes right: then it says more than the state does. */
+  const quick = (id: string) => { const f = learner.fluency(id); return f?.state === "no" ? undefined : f; };
+  /** What kind of skill it is, how quick it goes, and how far its facts are. */
+  const nature = (n: Skill) => {
+    const f = quick(n.id), facts = gridSummary(g, learner, n.id);
+    return html`<div class="nature label-l">${nodeKindBadge(n.kind)}${f ? html`<span class="fl">${fluencyMark(f.state)}${fluencyName(f.state)}</span>` : nothing}${f?.slow ? html`<span class="fl">${icon("warn")}${L("Melambat", "Slowing down")}</span>` : nothing}${facts ? html`<span>${facts}</span>` : nothing}</div>`;
+  };
   const sheet = () => {
     if (!sel) return nothing;
     const id = sel, n: Skill | undefined = g.byId.get(id), t = gate.get(id), c = combo.get(id), s = stateOf(id);
@@ -371,14 +394,15 @@ export async function show(root: HTMLElement, arg: string) {
       <button class="handle" aria-label=${L("Ubah tinggi", "Change the height")} @pointerdown=${grab} @click=${tall}></button>
       <header><h2 class="title-l">${title(id)}</h2><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${() => select(undefined)}>${icon("close")}</md-icon-button></header>
       <div class="body">
-        ${s ? html`<div class="state label-l">${t && s === "no" ? html`<span class="found-st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: learner.gate(id) === "can" ? L("Sudah bisa", "Can do") : L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
+        ${n ? nature(n) : nothing}
+        ${s && !quick(id) ? html`<div class="state label-l">${t && s === "no" ? html`<span class="found-st no">${icon("lock")}</span>` : stateIcon(s)}${t ? { yes: learner.gate(id) === "can" ? L("Sudah bisa", "Can do") : L("Siap", "Ready"), unsure: STATE.unsure.label, no: L("Belum siap", "Not ready") }[s] : STATE[s].label}
           ${starts(id) ? html`<span class="found-st start">${icon("flag")}</span>${L("Mulai dari sini", "Start here")}` : nothing}</div>` : nothing}
         ${c ? nothing : html`<md-filled-tonal-button href=${t ? `#/topik/${id}` : `#/materi/${id}`}>${t ? L("Buka topik", "Open the topic") : L("Buka materi", "Open the skill")}</md-filled-tonal-button>`}
-        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), n.req)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), [n.topic])}` : nothing}
-        ${t ? chipRow(L("Pelajari dulu", "Learn first"), before(g, t)) : nothing}
-        ${c ? chipRow(L("Materi", "Skills"), c.uses) : nothing}
+        ${n ? html`${chipRow(L("Pelajari dulu", "Learn first"), req.get(id)!)}${chipRow(L("Dipakai untuk", "Used for"), kids.get(id)!)}${chipRow(L("Topik", "Topics"), [n.topic])}` : nothing}
+        ${t ? chipRow(L("Pelajari dulu", "Learn first"), on(before(g, t))) : nothing}
+        ${c ? chipRow(L("Materi", "Skills"), on(c.uses)) : nothing}
         ${t ? nothing : qs ? html`<div class="qs">${qs.map(question)}</div>` : html`<div class="wait"><md-circular-progress indeterminate aria-label=${L("Memuat", "Loading")}></md-circular-progress></div>`}
-        ${n ? chipRow(L("Soal gabungan", "Combined problems"), g.combos.filter((x) => x.uses.includes(id)).map((x) => x.id)) : nothing}
+        ${n ? chipRow(L("Soal gabungan", "Combined problems"), g.combos.filter((x) => on(x.uses).includes(id)).map((x) => x.id)) : nothing}
       </div>
     </aside>`;
   };
@@ -420,7 +444,7 @@ export async function show(root: HTMLElement, arg: string) {
           @click=${() => { view = view === "map" ? "list" : "map"; query = ""; update(); if (view === "map") { if (sel) requestAnimationFrame(() => reveal(sel!)); } }}>${icon(view === "map" ? "list" : "graph")}</md-icon-button>
       </div>
       <div class="main">
-        <div class="stage">${view === "map" ? html`${known ? html`<div class="filters over">${chips()}</div>` : nothing}${canvas()}` : listing()}</div>
+        <div class="stage">${view === "map" ? html`<div class="filters over">${chips()}</div>${canvas()}` : listing()}</div>
         ${sheet()}
       </div>
     </div>`, root);
@@ -430,7 +454,7 @@ export async function show(root: HTMLElement, arg: string) {
   const resize = () => update();
   addEventListener("keydown", esc); addEventListener("resize", resize);
 
-  if (arg && has(arg)) { if (g.byId.has(arg)) opened.add(g.byId.get(arg)!.strand); if (combo.has(arg)) { tab = "combos"; } select(arg, !!cam); }
+  if (arg && has(arg)) { if (g.byId.has(arg)) opened.add(g.byId.get(place(g, arg))!.strand); if (combo.has(arg)) { tab = "combos"; } select(arg, !!cam); }
   else update();
   return () => { dead = true; cancelAnimationFrame(anim); removeEventListener("keydown", esc); removeEventListener("resize", resize); };
 }

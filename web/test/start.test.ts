@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { prepare, probeNodes } from "../src/data.ts";
+import { isAtomic, prepare, probeNodes } from "../src/data.ts";
 import { Engine, type Event } from "../src/engine.ts";
 import * as log from "../src/learn/log.ts";
 import { learner, ready } from "../src/learn/model.ts";
@@ -67,7 +67,8 @@ test("one model: test and practice give one status, and topics, gaps and startin
   const l = await learner(g);
   for (const n of g.nodes) {
     assert.equal(l.known(n.id), l.verdict(n.id) === "yes", n.id);
-    assert.equal(l.verdict(n.id) === undefined, l.status(n.id) === "new", n.id);
+    if (isAtomic(n)) assert.equal(l.known(n.id), l.known(n.auto!.group!), n.id); // an untried fact goes by its family
+    else assert.equal(l.verdict(n.id) === undefined, l.status(n.id) === "new", n.id);
   }
   const start = l.start();
   assert.ok(start.length && start.every((k) => !l.known(k)));

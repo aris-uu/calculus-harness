@@ -183,7 +183,8 @@ async function dashboard(root: HTMLElement, g: Graph) {
       const skills = basics(g, learner), n = skills.filter(x => x.f.state === "fluent").length;
       return html`<ul class="group">${row({ href: "#/keterampilan", start: icon("bolt"), head: L("Otomatisasi", "Automaticity"), sub: L(`${n} dari ${skills.length} lancar`, `${n} of ${skills.length} fluent`), end: icon("right") })}</ul>`;
     }
-    return p?.done ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}</ul>` : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`; };
+    return p?.done ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}</ul>` : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`;
+  };
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const past = () => {
     const [x] = thenNow(learner);

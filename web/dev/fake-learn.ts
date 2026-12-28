@@ -64,9 +64,9 @@ async function build(g: Graph): Promise<Learner> {
     attempts: (s) => (s ? log.filter((a) => a.skills.includes(s)) : log), sessionsThisWeek: () => c.days.filter((d) => midnight().getTime() - d * 864e5 >= monday().getTime()).length,
   };
 }
-/** Some basic skills quick, some slow, some getting slower. */
+/** Some skills quick, some slow, some getting slower. */
 function fluent(g: Graph, s: string, can: boolean): Fluency | undefined {
-  const b = g.byId.get(s)?.basic; if (!b) return undefined;
+  const b = g.byId.get(s)?.auto; if (!b) return undefined;
   const h = hash(s + "f"), at = (d: number, k: number, quick = false) => ({ t: midnight().getTime() - d * 864e5, ms: b.s * 1000 * k, quick });
   if (!can) return { state: "no", days: [], slow: false };
   return h < 0.35 ? { state: "fluent", days: [at(20, 2.4), at(14, 1.7), at(8, 1.1, true), at(3, 0.8, true)], slow: false }

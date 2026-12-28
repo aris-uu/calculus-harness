@@ -278,7 +278,8 @@ function view(g: Graph, r: Replay, now: number): Learner {
     state, p,
     status, known, verdict,
     mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: 3 }),
-    due: () => [...skills.keys()].filter(id => state(id) === "refresh").sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
+    // facts come back in the warm-ups of their family, not one by one
+    due: () => [...skills.keys()].filter(id => state(id) === "refresh" && !isAtomic(g.byId.get(id)!)).sort((a, b) => skills.get(a)!.due! - skills.get(b)!.due!),
     topic(id) {
       const ids = g.topic.get(id)?.skills ?? [];
       const states = ids.map(state), can = states.filter(demonstrated).length;

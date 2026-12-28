@@ -523,6 +523,15 @@ test("a one-minute family warm-up prioritizes slow, missed, unmeasured, then old
   assert.deepEqual(one.queue![0].skills, ["new"]);
 });
 
+test("facts that were practised long ago come back with their family, not in the reviews", async () => {
+  await student();
+  const g = family(), ago = Date.now() - 200 * DAY;
+  for (const id of ["family", "old"]) for (const v of [0, 1, 2]) log.record(attempt({ q: `${id}.0`, v, t: ago + v, skills: [id], labelled: false }));
+  const l = await learner(g);
+  assert.equal(l.state("old"), "refresh");
+  assert.deepEqual(l.due(), ["family"]);
+});
+
 test("replay checkpoints use version 2 for the unified graph", async () => {
   const g = await student();
   for (let i = 0; i < 128; i++) log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"] }));

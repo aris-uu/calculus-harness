@@ -7,7 +7,7 @@ import { key } from "./answers.ts";
 import { pace } from "./basics.ts";
 import { chart } from "./chart.ts";
 import { isAtomic, loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
-import { L, title } from "./i18n.ts";
+import { L, lang, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import { able, learn } from "./learning.ts";
 import { day, fluencyGrid, fluencyMark, fluencyName, go, gridSummary, mark, nodeKindBadge, ofTotal, secs, skillRow, stateName, top } from "./parts.ts";
@@ -58,7 +58,7 @@ export async function show(root: HTMLElement, id: string) {
     render(html`<div class="skill detail">${top({ cls: "w2", back: parent ? `#/materi/${parent.id}` : topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${parent?.id ?? id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
       <div class="pg w2"><div class="read">
         <header>${parent ? html`<a class="title-m" href="#/materi/${parent.id}">${icon("left")}${title(parent)}</a>` : topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
-          <div class="kind label-l">${nodeKindBadge(n.kind)}${n.auto ? html`<span>≤ ${n.auto.s} ${L("dtk", "s")}</span>` : nothing}</div>
+          <div class="kind label-l">${nodeKindBadge(n.kind)}${n.auto ? html`<span>≤ ${n.auto.s.toLocaleString(lang === "en" ? "en-GB" : "id-ID")} ${L("dtk", "s")}</span>` : nothing}</div>
           <p class="state title-m">${f && st !== "refresh" ? html`${fluencyMark(f.state)}${fluencyName(f.state)}` : html`${mark(learner.status(id), m)}${stateName(learner.status(id))}`}${st === "learning" ? html`<span class="muted">${ofTotal(m.wins, m.need)}</span>` : nothing}</p></header>
         ${summary ? html`<section class="family"><h2 class="sec">${L("Grid kefasihan", "Fluency grid")}</h2>
           <p class="body-m muted">${summary}</p>
@@ -70,7 +70,7 @@ export async function show(root: HTMLElement, id: string) {
           ${lesson.g ? html`<div class="plot"></div>` : lesson.f ? html`<div class="pic">${svg(lesson.f)}</div>` : nothing}
           ${lesson.trap ? html`<p class="trap"><span role="img" aria-label=${L("Sering salah", "Common mistake")} title=${L("Sering salah", "Common mistake")}>${icon("warn")}</span><span>${text(lesson.trap)}</span></p>` : nothing}</section>` : nothing}
         ${missing ? html`<p class="body-l muted">${L("Penjelasan gagal dimuat. Periksa koneksimu.", "The explanation didn't load. Check your connection.")}</p>` : example()}
-      </div><div class="near"><div class="acts">${acts}</div>${time()}${links(L("Pelajari dulu", "Learn first"), n.req)}${links(L("Dipakai untuk", "Used for"), opens.slice(0, 4))}</div></div>
+      </div><div class="near"><div class="acts">${acts}</div>${time()}${links(L("Pelajari dulu", "Learn first"), n.req.filter((k) => k !== parent?.id))}${links(L("Dipakai untuk", "Used for"), opens.slice(0, 4))}</div></div>
       <div class="dock">${acts}</div></div>`, root);
   };
   await Promise.all([
