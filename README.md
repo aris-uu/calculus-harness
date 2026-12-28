@@ -13,7 +13,7 @@ npm run build      # static site in web/dist
 npm test           # answer checker and every baked question
 ```
 
-Screens: `#/` start and probe, `#/keterampilan` automaticity skills & fluency grids (`#/dasar` alias), `#/kelola` admin page (Cloudflare only), `#/hasil` results, `#/graf` skill graph with every question and its key.
+Screens: `#/` start and probe, `#/keterampilan` automaticity skills & fluency grids (`#/dasar` alias), `#/latih` 1-minute automaticity speed drills, `#/kelola` admin page (Cloudflare only), `#/hasil` results, `#/graf` skill graph with every question and its key.
 
 ## Names
 
@@ -134,5 +134,4 @@ node sim/report.ts 3 16 20     # simulated students: 3 processes, 16 each, 20 qu
 - When it stops, 7 to 8 in 10 of the suggested starting points are real gaps in simulation (24 students per level, 2026-12-27), and fewer than half are also the right place to start (all prerequisites known). For students who already know nearly all of the course it is about 5 in 10. Treat them as a suggestion to confirm by practice, not a verdict.
 - Compound questions did not make the probe shorter in simulation. See `COST.multi` in `engine.ts`.
 - Anyone can open the answer keys in the skill graph (`#/graf`).
-- There is no practice or teaching yet, only the probe.
 - MathLive is pinned: `mathinput.ts` reads its private caret model. Re-run the checks in `web/dev/mathinput.html` before upgrading.

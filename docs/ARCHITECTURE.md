@@ -39,6 +39,7 @@ Procedural skills have to become quick and automatic, so that they cost no atten
 - **Thinking time** is the longest pause before or while answering (`pauses` in `playerui.ts`), first tries without help only. Nothing is noted for a question that was reopened, or when the pause is over a minute.
 - **First test** (`src/speed.ts`): after the adaptive questions come at most 24 short ones, only on probe-eligible automaticity skills the student knows. The next one is the question that says something about the most skills not measured yet: a quick right answer counts for the automaticity skills inside it too, a slow one only for itself. Kept in the run as `quick`; `paced` when that part is over. Someone who finished the test before this existed gets it from Home (`#/cek/cepat`).
 - **Bisa / Lancar** (`fluency` in `model.ts`): fluent is right and quick in the first test, or on two different days, until practice shows it slow. The limit stretches up to twice for students who are slower throughout. Being slow never holds back a lesson and never counts as a mistake.
+- **Speed drills** run for one minute on demand. Pick a skill or fact at `#/latih/<id>`, mix known skills at `#/latih/campur`, or practise a whole strand at `#/latih/campur/<area>`. Weak cards come first and missed cards come back during the round.
 - **Fill-ins** show the time of each step that was right at once. A skill step that took more than three times its limit goes into the next warm-up.
 - `#/keterampilan` (with `#/dasar` kept as an alias) is the dedicated Automaticity view showing automaticity skills and atomic fluency grids; a node's own page has the times and "Latih 1 menit". `node dev/play.mjs <server> <out> warmup|single|pace|speed` plays them.
 
@@ -73,6 +74,7 @@ The graph (`graph.json`) is the only source for what there is and what comes fir
 | `src/learn/model.ts` | `learner(g): Promise<Learner>`: pure function of probe and attempts, and the **only** source for what a student can do (decided 2026-12-27). Screens, plan, results and map read `status`, `known`, `verdict`, `gate`, `gaps` and `start` from it; none of them runs the engine or sets thresholds |
 | `src/learn/fsrs.ts` | FSRS-7 |
 | `src/learn/plan.ts` | `today()`, `startSession(goal)`, `advance(session, result)`, `detour(...)` |
+| `src/drill.ts`, `src/learn/drill.ts`, `src/typed.ts` | `#/latih` screen and timer, card selection and order, conversion of choice questions to typed answers |
 | `src/player.ts` + `src/problem.ts`, `src/lesson.ts`, `src/warm.ts` | runs a `Session`: warm-up, learn, guided, problem, detour, end screen. Routes `latihan` (current session) and `soal/<qid>/<v>` (shared problem) |
 | `src/home.ts`, `topics.ts`, `skill.ts`, `papers.ts`, `progress.ts`, `basics.ts`, `settings.ts`, `shell.ts` | screens and navigation |
 | `src/classes.ts`, `src/sheet.ts` | lecturer page, printable sheets, quiz builder |
