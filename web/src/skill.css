@@ -1,10 +1,10 @@
-.skill { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.skill.detail { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .skill .read, .skill .near { display: grid; gap: 28px; align-content: start; min-width: 0; }
 .skill .read > *, .skill .near > * { min-width: 0; }
 .skill header { display: grid; gap: 6px; }
-.skill header a { min-width: 48px; color: var(--md-sys-color-primary); text-decoration: none; width: fit-content; padding: 12px 0; margin: -12px 0; }
+.skill header a { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; min-width: 48px; color: var(--md-sys-color-primary); text-decoration: none; width: fit-content; padding: 12px 0; margin: -12px 0; }
 .skill header a:hover { text-decoration: underline; }
-.skill .state { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.skill .state { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
 .skill .lesson { display: grid; gap: 16px; }
 .skill .lesson > * { min-width: 0; }
 .skill .lesson .idea { font-size: 16px; line-height: 28px; max-width: 60ch; text-wrap: pretty; }
@@ -39,3 +39,7 @@
   .skill .near > .acts { display: grid; gap: 8px; }
   .skill .near > .acts > md-filled-button { order: -1; }
 }
+.skill .kind { display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface-variant); }
+.skill .family { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.skill .family .sec { margin: 0; }
+.skill .family > md-filled-tonal-button { justify-self: start; }

@@ -33,7 +33,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   const rules = new Map<string, Lesson>(); // rules of the skills in this question, fetched before anyone asks
   if (!quiet) await Promise.all([...new Set([own, ...(st ?? []).map((_, i) => skillAt(st, i, own))])].filter((k) => c.g.byId.get(k)?.les).map((k) => loadLesson(k).then((l) => { rules.set(k, l); }, () => {})));
   const model: Learner = await learner(c.g);
-  const d = structuredClone(d0 ?? draft0()), m = (d.more ??= {}), time = stopwatch(d.ms), pause = pauses(time), basic = !d0?.ms && a.skills.length === 1 && !!c.g.byId.get(own)?.basic?.q.includes(a.q);
+  const d = structuredClone(d0 ?? draft0()), m = (d.more ??= {}), time = stopwatch(d.ms), pause = pauses(time), basic = !d0?.ms && a.skills.length === 1 && !!c.g.byId.get(own)?.auto?.q.includes(a.q);
   if (sheeted && !m.rows && d.lines.length > 1) { // kept from before the answer had a field of its own
     const old = d.lines.filter((l) => l.x);
     if (d.tries && rowsOf.length) { m.rows = [...old.map(() => -1), -1]; d.lines = [...old, { l: end, x: "" }]; } else d.lines = old.slice(-1);

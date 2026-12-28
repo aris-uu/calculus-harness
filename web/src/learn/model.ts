@@ -1,4 +1,4 @@
-import { before, probeNodes, type Graph } from "../data.ts";
+import { before, isAtomic, isSkill, probeNodes, type Graph } from "../data.ts";
 import { Engine } from "../engine.ts";
 import { history, probe, saveCheckpoint, takeCheckpoint } from "./log.ts";
 import { allowed, LOST, measured, type Timed } from "../speed.ts";
@@ -55,7 +55,7 @@ const cache = new WeakMap<Graph, Replay>();
 const intervalSize = 128;
 // Bump when the evidence rules change. A new graph, probe, timezone, or
 // out-of-order import invalidates the prefix. Attempt ids are immutable.
-const stamp = (g: Graph) => JSON.stringify([1, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
+const stamp = (g: Graph) => JSON.stringify([2, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
 function pack(g: Graph, r: Replay) {
   const { log, data, lost, recovered, ...rest } = r;
   const index = new Map(log.map((a, i) => [a.id, i]));
@@ -123,14 +123,14 @@ export function fast(g: Graph, a: Attempt) {
 /** Notes how long an answer to a basic skill took to think of. */
 function time(g: Graph, r: Replay, a: Attempt) {
   const own = a.skills.length === 1 ? g.byId.get(a.skills[0]) : undefined;
-  if (own?.basic?.q.includes(a.q) && a.think !== undefined && a.think <= LOST && a.help <= 2) {
-    const ok = a.first === "right" && a.out === "right", most = allowed(r.pace, own.basic.s);
+  if (own?.auto?.q.includes(a.q) && a.think !== undefined && a.think <= LOST && a.help <= 2) {
+    const ok = a.first === "right" && a.out === "right", most = allowed(r.pace, own.auto.s);
     (r.data.get(own.id)!.timed ??= []).push({ t: a.t, ms: a.think, ok, quick: ok && a.think <= most, ctx: a.ctx });
-    if (ok) { r.pace.push(a.think / (own.basic.s * 1000)); if (r.pace.length > 40) r.pace.shift(); }
+    if (ok) { r.pace.push(a.think / (own.auto.s * 1000)); if (r.pace.length > 40) r.pace.shift(); }
   }
   // inside a longer problem there is more to think about: only what took far too long says something
   for (const [k, ms] of a.pace ?? []) {
-    const b = g.byId.get(k)?.basic;
+    const b = g.byId.get(k)?.auto;
     if (b && ms <= 3 * LOST) (r.data.get(k)!.timed ??= []).push({ t: a.t, ms, ok: true, quick: ms <= 3 * allowed(r.pace, b.s), step: true });
   }
 }
@@ -258,7 +258,18 @@ function view(g: Graph, r: Replay, now: number): Learner {
     if (s === "learning" && tested.has(id) && !data.get(id)?.gap && b > 0.7) return "placed";
     return s !== "new" || !tested.has(id) ? s : b > 0.7 ? "placed" : b < 0.3 && missed.has(id) ? "missing" : "unsure";
   };
-  const known = (id: string) => { const s = status(id); return s === "placed" || demonstrated(s); };
+  // An untested fact borrows only its family's knowledge, never its speed.
+  // seen includes direct answers (including warm-ups) and diagnosed misses.
+  const inherits = (id: string) => {
+    const auto = g.byId.get(id)?.auto;
+    return auto?.probe === false && !skills.get(id)?.n ? auto.group : undefined;
+  };
+  const known = (id: string): boolean => {
+    const group = inherits(id);
+    if (group) return known(group);
+    const s = status(id);
+    return s === "placed" || demonstrated(s);
+  };
   const verdict = (id: string): Verdict | undefined => {
     const s = status(id);
     return known(id) ? "yes" : s === "missing" ? "no" : s === "new" ? undefined : "unsure";
@@ -283,7 +294,7 @@ function view(g: Graph, r: Replay, now: number): Learner {
       return vs.includes("no") ? "no" : vs.includes("unsure") ? "unsure" : vs.includes(undefined) ? undefined : "yes";
     },
     start() {
-      const open = g.nodes.filter(n => !known(n.id) && verdict(n.id));
+      const open = g.nodes.filter(n => !isAtomic(n) && !known(n.id) && verdict(n.id));
       const there = (k: string) => known(k) || p(k) >= 0.5;
       const first = open.filter(n => p(n.id) < 0.5 && n.req.every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + g.opens.get(n.id)!) })).sort((a, b) => b.w - a.w);
       return first.length ? first.map(x => x.id) : open.filter(n => n.req.every(known)).map(n => n.id).sort((a, b) => p(a) - p(b));
@@ -303,7 +314,12 @@ function view(g: Graph, r: Replay, now: number): Learner {
       roots.forEach(walk);
       return [...lowest].sort((a, b) => Number(!!skills.get(b)?.gap) - Number(!!skills.get(a)?.gap) || p(a) - p(b));
     },
-    fluency: id => g.byId.get(id)?.basic ? fluency(known(id), data.get(id)?.timed) : undefined,
+    fluency(id) {
+      const node = g.byId.get(id);
+      if (!node || !isSkill(node)) return undefined;
+      const group = inherits(id);
+      return group ? { state: known(group) ? "can" : "no", days: [], slow: false } : fluency(known(id), data.get(id)?.timed);
+    },
     fixed: () => [...skills.keys()].filter(id => (skills.get(id)!.passed ?? -Infinity) >= now - 7 * DAY)
       .sort((a, b) => skills.get(b)!.passed! - skills.get(a)!.passed!),
     thenAndNow: () => then.slice(),

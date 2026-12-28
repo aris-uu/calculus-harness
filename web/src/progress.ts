@@ -7,7 +7,7 @@ import { html, nothing, render } from "lit";
 import { given, key } from "./answers.ts";
 import { basics, speeds } from "./basics.ts";
 import { chart } from "./chart.ts";
-import { loadGraph, loadQuestion, type Graph } from "./data.ts";
+import { isAtomic, loadGraph, loadQuestion, type Graph } from "./data.ts";
 import { figuresIn, trusted } from "./figures.ts";
 import { before } from "./home.ts";
 import { L, title } from "./i18n.ts";
@@ -27,7 +27,7 @@ function growth(g: Graph, learner: Learner): { t: number; n: number }[] {
   if (!log.length) return [];
   const wins = new Map<string, number[]>();
   for (const a of log) if (a.first === "right" && a.help < 3) for (const s of a.skills) wins.set(s, [...(wins.get(s) ?? []), a.t]);
-  const when = g.nodes.filter((n) => learner.known(n.id)).map((n) => { const w = wins.get(n.id); return w ? w[Math.min(w.length, learner.mastery(n.id).need) - 1] : 0; });
+  const when = g.nodes.filter((n) => !isAtomic(n) && learner.known(n.id)).map((n) => { const w = wins.get(n.id); return w ? w[Math.min(w.length, learner.mastery(n.id).need) - 1] : 0; });
   const from = Math.max(monday(log[0].t).getTime(), monday().getTime() - 11 * WEEK), out: { t: number; n: number }[] = [];
   for (let t = from; t < Date.now(); t = monday(t + WEEK + DAY / 2).getTime()) out.push({ t, n: when.filter((x) => x < t + WEEK).length });
   return out;
@@ -35,7 +35,7 @@ function growth(g: Graph, learner: Learner): { t: number; n: number }[] {
 interface Folds { open: Set<string>; flip: (k: string) => void }
 /** Every area with its skills. links: to the student's own page of a skill; the admin page has none. */
 export const areaList = (g: Graph, learner: Learner, { open, flip }: Folds, links = true) => html`<ul class="group">${g.strands.map((s) => {
-  const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.status(i)), n = ids.filter((i) => learner.known(i)).length, any = st.some((x) => x !== "new" && x !== "unsure" && x !== "missing"), on = open.has(s.id);
+  const ids = g.nodes.filter((n) => !isAtomic(n) && n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.status(i)), n = ids.filter((i) => learner.known(i)).length, any = st.some((x) => x !== "new" && x !== "unsure" && x !== "missing"), on = open.has(s.id);
   const skill = (i: string) => html`${markOf(learner, i)}<span>${title(g.byId.get(i)!)}</span>`;
   return html`${row({ click: () => flip(s.id), cls: on ? "on" : "", head: html`${title(s)}`, sub: any ? track(st) : undefined, end: html`${n ? html`<span class="n" aria-label=${ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : nothing}<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
     ${on ? html`<li class="in"><ul>${sorted(g, learner, ids).map((i) => html`<li>${links ? html`<a class="mini" href="#/materi/${i}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${skill(i)}</a>` : html`<div class="mini">${skill(i)}</div>`}</li>`)}</ul></li>` : nothing}`;
@@ -74,7 +74,7 @@ export async function show(root: HTMLElement, arg: string) {
   const flip = (k: string) => { open.has(k) ? open.delete(k) : open.add(k); draw(); };
 
   const now = () => {
-    const can = g.nodes.filter((n) => learner.known(n.id)).length, due = learner.due(), p = growth(g, learner), probe = load();
+    const can = g.nodes.filter((n) => !isAtomic(n) && learner.known(n.id)).length, due = learner.due(), p = growth(g, learner), probe = load();
     const past = thenNow(learner), basic = basics(g, learner).map((x) => x.f.state), quick = basic.filter((x) => x === "fluent").length;
     const test = html`<ul class="group">${row(probe?.done ? { href: "#/hasil", start: icon("flag"), head: L("Hasil tes awal", "First test result"), end: icon("right") } : { href: "#/cek", start: icon("flag"), head: probe?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: minutes() })}</ul>`;
     if (!can && !learn.attempts().length) return html`<div class="pg blank"><h2 class="wide">${L("Belum ada latihan", "No practice yet")}</h2>${test}</div>`;
@@ -86,7 +86,7 @@ export async function show(root: HTMLElement, arg: string) {
       ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(safeAttempt(a), safeAttempt(b)))}</div></section>` : nothing}
     </div><div class="col">
       <section><h2 class="sec">${L("Per bidang", "By area")}</h2>${areaList(g, learner, { open, flip })}</section>
-      ${basic.some((x) => x !== "no") ? html`<ul class="group">${row({ href: "#/dasar", start: icon("bolt"), head: L("Keterampilan dasar", "Basic skills"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}
+      ${basic.length ? html`<ul class="group">${row({ href: "#/keterampilan", start: icon("bolt"), head: L("Otomatisasi", "Automaticity"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}
       ${test}
     </div></div>`;
   };

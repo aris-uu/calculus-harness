@@ -60,7 +60,7 @@ export async function show(root: HTMLElement, arg: string) {
     cleanup(); cleanup = () => {};
     const l = await learner(g), pick = () => nextQuick(g, l.known, ses);
     if (!alive) return;
-    const end = () => { ses.paced = 1; save(ses); location.replace(arg === "cepat" ? "#/dasar" : "#/hasil"); };
+    const end = () => { ses.paced = 1; save(ses); location.replace(arg === "cepat" ? "#/keterampilan" : "#/hasil"); };
     const { left } = pick();
     if (!left) return end();
     shown = 0;

@@ -6,11 +6,11 @@ import { html, nothing, render } from "lit";
 import { key } from "./answers.ts";
 import { pace } from "./basics.ts";
 import { chart } from "./chart.ts";
-import { loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
+import { isAtomic, loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import { able, learn } from "./learning.ts";
-import { day, fluencyMark, fluencyName, go, mark, ofTotal, secs, skillRow, stateName, top } from "./parts.ts";
+import { day, fluencyGrid, fluencyMark, fluencyName, go, gridSummary, mark, nodeKindBadge, ofTotal, secs, skillRow, stateName, top } from "./parts.ts";
 import { svg, tex, text } from "./tex.ts";
 import "./skill.css";
 
@@ -20,7 +20,10 @@ export async function show(root: HTMLElement, id: string) {
   const g = await loadGraph(), n = g.byId.get(id);
   if (!n) { location.replace("#/topik"); return; }
   const learner = await learn.learner(g), st = learner.state(id), m = learner.mastery(id), topic = n.topic && g.topic.get(n.topic);
-  const opens = g.nodes.filter((x) => x.req.includes(id)).map((x) => x.id), ready = able(st);
+  const parent = n.auto?.group ? g.byId.get(n.auto.group) : undefined;
+  const summary = gridSummary(g, learner, id);
+  let selected: string | undefined;
+  const opens = g.nodes.filter((x) => !isAtomic(x) && x.req.includes(id)).map((x) => x.id), ready = able(st);
   let lesson: Lesson | undefined, q: Question | undefined, missing = false, plot: { destroy(): void } | undefined, alive = true;
   const fl = learner.fluency(id), f = fl?.state === "no" ? undefined : fl; // how quick, once it goes right
   let shown = 0, at = -1;
@@ -48,14 +51,20 @@ export async function show(root: HTMLElement, id: string) {
       ${p.length > 2 ? chart(p.map((d) => ({ v: d.ms, value: secs(d.ms), when: day(d.t) })), at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}
       ${f.state === "can" && quick ? html`<p class="body-l">${L(`Cepat dan benar di ${quick} hari`, `Quick and right on ${quick} ${quick === 1 ? "day" : "days"}`)}</p>` : nothing}</section>`;
   };
-  const acts = f ? html`<md-text-button class="mid" @click=${() => go({ t: "skill", id })}>${L("Latihan lagi", "Practise again")}</md-text-button><md-filled-button class="mid" @click=${() => go({ t: "warm", id })}>${icon("bolt", "icon")}${L("Latih 1 menit", "Practise 1 minute")}</md-filled-button>` : html`${ready ? html`<md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise again")}</md-filled-button>`
+  const acts = f && !summary ? html`<md-text-button class="mid" @click=${() => go({ t: "skill", id })}>${L("Latihan lagi", "Practise again")}</md-text-button><md-filled-button class="mid" @click=${() => go({ t: "warm", id })}>${icon("bolt", "icon")}${L("Latih 1 menit", "Practise 1 minute")}</md-filled-button>` : html`${ready ? html`<md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan lagi", "Practise again")}</md-filled-button>`
     : html`<md-text-button class="mid" @click=${() => go({ t: "test", id })}>${L("Aku sudah bisa", "I can do this")}</md-text-button><md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${L("Latihan", "Practise")}</md-filled-button>`}`;
   const draw = () => {
     if (!alive) return;
-    render(html`<div class="skill">${top({ cls: "w2", back: topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
+    render(html`<div class="skill detail">${top({ cls: "w2", back: parent ? `#/materi/${parent.id}` : topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${parent?.id ?? id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
       <div class="pg w2"><div class="read">
-        <header>${topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
+        <header>${parent ? html`<a class="title-m" href="#/materi/${parent.id}">${icon("left")}${title(parent)}</a>` : topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
+          <div class="kind label-l">${nodeKindBadge(n.kind)}${n.auto ? html`<span>≤ ${n.auto.s} ${L("dtk", "s")}</span>` : nothing}</div>
           <p class="state title-m">${f && st !== "refresh" ? html`${fluencyMark(f.state)}${fluencyName(f.state)}` : html`${mark(learner.status(id), m)}${stateName(learner.status(id))}`}${st === "learning" ? html`<span class="muted">${ofTotal(m.wins, m.need)}</span>` : nothing}</p></header>
+        ${summary ? html`<section class="family"><h2 class="sec">${L("Grid kefasihan", "Fluency grid")}</h2>
+          <p class="body-m muted">${summary}</p>
+          ${fluencyGrid(g, learner, id, selected, k => { selected = k; draw(); })}
+          <md-filled-tonal-button @click=${() => go({ t: "warm", id })}>${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
+        </section>` : nothing}
         ${lesson ? html`<section class="lesson"><p class="idea">${text(lesson.idea)}</p>
           ${lesson.rule ? html`<div class="rule scroll">${tex(lesson.rule, true)}</div>` : nothing}
           ${lesson.g ? html`<div class="plot"></div>` : lesson.f ? html`<div class="pic">${svg(lesson.f)}</div>` : nothing}

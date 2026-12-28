@@ -1,5 +1,7 @@
 // The model and the planner on a small made-up graph: a <- b <- c, d; an exam problem over c and d.
 import { test } from "node:test";
+import "fake-indexeddb/auto";
+import { pickGridSkills } from "../src/speed.ts";
 import assert from "node:assert/strict";
 import { prepare, type Graph } from "../src/data.ts";
 import * as log from "../src/learn/log.ts";
@@ -411,7 +413,7 @@ test("an unfinished mock is put on hold and picked up where it was", async () =>
 
 const DAY = 864e5;
 /** Skill a becomes a basic one: b's steps use it. */
-const basics = async () => { const g = await student(); g.byId.get("a")!.basic = { q: ["a.0"], s: 4 }; g.byId.get("b")!.drill = ["a"]; g.byId.get("c")!.drill = ["a"]; log.setProfile({ target: { topics: ["t"] } }); return g; };
+const basics = async () => { const g = await student(); Object.assign(g.byId.get("a")!, { kind: "skill", auto: { q: ["a.0"], s: 4 } }); g.byId.get("b")!.drill = ["a"]; g.byId.get("c")!.drill = ["a"]; log.setProfile({ target: { topics: ["t"] } }); return g; };
 const quick = (days: number, secs: number[], o: Partial<Attempt> = {}) => secs.forEach((x, i) => log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"], labelled: false, think: x * 1000, t: Date.now() - days * DAY + i, ...o })));
 
 test("fluent: right and quick on two different days; slow again when it slows down", async () => {
@@ -469,4 +471,68 @@ const draft = { lines: [], at: 0, help: 0, steps: 0, tries: 1, ms: 5, think: 250
   const now: Activity = { t: "problem", q: "a.0", v: 0, skills: ["a"], mode: "warm", labelled: false, why: { t: "warm", by: "c" } }, queue: Session["queue"] = [{ id: "w", kind: "warm", skills: ["a"], minutes: 1, done: false }];
   for (const x of [now, { t: "warmed", skills: ["a"] } as Activity]) readDraft({ user: "x", at: 1, session: { id: "s", goal: { t: "warm", id: "a" }, minutes: 5, started: 1, ms: 0, done: [{ a: now, attempt: "k" }], now: x, open: [], queue, draft } });
   assert.ok(readAttempts({ name: "x", attempts: [a] }).length === 1);
+});
+
+const family = () => prepare({
+  strands: [], gates: [{ id: "s" }], combos: [],
+  nodes: [node("family", 3, [], "s"), ...["fresh", "old", "new", "miss", "slow"].map((id, i) => ({
+    ...node(id, 1, [], "s", false), kind: "skill", auto: { s: 2, q: [`${id}.0`], group: "family", grid: [1, i + 1], probe: false },
+  }))],
+});
+
+test("untouched facts inherit knowledge but no speed until a direct answer or a diagnosed miss", async () => {
+  await student();
+  const g = family();
+  assert.deepEqual((await learner(g)).fluency("new"), { state: "no", days: [], slow: false });
+  wins("family", [[0, false], [1, false], [2, false]]);
+  const before = await learner(g);
+  assert.equal(before.fluency("family"), undefined);
+  assert.ok(before.known("new"));
+  assert.deepEqual(before.fluency("new"), { state: "can", days: [], slow: false });
+  log.record(attempt({ q: "miss.0", v: 0, skills: ["miss"], mode: "warm", ...wrong }));
+  log.record(attempt({ q: "family.0", v: 0, skills: ["family"], failed: ["fresh"], ...wrong }));
+  log.record(attempt({ q: "slow.0", v: 0, skills: ["slow"], mode: "warm", think: 10000 }));
+  const after = await learner(g);
+  assert.ok(after.known("family") && after.known("new"));
+  assert.ok(!after.known("miss") && !after.known("fresh"));
+  assert.equal(after.fluency("miss")?.state, "no");
+  assert.ok(after.fluency("slow")?.slow);
+  assert.ok(before.known("miss"), "older views retain their own evidence count");
+  assert.deepEqual((await today(g)).tasks.find(t => t.kind === "lesson")?.skills, ["family"]);
+});
+
+test("a one-minute family warm-up prioritizes slow, missed, unmeasured, then oldest fluent facts", async () => {
+  await student();
+  const g = family();
+  wins("family", [[0, false], [1, false], [2, false]]);
+  const timed = (id: string, daysAgo: number, think: number) => {
+    for (let v = 0; v < 3; v++) log.record(attempt({ q: `${id}.0`, v, t: Date.now() - daysAgo * DAY + v, skills: [id], mode: "warm", labelled: false, think }));
+  };
+  timed("old", 5, 1000); timed("old", 4, 1000);
+  timed("fresh", 3, 1000); timed("fresh", 2, 1000);
+  timed("slow", 1, 9000);
+  log.record(attempt({ q: "miss.0", v: 0, skills: ["miss"], ...wrong }));
+  const l = await learner(g);
+  assert.equal(l.fluency("old")?.state, "fluent");
+  assert.deepEqual(pickGridSkills(g, l, "family", 5), ["slow", "miss", "new", "old", "fresh"]);
+  const s = await startSession(g, { t: "warm", id: "family" });
+  assert.equal(s.minutes, 1);
+  assert.deepEqual(s.queue![0].skills, ["slow", "miss", "new", "old"]);
+  assert.equal((s.now as P).q, "slow.0");
+  const one = await startSession(g, { t: "warm", id: "new" });
+  assert.deepEqual(one.queue![0].skills, ["new"]);
+});
+
+test("replay checkpoints use version 2 for the unified graph", async () => {
+  const g = await student();
+  for (let i = 0; i < 128; i++) log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"] }));
+  await learner(g);
+  const result = <T>(req: IDBRequest<T>) => new Promise<T>((resolve, reject) => {
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  const db = await result(indexedDB.open("calc-trainer.practice.v1"));
+  const saved = await result(db.transaction("meta").objectStore("meta").get([`s${person}`, "replay"]));
+  db.close();
+  assert.equal(JSON.parse(saved.stamp)[0], 2);
 });

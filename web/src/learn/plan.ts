@@ -1,4 +1,5 @@
-import { loadLesson, loadQuestion, type Exam, type Graph, type Skill } from "../data.ts";
+import { pickGridSkills } from "../speed.ts";
+import { isAtomic, loadLesson, loadQuestion, type Exam, type Graph, type Skill } from "../data.ts";
 import type { QMeta } from "../engine.ts";
 import * as log from "./log.ts";
 import { demonstrated, fast, independent, learner, ready } from "./model.ts";
@@ -18,7 +19,7 @@ function sum(tasks: Task[]) { return tasks.reduce((s, t) => s + t.minutes, 0); }
 const hidden = (g: Graph, k: string) => !!log.profile().hide?.includes(g.byId.get(k)?.topic ?? "");
 /** Every skill, in the order to learn them. The graph alone decides: the more builds on a skill, the earlier it comes, so that what it needs is always before it. But a topic that was begun is finished first, as far as its foundations allow. */
 function route(g: Graph, l: Learner, begun?: string) {
-  const all = g.nodes.filter(n => usable(g, n.id) && !hidden(g, n.id));
+  const all = g.nodes.filter(n => !isAtomic(n) && usable(g, n.id) && !hidden(g, n.id));
   const here = all.filter(n => n.topic === begun && !l.gaps(n.id).some(k => doubted(l, k)));
   return unique([...here, ...all.slice().sort((a, b) => g.opens.get(b.id)! - g.opens.get(a.id)! || a.lv - b.lv)].map(n => n.id));
 }
@@ -197,7 +198,11 @@ async function tasksFor(g: Graph, goal: Goal, l: Learner, minutes: number): Prom
       // a warm-up is for the lesson, so the lesson follows
       return t ? [t, ...(t.kind === "warm" ? tasks.filter(y => y.kind === "lesson" && !y.done) : [])] : [];
     }
-    case "warm": return g.byId.get(goal.id)?.basic ? [task("warm", [goal.id], 1, { t: "goal" })] : [];
+    case "warm": {
+      const ids = g.children.get(goal.id)?.length ? pickGridSkills(g, l, goal.id, 4) : [goal.id];
+      const skills = ids.filter(k => usable(g, k) && g.byId.get(k)?.auto?.q.length);
+      return skills.length ? [task("warm", skills, 1, { t: "goal" })] : [];
+    }
     case "topic":
     case "paper": return lessons(g, l, scope(g, [goal.id]).ids, minutes);
     case "skill": return lessons(g, l, usable(g, goal.id) ? [goal.id] : [], minutes);
@@ -370,7 +375,7 @@ async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> 
   switch (t.kind) {
     case "warm": {
       const { next } = turn(t.skills, warmed(l.attempts(), s), each(t)), y = next && g.byId.get(next);
-      if (y) return problem(g, l, s, { id: y.id, qs: y.qs.filter(q => y.basic!.q.includes(q.id)) }, "warm", why);
+      if (y) return problem(g, l, s, { id: y.id, qs: y.qs.filter(q => y.auto!.q.includes(q.id)) }, "warm", why);
       if (r.stage === "end") return null;
       r.stage = "end";
       finish(l, t); // also when the student stops at the result

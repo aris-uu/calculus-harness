@@ -7,7 +7,7 @@ import "@material/web/tabs/primary-tab.js";
 import "@material/web/tabs/tabs.js";
 import { html, nothing, render } from "lit";
 import { basics, speeds } from "./basics.ts";
-import { loadGraph, loadQuestion, type Graph } from "./data.ts";
+import { isAtomic, loadGraph, loadQuestion, type Graph } from "./data.ts";
 import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
 import { learnerOf } from "./learn/model.ts";
@@ -86,6 +86,7 @@ async function people(root: HTMLElement) {
   const begun = (p: Person) => !!p.run?.events.length || p.answers > 0;
   const draw = () => {
     if (!alive) return;
+    const nodes = g.nodes.filter(n => !isAtomic(n));
     const done = all.filter((p) => p.run?.done).length, active = all.filter((p) => p.last > Date.now() - 7 * 864e5).length;
     // what most students should learn next: missing, with everything before it there
     const missing = new Map<string, number>();
@@ -95,7 +96,7 @@ async function people(root: HTMLElement) {
       ${sums([[L("Mahasiswa", "Students"), all.length], [L("Selesai tes awal", "Finished the first test"), done], [L("Aktif 7 hari ini", "Active in the last 7 days"), active]])}
       ${all.length ? html`<section><div class="who cols label-l" aria-hidden="true"><span>${L("Nama", "Name")}</span><span>${L("Materi bisa", "Skills")}</span><span>${L("Tes awal", "First test")}</span><span>${L("Jawaban latihan", "Practice answers")}</span><span>${L("Terakhir aktif", "Last active")}</span></div>
         <ul class="group">${all.map((p) => {
-          const l = got(p), st = l && g.nodes.map((n) => l.status(n.id)), n = l ? g.nodes.filter((x) => l.known(x.id)).length : 0;
+          const l = got(p), st = l && nodes.map((n) => l.status(n.id)), n = l ? nodes.filter((x) => l.known(x.id)).length : 0;
           return html`<li><a class="row who" href=${personLink(p.id)}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
             <span class="name"><span class="head">${p.name}</span><span class="sub">${p.email}</span></span>
             <span class="can">${!begun(p) ? "–" : st ? html`<b>${n}</b><i>${L("materi bisa", "skills")}</i>${track(st)}` : failed.has(p.id) ? L("Gagal dimuat", "Didn't load") : "…"}</span>
@@ -134,11 +135,11 @@ async function person(root: HTMLElement, id: string) {
     ${xs.length > upto ? html`<md-filled-tonal-button class="mid full" @click=${() => { upto += PAGE; draw(); }}>${L("Lebih lama", "Older")}</md-filled-tonal-button>` : nothing}</div>`;
   const mark = (k: string) => row({ start: markOf(learner, k), head: title(g.byId.get(k)!) });
   const now = () => {
-    const known = g.nodes.filter((n) => learner.known(n.id)).length, basic = basics(g, learner).map((x) => x.f.state), start = p.run?.events.length || log.length ? learner.start().slice(0, 4) : [], due = learner.due();
+    const known = g.nodes.filter((n) => !isAtomic(n) && learner.known(n.id)).length, basic = basics(g, learner).map((x) => x.f.state), start = p.run?.events.length || log.length ? learner.start().slice(0, 4) : [], due = learner.due();
     return html`<div class="pg w2"><div class="col">
       <section class="sum"><p><b class="wide">${known}</b><span class="title-l">${L("materi sudah bisa", "skills they can do")}</span></p></section>
       <ul class="group">${row({ head: L("Tes awal", "First test"), end: test(p.run) })}${row({ head: L("Jawaban latihan", "Practice answers"), end: log.length })}${row({ head: L("Terakhir aktif", "Last active"), end: when(p.last) })}
-        ${row({ head: L("Keterampilan dasar", "Basic skills"), sub: speeds(basic), end: L(`${basic.filter((x) => x === "fluent").length} dari ${basic.length} lancar`, `${basic.filter((x) => x === "fluent").length} of ${basic.length} fluent`) })}</ul>
+        ${row({ head: L("Otomatisasi", "Automaticity"), sub: speeds(basic), end: L(`${basic.filter((x) => x === "fluent").length} dari ${basic.length} lancar`, `${basic.filter((x) => x === "fluent").length} of ${basic.length} fluent`) })}</ul>
       ${start.length ? html`<section><h2 class="sec">${L("Dipelajari berikutnya", "To learn next")}</h2><ul class="group">${start.map(mark)}</ul></section>` : nothing}
       ${due.length ? html`<section><h2 class="sec">${L("Perlu diulang", "Due for review")}<span class="aside">${due.length}</span></h2><ul class="group">${due.slice(0, 4).map(mark)}</ul></section>` : nothing}
     </div><div class="col"><section><h2 class="sec">${L("Per bidang", "By area")}</h2>${areaList(g, learner, { open, flip }, false)}</section></div></div>`;

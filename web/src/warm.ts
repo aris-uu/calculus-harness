@@ -100,7 +100,7 @@ export async function mountWarmed(page: HTMLElement, a: Extract<Activity, { t: "
       end: out || !today ? undefined : seconds(today.ms, last?.ms) });
   };
   let busy = false;
-  const on = async () => { if (busy) return; busy = true; const alone = c.s.goal.t === "warm"; await c.pass(0); if (alone) location.hash = `#/materi/${a.skills[0]}`; else c.next(); };
+  const on = async () => { if (busy) return; busy = true; const goal = c.s.goal; await c.pass(0); if (goal.t === "warm") location.hash = `#/materi/${goal.id}`; else c.next(); };
   const name = to && to.length <= 26 ? L(`Lanjut ke ${lower(to)}`, `On to ${lower(to)}`) : next ? L("Lanjut", "Continue") : L("Selesai", "Done");
   const timed = a.skills.filter((k) => all.some((x) => x.skills[0] === k));
   render(html`${bar({ ...c, progress: () => 1 } as Ctx, { title: label() })}

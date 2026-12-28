@@ -3,7 +3,7 @@ import "@material/web/focus/md-focus-ring.js";
 import "@material/web/iconbutton/icon-button.js";
 import "@material/web/ripple/ripple.js";
 import { html, nothing, svg } from "lit";
-import type { Graph } from "./data.ts";
+import type { Graph, NodeKind, Skill } from "./data.ts";
 import { lang, L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Fluency, Goal, Learner, Status } from "./learn/types.ts";
@@ -35,6 +35,67 @@ export const markOf = (learner: Learner, id: string, cls = "") => mark(learner.s
 /** Fluent: the shape of lasting skills with a bolt. */
 export const fluencyMark = (s: Fluency["state"], cls = "") => { const n = fluencyName(s); return s === "fluent" ? html`<svg class="mark held ${cls}" viewBox="0 0 24 24" role="img" aria-label=${n}><title>${n}</title><path class="fill" d=${COOKIE}/><path class="tick" d="M13.2 6.2L8 13h3.6l-.8 4.8L16 11h-3.6z"/></svg>` : mark(s === "can" ? "can" : "new", undefined, cls); };
 export const fluencyName = (s: Fluency["state"]) => ({ no: L("Belum", "Not yet"), can: L("Bisa", "Can do"), fluent: L("Lancar", "Fluent") })[s];
+export const kindName = (kind: NodeKind) => kind === "skill" ? L("Otomatisasi", "Skill") : L("Konsep", "Concept");
+export const nodeKindBadge = (kind: NodeKind) => html`<span class="node-kind label-l">${icon(kind === "skill" ? "bolt" : "bulb")}${kindName(kind)}</span>`;
+export const kindFilters = (active: NodeKind | undefined, select: (kind?: NodeKind) => void) => html`
+  <div class="chips" role="group" aria-label=${L("Jenis materi", "Material type")}>
+    ${([undefined, "concept", "skill"] as const).map(k => html`<button type="button" class="chip label-l" aria-pressed=${active === k} @click=${() => select(k)}>
+      <md-ripple></md-ripple>${active === k ? icon("check") : nothing}${k ? kindName(k) : L("Semua", "All")}</button>`)}
+  </div>`;
+
+export function gridSummary(g: Graph, learner: Learner, id: string) {
+  const ids = g.children.get(id);
+  if (!ids?.length) return "";
+  const count = ids.filter(k => learner.fluency(k)?.state === "fluent").length;
+  return L(`${count}/${ids.length} fakta lancar`, `${count}/${ids.length} facts fluent`);
+}
+const slowLabel = () => L("Lambat", "Slow");
+const fluencyLabel = (f: Fluency) => f.slow ? `${fluencyName(f.state)} · ${slowLabel()}` : fluencyName(f.state);
+
+/** The coordinates set the order. Operand labels come from the localized fact, even for offset grids. */
+export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selected: string | undefined, onSelect: (id: string) => void) {
+  const ids = g.children.get(groupId);
+  if (!ids?.length) return nothing;
+  const rows = new Map<number, Map<number, Skill>>(), columns = new Map<number, string>(), labels = new Map<number, string>();
+  const strip: Skill[] = [];
+  let operation = "";
+  for (const id of ids) {
+    const n = g.byId.get(id)!, grid = n.auto?.grid;
+    if (!grid) { strip.push(n); continue; }
+    const [r, c] = grid, operands = title(n).match(/(\d+)\s*([×+−–-])\s*(\d+)/);
+    if (!rows.has(r)) rows.set(r, new Map());
+    rows.get(r)!.set(c, n);
+    labels.set(r, operands?.[1] ?? String(r));
+    columns.set(c, operands?.[3] ?? String(c));
+    operation ||= operands?.[2] ?? "";
+  }
+  const cols = [...columns.keys()].sort((a, b) => a - b);
+  const cell = (n: Skill, showTitle = false) => {
+    const f = learner.fluency(n.id)!, label = `${title(n)}: ${fluencyLabel(f)}`;
+    return html`<button type="button" class="fact ${f.state} label-l" aria-pressed=${selected === n.id} aria-label=${label} title=${label} @click=${() => onSelect(n.id)}>
+      <md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${showTitle ? title(n) : nothing}
+      ${f.state === "fluent" ? icon("bolt") : f.state === "can" ? icon("check") : nothing}
+      ${f.slow ? html`<span class="slow">${icon("warn")}</span>` : nothing}</button>`;
+  };
+  const chosen = selected && ids.includes(selected) ? g.byId.get(selected) : undefined;
+  const facts = rows.size > 1 ? strip : ids.map(id => g.byId.get(id)!);
+  return html`<div class="fluency-grid">
+    <div class="legend body-m">${(["fluent", "can", "no"] as const).map(s => html`<span>${fluencyMark(s)}${fluencyName(s)}</span>`)}
+      <span>${icon("warn")}${slowLabel()}</span></div>
+    ${rows.size > 1 ? html`<div class="matrix"><table class="label-l" aria-label=${title(g.byId.get(groupId)!)}>
+      <thead><tr><th>${operation}</th>${cols.map(c => html`<th scope="col">${columns.get(c)}</th>`)}</tr></thead>
+      <tbody>${[...rows].map(([r, row]) => html`<tr><th scope="row">${labels.get(r)}</th>
+        ${cols.map(c => html`<td>${row.has(c) ? cell(row.get(c)!) : nothing}</td>`)}</tr>`)}</tbody>
+    </table></div>` : nothing}
+    ${facts.length ? html`<div class="facts">${facts.map(n => cell(n, true))}</div>` : nothing}
+    ${chosen ? html`<div class="fact-actions">
+      <div aria-live="polite"><b class="title-m">${title(chosen)}</b><p class="body-m">${fluencyLabel(learner.fluency(chosen.id)!)}</p></div>
+      <md-filled-tonal-button @click=${() => go({ t: "warm", id: chosen.id })}>${L("Latih fakta ini", "Practise this fact")}</md-filled-tonal-button>
+      <md-icon-button href="#/materi/${chosen.id}" aria-label=${L("Buka materi", "Open skill")} title=${L("Buka materi", "Open skill")}>${icon("right")}</md-icon-button>
+    </div>` : nothing}
+  </div>`;
+}
+
 const sec = (ms: number) => Math.max(1, Math.round(ms / 1000));
 export const secs = (ms: number) => `${sec(ms)} ${L("detik", "s")}`;
 /** Thinking time, after what it was before. */
