@@ -23,10 +23,18 @@ export interface StudioOptions {
 
 export interface CurriculumStrand { id: string; title: string; en: string }
 export interface CurriculumGate { id: string; title: string; en: string }
-export interface CurriculumBasic { skill: string; qs: string[] | null; secs: number }
+export type NodeKind = "concept" | "skill";
+export interface AutoConfig {
+  secs: number;
+  qs?: string[] | null;
+  group?: string;
+  grid?: [number, number];
+  probe?: boolean;
+}
 export interface CurriculumNode {
-  id: string; strand: string; title: string; en: string;
+  id: string; kind: NodeKind; strand: string; title: string; en: string;
   description?: string; req: string[]; lv: number; conf: string[]; topic: string;
+  auto?: AutoConfig;
 }
 export interface CurriculumCombo { id: string; uses: string[] }
 export interface CurriculumExam { id: string; topics: string[]; uses: string[]; pts: number }
@@ -38,7 +46,6 @@ export interface CurriculumDoc {
   version: number;
   strands: CurriculumStrand[];
   gates: CurriculumGate[];
-  basics: CurriculumBasic[];
   nodes: CurriculumNode[];
   combos: CurriculumCombo[];
   exams: CurriculumExam[];
@@ -283,17 +290,19 @@ function parseCliJson(res: ExecResult, action: string): unknown {
 export function validateCurriculum(doc: unknown): string[] {
   const errs: string[] = [];
   if (!isPlainObject(doc)) return ["Curriculum must be a JSON object"];
-  if (typeof doc.version !== "number" || !Number.isInteger(doc.version) || doc.version < 1) {
-    errs.push("version must be a positive integer");
+  if (doc.version !== 2) {
+    errs.push("version must be 2");
   }
-  for (const key of ["strands", "gates", "basics", "nodes", "combos", "exams", "quizzes"] as const) {
+  if ("basics" in doc && doc.basics !== undefined) {
+    errs.push("Legacy top-level 'basics' is removed in version 2; use node kind='skill' with 'auto'");
+  }
+  for (const key of ["strands", "gates", "nodes", "combos", "exams", "quizzes"] as const) {
     if (!Array.isArray(doc[key])) errs.push(`${key} must be an array`);
   }
   if (errs.length) return errs;
 
   const strands = doc.strands as unknown[];
   const gates = doc.gates as unknown[];
-  const basics = doc.basics as unknown[];
   const nodes = doc.nodes as unknown[];
   const combos = doc.combos as unknown[];
   const exams = doc.exams as unknown[];
@@ -336,6 +345,45 @@ export function validateCurriculum(doc: unknown): string[] {
     nodeIds.add(n.id);
     ownerIds.add(n.id);
 
+    if (n.kind !== "concept" && n.kind !== "skill") {
+      errs.push(`nodes[${i}] (${n.id}): kind must be 'concept' or 'skill'`);
+    } else if (n.kind === "concept") {
+      if ("auto" in n && n.auto !== undefined) {
+        errs.push(`nodes[${i}] (${n.id}): concept nodes must not define 'auto'`);
+      }
+    } else {
+      if (!isPlainObject(n.auto)) {
+        errs.push(`nodes[${i}] (${n.id}): skill nodes require an 'auto' object`);
+      } else {
+        const auto = n.auto;
+        if (typeof auto.secs !== "number" || !Number.isFinite(auto.secs) || auto.secs <= 0) {
+          errs.push(`nodes[${i}] (${n.id}): auto.secs must be a positive finite number`);
+        }
+        if (auto.qs !== undefined && auto.qs !== null) {
+          if (!Array.isArray(auto.qs) || auto.qs.length === 0 || !auto.qs.every((q) => typeof q === "string" && q.trim().length > 0)) {
+            errs.push(`nodes[${i}] (${n.id}): auto.qs must be null or a non-empty string array`);
+          }
+        }
+        if (auto.group !== undefined) {
+          if (typeof auto.group !== "string" || !auto.group.trim()) {
+            errs.push(`nodes[${i}] (${n.id}): auto.group must be a non-empty string`);
+          }
+        }
+        if (auto.grid !== undefined) {
+          if (
+            !Array.isArray(auto.grid) ||
+            auto.grid.length !== 2 ||
+            !auto.grid.every((v) => typeof v === "number" && Number.isInteger(v) && v >= 1)
+          ) {
+            errs.push(`nodes[${i}] (${n.id}): auto.grid must be [row, col] positive integers`);
+          }
+        }
+        if (auto.probe !== undefined && typeof auto.probe !== "boolean") {
+          errs.push(`nodes[${i}] (${n.id}): auto.probe must be a boolean`);
+        }
+      }
+    }
+
     if (typeof n.strand !== "string" || !strandIds.has(n.strand)) errs.push(`nodes[${i}] (${n.id}): unknown strand '${String(n.strand)}'`);
     if (typeof n.topic !== "string" || !gateIds.has(n.topic)) errs.push(`nodes[${i}] (${n.id}): unknown topic '${String(n.topic)}'`);
     if (typeof n.title !== "string" || !n.title.trim()) errs.push(`nodes[${i}] (${n.id}): title is required`);
@@ -347,17 +395,43 @@ export function validateCurriculum(doc: unknown): string[] {
     if (Array.isArray(n.req) && Array.isArray(n.conf)) nodeMap.set(n.id, n as unknown as CurriculumNode);
   }
 
-  // Validate node req/conf references and check for prerequisite cycles.
+  // Validate node req/conf/auto.group references and check for prerequisite & group cycles.
   for (const [id, n] of nodeMap) {
     for (const r of n.req) {
-      if (r === id) errs.push(`Skill '${id}' cannot require itself`);
-      else if (!nodeIds.has(r)) errs.push(`Skill '${id}' references unknown prerequisite '${r}'`);
+      if (r === id) errs.push(`Node '${id}' cannot require itself`);
+      else if (!nodeIds.has(r)) errs.push(`Node '${id}' references unknown prerequisite '${r}'`);
     }
     for (const c of n.conf) {
-      if (c === id) errs.push(`Skill '${id}' cannot list itself in conf`);
-      else if (!nodeIds.has(c)) errs.push(`Skill '${id}' references unknown confusable '${c}'`);
+      if (c === id) errs.push(`Node '${id}' cannot list itself in conf`);
+      else if (!nodeIds.has(c)) errs.push(`Node '${id}' references unknown confusable '${c}'`);
+    }
+    const group = n.kind === "skill" && isPlainObject(n.auto) && typeof n.auto.group === "string" ? n.auto.group : undefined;
+    if (group !== undefined && group.trim()) {
+      if (group === id) errs.push(`Node '${id}' cannot reference itself in auto.group`);
+      else if (!nodeIds.has(group)) errs.push(`Node '${id}' references unknown auto.group '${group}'`);
     }
   }
+
+  const groupColor = new Map<string, 0 | 1 | 2>();
+  const groupStack: string[] = [];
+  const dfsGroup = (id: string) => {
+    groupColor.set(id, 1);
+    groupStack.push(id);
+    const n = nodeMap.get(id);
+    const parent = n?.kind === "skill" && isPlainObject(n.auto) && typeof n.auto.group === "string" ? n.auto.group : undefined;
+    if (parent && parent !== id && nodeMap.has(parent)) {
+      const st = groupColor.get(parent) ?? 0;
+      if (st === 1) {
+        const start = groupStack.indexOf(parent);
+        errs.push(`auto.group cycle detected: ${[...groupStack.slice(start), parent].join(" -> ")}`);
+      } else if (st === 0) {
+        dfsGroup(parent);
+      }
+    }
+    groupStack.pop();
+    groupColor.set(id, 2);
+  };
+  for (const id of nodeMap.keys()) if ((groupColor.get(id) ?? 0) === 0) dfsGroup(id);
 
   const color = new Map<string, 0 | 1 | 2>();
   const stack: string[] = [];
@@ -416,24 +490,6 @@ export function validateCurriculum(doc: unknown): string[] {
     }
     if (typeof x.pts !== "number" || !Number.isFinite(x.pts) || x.pts <= 0) {
       errs.push(`exams[${i}] (${x.id}): pts must be a positive number`);
-    }
-  }
-
-  const basicSkills = new Set<string>();
-  for (let i = 0; i < basics.length; i++) {
-    const b = basics[i];
-    if (!isPlainObject(b) || typeof b.skill !== "string") {
-      errs.push(`basics[${i}] must have string skill`);
-      continue;
-    }
-    if (!nodeIds.has(b.skill)) errs.push(`basics[${i}] references unknown skill '${b.skill}'`);
-    if (basicSkills.has(b.skill)) errs.push(`Duplicate basic skill entry: ${b.skill}`);
-    basicSkills.add(b.skill);
-    if (b.qs !== null && (!Array.isArray(b.qs) || !b.qs.every((q) => typeof q === "string"))) {
-      errs.push(`basics[${i}] (${b.skill}): qs must be null or a string array`);
-    }
-    if (typeof b.secs !== "number" || !Number.isFinite(b.secs) || b.secs <= 0) {
-      errs.push(`basics[${i}] (${b.skill}): secs must be a positive number`);
     }
   }
 
@@ -627,12 +683,12 @@ function findOwner(cur: CurriculumDoc, id: string): { kind: "skill" | "combo" | 
 function findDependents(cur: CurriculumDoc, id: string) {
   const req = cur.nodes.filter((n) => n.id !== id && n.req.includes(id)).map((n) => n.id);
   const conf = cur.nodes.filter((n) => n.id !== id && n.conf.includes(id)).map((n) => n.id);
+  const children = cur.nodes.filter((n) => n.id !== id && n.auto?.group === id).map((n) => n.id);
   const combos = cur.combos.filter((c) => c.uses.includes(id)).map((c) => c.id);
   const exams = cur.exams.filter((x) => x.uses.includes(id)).map((x) => x.id);
-  const basics = cur.basics.filter((b) => b.skill === id).map((b) => b.skill);
   const quizzes = cur.quizzes.filter((q) => q.items.some((it) => it === id || it.split(".")[0] === id)).map((q) => q.id);
-  const total = req.length + conf.length + combos.length + exams.length + basics.length + quizzes.length;
-  return { total, req, conf, combos, exams, basics, quizzes };
+  const total = req.length + conf.length + children.length + combos.length + exams.length + quizzes.length;
+  return { total, req, conf, children, combos, exams, quizzes };
 }
 
 async function listJsonIds(dir: string): Promise<string[]> {

@@ -30,16 +30,17 @@ Wide screens: two columns, navigation rail instead of the bottom bar.
 The bar shows what is still left if all goes well (`ahead` and `measure` in `plan.ts`): it never goes back and is full only at the end.
 Someone who gets the first two independent problems right at a good pace is not made to do more. "Aku sudah bisa" on the first screen starts a test (`Mode "test"`, 2–3 problems without help).
 
-### Warm-up (`Task.kind = "warm"`, `src/warm.ts`, 2026-12-27)
-Basic skills have to become quick, so that they cost no attention inside longer problems.
-- **Which skills**: 50, marked with `basic(...)` in `content/gates.py`, each with the seconds a practised student needs. The build notes which of them a skill's steps use (`drill`).
-- **When**: only if today's lesson leans on basic skills that go right but not quickly, or were not measured in the first test. At most three skills, about 3 minutes, right before that lesson, which follows by itself.
+### Warm-up & Automaticity (`Task.kind = "warm"`, `src/warm.ts`, unified Concept/Skill schema)
+Procedural skills have to become quick and automatic, so that they cost no attention inside longer conceptual problems.
+- **Unified Concept vs. Skill model (`version: 2`)**: Every node in `content/curriculum.json` (`nodes[]`) and `web/public/graph.json` carries `kind: "concept" | "skill"`. Concept nodes (`kind: "concept"`) have no `auto` block; automaticity skills (`kind: "skill"`) carry `auto: { secs, qs?, group?, grid?, probe? }` (replacing the legacy top-level `basics[]` array and `basic` property). The build notes which automaticity skills a node's steps use (`drill`).
+- **Atomic fluency grids & probe exclusion**: Fine-grained fact families (e.g., mental arithmetic / multiplication fact grids) are modeled as `kind: "skill"` nodes referencing their parent family via `auto.group`, positioned in visual fluency matrices via `auto.grid: [row, col]`, and marked `auto.probe: false` so they are excluded from the MCMC diagnostic probe (`Engine`) to keep the adaptive probe fast while still supporting full per-fact fluency tracking and drills.
+- **When**: only if today's lesson leans on automaticity skills that go right but not quickly, or were not measured in the first test. At most three skills, about 3 minutes, right before that lesson, which follows by itself.
 - **How**: mixed short questions, four per skill (five for one skill alone). No clock on the screen, only a progress bar. Right goes on by itself; a tap on an option is the answer. A missed skill comes back after two others. The second miss takes it out: it gets a lesson the next day.
 - **Thinking time** is the longest pause before or while answering (`pauses` in `playerui.ts`), first tries without help only. Nothing is noted for a question that was reopened, or when the pause is over a minute.
-- **First test** (`src/speed.ts`): after the adaptive questions come at most 24 short ones, only on basic skills the student knows. The next one is the question that says something about the most skills not measured yet: a quick right answer counts for the basic skills inside it too, a slow one only for itself. Kept in the run as `quick`; `paced` when that part is over. Someone who finished the test before this existed gets it from Home (`#/cek/cepat`).
+- **First test** (`src/speed.ts`): after the adaptive questions come at most 24 short ones, only on probe-eligible automaticity skills the student knows. The next one is the question that says something about the most skills not measured yet: a quick right answer counts for the automaticity skills inside it too, a slow one only for itself. Kept in the run as `quick`; `paced` when that part is over. Someone who finished the test before this existed gets it from Home (`#/cek/cepat`).
 - **Bisa / Lancar** (`fluency` in `model.ts`): fluent is right and quick in the first test, or on two different days, until practice shows it slow. The limit stretches up to twice for students who are slower throughout. Being slow never holds back a lesson and never counts as a mistake.
-- **Fill-ins** show the time of each step that was right at once. A basic step that took more than three times its limit goes into the next warm-up.
-- `#/dasar` shows all basic skills; a skill's own page has the times and "Latih 1 menit". `node dev/play.mjs <server> <out> warmup|single|pace|speed` plays them.
+- **Fill-ins** show the time of each step that was right at once. A skill step that took more than three times its limit goes into the next warm-up.
+- `#/keterampilan` (with `#/dasar` kept as an alias) is the dedicated Automaticity view showing automaticity skills and atomic fluency grids; a node's own page has the times and "Latih 1 menit". `node dev/play.mjs <server> <out> warmup|single|pace|speed` plays them.
 
 ### Detour
 When a step fails on a lower skill: "Berhenti sebentar: *menjumlah pecahan*" with two buttons, do it now (about 3 minutes) or show this step and go on. Then learn → 2 to 4 short problems → back to the very same line. At most two deep; deeper gaps are given as the step's answer and become a `repair` task for another day.
@@ -92,12 +93,13 @@ The graph (`graph.json`) is the only source for what there is and what comes fir
 ### Source JSON content & Content Studio (2026-12-28)
 
 - Runtime D1 text overrides (`0006_edit.sql`, `copy.ts`, `edits.ts`, `editor.ts`, `texts.json`, `/api/copy`) are removed. Git-tracked source JSON is the single source of truth:
-  - `content/curriculum.json` — strands, topics (`gates`), basics, nodes (skills), combos, exams, quizzes
-  - `content/lessons/<skill_id>.json` — skill lessons
-  - `content/questions/<owner_id>.json` — question templates for skills, combos, and exams
+  - `content/curriculum.json` (`version: 2`) — strands, topics (`gates`), unified curriculum `nodes[]` (`kind: "concept" | "skill"`, with inline `auto: { secs, qs?, group?, grid?, probe? }` on `skill` nodes replacing legacy `basics[]`), combos, exams, quizzes
+  - `content/lessons/<skill_id>.json` — skill/concept lessons
+  - `content/questions/<owner_id>.json` — question templates for concepts, skills, combos, and exams
   - `content/generators/` — registered Python SVG figure and math helpers
   - `content/expressions.py` — strict AST-validated expression evaluator (no raw `eval()`, no `pickle` cache)
   - `content/schema.py` & `content/studio_cli.py` — validation, preview, single-skill build, and generator catalog CLI
+- Content Studio (`#/studio`) provides a unified Concept/Skill node editor (`kind` selector + inline `auto` metadata editor for `secs`, `qs`, `group`, `grid`, and `probe`, with live `req` and `auto.group` cycle detection) and curriculum browser filter chips (`Semua`, `Konsep`, `Keterampilan`, `Fakta atomik`, and `Tanpa pelajaran`).
 - Production Student Administration (`#/kelola`) stays hosted on Cloudflare and never ships Content Studio code. Content Studio (`#/studio`) runs only inside the local Vite dev server (`configureServer`) behind loopback `Host`, `Origin`, and `Sec-Fetch-Site` guards.
 
 ### Interfaces between them
