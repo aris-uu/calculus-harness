@@ -2,7 +2,7 @@
 // People can read back only their own runs. Everyone's are open to the accounts in the ADMINS secret (server/admin.ts), and to `npm run results`, using your own Cloudflare login.
 import { authFor, isOpen, providers, type Env } from "./auth.ts";
 import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readDraft, fields, size, valid } from "./results-format.ts";
-import { admin, edits, isAdmin } from "./server/admin.ts";
+import { admin, isAdmin } from "./server/admin.ts";
 import { extend, readUpload } from "./server/delta.ts";
 import { classes } from "./server/classes.ts";
 
@@ -168,10 +168,6 @@ async function practice(req: Request, env: Env, path: string) {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(req.url);
-    if (pathname === "/api/copy") {
-      if (req.method !== "GET") return end(405);
-      try { return json(await edits(env.DB)); } catch { return end(503); }
-    }
     const managing = pathname.startsWith("/api/admin/");
     if (managing || ["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
       try { return await (managing ? manage : practice)(req, env, pathname); }

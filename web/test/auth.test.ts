@@ -15,7 +15,6 @@ function d1() {
   db.exec(readFileSync(new URL("../migrations/0003_draft.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0004_question_versions.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0005_practice_rate.sql", import.meta.url), "utf8"));
-  db.exec(readFileSync(new URL("../migrations/0006_edit.sql", import.meta.url), "utf8"));
   const st = (sql: string, args: any[] = []): any => {
     const go = () => { const s = db.prepare(sql), a = /\?\d/.test(sql) ? [Object.fromEntries(args.map((v, i) => [`?${i + 1}`, v]))] : args; if (s.columns().length) return { results: s.all(...a), meta: { changes: 0 } }; const r = s.run(...a); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
     return { bind: (...x: any[]) => st(sql, x), run: async () => go(), all: async () => go(), first: async () => go().results[0] ?? null };
@@ -268,15 +267,23 @@ test("admin page: only the listed accounts, and nobody can tell that it is there
   assert.equal((await boss.go("/api/admin/people")).status, 404); // nobody is one until ADMINS is set
   env.ADMINS = ` ${B}, someone-else`;
   assert.equal((await boss.me()).user.admin, true); assert.equal((await a.me()).user.admin, undefined);
-  const edit = (user: string, x: object = {}) => ({ method: "POST", body: { user, at: "t_pow", was: "Turunkan $#a#x$.", now: "Cari turunan $#a#x$.", ...x } });
-  for (const [path, o] of [["people", {}], ["answers?id=" + B, {}], ["edits", {}], ["edit", edit(A)], ["nothing", {}]] as const) {
-    assert.equal((await a.go("/api/admin/" + path, o)).status, 404, path); assert.equal((await no.go("/api/admin/" + path, o)).status, 401, path);
+  const remove = (user: string) => ({ method: "POST", body: { user, code: "ABCDEFGH23" } });
+  for (const [path, o] of [["people", {}], ["answers?id=" + B, {}], ["analytics", {}], ["classes", {}], ["db", {}],
+    ["class/delete", remove(A)], ["edits", {}], ["edit", remove(A)], ["nothing", {}]] as const) {
+    assert.equal((await a.go("/api/admin/" + path, o)).status, 404, path);
+    assert.equal((await no.go("/api/admin/" + path, o)).status, 401, path);
   }
-  assert.equal((await boss.go("/api/admin/edit", edit(A))).status, 403); // another account's tab
-  assert.equal((await boss.go("/api/admin/edit", { ...edit(B), headers: { origin: "https://evil.test" } })).status, 403);
-  assert.equal((await boss.go("/api/admin/edit", { ...edit(B), headers: { "content-type": "text/plain" } })).status, 403);
-  assert.equal((await boss.go("/api/admin/people", { headers: { origin: "https://evil.test" } })).status, 403);
-  assert.equal(env.DB.raw.prepare("SELECT count(*) n FROM edit").get()!.n, 0);
+  for (const b of [boss, a, no]) assert.equal((await b.go("/api/copy")).status, 404);
+  assert.equal((await boss.go("/api/admin/edits")).status, 404);
+  assert.equal((await boss.go("/api/admin/edit", { method: "POST", body: { user: B } })).status, 404);
+  assert.equal((await boss.go("/api/admin/class/delete", remove(A))).status, 403);
+  for (const headers of [{ origin: "https://evil.test" }, { "content-type": "text/plain" }]) {
+    assert.equal((await boss.go("/api/admin/class/delete", { ...remove(B), headers })).status, 403);
+  }
+  for (const path of ["people", "analytics", "classes", "db"]) {
+    assert.equal((await boss.go("/api/admin/" + path, { headers: { origin: "https://evil.test" } })).status, 403);
+    assert.equal((await boss.go("/api/admin/" + path, remove(B))).status, 405);
+  }
 
   await a.save(A, 3);
   const answer = (id: string, item: object, x = {}) => ({ id, t: 1.7e12 + +id.slice(1), q: "t_pow.1", v: 0, item, skills: ["t_pow"], out: "right", first: "right", help: 0, tries: 1, ms: 5, mode: "practice", labelled: true, typed: ["2 x"], ...x });
@@ -286,23 +293,16 @@ test("admin page: only the listed accounts, and nobody can tell that it is there
   assert.equal(people.length, 2);
   assert.equal(p.name, "Mhs 10125001"); assert.equal(p.way, "microsoft"); assert.equal(p.answers, 2); assert.equal(p.run.events.length, 3); assert.ok(p.last > 0);
   assert.equal(people.find((x: any) => x.id === B).run, null);
+  assert.equal(env.DB.raw.prepare("SELECT count(version) AS n FROM attempt_record").get().n, 2);
   const whole = await (await boss.go(`/api/admin/answers?id=${A}&full`)).json() as any; assert.deepEqual(whole.attempts[0].item, typed); assert.equal(whole.more, false);
   const light = (await (await boss.go(`/api/admin/answers?id=${A}`)).json() as any).attempts;
   assert.deepEqual(light[0].item, { p: "", st: [{ k: "t_pow" }, { k: null }] }); assert.ok("o" in light[1].item); assert.equal(light[1].pick, 1);
   assert.equal(light[0].typed, undefined); assert.equal(light[0].first, "right");
+  env.DB.raw.prepare("INSERT INTO attempt_record(owner,id,body) VALUES (?,?,?)").run("u:" + A, "a3", JSON.stringify(answer("a3", typed)));
+  const tail = await (await boss.go(`/api/admin/answers?id=${A}&since=1`)).json() as any;
+  assert.deepEqual(tail.attempts.map((x: any) => x.item), [{ p: "", st: [], o: [] }, light[0].item]);
+  assert.equal(tail.since, 3);
   assert.equal((await boss.go("/api/admin/answers?id=" + A + "&since=x")).status, 400);
-});
-test("edited texts: everyone reads them, faulty ones are refused, the original can come back", async () => {
-  const env = site(), boss = new Browser(env), no = new Browser(env);
-  await boss.signIn("google", goog("boss", "boss@gmail.com")); const user = env.ADMINS = (await boss.me()).user.id;
-  const send = async (x: object) => (await boss.go("/api/admin/edit", { method: "POST", body: { user, at: "t_pow", was: "Turunkan $#a#x$.", ...x } })).status, copy = async () => (await no.go("/api/copy")).json();
-  assert.deepEqual(await copy(), []);
-  for (const now of ["", "Turunkan $x.", "Turunkan $#b#x$.", "<svg onload=alert(1)>", "a <img src=x>", "x".repeat(5000), 5]) assert.equal(await send({ now }), 400, String(now).slice(0, 30));
-  assert.equal(await send({ at: "t pow", now: "x" }), 400); assert.equal(await send({ extra: 1, now: "x" }), 400);
-  assert.equal(await send({ now: "Cari $#a#x$, $x < 3$." }), 204); assert.equal(await send({ now: "Cari turunan $#a#x$." }), 204);
-  assert.deepEqual(await copy(), [{ at: "t_pow", was: "Turunkan $#a#x$.", now: "Cari turunan $#a#x$." }]);
-  assert.equal((await no.go("/api/copy", { method: "POST" })).status, 405);
-  assert.equal(await send({ now: null }), 204); assert.deepEqual(await copy(), []);
 });
 test("D1 shares only immutable items and deletes the last unreferenced version", async () => {
   const env = site(), a = await student(env,1), b = await student(env,2);
@@ -365,4 +365,94 @@ test("anonymous practice retains its lifetime limit", async () => {
   env.DB.raw.exec("UPDATE practice SET n=20000");
   assert.equal((await send("first")).status,204);
   assert.equal((await send("extra")).status,409);
+});
+
+test("admin analytics counts accounts once and buckets practice by UTC day and listed skill", async () => {
+  const env = site(), boss = await student(env, 0), a = await student(env, 1), b = await student(env, 2);
+  env.ADMINS = boss.user;
+  const read = async () => (await boss.b.go("/api/admin/analytics")).json() as Promise<any>;
+  const empty = await read();
+  assert.deepEqual(empty.summary, { students: 3, active7d: 0, active30d: 0, diagnosticDone: 0, attempts: 0, accuracy: null, firstTryAccuracy: null });
+  assert.deepEqual(empty.hardestSkills, []); assert.deepEqual(empty.mostHelped, []); assert.deepEqual(empty.flagged, []);
+  const day = 864e5, today = Math.floor(Date.now() / day) * day, date = (n: number) => new Date(today - n * day).toISOString().slice(0, 10);
+  for (const started of [today - day, today]) assert.equal(await a.b.save(a.user, 1, started, { done: true }), 204);
+  const item = { ...sample, t: today, skills: ["a", "b"] };
+  assert.equal((await a.write("attempts", { attempts: [
+    { ...item, id: "one", out: "right", help: 3, flagged: "private" },
+    { ...item, id: "two", help: 2, flagged: "" },
+    { ...item, id: "three", skills: ["a"], help: 4, t: today - 1 },
+    { ...item, id: "four", skills: ["b", "c"], out: "right", first: "right", help: 1, t: today - 13 * day },
+  ] })).status, 204);
+  assert.equal((await b.write("attempts", { attempts: [{ ...sample, t: today - 15 * day }] })).status, 204);
+  const x = await read();
+  assert.deepEqual(x.summary, { students: 3, active7d: 1, active30d: 2, diagnosticDone: 1, attempts: 5, accuracy: 0.4, firstTryAccuracy: 0.2 });
+  assert.equal(x.daily.length, 14);
+  assert.deepEqual(x.daily[0], { day: date(13), attempts: 1, right: 1, firstRight: 1 });
+  assert.deepEqual(x.daily[1], { day: date(12), attempts: 0, right: 0, firstRight: 0 });
+  assert.deepEqual(x.daily.at(-2), { day: date(1), attempts: 1, right: 0, firstRight: 0 });
+  assert.deepEqual(x.daily.at(-1), { day: date(0), attempts: 2, right: 1, firstRight: 0 });
+  assert.deepEqual(x.hardestSkills, [{ skill: "a", attempts: 3, firstRight: 0, helped: 2, flagged: 2 }, { skill: "b", attempts: 3, firstRight: 1, helped: 1, flagged: 2 }]);
+  assert.deepEqual(x.mostHelped, [{ skill: "a", attempts: 3, helped: 2, avgHelp: 3 }, { skill: "b", attempts: 3, helped: 1, avgHelp: 2 }]);
+  assert.deepEqual(x.flagged, ["a", "b"].map(skill => ({ skill, q: sample.q, count: 2 })));
+  assert.ok(!JSON.stringify(x).includes("private"));
+});
+
+test("admin classrooms count this week's summaries and delete only the selected class", async () => {
+  const env = site(), boss = await student(env, 0), teacher = await student(env, 1), a = await student(env, 2), b = await student(env, 3);
+  env.ADMINS = boss.user;
+  const create = async (title: string) => ((await (await teacher.send("create", { title })).json()) as any).code;
+  const code = await create("Zeta"), other = await create("Alpha"), stale = await create("Beta");
+  for (const [who, room] of [[a, code], [b, code], [a, other]] as const) {
+    assert.equal((await who.send("join", { code: room, alias: null })).status, 200);
+  }
+  assert.equal((await boss.send("join", { code: stale, alias: null })).status, 200);
+  for (const who of [a, b, boss]) {
+    const gaps = (who === a ? ["a", "b"] : ["b"]).map(skill => ({ skill }));
+    assert.equal((await who.send("summary", { summary: { week: weekStart(), gaps, ready: [] } })).status, 204);
+  }
+  env.DB.raw.prepare("UPDATE summary SET week=0 WHERE student=?").run(boss.user);
+  const list = async () => ((await (await boss.b.go("/api/admin/classes")).json()) as any).classes;
+  const rooms = await list();
+  assert.deepEqual(rooms.map((r: any) => r.title), ["Zeta", "Alpha", "Beta"]);
+  assert.deepEqual(rooms[0], { code, title: "Zeta", teacherId: teacher.user, teacherName: "G s1", teacherEmail: "s1@gmail.com",
+    members: 2, activeSummaries: 2, topGaps: [{ skill: "b", n: 2 }, { skill: "a", n: 1 }] });
+  assert.equal(rooms[2].activeSummaries, 0); assert.deepEqual(rooms[2].topGaps, []);
+  const remove = (body: object) => boss.write("admin/class/delete", body);
+  assert.equal((await boss.b.go("/api/admin/class/delete")).status, 405);
+  for (const bad of [{}, { code: 9 }, { code: "abcdefghij" }, { code: "AAAAAAAAA1" }, { code: "' OR 1=1--" }, { code, extra: true }])
+    assert.equal((await remove(bad)).status, 400);
+  assert.equal((await remove({ code })).status, 204);
+  assert.equal((await remove({ code })).status, 404);
+  assert.deepEqual((await list()).map((r: any) => r.code), [other, stale]);
+  assert.equal(env.DB.raw.prepare("SELECT count(*) AS n FROM member WHERE code=?").get(code).n, 0);
+  const hasSummary = (id: string) => !!env.DB.raw.prepare("SELECT 1 FROM summary WHERE student=?").get(id);
+  assert.ok(hasSummary(a.user)); assert.ok(!hasSummary(b.user));
+});
+
+test("admin database counts payload bytes, shared items, remaining allowance and near-cap guests", async () => {
+  const env = site(), boss = await student(env, 0), a = await student(env, 1), db = env.DB.raw;
+  env.ADMINS = boss.user;
+  const read = async () => (await boss.b.go("/api/admin/db")).json() as Promise<any>;
+  const empty = await read();
+  assert.equal(empty.dedup.dedupRatio, 0); assert.deepEqual(empty.rateLimits, []);
+  const item = { p: "π", a: ["2"] }, one = { ...sample, item }, two = { ...one, id: "a2" };
+  assert.equal((await a.write("attempts", { attempts: [one, two] })).status, 204);
+  db.prepare("INSERT INTO attempt_record(owner,id,body) VALUES (?,?,?)").run("u:" + a.user, "a3", JSON.stringify({ ...one, id: "a3" }));
+  db.prepare("UPDATE practice SET refill_at=unixepoch()+230 WHERE account=?").run(a.user);
+  db.prepare("INSERT INTO practice(owner,account,refill_at) VALUES (?,?,unixepoch()+100)").run("u:" + boss.user, boss.user);
+  db.exec("INSERT INTO practice(owner,name,n) VALUES ('n:visitor','Visitor',15000),('n:guest','Guest',14999)");
+  const x = await read(), tables = Object.fromEntries(x.tables.map((r: any) => [r.name, r.rows]));
+  assert.deepEqual(tables, { user: 2, session: 2, account: 2, run: 0, runs: 0, practice: 4, attempt_record: 3, question_version: 1,
+    draft: 0, classroom: 0, member: 0, summary: 0, join_limit: 0 });
+  const bytes = Buffer.byteLength(JSON.stringify(item));
+  const record = db.prepare("SELECT sum(length(CAST(body AS BLOB))) AS n FROM attempt_record").get().n;
+  assert.deepEqual(x.dedup, { totalAttempts: 3, inlineAttempts: 1, versionedAttempts: 2, uniqueVersions: 1, attemptRecordBytes: record,
+    questionVersionBytes: bytes, estimatedInlineBytes: record + 2 * bytes, estimatedSavedBytes: bytes, dedupRatio: bytes / (record + 2 * bytes) });
+  assert.deepEqual(x.anonymousNearCap, [{ owner: "n:visitor", name: "Visitor", attempts: 15000 }]);
+  assert.deepEqual(x.rateLimits.map((r: any) => [r.account, r.throttled]), [[a.user, true], [boss.user, false]]);
+  assert.ok(x.rateLimits[0].secondsLeft <= 230 && x.rateLimits[0].secondsLeft > 200);
+  assert.equal(x.rateLimits[0].refillAt, db.prepare("SELECT refill_at FROM practice WHERE account=?").get(a.user).refill_at);
+  assert.deepEqual(x.topAccounts[0], { account: a.user, email: "s1@gmail.com", name: "G s1", attempts: 3 });
+  db.exec("UPDATE practice SET refill_at=unixepoch()");
+  assert.deepEqual((await read()).rateLimits, []);
 });

@@ -5,6 +5,7 @@
 import { createHmac } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { weekStart } from "../src/class-data.ts";
 import { Engine } from "../src/engine.ts";
 import { full, prepare, probeNodes } from "../src/data.ts";
 const [dir, port = "8799"] = process.argv.slice(2), secret = "local-test-only-0123456789abcdef0123456789";
@@ -30,10 +31,18 @@ people.forEach(([name, level, tests, answers], i) => {
   for (let k = 0; k < answers; k++) {
     const n = near[Math.floor(k / 4) % near.length], q = n.qs.filter((x) => x.kind === "input" || x.kind === "mc")[0]; if (!q) continue;
     const vi = k % q.n, v = questions(q.id).v[vi], o = rnd() < 0.7 ? "right" : "wrong", t = Math.round(started + DAY + (k / answers) * (now - started - 1.2 * DAY));
-    const a = { id: `s${i}-${k}`, t, q: q.id, v: vi, item: v, skills: [n.id], out: o, first: o, help: 0, tries: 1, ms: 25000, mode: "practice", labelled: k % 2 === 0, ...("o" in v ? { pick: o === "right" ? 0 : 1 } : { typed: [o === "right" ? v.a[0] : "x+1"] }) };
-    out.push(`INSERT INTO attempt_record(owner,id,body) VALUES (${str("u:" + id)},${str(a.id)},${str(JSON.stringify(a))});`);
+    const a = { id: `s${i}-${k}`, t, q: q.id, v: vi, item: v, skills: [n.id], out: o, first: k % 5 ? o : "wrong", help: k % 5 ? 0 : 3, ...(k % 19 ? {} : { flagged: "uji" }), tries: 1, ms: 25000, mode: "practice", labelled: k % 2 === 0, ...("o" in v ? { pick: o === "right" ? 0 : 1 } : { typed: [o === "right" ? v.a[0] : "x+1"] }) };
+    out.push(`INSERT INTO incoming_attempt(owner,id,body,version) VALUES (${str("u:" + id)},${str(a.id)},${str(JSON.stringify(a))},${str(q.id + ":" + vi)});`);
   }
 });
+out.push("INSERT INTO classroom VALUES ('ABCDEFGH23','u0','Kalkulus I'),('ABCDEFGH24','u1','Kalkulus II');",
+  "INSERT INTO practice(owner,name,n) VALUES ('n:uji','Uji',18000);",
+  "UPDATE practice SET refill_at=unixepoch()+240 WHERE account='u3';");
+for (const student of ["u1", "u2", "u3"]) {
+  const gaps = [{ skill: g.nodes[1].id }, { skill: g.nodes[2].id }];
+  out.push(`INSERT INTO member(code,student) VALUES ('ABCDEFGH23',${str(student)});`,
+    `INSERT INTO summary VALUES (${str(student)},${weekStart(now)},${str(JSON.stringify(gaps))},'[]',${now});`);
+}
 const token = "localtesttoken0123456789abcdefgh";
 out.push(`INSERT INTO session(id,expiresAt,token,createdAt,updatedAt,userId) VALUES ('s0',${str(day(-20))},${str(token)},${str(day(0))},${str(day(0))},'u0');`);
 mkdirSync(dir, { recursive: true });
