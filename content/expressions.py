@@ -12,17 +12,29 @@ SYM.update(th=sp.Symbol("theta"), theta=sp.Symbol("theta"), alpha=sp.Symbol("alp
 FUNCTIONS = {name: getattr(sp, name) for name in "sin cos tan sec csc cot exp log sqrt Abs".split()}
 CONSTANTS = {name: getattr(sp, name) for name in ("pi", "E", "I", "oo", "nan")}
 MAX_BITS = 16384
+MAX_OPS = 2000
+MAX_EXPAND_TERMS = 512
+
+
+def _max_bits(value):
+    if isinstance(value, bool):
+        return 0
+    if isinstance(value, (int, sp.Integer)):
+        return int(value).bit_length()
+    if isinstance(value, sp.Rational):
+        return max(int(value.p).bit_length(), int(value.q).bit_length())
+    if isinstance(value, sp.Basic):
+        return max((_max_bits(atom) for atom in value.atoms(sp.Integer, sp.Rational)), default=0)
+    if isinstance(value, (tuple, list)):
+        return max((_max_bits(item) for item in value), default=0)
+    return 0
 
 
 def _check_size(value):
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, (int, sp.Integer)):
-        if int(value).bit_length() > MAX_BITS:
-            raise ValueError("integer too large")
-    elif isinstance(value, sp.Rational):
-        if max(int(value.p).bit_length(), int(value.q).bit_length()) > MAX_BITS:
-            raise ValueError("rational too large")
+    if _max_bits(value) > MAX_BITS:
+        raise ValueError("number too large")
+    if isinstance(value, sp.Basic) and sp.count_ops(value) > MAX_OPS:
+        raise ValueError("expression too large")
     return value
 
 
@@ -30,25 +42,60 @@ def _power(a, b):
     limit = 20000 if isinstance(a, sp.Symbol) else 1000
     if isinstance(b, (int, float, sp.Number)) and abs(b) > limit:
         raise ValueError("exponent too large")
+    base_bits = _max_bits(a)
+    exp_ceil = None
     if isinstance(b, (int, sp.Integer)) and not isinstance(b, bool):
-        exp = abs(int(b))
-        if isinstance(a, (int, sp.Integer)) and not isinstance(a, bool):
-            if int(a).bit_length() * exp > MAX_BITS:
-                raise ValueError("power too large")
-        elif isinstance(a, sp.Rational):
-            if max(int(a.p).bit_length(), int(a.q).bit_length()) * exp > MAX_BITS:
-                raise ValueError("power too large")
+        exp_ceil = abs(int(b))
+    elif isinstance(b, sp.Rational):
+        exp_ceil = (abs(int(b.p)) + abs(int(b.q)) - 1) // abs(int(b.q))
+    elif isinstance(b, (float, sp.Float)) and not isinstance(b, bool):
+        fb = abs(float(b))
+        if math.isfinite(fb):
+            exp_ceil = math.ceil(fb)
+    if exp_ceil is not None and base_bits > 0 and base_bits * exp_ceil > MAX_BITS:
+        raise ValueError("power too large")
     return _check_size(a ** b)
+
+
+def _est_terms(node, limit=MAX_EXPAND_TERMS):
+    if isinstance(node, sp.Add):
+        total = 0
+        for arg in node.args:
+            total += _est_terms(arg, limit)
+            if total > limit:
+                raise ValueError("expansion produces too many terms")
+        return total
+    if isinstance(node, sp.Mul):
+        prod = 1
+        for arg in node.args:
+            prod *= _est_terms(arg, limit)
+            if prod > limit:
+                raise ValueError("expansion produces too many terms")
+        return prod
+    if isinstance(node, sp.Pow) and isinstance(node.exp, (int, sp.Integer)):
+        exp = int(node.exp)
+        if isinstance(node.base, sp.Add) and abs(exp) > 20:
+            raise ValueError("polynomial expansion degree too large")
+        if _max_bits(node.base) * abs(exp) > MAX_BITS:
+            raise ValueError("power too large")
+        if exp >= 0:
+            k = _est_terms(node.base, limit)
+            if k > 1 and exp > 0:
+                est = math.comb(exp + k - 1, k - 1)
+                if est > limit:
+                    raise ValueError("expansion produces too many terms")
+                return est
+        return 1
+    return 1
 
 
 def _expand(expr):
     if not isinstance(expr, sp.Basic):
         raise ValueError("expand requires a mathematical expression")
+    _check_size(expr)
     if sp.count_ops(expr) > 200:
         raise ValueError("expression too complex to expand")
-    for p in expr.atoms(sp.Pow):
-        if isinstance(p.base, sp.Add) and isinstance(p.exp, (int, sp.Integer)) and abs(int(p.exp)) > 20:
-            raise ValueError("polynomial expansion degree too large")
+    _est_terms(expr, MAX_EXPAND_TERMS)
     return _check_size(sp.expand(expr))
 
 
@@ -171,12 +218,9 @@ def _run(node, env, symbolic):
             raise ValueError("arithmetic requires numbers")
         if (isinstance(a, set) or isinstance(b, set)) and (symbolic or type(node.op) is not ast.BitAnd):
             raise ValueError("arithmetic requires numbers")
-        if type(node.op) is ast.Mult and not isinstance(a, bool) and not isinstance(b, bool):
-            if isinstance(a, (int, sp.Integer, sp.Rational)) and isinstance(b, (int, sp.Integer, sp.Rational)):
-                ap, aq = (int(a), 1) if isinstance(a, (int, sp.Integer)) else (int(a.p), int(a.q))
-                bp, bq = (int(b), 1) if isinstance(b, (int, sp.Integer)) else (int(b.p), int(b.q))
-                if ap.bit_length() + bp.bit_length() > MAX_BITS or aq.bit_length() + bq.bit_length() > MAX_BITS:
-                    raise ValueError("multiplication too large")
+        if type(node.op) is ast.Mult and not isinstance(a, (bool, set)) and not isinstance(b, (bool, set)):
+            if _max_bits(a) + _max_bits(b) > MAX_BITS:
+                raise ValueError("multiplication too large")
         return _check_size(BINARY[type(node.op)](a, b))
     if kind is ast.UnaryOp:
         return UNARY[type(node.op)](run(node.operand))

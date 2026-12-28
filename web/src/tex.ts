@@ -5,7 +5,7 @@ import { html, type TemplateResult } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 
 const TAP_NAME = /^[a-zA-Z0-9_-]{1,40}$/;
-const BAD_SVG = /<(?:script|foreignObject|iframe|object|embed|style|link|meta|form|base|a|input|button|textarea|select|animate|set|use)\b|\bon[a-z]+\s*=|\bstyle\s*=|javascript:|data:|xlink:href|\bhref\s*=/i;
+const BAD_SVG = /<(?:script|foreignObject|iframe|object|embed|style|link|meta|form|base|a|input|button|textarea|select|animate[a-z]*|set|use)\b|\bon[a-z]+\s*=|\bstyle\s*=|javascript:|data:|xlink:href|\bhref\s*=/i;
 
 /** \\htmlData marks the parts of a formula that can be tapped (kinds/tap.ts); nothing else that could touch the page is allowed. */
 export function trustHtmlData(c: { command: string; attributes?: Record<string, unknown> }): boolean {
@@ -17,11 +17,11 @@ export function trustHtmlData(c: { command: string; attributes?: Record<string, 
 }
 export const isSafeSvg = (s: unknown): s is string =>
   typeof s === "string" &&
-  s.startsWith("<svg") &&
+  /^<svg(?=[\s>])/.test(s) &&
   s.endsWith("</svg>") &&
   !BAD_SVG.test(s) &&
-  !/<svg\b/i.test(s.slice(4)) &&
-  !/<\/svg>/i.test(s.slice(0, -6));
+  !/<svg(?=$|[\s>/])/i.test(s.slice(4)) &&
+  !/<\/svg(?=$|[\s>/])/i.test(s.slice(0, -6));
 
 export const tex = (s: string, display = false) =>
   unsafeHTML(katex.renderToString(s, {

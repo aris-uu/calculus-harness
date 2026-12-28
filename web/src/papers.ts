@@ -9,6 +9,7 @@ import type { MdOutlinedTextField } from "@material/web/textfield/outlined-text-
 import { html, nothing, render } from "lit";
 import { given, key } from "./answers.ts";
 import { loadGraph, loadQuestions, type Graph, type Paper, type Variant } from "./data.ts";
+import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Attempt, Learner, Profile } from "./learn/types.ts";
@@ -84,7 +85,8 @@ async function outcome(root: HTMLElement, g: Graph, learner: Learner, p: Paper) 
   const mock = last(g, p)!, items = p.items.filter((i) => mock.has(i)), lost = items.filter((i) => mock.get(i)!.first !== "right");
   const seen = [...new Set(items.flatMap((i) => mock.get(i)!.failed ?? (lost.includes(i) ? g.exam.get(i)!.uses : [])))].filter((s) => g.byId.has(s) && !able(learner.state(s)));
   const yes = [...new Set(items.filter((i) => !lost.includes(i)).flatMap((i) => g.exam.get(i)!.uses))].filter((s) => g.byId.has(s) && learner.known(s));
-  const answers = html`<ol class="marked">${items.map((i) => { const a = mock.get(i)!, ok = a.first === "right"; return html`<li class=${ok ? "right" : "wrong"}>
+  const own = new Map(await Promise.all(items.map(async (i) => [i, figuresIn(await loadQuestions(i).catch(() => []))] as const)));
+  const answers = html`<ol class="marked">${items.map((i) => { const raw = mock.get(i)!, a = { ...raw, item: trusted(raw.item, own.get(i) ?? new Set(), L("(gambar)", "(figure)")) }, ok = a.first === "right"; return html`<li class=${ok ? "right" : "wrong"}>
     <span class="no" role="img" aria-label="${p.items.indexOf(i) + 1}, ${ok ? L("benar", "right") : L("belum tepat", "not right")}">${ok ? icon("check") : icon("close")}</span>
     <div><p class="ask">${text(a.item.p)}</p>${a.item.f ? svg(a.item.f) : nothing}${ok ? nothing : html`<div class="mine scroll"><span class="label-l">${L("Jawabanmu", "Your answer")}</span>${given(a)}</div>`}<div class="key scroll"><span class="label-l">${L("Kunci", "Solution")}</span>${key(a.item)}</div></div></li>`; })}</ol>`;
   render(html`<div class="papers">${top({ cls: "w2", back: `#/kuis/${p.id}`, title: `${L("Simulasi", "Practice test")} ${title(p)}` })}<div class="pg w2"><div class="col">

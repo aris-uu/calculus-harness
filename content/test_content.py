@@ -77,14 +77,31 @@ class Expressions(unittest.TestCase):
         with self.assertRaises(ValueError):
             dsl.ev("Eq(d, 0)", {"d": {1, 2}})
 
-        # REV-03: Rational exponentiation, expand degree, repeated squaring, and denominator check
+        # REV-03: Rational/Mul/expand DoS bypasses and denominator check
         with self.assertRaises(ValueError):
             dsl.ev("((Rational(2, 3)**1000)**1000)", {})
         with self.assertRaises(ValueError):
+            dsl.ev("((2**1000)**16 * x)**100", {})
+        with self.assertRaises(ValueError):
+            dsl.ev("(2 * (2**1000)**15)**Rational(999, 2)", {})
+        with self.assertRaises(ValueError):
             dsl.ev("expand((x+y+z)**25)", {})
         with self.assertRaises(ValueError):
-            dsl.compile_question("test", dict(kind="input", prompt="x", ans="c",
-                                              let={"a": "2**10000", "b": "a*a", "c": "b*b"}))
+            dsl.ev("expand((x+1)*(y+1)*(z+1)*(t+1)*(u+1)*(h+1)*(k+1)*(n+1)*(r+1)*(s+1))", {})
+        with self.assertRaises(ValueError):
+            dsl.ev("expand((x+y+z+t+u+v+w+p+q+r)**20)", {})
+        with self.assertRaises(ValueError):
+            dsl.ev("expand((x+y+z)**10 * (t+u+v)**10)", {})
+        with self.assertRaises(ValueError):
+            dsl.ev("expand(((2**1000)**16 + x)**20)", {})
+        # Exercise ast.Mult directly: a is valid (< MAX_BITS), a*a overflows
+        self.assertGreater(int(dsl.ev("(2**1000)**10", {})), 0)
+        with self.assertRaises(ValueError):
+            dsl.compile_question("test", dict(kind="input", prompt="x", ans="b",
+                                              let={"a": "(2**1000)**10", "b": "a*a"}))
+        with self.assertRaises(ValueError):
+            dsl.compile_question("test", dict(kind="input", prompt="x", ans="b",
+                                              let={"a": "(2**1000)**10 * x", "b": "a*a"}))
         self.assertTrue(dsl._is_terminating(1))
         self.assertTrue(dsl._is_terminating(2 ** 200 * 5 ** 200))
         self.assertFalse(dsl._is_terminating((10 ** 60) + 3))
@@ -192,10 +209,17 @@ class Studio(unittest.TestCase):
             schema.validate_question(dict(kind="input", prompt="x", ans="1", fig=bad_svg))
         with self.assertRaises(schema.Invalid):
             schema.validate_question(dict(kind="mc", prompt="x", right=bad_svg, wrongs=["1"]))
-        with self.assertRaises(schema.Invalid):
-            schema.validate_question(dict(kind="input", prompt="x", ans="1", fig='<svg style="x:1"></svg>'))
-        with self.assertRaises(schema.Invalid):
-            schema.validate_question(dict(kind="input", prompt="x", ans="1", fig='<svg></svg><svg></svg>'))
+        for bad in (
+            '<svg style="x:1"></svg>',
+            '<svg></svg><svg></svg>',
+            '<svg></svg ><img src=x></svg>',
+            '<svg></svg/x><div>x</div></svg>',
+            '<svgx><img src=x></svg>',
+            '<svg><animateTransform attributeName=transform/></svg>',
+            '<svg><animateMotion/></svg>',
+        ):
+            with self.subTest(bad=bad), self.assertRaises(schema.Invalid):
+                schema.validate_question(dict(kind="input", prompt="x", ans="1", fig=bad))
         svg = generators.resolve_figure({"$gen": "rtri", "args": {"base": '"<a&b>\''}}, {})
         self.assertIn("&quot;&lt;a&amp;b&gt;&#x27;", svg)
         with self.assertRaises(ValueError):

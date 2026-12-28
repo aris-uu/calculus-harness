@@ -506,6 +506,11 @@ test("tex.ts trustHtmlData and isSafeSvg block unsafe KaTeX attributes and malic
   assert.equal(isSafeSvg('<svg><animate attributeName="x"/></svg>'), false);
   assert.equal(isSafeSvg('<svg><use/></svg>'), false);
   assert.equal(isSafeSvg('<svg></svg><img/><svg></svg>'), false);
+  assert.equal(isSafeSvg('<svg></svg ><img src=x></svg>'), false);
+  assert.equal(isSafeSvg('<svg></svg/x><div>x</div></svg>'), false);
+  assert.equal(isSafeSvg('<svgx><img src=x></svg>'), false);
+  assert.equal(isSafeSvg('<svg><animateTransform attributeName=transform/></svg>'), false);
+  assert.equal(isSafeSvg('<svg><animateMotion/></svg>'), false);
 });
 
 test("worker.ts emits HSTS header on HTTPS responses and omits it on HTTP", async () => {

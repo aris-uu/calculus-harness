@@ -800,6 +800,8 @@ export function createStudioHandler(options: StudioOptions = {}): Connect.NextHa
                   throw new HttpError(400, "Deleting a lesson requires deleteLesson: true");
                 }
                 const lp = lessonPath(id);
+                await assertNotSymlink(dirname(lp));
+                await assertNotSymlink(lp);
                 await unlink(lp).catch((e: unknown) => {
                   if ((e as NodeJS.ErrnoException)?.code !== "ENOENT") throw e;
                 });

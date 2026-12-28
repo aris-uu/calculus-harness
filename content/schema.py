@@ -13,7 +13,7 @@ OWNER = re.compile(r"[a-z][a-z0-9_]{1,60}")
 RESERVED_OWNER = re.compile(r"(?:con|prn|aux|nul|com[1-9]|lpt[1-9])", re.I)
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 _BAD_SVG = re.compile(
-    r"<(?:script|foreignObject|iframe|object|embed|style|link|meta|form|base|a|input|button|textarea|select|animate|set|use)\b"
+    r"<(?:script|foreignObject|iframe|object|embed|style|link|meta|form|base|a|input|button|textarea|select|animate[a-z]*|set|use)\b"
     r"|\bon[a-z]+\s*=|\bstyle\s*=|javascript:|data:|xlink:href|\bhref\s*=",
     re.I,
 )
@@ -27,11 +27,11 @@ def is_safe_svg(s):
     if not isinstance(s, str):
         return False
     t = s.strip()
-    if not (t.startswith("<svg") and t.endswith("</svg>")):
+    if not (bool(re.match(r"^<svg(?=[\s>])", t)) and t.endswith("</svg>")):
         return False
     if _BAD_SVG.search(t):
         return False
-    if re.search(r"<svg\b", t[4:], re.I) or re.search(r"</svg>", t[:-6], re.I):
+    if re.search(r"<svg(?=$|[\s>/])", t[4:], re.I) or re.search(r"</svg(?=$|[\s>/])", t[:-6], re.I):
         return False
     return True
 GROUPS = ("nodes", "combos", "exams")
