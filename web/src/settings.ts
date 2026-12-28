@@ -64,6 +64,7 @@ export async function show(root: HTMLElement) {
       <section><h2 class="sec">${L("Akun", "Account")}</h2><ul class="group">
         ${me ? row({ start: icon("person"), head: user(), sub: me.email }) : row({ click: () => { taken = false; draw(); const f = dialog("name").querySelector<MdOutlinedTextField>("md-outlined-text-field")!; f.value = user() ?? ""; dialog("name").show(); }, start: icon("person"), head: user(), end: L("Ganti nama", "Change name") })}
         ${me?.admin ? row({ href: "#/kelola", start: icon("group"), head: L("Kelola", "Admin"), end: icon("right") }) : nothing}
+        ${import.meta.env.DEV ? row({ href: "#/studio", start: icon("edit"), head: L("Studio konten", "Content studio"), end: icon("right") }) : nothing}
         ${row({ click: leave, start: icon("logout"), head: L("Keluar", "Sign out"), sub: note || undefined })}</ul></section>
       <section><h2 class="sec">${L("Datamu", "Your data")}</h2><ul class="group">
         ${row({ click: mine, start: icon("download"), head: L("Unduh semua jawaban", "Download all my answers") })}
