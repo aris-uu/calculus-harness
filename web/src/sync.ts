@@ -85,6 +85,15 @@ function schedule(delay = 1200) {
   retry = window.setTimeout(() => void sync(false), delay);
 }
 
+class RateLimit extends Error {
+  until: number;
+  constructor(response: Response) {
+    super("429");
+    const seconds = Number(response.headers.get("retry-after"));
+    this.until = Date.now() + (seconds > 0 && Number.isFinite(seconds) ? seconds : 40) * 1000;
+  }
+}
+
 async function transfer(pull: boolean) {
   const id = account()?.id, name = user();
   if (!name || deleting) return;
@@ -102,6 +111,7 @@ async function transfer(pull: boolean) {
       ...(body ? { method: path === "profile" ? "PUT" : "POST", body: JSON.stringify({ ...who, ...body }) } : {}),
     });
     check();
+    if (path === "attempts" && body && r.status === 429) throw new RateLimit(r);
     if (body ? r.status !== 204 : !r.ok || !r.headers.get("content-type")?.includes("application/json")) throw new Error(String(r.status));
     if (!body) { const x = await r.json(); check(); return x; }
   }
@@ -134,17 +144,20 @@ async function transfer(pull: boolean) {
     await request("profile", { profile: log.profile(), profileAt: at });
     check(); sentAt = at; log.markSent([], at);
   }
-  if (Date.now() >= log.capacityPause()) {
+  if (Date.now() >= (id ? log.ratePause() : log.capacityPause())) {
     try {
       await drain(log.pending(), async attempts => { await request("attempts", { attempts }); },
         ids => { check(); log.markSent(ids); });
       if (log.capacityPause()) log.pauseUploads(0);
+      if (log.ratePause()) log.deferUploads(0);
     } catch (e) {
       check();
-      if (!(e instanceof Error) || e.message !== "409") throw e;
-      log.pauseUploads(Date.now() + 86400000);
-      alert(L("Penyimpanan latihan di server penuh. Jawaban baru hanya tersimpan di perangkat ini. Jangan hapus data situs. Hubungi pengelola.",
-        "Practice storage is full. New answers are only on this device. Keep your site data and contact the administrator."));
+      if (id && e instanceof RateLimit) log.deferUploads(e.until);
+      else if (!id && e instanceof Error && e.message === "409") {
+        log.pauseUploads(Date.now() + 86400000);
+        alert(L("Penyimpanan latihan di server penuh. Jawaban baru hanya tersimpan di perangkat ini. Jangan hapus data situs. Hubungi pengelola.",
+          "Practice storage is full. New answers are only on this device. Keep your site data and contact the administrator."));
+      } else throw e;
     }
   }
   if (!id) return;
@@ -179,6 +192,7 @@ async function sync(pull = true): Promise<void> {
   running = transfer(pull).then(() => {
     pause = 5000;
     if (dirty) schedule();
+    else if (account() && log.ratePause() && log.pending().length) schedule(Math.max(0, log.ratePause() - Date.now()));
   }, () => {
     clearTimeout(retry);
     retry = window.setTimeout(() => void sync(true), pause);

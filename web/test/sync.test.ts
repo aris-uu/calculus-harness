@@ -43,3 +43,38 @@ test("the capacity pause survives new practice without repeated posts or lost an
   assert.equal(warnings,1);
   assert.deepEqual(log.pending().map(a => a.id),["one","two"]);
 });
+
+test("signed-in throttling respects Retry-After and automatically resumes pending work", async () => {
+  const log = await import("../src/learn/log.ts");
+  const store = await import("../src/store.ts");
+  const now = Date.now;
+  let time = now(), posts = 0, retry: (() => void) | undefined, delay = 0;
+  Date.now = () => time;
+  globalThis.window = {setTimeout: (fn:()=>void, ms:number) => { retry=fn; delay=ms; return 1; }} as any;
+  globalThis.fetch = async (url,init) => {
+    if (url === "./api/me") return Response.json({providers:["google"],user:{id:"abc",name:"Test"}});
+    if (url === "./api/attempts" && init?.method === "POST") {
+      posts++;
+      return posts === 1 ? new Response(null,{status:429,headers:{"retry-after":"17"}}) : new Response(null,{status:204});
+    }
+    return Response.json({attempts:[],rooms:[]});
+  };
+  try {
+    await store.start();
+    await log.start();
+    await log.sendNow();
+    log.record({id:"three",t:3} as any);
+    await log.sendNow();
+    assert.equal(log.ratePause(),time+17000);
+    await log.sendNow();
+    assert.equal(posts,1);
+    assert.equal(log.pending().length,1);
+    assert.equal(delay,17000);
+    time += delay;
+    retry!();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(posts,2);
+    assert.equal(log.pending().length,0);
+    assert.equal(log.ratePause(),0);
+  } finally { Date.now = now; }
+});

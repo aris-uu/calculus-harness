@@ -176,7 +176,11 @@ export default {
     if (managing || ["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
       try { return await (managing ? manage : practice)(req, env, pathname); }
       catch (e) {
-        if (/CHECK constraint failed/.test(String(e))) return end(409);
+        if (pathname === "/api/attempts" && String(e).includes("practice rate exceeded")) {
+          // At one new slot per second a full batch fits again after 40s.
+          return new Response(null, { status: 429, headers: { "retry-after": "40", "cache-control": "no-store" } });
+        }
+        if (String(e).includes("anonymous practice full")) return end(409);
         if (e instanceof SyntaxError || (e instanceof Error && ["invalid","too large"].includes(e.message))) return end(400);
         return end(503);
       }

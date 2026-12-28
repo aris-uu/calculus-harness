@@ -5,7 +5,7 @@ import type { Attempt, Day, Profile, Session } from "./types.ts";
 
 interface Meta {
   profile: Profile; at: number; sent: number;
-  day: Day | null; later: string[]; cursor?: number; fullUntil?: number;
+  day: Day | null; later: string[]; cursor?: number; fullUntil?: number; rateUntil?: number;
 }
 interface Entry { a: Attempt; sent: boolean }
 // IndexedDB v1 rows have an inline item. New rows refer to an immutable
@@ -47,6 +47,10 @@ export const pending = () => Array.from(current.pending, id => current.rows.get(
 // Only a cold read or pages actually received by this tab can advance it.
 // A profile update from another tab may carry a newer durable cursor.
 export const cursor = () => current.cursor;
+export const ratePause = () => current.meta.rateUntil ?? 0;
+export function deferUploads(until: number) {
+  write([], m => ({ ...m, rateUntil: until }));
+}
 export const capacityPause = () => current.meta.fullUntil ?? 0;
 export function pauseUploads(until: number) {
   write([], m => ({ ...m, fullUntil: until }));

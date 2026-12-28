@@ -16,13 +16,15 @@ The local per-person SQLite files also expose `attempt(id, body)` as a view afte
 
 ## Rollout
 
-Apply [migration 0004](../web/migrations/0004_question_versions.sql) with the matching Worker release. The previous Worker writes directly to the old attempt table, so during the migration-to-deploy interval uploads can receive a retryable error. Roll forward with the matching Worker. A rollback to the old writer alone will break practice uploads. Existing attempt IDs and sequence numbers stay intact. The migration avoids rewriting historical student data.
+Apply [migration 0004](../web/migrations/0004_question_versions.sql) and [migration 0005](../web/migrations/0005_practice_rate.sql) with the matching Worker release. The previous Worker writes directly to the old attempt table, so during the migration-to-deploy interval uploads can receive a retryable error. Roll forward with the matching Worker. A rollback to the old writer alone will break practice uploads. Existing attempt IDs and sequence numbers stay intact. The migration avoids rewriting historical student data.
 
 ## Device state
 
 IndexedDB schema 2 retains inline v1 entries and stores new variants once per person, question and variant index, appending a new version when content changes. Clearing a person on the device removes the items, cursor, checkpoints, entries and drafts together. A complete read of local history is still required for review screens.
 
-A successful pull commits rows and its cursor together. The first pull on a fresh device starts at zero. A capacity conflict leaves excess work pending on the device. It warns the learner and pauses practice uploads for 24 hours. Profiles, drafts and classroom summaries continue syncing. The server cap remains 20,000 attempts per person. Persistent capacity issues require changing that limit or archiving data with a retention plan.
+A successful pull commits rows and its cursor together. The first pull on a fresh device starts at zero. Signed-in students have no lifetime practice limit. Each account starts with 240 slots shared by its devices. One slot refills each second up to 240. Only newly inserted attempts consume slots. Server time controls the allowance. A batch that exceeds the allowance rolls back and receives HTTP 429 with a 40-second retry delay, enough to refill one maximum-size batch. The client keeps the batch pending, persists the deadline per account and retries automatically. Profiles, drafts and classroom summaries continue syncing.
+
+Anonymous practice retains the 20,000-attempt limit. A capacity conflict warns the learner and pauses anonymous uploads for 24 hours. Signed-in exports have no cap.
 
 The learner saves a replay checkpoint when crossing each 128-attempt boundary. It verifies the ordered prefix of immutable attempt IDs, graph, diagnostic state and timezone before reuse. Increment the version in the stamp function in [model.ts](../web/src/learn/model.ts) when changing learning rules. A mismatch rebuilds from history.
 

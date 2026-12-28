@@ -14,6 +14,7 @@ function d1() {
   db.exec(readFileSync(new URL("../migrations/0002_practice.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0003_draft.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0004_question_versions.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0005_practice_rate.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0006_edit.sql", import.meta.url), "utf8"));
   const st = (sql: string, args: any[] = []): any => {
     const go = () => { const s = db.prepare(sql), a = /\?\d/.test(sql) ? [Object.fromEntries(args.map((v, i) => [`?${i + 1}`, v]))] : args; if (s.columns().length) return { results: s.all(...a), meta: { changes: 0 } }; const r = s.run(...a); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
@@ -181,7 +182,8 @@ test("attempts append once per account and page by arrival, profiles take the ne
   assert.equal((await a.write("profile", { profile: { week: 10 }, profileAt: 120 })).status, 400);
   env.DB.raw.exec("UPDATE practice SET n=20000");
   assert.equal((await send({})).status, 204);
-  assert.equal((await send({ attempts: [{ ...sample, id: "extra" }] })).status, 409);
+  assert.equal((await send({ attempts: [{ ...sample, id: "extra" }] })).status, 204);
+  assert.equal(env.DB.raw.prepare("SELECT n FROM practice WHERE account=?").get(a.user).n, 20001);
 });
 test("classes require accounts and consent, suppress small cells and revoke on leave", async () => {
   const env = site(), teacher = await student(env,0), students = [];
@@ -330,4 +332,37 @@ test("diagnostic suffixes require the matching prior events and support a comple
   const full = {...s, events:[{q:"a"},{q:"b"}]};
   assert.equal((await send([],await prefix(full),true)).status,204);
   assert.deepEqual((await a.b.me()).run,{...full,done:true});
+});
+
+test("account allowance is shared across devices, rolls back a whole batch and refills", async () => {
+  const env = site(), a = await student(env,1), other = await student(env,1), b = await student(env,2);
+  const db = env.DB.raw;
+  const send = (who: typeof a, attempts: typeof sample[]) => who.write("attempts",{attempts});
+  for (let i=0;i<6;i++) {
+    const batch = Array.from({length:40},(_,j) => ({...sample,id:"batch"+(i*40+j)}));
+    assert.equal((await send(a,batch)).status,204);
+  }
+  const count = () => db.prepare("SELECT n FROM practice WHERE account=?").get(a.user).n;
+  assert.equal(count(),240);
+  assert.equal((await send(other,[{...sample,id:"batch0"}])).status,204);
+  const extra = Array.from({length:40},(_,j) => ({...sample,id:"extra"+j,item:{...sample.item,p:"new"}}));
+  db.prepare("UPDATE practice SET refill_at=unixepoch()+230 WHERE account=?").run(a.user);
+  const blocked = await send(other,extra);
+  assert.equal(blocked.status,429);
+  assert.equal(blocked.headers.get("retry-after"),"40");
+  assert.equal(count(),240);
+  assert.equal(db.prepare("SELECT count(*) n FROM question_version").get().n,1);
+  assert.equal((await send(b,extra)).status,204);
+  db.prepare("UPDATE practice SET refill_at=refill_at-40 WHERE account=?").run(a.user);
+  assert.equal((await send(other,extra)).status,204);
+  assert.equal(count(),280);
+});
+
+test("anonymous practice retains its lifetime limit", async () => {
+  const env = site({ AUTH_SECRET:undefined }), b = new Browser(env);
+  const send = (id:string) => b.go("/api/attempts",{ method:"POST",body:{name:"Visitor",attempts:[{...sample,id}]} });
+  assert.equal((await send("first")).status,204);
+  env.DB.raw.exec("UPDATE practice SET n=20000");
+  assert.equal((await send("first")).status,204);
+  assert.equal((await send("extra")).status,409);
 });

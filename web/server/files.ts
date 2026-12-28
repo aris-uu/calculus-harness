@@ -35,7 +35,7 @@ export function savePractice(path: string, name: string, attempts: Attempt[], pr
       snapshot.run(version, body);
       insert.run(a.id, JSON.stringify(a), version);
     }
-    if (Number(db.prepare("SELECT count(*) n FROM attempt_record").get()!.n) > MAX_ATTEMPTS) throw new Error("full");
+    if (!account && Number(db.prepare("SELECT count(*) n FROM attempt_record").get()!.n) > MAX_ATTEMPTS) throw new Error("full");
     db.exec("COMMIT");
   } finally { db.close(); }
 }
