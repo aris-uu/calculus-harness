@@ -15,16 +15,44 @@ export interface Account { id: string; name: string; email: string; admin?: true
 interface Who { providers: string[]; user: Account | null }
 
 const PROBE = "calc-trainer.probe.v1", USERS = "calc-trainer.users.v1", WHO = "calc-trainer.account.v1";
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const read = <T>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; } };
 const write = (k: string, x: unknown) => { try { x == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(x)); } catch { /* private mode or full: goes on in memory */ } };
 
-let who: Who = read<Who>(WHO) ?? { providers: [], user: null };
+function cleanWho(x: unknown): Who {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return { providers: [], user: null };
+  const raw = x as Record<string, unknown>;
+  const ps = Array.isArray(raw.providers) ? raw.providers.filter((p): p is string => typeof p === "string") : [];
+  const u = raw.user;
+  const userObj: Account | null = u && typeof u === "object" && !Array.isArray(u) &&
+    typeof (u as Record<string, unknown>).id === "string" &&
+    typeof (u as Record<string, unknown>).name === "string" &&
+    ((u as Record<string, unknown>).email === undefined || typeof (u as Record<string, unknown>).email === "string")
+    ? { id: (u as Account).id, name: (u as Account).name, email: (u as Account).email ?? "", ...((u as Account).admin === true ? { admin: true as const } : {}) }
+    : null;
+  return { providers: ps, user: userObj };
+}
+function cleanUsers(x: unknown): { on: boolean; names: string[]; as?: Record<string, string> } {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return { on: false, names: [] };
+  const raw = x as Record<string, unknown>;
+  const names = Array.isArray(raw.names) ? raw.names.filter((n): n is string => typeof n === "string" && !!n.trim()) : [];
+  let as: Record<string, string> | undefined;
+  if (raw.as && typeof raw.as === "object" && !Array.isArray(raw.as)) {
+    as = Object.create(null) as Record<string, string>;
+    for (const [k, v] of Object.entries(raw.as as Record<string, unknown>)) {
+      if (!FORBIDDEN_KEYS.has(k) && typeof v === "string") as[k] = v;
+    }
+  }
+  return { on: raw.on === true, names, ...(as ? { as } : {}) };
+}
+
+let who: Who = cleanWho(read<Who>(WHO));
 /** names: most recent first. */
 /** as: the name shown, where it was changed; progress stays under the first one. */
-let users = read<{ on: boolean; names: string[]; as?: Record<string, string> }>(USERS) ?? { on: false, names: [] };
+let users = cleanUsers(read(USERS));
 addEventListener("storage", (e) => { if (e.key === USERS || e.key === WHO) location.reload(); }); // someone else signed in in another tab
 const id = (name: string) => name.toLocaleLowerCase("id");
-const shown = (n: string) => users.as?.[id(n)] ?? n;
+const shown = (n: string) => (users.as && Object.hasOwn(users.as, id(n)) && typeof users.as[id(n)] === "string" ? users.as[id(n)] : n);
 const clean = (raw: string) => raw.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, 40).trim();
 const named = (name: string) => `${PROBE}:${id(name)}`, owned = (a: Account) => `${PROBE}@${a.id}`;
 const cleared = (a: Account) => `${owned(a)}.cleared`; // start of the run last thrown away here: must not come back from the server
@@ -50,9 +78,9 @@ export async function start() {
       await new Promise((ok) => setTimeout(ok, 400 * 2 ** i));
     }
     const x = r.ok && r.headers.get("content-type")?.startsWith("application/json") ? await r.json() : { providers: [], user: null }; // no such address: the PC version or a plain static site
-    const was = who.user?.id, now: Who = { providers: x.providers, user: x.user };
+    const was = who.user?.id, now: Who = cleanWho(x);
     who = now; write(WHO, now.providers.length ? now : null);
-    if (now.user && x.run) {
+    if (now.user && x?.run && typeof x.run === "object" && Array.isArray(x.run.events)) {
       const k = owned(now.user), mine = read<Session>(k), run: Session = x.run;
       const newer = !mine || run.started > mine.started || (run.started === mine.started && run.seed === mine.seed && size(run) > size(mine));
       if (newer && run.started > (read<number>(cleared(now.user)) ?? 0)) write(k, run);
@@ -67,7 +95,11 @@ export async function start() {
 export async function signIn(provider: string) {
   const r = await fetch("./api/auth/sign-in/social", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ provider, callbackURL: "/", errorCallbackURL: "/?gagal", disableRedirect: true }) });
   if (!r.ok) throw new Error(String(r.status));
-  location.href = (await r.json()).url;
+  const raw = (await r.json())?.url;
+  if (typeof raw !== "string") throw new Error("invalid redirect");
+  const target = new URL(raw, location.origin);
+  if (target.protocol !== "https:" && !(location.protocol === "http:" && target.origin === location.origin)) throw new Error("invalid redirect");
+  location.href = target.href;
 }
 /** Ends the session on the server too. The run is taken off this device once the server has it: the next person may use the same phone. False without a connection. */
 export async function signOut() {

@@ -7,7 +7,8 @@ import { html, nothing, render } from "lit";
 import { given, key } from "./answers.ts";
 import { basics, speeds } from "./basics.ts";
 import { chart } from "./chart.ts";
-import { loadGraph, type Graph } from "./data.ts";
+import { loadGraph, loadQuestion, type Graph } from "./data.ts";
+import { figuresIn, trusted } from "./figures.ts";
 import { before } from "./home.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
@@ -58,6 +59,18 @@ export async function show(root: HTMLElement, arg: string) {
   const g = await loadGraph();
   let learner = await learn.learner(g), alive = true, tab: Tab = arg === "riwayat" ? "log" : "now", at = -1, missed = false, upto = PAGE;
   const open = new Set<string>();
+  const ownFigs = new Map<string, Set<string>>();
+  const loadingFigs = new Set<string>();
+  const safeAttempt = (a: Attempt): Attempt => {
+    const raw = JSON.stringify(a.item);
+    if (!/<svg|"f":/i.test(raw)) return a;
+    const figs = ownFigs.get(a.q);
+    if (!figs && !loadingFigs.has(a.q)) {
+      loadingFigs.add(a.q);
+      void loadQuestion(a.q).then((q) => ownFigs.set(a.q, figuresIn(q)), () => ownFigs.set(a.q, new Set())).finally(() => { if (alive) draw(); });
+    }
+    return { ...a, item: trusted(a.item, figs ?? new Set(), L("(gambar)", "(figure)")) };
+  };
   const flip = (k: string) => { open.has(k) ? open.delete(k) : open.add(k); draw(); };
 
   const now = () => {
@@ -79,7 +92,7 @@ export async function show(root: HTMLElement, arg: string) {
   };
 
   const history = () => {
-    const all = learn.attempts().filter((a) => !missed || a.first !== "right").slice().reverse(), part = all.slice(0, upto);
+    const all = learn.attempts().filter((a) => !missed || a.first !== "right").slice().reverse(), part = all.slice(0, upto).map(safeAttempt);
     return html`<div class="pg log"><div class="join" role="group" aria-label=${L("Saring", "Filter")}>${([[false, L("Semua", "All")], [true, L("Yang salah", "Wrong")]] as const).map(([v, l]) => html`<button class="label-l" aria-pressed=${missed === v} @click=${() => { missed = v; upto = PAGE; draw(); }}><md-ripple></md-ripple>${l}</button>`)}</div>
       ${part.length ? answerList(g, part, { open, flip }) : html`<p class="body-l muted nothing">${missed ? L("Tidak ada yang salah", "None wrong") : L("Belum ada jawaban", "No answers yet")}</p>`}
       ${all.length > upto ? html`<md-filled-tonal-button class="mid full" @click=${() => { upto += PAGE; draw(); }}>${L("Lebih lama", "Older")}</md-filled-tonal-button>` : nothing}</div>`;

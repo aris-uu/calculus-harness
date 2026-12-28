@@ -1,18 +1,22 @@
 import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { resolve, sep } from "node:path";
 import { MAX_ATTEMPTS } from "../results-format.ts";
 import type { Attempt, Profile } from "../src/learn/types.ts";
 
 /** One atomic, private SQLite file per person. No read/replace of a semester of work. */
 export function personPath(dir: string, name: string, account?: string) {
+  if (!dir || dir.includes("\0") || (!account && !name.trim())) throw new Error("invalid path");
   const key = account ? "u:" + account : "n:" + name.normalize("NFC").toLowerCase();
-  return join(dir, "practice-" + createHash("sha256").update(key).digest("hex") + ".sqlite");
+  const base = resolve(dir), out = resolve(base, "practice-" + createHash("sha256").update(key).digest("hex") + ".sqlite");
+  if (!out.startsWith(base + sep)) throw new Error("invalid path");
+  return out;
 }
 export function savePractice(path: string, name: string, attempts: Attempt[], profile?: Profile, profileAt = 0, account?: string) {
   const db = new DatabaseSync(path);
   try {
-    db.exec(`BEGIN IMMEDIATE;
+    db.exec(`PRAGMA foreign_keys = ON;
+      BEGIN IMMEDIATE;
       CREATE TABLE IF NOT EXISTS person (id INTEGER PRIMARY KEY, name TEXT, account TEXT, profile TEXT, profile_at INTEGER);
       CREATE TABLE IF NOT EXISTS question_version (version TEXT PRIMARY KEY, item TEXT NOT NULL) WITHOUT ROWID;`);
     if (!db.prepare("SELECT 1 FROM sqlite_master WHERE name='attempt_record'").get()) {
@@ -37,5 +41,8 @@ export function savePractice(path: string, name: string, attempts: Attempt[], pr
     }
     if (!account && Number(db.prepare("SELECT count(*) n FROM attempt_record").get()!.n) > MAX_ATTEMPTS) throw new Error("full");
     db.exec("COMMIT");
+  } catch (e) {
+    try { db.exec("ROLLBACK"); } catch { /* not in transaction */ }
+    throw e;
   } finally { db.close(); }
 }

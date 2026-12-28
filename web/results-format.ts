@@ -4,6 +4,10 @@ export interface Run { name: string; session: { seed: number; started: number; d
 export const size = (s: { events: unknown[]; quick?: unknown[]; paced?: 1 }) => s.events.length + (s.quick?.length ?? 0) + (s.paced ? 1 : 0);
 export const MAX_BYTES = 1.5e6; // a full run is around 0.1 MB; a D1 row holds at most 2 MB
 const int = (x: unknown): x is number => Number.isSafeInteger(x);
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const WINDOWS_RESERVED = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const plain = (x: unknown): x is Record<string, any> =>
+  !!x && typeof x === "object" && !Array.isArray(x) && (Object.getPrototypeOf(x) === Object.prototype || Object.getPrototypeOf(x) === null);
 /** Returns only the known fields; throws on anything that is not a run. */
 export function readRun(x: any, suffix = false): Run {
   valid(fields(x,"user name session") && (x.user === undefined || key(x.user)) &&
@@ -15,13 +19,15 @@ export function readRun(x: any, suffix = false): Run {
     (e.guess === undefined || Number.isFinite(e.guess) && e.guess >= 0 && e.guess <= 1) &&
     (e.ms === undefined || Number.isFinite(e.ms) && e.ms >= 0) && (e.think === undefined || Number.isFinite(e.think) && e.think >= 0) && (e.v === undefined || integer(e.v)) &&
     (e.tag === undefined || key(e.tag)) && (e.typed === undefined || list(e.typed,t => str(t,4096))) && (e.choice === undefined || integer(e.choice,255)) &&
-    (e.item === undefined || variant(e.item) && ("a" in e.item || "o" in e.item))));
+    (e.item === undefined || variant(e.item) && (Object.hasOwn(e.item, "a") || Object.hasOwn(e.item, "o")))));
   valid(s.quick === undefined || Array.isArray(s.quick) && s.quick.length <= 60 && s.quick.every((e: any) => fields(e,"q v out ms think t") &&
     key(e.q) && integer(e.v) && outcome(e.out) && [e.ms, e.think, e.t].every((n) => Number.isFinite(n) && n >= 0)));
   return { name, session: { seed: s.seed, started: s.started, done: !!s.done, ...(s.calc ? { calc: 1 as const } : {}), events: s.events, ...(s.quick ? { quick: s.quick } : {}), ...(s.paced ? { paced: 1 as const } : {}) } };
 }
 export function fileName({ name, session: s }: Pick<Run, "name" | "session">) {
-  const slug = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "tanpa-nama";
+  valid(typeof name === "string" && int(s?.started) && s.started >= 0 && s.started <= 4e12 && int(s?.seed));
+  let slug = name.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "tanpa-nama";
+  if (WINDOWS_RESERVED.test(slug)) slug = `_${slug}`;
   return `${slug}_${new Date(s.started).toISOString().slice(0, 16).replace(/:/g, "")}_${Math.abs(s.seed)}.json`;
 }
 
@@ -29,9 +35,13 @@ import type { Attempt, Profile } from "./src/learn/types.ts";
 export const BATCH_BYTES = 128 * 1024, MAX_ATTEMPTS = 20000;
 export const integer = (n: unknown, max = 4e12) => Number.isSafeInteger(n) && Number(n) >= 0 && Number(n) <= max;
 export const str = (x: unknown, max = 256) => typeof x === "string" && x.length <= max;
-export const key = (x: unknown) => typeof x === "string" && /^[\w.:-]{1,100}$/.test(x) && !(x in Object.prototype);
+export const key = (x: unknown) => typeof x === "string" && /^[\w.:-]{1,100}$/.test(x) && !FORBIDDEN_KEYS.has(x) && !(x in Object.prototype);
 const list = (xs: any, check: (x: any) => boolean, max = 64) => Array.isArray(xs) && xs.length <= max && xs.every(check);
-export const fields = (x: any, allowed: string) => !!x && typeof x === "object" && !Array.isArray(x) && Object.keys(x).every(k => allowed.split(" ").includes(k));
+export const fields = (x: any, allowed: string) => {
+  if (!plain(x)) return false;
+  const allow = allowed.split(" ");
+  return Object.keys(x).every(k => !FORBIDDEN_KEYS.has(k) && allow.includes(k));
+};
 export function valid(ok: unknown): asserts ok { if (!ok) throw new Error("invalid"); }
 export function displayName(x: any) {
   valid(str(x, 60) && x.trim() && !/[<>\p{Cc}\p{Cf}]/u.test(x));
@@ -44,26 +54,30 @@ function safe(x: any, depth = 0): boolean {
   if (typeof x === "string") return str(x, 16384);
   if (x == null || typeof x === "boolean" || Number.isFinite(x)) return true;
   if (Array.isArray(x)) return list(x, y => safe(y, depth + 1), 256);
-  return Object.keys(x).every(k => key(k) && safe(x[k], depth + 1));
+  if (!plain(x)) return false;
+  const ks = Object.keys(x);
+  return ks.length <= 256 && ks.every(k => key(k) && safe(x[k], depth + 1));
 }
 const outcome = (x: string) => ["right", "wrong", "skip"].includes(x);
+const numPair = (x: unknown) => Array.isArray(x) && x.length === 2 && x.every(n => typeof n === "number" && Number.isFinite(n));
+const plotSpec = (g: any) => fields(g, "x y pi fns pts sliders tangent secant fill rects vlines hlines") && numPair(g.x) && numPair(g.y) && (g.pi === undefined || g.pi === 1);
 function variant(v: any) {
   const strings = (xs: any) => list(xs,s => str(s,16384));
   if (!fields(v,"p f g st msg w a l un form pos bad o t m e ok lines fix items extra r x rows lo hi task") ||
-    !str(v.p,8192) || (v.f !== undefined && !str(v.f,16384)) || (v.msg !== undefined && !str(v.msg,8192)) ||
+    !str(v.p,8192) || (v.f !== undefined && !str(v.f,16384)) || (v.g !== undefined && !plotSpec(v.g)) || (v.msg !== undefined && !str(v.msg,8192)) ||
     (v.st !== undefined && !list(v.st,s => fields(s,"d x a l k w q") && str(s.x,4096) && str(s.d,4096) &&
       Object.values(s).every(v => str(v,4096)))) || (v.l !== undefined && !strings(v.l)) ||
     (v.bad !== undefined && !list(v.bad,b => strings(b) && b.length >= 2 && b.length <= 3))) return false;
-  if ("a" in v) return strings(v.a) && v.a.length > 0;
-  if ("o" in v) return strings(v.o) && v.o.length > 1;
-  if ("e" in v) return str(v.e,8192) && strings(v.ok);
-  if ("lines" in v) return strings(v.lines) && integer(v.ok,v.lines.length-1) && str(v.fix,4096);
-  if ("items" in v) return strings(v.items) && (v.extra === undefined || strings(v.extra));
-  if ("r" in v) return strings(v.r) && strings(v.l);
-  if ("rows" in v) return strings(v.x) && list(v.rows,r => fields(r,"l s z") && str(r.l) && str(r.s) && str(r.z));
-  if ("lo" in v) return Number.isFinite(v.lo) && Number.isFinite(v.hi) && list(v.ok,i => Array.isArray(i) && i.length === 4 &&
+  if (Object.hasOwn(v, "a")) return strings(v.a) && v.a.length > 0;
+  if (Object.hasOwn(v, "o")) return strings(v.o) && v.o.length > 1;
+  if (Object.hasOwn(v, "e")) return str(v.e,8192) && strings(v.ok);
+  if (Object.hasOwn(v, "lines")) return strings(v.lines) && integer(v.ok,v.lines.length-1) && str(v.fix,4096);
+  if (Object.hasOwn(v, "items")) return strings(v.items) && (v.extra === undefined || strings(v.extra));
+  if (Object.hasOwn(v, "r")) return strings(v.r) && strings(v.l);
+  if (Object.hasOwn(v, "rows")) return strings(v.x) && list(v.rows,r => fields(r,"l s z") && str(r.l) && str(r.s) && str(r.z));
+  if (Object.hasOwn(v, "lo")) return Number.isFinite(v.lo) && Number.isFinite(v.hi) && list(v.ok,i => Array.isArray(i) && i.length === 4 &&
     i.slice(0,2).every(n => n === null || Number.isFinite(n)) && i.slice(2).every(n => typeof n === "boolean"));
-  return !!v.g && ["point","x","slope","region"].includes(v.task?.t);
+  return !!v.g && plotSpec(v.g) && fields(v.task, "t x y tol ok at cuts") && ["point","x","slope","region"].includes(v.task.t);
 }
 export function readAttempts(x: any): Attempt[] {
   valid(fields(x, "name user attempts") && list(x.attempts, a => {
@@ -90,7 +104,7 @@ export function readProfile(x: any): { profile: Profile; profileAt: number } {
   const p = x.profile;
   valid(fields(p, "target week minutes seen hide share") && (p.week === undefined || integer(p.week, 7)) &&
     (p.minutes === undefined || integer(p.minutes, 1440)) && (p.seen === undefined || typeof p.seen === "boolean") &&
-    (p.hide === undefined || list(p.hide, key, 256)) && (p.share === undefined || (p.share && typeof p.share === "object" && !Array.isArray(p.share) &&
+    (p.hide === undefined || list(p.hide, key, 256)) && (p.share === undefined || (plain(p.share) &&
       Object.keys(p.share).length <= 64 && Object.keys(p.share).every(k => key(k) && typeof p.share[k] === "boolean"))));
   const t = p.target;
   if (t !== undefined) valid(fields(t, "paper title topics date") && list(t.topics, key, 256) && (t.title === undefined || str(t.title)) &&
@@ -113,6 +127,8 @@ function draft(d: any) {
     list(d.lines,l => fields(l,"l x") && str(l.l,1024) && str(l.x,4096),128) &&
     integer(d.at,256) && integer(d.help,6) && integer(d.tries) && integer(d.steps) && integer(d.ms) &&
     (d.failed === undefined || list(d.failed,key)) && (d.first === undefined || ["right","wrong"].includes(d.first)) &&
+    (d.think === undefined || integer(d.think, 31 * 86400000)) &&
+    (d.pace === undefined || list(d.pace, p => Array.isArray(p) && p.length === 2 && key(p[0]) && integer(p[1], 31 * 86400000))) &&
     (d.more === undefined || fields(d.more,"card reached hintAt stuck flagged tag unknown missed declined key marked typed shown rows"));
 }
 export function readDraft(x: any) {

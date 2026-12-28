@@ -15,16 +15,49 @@ const SAVE_USER = `INSERT INTO run (user_id, started, seed, n, done, saved, sess
   WHERE (SELECT count(*) FROM run WHERE user_id = ?1) < 200 OR EXISTS (SELECT 1 FROM run WHERE user_id = ?1 AND started = ?2 AND seed = ?3)
   ON CONFLICT (user_id, started, seed) ${UPDATE("run")}`;
 
+const SECURITY_HEADERS: Record<string, string> = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "DENY",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+};
+function harden(res: Response, api = true): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+  if (api) headers.set("cache-control", "no-store");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+const isCrossSite = (req: Request) => req.headers.get("sec-fetch-site")?.toLowerCase() === "cross-site";
+const isJsonType = (req: Request) => req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "application/json";
+
 async function text(req: Request, limit = MAX_BYTES) {
-  const parts: Uint8Array[] = []; let n = 0;
+  const cl = req.headers.get("content-length");
+  if (cl !== null && /^\d+$/.test(cl.trim()) && Number(cl.trim()) > limit) {
+    await req.body?.cancel();
+    throw new Error("too large");
+  }
+  const dec = new TextDecoder("utf-8", { fatal: true });
+  let out = "", n = 0;
   const from = req.body?.getReader();
-  for (let r; from && !(r = await from.read()).done; ) { n += r.value.length; if (n > limit) { await from.cancel(); throw new Error("too large"); } parts.push(r.value); }
-  return new Blob(parts as BlobPart[]).text();
+  try {
+    for (let r; from && !(r = await from.read()).done; ) {
+      n += r.value.length;
+      if (n > limit) { await from.cancel(); throw new Error("too large"); }
+      out += dec.decode(r.value, { stream: true });
+    }
+    out += dec.decode();
+  } catch (e) {
+    if (e instanceof Error && e.message === "too large") throw e;
+    throw new Error("invalid");
+  }
+  return out;
 }
 const end = (status: number) => new Response(null, { status, headers: { "cache-control": "no-store" } });
 
 /** Who is signed in, how one can sign in, and the latest run, so that it follows the account to another device. */
 async function me(req: Request, env: Env) {
+  const origin = req.headers.get("origin");
+  if (isCrossSite(req) || (origin && origin !== new URL(req.url).origin)) return end(403);
   const headers = new Headers({ "content-type": "application/json", "cache-control": "no-store" }), ways = providers(env);
   const reply = (x: object, status = 200) => new Response(JSON.stringify({ providers: ways, user: null, ...x }), { status, headers });
   // most first visits end here, without starting the sign-in library (the free plan allows 10 ms per request)
@@ -42,7 +75,7 @@ async function me(req: Request, env: Env) {
 
 async function save(req: Request, env: Env) {
   // only this app's own pages
-  if (req.method !== "POST" || req.headers.get("content-type")?.split(";")[0].trim() !== "application/json" || req.headers.get("origin") !== new URL(req.url).origin) return end(403);
+  if (req.method !== "POST" || isCrossSite(req) || !isJsonType(req) || req.headers.get("origin") !== new URL(req.url).origin) return end(403);
   let upload;
   try { upload = readUpload(JSON.parse(await text(req))); } catch { return end(400); }
   const { run, base, claimed } = upload, { name, session: s } = run, auth = authFor(env);
@@ -82,11 +115,11 @@ const json = (x: unknown) => Response.json(x, { headers: { "cache-control": "no-
 async function manage(req: Request, env: Env, path: string) {
   const url = new URL(req.url), get = req.method === "GET", origin = req.headers.get("origin"), auth = authFor(env);
   if (!auth) return end(404);
-  if ((!get || origin) && origin !== url.origin) return end(403);
+  if (isCrossSite(req) || ((!get || origin) && origin !== url.origin)) return end(403);
   const id = (await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true } }))?.user.id;
   if (!id) return end(401);
   if (!isAdmin(env, id)) return end(404);
-  if (!get && req.headers.get("content-type")?.split(";")[0].trim() !== "application/json") return end(403);
+  if (!get && !isJsonType(req)) return end(403);
   const x = get ? null : JSON.parse(await text(req, 65536));
   if (!get && x?.user !== id) return end(403);
   const out = await admin(env.DB, path, req.method, url, x);
@@ -96,8 +129,8 @@ async function practice(req: Request, env: Env, path: string) {
   const url = new URL(req.url), method = req.method, get = method === "GET";
   if (!get && method !== (path === "/api/profile" ? "PUT" : "POST")) return end(405);
   const origin = req.headers.get("origin");
-  if ((!get || origin) && origin !== url.origin) return end(403);
-  if (!get && req.headers.get("content-type")?.split(";")[0].trim() !== "application/json") return end(403);
+  if (isCrossSite(req) || ((!get || origin) && origin !== url.origin)) return end(403);
+  if (!get && !isJsonType(req)) return end(403);
   const auth = authFor(env), db = env.DB;
   if (!auth && ["/api/classes","/api/wipe","/api/draft"].includes(path)) return end(404);
   const id = auth ? (await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true } }))?.user.id : null;
@@ -165,29 +198,41 @@ async function practice(req: Request, env: Env, path: string) {
   return end(204);
 }
 
+async function route(req: Request, env: Env): Promise<Response> {
+  let url: URL;
+  try { url = new URL(req.url); } catch { return end(400); }
+  const { pathname } = url;
+  if (pathname.includes("//") || /%(?:00|2f|5c)/i.test(pathname)) return end(404);
+  if (pathname === "/api/copy") {
+    if (req.method !== "GET") return end(405);
+    try { return json(await edits(env.DB)); } catch { return end(503); }
+  }
+  const managing = pathname.startsWith("/api/admin/");
+  if (managing || ["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
+    try { return await (managing ? manage : practice)(req, env, pathname); }
+    catch (e) {
+      if (pathname === "/api/attempts" && String(e).includes("practice rate exceeded")) {
+        // At one new slot per second a full batch fits again after 40s.
+        return new Response(null, { status: 429, headers: { "retry-after": "40", "cache-control": "no-store" } });
+      }
+      if (String(e).includes("anonymous practice full")) return end(409);
+      if (e instanceof SyntaxError || (e instanceof Error && ["invalid","too large"].includes(e.message))) return end(400);
+      return end(503);
+    }
+  }
+  if (pathname === "/api/results") return save(req, env);
+  if (pathname === "/api/me") return req.method === "GET" ? me(req, env) : end(405);
+  if (isOpen(req.method, pathname)) {
+    const auth = authFor(env);
+    if (!auth) return end(404);
+    if (req.method === "POST" && (isCrossSite(req) || req.headers.get("origin") !== url.origin)) return end(403);
+    return await auth.handler(req);
+  }
+  return end(404);
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(req.url);
-    if (pathname === "/api/copy") {
-      if (req.method !== "GET") return end(405);
-      try { return json(await edits(env.DB)); } catch { return end(503); }
-    }
-    const managing = pathname.startsWith("/api/admin/");
-    if (managing || ["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
-      try { return await (managing ? manage : practice)(req, env, pathname); }
-      catch (e) {
-        if (pathname === "/api/attempts" && String(e).includes("practice rate exceeded")) {
-          // At one new slot per second a full batch fits again after 40s.
-          return new Response(null, { status: 429, headers: { "retry-after": "40", "cache-control": "no-store" } });
-        }
-        if (String(e).includes("anonymous practice full")) return end(409);
-        if (e instanceof SyntaxError || (e instanceof Error && ["invalid","too large"].includes(e.message))) return end(400);
-        return end(503);
-      }
-    }
-    if (pathname === "/api/results") return save(req, env);
-    if (pathname === "/api/me") return req.method === "GET" ? me(req, env) : end(405);
-    if (isOpen(req.method, pathname)) return (await authFor(env)?.handler(req)) ?? end(404);
-    return end(404);
+    return harden(await route(req, env), true);
   },
 };

@@ -14,6 +14,7 @@ import "@material/web/tabs/tabs.js";
 import { html, nothing, render } from "lit";
 import { key, values } from "./answers.ts";
 import { isChoice, loadGraph, loadQuestion, type Variant } from "./data.ts";
+import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
 import { icon, type IconName } from "./icon.ts";
 import type { Verdict } from "./learn/types.ts";
@@ -46,7 +47,12 @@ export async function show(root: HTMLElement) {
   await new Promise((ok) => setTimeout(ok, 60)); // lets the progress indicator paint first
   const [learner, variants] = await Promise.all([
     learn.learner(g),
-    Promise.all(s.events.map((e) => e.item ?? loadQuestion(e.q).then((q) => q?.v[e.v], () => undefined))),
+    Promise.all(s.events.map(async (e) => {
+      if (!e.item) return loadQuestion(e.q).then((q) => q?.v[e.v], () => undefined);
+      if (!/<svg|"f":/i.test(JSON.stringify(e.item))) return e.item;
+      const own = await loadQuestion(e.q).then((q) => figuresIn(q), () => new Set<string>());
+      return trusted(e.item, own, L("(gambar)", "(figure)"));
+    })),
   ]);
   if (!root.isConnected) return;
 

@@ -104,15 +104,18 @@ function connect() {
 }
 
 interface Change { key: string; rows?: Entry[]; meta?: Meta; clear?: boolean }
-function receive({ key, rows, meta, clear }: Change) {
+function receive(msg: unknown) {
+  if (!msg || typeof msg !== "object" || Array.isArray(msg)) return;
+  const { key, rows, meta, clear } = msg as Change;
+  if (typeof key !== "string") return;
   const copy = people.get(key);
   if (!copy) return;
   if (clear) {
     people.delete(key);
     if (current === copy) current = empty();
   } else {
-    if (rows) append(copy, rows);
-    if (meta && meta.at >= copy.meta.at) copy.meta = meta;
+    if (Array.isArray(rows)) append(copy, rows.filter((r): r is Entry => !!r && typeof r === "object" && !!r.a && typeof r.a.id === "string" && typeof r.a.t === "number"));
+    if (meta && typeof meta === "object" && !Array.isArray(meta) && typeof meta.at === "number" && meta.at >= copy.meta.at) copy.meta = { ...empty().meta, ...meta };
   }
   if (key === person) notify();
 }
@@ -158,7 +161,10 @@ async function read(key: string, copy: Copy) {
       tx.oncomplete = () => {
         try { append(copy, expand(rows.result, items.result)); } catch { resolve(); return; }
         copy.checkpoint = checkpoint.result;
-        if (meta.result) { copy.meta = meta.result; copy.cursor = copy.meta.cursor ?? 0; }
+        if (meta.result && typeof meta.result === "object" && !Array.isArray(meta.result)) {
+          copy.meta = { ...empty().meta, ...meta.result };
+          copy.cursor = Number.isSafeInteger(copy.meta.cursor) ? copy.meta.cursor! : 0;
+        }
         const saved = (drafts.result as DraftRow[]).sort((a, b) => b.at - a.at);
         const mine = saved.find(d => d.tab === tabKey()) ?? saved[0];
         if (mine) { copy.session = mine.session; copy.at = mine.at; }
