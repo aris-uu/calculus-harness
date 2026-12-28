@@ -10,7 +10,30 @@ from expressions import parse
 from generators import FIGURES, HELPERS
 
 OWNER = re.compile(r"[a-z][a-z0-9_]{1,60}")
+RESERVED_OWNER = re.compile(r"(?:con|prn|aux|nul|com[1-9]|lpt[1-9])", re.I)
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+_BAD_SVG = re.compile(
+    r"<(?:script|foreignObject|iframe|object|embed|style|link|meta|form|base|a|input|button|textarea|select|animate|set|use)\b"
+    r"|\bon[a-z]+\s*=|\bstyle\s*=|javascript:|data:|xlink:href|\bhref\s*=",
+    re.I,
+)
+
+
+def valid_owner(k):
+    return isinstance(k, str) and bool(OWNER.fullmatch(k)) and not RESERVED_OWNER.fullmatch(k)
+
+
+def is_safe_svg(s):
+    if not isinstance(s, str):
+        return False
+    t = s.strip()
+    if not (t.startswith("<svg") and t.endswith("</svg>")):
+        return False
+    if _BAD_SVG.search(t):
+        return False
+    if re.search(r"<svg\b", t[4:], re.I) or re.search(r"</svg>", t[:-6], re.I):
+        return False
+    return True
 GROUPS = ("nodes", "combos", "exams")
 REQUIRED = {
     "input": "ans", "mc": "right wrongs", "tap": "expr right", "flaw": "lines wrong fix",
@@ -79,7 +102,7 @@ def validate_curriculum(c):
             require(k not in ids[group], path, f"duplicate {k}")
             ids[group].add(k)
             if group in GROUPS:
-                require(OWNER.fullmatch(k) and k not in owners, path, f"invalid or duplicate owner {k}")
+                require(valid_owner(k) and k not in owners, path, f"invalid or duplicate owner {k}")
                 owners.add(k)
             if group in ("nodes", "strands", "gates", "quizzes"):
                 for key in ("title", "en"):
@@ -144,8 +167,29 @@ def generator(spec, registry, path):
         raise Invalid(path + ".args", str(exc)) from exc
 
 
+def _validate_param_value(value, path):
+    if isinstance(value, list):
+        for i, item in enumerate(value):
+            _validate_param_value(item, f"{path}[{i}]")
+        return
+    if isinstance(value, dict):
+        if set(value) == {"$expr"} and isinstance(value["$expr"], str):
+            parse(value["$expr"], True)
+            return
+        if set(value) == {"$fn"} and isinstance(value["$fn"], str) and value["$fn"] in dsl.FUNCTIONS:
+            return
+        if "$gen" in value:
+            generator(value, {k: HELPERS[k] for k in dsl.PARAM_HELPERS}, path)
+            return
+        raise Invalid(path, "invalid parameter object")
+    require(type(value) in (int, float, str, bool), path, "unsupported parameter value")
+
+
 def side(value, path):
-    if not isinstance(value, str):
+    if isinstance(value, str):
+        if value.lstrip().lower().startswith("<svg"):
+            require(is_safe_svg(value), path, "unsafe SVG")
+    else:
         generator(value, FIGURES, path)
 
 
@@ -153,7 +197,7 @@ def visual(obj, path):
     if "fig" in obj:
         fig = obj["fig"]
         if isinstance(fig, str):
-            require(fig.lstrip().startswith("<svg"), path + ".fig", "expected SVG")
+            require(is_safe_svg(fig), path + ".fig", "expected safe SVG")
         else:
             generator(fig, FIGURES, path + ".fig")
     for key in ("viz", "plot"):
@@ -198,11 +242,14 @@ def validate_question(q, skills=None):
                 key, "expected object with variable names")
     if "first" in q:
         require(q["first"].keys() == q.get("params", {}).keys(), "first", "must specify every parameter")
+        for key, value in q["first"].items():
+            _validate_param_value(value, "first." + key)
     for key, pool in q.get("params", {}).items():
         if isinstance(pool, str):
             require(re.fullmatch(r"-?\d+\.\.-?\d+", pool), "params." + key, "expected integer range")
         else:
-            array(pool, "params." + key, 1)
+            for i, item in enumerate(array(pool, "params." + key, 1)):
+                _validate_param_value(item, f"params.{key}[{i}]")
     if "where" in q:
         parse(q["where"], False)
     for i, step in enumerate(array(q.get("steps", []), "steps")):

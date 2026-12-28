@@ -175,3 +175,20 @@ Verify every invariant below when merging parallel subagent branches (`admin.ts`
 - [ ] **No `pickle` (`content/build.py`):** Replace `pickle.load`/`pickle.dump` with JSON serialization (closes SEC-05).
 - [ ] **XML escaping in SVG generators (`content/figs.py`):** Escape all dynamic labels/text via `html.escape(..., quote=True)` (closes SEC-12).
 - [ ] **`owner_id` & CLI argument validation (`content/studio_cli.py`):** Strictly validate IDs (`^[a-z][a-z0-9_]+$`), enforce path containment under `content/`, disable arbitrary module imports outside the known content module allowlist, and apply CPU/memory/variant timeouts when previewing user-edited questions.
+
+---
+
+## Post-Merge Security Review (`REV-01`–`REV-08`)
+
+Following the merge of all four worktrees, an adversarial Neon security review identified 8 additional findings (`2 Critical`, `1 High`, `2 Medium`, `2 Low`, `1 Info`). All 8 have been patched with regression tests:
+
+| ID | Severity | Component | Patch |
+|---|---|---|---|
+| **REV-01** | **Critical** | `content/dsl.py` (`dec`, `_work`), `content/expressions.py` (`ev`) | Reject non-numeric/non-symbolic values before SymPy `nsimplify()`/`diff()` and replace `sp.sympify()` on primitive ints/floats with `sp.Integer`/`sp.Float` |
+| **REV-02** | **Critical** | `content/expressions.py`, `content/dsl.py`, `content/schema.py` | Replace `_has_text()` denylist with strict recursive `_is_math_arg()` allowlist; restrict `$gen` inside `params` to `PARAM_HELPERS = {"degrees"}` and validate `params`/`first` values in `schema.py` |
+| **REV-03** | **High** | `content/expressions.py`, `content/dsl.py` | Enforce `MAX_BITS = 16384` across `Integer`/`Rational` powers, multiplications, and results; guard `expand()` against large op counts and high polynomial degrees; replace `sp.factorint(v.q)` with O(log q) `_is_terminating(q)` |
+| **REV-04** | **Medium** | `web/src/home.ts`, `web/src/progress.ts`, `web/src/tex.ts` | Run synced `Attempt.item` objects through `trusted()` before `before()` on Home & Progress screens; tighten `isSafeSvg()` to reject `style=`, interactive/animation SVG tags, and nested/multiple `<svg>` tags |
+| **REV-05** | **Medium** | `web/server/studio.ts`, `content/schema.py`, `content/studio_cli.py` | Reject Windows reserved device names (`con`, `prn`, `aux`, `nul`, `com1`–`com9`, `lpt1`–`lpt9`) as owner/skill IDs |
+| **REV-06** | **Low** | `content/schema.py`, `content/figs.py`, `content/generators/figures.py` | Validate static `<svg>` strings in `schema.py` (`is_safe_svg`); switch `escape(..., quote=True)` everywhere; validate `_lab()` anchor/coordinates and coerce `w`/`h` with `int()` |
+| **REV-07** | **Low** | `web/server/studio.ts` | Add `lstat()` symlink rejection on parent directories and target files before read/write/unlink |
+| **REV-08** | **Info** | `web/results-download.ts`, `web/server/studio.ts`, `web/worker.ts` | Require `typeof v === "number"` in `int()`; add `x-frame-options: DENY` & `referrer-policy: no-referrer` and serialize `POST /api/studio/build`; emit `strict-transport-security` on HTTPS Worker responses |

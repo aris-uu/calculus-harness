@@ -1,6 +1,9 @@
 """SVG figures. Colours come from CSS classes so figures follow the theme."""
 import math
+import re
 from html import escape
+
+_NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
 def _n(v):
@@ -10,6 +13,7 @@ def _n(v):
 
 def plot(fns, xr=(-5, 5), yr=(-5, 5), pts=(), w=240, ticks=1, xl=None, pi=False, vlines=(), hlines=()):
     """fns: list of f or (f, lo, hi). pts: (x, y, filled[, label]). pi: x axis in units of pi/2."""
+    w = int(w)
     x0, x1 = map(float, xr); y0, y1 = map(float, yr)
     h = w if not pi else int(w * .62)
     m = 12
@@ -66,7 +70,7 @@ def plot(fns, xr=(-5, 5), yr=(-5, 5), pts=(), w=240, ticks=1, xl=None, pi=False,
         px, py, full = p[:3]
         o.append(f'<circle class="{"pt" if full else "op"}" cx="{_n(X(px))}" cy="{_n(Y(py))}" r="3.6"/>')
         if len(p) > 3:
-            o.append(f'<text class="lb" x="{_n(X(px)+7)}" y="{_n(Y(py)-6)}">{escape(str(p[3]), quote=False)}</text>')
+            o.append(f'<text class="lb" x="{_n(X(px)+7)}" y="{_n(Y(py)-6)}">{escape(str(p[3]), quote=True)}</text>')
     o.append("</svg>")
     return "".join(o)
 
@@ -94,36 +98,37 @@ def numline(ivs=(), lo=-6, hi=6, pts=(), step=1, labels=True):
             if v is not None:
                 o.append(f'<circle class="{"pt" if c else "op"}" cx="{_n(X(v))}" cy="28" r="4.5"/>')
     for v, l in pts:
-        o.append(f'<circle class="pt" cx="{_n(X(v))}" cy="28" r="4.5"/><text class="lb" x="{_n(X(v))}" y="15" text-anchor="middle">{escape(str(l), quote=False)}</text>')
+        o.append(f'<circle class="pt" cx="{_n(X(v))}" cy="28" r="4.5"/><text class="lb" x="{_n(X(v))}" y="15" text-anchor="middle">{escape(str(l), quote=True)}</text>')
     return "".join(o) + "</svg>"
 
 
 def rtri(base="", height="", hyp="", angle="", top="", w=230, h=150):
     """Right triangle, right angle bottom right, marked angle bottom left."""
+    w, h = int(w), int(h)
     A, B, C = (24, h - 26), (w - 44, h - 26), (w - 44, 18)
     return (f'<svg class="fig" viewBox="0 0 {w} {h}" role="img">'
             f'<path class="sh" d="M{A[0]} {A[1]}L{B[0]} {B[1]}L{C[0]} {C[1]}Z"/>'
             f'<path class="ax" d="M{B[0]-11} {B[1]}V{B[1]-11}H{B[0]}"/>'
-            f'<text class="lb" x="{(A[0]+B[0])/2}" y="{A[1]+16}" text-anchor="middle">{escape(str(base), quote=False)}</text>'
-            f'<text class="lb" x="{B[0]+7}" y="{(B[1]+C[1])/2+4}">{escape(str(height), quote=False)}</text>'
-            f'<text class="lb" x="{(A[0]+C[0])/2-8}" y="{(A[1]+C[1])/2-6}" text-anchor="end">{escape(str(hyp), quote=False)}</text>'
-            f'<text class="lb" x="{A[0]+30}" y="{A[1]-6}">{escape(str(angle), quote=False)}</text>'
-            f'<text class="lb" x="{C[0]-13}" y="{C[1]+30}" text-anchor="middle">{escape(str(top), quote=False)}</text></svg>')
+            f'<text class="lb" x="{(A[0]+B[0])/2}" y="{A[1]+16}" text-anchor="middle">{escape(str(base), quote=True)}</text>'
+            f'<text class="lb" x="{B[0]+7}" y="{(B[1]+C[1])/2+4}">{escape(str(height), quote=True)}</text>'
+            f'<text class="lb" x="{(A[0]+C[0])/2-8}" y="{(A[1]+C[1])/2-6}" text-anchor="end">{escape(str(hyp), quote=True)}</text>'
+            f'<text class="lb" x="{A[0]+30}" y="{A[1]-6}">{escape(str(angle), quote=True)}</text>'
+            f'<text class="lb" x="{C[0]-13}" y="{C[1]+30}" text-anchor="middle">{escape(str(top), quote=True)}</text></svg>')
 
 
 def similar(a, b, c, d):
     """Two similar right triangles: small (base a, height b), large (base c, height d)."""
     return ('<svg class="fig" viewBox="0 0 270 140" role="img">'
             '<path class="sh" d="M14 112H84V66Z"/><path class="sh" d="M122 112H238V34Z"/>'
-            f'<text class="lb" x="49" y="129" text-anchor="middle">{escape(str(a), quote=False)}</text><text class="lb" x="89" y="93">{escape(str(b), quote=False)}</text>'
-            f'<text class="lb" x="180" y="129" text-anchor="middle">{escape(str(c), quote=False)}</text><text class="lb" x="243" y="77">{escape(str(d), quote=False)}</text></svg>')
+            f'<text class="lb" x="49" y="129" text-anchor="middle">{escape(str(a), quote=True)}</text><text class="lb" x="89" y="93">{escape(str(b), quote=True)}</text>'
+            f'<text class="lb" x="180" y="129" text-anchor="middle">{escape(str(c), quote=True)}</text><text class="lb" x="243" y="77">{escape(str(d), quote=True)}</text></svg>')
 
 
 def lshape(a, b, c, d):
     """Rectangle a x b with a c x d corner removed from the top right."""
     return ('<svg class="fig" viewBox="0 0 240 160" role="img"><path class="sh" d="M30 20H130V70H200V135H30Z"/>'
-            f'<text class="lb" x="115" y="152" text-anchor="middle">{escape(str(a), quote=False)}</text><text class="lb" x="24" y="82" text-anchor="end">{escape(str(b), quote=False)}</text>'
-            f'<text class="lb" x="165" y="64" text-anchor="middle">{escape(str(c), quote=False)}</text><text class="lb" x="136" y="48">{escape(str(d), quote=False)}</text></svg>')
+            f'<text class="lb" x="115" y="152" text-anchor="middle">{escape(str(a), quote=True)}</text><text class="lb" x="24" y="82" text-anchor="end">{escape(str(b), quote=True)}</text>'
+            f'<text class="lb" x="165" y="64" text-anchor="middle">{escape(str(c), quote=True)}</text><text class="lb" x="136" y="48">{escape(str(d), quote=True)}</text></svg>')
 
 
 def frac_bar(n, d):
@@ -142,7 +147,11 @@ def _path(pts, close=False):
 
 
 def _lab(x, y, text, anchor="middle"):
-    return f'<text class="lb" x="{x}" y="{y}" text-anchor="{anchor}">{escape(str(text), quote=False)}</text>'
+    if anchor not in ("start", "middle", "end"):
+        raise ValueError("invalid text anchor")
+    if not (_NUM_RE.fullmatch(str(x)) and _NUM_RE.fullmatch(str(y))):
+        raise ValueError("invalid label coordinate")
+    return f'<text class="lb" x="{x}" y="{y}" text-anchor="{anchor}">{escape(str(text), quote=True)}</text>'
 
 
 def slices(line, end, half=False, shrink=False):

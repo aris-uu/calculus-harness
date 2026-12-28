@@ -501,6 +501,18 @@ test("tex.ts trustHtmlData and isSafeSvg block unsafe KaTeX attributes and malic
   assert.equal(isSafeSvg('<svg><foreignObject><b>x</b></foreignObject></svg>'), false);
   assert.equal(isSafeSvg('<img src=x onerror=alert(1)>'), false);
   assert.equal(isSafeSvg('<svg><a href="javascript:alert(1)">x</a></svg>'), false);
+  assert.equal(isSafeSvg('<svg style="position:fixed"></svg>'), false);
+  assert.equal(isSafeSvg('<svg><input/></svg>'), false);
+  assert.equal(isSafeSvg('<svg><animate attributeName="x"/></svg>'), false);
+  assert.equal(isSafeSvg('<svg><use/></svg>'), false);
+  assert.equal(isSafeSvg('<svg></svg><img/><svg></svg>'), false);
+});
+
+test("worker.ts emits HSTS header on HTTPS responses and omits it on HTTP", async () => {
+  const httpsRes = await worker.fetch(new Request("https://calc.test/api/me"), site());
+  assert.equal(httpsRes.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
+  const httpRes = await worker.fetch(new Request("http://calc.test/api/me"), site());
+  assert.equal(httpRes.headers.get("strict-transport-security"), null);
 });
 
 test("settings.ts calendar() sanitizes CRLF/special chars and rejects non-http(s) URLs", () => {

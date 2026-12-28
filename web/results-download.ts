@@ -17,7 +17,7 @@ const sql = (q: string): any[] => {
     console.error("Database export failed"); process.exit(1);
   }
 };
-const int = (v: unknown) => { const n = Number(v); if (!Number.isSafeInteger(n) || n < 0) throw new Error("invalid cursor"); return n; };
+const int = (v: unknown) => { if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0) throw new Error("invalid cursor"); return v; };
 const read = (path: string) => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 mkdirSync(DIR, { recursive: true });
 let fresh = 0, total = 0;

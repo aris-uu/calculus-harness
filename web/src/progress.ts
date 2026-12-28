@@ -83,7 +83,7 @@ export async function show(root: HTMLElement, arg: string) {
         <md-filled-tonal-button class="mid full after" @click=${() => go({ t: "review" })}>${icon("refresh", "icon")}${due.length > 1 ? L("Ulang semua", "Review all") : L("Ulang sekarang", "Review now")}</md-filled-tonal-button></section>` : nothing}
       <section class="sum"><p><b class="wide">${can}</b><span class="title-l">${L("materi sudah bisa", can === 1 ? "skill you can do" : "skills you can do")}</span></p>
         ${p.length > 2 && p.at(-1)!.n - p[0].n > 2 ? chart(p.map((x, i) => ({ v: x.n, value: `${x.n}`, when: i === p.length - 1 ? L("Sekarang", "Now") : day(x.t + WEEK - DAY / 2) })), at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}</section>
-      ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(a, b))}</div></section>` : nothing}
+      ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(safeAttempt(a), safeAttempt(b)))}</div></section>` : nothing}
     </div><div class="col">
       <section><h2 class="sec">${L("Per bidang", "By area")}</h2>${areaList(g, learner, { open, flip })}</section>
       ${basic.some((x) => x !== "no") ? html`<ul class="group">${row({ href: "#/dasar", start: icon("bolt"), head: L("Keterampilan dasar", "Basic skills"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}

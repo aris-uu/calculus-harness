@@ -171,7 +171,7 @@ def area(env, cols, rows, cells):
     for r in rows: Y.append(Y[-1] + r[1] * u)
     o = [f'<svg class="fig" viewBox="0 0 {X[-1] + 44:.0f} {Y[-1] + 14:.0f}" role="img"><path class="sh" d="M{X[0]} {Y[0]}H{X[-1]:.1f}V{Y[-1]:.1f}H{X[0]}Z"/>']
     o += [f'<path class="ax" d="M{x:.1f} {Y[0]}V{Y[-1]:.1f}"/>' for x in X[1:-1]] + [f'<path class="ax" d="M{X[0]} {y:.1f}H{X[-1]:.1f}"/>' for y in Y[1:-1]]
-    t = lambda x, y, s: f'<text class="lb" x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle">{escape(str(s), quote=False)}</text>'
+    t = lambda x, y, s: f'<text class="lb" x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle">{escape(str(s), quote=True)}</text>'
     o += [t((a + b) / 2, 16, c[0]) for a, b, c in zip(X, X[1:], cols)] + [t(30, (a + b) / 2, r[0]) for a, b, r in zip(Y, Y[1:], rows)]
     o += [t((X[j] + X[j + 1]) / 2, (Y[i] + Y[i + 1]) / 2, s) for i, row in enumerate(cells) for j, s in enumerate(row)]
     return "".join(o) + "</svg>"

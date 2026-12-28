@@ -57,6 +57,9 @@ def compile_lesson(source):
     return d
 
 
+PARAM_HELPERS = {"degrees"}
+
+
 def decode(value):
     """Keep native tuple members native. Explicit $expr numbers are already symbolic."""
     if isinstance(value, list):
@@ -67,6 +70,8 @@ def decode(value):
         if set(value) == {"$fn"}:
             return FUNCTIONS[value["$fn"]]
         if "$gen" in value:
+            if value["$gen"] not in PARAM_HELPERS:
+                raise Content(f"helper {value['$gen']} is not allowed in params")
             return resolve_helper(value, {})
         raise Content("unknown parameter tag")
     return value
@@ -125,8 +130,20 @@ def tex(v):
 
 
 def dec(v):
+    if isinstance(v, bool) or not isinstance(v, (int, float, sp.Basic)):
+        raise Content("decimal value must be numeric")
     f = sp.nsimplify(v)
     return ("%.10f" % float(f)).rstrip("0").rstrip(".").replace(".", "{,}")
+
+
+def _is_terminating(q):
+    q = abs(int(q))
+    if q == 0:
+        return False
+    for p in (2, 5):
+        while q % p == 0:
+            q //= p
+    return q == 1
 
 
 def fill(text, env):
@@ -186,6 +203,8 @@ def _work(w, env):
         r["solve"] = [w["solve"][0], [E(e) for e in w["solve"][1]]]
     if w["curve"]:
         F, x, y = ev(w["curve"], env), SYM["x"], SYM["y"]
+        if isinstance(F, bool) or not isinstance(F, (int, float, sp.Basic)):
+            raise Content("work.curve must evaluate to a mathematical expression")
         d1 = -sp.diff(F, x) / sp.diff(F, y)
         d2 = sp.diff(d1, x) + sp.diff(d1, y) * d1
         r["curve"] = [tex(F), tex(d1), tex(d2)]
@@ -275,13 +294,15 @@ def _variant(q, env):
         un, pos, labels, form, bad = (q.get(k) for k in ("un", "pos", "labels", "form", "bad"))
         vals = [ev(a, env) for a in answers]
         for v in vals:
+            if isinstance(v, bool) or not isinstance(v, sp.Basic):
+                raise Content("answer must be mathematical")
             if v.has(sp.nan, sp.zoo, sp.oo):
                 return None
         if un and len(set(vals)) < len(vals):
             return None
         # a decimal question shows a decimal key
         as_dec = form == "decimal" or (not form and "{,}" in r["p"])
-        r["a"] = [dec(v) if as_dec and v.is_Rational and not v.is_Integer and set(sp.factorint(v.q)) <= {2, 5} else tex(v) for v in vals]
+        r["a"] = [dec(v) if as_dec and v.is_Rational and not v.is_Integer and _is_terminating(v.q) else tex(v) for v in vals]
         if labels:
             r["l"] = [fill(s, env) for s in labels]
         if un:
@@ -299,6 +320,8 @@ def _variant(q, env):
                 w = ev(e, env)
             except ZeroDivisionError:
                 continue
+            if isinstance(w, bool) or not isinstance(w, sp.Basic):
+                raise Content("bad answer must be mathematical")
             if w.has(sp.nan, sp.zoo, sp.oo):
                 continue
             if same(w, vals[0]):

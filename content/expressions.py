@@ -11,16 +11,45 @@ SYM = {c: sp.Symbol(c) for c in "xyztuhknrspqmvwPVALC"}
 SYM.update(th=sp.Symbol("theta"), theta=sp.Symbol("theta"), alpha=sp.Symbol("alpha"))
 FUNCTIONS = {name: getattr(sp, name) for name in "sin cos tan sec csc cot exp log sqrt Abs".split()}
 CONSTANTS = {name: getattr(sp, name) for name in ("pi", "E", "I", "oo", "nan")}
+MAX_BITS = 16384
+
+
+def _check_size(value):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, sp.Integer)):
+        if int(value).bit_length() > MAX_BITS:
+            raise ValueError("integer too large")
+    elif isinstance(value, sp.Rational):
+        if max(int(value.p).bit_length(), int(value.q).bit_length()) > MAX_BITS:
+            raise ValueError("rational too large")
+    return value
 
 
 def _power(a, b):
     limit = 20000 if isinstance(a, sp.Symbol) else 1000
     if isinstance(b, (int, float, sp.Number)) and abs(b) > limit:
         raise ValueError("exponent too large")
-    if isinstance(a, (int, sp.Integer)) and isinstance(b, (int, sp.Integer)):
-        if int(a).bit_length() * abs(b) > 16384:
-            raise ValueError("power too large")
-    return a ** b
+    if isinstance(b, (int, sp.Integer)) and not isinstance(b, bool):
+        exp = abs(int(b))
+        if isinstance(a, (int, sp.Integer)) and not isinstance(a, bool):
+            if int(a).bit_length() * exp > MAX_BITS:
+                raise ValueError("power too large")
+        elif isinstance(a, sp.Rational):
+            if max(int(a.p).bit_length(), int(a.q).bit_length()) * exp > MAX_BITS:
+                raise ValueError("power too large")
+    return _check_size(a ** b)
+
+
+def _expand(expr):
+    if not isinstance(expr, sp.Basic):
+        raise ValueError("expand requires a mathematical expression")
+    if sp.count_ops(expr) > 200:
+        raise ValueError("expression too complex to expand")
+    for p in expr.atoms(sp.Pow):
+        if isinstance(p.base, sp.Add) and isinstance(p.exp, (int, sp.Integer)) and abs(int(p.exp)) > 20:
+            raise ValueError("polynomial expansion degree too large")
+    return _check_size(sp.expand(expr))
 
 
 def _symbol(name):
@@ -47,7 +76,8 @@ WHERE = dict(COMMON, gcd=math.gcd, len=len, int=int, float=float, bool=bool,
              sorted=sorted, round=round)
 MATH = dict(COMMON, **FUNCTIONS, Symbol=_symbol, product_text=_product_text)
 MATH.update({k: getattr(sp, k) for k in
-             "Mod ceiling floor Eq Ne expand sign Piecewise And cosh sinh atan asin acos Min Max".split()})
+             "Mod ceiling floor Eq Ne sign Piecewise And cosh sinh atan asin acos Min Max".split()})
+MATH["expand"] = _expand
 BINARY = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
           ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv, ast.Mod: operator.mod,
           ast.Pow: _power, ast.BitAnd: operator.and_}
@@ -86,10 +116,12 @@ def parse(source, symbolic=True):
     return tree.body
 
 
-def _has_text(arg):
-    if isinstance(arg, (list, tuple, set)):
-        return any(_has_text(item) for item in arg)
-    return isinstance(arg, str)
+def _is_math_arg(arg):
+    if isinstance(arg, (int, float, bool, sp.Basic)):
+        return True
+    if isinstance(arg, (tuple, list)):
+        return all(_is_math_arg(item) for item in arg)
+    return False
 
 
 def _run(node, env, symbolic):
@@ -123,9 +155,9 @@ def _run(node, env, symbolic):
             if not any(fn is f for f in FUNCTIONS.values()) and not isinstance(fn, sp.Lambda):
                 raise ValueError("unsupported function")
         args = [run(arg) for arg in node.args]
-        if symbolic and fn is not _symbol and any(map(_has_text, args)):
+        if symbolic and fn is not _symbol and not all(_is_math_arg(arg) for arg in args):
             raise ValueError("expected mathematical arguments")
-        return fn(*args)
+        return _check_size(fn(*args))
     if kind is ast.Subscript:
         seq, idx = run(node.value), run(node.slice)
         if not isinstance(seq, (list, tuple, str)) or not isinstance(idx, (int, sp.Integer)):
@@ -135,9 +167,17 @@ def _run(node, env, symbolic):
         return SEQUENCES[kind](map(run, node.elts))
     if kind is ast.BinOp:
         a, b = run(node.left), run(node.right)
-        if isinstance(a, (str, tuple, list)) or isinstance(b, (str, tuple, list)):
+        if isinstance(a, (str, tuple, list, dict)) or isinstance(b, (str, tuple, list, dict)):
             raise ValueError("arithmetic requires numbers")
-        return BINARY[type(node.op)](a, b)
+        if (isinstance(a, set) or isinstance(b, set)) and (symbolic or type(node.op) is not ast.BitAnd):
+            raise ValueError("arithmetic requires numbers")
+        if type(node.op) is ast.Mult and not isinstance(a, bool) and not isinstance(b, bool):
+            if isinstance(a, (int, sp.Integer, sp.Rational)) and isinstance(b, (int, sp.Integer, sp.Rational)):
+                ap, aq = (int(a), 1) if isinstance(a, (int, sp.Integer)) else (int(a.p), int(a.q))
+                bp, bq = (int(b), 1) if isinstance(b, (int, sp.Integer)) else (int(b.p), int(b.q))
+                if ap.bit_length() + bp.bit_length() > MAX_BITS or aq.bit_length() + bq.bit_length() > MAX_BITS:
+                    raise ValueError("multiplication too large")
+        return _check_size(BINARY[type(node.op)](a, b))
     if kind is ast.UnaryOp:
         return UNARY[type(node.op)](run(node.operand))
     if kind is ast.Compare:
@@ -165,9 +205,11 @@ def safe_where(source, env):
 
 
 def ev(e, env):
-    if type(e) in (int, float):
-        return sp.sympify(e)
+    if type(e) is int:
+        return _check_size(sp.Integer(e))
+    if type(e) is float:
+        return sp.Float(e)
     if not isinstance(e, str):
         raise ValueError("expected an expression")
     value = _run(parse(e), env, True)
-    return sp.Integer(value) if type(value) is int else value
+    return _check_size(sp.Integer(value) if type(value) is int else value)

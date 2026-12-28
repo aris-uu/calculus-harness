@@ -4,7 +4,7 @@
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { mkdir, lstat, readdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { dirname, join, resolve, sep } from "node:path";
 import type { Connect, Plugin } from "vite";
@@ -47,6 +47,7 @@ export interface CurriculumDoc {
 
 const PREFIX = "/api/studio";
 const ID_RE = /^[a-z][a-z0-9_]{1,60}$/;
+const RESERVED_ID_RE = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 const HOST_RE = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::(\d{1,5}))?$/;
 const CONTROL_RE = /[\x00-\x1f\x7f]/;
 const MUTATING = new Set(["POST", "PUT", "DELETE", "PATCH"]);
@@ -71,6 +72,8 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status;
   res.setHeader("cache-control", "no-store");
   res.setHeader("x-content-type-options", "nosniff");
+  res.setHeader("x-frame-options", "DENY");
+  res.setHeader("referrer-policy", "no-referrer");
   res.setHeader("content-type", "application/json; charset=utf-8");
   res.end(JSON.stringify(body));
 }
@@ -161,8 +164,18 @@ async function readJsonBody(req: IncomingMessage, allowEmpty = false): Promise<u
 }
 
 function assertValidId(id: string, label = "id"): string {
-  if (!ID_RE.test(id)) throw new HttpError(400, `Invalid ${label}: must match ${ID_RE.source}`);
+  if (!ID_RE.test(id) || RESERVED_ID_RE.test(id)) throw new HttpError(400, `Invalid ${label}: must match ${ID_RE.source} and not be a reserved name`);
   return id;
+}
+
+async function assertNotSymlink(pathToCheck: string): Promise<void> {
+  try {
+    const st = await lstat(pathToCheck);
+    if (st.isSymbolicLink()) throw new HttpError(400, "Symlinks are not allowed");
+  } catch (e: unknown) {
+    if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return;
+    throw e;
+  }
 }
 
 function safeChild(allowedDir: string, relativePath: string): string {
@@ -173,7 +186,10 @@ function safeChild(allowedDir: string, relativePath: string): string {
 }
 
 async function writeJsonAtomic(filePath: string, data: unknown): Promise<void> {
+  await assertNotSymlink(dirname(filePath));
+  await assertNotSymlink(filePath);
   await mkdir(dirname(filePath), { recursive: true });
+  await assertNotSymlink(dirname(filePath));
   const tmp = `${filePath}.${randomBytes(8).toString("hex")}.tmp`;
   const text = `${JSON.stringify(data, null, 2)}\n`;
   try {
@@ -187,6 +203,8 @@ async function writeJsonAtomic(filePath: string, data: unknown): Promise<void> {
 
 async function readJsonFile<T>(filePath: string): Promise<T | null> {
   try {
+    await assertNotSymlink(dirname(filePath));
+    await assertNotSymlink(filePath);
     const raw = await readFile(filePath, "utf8");
     return JSON.parse(raw) as T;
   } catch (e: unknown) {
@@ -313,7 +331,7 @@ export function validateCurriculum(doc: unknown): string[] {
       errs.push(`nodes[${i}] must be an object with string id`);
       continue;
     }
-    if (!ID_RE.test(n.id)) errs.push(`nodes[${i}].id '${n.id}' is invalid`);
+    if (!ID_RE.test(n.id) || RESERVED_ID_RE.test(n.id)) errs.push(`nodes[${i}].id '${n.id}' is invalid`);
     if (ownerIds.has(n.id)) errs.push(`Duplicate owner id: ${n.id}`);
     nodeIds.add(n.id);
     ownerIds.add(n.id);
@@ -367,7 +385,7 @@ export function validateCurriculum(doc: unknown): string[] {
       errs.push(`combos[${i}] must have string id`);
       continue;
     }
-    if (!ID_RE.test(c.id)) errs.push(`combos[${i}].id '${c.id}' is invalid`);
+    if (!ID_RE.test(c.id) || RESERVED_ID_RE.test(c.id)) errs.push(`combos[${i}].id '${c.id}' is invalid`);
     if (ownerIds.has(c.id)) errs.push(`Duplicate owner id: ${c.id}`);
     ownerIds.add(c.id);
     if (!Array.isArray(c.uses) || !c.uses.every((u) => typeof u === "string")) {
@@ -383,7 +401,7 @@ export function validateCurriculum(doc: unknown): string[] {
       errs.push(`exams[${i}] must have string id`);
       continue;
     }
-    if (!ID_RE.test(x.id)) errs.push(`exams[${i}].id '${x.id}' is invalid`);
+    if (!ID_RE.test(x.id) || RESERVED_ID_RE.test(x.id)) errs.push(`exams[${i}].id '${x.id}' is invalid`);
     if (ownerIds.has(x.id)) errs.push(`Duplicate owner id: ${x.id}`);
     ownerIds.add(x.id);
     if (!Array.isArray(x.topics) || !x.topics.every((t) => typeof t === "string")) {
@@ -822,8 +840,18 @@ export function createStudioHandler(options: StudioOptions = {}): Connect.NextHa
             };
             await writeJsonAtomic(curriculumPath(), nextCur);
             await Promise.all([
-              unlink(lessonPath(id)).catch((e: unknown) => { if ((e as NodeJS.ErrnoException)?.code !== "ENOENT") throw e; }),
-              unlink(questionPath(id)).catch((e: unknown) => { if ((e as NodeJS.ErrnoException)?.code !== "ENOENT") throw e; }),
+              (async () => {
+                const lp = lessonPath(id);
+                await assertNotSymlink(dirname(lp));
+                await assertNotSymlink(lp);
+                await unlink(lp).catch((e: unknown) => { if ((e as NodeJS.ErrnoException)?.code !== "ENOENT") throw e; });
+              })(),
+              (async () => {
+                const qp = questionPath(id);
+                await assertNotSymlink(dirname(qp));
+                await assertNotSymlink(qp);
+                await unlink(qp).catch((e: unknown) => { if ((e as NodeJS.ErrnoException)?.code !== "ENOENT") throw e; });
+              })(),
             ]);
             return id;
           });
@@ -971,46 +999,50 @@ export function createStudioHandler(options: StudioOptions = {}): Connect.NextHa
         const runTests = body.runTests === true;
         const runWebBuild = body.runWebBuild === true;
 
-        const steps: { name: string; ok: boolean; durationMs: number; stdout: string; stderr: string }[] = [];
-        const record = (name: string, r: ExecResult) => {
-          steps.push({
-            name,
-            ok: r.ok,
-            durationMs: r.durationMs,
-            stdout: truncateTail(r.stdout),
-            stderr: truncateTail(r.stderr),
-          });
-          return r.ok;
-        };
+        const result = await serialized(async () => {
+          const steps: { name: string; ok: boolean; durationMs: number; stdout: string; stderr: string }[] = [];
+          const record = (name: string, r: ExecResult) => {
+            steps.push({
+              name,
+              ok: r.ok,
+              durationMs: r.durationMs,
+              stdout: truncateTail(r.stdout),
+              stderr: truncateTail(r.stderr),
+            });
+            return r.ok;
+          };
 
-        let allOk = true;
-        if (skillId && !runWebBuild) {
-          if (!existsSync(cliPath())) throw new HttpError(503, "content/studio_cli.py not found");
-          const r = await runExecFile(pythonBin, [cliPath(), "build-skill", skillId], { cwd: repoRoot, timeout: 60_000 });
-          allOk = record(`build-skill (${skillId})`, r);
-        } else {
-          if (!existsSync(buildPath())) throw new HttpError(503, "content/build.py not found");
-          const r = await runExecFile(pythonBin, [buildPath()], { cwd: repoRoot, timeout: 300_000 });
-          allOk = record("content/build.py", r);
-        }
-
-        if (allOk && runTests) {
-          const r = await runExecFile(process.execPath, ["--test", "test/"], { cwd: webDir, timeout: 180_000 });
-          allOk = record("node --test test/", r);
-        }
-
-        if (allOk && runWebBuild) {
-          const tscBin = join(webDir, "node_modules", "typescript", "bin", "tsc");
-          const rTsc = await runExecFile(process.execPath, [tscBin, "--noEmit"], { cwd: webDir, timeout: 180_000 });
-          allOk = record("tsc --noEmit", rTsc);
-          if (allOk) {
-            const viteBin = join(webDir, "node_modules", "vite", "bin", "vite.js");
-            const rVite = await runExecFile(process.execPath, [viteBin, "build"], { cwd: webDir, timeout: 180_000 });
-            allOk = record("vite build", rVite);
+          let allOk = true;
+          if (skillId && !runWebBuild) {
+            if (!existsSync(cliPath())) throw new HttpError(503, "content/studio_cli.py not found");
+            const r = await runExecFile(pythonBin, [cliPath(), "build-skill", skillId], { cwd: repoRoot, timeout: 60_000 });
+            allOk = record(`build-skill (${skillId})`, r);
+          } else {
+            if (!existsSync(buildPath())) throw new HttpError(503, "content/build.py not found");
+            const r = await runExecFile(pythonBin, [buildPath()], { cwd: repoRoot, timeout: 300_000 });
+            allOk = record("content/build.py", r);
           }
-        }
 
-        sendJson(res, 200, { ok: allOk, steps });
+          if (allOk && runTests) {
+            const r = await runExecFile(process.execPath, ["--test", "test/"], { cwd: webDir, timeout: 180_000 });
+            allOk = record("node --test test/", r);
+          }
+
+          if (allOk && runWebBuild) {
+            const tscBin = join(webDir, "node_modules", "typescript", "bin", "tsc");
+            const rTsc = await runExecFile(process.execPath, [tscBin, "--noEmit"], { cwd: webDir, timeout: 180_000 });
+            allOk = record("tsc --noEmit", rTsc);
+            if (allOk) {
+              const viteBin = join(webDir, "node_modules", "vite", "bin", "vite.js");
+              const rVite = await runExecFile(process.execPath, [viteBin, "build"], { cwd: webDir, timeout: 180_000 });
+              allOk = record("vite build", rVite);
+            }
+          }
+
+          return { ok: allOk, steps };
+        });
+
+        sendJson(res, 200, result);
         return;
       }
 

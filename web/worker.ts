@@ -21,10 +21,11 @@ const SECURITY_HEADERS: Record<string, string> = {
   "x-frame-options": "DENY",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
 };
-function harden(res: Response, api = true): Response {
+function harden(res: Response, api = true, https = false): Response {
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
   if (api) headers.set("cache-control", "no-store");
+  if (https) headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 const isCrossSite = (req: Request) => req.headers.get("sec-fetch-site")?.toLowerCase() === "cross-site";
@@ -229,6 +230,8 @@ async function route(req: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
-    return harden(await route(req, env), true);
+    let https = false;
+    try { https = new URL(req.url).protocol === "https:"; } catch { https = false; }
+    return harden(await route(req, env), true, https);
   },
 };

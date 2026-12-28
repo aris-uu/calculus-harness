@@ -7,10 +7,11 @@ import "@material/web/textfield/outlined-text-field.js";
 import type { MdOutlinedTextField } from "@material/web/textfield/outlined-text-field.js";
 import { html, nothing, render } from "lit";
 import { given, key } from "./answers.ts";
-import { loadGraph, type Graph } from "./data.ts";
+import { loadGraph, loadQuestion, type Graph } from "./data.ts";
+import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
 import { googleLogo, icon, microsoftLogo, type IconName } from "./icon.ts";
-import type { Learner, Task, Why } from "./learn/types.ts";
+import type { Attempt, Learner, Task, Why } from "./learn/types.ts";
 import { able, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target, thenNow } from "./learning.ts";
 import { minutes, most, questions, quickMinutes } from "./length.ts";
 import { MOST } from "./speed.ts";
@@ -112,6 +113,18 @@ interface Seen { day: string; done: string[]; ready: Record<string, number> }
 async function dashboard(root: HTMLElement, g: Graph) {
   let plan = await learn.today(g);
   let learner = await learn.learner(g), alive = true;
+  const ownFigs = new Map<string, Set<string>>();
+  const loadingFigs = new Set<string>();
+  const safeAttempt = (a: Attempt): Attempt => {
+    const raw = JSON.stringify(a.item);
+    if (!/<svg|"f":/i.test(raw)) return a;
+    const figs = ownFigs.get(a.q);
+    if (!figs && !loadingFigs.has(a.q)) {
+      loadingFigs.add(a.q);
+      void loadQuestion(a.q).then((q) => ownFigs.set(a.q, figuresIn(q)), () => ownFigs.set(a.q, new Set())).finally(() => { if (alive) draw(); });
+    }
+    return { ...a, item: trusted(a.item, figs ?? new Set(), L("(gambar)", "(figure)")) };
+  };
   const over = () => { const t = (learn.day() ?? plan).tasks; return t.length > 0 && t.every((x) => x.done); };
   let coming = over() ? await learn.tomorrow(g) : null;
   const old: Seen = (() => { try { return JSON.parse(sessionStorage.getItem(SEEN)!) ?? null; } catch { return null; } })() ?? { day: "", done: [], ready: {} };
@@ -167,7 +180,7 @@ async function dashboard(root: HTMLElement, g: Graph) {
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const past = () => {
     const [x] = thenNow(learner);
-    return x ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2>${before(...x)}</section>` : nothing;
+    return x ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2>${before(safeAttempt(x[0]), safeAttempt(x[1]))}</section>` : nothing;
   };
 
   const draw = () => {

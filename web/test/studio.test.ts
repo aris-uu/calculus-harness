@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, symlink, unlink, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -166,6 +166,8 @@ describe("studio backend API", () => {
     assert.equal(rHost.status, 403);
     assert.equal(rHost.headers["cache-control"], "no-store");
     assert.equal(rHost.headers["x-content-type-options"], "nosniff");
+    assert.equal(rHost.headers["x-frame-options"], "DENY");
+    assert.equal(rHost.headers["referrer-policy"], "no-referrer");
 
     const rHostTrick = await sendReq(port, { path: "/api/studio/status", headers: { host: "localhost.evil.com" } });
     assert.equal(rHostTrick.status, 403);
@@ -200,9 +202,19 @@ describe("studio backend API", () => {
     });
     assert.equal(rNoCt.status, 403);
 
-    for (const badId of ["../secret", "..%2fsecret", "Lim_Sub", "a/b", "1bad", "a"]) {
+    for (const badId of ["../secret", "..%2fsecret", "Lim_Sub", "a/b", "1bad", "a", "con", "nul", "com1", "lpt9"]) {
       const r = await sendReq(port, { path: `/api/studio/skill/${badId}` });
       assert.equal(r.status, 400, `expected 400 for id ${badId}`);
+    }
+
+    // Reserved Windows device names rejected in curriculum PUT and skill POST
+    for (const reserved of ["con", "nul", "com1"]) {
+      const curBad = baseCurriculum();
+      curBad.nodes[0].id = reserved;
+      const rCur = await sendReq(port, { method: "PUT", path: "/api/studio/curriculum", body: JSON.stringify(curBad) });
+      assert.equal(rCur.status, 400, `expected 400 for reserved curriculum id ${reserved}`);
+      const rCreate = await sendReq(port, { method: "POST", path: "/api/studio/skill", body: JSON.stringify({ kind: "skill", meta: { id: reserved, strand: "A", topic: "g_alg", title: "X", en: "X", req: [], lv: 1, conf: [] }, questions: [{ kind: "input", prompt: "x", ans: "1" }] }) });
+      assert.equal(rCreate.status, 400, `expected 400 for reserved skill id ${reserved}`);
     }
 
     // Oversized body (> 2 MB)
@@ -463,6 +475,31 @@ describe("studio backend API", () => {
       .filter(Boolean);
     assert.equal(committedFiles.every((f) => f.startsWith("content/")), true);
     assert.equal(committedFiles.includes("outside.txt"), false);
+  });
+
+  test("symlinked content files are rejected when host OS permits symlinks", async (t) => {
+    const outside = join(rootDir, "secret.json");
+    const linkPath = join(contentDir, "questions", "sym_bad.json");
+    await writeFile(outside, JSON.stringify({ owner: "sym_bad", questions: [] }), "utf8");
+    try {
+      await symlink(outside, linkPath);
+    } catch (e: unknown) {
+      if ((e as NodeJS.ErrnoException)?.code === "EPERM") {
+        t.skip("host OS denied symlink creation");
+        return;
+      }
+      throw e;
+    }
+    try {
+      const cur = baseCurriculum();
+      cur.nodes.push({ id: "sym_bad", strand: "A", topic: "g_alg", title: "Sym", en: "Sym", description: "", req: [], lv: 1, conf: [] });
+      await writeFile(join(contentDir, "curriculum.json"), JSON.stringify(cur, null, 2));
+      const r = await sendReq(port, { path: "/api/studio/skill/sym_bad" });
+      assert.equal(r.status, 400);
+    } finally {
+      await unlink(linkPath).catch(() => {});
+      await writeFile(join(contentDir, "curriculum.json"), JSON.stringify(baseCurriculum(), null, 2));
+    }
   });
 
   test("production bundle (web/dist) contains zero studio chunks or /api/studio strings when built", async (t) => {

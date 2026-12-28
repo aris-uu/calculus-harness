@@ -9,7 +9,7 @@ from generators import catalog
 
 
 def owner_id(value):
-    if not isinstance(value, str) or not schema.OWNER.fullmatch(value):
+    if not schema.valid_owner(value):
         raise ValueError("invalid owner id")
     return value
 

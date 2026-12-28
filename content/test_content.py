@@ -9,6 +9,7 @@ from pathlib import Path
 
 import build
 import dsl
+import figs
 import generators
 import schema
 from studio_cli import preview
@@ -52,6 +53,41 @@ class Expressions(unittest.TestCase):
         compiled = dsl.compile_question("test", q)
         self.assertEqual(compiled["v"][0], {"p": "3", "a": ["4"]})
         self.assertEqual(compiled["space"], 3)
+
+    def test_security_regressions_expressions_and_dsl(self):
+        # REV-01: string values must never reach SymPy nsimplify(), diff(), or answer checks
+        with self.assertRaises(dsl.Content):
+            dsl.dec("2+3")
+        with self.assertRaises(dsl.Content):
+            dsl.compile_question("test", dict(kind="input", prompt="#d:a#", ans="1", params={"a": ["2+3"]}))
+        with self.assertRaises(dsl.Content):
+            dsl.compile_question("test", dict(kind="input", prompt="#a#", ans="1",
+                                              params={"a": ["x**2+y"]}, work={"curve": "a"}))
+        with self.assertRaises(dsl.Content):
+            dsl.compile_question("test", dict(kind="input", prompt="#a#", ans="a", params={"a": ["2+3"]}))
+
+        # REV-02: dict / $gen plot helpers must be blocked in params and MATH calls
+        bad_gen = {"$gen": "circle", "args": {"pts": [], "v": "2+3"}}
+        with self.assertRaises(dsl.Content):
+            dsl.decode(bad_gen)
+        with self.assertRaises(schema.Invalid):
+            schema.validate_question(dict(kind="input", prompt="x", ans="1", params={"c": [bad_gen]}))
+        with self.assertRaises(ValueError):
+            dsl.ev("Eq(d, 0)", {"d": {"vlines": ["2+3"]}})
+        with self.assertRaises(ValueError):
+            dsl.ev("Eq(d, 0)", {"d": {1, 2}})
+
+        # REV-03: Rational exponentiation, expand degree, repeated squaring, and denominator check
+        with self.assertRaises(ValueError):
+            dsl.ev("((Rational(2, 3)**1000)**1000)", {})
+        with self.assertRaises(ValueError):
+            dsl.ev("expand((x+y+z)**25)", {})
+        with self.assertRaises(ValueError):
+            dsl.compile_question("test", dict(kind="input", prompt="x", ans="c",
+                                              let={"a": "2**10000", "b": "a*a", "c": "b*b"}))
+        self.assertTrue(dsl._is_terminating(1))
+        self.assertTrue(dsl._is_terminating(2 ** 200 * 5 ** 200))
+        self.assertFalse(dsl._is_terminating((10 ** 60) + 3))
 
 
 class Validation(unittest.TestCase):
@@ -134,10 +170,38 @@ class Studio(unittest.TestCase):
         self.assertEqual(cli("generators"), generators.catalog())
 
     def test_invalid_owner(self):
-        for command in (("build-skill", "../a_add"), ("preview",)):
+        for command in (("build-skill", "../a_add"), ("build-skill", "con"), ("build-skill", "nul"), ("preview",)):
             result = cli(*command, data=dict(owner="A/../file"))
             self.assertFalse(result["ok"])
             self.assertIn("invalid owner", result["errors"][0])
+        for reserved in ("con", "prn", "aux", "nul", "com1", "lpt9"):
+            result = cli("preview", data=dict(owner=reserved, question=dict(kind="input", prompt="x", ans="1")))
+            self.assertFalse(result["ok"])
+            self.assertIn("invalid owner", result["errors"][0])
+            c = schema.read(ROOT / "curriculum.json")
+            c["nodes"][0]["id"] = reserved
+            with self.assertRaises(schema.Invalid):
+                schema.validate_curriculum(c)
+
+    def test_static_svg_and_figs_escaping(self):
+        # REV-06: unsafe static SVGs rejected in lesson fig, question fig, and mc.right
+        bad_svg = '<svg><script>alert(1)</script></svg>'
+        with self.assertRaises(schema.Invalid):
+            schema.validate_lesson(dict(skill="a_add", idea="x", ex=1, fig=bad_svg), "a_add", 1)
+        with self.assertRaises(schema.Invalid):
+            schema.validate_question(dict(kind="input", prompt="x", ans="1", fig=bad_svg))
+        with self.assertRaises(schema.Invalid):
+            schema.validate_question(dict(kind="mc", prompt="x", right=bad_svg, wrongs=["1"]))
+        with self.assertRaises(schema.Invalid):
+            schema.validate_question(dict(kind="input", prompt="x", ans="1", fig='<svg style="x:1"></svg>'))
+        with self.assertRaises(schema.Invalid):
+            schema.validate_question(dict(kind="input", prompt="x", ans="1", fig='<svg></svg><svg></svg>'))
+        svg = generators.resolve_figure({"$gen": "rtri", "args": {"base": '"<a&b>\''}}, {})
+        self.assertIn("&quot;&lt;a&amp;b&gt;&#x27;", svg)
+        with self.assertRaises(ValueError):
+            figs._lab(10, 10, "ok", anchor='middle" onload="x')
+        with self.assertRaises(ValueError):
+            figs._lab('10" x="', 10, "ok")
 
 
 if __name__ == "__main__":
