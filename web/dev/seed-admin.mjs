@@ -31,7 +31,7 @@ people.forEach(([name, level, tests, answers], i) => {
     const n = near[Math.floor(k / 4) % near.length], q = n.qs.filter((x) => x.kind === "input" || x.kind === "mc")[0]; if (!q) continue;
     const vi = k % q.n, v = questions(q.id).v[vi], o = rnd() < 0.7 ? "right" : "wrong", t = Math.round(started + DAY + (k / answers) * (now - started - 1.2 * DAY));
     const a = { id: `s${i}-${k}`, t, q: q.id, v: vi, item: v, skills: [n.id], out: o, first: o, help: 0, tries: 1, ms: 25000, mode: "practice", labelled: k % 2 === 0, ...("o" in v ? { pick: o === "right" ? 0 : 1 } : { typed: [o === "right" ? v.a[0] : "x+1"] }) };
-    out.push(`INSERT INTO attempt(owner,id,body) VALUES (${str("u:" + id)},${str(a.id)},${str(JSON.stringify(a))});`);
+    out.push(`INSERT INTO attempt_record(owner,id,body) VALUES (${str("u:" + id)},${str(a.id)},${str(JSON.stringify(a))});`);
   }
 });
 const token = "localtesttoken0123456789abcdefgh";
