@@ -32,6 +32,7 @@ const screens: Record<string, { load: () => Promise<{ show: Screen }>; name?: st
   setelan: { load: () => import("./settings.ts"), name: L("Setelan", "Settings"), free: 1 },
   kelas: { load: () => import("./classes.ts"), name: L("Kelas", "Class"), frame: "none", open: 1 },
   cetak: { load: () => import("./sheet.ts"), name: L("Cetak", "Print"), frame: "none", open: 1 },
+  kelola: { load: () => import("./admin.ts"), name: L("Kelola", "Admin"), frame: "none", free: 1 },
   hasil: { load: () => import("./results.ts"), name: L("Hasil tes awal", "First test result") },
   graf: { load: () => import("./graph.ts"), name: L("Peta materi", "Skill map"), frame: "wide", open: 1 },
 };

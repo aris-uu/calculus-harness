@@ -94,6 +94,8 @@ md-filled-button.mid:active, md-filled-tonal-button.mid:active, md-outlined-butt
 .chip.closes { padding: 0 8px 0 12px; }
 .chip[aria-pressed="true"] { box-shadow: none; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
+.tag { display: inline-flex; align-items: center; min-height: 32px; margin: 8px 0; padding: 0 12px; border-radius: 8px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+
 /* M3 linear progress: a gap, then the track with its stop */
 @property --lin { syntax: "<number>"; inherits: true; initial-value: 0; }
 .lin { position: relative; height: 4px; transition: --lin .5s var(--ease); }

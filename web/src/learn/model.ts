@@ -29,8 +29,7 @@ interface Evidence {
   timed?: Timed[];
 }
 
-function prior() {
-  const s = probe();
+function prior(s = probe()) {
   const key = s?.events.length ? JSON.stringify([s.seed, s.calc, s.events.map(e => [e.q, e.out, e.tag, e.ms])]) : "";
   return { key, s, speed: key ? JSON.stringify([s!.events.map(e => e.think), s!.quick]) : "" };
 }
@@ -38,7 +37,10 @@ function prior() {
 let last: { g: Graph; key: string; engine: Engine } | undefined; // slow to make, and the speed part does not change it
 function initial(g: Graph, { key, s, speed }: ReturnType<typeof prior>, log: readonly Attempt[]) {
   if (key && s && (last?.key !== key || last.g !== g)) last = { g, key, engine: new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events }) };
-  const engine = key ? last!.engine : null, { pace, timed } = measured(g, key ? s : null);
+  return begin(g, key, s, speed, key ? last!.engine : null, log);
+}
+function begin(g: Graph, key: string, s: ReturnType<typeof probe>, speed: string, engine: Engine | null, log: readonly Attempt[]) {
+  const { pace, timed } = measured(g, key ? s : null);
   const data = new Map<string, Evidence>();
   for (const n of g.nodes) {
     const ix = engine?.ix.get(n.id);
@@ -200,7 +202,17 @@ export async function learner(g: Graph, now = Date.now()): Promise<Learner> {
     cache.set(g, r);
   }
   while (r.count < log.length) apply(g, r, log[r.count++]);
-  const count = log.length;
+  return view(g, r, now);
+}
+/** Someone else, for the admin page: worked out from their first test and answers (oldest first), without touching what is kept for the student on this device. */
+export function learnerOf(g: Graph, from: { probe: ReturnType<typeof probe>; log: readonly Attempt[] }, now = Date.now()): Learner {
+  const { key, s, speed } = prior(from.probe);
+  const r = begin(g, key, s, speed, key && s ? new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events }) : null, from.log);
+  while (r.count < from.log.length) apply(g, r, from.log[r.count++]);
+  return view(g, r, now);
+}
+function view(g: Graph, r: Replay, now: number): Learner {
+  const { log } = r, count = r.count;
   // Keep views at a point in time, even if another screen appends an answer.
   const skills = new Map<string, { state: SkillState; p: number; wins: number; passed?: number; due?: number; n: number; seen: Attempt[]; gap?: boolean }>();
   for (const [id, e] of r.data) {
@@ -259,7 +271,7 @@ export async function learner(g: Graph, now = Date.now()): Promise<Learner> {
         if (visited.has(k) || !g.byId.has(k) || ready(l, k)) return;
         visited.add(k);
         // further down only on evidence: one hard step does not put everything below it in doubt
-        const below = g.byId.get(k)!.req.filter(x => g.byId.has(x) && !ready(l, x) && (seed.key || skills.get(x)!.n));
+        const below = g.byId.get(k)!.req.filter(x => g.byId.has(x) && !ready(l, x) && (r.key || skills.get(x)!.n));
         if (below.length) below.forEach(walk);
         else lowest.add(k);
       }

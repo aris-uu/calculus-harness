@@ -9,6 +9,8 @@ Warm-ups and thinking time (2026-12-27): played in a browser at 360, 390 and 128
 
 Content: limits, derivatives and integrals complete as a first version, 420 lessons, 1052 question types, 51 exam problems, 8 papers. Tests re-check derivatives, limits, integrals and curves numerically.
 
+Admin page (2026-12-28): student list, one student, and the text editor played in a browser on made-up students (`dev/play-admin.mjs`).
+
 ## Missing
 - Lessons for `e_explog.py` (21 skills) and `f_more.py` (29).
 - Later calculus: only the topics (`content/_gates2.py`) and skill ids (`docs/SKILLS.md`).
@@ -25,4 +27,4 @@ Content: limits, derivatives and integrals complete as a first version, 420 less
 - Two different mistakes can give the same number, and the response may name the other one: `b_eval.1`, `b_eval.2`, `b_eval_neg.1`, `b_eval_fr.1`, `b_dist_sub.3`, `b_eq2.1`, `b_exp_fr_eval.2`.
 
 ## Before a deploy
-Run `python content/build.py` without `VARIANTS`, all tests, and commit `web/public`. The database needs migrations 0002 and 0003.
+Run `python content/build.py` without `VARIANTS`, all tests, and commit `web/public`. The database needs migrations 0002 to 0004, and the admin page the secret `ADMINS`.

@@ -1,6 +1,8 @@
 // The built content: public/graph.json (skills, compound questions, topics, papers), public/q/<skill>.json (question versions), public/l/<skill>.json (lessons).
 // English texts are the same files under public/en/. The shapes below are written by content/dsl.py.
 import type { ComboMeta, NodeMeta, QKind, QMeta } from "./engine.ts";
+import { apply, reword } from "./copy.ts";
+import { edits } from "./edits.ts";
 import { lang } from "./i18n.ts";
 import type { InputVariant as MathVariant } from "./math.ts";
 
@@ -71,6 +73,13 @@ const qm = ([id, kind, n, opts, st]: [string, QKind, number, number, 1?]): QMeta
 const json = async (path: string) => { const r = await fetch(path); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
 /** Texts in the chosen language; Indonesian where a file has no translation. */
 const local = (path: string) => (lang === "en" ? json(`en/${path}`).catch(() => json(path)) : json(path));
+/** Titles changed on the admin page. */
+async function retitle(g: any) {
+  const all = await edits();
+  if (all.length) for (const [xs, mark] of [[g.nodes, ""], [g.strands, "s:"], [g.gates, "g:"], [g.quizzes, "z:"]] as const)
+    for (const x of xs ?? []) { const mine = all.filter((e) => e.at === mark + x.id); if (mine.length) x.title = reword(x.title, mine); }
+  return g;
+}
 const kept = <T>(m: Map<string, Promise<T>>, k: string, get: () => Promise<T>) => { let p = m.get(k); if (!p) { p = get(); m.set(k, p); p.catch(() => m.delete(k)); } return p; };
 
 let graph: Promise<Graph> | undefined;
@@ -87,7 +96,7 @@ export function prepare(g: any): Graph {
   return g as Graph;
 }
 export function loadGraph(): Promise<Graph> {
-  if (!graph) { graph = json("graph.json").then(prepare); graph.catch(() => { graph = undefined; }); }
+  if (!graph) { graph = json("graph.json").then(retitle).then(prepare); graph.catch(() => { graph = undefined; }); }
   return graph;
 }
 /** What has to be there before a topic: what its skills build on from other topics. */
@@ -103,11 +112,17 @@ export function full(qs: (Question & { st?: Partial<Step>[] })[]): Question[] {
 }
 const questions = new Map<string, Promise<Question[]>>(), lessons = new Map<string, Promise<Lesson>>();
 /** Questions of one skill or exam problem, or of all compound questions ("_combo"). */
-export const loadQuestions = (id: string) => kept(questions, id, () => local(`q/${id}.json`).then(full));
+export const loadQuestions = (id: string) => kept(questions, id, () => local(`q/${id}.json`).then(full).then(async (qs) => apply(qs, await edits())));
 /** Question ids are "<skill or exam problem>.<n>"; compound ones start with "m_". */
 export async function loadQuestion(qid: string): Promise<Question> {
   const f = qid.startsWith("m_") ? "_combo" : qid.split(".")[0];
   return (await loadQuestions(f)).find((q) => q.id === qid)!;
 }
+/** For the editor: as built, without the changes made there. */
+export const built = {
+  texts: () => json("texts.json") as Promise<Record<string, [n: number, role: string, text: string][]>>,
+  questions: async (at: string) => (full(await json(`q/${at.startsWith("m_") ? "_combo" : at}.json`)) as Question[]).filter((q) => q.id.split(".")[0] === at),
+  lesson: (at: string) => json(`l/${at}.json`) as Promise<Lesson>,
+};
 /** Only for skills with `les`. */
-export const loadLesson = (id: string) => kept(lessons, id, () => local(`l/${id}.json`));
+export const loadLesson = (id: string) => kept(lessons, id, () => local(`l/${id}.json`).then(async (l) => apply(l, await edits(), id)));

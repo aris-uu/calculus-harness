@@ -1,0 +1,20 @@
+.edit .wide-list { max-width: 840px; }
+.edit .look { border-radius: 28px; background: var(--md-sys-color-surface-container-high); }
+.edit .look label { display: flex; align-items: center; gap: 16px; padding: 0 16px; color: var(--md-sys-color-on-surface-variant); }
+.edit .look input { flex: 1; min-width: 0; height: 56px; border: 0; background: none; outline: none; color: var(--md-sys-color-on-surface); font: 400 16px/24px var(--md-ref-typeface-plain); }
+.edit .look input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.edit .look:focus-within { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.edit .now { display: block; overflow-x: auto; overflow-y: hidden; line-height: 28px; }
+.edit .did { padding: 6px 12px; border-radius: 8px; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.edit .form { display: grid; gap: 12px; padding: 12px 16px 16px; }
+.edit .form > * { min-width: 0; }
+.edit .form md-outlined-text-field { width: 100%; resize: vertical; }
+.edit .form .chip { text-transform: none; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0; }
+.edit .seen { display: grid; gap: 4px; justify-items: start; }
+.edit .seen h3 { color: var(--md-sys-color-on-surface-variant); }
+.edit .seen .scroll { max-width: 100%; line-height: 28px; }
+.edit .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.edit .acts .sp { flex: 1; }
+.edit .more { margin-top: 12px; }
+.edit .go { position: relative; overflow: hidden; border-radius: 24px; color: var(--md-sys-color-primary); font-weight: 500; text-decoration: none; padding: 14px 12px; margin: -14px -12px; }
+.edit .nothing { text-align: center; padding: 48px 0; }

@@ -31,6 +31,27 @@ function growth(g: Graph, learner: Learner): { t: number; n: number }[] {
   for (let t = from; t < Date.now(); t = monday(t + WEEK + DAY / 2).getTime()) out.push({ t, n: when.filter((x) => x < t + WEEK).length });
   return out;
 }
+interface Folds { open: Set<string>; flip: (k: string) => void }
+/** Every area with its skills. links: to the student's own page of a skill; the admin page has none. */
+export const areaList = (g: Graph, learner: Learner, { open, flip }: Folds, links = true) => html`<ul class="group">${g.strands.map((s) => {
+  const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.status(i)), n = ids.filter((i) => learner.known(i)).length, any = st.some((x) => x !== "new" && x !== "unsure" && x !== "missing"), on = open.has(s.id);
+  const skill = (i: string) => html`${markOf(learner, i)}<span>${title(g.byId.get(i)!)}</span>`;
+  return html`${row({ click: () => flip(s.id), cls: on ? "on" : "", head: html`${title(s)}`, sub: any ? track(st) : undefined, end: html`${n ? html`<span class="n" aria-label=${ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : nothing}<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
+    ${on ? html`<li class="in"><ul>${sorted(g, learner, ids).map((i) => html`<li>${links ? html`<a class="mini" href="#/materi/${i}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${skill(i)}</a>` : html`<div class="mini">${skill(i)}</div>`}</li>`)}</ul></li>` : nothing}`;
+})}</ul>`;
+/** Answers, newest first, by day; each opens to what was written and the key. */
+export function answerList(g: Graph, part: Attempt[], { open, flip }: Folds, links = true) {
+  const days = new Map<number, Attempt[]>(), today = midnight().getTime();
+  for (const a of part) { const d = midnight(a.t).getTime(); days.set(d, [...(days.get(d) ?? []), a]); }
+  return [...days].map(([d, as]) => html`<section><h2 class="sec">${d === today ? L("Hari ini", "Today") : cap(day(d, { weekday: "long", day: "numeric", month: "long" }))}</h2><ul class="group">${as.map((a) => {
+    const on = open.has(a.id), ok = a.first === "right", word = ok ? L("Benar", "Right") : a.first === "skip" ? L("Dilewati", "Skipped") : a.out === "right" ? L("Benar setelah dicoba lagi", "Right after another try") : L("Belum tepat", "Not right");
+    return html`${row({ click: () => flip(a.id), start: html`<span class="got ${ok ? "ok" : ""}" role="img" aria-label=${word} title=${word}>${icon(ok ? "check" : a.first === "skip" ? "remove" : a.out === "right" ? "refresh" : "close")}</span>`, head: html`<span class="ask">${text(a.item.p)}</span>`, end: html`<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
+      ${on ? html`<li class="in full">${a.item.f ? svg(a.item.f) : nothing}
+        ${a.lines?.length ? html`<div><h3 class="label-l">${links ? L("Langkahmu", "Your working") : L("Langkah", "Working")}</h3>${a.lines.map((x) => html`<div class="scroll">${tex(`\\displaystyle ${x.l} ${x.x}`)}</div>`)}</div>` : ok ? nothing : html`<div><h3 class="label-l">${links ? L("Jawabanmu", "Your answer") : L("Jawaban", "Answer")}</h3><div class="scroll">${given(a)}</div></div>`}
+        <div><h3 class="label-l">${L("Kunci", "Solution")}</h3><div class="scroll">${key(a.item)}</div></div>
+        <p class="chips">${a.skills.filter((s) => g.byId.has(s)).slice(0, 3).map((s) => links ? html`<a class="chip label-l" href="#/materi/${s}"><md-ripple></md-ripple><span>${title(g.byId.get(s)!)}</span></a>` : html`<span class="tag label-l">${title(g.byId.get(s)!)}</span>`)}</p></li>` : nothing}`;
+  })}</ul></section>`);
+}
 type Tab = "now" | "log";
 const PAGE = 20;
 export async function show(root: HTMLElement, arg: string) {
@@ -41,7 +62,6 @@ export async function show(root: HTMLElement, arg: string) {
 
   const now = () => {
     const can = g.nodes.filter((n) => learner.known(n.id)).length, due = learner.due(), p = growth(g, learner), probe = load();
-    const strands = g.strands.map((s) => { const ids = g.nodes.filter((n) => n.strand === s.id).map((n) => n.id), st = ids.map((i) => learner.status(i)); return { s, ids, st, n: ids.filter((i) => learner.known(i)).length, any: st.some((x) => x !== "new" && x !== "unsure" && x !== "missing") }; });
     const past = thenNow(learner), basic = basics(g, learner).map((x) => x.f.state), quick = basic.filter((x) => x === "fluent").length;
     const test = html`<ul class="group">${row(probe?.done ? { href: "#/hasil", start: icon("flag"), head: L("Hasil tes awal", "First test result"), end: icon("right") } : { href: "#/cek", start: icon("flag"), head: probe?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: minutes() })}</ul>`;
     if (!can && !learn.attempts().length) return html`<div class="pg blank"><h2 class="wide">${L("Belum ada latihan", "No practice yet")}</h2>${test}</div>`;
@@ -52,29 +72,16 @@ export async function show(root: HTMLElement, arg: string) {
         ${p.length > 2 && p.at(-1)!.n - p[0].n > 2 ? chart(p.map((x, i) => ({ v: x.n, value: `${x.n}`, when: i === p.length - 1 ? L("Sekarang", "Now") : day(x.t + WEEK - DAY / 2) })), at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}</section>
       ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(a, b))}</div></section>` : nothing}
     </div><div class="col">
-      <section><h2 class="sec">${L("Per bidang", "By area")}</h2><ul class="group">${strands.map(({ s, ids, st, n, any }) => {
-        const on = open.has(s.id);
-        return html`${row({ click: () => flip(s.id), cls: on ? "on" : "", head: html`${title(s)}`, sub: any ? track(st) : undefined, end: html`${n ? html`<span class="n" aria-label=${ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : nothing}<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
-          ${on ? html`<li class="in"><ul>${sorted(g, learner, ids).map((i) => html`<li><a class="mini" href="#/materi/${i}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${markOf(learner, i)}<span>${title(g.byId.get(i)!)}</span></a></li>`)}</ul></li>` : nothing}`;
-      })}</ul></section>
+      <section><h2 class="sec">${L("Per bidang", "By area")}</h2>${areaList(g, learner, { open, flip })}</section>
       ${basic.some((x) => x !== "no") ? html`<ul class="group">${row({ href: "#/dasar", start: icon("bolt"), head: L("Keterampilan dasar", "Basic skills"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}
       ${test}
     </div></div>`;
   };
 
   const history = () => {
-    const all = learn.attempts().filter((a) => !missed || a.first !== "right").slice().reverse(), part = all.slice(0, upto), days = new Map<number, Attempt[]>();
-    for (const a of part) { const d = midnight(a.t).getTime(); days.set(d, [...(days.get(d) ?? []), a]); }
-    const today = midnight().getTime();
+    const all = learn.attempts().filter((a) => !missed || a.first !== "right").slice().reverse(), part = all.slice(0, upto);
     return html`<div class="pg log"><div class="join" role="group" aria-label=${L("Saring", "Filter")}>${([[false, L("Semua", "All")], [true, L("Yang salah", "Wrong")]] as const).map(([v, l]) => html`<button class="label-l" aria-pressed=${missed === v} @click=${() => { missed = v; upto = PAGE; draw(); }}><md-ripple></md-ripple>${l}</button>`)}</div>
-      ${days.size ? [...days].map(([d, as]) => html`<section><h2 class="sec">${d === today ? L("Hari ini", "Today") : cap(day(d, { weekday: "long", day: "numeric", month: "long" }))}</h2><ul class="group">${as.map((a) => {
-        const on = open.has(a.id), ok = a.first === "right", word = ok ? L("Benar", "Right") : a.first === "skip" ? L("Dilewati", "Skipped") : a.out === "right" ? L("Benar setelah dicoba lagi", "Right after another try") : L("Belum tepat", "Not right");
-        return html`${row({ click: () => flip(a.id), start: html`<span class="got ${ok ? "ok" : ""}" role="img" aria-label=${word} title=${word}>${icon(ok ? "check" : a.first === "skip" ? "remove" : a.out === "right" ? "refresh" : "close")}</span>`, head: html`<span class="ask">${text(a.item.p)}</span>`, end: html`<span class="turn ${on ? "on" : ""}">${icon("more")}</span>` })}
-          ${on ? html`<li class="in full">${a.item.f ? svg(a.item.f) : nothing}
-            ${a.lines?.length ? html`<div><h3 class="label-l">${L("Langkahmu", "Your working")}</h3>${a.lines.map((x) => html`<div class="scroll">${tex(`\\displaystyle ${x.l} ${x.x}`)}</div>`)}</div>` : ok ? nothing : html`<div><h3 class="label-l">${L("Jawabanmu", "Your answer")}</h3><div class="scroll">${given(a)}</div></div>`}
-            <div><h3 class="label-l">${L("Kunci", "Solution")}</h3><div class="scroll">${key(a.item)}</div></div>
-            <p class="chips">${a.skills.filter((s) => g.byId.has(s)).slice(0, 3).map((s) => html`<a class="chip label-l" href="#/materi/${s}"><md-ripple></md-ripple><span>${title(g.byId.get(s)!)}</span></a>`)}</p></li>` : nothing}`;
-      })}</ul></section>`) : html`<p class="body-l muted nothing">${missed ? L("Tidak ada yang salah", "None wrong") : L("Belum ada jawaban", "No answers yet")}</p>`}
+      ${part.length ? answerList(g, part, { open, flip }) : html`<p class="body-l muted nothing">${missed ? L("Tidak ada yang salah", "None wrong") : L("Belum ada jawaban", "No answers yet")}</p>`}
       ${all.length > upto ? html`<md-filled-tonal-button class="mid full" @click=${() => { upto += PAGE; draw(); }}>${L("Lebih lama", "Older")}</md-filled-tonal-button>` : nothing}</div>`;
   };
   const TABS: [Tab, string][] = [["now", L("Sekarang", "Now")], ["log", L("Riwayat", "History")]];

@@ -11,7 +11,7 @@ import * as practice from "./learn/log.ts";
 export interface Answered extends Event { v: number; item?: Variant; typed?: string[]; choice?: number; ms: number }
 /** calc: the run covers calculus too; without it, only the foundations. quick: the short questions after it, for speed; paced: that part is over. */
 export interface Session { seed: number; started: number; events: Answered[]; done: boolean; calc?: 1; quick?: Quick[]; paced?: 1 }
-export interface Account { id: string; name: string; email: string }
+export interface Account { id: string; name: string; email: string; admin?: true }
 interface Who { providers: string[]; user: Account | null }
 
 const PROBE = "calc-trainer.probe.v1", USERS = "calc-trainer.users.v1", WHO = "calc-trainer.account.v1";

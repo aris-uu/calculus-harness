@@ -18,6 +18,8 @@ export const screens = (id) => [
   ["kemajuan", "#/kemajuan"], ["dasar", "#/dasar", (p) => p.locator(".basics .col:last-child .row").first().click()], ["lancar", `#/materi/b_dist`], ["riwayat", "#/kemajuan", (p) => p.getByText("Riwayat").click()],
   ["hasil", "#/hasil", (p) => p.locator(".area").nth(1).click()],
   ["hasil topik", "#/hasil", (p) => p.locator("md-primary-tab").nth(1).click()], ["hasil jawaban", "#/hasil", (p) => p.locator("md-primary-tab").nth(2).click()],
+  ["kelola", "#/kelola"], ["kelola orang", "#/kelola/orang/a", (p) => p.locator(".group button.row").first().click()], ["kelola latihan", "#/kelola/orang/a", async (p) => { await p.locator("#tab-log").click(); await p.locator(".log button.row").first().click(); }],
+  ["kelola teks", "#/kelola/teks", (p) => p.locator(".area button.row").first().click()], ["kelola ubah", `#/kelola/teks/${id.skill}`, (p) => p.locator("section:last-of-type button.row").first().click()],
   ["setelan", "#/setelan"], ["cetak", "#/cetak"], ["kelas", "#/kelas"], ["graf", "#/graf"],
   ["tes", "#/cek/lagi"], ["cepat", "#/cek/cepat"], ["masuk", "#/", async (p) => { await p.evaluate(() => { localStorage.clear(); localStorage["calc-trainer.users.v1"] = '{"on":true,"names":["Uji"]}'; }); await p.reload({ waitUntil: "networkidle" }); }],
   ...id.kinds.map(([kind, q]) => [`soal ${kind}`, "", (p) => p.evaluate(async ([kind, q]) => { // as it looks while answering, then with the answer shown
@@ -41,6 +43,13 @@ export async function prepare(browser, url) {
 export async function open(browser, url, id, [name, hash, act], w, o = {}) {
   const c = await browser.newContext({ viewport: { width: w, height: w < 700 ? 844 : 800 }, isMobile: w < 700, hasTouch: w < 700, serviceWorkers: "block", reducedMotion: "reduce", ...o });
   await c.addInitScript((run) => { Math.random = () => 0.4; if (!localStorage["calc-trainer.users.v1"]) { localStorage["calc-trainer.users.v1"] = JSON.stringify({ on: true, names: ["Uji"] }); localStorage["calc-trainer.probe.v1:uji"] = run; } }, id.run);
+  if (hash.startsWith("#/kelola")) { // the dev server has no accounts: made-up answers of the server
+    const run = JSON.parse(id.run), now = Date.now(), json = (x) => (r) => r.fulfill({ json: x });
+    const attempts = run.events.slice(0, 8).map((e, i) => ({ id: `x${i}`, t: now - (8 - i) * 36e5, q: e.q, v: 0, item: e.item, skills: e.uses, out: e.out, first: e.out, help: 0, tries: 1, ms: 2e4, mode: "practice", labelled: true, ...("choice" in e ? { pick: e.choice } : { typed: e.typed }) }));
+    await c.route("**/api/admin/people", json({ people: [["a", "Uji", run, 8], ["b", "Uji Dua", null, 0]].map(([id, name, run, answers]) => ({ id, name, email: `${id}@contoh.test`, way: "google", answers, last: run ? now : 0, run })) }));
+    await c.route("**/api/admin/answers?*", json({ attempts, since: 8, more: false }));
+    await c.route("**/api/admin/edits", json([{ at: "ui", was: "Keterampilan dasar", now: "Dasar" }, { at: "ui", was: "Tidak ada lagi", now: "x" }]));
+  }
   const p = await c.newPage(); p.setDefaultTimeout(15000);
   try {
     await p.goto(`${url}/${hash || "#/setelan"}`, { waitUntil: "networkidle" });

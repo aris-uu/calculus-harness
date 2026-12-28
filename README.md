@@ -13,7 +13,7 @@ npm run build      # static site in web/dist
 npm test           # answer checker and every baked question
 ```
 
-Screens: `#/` start and probe, `#/hasil` results, `#/graf` skill graph with every question and its key.
+Screens: `#/` start and probe, `#/kelola` admin page (Cloudflare only), `#/hasil` results, `#/graf` skill graph with every question and its key.
 
 ## Names
 
@@ -34,7 +34,7 @@ npm run results        # copies all runs into ../results
 ```
 
 - `npm run deploy` again after every change. The first deploy writes the database id into `wrangler.jsonc`: keep it.
-- Results cannot be read over the web. `npm run results` reads them with your Cloudflare login.
+- Results can be read on the admin page (below), or with `npm run results` and your Cloudflare login.
 - Until sign-in is set up, anyone with the address can use the app and send runs. If the free daily limit is reached, runs stay on the phone and are sent later.
 - `npm run cloud` runs the same thing on this PC, with a local database (`npm run results -- --local`).
 - To delete collected results from Cloudflare: `npx wrangler d1 execute DB --remote --command "DELETE FROM runs"` (names only) or `"DELETE FROM user"` (accounts, with their runs and sessions).
@@ -71,6 +71,26 @@ npx wrangler secret put AUTH_SECRET             # 32 or more random characters; 
 - Google and ITB accounts are never merged, even with the same email: that would let one take over the other.
 - Stored: name, email, the provider's account number, runs. Not stored: passwords (the app never sees them), Google's and Microsoft's tokens, photos, IP addresses.
 - Another address for the site: change `BASE_URL` in `wrangler.jsonc` and both redirect URIs.
+
+## Admin page
+
+`#/kelola`, also under Setelan for those who may open it: everyone's progress and answers, and an editor for the texts. Needs sign-in. It opens only for the accounts listed in the secret `ADMINS`, by account id (not email); everyone else gets "not found" from the server.
+
+```
+npx wrangler d1 execute DB --remote --command "SELECT id, name FROM user"     # find your id
+npx wrangler secret put ADMINS                                               # one id, or several with commas
+```
+
+Deleting your account and signing in again gives a new id.
+
+**Texts.** "Terbitkan" shows the new text to students at once, without a deploy; the original can be restored. `#a*x#` in a text is calculated for each version of the question and has to stay as it is. Answers, calculated steps and texts with values in the interface are changed in the files. The changes are kept in the database until you bring them into the content:
+
+```
+npm run copy                      # writes content/edits.json
+python ../content/build.py        # from then on they are part of the content
+```
+
+To try it on this PC with made-up students: `node dev/seed-admin.mjs <empty folder>` and the commands it prints, then `node dev/play-admin.mjs`.
 
 ## Content
 

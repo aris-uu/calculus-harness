@@ -13,6 +13,7 @@ function d1() {
   const db = new DatabaseSync(":memory:"); db.exec("PRAGMA foreign_keys = ON"); db.exec(readFileSync(new URL("../migrations/0001_accounts.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0002_practice.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0003_draft.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0004_edit.sql", import.meta.url), "utf8"));
   const st = (sql: string, args: any[] = []): any => {
     const go = () => { const s = db.prepare(sql), a = /\?\d/.test(sql) ? [Object.fromEntries(args.map((v, i) => [`?${i + 1}`, v]))] : args; if (s.columns().length) return { results: s.all(...a), meta: { changes: 0 } }; const r = s.run(...a); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
     return { bind: (...x: any[]) => st(sql, x), run: async () => go(), all: async () => go(), first: async () => go().results[0] ?? null };
@@ -255,4 +256,48 @@ test("wipe verifies identity, protects occupied classes and cascades only the ca
     assert.equal(count(a.user),0,table);
     assert.equal(count(b.user),["member","summary"].includes(table) ? 0 : 1,table);
   }
+});
+
+test("admin page: only the listed accounts, and nobody can tell that it is there", async () => {
+  const env = site(), boss = new Browser(env), a = new Browser(env), no = new Browser(env);
+  await boss.signIn("google", goog("boss", "boss@gmail.com")); await a.signIn("microsoft", itb("o1", "10125001"));
+  const B = (await boss.me()).user.id, A = (await a.me()).user.id;
+  assert.equal((await boss.go("/api/admin/people")).status, 404); // nobody is one until ADMINS is set
+  env.ADMINS = ` ${B}, someone-else`;
+  assert.equal((await boss.me()).user.admin, true); assert.equal((await a.me()).user.admin, undefined);
+  const edit = (user: string, x: object = {}) => ({ method: "POST", body: { user, at: "t_pow", was: "Turunkan $#a#x$.", now: "Cari turunan $#a#x$.", ...x } });
+  for (const [path, o] of [["people", {}], ["answers?id=" + B, {}], ["edits", {}], ["edit", edit(A)], ["nothing", {}]] as const) {
+    assert.equal((await a.go("/api/admin/" + path, o)).status, 404, path); assert.equal((await no.go("/api/admin/" + path, o)).status, 401, path);
+  }
+  assert.equal((await boss.go("/api/admin/edit", edit(A))).status, 403); // another account's tab
+  assert.equal((await boss.go("/api/admin/edit", { ...edit(B), headers: { origin: "https://evil.test" } })).status, 403);
+  assert.equal((await boss.go("/api/admin/edit", { ...edit(B), headers: { "content-type": "text/plain" } })).status, 403);
+  assert.equal((await boss.go("/api/admin/people", { headers: { origin: "https://evil.test" } })).status, 403);
+  assert.equal(env.DB.raw.prepare("SELECT count(*) n FROM edit").get()!.n, 0);
+
+  await a.save(A, 3);
+  const answer = (id: string, item: object, x = {}) => ({ id, t: 1.7e12 + +id.slice(1), q: "t_pow.1", v: 0, item, skills: ["t_pow"], out: "right", first: "right", help: 0, tries: 1, ms: 5, mode: "practice", labelled: true, typed: ["2 x"], ...x });
+  const typed = { p: "Turunkan $x^2$.", a: ["2x"], st: [{ d: "Pangkat", x: "2x", k: "t_pow" }, { d: "Rapikan", x: "2x" }] };
+  assert.equal((await a.go("/api/attempts", { method: "POST", body: { user: A, attempts: [answer("a1", typed), answer("a2", { p: "Pilih", o: ["1", "2"] }, { pick: 1 })] } })).status, 204);
+  const { people } = await (await boss.go("/api/admin/people")).json() as any, p = people.find((x: any) => x.id === A);
+  assert.equal(people.length, 2);
+  assert.equal(p.name, "Mhs 10125001"); assert.equal(p.way, "microsoft"); assert.equal(p.answers, 2); assert.equal(p.run.events.length, 3); assert.ok(p.last > 0);
+  assert.equal(people.find((x: any) => x.id === B).run, null);
+  const whole = await (await boss.go(`/api/admin/answers?id=${A}&full`)).json() as any; assert.deepEqual(whole.attempts[0].item, typed); assert.equal(whole.more, false);
+  const light = (await (await boss.go(`/api/admin/answers?id=${A}`)).json() as any).attempts;
+  assert.deepEqual(light[0].item, { p: "", st: [{ k: "t_pow" }, { k: null }] }); assert.ok("o" in light[1].item); assert.equal(light[1].pick, 1);
+  assert.equal(light[0].typed, undefined); assert.equal(light[0].first, "right");
+  assert.equal((await boss.go("/api/admin/answers?id=" + A + "&since=x")).status, 400);
+});
+test("edited texts: everyone reads them, faulty ones are refused, the original can come back", async () => {
+  const env = site(), boss = new Browser(env), no = new Browser(env);
+  await boss.signIn("google", goog("boss", "boss@gmail.com")); const user = env.ADMINS = (await boss.me()).user.id;
+  const send = async (x: object) => (await boss.go("/api/admin/edit", { method: "POST", body: { user, at: "t_pow", was: "Turunkan $#a#x$.", ...x } })).status, copy = async () => (await no.go("/api/copy")).json();
+  assert.deepEqual(await copy(), []);
+  for (const now of ["", "Turunkan $x.", "Turunkan $#b#x$.", "<svg onload=alert(1)>", "a <img src=x>", "x".repeat(5000), 5]) assert.equal(await send({ now }), 400, String(now).slice(0, 30));
+  assert.equal(await send({ at: "t pow", now: "x" }), 400); assert.equal(await send({ extra: 1, now: "x" }), 400);
+  assert.equal(await send({ now: "Cari $#a#x$, $x < 3$." }), 204); assert.equal(await send({ now: "Cari turunan $#a#x$." }), 204);
+  assert.deepEqual(await copy(), [{ at: "t_pow", was: "Turunkan $#a#x$.", now: "Cari turunan $#a#x$." }]);
+  assert.equal((await no.go("/api/copy", { method: "POST" })).status, 405);
+  assert.equal(await send({ now: null }), 204); assert.deepEqual(await copy(), []);
 });

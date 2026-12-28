@@ -10,7 +10,7 @@ function measure() {
   document.getAnimations().forEach((x) => { try { x.finish(); } catch { x.cancel(); } });
   const TYPE = { "57/64": 1, "45/52": 1, "36/44": 1, "32/40": 1, "28/36": 1, "24/32": 1, "22/28": 1, "16/24": 1, "14/20": 1, "12/16": 1, "11/16": 1 }, CORNER = [0, 2, 4, 8, 12, 16, 20, 28, 32, 48], ICON = [18, 20, 24, 32, 36, 40, 48];
   // OK: formulas and their answers keep the lines and sizes that mathematics needs; the canvas map zooms; handles and marks on a plot are data; seven days share the width of a phone; the name of the app on the sign-in page is a wordmark
-  const MATH = ".prompt, .idea, .pv-idea, .ask, .opt, .line, .mline, .k .fit", OK = ".node, .plot-h, .plot-m, .plot-grip, .k-badge, .k-badge *, .scene h1", TYPED = { "16/28": 1, "22/34": 1, "24/38": 1 };
+  const MATH = ".prompt, .edit .now, .edit .seen .scroll, .idea, .pv-idea, .ask, .opt, .line, .mline, .k .fit", OK = ".node, .plot-h, .plot-m, .plot-grip, .k-badge, .k-badge *, .scene h1", TYPED = { "16/28": 1, "22/34": 1, "24/38": 1 };
   const probe = document.body.appendChild(document.createElement("i")), LEVELS = [1, 2, 3, 4].map((n) => { probe.style.boxShadow = `var(--el${n})`; return getComputedStyle(probe).boxShadow; }); probe.remove();
   const root = getComputedStyle(document.documentElement), cv = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
   const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };

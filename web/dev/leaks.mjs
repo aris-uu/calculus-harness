@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core";
 import { open, prepare, screens } from "./screens.mjs";
 const [url = "http://localhost:5178", width = "390", only = ""] = process.argv.slice(2), w = +width;
-const ALL = ["home", "papers", "progress", "basics", "chart", "warm", "settings", "classes", "sheet", "results", "graph", "topics", "skill", "probe", "player", "playerui", "plot", "worksheet", "mathinput", "kinds/index"];
+const ALL = ["home", "papers", "progress", "basics", "chart", "warm", "settings", "admin", "editor", "classes", "sheet", "results", "graph", "topics", "skill", "probe", "player", "playerui", "plot", "worksheet", "mathinput", "kinds/index"];
 const browser = await chromium.launch({ channel: "chrome" });
 const measure = () => {
   document.getAnimations().forEach((a) => { try { a.finish(); } catch { a.cancel(); } });

@@ -13,19 +13,22 @@ const bank = /^(?:en\/)?(?:graph|[ql]\/[\w.-]+)\.json$/;
 /** Pin content even for the first, uncontrolled page and for a tab that
  * outlives a deployment. A new question file must never enter an old lesson. */
 export function offline(): Plugin {
-  let output = "", integrity: Record<string,string> = {};
+  let output = "", root = "", integrity: Record<string,string> = {};
   return {
     name: "offline",
     apply: "build",
     enforce: "pre",
     configResolved(c) {
+      root = c.publicDir;
       output = join(c.root, c.build.outDir);
       integrity = Object.fromEntries(files(c.publicDir).filter(f => bank.test(f)).map(f => [f, hash(readFileSync(join(c.publicDir, f)))]));
     },
     transform(source, id) {
       if (!id.endsWith("/src/data.ts")) return;
       if (!source.includes("fetch(path)")) throw new Error("Update the offline content loader in server/offline.ts");
-      return "const hashes=" + JSON.stringify(integrity) + ";\n" +
+      // the editor's list of texts is pinned too, but not kept on students' devices like the rest
+      const texts = hash(readFileSync(join(root, "texts.json")));
+      return "const hashes=" + JSON.stringify({ ...integrity, "texts.json": texts }) + ";\n" +
         source.replace("fetch(path)", 'fetch(path, { integrity: hashes[path] ?? hashes["graph.json"], cache: "no-cache" })');
     },
     transformIndexHtml() {

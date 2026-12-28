@@ -1,7 +1,8 @@
 // Cloudflare: serves the site (static files, see wrangler.jsonc), signs people in (auth.ts) and stores runs in a D1 database (migrations/).
-// People can read back only their own latest run. Everyone's results are read with `npm run results`, using your own Cloudflare login.
+// People can read back only their own runs. Everyone's are open to the accounts in the ADMINS secret (server/admin.ts), and to `npm run results`, using your own Cloudflare login.
 import { authFor, isOpen, providers, type Env } from "./auth.ts";
 import { BATCH_BYTES, displayName, integer, MAX_BYTES, readAttempts, readProfile, readRun, readDraft, fields, size, valid } from "./results-format.ts";
+import { admin, edits, isAdmin } from "./server/admin.ts";
 import { classes } from "./server/classes.ts";
 
 // both never replace a run with a shorter copy of it, and do nothing when nothing changed
@@ -34,7 +35,7 @@ async function me(req: Request, env: Env) {
     if (!response) return reply({});
     const { id, name, email } = response.user;
     const row = await env.DB.prepare("SELECT session FROM run WHERE user_id = ? ORDER BY started DESC LIMIT 1").bind(id).first();
-    return reply({ user: { id, name, email }, run: row ? JSON.parse(row.session) : null });
+    return reply({ user: { id, name, email, ...(isAdmin(env, id) ? { admin: true } : {}) }, run: row ? JSON.parse(row.session) : null });
   } catch { return reply({}, 503); }
 }
 
@@ -59,6 +60,20 @@ async function save(req: Request, env: Env) {
 }
 
 const json = (x: unknown) => Response.json(x, { headers: { "cache-control": "no-store" } });
+/** Everyone else gets the same answer as for an address that does not exist. */
+async function manage(req: Request, env: Env, path: string) {
+  const url = new URL(req.url), get = req.method === "GET", origin = req.headers.get("origin"), auth = authFor(env);
+  if (!auth) return end(404);
+  if ((!get || origin) && origin !== url.origin) return end(403);
+  const id = (await auth.api.getSession({ headers: req.headers, query: { disableCookieCache: true } }))?.user.id;
+  if (!id) return end(401);
+  if (!isAdmin(env, id)) return end(404);
+  if (!get && req.headers.get("content-type")?.split(";")[0].trim() !== "application/json") return end(403);
+  const x = get ? null : JSON.parse(await text(req, 65536));
+  if (!get && x?.user !== id) return end(403);
+  const out = await admin(env.DB, path, req.method, url, x);
+  return typeof out === "number" ? end(out) : typeof out === "string" ? new Response(out, { headers: { "content-type": "application/json", "cache-control": "no-store" } }) : json(out);
+}
 async function practice(req: Request, env: Env, path: string) {
   const url = new URL(req.url), method = req.method, get = method === "GET";
   if (!get && method !== (path === "/api/profile" ? "PUT" : "POST")) return end(405);
@@ -130,8 +145,13 @@ async function practice(req: Request, env: Env, path: string) {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(req.url);
-    if (["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
-      try { return await practice(req, env, pathname); }
+    if (pathname === "/api/copy") {
+      if (req.method !== "GET") return end(405);
+      try { return json(await edits(env.DB)); } catch { return end(503); }
+    }
+    const managing = pathname.startsWith("/api/admin/");
+    if (managing || ["/api/attempts","/api/profile","/api/classes","/api/draft","/api/wipe"].includes(pathname)) {
+      try { return await (managing ? manage : practice)(req, env, pathname); }
       catch (e) {
         if (/CHECK constraint failed/.test(String(e))) return end(409);
         if (e instanceof SyntaxError || (e instanceof Error && ["invalid","too large"].includes(e.message))) return end(400);

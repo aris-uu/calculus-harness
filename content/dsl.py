@@ -49,9 +49,55 @@ def tr(text):
     return _en.get(text) or text
 
 
+# ---------- texts edited in the app ----------
+# The editor on the admin page (web/src/editor.ts) shows the templates written here and saves changes as {at, was, now}: at is the
+# question ("t_pow.1"), the skill for its title and lesson, or "g:<topic>", "s:<area>", "z:<paper>" for titles. The app shows them at once;
+# `npm run copy` in web/ brings them into edits.json, and from the next build on they are part of the content.
+_here = os.path.dirname(os.path.abspath(__file__))
+EDITS = {}
+if os.path.exists(os.path.join(_here, "edits.json")):
+    for _e in json.load(open(os.path.join(_here, "edits.json"), encoding="utf-8")):
+        EDITS.setdefault(_e["at"], []).append((_e["was"], _e["now"]))
+USED = set()      # (at, was) of the edits that found their text
+SOURCES = {}      # at -> [[question number or 0, role, template], ...] for the editor
+
+
+_question = None  # id of the question being filled in
+
+
+def edited(text, at=None):
+    at = at or _question or (_cur["id"] if _cur else "")
+    for was, now in EDITS.get(at, ()):
+        if text == was:
+            USED.add((at, was))
+            text = now
+    return text
+
+
+def note(role, *texts, at=None, n=None):
+    """Lists texts for the editor, in the order they are read. Left out: figures, and formulas that are only made of numbers put in
+    (nothing to reword, and in the app they could not be told apart)."""
+    at, n = at or _cur["id"], len(_cur["qs"]) + 1 if n is None else n
+    out = SOURCES.setdefault(at, [])
+    for t in texts:
+        if isinstance(t, str) and t and ("#" not in t or re.search(r"[A-Za-z]{2}", re.sub(r"\$[^$]*\$|#[^#]*#", "", t))):
+            e = [n, role, edited(t, f"{at}.{n}" if n else at)]
+            if e not in out: out.append(e)
+
+
+def _note_question(prompt, steps, msg, *more):
+    note("p", prompt)
+    for role, texts in more: note(role, *texts)
+    note("msg", msg)
+    for s in steps or ():
+        note("d", s["do"]); note("q", s["ask"]); note("x", s["line"] if s["line"] and "#" not in s["line"] else None); note("w", s["why"])
+
+
 def strand(id, title, en):
     global _strand
     _strand = id
+    note("title", title, at="s:" + id, n=0)
+    title = edited(title, "s:" + id)
     STRANDS.append(dict(id=id, title=title, en=en))
 
 
@@ -63,6 +109,8 @@ def node(id, title, en, req="", lv=1.0, conf="", topic=""):
     _cur = dict(id=id, strand=_strand, title=title, en=en, req=req.split(), lv=float(lv), conf=conf.split(), qs=[])
     if topic:
         _cur["topic"] = topic
+    note("title", title, n=0)
+    _cur["title"] = edited(title)
     NODES[id] = _cur
 
 
@@ -72,8 +120,9 @@ def lesson(idea, rule=None, *, ex=1, fig=None, viz=None, trap=None):
     if "lesson" in _cur:
         raise Content(f"{_cur['id']}: two lessons")
     d = dict(idea=fill(idea, {}), ex=f"{_cur['id']}.{ex}")
+    note("idea", idea, n=0); note("rule", rule, n=0); note("trap", trap, n=0)
     if rule:
-        d["rule"] = rule
+        d["rule"] = edited(rule)
     if fig:
         d["f"] = fig({}) if callable(fig) else fig
     if viz:
@@ -95,7 +144,8 @@ def exam(id, topics, uses, pts=3):
 
 def quiz(id, title, en, minutes, items, topics, kind="kuis"):
     """A whole paper: items are exam ids."""
-    QUIZZES.append(dict(id=id, title=title, en=en, min=minutes, items=["x_" + i for i in items.split()], topics=topics.split(), kind=kind))
+    note("title", title, at="z:" + id, n=0)
+    QUIZZES.append(dict(id=id, title=edited(title, "z:" + id), en=en, min=minutes, items=["x_" + i for i in items.split()], topics=topics.split(), kind=kind))
 
 
 def combo(id, uses):
@@ -111,7 +161,8 @@ def combo(id, uses):
 def gate(id, title, en, skills=""):
     """A topic: a group of skills on the topics page. Its skills are the ones listed in `skills`, or the nodes with topic=id."""
     for k in skills.split(): TOPICS.append((k, id))
-    GATES.append(dict(id=id, title=title, en=en))
+    note("title", title, at="g:" + id, n=0)
+    GATES.append(dict(id=id, title=edited(title, "g:" + id), en=en))
 
 
 def basic(skills, secs):
@@ -194,7 +245,7 @@ def fill(text, env):
             v = tex(ev(b[1:], env))
             return v if v.startswith("-") else "+" + v
         return tex(ev(b, env))
-    return re.sub(r"#([^#]+)#", sub, tr(text))
+    return re.sub(r"#([^#]+)#", sub, tr(edited(text)))
 
 
 # ---------- worked solutions ----------
@@ -321,6 +372,8 @@ def _add(kind, build, params, let, where, first=None):
     if _count % PART[1] != PART[0]:
         n["qs"].append(None)
         return
+    global _question
+    _question = qid
     out, seen = [], set()
     gen = _params(params, let, where, qid, first)
     space = next(gen)
@@ -337,6 +390,7 @@ def _add(kind, build, params, let, where, first=None):
             break
     if not out:
         raise Content(f"{qid}: no valid variants")
+    _question = None
     st = _hoist(out)
     n["qs"].append(dict(id=qid, kind=kind, space=space, v=out, **({"st": st} if st else {})))
 
@@ -348,6 +402,7 @@ def _bad(t):
 def q(prompt, ans, bad=None, *, form=None, labels=None, un=False, pos=False, fig=None, let=None, where=None, steps=None, work=None, viz=None, first=None, **params):
     """Typed answer. ans: expression or list of expressions. bad: {wrong expression: node it points to or '', or (node, response)}."""
     answers = ans if isinstance(ans, list) else [ans]
+    _note_question(prompt, steps, None, ("bad", [_bad(t)[1] for t in (bad or {}).values()]))
 
     def build(env):
         vals = [ev(a, env) for a in answers]
@@ -390,6 +445,8 @@ def q(prompt, ans, bad=None, *, form=None, labels=None, un=False, pos=False, fig
 
 def mc(prompt, right, wrongs, *, fig=None, let=None, where=None, steps=None, viz=None, msg=None, first=None, **params):
     """Choice. First option is right. wrongs: text, (text, node), (text, node, response), or a function returning an SVG. msg: why the right one is right."""
+    _note_question(prompt, steps, msg, ("o", [right, *[w[0] if isinstance(w, tuple) else w for w in wrongs]]), ("bad", [w[2] for w in wrongs if isinstance(w, tuple) and len(w) > 2]))
+
     def build(env):
         def show(o):
             return o(env) if callable(o) else fill(o, env)
@@ -416,7 +473,9 @@ def mc(prompt, right, wrongs, *, fig=None, let=None, where=None, steps=None, viz
 
 
 # ---------- questions without typing (docs/CONTENT.md has a picture of each) ----------
-def _simple(kind, prompt, make, env_check=None, *, fig=None, let=None, where=None, steps=None, viz=None, msg=None, first=None, params):
+def _simple(kind, prompt, make, env_check=None, *, fig=None, let=None, where=None, steps=None, viz=None, msg=None, first=None, params, texts=()):
+    _note_question(prompt, steps, msg, *texts)
+
     def build(env):
         r = dict(p=fill(prompt, env))
         x = make(env)
@@ -447,7 +506,7 @@ def tap(prompt, expr, right, wrong=None, *, fig=None, let=None, where=None, step
         if any(x[0] for x in w.values()): r["t"] = {n: x[0] for n, x in w.items() if x[0]}
         if any(x[1] for x in w.values()): r["m"] = {n: fill(x[1], env) for n, x in w.items() if x[1]}
         return r
-    _simple("tap", prompt, make, fig=fig, let=let, where=where, steps=steps, viz=viz, msg=msg, first=first, params=params)
+    _simple("tap", prompt, make, fig=fig, let=let, where=where, steps=steps, viz=viz, msg=msg, first=first, params=params, texts=[("bad", [_bad(x)[1] for x in (wrong or {}).values()])])
 
 
 def flaw(prompt, lines, wrong, fix, *, tag="", let=None, where=None, steps=None, msg=None, first=None, **params):
@@ -457,13 +516,13 @@ def flaw(prompt, lines, wrong, fix, *, tag="", let=None, where=None, steps=None,
 
 def order(prompt, items, extra=(), *, let=None, where=None, steps=None, msg=None, first=None, **params):
     """Put items (text with $LaTeX$) in order; extra: items that do not belong."""
-    _simple("order", prompt, lambda env: dict(items=[fill(x, env) for x in items], **({"extra": [fill(x, env) for x in extra]} if extra else {})), let=let, where=where, steps=steps, msg=msg, first=first, params=params)
+    _simple("order", prompt, lambda env: dict(items=[fill(x, env) for x in items], **({"extra": [fill(x, env) for x in extra]} if extra else {})), let=let, where=where, steps=steps, msg=msg, first=first, params=params, texts=[("o", [*items, *extra])])
 
 
 def match(prompt, pairs, extra=(), *, let=None, where=None, steps=None, msg=None, first=None, **params):
     """Match left to right. pairs: [(left, right)]; each side is text or a function returning an SVG. extra: right sides without a partner."""
     show = lambda o, env: o(env) if callable(o) else fill(o, env)
-    _simple("match", prompt, lambda env: dict(l=[show(a, env) for a, _ in pairs], r=[show(b, env) for _, b in pairs] + [show(x, env) for x in extra]), let=let, where=where, steps=steps, msg=msg, first=first, params=params)
+    _simple("match", prompt, lambda env: dict(l=[show(a, env) for a, _ in pairs], r=[show(b, env) for _, b in pairs] + [show(x, env) for x in extra]), let=let, where=where, steps=steps, msg=msg, first=first, params=params, texts=[("o", [y for x in pairs for y in x] + list(extra))])
 
 
 def signs(prompt, points, rows, *, fig=None, let=None, where=None, steps=None, viz=None, msg=None, first=None, **params):

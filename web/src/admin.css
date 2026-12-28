@@ -1,0 +1,28 @@
+.adm { min-width: 0; flex: 1; }
+.adm-tabs { max-width: 1120px; margin: 0 auto; }
+.adm .pg { padding-top: 24px; }
+.adm .w1200 { max-width: 1120px; }
+.adm .pg-head { max-width: 1120px; margin: 0 auto; padding: 0 16px 8px; overflow-wrap: anywhere; }
+@media (min-width: 840px) { .adm .pg-head { padding: 0 24px 8px; } }
+.adm .sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.adm .sums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 16px; border-radius: 16px; background: var(--md-sys-color-surface-container); }
+.adm .sums dt { color: var(--md-sys-color-on-surface-variant); }
+.adm .sums dd { margin: 0; font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; }
+/* one student a row: a card on phones, columns on wide screens */
+.adm .who { display: grid; gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; padding-block: 12px; }
+.adm .who.cols { display: none; }
+.adm .who .name, .adm .who .can { grid-column: 1 / -1; min-width: 0; display: grid; }
+.adm .who .can { display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface-variant); }
+.adm .who .can b { margin-right: -6px; color: var(--md-sys-color-on-surface); font-weight: 600; font-variant-numeric: tabular-nums; }
+.adm .who .name > * { min-width: 0; overflow-wrap: anywhere; }
+.adm .who .can i:not(.track i) { font-style: normal; font-size: 14px; line-height: 20px; }
+.adm .who .track { flex: 1; height: 8px; }
+.adm .who .cell { display: grid; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.adm .who .cell i { font-style: normal; font-size: 12px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
+@media (min-width: 840px) {
+  .adm .who, .adm .who.cols { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 2fr) repeat(3, minmax(0, 1fr)); align-items: center; }
+  .adm .who .name, .adm .who .can { grid-column: auto; }
+  .adm .who .can b { min-width: 28px; margin: 0; }
+  .adm .who .cell i, .adm .who .can i:not(.track i) { display: none; }
+  .adm .who.cols { padding: 0 16px 8px; color: var(--md-sys-color-on-surface-variant); }
+}

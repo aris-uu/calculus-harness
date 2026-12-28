@@ -4,7 +4,7 @@ python content/build.py [--sample out.txt]     VARIANTS=5 for a quick build whil
   --only i_deriv,j_apps    builds and checks just these files, writes no public files
 CONTENT_LANG=en python content/build.py [--missing out.json]     the English texts, into web/public/en
 """
-import collections, hashlib, importlib, json, os, pickle, shutil, sys, time
+import collections, hashlib, importlib, json, os, pickle, re, shutil, sys, time
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 import dsl
@@ -18,7 +18,9 @@ def load(mod, part):
     """One share of one content file. Kept in .cache until that file or the tools change."""
     here = os.path.dirname(os.path.abspath(__file__))
     en = b"" if dsl.LANG == "id" else b"".join(open(os.path.join(here, "en", f), "rb").read() for f in sorted(os.listdir(os.path.join(here, "en"))))
-    key = hashlib.sha1(repr((PARTS, dsl.VARIANTS, dsl.LANG)).encode() + en + b"".join(open(os.path.join(here, f + ".py"), "rb").read() for f in ("dsl", "figs", mod))).hexdigest()
+    source = open(os.path.join(here, mod + ".py"), encoding="utf-8").read()
+    mine = [(at, es) for at, es in sorted(dsl.EDITS.items()) if '"%s"' % re.sub(r"^(x_|m_|[gsz]:)|\.\d+$", "", at) in source]   # edits from the app touch only their own file
+    key = hashlib.sha1(repr((PARTS, mine) if mine else (PARTS,)).encode() + repr((dsl.VARIANTS, dsl.LANG)).encode() + en + b"".join(open(os.path.join(here, f + ".py"), "rb").read() for f in ("dsl", "figs", mod))).hexdigest()
     path = os.path.join(here, ".cache", f"{mod}.{part}{'' if dsl.LANG == 'id' else '.' + dsl.LANG}.pickle")
     if os.path.exists(path):
         old, data = pickle.load(open(path, "rb"))
@@ -26,7 +28,7 @@ def load(mod, part):
             return data
     dsl.PART = (part, PARTS)
     importlib.import_module(mod)
-    data = dsl.NODES, dsl.STRANDS, dsl.GATES, dsl.COMBOS, dsl.EXAMS, dsl.QUIZZES, dsl.MISSING, dsl.TOPICS, dsl.BASICS
+    data = dsl.NODES, dsl.STRANDS, dsl.GATES, dsl.COMBOS, dsl.EXAMS, dsl.QUIZZES, dsl.MISSING, dsl.TOPICS, dsl.BASICS, dsl.SOURCES, dsl.USED
     os.makedirs(os.path.dirname(path), exist_ok=True)
     pickle.dump((key, data), open(path, "wb"))
     return data
@@ -73,7 +75,7 @@ def check():
         N[k]["basic"] = dict(q=quick, s=secs)
     for n in N.values():   # the basic skills its steps use, the most used first
         used = collections.Counter(k for qq in n["qs"] for k in {s.get("k") for v in [*qq["v"], qq] for s in v.get("st", [])} if k != n["id"] and "basic" in N.get(k, ()))
-        if used: n["drill"] = [k for k, _ in used.most_common()]
+        if used: n["drill"] = sorted(used, key=lambda k: (-used[k], k))
         if "basic" in n:   # the other basic skills inside each of its short questions
             inside = {qq["id"]: sorted({s.get("k") for s in [*qq.get("st", []), *qq["v"][0].get("st", [])]} & {k for k in N if "basic" in N[k]} - {n["id"]}) for qq in n["qs"] if qq["id"] in n["basic"]["q"]}
             if any(inside.values()): n["basic"]["u"] = {q: ks for q, ks in inside.items() if ks}
@@ -122,14 +124,15 @@ if __name__ == "__main__":
     only = next((sys.argv[i + 1].split(",") for i, a in enumerate(sys.argv) if a == "--only"), None)   # quick check of one's own files; writes nothing
     mods = [m for m in MODS if not only or m in only]
     jobs = [(m, i) for m in mods for i in range(1 if m.startswith("gates") else PARTS)]
-    miss = set()
+    miss, used = set(), set()
     with ProcessPoolExecutor(min(4, (os.cpu_count() or 2) - 1), max_tasks_per_child=1) as ex:
-        for (m, part), (ns, st, ga, co, xs, qz, mi, tp, ba) in zip(jobs, ex.map(load, *zip(*jobs))):
+        for (m, part), (ns, st, ga, co, xs, qz, mi, tp, ba, so, us) in zip(jobs, ex.map(load, *zip(*jobs))):
             merge(dsl.NODES, ns, part); merge(dsl.COMBOS, co, part); merge(dsl.EXAMS, xs, part)
             if part == 0:
                 have = {s["id"] for s in dsl.STRANDS}
                 dsl.STRANDS.extend(s for s in st if s["id"] not in have); dsl.GATES.extend(ga); dsl.TOPICS.extend(tp); dsl.BASICS.extend(ba); dsl.QUIZZES.extend(qz)
-            miss |= mi
+                for k, v in so.items(): dsl.SOURCES.setdefault(k, v)
+            miss |= mi; used |= us
     N = dsl.NODES
     count = lambda ns: (len(ns), sum(len(n["qs"]) for n in ns), sum(1 for n in ns if "lesson" in n), sum(1 for n in ns for x in n["qs"] if "st" in x or any("st" in v for v in x["v"])))
     print("%d skills, %d question types, %d lessons, %d worked solutions" % count(N.values()), f"+ {len(dsl.EXAMS)} exam problems, {time.time()-t:.1f}s")
@@ -152,7 +155,10 @@ if __name__ == "__main__":
             if "lesson" in n: put(os.path.join(pub, "l", n["id"] + ".json"), n["lesson"])
         short = lambda x: [x["id"], x["kind"], len(x["v"]), max(len(v.get("o", ())) for v in x["v"])] + ([1] if "st" in x or "st" in x["v"][0] else [])
         meta = lambda n: {**{k: v for k, v in n.items() if k != "lesson"}, "qs": [short(x) for x in n["qs"]], **({"les": 1} if "lesson" in n else {})}
+        lost = [(at, was) for at, es in dsl.EDITS.items() for was, _ in es if (at, was) not in used]
+        for at, was in lost: print(f"edits.json: the text of {at} was changed here since, edit not used: {was[:80]}")
         if dsl.LANG == "id":
+            put(os.path.join(pub, "texts.json"), dsl.SOURCES)   # for the editor only
             put(os.path.join(pub, "graph.json"), dict(strands=dsl.STRANDS, nodes=[meta(n) for n in nodes], combos=[meta(c) for c in dsl.COMBOS.values()], gates=dsl.GATES, exams=[meta(x) for x in dsl.EXAMS.values()], quizzes=dsl.QUIZZES))
     if "--sample" in sys.argv:
         def key(v, kind):

@@ -5,6 +5,8 @@ import { betterAuth } from "better-auth";
 export interface Env {
   DB: any; BASE_URL: string; MICROSOFT_TENANT: string;
   AUTH_SECRET?: string;
+  /** Account ids (user.id) that may open the admin page, separated by commas. */
+  ADMINS?: string;
   GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string;
   MICROSOFT_CLIENT_ID?: string; MICROSOFT_CLIENT_SECRET?: string;
 }

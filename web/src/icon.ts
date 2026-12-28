@@ -2,6 +2,7 @@
 import { html } from "lit";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import person from "@material-symbols/svg-400/rounded/person.svg?raw";
+import group from "@material-symbols/svg-400/rounded/group.svg?raw";
 import back from "@material-symbols/svg-400/rounded/arrow_back.svg?raw";
 import fwd from "@material-symbols/svg-400/rounded/arrow_forward.svg?raw";
 import close from "@material-symbols/svg-400/rounded/close.svg?raw";
@@ -57,7 +58,7 @@ import eye from "@material-symbols/svg-400/rounded/visibility.svg?raw";
 import eyeOff from "@material-symbols/svg-400/rounded/visibility_off.svg?raw";
 import skip from "@material-symbols/svg-400/rounded/skip_next.svg?raw";
 
-const all = { person, back, fwd, close, check, graph, play, pause, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
+const all = { person, group, back, fwd, close, check, graph, play, pause, restart, search, download, flag, lock, remove, shuffle, dark, light, more, backspace, left, right, insights, unsure, list, add, fit, focus, home, homeOn, book, bookOn, paper, paperOn, insightsOn, settings, event, refresh, offline, logout, timer, repair, edit, trash, warn, history, fix, bolt, eventAdd, bulb, info, link, dots, eye, eyeOff, skip };
 export type IconName = keyof typeof all;
 const inner = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")]));
 /** Use inside md-* components with slot="icon", or alone. */
