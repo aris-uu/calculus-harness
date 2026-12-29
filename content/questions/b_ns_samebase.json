@@ -19,7 +19,8 @@
           "skill": "a_pow",
           "ask": "$#b#$ pangkat berapa?",
           "a": "k",
-          "l": "#b**k#=#b#^p,\\quad p ="
+          "l": "#b**k#=#b#^p,\\quad p =",
+          "why": "Bilangan kecil yang dipangkatkan $#k#$ cocok dengan penyebut pangkatnya."
         },
         {
           "do": "Kalikan pangkatnya",
@@ -27,14 +28,16 @@
           "skill": "b_exp_pow",
           "ask": "Berapa pangkat $#b#$ sekarang?",
           "a": "m",
-          "l": "#k#\\times#m/k# ="
+          "l": "#k#\\times#m/k# =",
+          "why": "Pangkat dari pangkat dikalikan, dan $#k#$ habis dengan penyebutnya."
         },
         {
           "do": "Hitung",
           "skill": "a_pow",
           "ask": "Berapa $#b#^{#m#}$?",
           "a": "b**m",
-          "l": "#b#^{#m#} ="
+          "l": "#b#^{#m#} =",
+          "why": "Bilangannya sekarang kecil, jadi langsung dihitung."
         }
       ],
       "params": {
@@ -73,7 +76,8 @@
           "skill": "b_exp_pow",
           "ask": "$#b#$ pangkat berapa?",
           "a": "k",
-          "l": "#b**k#=#b#^p,\\quad p ="
+          "l": "#b**k#=#b#^p,\\quad p =",
+          "why": "$#b**k#$ dan $#b**m#$ sama-sama pangkat dari $#b#$."
         },
         {
           "do": "Tulis $#b**m#$ sebagai pangkat $#b#$",
@@ -84,12 +88,21 @@
           "l": "#b**m#=#b#^q,\\quad q ="
         },
         {
+          "do": "Kalikan pangkatnya",
+          "boxes": "(#b#^{#k#})^x=#b#^{[[k*Symbol('x')]]}",
+          "skill": "b_exp_pow",
+          "why": "Pangkat dari pangkat dikalikan: $#k#$ kali $x$.",
+          "ask": "Berapa pangkat $#b#$ di ruas kiri?",
+          "mental": true
+        },
+        {
           "do": "Samakan pangkatnya",
           "line": "#k#x=#m#,\\quad x=#Rational(m,k)#",
           "skill": "b_eq1",
           "ask": "Dari $#k#x=#m#$, berapa $x$?",
           "a": "Rational(m,k)",
-          "l": "x ="
+          "l": "x =",
+          "why": "Basisnya sama, positif, dan bukan $1$, jadi kedua ruas sama hanya kalau pangkatnya sama."
         }
       ],
       "params": {
@@ -123,15 +136,17 @@
           "skill": "a_pow",
           "ask": "$#b#$ pangkat berapa?",
           "a": "k",
-          "l": "#b**k#=#b#^p,\\quad p ="
+          "l": "#b**k#=#b#^p,\\quad p =",
+          "why": "Ruas kanan memakai basis $#b#$, jadi ruas kiri ditulis dengan basis itu juga."
         },
         {
           "do": "Kalikan pangkatnya",
           "line": "n=#k#\\times#j#=#k*j#",
           "skill": "b_exp_pow",
-          "ask": "Pangkat dipangkatkan berarti dikali.",
+          "ask": "Kalau $#b**k#=#b#^{#k#}$, berapa pangkat $#b#$ setelah dipangkatkan $#j#$?",
           "a": "k*j",
-          "l": "n ="
+          "l": "n =",
+          "why": "$(#b#^{#k#})^{#j#}=#b#^{#k*j#}$. Tidak perlu menghitung $#b**k#^{#j#}$."
         }
       ],
       "params": {

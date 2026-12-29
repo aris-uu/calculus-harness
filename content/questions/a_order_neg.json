@@ -7,12 +7,12 @@
       "ans": "a+b*c",
       "bad": {
         "a-b*c": [
-          "a_neg_mul",
-          "Cek tanda hasil kali dulu. Bilangan bertanda apa yang dikurangkan dari $#a#$?"
+          "",
+          "#s:'Hitung dulu perkaliannya sebelum dikurangkan. Berapa hasil kali dua bilangan itu?' if a*(1+c)==2*b*c else 'Cek tanda hasil kalinya dulu. Bilangan bertanda apa yang dikurangkan?'#"
         ],
-        "(a-b)*(-c)": [
-          "a_order",
-          "Kalau pengurangan dikerjakan dulu, di mana seharusnya ada kurung?"
+        "((a-b)*(-c)) if a*(1+c)!=2*b*c else (-a-b*c)": [
+          "",
+          "#s:'Kalau pengurangan dikerjakan dulu, di mana seharusnya ada tanda kurung?' if a*(1+c)!=2*b*c else 'Periksa tanda bilangan pertama dan hasil perkaliannya.'#"
         ]
       },
       "where": "a!=b",
@@ -22,7 +22,7 @@
           "line": "#b#\\times(-#c#)=-#b*c#",
           "skill": "a_neg_mul",
           "why": "Perkalian didahulukan, dan hanya satu faktornya negatif.",
-          "ask": "Apa nilai seluruh suku setelah tanda kurang?",
+          "ask": "Berapa hasil perkalian $#b#\\times(-#c#)$?",
           "a": "-b*c",
           "l": "#b#\\times(-#c#) ="
         },
@@ -30,8 +30,8 @@
           "do": "Kurangi hasil kali",
           "line": "#a#-(-#b*c#)=#a#+#b*c#=#a+b*c#",
           "skill": "a_neg_sub",
-          "why": "Mengurangi bilangan negatif membatalkan gerakan ke kiri.",
-          "ask": "Ke arah mana kamu bergerak saat mengurangi hasil kali tadi?",
+          "why": "Mengurangi bilangan negatif sama dengan menambah lawannya.",
+          "ask": "Berapa hasil akhir $#a#-(-#b*c#)$?",
           "a": "a+b*c",
           "l": "#a#-(-#b*c#) ="
         }
@@ -61,8 +61,8 @@
           "do": "Hitung isi kurung",
           "line": "#b#-#c#=#b-c#",
           "skill": "a_neg_sub",
-          "why": "Yang dikurangkan lebih besar dari bilangan awal, jadi hasilnya di kiri nol.",
-          "ask": "Apa tanda selisih di dalam kurung?",
+          "why": "Yang dikurangkan lebih besar dari bilangan awal, jadi hasilnya negatif.",
+          "ask": "Berapa hasil selisih di dalam kurung, $#b#-#c#$?",
           "a": "b-c",
           "l": "#b#-#c# ="
         },
@@ -71,7 +71,7 @@
           "line": "-(#b-c#)=#c-b#",
           "skill": "a_neg_sub",
           "why": "Mengurangi seluruh isi kurung sama dengan menambahkan lawannya.",
-          "ask": "Apa lawan dari hasil tadi?",
+          "ask": "Berapa lawan dari $#b-c#$?",
           "a": "c-b",
           "l": "-(#b-c#) ="
         },
@@ -79,8 +79,8 @@
           "do": "Jumlahkan",
           "line": "-#a#+#c-b#=#c-b-a#",
           "skill": "a_neg_add",
-          "why": "Dari $-#a#$, maju $#c-b#$ satuan ke kanan. Berhenti di nol jika kedua jarak sama.",
-          "ask": "Di mana posisi akhir setelah bergerak ke kanan?",
+          "why": "Dari $-#a#$, maju $#c-b#$ satuan ke kanan.",
+          "ask": "Berapa hasil akhir $-#a#+#c-b#$?",
           "a": "-a-b+c",
           "l": "-#a#+#c-b# ="
         }
@@ -96,6 +96,57 @@
         "a": "3..8",
         "b": "2..5",
         "c": "6..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# #s:'+' if op==1 else '-'# #s:'' if op==1 else '(-'##b##s:'' if op==1 else ')'#(-#c#)$",
+      "ans": "a-b*c",
+      "bad": {
+        "a+b*c": [
+          "a_neg_mul",
+          "#s:'Hasil perkaliannya negatif, sehingga kamu bergerak ke kiri dari bilangan pertama.' if op==1 else 'Hasil kali dua bilangan negatif itu positif, lalu dikurangkan dari bilangan pertama.'#"
+        ],
+        "(a+b)*(-c)": [
+          "a_order",
+          "Kerjakan perkalian lebih dulu sebelum penjumlahan atau pengurangan."
+        ]
+      },
+      "where": "a<b*c and a!=b",
+      "first": {
+        "a": 5,
+        "b": 2,
+        "c": 4,
+        "op": 1
+      },
+      "steps": [
+        {
+          "do": "Kalikan",
+          "line": "#s:'' if op==1 else '(-'##b##s:'' if op==1 else ')'#(-#c#)=#(-b*c) if op==1 else (b*c)#",
+          "skill": "a_neg_mul",
+          "why": "Perkalian dikerjakan lebih dulu daripada tambah atau kurang.",
+          "ask": "Berapa hasil perkalian di suku kedua?",
+          "a": "(-b*c) if op==1 else (b*c)",
+          "l": "\\text{Hasil kali} ="
+        },
+        {
+          "do": "Hitung hasil akhir",
+          "line": "#a##s:'+' if op==1 else '-'##s:'(-' if op==1 else ''##b*c##s:')' if op==1 else ''#=#a-b*c#",
+          "skill": "a_neg_sub",
+          "why": "Karena $#b*c#>#a#$, hasil akhirnya negatif.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "a-b*c",
+          "l": "\\text{Hasil} ="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "2..5",
+        "c": "3..6",
+        "op": [
+          1,
+          -1
+        ]
       }
     }
   ]

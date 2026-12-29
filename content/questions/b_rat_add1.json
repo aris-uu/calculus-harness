@@ -49,6 +49,100 @@
         "b": "2..7",
         "c": "1..5"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{#a#x + #b#}{x + #c#} + \\dfrac{x - #d#}{x + #c#}$",
+      "ans": "((a+1)*x+b-d)/(x+c)",
+      "bad": {
+        "((a+1)*x+b+d)/(x+c)": [
+          "a_neg_add",
+          "Suku $x$ sudah benar. Berapa $#b#+(-#d#)$?"
+        ],
+        "((a+1)*x+b-d)/(2*x+2*c)": [
+          "a_fr_add1",
+          "Pembilangnya sudah benar. Apakah penyebut ikut dijumlahkan?"
+        ]
+      },
+      "form": "single",
+      "where": "b!=d and b-d!=(a+1)*c and gcd(a+1,b-d)==1",
+      "steps": [
+        {
+          "do": "Gabungkan pembilangnya",
+          "line": "\\frac{(#a#x+#b#)+(x-#d#)}{x+#c#}",
+          "skill": "a_fr_add1",
+          "why": "Penyebutnya sama, jadi tidak berubah.",
+          "ask": "Bagaimana kedua pembilang ditulis di atas satu garis?"
+        },
+        {
+          "do": "Gabungkan suku sejenis",
+          "skill": "b_like",
+          "why": "$#a#x+x=#a+1#x$.",
+          "ask": "Berapa jumlah kedua pembilang?",
+          "a": "(a+1)*x+b-d",
+          "l": "(#a#x+#b#)+(x-#d#) ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "\\frac{#a+1#x#+b-d#}{x+#c#}",
+          "why": "Pembilang dan penyebut tidak punya faktor bersama.",
+          "ask": "Seperti apa pecahan akhirnya?",
+          "a": "((a+1)*x+b-d)/(x+c)"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..8",
+        "c": "1..5",
+        "d": "1..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{#a#x + #b#}{x + #c#} - \\dfrac{#a#x - #d#}{x + #c#}$",
+      "ans": "(b+d)/(x+c)",
+      "bad": {
+        "(b-d)/(x+c)": [
+          "b_dist_neg",
+          "Suku $x$ memang habis. Tanda minus juga mengenai $-#d#$."
+        ],
+        "(2*a*x+b-d)/(x+c)": [
+          "",
+          "Itu hasil menjumlahkan. Operasi di antara kedua pecahan adalah pengurangan."
+        ]
+      },
+      "form": "single",
+      "where": "b!=d",
+      "steps": [
+        {
+          "do": "Gabungkan pembilangnya",
+          "line": "\\frac{(#a#x+#b#)-(#a#x-#d#)}{x+#c#}",
+          "skill": "a_fr_add1",
+          "why": "Kurung menjaga supaya kedua suku dikurangkan.",
+          "ask": "Bagaimana kedua pembilang ditulis di atas satu garis?"
+        },
+        {
+          "do": "Buka kurung",
+          "skill": "b_dist_sub",
+          "why": "$#a#x$ habis, dan $-(-#d#)=+#d#$.",
+          "ask": "Berapa pembilangnya setelah disederhanakan?",
+          "a": "b+d",
+          "l": "(#a#x+#b#)-(#a#x-#d#) ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "\\frac{#b+d#}{x+#c#}",
+          "why": "Di pembilang tidak ada $x$ lagi.",
+          "ask": "Seperti apa pecahan akhirnya?",
+          "a": "(b+d)/(x+c)"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "1..7",
+        "c": "1..5",
+        "d": "1..7"
+      }
     }
   ]
 }

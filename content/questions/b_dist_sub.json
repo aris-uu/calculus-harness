@@ -14,24 +14,32 @@
       "steps": [
         {
           "do": "Buka kurung",
+          "line": "-(#b#x-x^2)=-#b#x+x^2",
           "skill": "b_dist_neg",
-          "why": "Mengurangi sesuatu yang sudah dikurangi $x^2$ berarti $x^2$ itu kembali.",
-          "ask": "Apa tanda setiap suku setelah kurungnya dibuka?",
+          "why": "Tanda minus mengenai kedua suku, jadi $-x^2$ menjadi $+x^2$.",
+          "ask": "Menjadi apa $-(#b#x-x^2)$ setelah kurungnya dibuka?",
           "a": "-b*x+x**2",
           "l": "-(#b#x-x^2) ="
+        },
+        {
+          "do": "Tulis seluruhnya",
+          "line": "#a#x-#b#x+x^2",
+          "why": "$#a#x$ di depan tidak berubah. Sekarang tidak ada kurung lagi.",
+          "ask": "Seperti apa seluruh ekspresinya tanpa kurung?"
         },
         {
           "do": "Gabungkan suku x",
           "skill": "b_like",
           "why": "$#a#x$ dan $-#b#x$ sejenis. $x^2$ berdiri sendiri.",
-          "ask": "Suku mana saja yang sejenis?",
+          "ask": "Setelah suku sejenis digabung, apa hasilnya?",
           "a": "(a-b)*x+x**2"
         }
       ],
       "params": {
         "a": "5..9",
         "b": "2..4"
-      }
+      },
+      "form": "collected"
     },
     {
       "kind": "input",
@@ -111,13 +119,20 @@
           "why": "Tanda kurang dibawa bersama $#c#$ supaya tidak tertinggal.",
           "ask": "Berapa hasil kali $-#c#$ dengan setiap suku?",
           "a": "-c*x+c*d",
-          "l": "-#c#(x-#d#) ="
+          "l": "-#c#(x-#d#) =",
+          "line": "-#c#(x-#d#)=-#c#x+#c*d#"
+        },
+        {
+          "do": "Tulis seluruhnya",
+          "line": "#a#x+#a*b#-#c#x+#c*d#",
+          "why": "Kedua hasil tadi ditulis berderet, lengkap dengan tandanya.",
+          "ask": "Seperti apa seluruh ekspresinya tanpa kurung?"
         },
         {
           "do": "Gabungkan",
           "skill": "b_like",
           "why": "Suku $x$ digabung dengan suku $x$, konstanta dengan konstanta.",
-          "ask": "Suku mana saja yang sejenis?",
+          "ask": "Setelah suku sejenis digabung, apa hasil akhirnya?",
           "a": "(a-c)*x+a*b+c*d"
         }
       ],
@@ -133,7 +148,9 @@
         "b": "2..4",
         "c": "2..4",
         "d": "2..5"
-      }
+      },
+      "form": "collected",
+      "where": "b*(a-1)!=2*c*d and b*(a-1)!=d*(c+1)"
     }
   ]
 }

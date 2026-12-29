@@ -69,7 +69,7 @@
         {
           "do": "Tulis di depan kurung",
           "line": "h(#a*x+b*h#)",
-          "why": "Langkah ini yang membuat $h$ di pembilang bisa dicoret dengan $h$ di penyebut.",
+          "why": "Kalikan kembali: $h\\cdot#a#x$ dan $h\\cdot(#b*h#)$ sama dengan kedua suku di soal.",
           "ask": "Apa yang tersisa dari setiap suku?",
           "a": "h*(a*x+b*h)"
         }

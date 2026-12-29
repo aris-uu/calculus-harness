@@ -8,19 +8,19 @@
       "bad": {
         "Rational(a+b,100)": [
           "",
-          "Bilangan pertama menyatakan $#a#$ persepuluhan. Berapa perseratusan nilainya?"
+          "Bilangan pertama adalah $#a#$ persepuluhan. Berapa perseratusan nilainya?"
         ],
         "Rational(a+b,10)": [
           "",
-          "Bilangan kedua menyatakan $#b#$ perseratusan. Cek apakah kamu menghitungnya sebagai persepuluhan."
+          "Bilangan kedua adalah $#b#$ perseratusan. Cek apakah kamu menghitungnya sebagai persepuluhan."
         ]
       },
       "steps": [
         {
-          "do": "Samakan tempat",
-          "line": "#d:a/10#=\\frac{#10*a#}{100}",
+          "do": "Sejajarkan tempat desimal",
+          "line": "#d:a/10#=#d:a/10#0=\\frac{#10*a#}{100}",
           "skill": "a_dec_place",
-          "why": "Setiap persepuluhan memuat sepuluh perseratusan.",
+          "why": "Tambahkan nol di ujung kanan agar kedua bilangan sama-sama sampai perseratusan.",
           "ask": "Ada berapa perseratusan dalam $#d:a/10#$?",
           "a": "10*a",
           "l": "\\text{Perseratusan pertama} ="
@@ -29,26 +29,26 @@
           "do": "Jumlahkan",
           "line": "#10*a#+#b#=#10*a+b#",
           "skill": "a_add",
-          "why": "Sekarang kedua bilangan menghitung satuan yang sama.",
+          "why": "Sekarang kedua bilangan punya nilai tempat yang sejajar.",
           "ask": "Berapa jumlah perseratusannya?",
           "a": "10*a+b",
           "l": "#10*a#+#b# ="
         },
         {
           "do": "Tulis desimal",
-          "line": "\\frac{#10*a+b#}{100}=#d:(10*a+b)/100#",
+          "line": "#d:a/10#0+#d:b/100#=#d:(10*a+b)/100#",
           "skill": "a_dec_place",
-          "why": "Seratus perseratusan membentuk satu satuan penuh.",
+          "why": "Letakkan koma dua tempat dari kanan sesuai perseratusan.",
           "ask": "Bagaimana menulis jumlah itu sebagai desimal?",
           "a": "Rational(a,10)+Rational(b,100)",
-          "l": "\\frac{#10*a+b#}{100} ="
+          "l": "#d:a/10#+#d:b/100# ="
         }
       ],
       "work": {
         "vals": {
           "\\text{Perseratusan pertama}": "10*a",
           "#10*a#+#b#": "10*a+b",
-          "\\frac{#10*a+b#}{100}": "Rational(a,10)+Rational(b,100)"
+          "#d:a/10#+#d:b/100#": "Rational(a,10)+Rational(b,100)"
         }
       },
       "params": {
@@ -85,7 +85,7 @@
       "steps": [
         {
           "do": "Ubah ke perseratusan",
-          "line": "#n#=\\frac{#100*n#}{100}",
+          "line": "#n#=#n#{,}00=\\frac{#100*n#}{100}",
           "skill": "a_dec_place",
           "why": "Setiap satuan utuh sama dengan seratus perseratusan.",
           "ask": "Ada berapa perseratusan dalam $#n#$ satuan?",
@@ -105,7 +105,7 @@
           "do": "Tulis desimal",
           "line": "\\frac{#100*n-a#}{100}=#d:n-a/100#",
           "skill": "a_dec_place",
-          "why": "Tempat kedua di belakang koma menyatakan perseratusan.",
+          "why": "Tempat kedua di belakang koma adalah perseratusan.",
           "ask": "Berapa nilai sisanya sebagai desimal?",
           "a": "n-Rational(a,100)",
           "l": "\\frac{#100*n-a#}{100} ="
@@ -128,6 +128,76 @@
           62,
           107,
           162
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:a/10# - #d:b/100#$",
+      "ans": "Rational(a,10)-Rational(b,100)",
+      "bad": {
+        "Rational(a,10)+Rational(b,100)": [
+          "",
+          "Operasinya pengurangan, jadi hasilnya harus lebih kecil dari $#d:a/10#$."
+        ],
+        "Rational(b-a,100) if b>a else nan": [
+          "a_dec_place",
+          "Sejajarkan komanya dulu: $#d:a/10#=#d:a/10#0$, yaitu $#10*a#$ perseratusan."
+        ]
+      },
+      "where": "10*a>b",
+      "steps": [
+        {
+          "do": "Sejajarkan tempat desimal",
+          "line": "#d:a/10#=#d:a/10#0=\\frac{#10*a#}{100}",
+          "skill": "a_dec_place",
+          "why": "Tulis $#d:a/10#$ sampai perseratusan agar sejajar dengan $#d:b/100#$.",
+          "ask": "Ada berapa perseratusan dalam $#d:a/10#$?",
+          "a": "10*a",
+          "l": "\\text{Perseratusan pertama} ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "#10*a#-#b#=#10*a-b#",
+          "skill": "a_sub",
+          "why": "Kurangkan banyaknya perseratusan setelah tempat desimalnya sama.",
+          "ask": "Berapa perseratusan yang tersisa?",
+          "a": "10*a-b",
+          "l": "#10*a#-#b# ="
+        },
+        {
+          "do": "Tulis desimal",
+          "line": "#d:a/10#0-#d:b/100#=#d:(10*a-b)/100#",
+          "skill": "a_dec_place",
+          "why": "Tulis kembali sebagai desimal dengan dua tempat di belakang koma.",
+          "ask": "Berapa hasilnya sebagai desimal?",
+          "a": "Rational(a,10)-Rational(b,100)",
+          "l": "#d:a/10#-#d:b/100# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Perseratusan pertama}": "10*a",
+          "#10*a#-#b#": "10*a-b",
+          "#d:a/10#-#d:b/100#": "Rational(a,10)-Rational(b,100)"
+        }
+      },
+      "params": {
+        "a": [
+          8,
+          12,
+          14,
+          18,
+          23,
+          31
+        ],
+        "b": [
+          15,
+          24,
+          35,
+          48,
+          65,
+          115
         ]
       }
     }

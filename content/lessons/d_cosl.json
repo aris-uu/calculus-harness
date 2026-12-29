@@ -1,7 +1,8 @@
 {
   "skill": "d_cosl",
   "idea": "Aturan cosinus adalah Pythagoras dengan koreksi untuk sudut yang bukan siku-siku. Sudut lancip memendekkan sisi ketiga, sudut tumpul memanjangkannya.",
-  "rule": "c^2=a^2+b^2-2ab\\cos C",
+  "rule": "c^2=a^2+b^2-2ab\\cos C\\qquad\\cos C=\\frac{a^2+b^2-c^2}{2ab}",
   "trap": "Untuk sudut tumpul, $\\cos C$ negatif, jadi $-2ab\\cos C$ menjadi positif.",
-  "ex": 1
+  "ex": 1,
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 280 130\" role=\"img\"><path class=\"sh\" d=\"M20 104H112L62 40Z\"/><text class=\"lb\" x=\"33\" y=\"99\" text-anchor=\"middle\">C</text><text class=\"lb\" x=\"66\" y=\"120\" text-anchor=\"middle\">a</text><text class=\"lb\" x=\"36\" y=\"66\" text-anchor=\"end\">b</text><text class=\"lb\" x=\"94\" y=\"68\" text-anchor=\"start\">c</text><text class=\"lb\" x=\"66\" y=\"20\" text-anchor=\"middle\">lancip</text><path class=\"sh\" d=\"M170 104H250L138 40Z\"/><text class=\"lb\" x=\"180\" y=\"99\" text-anchor=\"middle\">C</text><text class=\"lb\" x=\"212\" y=\"120\" text-anchor=\"middle\">a</text><text class=\"lb\" x=\"147\" y=\"82\" text-anchor=\"end\">b</text><text class=\"lb\" x=\"202\" y=\"66\" text-anchor=\"start\">c</text><text class=\"lb\" x=\"212\" y=\"20\" text-anchor=\"middle\">tumpul</text></svg>"
 }

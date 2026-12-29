@@ -9,7 +9,7 @@
         [
           "$#r/10#$",
           "",
-          "Cek jumlah nol. Dua faktor puluhan menyumbang berapa faktor $10$?"
+          "Cek jumlah nol. Dua faktor puluhan dikalikan menghasilkan kelipatan $100$, bukan $10$."
         ],
         [
           "$#r*10#$",
@@ -39,15 +39,15 @@
           "do": "Kalikan puluhan",
           "line": "#A/10#\\times#B/10#=#r/100#",
           "skill": "a_mulmulti",
-          "why": "Setiap pasangan puluhan menyumbang seratus satuan.",
+          "why": "Hitung dulu hasil kali angka puluhannya.",
           "ask": "Berapa hasil kali banyaknya puluhan?",
           "a": "r/100",
           "l": "#A/10#\\times#B/10# ="
         },
         {
-          "do": "Kembalikan skalanya",
+          "do": "Kalikan dengan seratus",
           "line": "#A#\\times#B#=#r#",
-          "why": "Kedua faktor tadi masing-masing dibagi sepuluh, jadi hasil kalinya perlu dikali seratus.",
+          "why": "Karena kedua bilangan tadi dibagi $10$, hasil kalinya perlu dikali $100$.",
           "ask": "Pilihan mana yang sesuai dengan taksiran itu?"
         }
       ],
@@ -70,6 +70,74 @@
           41,
           52,
           68
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Seseorang menghitung $#a# \\times #b#$ dan mendapat $#wrong_hi#$. Tanpa menghitung persis, apakah jawaban itu masuk akal?",
+      "right": "Tidak, karena taksirannya sekitar $#est#$",
+      "wrongs": [
+        [
+          "Ya, karena hasil kali dua bilangan puluhan selalu puluhan ribu",
+          "",
+          "Coba hitung $#A#\\times#B#$. Berapa ribu hasilnya?"
+        ],
+        [
+          "Tidak, karena hasilnya seharusnya sekitar $#floor(est/10)#$",
+          "",
+          "Cek jumlah nol pada $#A#\\times#B#$. Dua puluhan yang dikalikan menghasilkan ratusan atau ribuan."
+        ],
+        [
+          "Ya, karena $#a#$ dekat dengan $#A#$",
+          "",
+          "Kalau $#a#\\approx#A#$ dan $#b#\\approx#B#$, bandingkan $#A#\\times#B#$ dengan $#wrong_hi#$."
+        ]
+      ],
+      "let": {
+        "A": "10*floor((a+5)/10)",
+        "B": "10*floor((b+5)/10)",
+        "est": "A*B",
+        "wrong_hi": "a*b*10"
+      },
+      "steps": [
+        {
+          "do": "Bulatkan faktornya",
+          "line": "#a#\\approx#A#,\\quad #b#\\approx#B#",
+          "skill": "a_round",
+          "why": "Bulatkan ke puluhan terdekat agar mudah dikalikan.",
+          "ask": "Berapa pembulatan puluhan terdekat dari $#a#$ dan $#b#$?"
+        },
+        {
+          "do": "Taksir hasil kali",
+          "line": "#A#\\times#B#=#est#",
+          "skill": "a_mulmulti",
+          "why": "Hasil asli $#a#\\times#b#$ harus berada dekat dengan $#est#$.",
+          "ask": "Berapa hasil taksiran $#A#\\times#B#$?",
+          "a": "est",
+          "l": "#A#\\times#B# ="
+        },
+        {
+          "do": "Bandingkan hasil",
+          "line": "#wrong_hi#\\gg#est#",
+          "why": "Jawaban $#wrong_hi#$ sekitar sepuluh kali lebih besar daripada taksiran $#est#$, jadi jelas tidak masuk akal.",
+          "ask": "Apakah $#wrong_hi#$ dekat dengan $#est#$?"
+        }
+      ],
+      "params": {
+        "a": [
+          48,
+          52,
+          61,
+          79,
+          88
+        ],
+        "b": [
+          19,
+          21,
+          29,
+          39,
+          41
         ]
       }
     }

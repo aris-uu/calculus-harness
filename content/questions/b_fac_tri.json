@@ -23,11 +23,19 @@
       "where": "a!=b",
       "steps": [
         {
-          "do": "Cari dua bilangan",
-          "line": "(-#a#)\\cdot#b#=-#a*b#,\\quad -#a#+#b#=#b-a#",
+          "do": "Cari pasangan faktornya",
+          "line": "\\begin{aligned}1\\times#a*b#&:\\ \\text{selisih }#a*b-1#\\\\#Min(a,b)#\\times#Max(a,b)#&:\\ \\text{selisih }#abs(b-a)#\\end{aligned}",
+          "boxes": "[[Min(a,b)]]\\times[[Max(a,b)]]=#a*b#",
           "skill": "a_factors",
-          "why": "Daftar dulu pasangan faktor $#a*b#$, lalu atur tandanya. Hasil kalinya negatif, jadi tandanya berlawanan.",
-          "ask": "Dua bilangan mana yang hasil kalinya konstanta dan jumlahnya koefisien $x$?"
+          "why": "Coba pasangan faktor $#a*b#$ satu per satu. Selisih yang dicari $#abs(b-a)#$, jadi pasangan pertama tidak cocok.",
+          "ask": "Konstantanya negatif, jadi tandanya berlawanan. Dua bilangan mana yang hasil kalinya $#a*b#$ dan selisihnya $#abs(b-a)#$?"
+        },
+        {
+          "do": "Pasang tandanya",
+          "line": "-#a#+#b#=#b-a#,\\quad(-#a#)\\cdot#b#=-#a*b#",
+          "skill": "a_neg_add",
+          "why": "Bilangan yang lebih besar mengikuti tanda jumlahnya.",
+          "ask": "Bilangan mana yang diberi tanda minus supaya jumlahnya $#b-a#$?"
         },
         {
           "do": "Tulis faktornya",
@@ -47,7 +55,7 @@
       "ans": "(x-a)*(x-b)",
       "bad": {
         "(x+a)*(x+b)": [
-          "a_neg_mul",
+          "a_neg_add",
           "Hasil kalinya sudah $#a*b#$. Jumlahnya harus $-#a+b#$. Dua bilangan negatif juga memberi hasil kali positif."
         ],
         "(x-a)*(x+b)": [
@@ -59,11 +67,19 @@
       "where": "a<b",
       "steps": [
         {
-          "do": "Cari dua bilangan",
+          "do": "Cari pasangan faktornya",
+          "line": "\\begin{aligned}1\\times#a*b#&:\\ \\text{jumlah }#a*b+1#\\\\#Min(a,b)#\\times#Max(a,b)#&:\\ \\text{jumlah }#a+b#\\end{aligned}",
+          "boxes": "[[a]]\\times[[b]]=#a*b#",
+          "skill": "a_factors",
+          "why": "Coba pasangan faktor $#a*b#$ satu per satu. Jumlah yang dicari $#a+b#$, jadi pasangan pertama tidak cocok.",
+          "ask": "Abaikan tandanya dulu. Dua bilangan mana yang hasil kalinya $#a*b#$ dan jumlahnya $#a+b#$?"
+        },
+        {
+          "do": "Pasang tandanya",
           "line": "(-#a#)(-#b#)=#a*b#,\\quad -#a#+(-#b#)=-#a+b#",
           "skill": "a_neg_mul",
-          "why": "Hasil kalinya positif dan jumlahnya negatif, jadi keduanya negatif.",
-          "ask": "Dua bilangan mana yang hasil kalinya konstanta dan jumlahnya koefisien $x$?"
+          "why": "Tandanya harus sama, dan jumlahnya negatif, jadi keduanya negatif.",
+          "ask": "Hasil kalinya positif dan jumlahnya negatif. Apa tanda kedua bilangan?"
         },
         {
           "do": "Tulis faktornya",
@@ -75,6 +91,43 @@
       "params": {
         "a": "2..6",
         "b": "3..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((x+a)*(x+b))#$",
+      "ans": "(x+a)*(x+b)",
+      "bad": {
+        "(x-a)*(x-b)": [
+          "a_neg_add",
+          "Hasil kalinya sudah $#a*b#$, tetapi jumlahnya $-#a+b#$. Di soal koefisien $x$ positif."
+        ],
+        "(x+1)*(x+a*b)": [
+          "a_factors",
+          "Hasil kali $1$ dan $#a*b#$ memang $#a*b#$. Jumlahnya $#1+a*b#$, padahal koefisien $x$ adalah $#a+b#$."
+        ]
+      },
+      "form": "factored",
+      "where": "a<b",
+      "steps": [
+        {
+          "do": "Cari pasangan faktornya",
+          "line": "\\begin{aligned}1\\times#a*b#&:\\ \\text{jumlah }#a*b+1#\\\\#Min(a,b)#\\times#Max(a,b)#&:\\ \\text{jumlah }#a+b#\\end{aligned}",
+          "boxes": "[[a]]\\times[[b]]=#a*b#",
+          "skill": "a_factors",
+          "why": "Konstanta dan koefisien $x$ positif, jadi kedua bilangan positif. Pasangan pertama jumlahnya tidak cocok.",
+          "ask": "Dua bilangan mana yang hasil kalinya $#a*b#$ dan jumlahnya $#a+b#$?"
+        },
+        {
+          "do": "Tulis faktornya",
+          "why": "Cek suku tengahnya: $#b#x+#a#x=#a+b#x$.",
+          "ask": "Bagaimana kedua bilangan itu masuk ke dalam kurung?",
+          "a": "(x+a)*(x+b)"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "3..9"
       }
     }
   ]

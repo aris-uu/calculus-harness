@@ -66,7 +66,7 @@
     },
     {
       "kind": "mc",
-      "prompt": "Setiap sisi sebuah segitiga diperbesar menjadi $#k#$ kali semula. Luas segitiga yang baru menjadi berapa kali luas semula?",
+      "prompt": "Setiap sisi sebuah segitiga menjadi $#k#$ kali semula. Luas segitiga yang baru menjadi berapa kali luas semula?",
       "right": "$#k*k#$ kali",
       "wrongs": [
         [
@@ -80,9 +80,27 @@
           "Ada berapa ukuran panjang yang dikalikan untuk menghitung luas?"
         ]
       ],
-      "msg": "Alas dan tinggi masing-masing menjadi $#k#$ kali semula, sehingga luas dikalikan $#k#^2$.",
+      "msg": "Alas dan tinggi masing-masing menjadi $#k#$ kali semula, sehingga luas dikalikan $#k#$ dua kali.",
       "params": {
-        "k": "2..9"
+        "k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          {
+            "$expr": "1/2"
+          },
+          {
+            "$expr": "1/3"
+          },
+          {
+            "$expr": "1/4"
+          }
+        ]
       }
     }
   ]

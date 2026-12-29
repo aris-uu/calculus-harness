@@ -1,6 +1,6 @@
 {
   "skill": "b_ns_diffsq_fast",
-  "idea": "Kalau dua kurung berisi suku yang sama dan hanya beda tanda, hasilnya kuadrat pertama dikurangi kuadrat kedua. Untuk arah sebaliknya, akarkan kedua suku, lalu tulis selisih kali jumlahnya.",
+  "idea": "Kalau dua kurung berisi suku yang sama dan hanya beda tanda, hasilnya kuadrat pertama dikurangi kuadrat kedua. Untuk arah sebaliknya, tulis masing-masing suku sebagai kuadrat, lalu tulis selisih kali jumlahnya.",
   "rule": "(ax-b)(ax+b)=a^2x^2-b^2\\qquad9x^2-25=(3x-5)(3x+5)",
   "ex": 1,
   "trap": "$9x^2+25$ tidak bisa difaktorkan dengan pola ini. Tandanya harus kurang."

@@ -20,8 +20,8 @@
         {
           "do": "Pasangkan",
           "line": "(x^3+#a#x^2)+(#b#x+#a*b#)",
-          "why": "Pasangan yang baik menghasilkan kurung yang sama.",
-          "ask": "Dua suku mana yang punya faktor bersama?"
+          "why": "Dari pasangan pertama keluar $x^2$, dari pasangan kedua keluar $#b#$. Yang tersisa sama-sama $x+#a#$.",
+          "ask": "Bagaimana membagi empat suku ini menjadi dua pasangan supaya sisa kurungnya sama?"
         },
         {
           "do": "Keluarkan faktor",
@@ -33,13 +33,71 @@
         {
           "do": "Keluarkan kurungnya",
           "skill": "b_fac_gcf",
-          "why": "$x^2+#b#$ selalu positif, jadi tidak bisa difaktorkan lagi.",
+          "why": "$x^2+#b#$ selalu positif, jadi tidak bisa difaktorkan lagi dengan bilangan real.",
           "ask": "Apa yang mengalikan kurung yang sama?",
           "a": "(x+a)*(x**2+b)"
         }
       ],
       "params": {
         "a": "2..6",
+        "b": [
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan dengan koefisien bulat: $#expand((x+a)*(x**2-b))#$",
+      "ans": "(x+a)*(x**2-b)",
+      "bad": {
+        "(x+a)*(x**2+b)": [
+          "a_neg_mul",
+          "Kurung pertama sudah benar. Kalikan kembali: konstantanya menjadi $#a*b#$, padahal di soal $#-a*b#$."
+        ],
+        "(x-a)*(x**2-b)": [
+          "a_neg_mul",
+          "Kurung kedua sudah benar. Kalikan kembali: suku $x^2$ menjadi $#-a*x**2#$."
+        ]
+      },
+      "form": "factored",
+      "steps": [
+        {
+          "do": "Pasangkan",
+          "line": "(x^3#+a*x**2#)+(#-b*x##+-a*b#)",
+          "why": "Dari pasangan kedua keluarkan bilangan negatif, supaya kurungnya sama dengan yang pertama.",
+          "ask": "Bagaimana membagi empat suku ini menjadi dua pasangan supaya sisa kurungnya sama?"
+        },
+        {
+          "do": "Keluarkan faktor",
+          "line": "x^2(x#+a#)-#b#(x#+a#)",
+          "skill": "b_fac_gcf",
+          "why": "$#-a*b#$ dibagi $-#b#$ adalah $#a#$.",
+          "ask": "Faktor apa yang keluar dari setiap pasangan?"
+        },
+        {
+          "do": "Keluarkan kurungnya",
+          "skill": "b_fac_gcf",
+          "why": "$#b#$ bukan kuadrat bilangan bulat, jadi $x^2-#b#$ berhenti di sini.",
+          "ask": "Apa yang mengalikan kurung yang sama?",
+          "a": "(x+a)*(x**2-b)"
+        }
+      ],
+      "params": {
+        "a": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
         "b": [
           2,
           3,

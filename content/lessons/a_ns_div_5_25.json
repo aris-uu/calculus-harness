@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_div_5_25",
   "idea": "Hasil bagi tetap kalau kedua bilangan dikali bilangan yang sama. Kalikan supaya pembaginya menjadi $10$ atau $100$.",
-  "rule": "n\\div5=2n\\div10 \\qquad n\\div25=4n\\div100",
+  "rule": "135\\div5=270\\div10 \\qquad 325\\div25=1300\\div100",
   "trap": "Pada $135\\div5$, kalikan $135$ dengan $2$ juga. $135\\div10$ hanya separuh dari hasil yang benar.",
   "ex": 1
 }

@@ -19,14 +19,19 @@
       ],
       "steps": [
         {
-          "do": "Ambil kebalikan pecahan",
-          "line": "\\left(#a/b#\\right)^{-1}=#b/a#",
-          "skill": "a_fr_recip"
+          "do": "Balik pecahannya",
+          "skill": "a_fr_recip",
+          "why": "Pangkat $-1$ berarti $1$ dibagi bilangan itu.",
+          "ask": "Berapa kebalikan dari $#a/b#$?",
+          "a": "b/a",
+          "l": "\\left(#a/b#\\right)^{-1} ="
         },
         {
           "do": "Pakai pangkat positif",
-          "line": "\\left(#a/b#\\right)^{-#n#}=\\left(#b/a#\\right)^#n#",
-          "skill": "b_exp_neg"
+          "boxes": "\\left(#a/b#\\right)^{-#n#}=\\left(#b/a#\\right)^{[[n]]}",
+          "skill": "b_exp_neg",
+          "why": "Tanda minusnya sudah dipakai untuk membalik pecahan. Banyaknya faktor tetap $#n#$.",
+          "ask": "Pangkat berapa yang tersisa?"
         }
       ],
       "params": {

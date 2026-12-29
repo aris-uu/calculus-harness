@@ -9,18 +9,17 @@
         [
           "Bukan prima",
           "a_prime",
-          "$2$, $3$, $5$, dan $7$ tidak membagi $#n#$, dan $11^2=121$ sudah lebih besar."
+          "Prima sampai $#L#$ tidak membagi $#n#$, dan $#N#^2=#N**2#$ sudah lebih besar dari $#n#$."
         ]
       ],
       "steps": [
         {
-          "do": "Coba prima kecil",
-          "line": "2,\\ 3,\\ 5,\\ 7\\nmid#n#",
+          "do": "Coba prima satu per satu",
           "skill": "a_divis",
-          "why": "Kalau $#n#$ punya faktor, salah satunya kurang dari $11$.",
-          "ask": "$2$, $3$, dan $5$ kelihatan dari angkanya. Berapa sisa pembagian dengan $7$?",
-          "a": "Mod(n,7)",
-          "l": "\\text{Sisa } #n#\\div7 ="
+          "why": "Prima berikutnya $#N#$, dan $#N#^2=#N**2#$ sudah lebih besar dari $#n#$. Jadi tidak perlu dicoba lagi, dan $#n#$ prima.",
+          "ask": "Prima yang lebih kecil dari $#L#$ tidak membagi $#n#$. Berapa sisa $#n#\\div#L#$?",
+          "a": "Mod(n,L)",
+          "l": "\\text{Sisa } #n#\\div#L# ="
         }
       ],
       "params": {
@@ -45,8 +44,20 @@
           79,
           83,
           89,
-          97
+          97,
+          101,
+          103,
+          107,
+          109,
+          113
         ]
+      },
+      "let": {
+        "L": "3 if n<25 else 5 if n<49 else 7",
+        "N": "5 if n<25 else 7 if n<49 else 11"
+      },
+      "first": {
+        "n": 53
       }
     },
     {
@@ -57,7 +68,7 @@
         [
           "Prima",
           "a_prime",
-          "$#n#=#f#\\times#n/f#$."
+          "$#n#=#f#\\times#n/f#$, jadi ada faktor selain $1$ dan $#n#$."
         ]
       ],
       "let": {
@@ -66,11 +77,11 @@
       },
       "steps": [
         {
-          "do": "Coba prima kecil",
+          "do": "Coba prima satu per satu",
           "boxes": "#n#=[[f]]\\times[[n/f]]",
           "skill": "a_divis",
           "why": "$#f#$ membagi $#n#$, jadi ada faktor selain $1$ dan $#n#$.",
-          "ask": "Prima kecil mana yang membagi $#n#$?"
+          "ask": "Prima terkecil mana yang membagi $#n#$? Hasil baginya berapa?"
         }
       ],
       "params": {
@@ -80,12 +91,20 @@
             3
           ],
           [
+            25,
+            5
+          ],
+          [
             27,
             3
           ],
           [
             33,
             3
+          ],
+          [
+            35,
+            5
           ],
           [
             39,
@@ -98,6 +117,10 @@
           [
             51,
             3
+          ],
+          [
+            55,
+            5
           ],
           [
             57,
@@ -120,6 +143,10 @@
             3
           ],
           [
+            85,
+            5
+          ],
+          [
             87,
             3
           ],
@@ -136,17 +163,23 @@
             3
           ],
           [
+            111,
+            3
+          ],
+          [
+            117,
+            3
+          ],
+          [
             119,
             7
-          ],
-          [
-            121,
-            11
-          ],
-          [
-            133,
-            7
           ]
+        ]
+      },
+      "first": {
+        "r": [
+          91,
+          7
         ]
       }
     }

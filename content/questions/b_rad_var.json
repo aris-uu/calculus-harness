@@ -147,6 +147,72 @@
         "a": "2..5",
         "b": "8..13"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x #s:t[0]# #a#$, $\\sqrt{(x - #a#)^2}$ sama dengan",
+      "right": "$#s:t[1]##a##s:t[2]#$",
+      "wrongs": [
+        [
+          "$#s:t[3]##a##s:t[4]#$",
+          "a_abs",
+          "Coba $x=#a+t[5]#$. Berapa nilai pilihan ini? Bisakah akar bernilai negatif?"
+        ],
+        [
+          "$x + #a#$",
+          "",
+          "Coba $x=#a+t[5]#$. Bentuk awal bernilai $1$."
+        ],
+        [
+          "$\\pm (x - #a#)$",
+          "a_sqrt",
+          "Tanda akar menyatakan satu bilangan, yaitu yang tidak negatif."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis nilai mutlaknya",
+          "line": "\\sqrt{(x-#a#)^2}=|x-#a#|",
+          "why": "Akar dari kuadrat memberi besarnya saja, tanpa tanda.",
+          "ask": "Apa hasil akar dari kuadrat, sebelum tahu tandanya?"
+        },
+        {
+          "do": "Tentukan tandanya",
+          "skill": "a_neg_sub",
+          "why": "$x #s:t[0]# #a#$, jadi semua nilai $x$ di sini memberi tanda yang sama.",
+          "ask": "Berapa $x-#a#$ kalau $x=#a+t[5]#$?",
+          "a": "t[5]",
+          "l": "x-#a# ="
+        },
+        {
+          "do": "Lepaskan nilai mutlaknya",
+          "line": "|x-#a#|=#s:t[1]##a##s:t[2]#",
+          "skill": "a_abs",
+          "why": "Kalau isinya negatif, tandanya dibalik. Kalau tidak, isinya tetap.",
+          "ask": "Isinya perlu dibalik tandanya atau tidak?"
+        }
+      ],
+      "params": {
+        "a": "2..10",
+        "t": [
+          [
+            "<",
+            "",
+            " - x",
+            "x - ",
+            "",
+            -1
+          ],
+          [
+            "\\ge",
+            "x - ",
+            "",
+            "",
+            " - x",
+            1
+          ]
+        ]
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "skill": "d_axis",
   "idea": "Setiap $\\frac\\pi2$ adalah seperempat putaran. Titiknya berhenti di ujung kanan, atas, kiri, atau bawah, jadi koordinatnya hanya $0$, $1$, atau $-1$. Geser $t$ dan baca koordinat $P$.",
-  "rule": "\\begin{array}{c|cccc}t&0&\\frac\\pi2&\\pi&\\frac{3\\pi}2\\\\\\hline\\cos t&1&0&-1&0\\\\\\sin t&0&1&0&-1\\end{array}",
+  "rule": "\\begin{array}{c|ccccc}t&0&\\frac\\pi2&\\pi&\\frac{3\\pi}2&2\\pi\\\\\\hline\\cos t&1&0&-1&0&1\\\\\\sin t&0&1&0&-1&0\\end{array}",
   "viz": {
     "$gen": "circle",
     "args": {

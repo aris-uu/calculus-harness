@@ -16,8 +16,8 @@
           "do": "Kalikan",
           "line": "#b#\\times#c#=#b*c#",
           "skill": "a_mulfact",
-          "why": "Tanpa kurung, perkalian mengikat $#b#$ dan $#c#$ menjadi satu suku.",
-          "ask": "Operasi mana yang membentuk suku kedua?",
+          "why": "Tanpa kurung, perkalian dikerjakan lebih dulu daripada penjumlahan.",
+          "ask": "Berapa hasil perkalian $#b#\\times#c#$?",
           "a": "b*c",
           "l": "#b#\\times#c# ="
         },
@@ -25,8 +25,8 @@
           "do": "Jumlahkan",
           "line": "#a#+#b*c#=#a+b*c#",
           "skill": "a_add",
-          "why": "Hanya hasil kali tadi yang ditambahkan ke $#a#$.",
-          "ask": "Berapa jumlah kedua suku?",
+          "why": "Tambahkan hasil kali tadi ke $#a#$.",
+          "ask": "Berapa hasil $#a#+#b*c#$?",
           "a": "a+b*c",
           "l": "#a#+#b*c# ="
         }
@@ -44,33 +44,34 @@
       "bad": {
         "a": [
           "",
-          "Hasil itu cocok jika pembaginya $(#b#\\times#c#)$. Apakah ada kurung seperti itu?"
+          "Hasil itu cocok jika pembaginya $(#b#\\times#c#)$. Tanpa kurung, kerjakan bagi dan kali dari kiri ke kanan."
         ]
       },
+      "where": "a*c<=9",
       "steps": [
         {
           "do": "Bagi dari kiri",
           "line": "#a*b*c#\\div#b#=#a*c#",
-          "skill": "a_divlong",
+          "skill": "a_divfact",
           "why": "Tanda bagi muncul sebelum tanda kali, jadi pembaginya hanya $#b#$.",
-          "ask": "Operasi setara mana yang muncul lebih dulu?",
+          "ask": "Berapa hasil pembagian paling kiri, $#a*b*c#\\div#b#$?",
           "a": "a*c",
           "l": "#a*b*c#\\div#b# ="
         },
         {
           "do": "Kalikan hasil",
           "line": "#a*c#\\times#c#=#a*c*c#",
-          "skill": "a_mulmulti",
+          "skill": "a_mulfact",
           "why": "Tanda kali berlaku pada hasil pembagian di sebelah kirinya.",
-          "ask": "Apa yang dikalikan dengan $#c#$?",
+          "ask": "Berapa hasil $#a*c#\\times#c#$?",
           "a": "a*c*c",
           "l": "#a*c#\\times#c# ="
         }
       ],
       "params": {
-        "a": "2..5",
-        "b": "3..6",
-        "c": "2..4"
+        "a": "2..4",
+        "b": "2..5",
+        "c": "2..3"
       }
     },
     {
@@ -89,7 +90,7 @@
           "line": "#b#-#c#=#b-c#",
           "skill": "a_sub",
           "why": "Kurung menjadikan selisih ini satu bilangan.",
-          "ask": "Berapa nilai yang akan dikurangkan?",
+          "ask": "Berapa hasil di dalam kurung, $#b#-#c#$?",
           "a": "b-c",
           "l": "#b#-#c# ="
         },
@@ -97,8 +98,8 @@
           "do": "Kurangkan",
           "line": "#a#-#b-c#=#a-b+c#",
           "skill": "a_sub",
-          "why": "Mengurangi $#b-c#$ sama dengan mengurangi $#b#$ lalu mengembalikan $#c#$.",
-          "ask": "Berapa hasilnya setelah isi kurung diganti nilainya?",
+          "why": "Kurangkan hasil di dalam kurung dari $#a#$.",
+          "ask": "Berapa hasil $#a#-#b-c#$?",
           "a": "a-b+c",
           "l": "#a#-#b-c# ="
         }
@@ -107,6 +108,48 @@
         "a": "15..20",
         "b": "7..10",
         "c": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# - #b# + #c#$",
+      "ans": "a-b+c",
+      "bad": {
+        "a-b-c": [
+          "",
+          "Kurang dan tambah setara. Kerjakan $#a#-#b#$ dulu dari kiri, lalu tambah $#c#$."
+        ]
+      },
+      "where": "a>b+c",
+      "first": {
+        "a": 12,
+        "b": 5,
+        "c": 2
+      },
+      "steps": [
+        {
+          "do": "Kurangi dari kiri",
+          "line": "#a#-#b#=#a-b#",
+          "skill": "a_sub",
+          "why": "Pengurangan dan penjumlahan setara, jadi kerjakan yang lebih kiri lebih dulu.",
+          "ask": "Berapa hasil pengurangan di kiri, $#a#-#b#$?",
+          "a": "a-b",
+          "l": "#a#-#b# ="
+        },
+        {
+          "do": "Tambahkan",
+          "line": "#a-b#+#c#=#a-b+c#",
+          "skill": "a_add",
+          "why": "Tambahkan $#c#$ ke hasil langkah pertama.",
+          "ask": "Berapa hasil $#a-b#+#c#$?",
+          "a": "a-b+c",
+          "l": "#a-b#+#c# ="
+        }
+      ],
+      "params": {
+        "a": "11..19",
+        "b": "4..9",
+        "c": "2..7"
       }
     }
   ]

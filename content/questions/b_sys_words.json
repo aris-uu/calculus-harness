@@ -17,33 +17,57 @@
       },
       "steps": [
         {
-          "do": "Tulis kedua persamaan",
-          "line": "x+y=#m+n#,\\quad #p#x+#r#y=#p*m+r*n#",
+          "do": "Tulis persamaan banyaknya",
+          "boxes": "x+y=[[m+n]]",
           "skill": "b_words_eq",
-          "why": "Satu untuk banyaknya tiket, satu untuk uangnya.",
-          "ask": "Kalau ada $x$ tiket dewasa dan $y$ tiket anak, apa dua persamaannya?"
+          "why": "Satu keterangan menjadi satu persamaan. Yang ini tentang banyaknya tiket.",
+          "ask": "Ada $x$ tiket dewasa dan $y$ tiket anak. Berapa jumlah semua tiket?"
+        },
+        {
+          "do": "Tulis persamaan uangnya",
+          "boxes": "[[p]]x+[[r]]y=[[p*m+r*n]]",
+          "skill": "b_words_eq",
+          "why": "Uang dari satu jenis tiket adalah harga kali banyaknya.",
+          "ask": "Berapa harga satu tiket dewasa, satu tiket anak, dan semuanya?"
+        },
+        {
+          "do": "Nyatakan y dengan x",
+          "line": "y=#m+n#-x",
+          "skill": "b_formula",
+          "why": "Semua tiket yang bukan tiket dewasa adalah tiket anak.",
+          "ask": "Kalau ada $x$ tiket dewasa, berapa tiket anak?",
+          "a": "m+n-x",
+          "l": "y ="
         },
         {
           "do": "Ganti y",
           "line": "#p#x+#r#(#m+n#-x)=#p*m+r*n#",
           "skill": "b_sys",
-          "why": "Tiket anak adalah semua tiket yang bukan tiket dewasa.",
-          "ask": "Bagaimana menyatakan $y$ dengan $x$?"
+          "why": "Sekarang hanya ada satu huruf.",
+          "ask": "Bagaimana persamaan uangnya setelah $y$ diganti?"
         },
         {
-          "do": "Gabungkan suku x",
-          "line": "#p-r#x=#p*m+r*n#-#r*(m+n)#=#(p-r)*m#",
+          "do": "Buka kurung",
+          "line": "#p-r#x+#r*(m+n)#=#p*m+r*n#",
           "skill": "b_eq_paren",
-          "why": "$#r#$ kali seluruh tiket pindah ke kanan. Sisanya selisih harga yang dibayar tiket dewasa.",
-          "ask": "Seperti apa persamaannya setelah kurung dibuka?"
+          "why": "$#r*(m+n)#$ adalah uangnya seandainya semua tiket itu tiket anak.",
+          "ask": "Berapa $#r#\\cdot#m+n#$, dan berapa $#p#x-#r#x$?"
+        },
+        {
+          "do": "Sendirikan suku x",
+          "skill": "b_eq2",
+          "why": "Ini kelebihan uang karena setiap tiket dewasa $#p-r#$ ribu lebih mahal.",
+          "ask": "Berapa $#p-r#x$ setelah $#r*(m+n)#$ dikurangkan dari kedua ruas?",
+          "a": "(p-r)*m",
+          "l": "#p-r#x ="
         },
         {
           "do": "Hitung x",
-          "line": "x=#m#",
           "skill": "b_eq1",
           "why": "Cek: $#p#\\cdot#m#+#r#\\cdot#n#=#p*m+r*n#$.",
           "ask": "Berapa tiket dewasa?",
-          "a": "m"
+          "a": "m",
+          "l": "x ="
         }
       ],
       "params": {
@@ -71,6 +95,69 @@
           25,
           30
         ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di tempat parkir ada $#m+n#$ kendaraan, terdiri dari mobil dan motor. Mobil beroda $4$ dan motor beroda $2$. Jumlah semua rodanya $#4*m+2*n#$. Berapa banyak mobilnya?",
+      "ans": "m",
+      "bad": {
+        "n": [
+          "",
+          "Itu banyaknya motor. Yang ditanya mobil."
+        ],
+        "2*m+n": [
+          "",
+          "Kamu membagi jumlah roda dengan $2$. Itu benar kalau semuanya motor."
+        ],
+        "2*m": [
+          "b_eq1",
+          "Itu nilai $2x$, yaitu roda tambahan dari semua mobil. Setiap mobil menambah $2$ roda."
+        ]
+      },
+      "where": "m!=n and n!=2*m",
+      "steps": [
+        {
+          "do": "Tulis persamaan banyaknya",
+          "boxes": "x+y=[[m+n]]",
+          "skill": "b_words_eq",
+          "why": "Satu keterangan menjadi satu persamaan.",
+          "ask": "Ada $x$ mobil dan $y$ motor. Berapa jumlah kendaraannya?"
+        },
+        {
+          "do": "Tulis persamaan rodanya",
+          "boxes": "[[4]]x+[[2]]y=[[4*m+2*n]]",
+          "skill": "b_words_eq",
+          "why": "Jumlah roda adalah roda per kendaraan kali banyaknya.",
+          "ask": "Berapa roda satu mobil, satu motor, dan semuanya?"
+        },
+        {
+          "do": "Ganti y",
+          "line": "4x+2(#m+n#-x)=#4*m+2*n#",
+          "skill": "b_sys",
+          "why": "Kendaraan yang bukan mobil adalah motor.",
+          "ask": "Bagaimana persamaannya kalau $y=#m+n#-x$?"
+        },
+        {
+          "do": "Sendirikan suku x",
+          "skill": "b_eq_paren",
+          "why": "$2\\cdot#m+n#=#2*(m+n)#$ dikurangkan dari kedua ruas.",
+          "ask": "Buka kurungnya, lalu pindahkan konstantanya. Berapa $2x$?",
+          "a": "2*m",
+          "l": "2x ="
+        },
+        {
+          "do": "Hitung x",
+          "skill": "b_eq1",
+          "why": "Cek: $4\\cdot#m#+2\\cdot#n#=#4*m+2*n#$.",
+          "ask": "Berapa mobilnya?",
+          "a": "m",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "m": "3..12",
+        "n": "4..15"
       }
     }
   ]

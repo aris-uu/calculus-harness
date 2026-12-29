@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "Penyelesaian $#a#(x + #b#) = #a#x + #c#$ adalah",
+      "prompt": "Himpunan penyelesaian lengkap dari $#a#(x + #b#) = #a#x + #c#$ adalah",
       "right": "Tidak ada",
       "wrongs": [
         [
@@ -53,7 +53,7 @@
     },
     {
       "kind": "mc",
-      "prompt": "Penyelesaian $#a#(x + #b#) = #a#x + #a*b#$ adalah",
+      "prompt": "Himpunan penyelesaian lengkap dari $#a#(x + #b#) = #a#x + #a*b#$ adalah",
       "right": "Semua bilangan real",
       "wrongs": [
         [
@@ -90,6 +90,68 @@
       "params": {
         "a": "2..5",
         "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Himpunan penyelesaian lengkap dari $#a#(x + #b#) = #c#x #+a*(s+b)-c*s#$ adalah",
+      "right": "$x = #s#$",
+      "wrongs": [
+        [
+          "Tidak ada",
+          "",
+          "Koefisien $x$ di kedua ruas berbeda, jadi suku $x$ tidak habis. Coba $x=#s#$."
+        ],
+        [
+          "Semua bilangan real",
+          "",
+          "Coba $x=0$. Ruas kiri $#a*b#$, ruas kanan $#a*(s+b)-c*s#$. Apakah sama?"
+        ],
+        [
+          "$x = #-s#$",
+          "a_neg_sub",
+          "Masukkan $x=#-s#$ ke kedua ruas. Ruas kiri $#a*(b-s)#$. Apakah ruas kanan juga?"
+        ]
+      ],
+      "where": "a-c>1 and a*(s+b)-c*s!=0",
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "line": "#a#(x+#b#)=#a#x+#a*b#",
+          "skill": "b_dist",
+          "why": "Setelah itu koefisien $x$ di kedua ruas bisa dibandingkan.",
+          "ask": "Berapa $#a#$ kali setiap suku di dalam kurung?",
+          "a": "a*x+a*b",
+          "l": "#a#(x+#b#) ="
+        },
+        {
+          "do": "Kumpulkan",
+          "skill": "b_eq_both",
+          "why": "Koefisien $#a#$ dan $#c#$ berbeda, jadi suku $x$ masih tersisa.",
+          "ask": "Berapa $#a-c#x$ setelah suku $x$ dan bilangan dipisahkan?",
+          "a": "(a-c)*s",
+          "l": "#a-c#x ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Karena suku $x$ tersisa, penyelesaiannya tepat satu.",
+          "ask": "Berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "4..7",
+        "b": "2..5",
+        "c": "2..3",
+        "s": [
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ]
       }
     }
   ]

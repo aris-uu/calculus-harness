@@ -1,7 +1,8 @@
 {
   "skill": "d_ns_pyth_scaled",
-  "idea": "Bagi kedua sisi yang diketahui dengan faktor bersamanya. Kalau hasilnya cocok dengan tripel yang kamu hafal, ambil sisi ketiganya, lalu kalikan lagi dengan faktor itu.",
-  "rule": "(18,24)=6\\times(3,4)\\qquad6\\times5=30",
+  "idea": "Cari bilangan yang membagi kedua sisi yang diketahui. Kalau hasil baginya cocok dengan tripel yang kamu hafal, ambil sisi ketiganya, lalu kalikan lagi dengan bilangan itu.",
+  "rule": "(18,24)=6\\times(3,4)\\qquad(3,4,5)\\ \\to\\ 6\\times5=30",
   "ex": 1,
-  "trap": "Jangan berhenti di tripel dasarnya. Untuk $18$ dan $24$, sisi miringnya $6\\times5=30$. Angka $5$ milik segitiga $(3,4,5)$."
+  "trap": "Jangan berhenti di tripel dasarnya. Untuk $18$ dan $24$, sisi miringnya $6\\times5=30$. Angka $5$ milik segitiga $(3,4,5)$.",
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 270 140\" role=\"img\"><path class=\"sh\" d=\"M24 120H93V28Z\"/><path class=\"ax\" d=\"M83 120V110H93\"/><text class=\"lb\" x=\"58\" y=\"136\" text-anchor=\"middle\">18</text><text class=\"lb\" x=\"99\" y=\"78\" text-anchor=\"start\">24</text><text class=\"lb\" x=\"50\" y=\"72\" text-anchor=\"end\">?</text><path class=\"ax\" d=\"M134 84H168M161 78L168 84L161 90\"/><text class=\"lb\" x=\"151\" y=\"72\" text-anchor=\"middle\">÷ 6</text><path class=\"sh\" d=\"M200 120H227V84Z\"/><path class=\"ax\" d=\"M221 120V114H227\"/><text class=\"lb\" x=\"213\" y=\"136\" text-anchor=\"middle\">3</text><text class=\"lb\" x=\"233\" y=\"106\" text-anchor=\"start\">4</text><text class=\"lb\" x=\"207\" y=\"98\" text-anchor=\"end\">5</text></svg>"
 }

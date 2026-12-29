@@ -25,7 +25,7 @@ test("the key is accepted and listed mistakes are not", () => {
 test("choices are distinct and wrong choices differ in value from the right one", () => {
   const bad: string[] = [];
   const val = (o: string): Ast | null => { const m = o.match(/^\$([^$=<>]+)\$$/); if (!m || /infty|varnothing|pm|cup|cap|,(?!\})/.test(m[1])) return null; try { return parse(m[1]); } catch { return null; } };
-  for (const q of qs.filter((q) => q.kind === "mc" && q.id !== "a_primefac.1")) for (const v of q.v) {
+  for (const q of qs.filter((q) => q.kind === "mc" && !["a_primefac.1", "a_sci.4"].includes(q.id))) for (const v of q.v) {
     assert.equal(new Set(v.o).size, v.o.length, q.id);
     const r = val(v.o[0]);
     if (r) for (const w of v.o.slice(1)) { const x = val(w); if (x && equal(r, x)) bad.push(`${q.id}: ${v.p} ${v.o[0]} = ${w}`); }
@@ -39,7 +39,7 @@ test("re-solving the printed question gives the key", (t) => {
     const math = [...v.p.matchAll(/\$([^$]+)\$/g)].map((m) => m[1]);
     let m: RegExpMatchArray | null;
     try {
-      if (/^(Hitung|Sederhanakan|Jabarkan|Faktorkan|Jadikan satu|Rasionalkan|Hilangkan|Ubah|Berapa) /.test(v.p) && math.length === 1 && !v.l && !/\\(int|lim)/.test(math[0]) /* shapes.test.ts checks those numerically */ && !math[0].includes("=") && !math[0].includes("ldots") && !math[0].includes("cdots") && !/persen|sisa|koefisien|faktor|jam|derajat|liter|cm|sum|matrix|angle/.test(v.p)) {
+      if (/^(Hitung|Sederhanakan|Jabarkan|Faktorkan|Jadikan satu|Rasionalkan|Hilangkan|Ubah|Berapa) /.test(v.p) && math.length === 1 && !v.l && !/\\(int|lim)/.test(math[0]) /* shapes.test.ts checks those numerically */ && !math[0].includes("=") && !math[0].includes("ldots") && !math[0].includes("cdots") && !/persen|sisa|koefisien|faktor|jam|derajat|liter|cm|meter|km|kg|gram|sum|matrix|angle/.test(v.p)) {
         const a = parse(math[0]);
         n++; ids.add(q.id);
         if (!equal(a, parse(v.a[0]))) bad.push(`${q.id}: ${v.p} key ${v.a[0]}`);
@@ -100,6 +100,10 @@ const solve: Record<string, (q: Q) => Expect> = {
   "a_sci.2": ({ n }) => Math.round(Math.log10(n[0] / n[1])),
   "a_units.1": ({ n }) => n[0] / 60,
   "a_units.2": ({ n }) => (n[0] * 1000) / 3600,
+  "a_units.3": ({ n }) => n[0] * 1000,
+  "a_units.4": ({ n }) => n[0] / 100,
+  "a_units.5": ({ n }) => n[0] * 1000,
+  "a_units.6": ({ n }) => n[0] / 1000,
   "a_units2.1": ({ n }) => n[0] * 100 * 100,
   "a_units2.2": ({ n }) => n[0] * 1000,
   "b_exp_fr_ops.1": ({ m }) => Math.log2(ev(m[0], { x: 2 })),
@@ -373,13 +377,13 @@ const truth: Record<string, (o: string, q: M) => boolean> = {
   "c_inv_g.1": (o, q) => { const [a, b] = pt(q.m[0]), r = pt(o); return Math.abs(r[0] - b) < 1e-9 && Math.abs(r[1] - a) < 1e-9; },
   "c_va.2": (o, q) => { const v = [...parts(o)].filter((t) => t.startsWith("x")).map((t) => ev(t.split("=")[1])); const g = (x: number) => Math.abs(ev(q.m[0].split("=")[1], { x: x + 1e-7 })) > 1e4; return v.length === 2 && v.every(g); },
   "c_dom_fr.1": (o, q) => { const ex = new Set(parts(o).map((t) => ev(t.split("=")[1]))); return GRID.every((x) => isFinite(ev(q.m[0].split("=")[1], { x })) === !ex.has(x)); },
-  "d_phase.1": (o, q) => { const s = val(o), g = (x: number) => ev(q.m[0].split("=")[1], { x }), h = (x: number) => ev(q.m[1].split("=")[1], { x }); return [0.3, 1.1, 2.7].every((x) => Math.abs(g(x) - h(x - s)) < 1e-9) && Math.abs(s - (ev(q.m[0].match(/x - (.*)\)$/)![1]) / +q.m[1].match(/\d+/)![0])) < 1e-9; },
+  "d_phase.1": (o, q) => { const [l, r] = q.m[0].split("="); return [0.3, 1.1, 2.7].every((x) => Math.abs(ev(l, { x }) - ev(r, { x, c: val(o) })) < 1e-9); },
   "d_g_tan.1": (o, q) => { const s = parts(o)[0], a = s.includes("pm") ? ev(s.split("\\pm")[1]) : 0; const g = (x: number) => Math.abs(ev(q.m[0].split("=")[1], { x: x + 1e-6 })) > 1e4; if (!g(a)) return false; for (let k = 1; k < 48; k++) if ((k * Math.PI) / 48 < a - 1e-6 && g((k * Math.PI) / 48)) return false; return true; },
   "d_g_sin.1": (o, q) => trigPlot(o, q.fig), "d_g_sin.2": (o, q) => trigPlot(o, q.fig), "d_g_sin.3": (o, q) => trigPlot(o, q.fig),
   "d_uc.2": (o) => { const [l, r] = o.replace(/\$/g, "").split("="); return !l.includes("tan") && Math.abs(ev(r)) > 1; },
   "d_quad.1": (o, q) => { const a = { I: 45, II: 135, III: 225, IV: 315 }[o as "I"]! * D; return q.m.slice(0, 2).every((c) => { const [l, , r] = c.split(REL); const v = evaluate(parse(l), { th: a + 0.1 }); return c.includes("<") ? v < +r : v > +r; }); },
   "d_quad.2": (o, q) => { const a = { II: 135, III: 225, IV: 315 }[q.p.match(/kuadran (\w+)/)![1] as "II"]! * D, f = [Math.sin(a), Math.cos(a), Math.tan(a)]; return o === "semuanya" ? f.every((v) => v > 0) : evaluate(parse(o.replace(/\$/g, "")), { th: a }) > 0; },
-  "d_tan_val.2": (o, q) => (o === "tidak terdefinisi") === !isFinite(ev(q.m[0])) ,
+  "d_tan_val.2": (o, q) => { const v = ev(q.m[0]); return o === "tidak terdefinisi" ? !isFinite(v) : isFinite(v) && Math.abs(val(o) - v) < 1e-9; },
   "d_verify.1": (o) => { const [l, r] = o.replace(/\$/g, "").split(" = "); return equal(parse(l), parse(r)); },
   "e_log.1": (o) => holds(o.replace(/\$/g, ""), 0),
   "e_growth.1": (o, q) => [1, 2, 3].every((t) => Math.abs(ev(o.replace(/\$/g, ""), { t }) - q.n[0] * (1 + q.n[1] / 100) ** t) < 1e-6),

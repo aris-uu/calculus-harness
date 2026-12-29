@@ -12,7 +12,7 @@
         ],
         "Piecewise((pi*(m+g)/n,And(m+g>0,Ne(m+g,m*n-g))),(nan,True))": [
           "a_fr_addint",
-          "$#M#$ belum disamakan penyebutnya. Tulis dulu sebagai per $#n#$."
+          "$#M#$ belum diubah ke bagian per $#n#$ (ingat $\\pi=\\frac{#n#}{#n#}\\pi$, $2\\pi=\\frac{#2*n#}{#n#}\\pi$)."
         ]
       },
       "let": {
@@ -20,23 +20,33 @@
         "M": "m*pi",
         "th": "pi/n",
         "D": "6 if h==1 and n==3 else n",
+        "numM": "Rational(h*D, 2)",
+        "stepN": "Rational(D, n)",
+        "numF": "numM+g*stepN",
         "f": "M+g*th"
       },
       "where": "g==-1 or h==2",
       "steps": [
         {
-          "do": "Samakan penyebut",
-          "line": "#M#=\\frac{#m*D*pi#}{#D#}",
+          "do": "Ubah patokan ke bagian per $#D#$",
+          "boxes": "#M#=\\frac{[[numM]]\\pi}{#D#}",
           "skill": "a_fr_int",
-          "why": "Pembilang dan penyebutnya dikalikan bilangan yang sama.",
-          "ask": "Berapa $#M#$ kalau ditulis per $#D#$?"
+          "why": "Ingat $\\pi=\\frac{#D#}{#D#}\\pi$ dan $2\\pi=\\frac{#2*D#}{#D#}\\pi$, jadi $#M#$ berisi $#numM#$ bagian sebesar $\\frac{\\pi}{#D#}$.",
+          "ask": "Ada berapa bagian $\\frac{\\pi}{#D#}$ di dalam $#M#$?",
+          "mental": true
         },
         {
-          "do": "Gabungkan pembilangnya",
-          "line": "\\frac{#m*D*pi##+g*D/n*pi#}{#D#}=#f#",
+          "do": "Geser $#stepN#$ bagian",
+          "boxes": "#numM##+g*stepN#=[[numF]]",
           "skill": "a_fr_add1",
-          "why": "Penyebutnya tetap $#D#$. Yang digabung hanya $#m*D*pi#$ dan $#D/n*pi#$ di pembilang.",
-          "ask": "Berapa $\\pi$ di pembilangnya sekarang?",
+          "why": "Penyebut tetap $#D#$. Tinggal geser pembilang $#numM#$ sebanyak $#stepN#$ bagian.",
+          "ask": "Setelah digeser, jadi berapa bagian $\\frac{\\pi}{#D#}$?"
+        },
+        {
+          "do": "Tulis sudut hasilnya",
+          "skill": "a_fr_simp",
+          "why": "$#numF#$ bagian sebesar $\\frac{\\pi}{#D#}$ ditulis sebagai $#f#$.",
+          "ask": "Berapa sudut hasilnya (dalam $\\pi$)?",
           "a": "f",
           "l": "#M##+g*th# ="
         }
@@ -80,22 +90,33 @@
         "M": "m*pi",
         "th": "pi/n",
         "D": "6 if h==1 and n==3 else n",
+        "numM": "Rational(h*D, 2)",
+        "stepN": "Rational(D, n)",
+        "numF": "numM+g*stepN",
         "f": "M+g*th"
       },
       "where": "g==-1 or h==2",
       "steps": [
         {
-          "do": "Baca sebagai jarak",
-          "line": "\\theta=#Max(M,f)#-#Min(M,f)#",
-          "skill": "b_eq1",
-          "why": "Sudut itu didapat dengan bergerak sejauh $\\theta$ dari $#M#$.",
-          "ask": "Pengurangan apa yang memberi jarak $#f#$ ke $#M#$?"
+          "do": "Ubah patokan ke bagian per $#D#$",
+          "boxes": "#M#=\\frac{[[numM]]\\pi}{#D#}",
+          "skill": "a_fr_int",
+          "why": "Dengan menulis $#M#=\\frac{#numM#\\pi}{#D#}$, jaraknya ke $#f#=\\frac{#numF#\\pi}{#D#}$ langsung terlihat.",
+          "ask": "Ada berapa bagian $\\frac{\\pi}{#D#}$ di dalam $#M#$?",
+          "mental": true
         },
         {
-          "do": "Kurangkan",
+          "do": "Hitung selisih bagiannya",
+          "boxes": "#Max(numM,numF)#-#Min(numM,numF)#=[[stepN]]",
+          "skill": "b_eq1",
+          "why": "$\\theta$ adalah jarak $#f#$ ke $#M#$, jadi hitung selisih banyak bagiannya.",
+          "ask": "Berapa bagian jarak $#f#$ dari $#M#$?"
+        },
+        {
+          "do": "Tulis sudut jaraknya",
           "skill": "a_fr_add",
-          "why": "Tulis keduanya dengan penyebut yang sama, lalu kurangkan pembilangnya.",
-          "ask": "Berapa selisih kedua sudut itu?",
+          "why": "$#stepN#$ bagian sebesar $\\frac{\\pi}{#D#}$ sama dengan $#th#$.",
+          "ask": "Berapa sudut $\\theta$ (dalam $\\pi$)?",
           "a": "th",
           "l": "\\theta ="
         }

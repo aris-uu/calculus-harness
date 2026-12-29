@@ -1,7 +1,7 @@
 {
   "skill": "a_units",
-  "idea": "Ubah satuan dengan mengalikan rasio dua ukuran yang sama nilainya. Pilih urutan rasio agar satuan lama saling menghapus.",
-  "rule": "1\\,\\text{jam}=60\\,\\text{menit}=3\\,600\\,\\text{detik}",
-  "ex": 2,
-  "trap": "Pada km/jam, waktu ada di penyebut. Ubah satuan jarak dan waktu sekaligus."
+  "idea": "Ubah satuan dengan mengalikan rasio dua ukuran yang sama nilainya agar satuan lama saling menghapus. Perhatikan arah konversi: ke satuan lebih kecil angkanya membesar, ke satuan lebih besar angkanya mengecil.",
+  "rule": "1\\,\\text{km}=1\\,000\\,\\text{m},\\quad 1\\,\\text{m}=100\\,\\text{cm},\\quad 1\\,\\text{kg}=1\\,000\\,\\text{g},\\quad 1\\,\\text{jam}=60\\,\\text{menit}",
+  "ex": 1,
+  "trap": "Pada km/jam, waktu ada di penyebut. Ubah satuan jarak dan satuan waktu sekaligus."
 }

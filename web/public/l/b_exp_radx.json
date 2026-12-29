@@ -1,1 +1,1 @@
-{"idea":"Kerjakan dua langkah berurutan. Akar menjadi pangkat pecahan, lalu naik dari penyebut membuat pangkatnya negatif.","ex":"b_exp_radx.2","rule":"\\frac{1}{\\sqrt x}=\\frac{1}{x^{1/2}}=x^{-1/2}","trap":"Yang berganti tanda adalah pangkatnya. Pecahannya tidak dibalik."}
+{"idea":"Kerjakan dua langkah berurutan. Akar menjadi pangkat pecahan, lalu naik dari penyebut membuat pangkatnya negatif.","ex":"b_exp_radx.2","rule":"\\frac{1}{\\sqrt x}=\\frac{1}{x^{1/2}}=x^{-1/2}\\quad(x>0)","trap":"Yang berganti tanda adalah pangkatnya. Pecahannya tidak dibalik."}

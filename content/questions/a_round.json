@@ -8,48 +8,52 @@
       "bad": {
         "r2": [
           "",
-          "Itu pembulatan ke puluhan. Hasil pembulatan ke ratusan harus berakhir dengan dua nol."
+          "#s:'Bilangan ini sudah merupakan kelipatan seratus, jadi tidak perlu diubah.' if t==0 else 'Itu pembulatan ke puluhan. Hasil pembulatan ke ratusan harus berakhir dengan dua nol.'#"
         ],
         "r3": [
           "",
-          "Bandingkan jaraknya ke $#h*100#$ dan $#h*100+100#$. Mana yang lebih dekat?"
+          "#s:'Jika tepat di tengah (jarak 50 ke kedua batas), bulatkan ke atas.' if t==50 else 'Bandingkan jaraknya ke batas bawah dan batas atas. Mana yang lebih dekat?'#"
         ]
       },
       "let": {
         "n": "h*100+t",
         "r": "floor((n+50)/100)*100",
-        "r2": "floor(n/10+Rational(1,2))*10",
-        "r3": "h*200+100-r"
+        "r2": "(h*100-100) if t==0 else ((h*100+90) if t==95 else floor(n/10+Rational(1,2))*10)",
+        "r3": "(h*100+100) if r==h*100 else (h*100)"
+      },
+      "first": {
+        "h": 12,
+        "t": 50
       },
       "steps": [
         {
           "do": "Cari batas",
-          "line": "#h*100#<#n#<#h*100+100#",
+          "line": "#h*100#\\le#n#<#h*100+100#",
           "skill": "a_place",
-          "why": "Buang puluhan dan satuan untuk mendapat batas bawah. Batas berikutnya seratus lebih besar.",
+          "why": "Buang puluhan dan satuan untuk mendapat batas bawah. Cara cepat: lihat angka puluhannya ($0$–$4$ turun, $5$–$9$ naik).",
           "ask": "Kelipatan seratus mana yang mengapit $#n#$?"
         },
         {
           "do": "Ukur dari bawah",
           "line": "#n#-#h*100#=#t#",
-          "why": "Jarak ke titik tengah dari batas bawah adalah $50$.",
-          "ask": "Berapa jaraknya dari batas bawah?",
+          "why": "Titik tengah antara kedua batas berjarak $50$ dari batas bawah.",
+          "ask": "Berapa jarak $#n#$ dari batas bawah $#h*100#$?",
           "a": "t",
           "l": "#n#-#h*100# ="
         },
         {
           "do": "Ukur dari atas",
           "line": "#h*100+100#-#n#=#100-t#",
-          "why": "Kedua jarak itu jika dijumlahkan harus tepat $100$.",
-          "ask": "Berapa jaraknya dari batas atas?",
+          "why": "Jumlah kedua jarak selalu tepat $100$.",
+          "ask": "Berapa jarak $#n#$ dari batas atas $#h*100+100#$?",
           "a": "100-t",
           "l": "#h*100+100#-#n# ="
         },
         {
           "do": "Pilih yang dekat",
           "line": "#n#\\approx#r#",
-          "why": "Jarak terpendek memberi galat pembulatan terkecil.",
-          "ask": "Batas mana yang jaraknya lebih pendek?",
+          "why": "Pilih batas yang paling dekat dengan bilangan semula. Kalau jaraknya sama-sama $50$, bulatkan ke atas.",
+          "ask": "Berapa hasil pembulatan $#n#$ ke ratusan terdekat?",
           "a": "r",
           "l": "\\text{Ratusan terdekat} ="
         }
@@ -64,14 +68,74 @@
       "params": {
         "h": "8..95",
         "t": [
+          0,
+          5,
           12,
           27,
           38,
           49,
+          50,
           51,
           63,
           74,
-          86
+          86,
+          95
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Bulatkan $#n#$ ke puluhan terdekat.",
+      "ans": "r",
+      "bad": {
+        "r_other": [
+          "",
+          "#s:'Karena angka satuannya 5 (tepat di tengah), bulatkan ke atas.' if u==5 else ('Bilangan ini sudah merupakan kelipatan sepuluh.' if u==0 else 'Cek angka satuannya: 0 sampai 4 turun, 5 sampai 9 naik.')#"
+        ],
+        "r_far": [
+          "",
+          "Cari dua kelipatan sepuluh yang langsung mengapit $#n#$, yaitu $#k*10#$ dan $#k*10+10#$."
+        ]
+      },
+      "let": {
+        "n": "k*10+u",
+        "r": "floor((n+5)/10)*10",
+        "r_other": "(k*10+10) if r==k*10 else (k*10)",
+        "r_far": "(k*10-10) if r==k*10 else (k*10+20)"
+      },
+      "first": {
+        "k": 24,
+        "u": 5
+      },
+      "steps": [
+        {
+          "do": "Lihat angka satuan",
+          "line": "\\text{Angka satuan pada }#n#\\text{ adalah }#u#",
+          "skill": "a_place",
+          "why": "Angka satuan menentukan apakah $#n#$ lebih dekat ke $#k*10#$ atau $#k*10+10#$.",
+          "ask": "Berapa angka satuan pada $#n#$?",
+          "a": "u",
+          "l": "\\text{Satuan} ="
+        },
+        {
+          "do": "Tentukan hasil",
+          "line": "#n#\\approx#r#",
+          "why": "Pilih batas yang paling dekat dengan bilangan semula: satuan $0$–$4$ turun, satuan $5$–$9$ naik.",
+          "ask": "Berapa hasil pembulatan $#n#$ ke puluhan terdekat?",
+          "a": "r",
+          "l": "\\text{Puluhan terdekat} ="
+        }
+      ],
+      "params": {
+        "k": "12..89",
+        "u": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9
         ]
       }
     }

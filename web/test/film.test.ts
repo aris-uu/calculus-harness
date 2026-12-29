@@ -12,12 +12,12 @@ const read = (f: string) => JSON.parse(readFileSync(new URL(`../public/${f}`, im
 const tricks: string[] = read("graph.json").nodes.filter((n: any) => n.auto?.trick).map((n: any) => n.id);
 const all = tricks.filter(filmed).flatMap(k => full(read(`q/${k}.json`)).flatMap(q => q.v.map((v: any) => ({ id: q.id, v }))));
 /** Explained by their steps alone. */
-const STILL = ["a_ns_frac_dec", "a_ns_frac_comp", "a_ns_frac_cancel_prod", "b_ns_rat_fast"], NONE = ["a_ns_cubes.2"];
+const STILL = ["a_ns_frac_cancel_prod", "b_ns_rat_fast", "d_ns_special_tri", "d_ns_rad_sym"], NONE: string[] = [];
 /** Lines that are not all the same amount: they look at digits, compare pairs, or are equations. */
-const FREE = ["a_ns_divis_fast", "a_ns_prime.1", "a_ns_sq_5", "a_ns_pct_bench", "a_ns_missing", "a_ns_gcf_lcm", "b_ns_vieta_pairs", "b_ns_samebase.2", "b_ns_samebase.3", "b_ns_psq_fast.1"];
+const FREE = ["a_ns_sq_5", "a_ns_pct_bench", "b_ns_vieta_pairs", "b_ns_samebase.2", "b_ns_samebase.3", "b_ns_psq_fast.1", "d_ns_pyth_scaled"];
 
 test("every trick has an animation, except the ones with fractions", () => {
-  assert.equal(tricks.length, 35);
+  assert.equal(tricks.length, 26);
   assert.deepEqual(tricks.filter(k => !filmed(k)).sort(), [...STILL].sort());
   for (const { id, v } of all) assert.equal(!!film(id, v), !NONE.includes(id), `${id} ${v.p}`);
 });
@@ -39,7 +39,7 @@ test("no line changes the amount, and the last one is the answer", () => {
     const steps = film(id, v)?.steps; if (!steps) continue;
     if (!FREE.some(f => id.startsWith(f))) for (const s of steps.slice(1)) assert.ok(sameValue(line(steps[0]), line(s)), `${id} ${v.p}: ${line(steps[0])} is not ${line(s)}`);
     const end = line(steps.at(-1)!).split("=").map(x => x.trim());
-    if (v.a?.length === 1 && !/^a_ns_(sqfactor|pow2.2|pow35.2|prime)|psq_fast.1|samebase.3/.test(id)) assert.ok(end.some(x => sameValue(x, v.a[0])), `${id} ${v.p}: ends in ${end}, answer ${v.a}`);
+    if (v.a?.length === 1 && !/psq_fast\.1/.test(id)) assert.ok(end.some(x => sameValue(x, v.a[0])), `${id} ${v.p}: ends in ${end}, answer ${v.a}`);
   }
 });
 test("the sums in the captions are right", () => {

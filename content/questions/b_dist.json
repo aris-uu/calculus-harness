@@ -29,7 +29,7 @@
           "do": "Kalikan suku kedua",
           "skill": "a_mulfact",
           "why": "Setiap kelompok membawa $#c#$, dan ada $#a#$ kelompok.",
-          "ask": "Suku mana lagi yang ada di setiap kelompok?",
+          "ask": "Berapa hasil kali $#a#$ dengan $#c#$?",
           "a": "a*c",
           "l": "#a#\\cdot#c# ="
         },

@@ -1,7 +1,7 @@
 {
   "skill": "a_neg_div",
-  "idea": "Tentukan tanda hasil bagi dengan perkalian balik. Pembagi dikali hasil bagi harus punya tanda yang sama dengan bilangan yang dibagi.",
-  "rule": "\\frac{-12}{-3}=4,\\quad(-3)\\times4=-12",
-  "trap": "Satu tanda negatif membuat hasil bagi negatif. Dua tanda negatif saling meniadakan.",
+  "idea": "Aturan tanda pembagian sama dengan perkalian: tanda sama memberi hasil positif, tanda berbeda memberi hasil negatif. Cek hasilnya dengan mengalikan kembali hasil bagi dengan pembagi.",
+  "rule": "\\frac{-12}{-3}=4,\\quad \\frac{-12}{3}=-4,\\quad 12\\div(-3)=-4",
+  "trap": "Baik ditulis sebagai pecahan maupun dengan tanda $\\div$, aturan tandanya sama.",
   "ex": 1
 }

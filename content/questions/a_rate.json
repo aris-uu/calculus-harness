@@ -34,7 +34,7 @@
           "do": "Hitung jarak",
           "line": "#v#\\times#s#=#v*s#",
           "skill": "a_proportion",
-          "why": "Setiap jam menyumbang $#v#$ km. Satuan jam pada waktu dan pada penyebut laju saling menghapus.",
+          "why": "Setiap jam mobil menempuh $#v#$ km, sehingga dalam $#s#$ jam jaraknya $#v#\\times#s#$ km.",
           "ask": "Berapa jarak yang ditempuh dalam $#s#$ jam?",
           "a": "v*s",
           "l": "#v#\\times#s# ="
@@ -48,6 +48,67 @@
           60,
           70,
           80
+        ],
+        "t": [
+          2,
+          3,
+          4
+        ],
+        "s": [
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Harga $#t#$ kg beras adalah $#p*t#$ ribu rupiah. Berapa ribu rupiah harga $#s#$ kg beras yang sama?",
+      "ans": "p*s",
+      "bad": {
+        "p": [
+          "",
+          "Itu harga untuk $1$ kg beras. Soal menanyakan harga $#s#$ kg."
+        ],
+        "p*t*s": [
+          "",
+          "$#p*t#$ ribu adalah harga $#t#$ kg, bukan harga $1$ kg. Bagi dengan $#t#$ dulu."
+        ],
+        "p*t+s-t": [
+          "a_proportion",
+          "Harga tidak bertambah $1$ ribu per kilogram. Cari harga $1$ kg dulu."
+        ]
+      },
+      "where": "s!=t",
+      "steps": [
+        {
+          "do": "Cari harga per kg",
+          "line": "#p*t#\\div#t#=#p#",
+          "skill": "a_divlong",
+          "why": "Bagi harga total dengan $#t#$ kg untuk mendapat harga $1$ kg beras.",
+          "ask": "Berapa ribu rupiah harga $1$ kg beras?",
+          "a": "p",
+          "l": "#p*t#\\div#t# ="
+        },
+        {
+          "do": "Hitung harga total",
+          "line": "#p#\\times#s#=#p*s#",
+          "skill": "a_proportion",
+          "why": "Kalikan harga per kilogram dengan $#s#$ kg.",
+          "ask": "Berapa ribu rupiah harga $#s#$ kg beras?",
+          "a": "p*s",
+          "l": "#p#\\times#s# ="
+        }
+      ],
+      "params": {
+        "p": [
+          12,
+          14,
+          15,
+          16,
+          18,
+          20
         ],
         "t": [
           2,

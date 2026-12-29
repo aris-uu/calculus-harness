@@ -14,9 +14,9 @@
           "b_zero",
           "Faktornya $x+#c#$. Berapa $x$ yang membuatnya nol?"
         ],
-        "Piecewise((-a, Ne(a,c)),(nan,True))": [
+        "Piecewise((-a, And(Ne(a,c),Ne(-a,b))),(nan,True))": [
           "b_eval_neg",
-          "Masukkan $x=-#a#$ ke polinomnya. Hasilnya bukan nol. Coba pembagi yang positif."
+          "Masukkan $x=#-a#$ ke polinomnya. Hasilnya bukan nol. Coba pembagi yang lain."
         ]
       },
       "labels": [
@@ -27,34 +27,61 @@
       "un": true,
       "steps": [
         {
-          "do": "Cari satu akar",
-          "line": "p(#a#)=0",
+          "do": "Coba calon pertama",
+          "skill": "b_eval_neg",
+          "why": "Hasilnya bukan nol, jadi $#t#$ bukan akar. Lanjut ke pembagi berikutnya.",
+          "ask": "Akar bulat harus membagi $#a*b*c#$. Mulai dari yang kecil: berapa $p(#t#)$?",
+          "a": "(t-a)*(t-b)*(t+c)",
+          "l": "p(#t#) ="
+        },
+        {
+          "do": "Cari yang hasilnya nol",
+          "line": "p(#a#)=#a**3##+(c-a-b)*a*a##+(a*b-a*c-b*c)*a##+a*b*c#=0",
           "skill": "b_remainder",
-          "why": "Mulai dari yang kecil: $\\pm1$, $\\pm2$, dan seterusnya.",
-          "ask": "Pembagi mana dari $#a*b*c#$ yang membuat polinomnya nol?"
+          "why": "Hasilnya nol, jadi $x#+-a#$ sebuah faktor.",
+          "ask": "Coba $x=#a#$. Berapa $p(#a#)$?",
+          "a": "0",
+          "l": "p(#a#) ="
         },
         {
           "do": "Bagi dengan faktornya",
           "skill": "b_pdiv",
-          "why": "Sisanya pasti nol karena $x-#a#$ sebuah faktor.",
-          "ask": "Berapa hasil bagi polinomnya oleh $x-#a#$?",
+          "why": "Sisanya pasti nol karena $x#+-a#$ sebuah faktor.",
+          "ask": "Berapa hasil bagi polinomnya oleh $x#+-a#$?",
           "a": "expand((x-b)*(x+c))",
-          "l": "p(x)\\div(x-#a#) ="
+          "l": "p(x)\\div(x#+-a#) ="
         },
         {
           "do": "Faktorkan kuadratnya",
-          "line": "(x-#a#)(x-#b#)(x+#c#)=0",
           "skill": "b_fac_tri",
           "why": "Hasil kali kedua bilangannya $-#b*c#$, jumlahnya $#c-b#$.",
-          "ask": "Apa faktor dari hasil bagi itu?"
+          "ask": "Apa faktor dari hasil bagi itu?",
+          "a": "(x-b)*(x+c)",
+          "l": "#expand((x-b)*(x+c))# ="
         },
         {
-          "do": "Baca ketiga akarnya",
-          "line": "x=#a#,\\quad x=#b#,\\quad x=-#c#",
+          "do": "Tulis akar pertama",
+          "skill": "b_zero",
+          "why": "Ini akar yang ditemukan dengan mencoba.",
+          "ask": "Berapa $x$ yang membuat $x#+-a#$ nol?",
+          "a": "a",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Baca akar kedua",
           "skill": "b_zero",
           "why": "Hasil kali nol kalau salah satu faktornya nol.",
-          "ask": "Kapan setiap kurung bernilai nol?",
-          "a": "-c"
+          "ask": "Berapa $x$ yang membuat $x-#b#$ nol?",
+          "a": "b",
+          "l": "x_2 ="
+        },
+        {
+          "do": "Baca akar ketiga",
+          "skill": "b_zero",
+          "why": "Ketiga akar membagi $#a*b*c#$.",
+          "ask": "Berapa $x$ yang membuat $x+#c#$ nol?",
+          "a": "-c",
+          "l": "x_3 ="
         }
       ],
       "work": {
@@ -68,10 +95,21 @@
         ]
       },
       "params": {
-        "a": "1..2",
+        "a": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
         "b": "2..5",
         "c": "1..4"
-      }
+      },
+      "let": {
+        "t": "1 if a!=1 else -1"
+      },
+      "where": "b>a and c!=-a and c!=-b and not (a==1 and c==1)"
     }
   ]
 }

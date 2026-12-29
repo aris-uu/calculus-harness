@@ -42,28 +42,61 @@
     },
     {
       "kind": "mc",
-      "prompt": "Garis dengan kemiringan $-#a#$: jika $x$ bertambah $1$, maka $y$",
-      "right": "berkurang $#a#$",
+      "prompt": "Kemiringan sebuah garis $-#a#$. Jika $x$ bertambah $#d#$, maka $y$",
+      "right": "berkurang $#a*d#$",
       "wrongs": [
         [
-          "bertambah $#a#$",
+          "bertambah $#a*d#$",
           "",
           "Apa arti tanda negatif pada gradien?"
         ],
         [
-          "berkurang $1$",
+          "berkurang $#a#$",
           "",
-          "Yang bertambah satu adalah $x$. Berapa perubahan $y$?"
+          "Itu perubahan $y$ kalau $x$ bertambah $1$. Di sini $x$ bertambah $#d#$."
         ],
         [
-          "menjadi $-#a#$",
+          "menjadi $-#a*d#$",
           "",
           "Gradien menentukan perubahan $y$. Nilai akhirnya juga bergantung pada nilai awal."
         ]
       ],
-      "msg": "Karena $\\Delta y=(-#a#)\\cdot 1$, nilai $y$ berkurang $#a#$.",
+      "msg": "$\\Delta y=(-#a#)\\cdot #d#=-#a*d#$, jadi $y$ berkurang $#a*d#$.",
       "params": {
-        "a": "2..25"
+        "a": "2..9",
+        "d": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Suhu air dalam °C setelah $t$ menit adalah $#a#-#b#t$. Apa arti angka $#b#$ di rumus itu?",
+      "right": "suhu turun $#b#$ °C setiap menit",
+      "wrongs": [
+        [
+          "suhu turun $#b#$ °C seluruhnya",
+          "",
+          "Penurunannya bergantung pada waktu. Berapa suhu turun setelah dua menit?"
+        ],
+        [
+          "suhu awalnya $#b#$ °C",
+          "",
+          "Masukkan $t=0$. Berapa suhunya?"
+        ],
+        [
+          "suhu turun $1$ °C setiap $#b#$ menit",
+          "",
+          "Bandingkan suhu saat $t=0$ dan $t=1$."
+        ]
+      ],
+      "msg": "Setiap $t$ bertambah $1$, suhunya berkurang $#b#$. Satuannya °C per menit.",
+      "params": {
+        "a": [
+          60,
+          70,
+          80,
+          90
+        ],
+        "b": "2..5"
       }
     }
   ]

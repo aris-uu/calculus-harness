@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_sq_5",
-  "idea": "Untuk mengkuadratkan bilangan berakhiran $5$, ambil angka puluhannya. Kalikan dengan bilangan sesudahnya, lalu tulis $25$ di belakangnya.",
-  "rule": "(10t+5)^2=100\\,t(t+1)+25 \\qquad 35^2=1225",
+  "idea": "Untuk bilangan berakhiran $5$, ambil bilangan di depan $5$. Kalikan dengan bilangan sesudahnya, lalu tulis $25$ di belakangnya.",
+  "rule": "35^2:\\ 3\\times4=12 \\qquad 35^2=1225",
   "trap": "Pada $35^2$, hitung $3\\times4=12$. Kalau memakai $3\\times3$, hasilnya $925$ dan itu terlalu kecil.",
   "ex": 1
 }

@@ -19,8 +19,15 @@
           "$\\left(\\frac{1}{#b#}\\right)^2$ kamu hitung sebagai $2\\cdot\\frac{1}{#b#}$. Berapa $\\frac{1}{#b#}\\cdot\\frac{1}{#b#}$?"
         ]
       },
-      "where": "a!=b and a!=0",
+      "where": "a!=b and a!=2*b",
       "steps": [
+        {
+          "do": "Masukkan dengan kurung",
+          "line": "#a#\\left(\\frac{1}{#b#}\\right)^2+\\frac{1}{#b#}",
+          "skill": "b_eval",
+          "why": "Pangkat dua hanya menempel pada $x$, jadi $#a#$ tetap di luar kurung.",
+          "ask": "Seperti apa ekspresinya setelah $x$ diganti?"
+        },
         {
           "do": "Kuadratkan pecahannya",
           "skill": "a_pow_frac",
@@ -32,18 +39,25 @@
         {
           "do": "Kalikan koefisiennya",
           "line": "#a#x^2=\\frac{#a#}{#b*b#}",
-          "skill": "a_fr_int",
-          "why": "Ada $#a#$ potong berukuran $\\frac{1}{#b*b#}$. Ukuran potongannya tidak berubah.",
-          "ask": "Berapa setelah dikali $#a#$?",
+          "skill": "a_fr_mul",
+          "why": "Yang dikalikan hanya pembilangnya. Ada $#a#$ potong berukuran $\\frac{1}{#b*b#}$.",
+          "ask": "Berapa $#a#\\cdot\\frac{1}{#b*b#}$?",
           "a": "Rational(a,b*b)",
           "l": "#a#x^2 ="
         },
         {
           "do": "Samakan penyebut",
+          "boxes": "\\frac{1}{#b#}=\\frac{[[b]]}{#b*b#}",
+          "skill": "a_fr_equiv",
+          "why": "Pembilang dan penyebut sama-sama dikali $#b#$, jadi nilainya tetap.",
+          "ask": "Berapa pembilang $\\frac{1}{#b#}$ kalau penyebutnya $#b*b#$?"
+        },
+        {
+          "do": "Jumlahkan",
           "line": "\\frac{#a#}{#b*b#}+\\frac{#b#}{#b*b#}=#Rational(a+b,b*b)#",
           "skill": "a_fr_add",
-          "why": "Potongan hanya bisa dihitung bersama kalau ukurannya sama.",
-          "ask": "Bagaimana menulis $\\frac{1}{#b#}$ dengan penyebut $#b*b#$?",
+          "why": "Penyebutnya sudah sama, jadi cukup menjumlahkan pembilangnya.",
+          "ask": "Berapa $\\frac{#a#}{#b*b#}+\\frac{#b#}{#b*b#}$?",
           "a": "Rational(a+b,b*b)",
           "l": "#a#x^2+x ="
         }
@@ -56,8 +70,82 @@
         }
       },
       "params": {
-        "a": "1..8",
+        "a": "2..9",
         "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#x^2 - x$ untuk $x = \\dfrac{#p#}{#q#}$.",
+      "ans": "Rational(a*p*p-p*q,q*q)",
+      "bad": {
+        "Rational(a*p,q)**2-Rational(p,q)": [
+          "b_coef_pow",
+          "Kamu ikut mengkuadratkan $#a#$. Pangkat dua hanya menempel pada $x$."
+        ],
+        "Rational(a*p*p-p,q)": [
+          "a_pow_frac",
+          "Pembilangnya sudah dikuadratkan. Penyebut $#q#$ juga harus dikuadratkan."
+        ],
+        "Rational(2*a*p-p,q)": [
+          "a_pow_frac",
+          "$\\left(\\frac{#p#}{#q#}\\right)^2$ kamu hitung sebagai $2\\cdot\\frac{#p#}{#q#}$. Berapa $\\frac{#p#}{#q#}\\cdot\\frac{#p#}{#q#}$?"
+        ]
+      },
+      "where": "gcd(p,q)==1 and p<q and a*p>q and gcd(a,q)==1 and a*p!=2*q and p!=2",
+      "work": {
+        "vals": {
+          "x^2": "Rational(p*p,q*q)",
+          "#a#x^2": "Rational(a*p*p,q*q)",
+          "#a#x^2-x": "Rational(a*p*p-p*q,q*q)"
+        }
+      },
+      "steps": [
+        {
+          "do": "Masukkan dengan kurung",
+          "line": "#a#\\left(\\frac{#p#}{#q#}\\right)^2-\\frac{#p#}{#q#}",
+          "skill": "b_eval",
+          "why": "Kurung membuat pembilang dan penyebut ikut dipangkatkan.",
+          "ask": "Seperti apa ekspresinya setelah $x$ diganti?"
+        },
+        {
+          "do": "Kuadratkan pecahannya",
+          "skill": "a_pow_frac",
+          "why": "Pembilang dan penyebut sama-sama dikuadratkan.",
+          "ask": "Berapa $\\frac{#p#}{#q#}\\cdot\\frac{#p#}{#q#}$?",
+          "a": "Rational(p*p,q*q)",
+          "l": "x^2 ="
+        },
+        {
+          "do": "Kalikan koefisiennya",
+          "line": "#a#x^2=\\frac{#a*p*p#}{#q*q#}",
+          "skill": "a_fr_mul",
+          "why": "Yang dikalikan hanya pembilangnya.",
+          "ask": "Berapa $#a#\\cdot\\frac{#p*p#}{#q*q#}$?",
+          "a": "Rational(a*p*p,q*q)",
+          "l": "#a#x^2 ="
+        },
+        {
+          "do": "Samakan penyebut",
+          "boxes": "\\frac{#p#}{#q#}=\\frac{[[p*q]]}{#q*q#}",
+          "skill": "a_fr_equiv",
+          "why": "Pembilang dan penyebut sama-sama dikali $#q#$.",
+          "ask": "Berapa pembilang $\\frac{#p#}{#q#}$ kalau penyebutnya $#q*q#$?"
+        },
+        {
+          "do": "Kurangkan",
+          "line": "\\frac{#a*p*p#}{#q*q#}-\\frac{#p*q#}{#q*q#}=#Rational(a*p*p-p*q,q*q)#",
+          "skill": "a_fr_add",
+          "why": "Penyebutnya sudah sama, jadi cukup mengurangkan pembilangnya.",
+          "ask": "Berapa $\\frac{#a*p*p#}{#q*q#}-\\frac{#p*q#}{#q*q#}$?",
+          "a": "Rational(a*p*p-p*q,q*q)",
+          "l": "#a#x^2-x ="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "p": "2..4",
+        "q": "3..5"
       }
     }
   ]

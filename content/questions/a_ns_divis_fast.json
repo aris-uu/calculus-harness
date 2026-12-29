@@ -393,11 +393,13 @@
       },
       "steps": [
         {
-          "do": "Pilih yang genap",
-          "boxes": "#n#=2\\times[[n/2]]",
+          "do": "Lihat satuannya",
+          "line": "#n#\\to #Mod(n,10)#",
           "skill": "a_divis",
-          "why": "$6=2\\times3$, jadi bilangannya harus genap dan juga habis dibagi $3$.",
-          "ask": "$#n#$ itu $2$ kali berapa?"
+          "why": "$#Mod(n,10)#$ genap, jadi $#n#$ habis dibagi $2$. Karena $6=2\\times3$, tinggal diperiksa apakah habis dibagi $3$.",
+          "ask": "Berapa angka satuan dari $#n#$?",
+          "a": "Mod(n,10)",
+          "l": "\\text{Satuan }#n# ="
         },
         {
           "do": "Jumlahkan angkanya",
@@ -412,7 +414,7 @@
           "do": "Uji jumlahnya",
           "boxes": "#t#=3\\times[[t/3]]",
           "skill": "a_divis",
-          "why": "$#n#$ genap dan habis dibagi $3$, jadi habis dibagi $6$.",
+          "why": "$#n#$ habis dibagi $3$ dan juga genap, jadi habis dibagi $6$.",
           "ask": "$#t#$ itu $3$ kali berapa?"
         }
       ],

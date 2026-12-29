@@ -1,7 +1,7 @@
 {
   "skill": "d_sum",
-  "idea": "$\\sin$ dari jumlah bukan jumlah $\\sin$. Rumus $\\sin$ mencampur $\\sin$ dan $\\cos$ di tiap suku, dan tandanya mengikuti soal. Rumus $\\cos$ mengelompokkan yang sejenis, dan tandanya berbalik.",
+  "idea": "$\\sin$ dari jumlah bukan jumlah $\\sin$. Rumus $\\sin$ mencampur $\\sin$ dan $\\cos$ dengan tanda mengikuti soal, sedangkan $\\cos$ mengelompokkan fungsi sejenis dengan tanda berbalik (dari memutar titik lingkaran satuan sejauh $A$ lalu $B$).",
   "rule": "\\begin{aligned}\\sin(A\\pm B)&=\\sin A\\cos B\\pm\\cos A\\sin B\\\\\\cos(A\\pm B)&=\\cos A\\cos B\\mp\\sin A\\sin B\\end{aligned}",
   "ex": 3,
-  "trap": "Kalau ragu, uji dengan $B=0$. Hasilnya harus kembali ke fungsi semula."
+  "trap": "Kalau ragu tandanya, uji dengan $A=B=45^\\circ$: $\\sin90^\\circ=1$ butuh $+$, sedangkan $\\cos90^\\circ=0$ butuh $-$."
 }

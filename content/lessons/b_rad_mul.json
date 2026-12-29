@@ -1,7 +1,7 @@
 {
   "skill": "b_rad_mul",
   "idea": "Akar dikali akar bisa digabung di bawah satu akar, begitu juga pembagian. Akar yang dikali dirinya sendiri kembali ke bilangannya.",
-  "rule": "\\sqrt a\\cdot\\sqrt b=\\sqrt{ab},\\qquad\\sqrt a\\cdot\\sqrt a=a",
+  "rule": "\\sqrt a\\cdot\\sqrt b=\\sqrt{ab},\\quad\\sqrt a\\cdot\\sqrt a=a\\qquad\\frac{\\sqrt a}{\\sqrt b}=\\sqrt{\\frac ab}\\quad(a\\ge0,\\ b>0)",
   "trap": "$\\sqrt3\\cdot\\sqrt3=3$. Hasilnya bukan $9$ dan bukan $\\sqrt3$.",
   "ex": 1
 }

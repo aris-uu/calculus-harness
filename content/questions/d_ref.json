@@ -9,6 +9,10 @@
         "-cos(a*pi/b)": [
           "d_quad",
           "Besarnya sudah benar. Di kuadran #s:Q#, koordinat $x$ positif atau negatif?"
+        ],
+        "Piecewise((sin(a*pi/b), Ne(b, 4)), (nan, True))": [
+          "d_ref",
+          "Nilainya tertukar dengan $\\sin$ (atau sudut acuan diukur ke sumbu-$y$). Ukur jarak sudut ke sumbu-$x$ terdekat."
         ]
       },
       "let": {
@@ -20,13 +24,14 @@
       "steps": [
         {
           "do": "Tentukan kuadran",
-          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "line": "#a*pi/b##s:'-2\\\\pi=\\\\frac{\\\\pi}{3}' if (a==7 and b==3) else ('-2\\\\pi=\\\\frac{5\\\\pi}{3}' if (a==11 and b==3) else ('-2\\\\pi=\\\\frac{3\\\\pi}{4}' if (a==11 and b==4) else ''))#\\ \\text{di kuadran #s:Q#}",
           "skill": "d_rad",
-          "why": "Satu putaran penuh tidak mengubah posisi titik.",
-          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+          "why": "Satu putaran penuh ($2\\pi$) tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi $2\\pi$ dulu."
         },
         {
           "do": "Cari sudut acuan",
+          "line": "#s:'\\\\pi-' if (2*t>=1 and t<1) else ('2\\\\pi-' if 2*t>=3 else '')##t*pi##s:'-0=' if 2*t<1 else ('-\\\\pi=' if (t>=1 and 2*t<3) else '=')##ref*pi#",
           "skill": "a_fr_add",
           "why": "Sumbu-$x$ ada di sudut $0$, $\\pi$, dan $2\\pi$.",
           "ask": "Berapa jaraknya ke sumbu-$x$ terdekat?",
@@ -81,6 +86,10 @@
         "-sin(a*pi/b)": [
           "d_quad",
           "Besarnya sudah benar. Di kuadran #s:Q#, koordinat $y$ positif atau negatif?"
+        ],
+        "Piecewise((cos(a*pi/b), Ne(b, 4)), (nan, True))": [
+          "d_ref",
+          "Nilainya tertukar dengan $\\cos$ (atau sudut acuan diukur ke sumbu-$y$). Ukur jarak sudut ke sumbu-$x$ terdekat."
         ]
       },
       "let": {
@@ -92,13 +101,14 @@
       "steps": [
         {
           "do": "Tentukan kuadran",
-          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "line": "#a*pi/b##s:'-2\\\\pi=\\\\frac{\\\\pi}{3}' if (a==7 and b==3) else ('-2\\\\pi=\\\\frac{5\\\\pi}{3}' if (a==11 and b==3) else ('-2\\\\pi=\\\\frac{3\\\\pi}{4}' if (a==11 and b==4) else ''))#\\ \\text{di kuadran #s:Q#}",
           "skill": "d_rad",
-          "why": "Satu putaran penuh tidak mengubah posisi titik.",
-          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+          "why": "Satu putaran penuh ($2\\pi$) tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi $2\\pi$ dulu."
         },
         {
           "do": "Cari sudut acuan",
+          "line": "#s:'\\\\pi-' if (2*t>=1 and t<1) else ('2\\\\pi-' if 2*t>=3 else '')##t*pi##s:'-0=' if 2*t<1 else ('-\\\\pi=' if (t>=1 and 2*t<3) else '=')##ref*pi#",
           "skill": "a_fr_add",
           "why": "Sumbu-$x$ ada di sudut $0$, $\\pi$, dan $2\\pi$.",
           "ask": "Berapa jaraknya ke sumbu-$x$ terdekat?",

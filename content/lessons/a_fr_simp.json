@@ -1,7 +1,7 @@
 {
   "skill": "a_fr_simp",
-  "idea": "Gabungkan potongan dalam kelompok sama besar. Bagi pembilang dan penyebut dengan FPB agar tak ada faktor bersama selain satu.",
+  "idea": "Bagi pembilang dan penyebut dengan faktor bersama yang sama. Boleh membagi beberapa kali sampai tidak ada faktor bersama selain $1$.",
   "rule": "\\frac{12}{18}=\\frac{12\\div6}{18\\div6}=\\frac23",
-  "trap": "Membagi satu sisi saja mengubah perbandingan.",
+  "trap": "Membagi satu sisi saja mengubah nilai pecahan. Pastikan juga tidak berhenti sebelum bentuk paling sederhana.",
   "ex": 1
 }

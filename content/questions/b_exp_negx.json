@@ -32,10 +32,10 @@
         },
         {
           "do": "Naikkan pangkatnya",
-          "line": "#a#\\cdot x^{-#n#}=#a#x^{-#n#}",
           "skill": "b_exp_neg",
           "why": "Membagi dengan $x^{#n#}$ sama dengan mengalikan dengan $x^{-#n#}$.",
-          "ask": "Bagaimana menulis $\\frac{1}{x^{#n#}}$ tanpa pecahan?"
+          "ask": "Pangkat berapa yang menggantikan $\\frac{1}{x^{#n#}}$?",
+          "boxes": "#a#\\cdot\\frac{1}{x^{#n#}}=#a#x^{[[-n]]}"
         }
       ],
       "params": {
@@ -74,10 +74,10 @@
         },
         {
           "do": "Tulis sebagai pecahan",
-          "line": "#a#\\cdot\\frac{1}{x^{#n#}}=\\frac{#a#}{x^{#n#}}",
           "skill": "b_exp_neg",
           "why": "$#a#$ mengalikan pembilangnya, yaitu $1$.",
-          "ask": "Bagaimana menulis $x^{-#n#}$ sebagai pecahan?"
+          "ask": "Apa yang tetap di pembilang, dan pangkat berapa di penyebut?",
+          "boxes": "#a#\\cdot x^{-#n#}=\\frac{[[a]]}{x^{[[n]]}}"
         }
       ],
       "params": {
@@ -116,10 +116,10 @@
         },
         {
           "do": "Naikkan pangkatnya",
-          "line": "\\frac{1}{#a#}x^{-#n#}",
           "skill": "b_exp_neg",
           "why": "$#a#$ tetap di penyebut karena pangkat $#n#$ bukan miliknya.",
-          "ask": "Faktor mana yang punya pangkat untuk dinaikkan?"
+          "ask": "Pangkat berapa yang menggantikan $\\frac{1}{x^{#n#}}$?",
+          "boxes": "\\frac{1}{#a#}\\cdot\\frac{1}{x^{#n#}}=\\frac{1}{#a#}x^{[[-n]]}"
         }
       ],
       "params": {

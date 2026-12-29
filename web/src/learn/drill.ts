@@ -1,5 +1,5 @@
 // The order of the cards in a one-minute drill. Pure, so that it runs in the tests; src/drill.ts is the screen.
-import { isAtomic, type Graph, type Skill } from "../data.ts";
+import { isAtomic, isFact, isTrick, type Graph, type Skill } from "../data.ts";
 import type { Fluency, Learner } from "./types.ts";
 
 export type Grade = "quick" | "slow" | "wrong";
@@ -23,8 +23,13 @@ export function order(g: Graph, l: Learner, ids: string[], random = Math.random,
 }
 export const drillable = (n: Skill | undefined) => !!n?.auto?.q.length;
 
-/** Everything a mixed drill may ask: over all areas only what is already known, for speed; in one area (strand), chosen by the student, all of it. A family is asked by its facts, not as a whole. */
-export const pool = (g: Graph, l: Learner, strand?: string): string[] => g.nodes.filter(n => drillable(n) && !g.children.get(n.id)?.length && (strand ? n.strand === strand : l.known(n.id))).map(n => n.id);
+/** Everything a mixed drill may ask: over all areas only what is already known, for speed; "trik"/"fakta" limit to learned tricks/facts; in one area (strand), chosen by the student, all of it. A family is asked by its facts, not as a whole. */
+export const pool = (g: Graph, l: Learner, scope?: string): string[] => g.nodes.filter(n => drillable(n) && !g.children.get(n.id)?.length && (
+  scope === "trik" ? isTrick(n) && l.known(n.id)
+  : scope === "fakta" ? isFact(n) && l.known(n.id)
+  : scope ? n.strand === scope
+  : l.known(n.id)
+)).map(n => n.id);
 /** The slowest of them, two skills to one fact: there are so many facts that they would fill the round. */
 export function mixed(g: Graph, l: Learner, strand?: string, limit = 36, random = Math.random, now = Date.now()): string[] {
   const all = order(g, l, pool(g, l, strand), random, now), fact = (id: string) => isAtomic(g.byId.get(id)!);

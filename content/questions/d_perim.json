@@ -29,7 +29,7 @@
           "do": "Kalikan dua",
           "skill": "a_mulfact",
           "why": "Sisi yang berhadapan sama panjang.",
-          "ask": "Berapa kali pasangan sisi itu dilalui?",
+          "ask": "Berapa panjang seluruh tepinya?",
           "a": "2*a+2*b",
           "l": "2\\times#a+b# ="
         }
@@ -56,22 +56,54 @@
       "steps": [
         {
           "do": "Bagi dua",
-          "why": "Satu pasang sisi panjang dan pendek membentuk setengah keliling.",
+          "line": "p+l=\\frac{#2*(a+b)#}{2}=#a+b#",
+          "skill": "a_divfact",
+          "why": "Setengah keliling terdiri dari satu panjang dan satu lebar.",
           "ask": "Berapa setengah kelilingnya?",
           "a": "a+b",
-          "l": "p+l="
+          "l": "p+l ="
         },
         {
           "do": "Kurangi panjang",
-          "why": "Kurangi setengah keliling dengan panjang satu sisi.",
-          "ask": "Berapa lebar yang tersisa?",
+          "line": "l=#a+b#-#a#=#b#",
+          "skill": "a_sub",
+          "why": "Setengah keliling adalah panjang ditambah lebar, dan panjangnya $#a#$ cm.",
+          "ask": "Berapa lebarnya?",
           "a": "b",
-          "l": "l="
+          "l": "l ="
         }
       ],
       "params": {
         "a": "6..12",
         "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa keliling persegi bersisi $#a#$ cm (dalam cm)?",
+      "ans": "4*a",
+      "bad": {
+        "a*a": [
+          "d_area",
+          "Itu luasnya. Keliling adalah panjang jalan menyusuri tepinya."
+        ],
+        "2*a": [
+          "",
+          "Itu baru dua sisi. Persegi punya berapa sisi?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan empat",
+          "skill": "a_mulfact",
+          "why": "Keempat sisi persegi sama panjang.",
+          "ask": "Berapa panjang keempat sisinya?",
+          "a": "4*a",
+          "l": "4\\times#a# ="
+        }
+      ],
+      "params": {
+        "a": "5..20"
       }
     }
   ]

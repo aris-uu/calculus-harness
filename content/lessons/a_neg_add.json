@@ -1,7 +1,7 @@
 {
   "skill": "a_neg_add",
-  "idea": "Dari bilangan pertama, bergeraklah ke kanan saat menambah bilangan positif dan ke kiri saat menambah bilangan negatif. Dua langkah yang berlawanan arah saling meniadakan.",
-  "rule": "-5+3=-2,\\quad-5+(-3)=-8",
+  "idea": "Dari bilangan pertama, bergeraklah ke kanan saat menambah bilangan positif dan ke kiri saat menambah bilangan negatif. Langkah yang sama jauh ke kanan dan ke kiri saling menghapus.",
+  "rule": "-5+3=-2,\\quad -3+5=2,\\quad -5+(-3)=-8",
   "fig": {
     "$gen": "numline",
     "args": {
@@ -23,6 +23,6 @@
       ]
     }
   },
-  "trap": "Tanda tambah memberi tahu operasinya. Tanda bilangan kedua menentukan arah geraknya.",
+  "trap": "Tanda tambah memberi tahu operasinya. Tanda bilangan kedua menentukan arah geraknya. Jika jarak ke kiri dan ke kanan sama besar, hasilnya $0$.",
   "ex": 1
 }

@@ -8,21 +8,43 @@
       "bad": {
         "Rational(a**n,b)": [
           "",
-          "Pangkat pada pembilang sudah sesuai. Berapa kali penyebut muncul dalam perkalian?"
+          "#s:'Pembilangnya tetap 1, tetapi penyebut juga ikut dipangkatkan.' if a==1 else 'Pembilang sudah dipangkatkan, tetapi penyebut juga harus dipangkatkan.'#"
         ],
-        "Rational(a*n,b*n)": [
+        "Rational(a,b**n) if a>1 else (Rational(1,b*n) if not (b==2 and n==2) else Rational(1,8))": [
           "a_pow",
-          "Mengalikan atas dan bawah dengan $#n#$ menjaga nilai semula. Coba kalikan pecahannya dengan dirinya sendiri."
+          "#s:'Penyebut sudah dipangkatkan, tetapi pembilang juga harus dipangkatkan.' if a>1 else ('Pangkat mengalikan penyebut dengan dirinya sendiri, bukan dikali pangkat.' if not (b==2 and n==2) else 'Cek banyak faktor di penyebut: pangkat dua berarti dua faktor 2.')#"
+        ],
+        "Rational(a,b) if a>1 else Rational(n,b)": [
+          "a_pow",
+          "#s:'Mengalikan atas dan bawah dengan pangkatnya menjaga nilai pecahan tetap sama.' if a>1 else 'Pangkat bukan berarti mengalikan pecahan dengan pangkatnya.'#"
         ]
       },
+      "let": {
+        "prod_a": "product_text(a, n, False)",
+        "prod_b": "product_text(b, n, False)"
+      },
       "where": "gcd(a,b)==1 and a<b",
+      "first": {
+        "a": 2,
+        "b": 3,
+        "n": 2
+      },
       "steps": [
+        {
+          "do": "Tulis sebagai perkalian",
+          "line": "\\left(\\frac{#a#}{#b#}\\right)^{#n#}=\\frac{#s:prod_a#}{#s:prod_b#}",
+          "skill": "a_fr_mul",
+          "why": "Pecahan $\\frac{#a#}{#b#}$ dikalikan dengan dirinya sendiri sebanyak $#n#$ kali. Setiap pecahan punya pembilang $#a#$ dan penyebut $#b#$.",
+          "ask": "Ada berapa faktor $#a#$ di pembilang dan $#b#$ di penyebut?",
+          "a": "n",
+          "l": "\\text{Banyak faktor} ="
+        },
         {
           "do": "Pangkatkan pembilang",
           "line": "#a#^{#n#}=#a**n#",
           "skill": "a_pow",
-          "why": "Setiap salinan pecahan menyumbang satu faktor $#a#$ di pembilang.",
-          "ask": "Berapa hasil kali $#n#$ pembilang yang sama?",
+          "why": "Ada $#n#$ faktor $#a#$ di pembilang.",
+          "ask": "Berapa hasil $#a#^{#n#}$?",
           "a": "a**n",
           "l": "#a#^{#n#} ="
         },
@@ -30,8 +52,8 @@
           "do": "Pangkatkan penyebut",
           "line": "#b#^{#n#}=#b**n#",
           "skill": "a_pow",
-          "why": "Aturan perkalian pecahan juga mengalikan semua penyebut.",
-          "ask": "Berapa hasil kali semua penyebut?",
+          "why": "Ada $#n#$ faktor $#b#$ di penyebut.",
+          "ask": "Berapa hasil $#b#^{#n#}$?",
           "a": "b**n",
           "l": "#b#^{#n#} ="
         },
@@ -39,14 +61,15 @@
           "do": "Susun hasil",
           "line": "\\frac{#a#^{#n#}}{#b#^{#n#}}=\\frac{#a**n#}{#b**n#}",
           "skill": "a_fr_mul",
-          "why": "Perkalian berulang tidak mengubah posisi pembilang dan penyebut.",
-          "ask": "Berapa nilai pecahan dari kedua hasil tadi?",
+          "why": "Gabungkan pembilang dan penyebut yang sudah dipangkatkan.",
+          "ask": "Berapa nilai pecahan akhirnya?",
           "a": "Rational(a,b)**n",
           "l": "\\frac{#a#^{#n#}}{#b#^{#n#}} ="
         }
       ],
       "work": {
         "vals": {
+          "\\text{Banyak faktor}": "n",
           "#a#^{#n#}": "a**n",
           "#b#^{#n#}": "b**n",
           "\\frac{#a#^{#n#}}{#b#^{#n#}}": "Rational(a,b)**n"

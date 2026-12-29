@@ -36,8 +36,8 @@
           "do": "Pakai titik pertama",
           "line": "y-(#b#)=#m#(x#+-a#)",
           "skill": "c_line_pt",
-          "why": "Di titik awal kedua selisih bernilai nol.",
-          "ask": "Bagaimana menyatakan perubahan tinggi dari titik pertama?",
+          "why": "Titik mana pun boleh dipakai. Kalau salah satu titik punya $x=0$, nilai $y$-nya langsung menjadi $c$.",
+          "ask": "Berapa perubahan $y$ dari titik pertama ke $(x,y)$?",
           "a": "m*(x-a)",
           "l": "y-(#b#) ="
         },
@@ -45,7 +45,7 @@
           "do": "Pisahkan y",
           "line": "y=#b##+m#(x#+-a#)=#m*(x-a)+b#",
           "skill": "b_eq1",
-          "why": "Menambahkan konstanta yang sama pada kedua ruas menjaga persamaan.",
+          "why": "Tambahkan $#b#$ ke kedua ruas. Cek dengan titik kedua: $x=#a+d#$ harus memberi $y=#b+m*d#$.",
           "ask": "Berapa $y$ setelah tinggi awal ditambahkan?",
           "a": "m*(x-a)+b",
           "l": "y ="
@@ -78,6 +78,7 @@
           4
         ],
         "d": [
+          -2,
           2,
           3
         ]

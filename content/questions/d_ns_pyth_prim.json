@@ -30,17 +30,17 @@
       },
       "steps": [
         {
-          "do": "Kenali tripelnya",
-          "line": "(#Min(a,b)#,\\ #Max(a,b)#,\\ #c#)",
+          "do": "Kenali perannya",
+          "line": "a=#a#,\\quad b=#b#,\\quad c=\\,?",
           "skill": "d_pyth",
-          "why": "$#a#^2+#b#^2=#a*a#+#b*b#=#c*c#=#c#^2$.",
-          "ask": "Tripel Pythagoras mana yang dua bilangan kecilnya $#Min(a,b)#$ dan $#Max(a,b)#$?"
+          "why": "Kedua sisi yang diketahui mengapit sudut siku-siku. Yang dicari sisi miring, bilangan terbesar di tripelnya.",
+          "ask": "Yang dicari sisi miring atau sisi siku-siku?"
         },
         {
-          "do": "Ambil yang terbesar",
-          "skill": "d_pyth",
-          "why": "Sisi miring selalu sisi terpanjang.",
-          "ask": "Bilangan mana di tripel itu yang menjadi sisi miring?",
+          "do": "Ingat tripelnya",
+          "line": "c=#c#",
+          "why": "Cek: $#a#^2+#b#^2=#a*a#+#b*b#=#c*c#=#c#^2$.",
+          "ask": "Tripel mana yang memuat $#a#$ dan $#b#$ sebagai dua bilangan kecilnya? Berapa yang terbesar?",
           "a": "c",
           "l": "c ="
         }
@@ -143,17 +143,17 @@
       },
       "steps": [
         {
-          "do": "Kenali tripelnya",
-          "line": "(#Min(a,b)#,\\ #Max(a,b)#,\\ #c#)",
+          "do": "Kenali perannya",
+          "line": "c=#c#,\\quad b=#b#,\\quad a=\\,?",
           "skill": "d_pyth",
-          "why": "$#c#^2-#b#^2=#c*c#-#b*b#=#a*a#=#a#^2$.",
-          "ask": "Tripel Pythagoras mana yang bilangan terbesarnya $#c#$ dan memuat $#b#$?"
+          "why": "$#c#$ ada di depan sudut siku-siku, jadi itu bilangan terbesar di tripelnya.",
+          "ask": "Bilangan mana yang menjadi sisi miring?"
         },
         {
-          "do": "Ambil yang tersisa",
-          "skill": "d_pyth",
-          "why": "$#c#$ sisi miring dan $#b#$ salah satu sisi siku-sikunya.",
-          "ask": "Bilangan mana di tripel itu yang belum ada di gambar?",
+          "do": "Ingat tripelnya",
+          "line": "a=#a#",
+          "why": "Cek: $#c#^2-#b#^2=#c*c#-#b*b#=#a*a#=#a#^2$.",
+          "ask": "Tripel mana yang bilangan terbesarnya $#c#$ dan memuat $#b#$? Berapa yang ketiga?",
           "a": "a",
           "l": "a ="
         }

@@ -7,7 +7,7 @@
       "ans": "(x-a)**2",
       "bad": {
         "(x-a)*(x+a)": [
-          "b_fac_ds",
+          "b_diffsq",
           "Itu $x^2-#a*a#$, tanpa suku tengah. Di soal ada suku $#-2*a#x$."
         ],
         "(x+a)**2": [
@@ -18,23 +18,25 @@
       "form": "factored",
       "steps": [
         {
-          "do": "Akarkan konstantanya",
-          "line": "#a*a#=#abs(a)#^2",
+          "do": "Ambil akar konstantanya",
           "skill": "a_sqrt",
           "why": "Suku pertama adalah kuadrat dari $x$.",
-          "ask": "Kuadrat dari bilangan berapa konstantanya?"
+          "ask": "Bilangan positif apa yang kuadratnya $#a*a#$?",
+          "a": "abs(a)",
+          "l": "\\sqrt{#a*a#} ="
         },
         {
-          "do": "Cocokkan suku tengah",
-          "line": "#-2*a#=2\\cdot(#-a#)",
+          "do": "Periksa suku tengah",
           "skill": "b_sq",
-          "why": "Tanda suku tengah menentukan tanda di dalam kurung.",
-          "ask": "Apakah koefisien $x$ dua kali bilangan itu, dan apa tandanya?"
+          "why": "Besarnya sama dengan suku tengah di soal, jadi ini kuadrat sempurna.",
+          "ask": "Berapa dua kali $x$ kali $#abs(a)#$?",
+          "a": "2*abs(a)*x",
+          "l": "2\\cdot x\\cdot#abs(a)# ="
         },
         {
           "do": "Tulis kuadratnya",
-          "why": "Kedua faktornya sama, jadi ditulis sebagai pangkat dua.",
-          "ask": "Seperti apa kuadratnya?",
+          "why": "Suku tengah di soal $#-2*a*x#$, jadi tandanya #s:'kurang' if a>0 else 'tambah'#.",
+          "ask": "Apa tanda di dalam kurung?",
           "a": "(x-a)**2"
         }
       ],
@@ -60,6 +62,186 @@
           9,
           10,
           12
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((p*x-a)**2)#$",
+      "ans": "(p*x-a)**2",
+      "bad": {
+        "(p*x+a)**2": [
+          "",
+          "Kedua sukunya sudah benar. Jabarkan kembali: suku tengahnya menjadi $#2*a*p*x#$. Di soal $#-2*a*p*x#$."
+        ],
+        "(p*x-a)*(p*x+a)": [
+          "b_diffsq",
+          "Itu $#p*p#x^2-#a*a#$, tanpa suku tengah."
+        ],
+        "(p*p*x-a)**2": [
+          "b_coef_pow",
+          "Konstantanya sudah benar. $#p*p#x^2$ adalah kuadrat dari apa?"
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(p,a)==1",
+      "steps": [
+        {
+          "do": "Tulis kuadrat kedua ujungnya",
+          "line": "#p*p#x^2=(#p#x)^2,\\quad#a*a#=#abs(a)#^2",
+          "boxes": "([[p*x]])^2,\\quad[[abs(a)]]^2",
+          "skill": "b_coef_pow",
+          "why": "Koefisien $#p#$ ikut di dalam kurung.",
+          "ask": "Kuadrat dari apa suku pertama, dan kuadrat dari bilangan positif apa konstantanya?"
+        },
+        {
+          "do": "Periksa suku tengah",
+          "skill": "b_sq",
+          "why": "Besarnya sama dengan suku tengah di soal, jadi ini kuadrat sempurna.",
+          "ask": "Berapa dua kali $#p#x$ kali $#abs(a)#$?",
+          "a": "2*p*abs(a)*x",
+          "l": "2\\cdot#p#x\\cdot#abs(a)# ="
+        },
+        {
+          "do": "Tulis kuadratnya",
+          "why": "Suku tengah di soal $#-2*a*p*x#$, jadi tandanya #s:'kurang' if a>0 else 'tambah'#.",
+          "ask": "Apa tanda di dalam kurung?",
+          "a": "(p*x-a)**2"
+        }
+      ],
+      "params": {
+        "p": "2..5",
+        "a": [
+          -7,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apakah $x^2 #+2*h#x + #r[0]#$ kuadrat sempurna?",
+      "right": "#s:r[1]#",
+      "wrongs": [
+        [
+          "#s:r[2]#",
+          "b_sq",
+          "Akar $#r[0]#$ adalah $#sqrt(r[0])#$. Bandingkan $2\\cdot#sqrt(r[0])#$ dengan $#abs(2*h)#$."
+        ]
+      ],
+      "where": "(r[0]==h*h)==(r[1]=='Ya')",
+      "steps": [
+        {
+          "do": "Ambil akar konstantanya",
+          "skill": "a_sqrt",
+          "why": "Kedua ujungnya memang kuadrat. Itu belum cukup.",
+          "ask": "Bilangan positif apa yang kuadratnya $#r[0]#$?",
+          "a": "sqrt(r[0])",
+          "l": "\\sqrt{#r[0]#} ="
+        },
+        {
+          "do": "Bandingkan suku tengah",
+          "line": "2\\cdot#sqrt(r[0])#=#2*sqrt(r[0])#,\\quad\\text{di soal }#abs(2*h)#",
+          "skill": "b_sq",
+          "why": "Kalau sama, bentuknya kuadrat sempurna. Kalau tidak, bukan.",
+          "ask": "Apakah dua kali bilangan itu sama dengan $#abs(2*h)#$?"
+        }
+      ],
+      "params": {
+        "h": [
+          -10,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "r": [
+          [
+            9,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            9,
+            "Bukan",
+            "Ya"
+          ],
+          [
+            16,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            16,
+            "Bukan",
+            "Ya"
+          ],
+          [
+            25,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            25,
+            "Bukan",
+            "Ya"
+          ],
+          [
+            36,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            36,
+            "Bukan",
+            "Ya"
+          ],
+          [
+            49,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            49,
+            "Bukan",
+            "Ya"
+          ],
+          [
+            81,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            81,
+            "Bukan",
+            "Ya"
+          ],
+          [
+            100,
+            "Ya",
+            "Bukan"
+          ],
+          [
+            100,
+            "Bukan",
+            "Ya"
+          ]
         ]
       }
     }

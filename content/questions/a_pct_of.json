@@ -8,11 +8,15 @@
       "bad": {
         "Rational(n,p)": [
           "",
-          "Membagi dengan $#p#$ memberi satu dari $#p#$ bagian. Persen memakai berapa bagian seluruhnya?"
+          "Membagi dengan $#p#$ memberi satu dari $#p#$ bagian. Persen memakai $100$ bagian."
         ],
         "n-p": [
           "",
-          "Itu mengurangi $#p#$ satuan. Yang dicari justru besar bagiannya."
+          "Itu mengurangi $#p#$ satuan. Yang dicari justru besar bagian $#p#\\%$ dari $#n#$."
+        ],
+        "Rational(n,100)": [
+          "",
+          "Itu baru nilai $1\\%$ dari $#n#$. Kalikan dengan $#p#$ untuk mendapat $#p#\\%$."
         ]
       },
       "where": "p*n%100==0",
@@ -23,14 +27,14 @@
           "skill": "a_pct",
           "why": "Nilai acuan dibagi menjadi seratus bagian sama besar.",
           "ask": "Berapa nilai satu persen dari $#n#$?",
-          "a": "n/100",
+          "a": "Rational(n,100)",
           "l": "#n#\\div100 ="
         },
         {
-          "do": "Ambil bagian",
-          "line": "#p#\\times#d:n/100#=#p*n/100#",
+          "do": "Kalikan dengan persennya",
+          "line": "#p#\\times#d:n/100#=#Rational(p*n,100)#",
           "skill": "a_dec_mul",
-          "why": "Setiap satu persen menyumbang $#d:n/100#$ dari jumlah awal.",
+          "why": "Nilai $1\\%$ adalah $#d:n/100#$, jadi kalikan dengan $#p#$.",
           "ask": "Berapa nilai $#p#$ bagian seperti itu?",
           "a": "Rational(p*n,100)",
           "l": "#p#\\times#d:n/100# ="
@@ -38,23 +42,24 @@
       ],
       "params": {
         "p": [
-          5,
-          10,
-          15,
-          20,
-          25,
-          30,
-          40,
-          60,
-          75
+          8,
+          12,
+          14,
+          16,
+          18,
+          24,
+          35,
+          45,
+          65
         ],
         "n": [
-          40,
-          60,
-          80,
-          120,
+          50,
+          100,
+          150,
           200,
-          300
+          250,
+          300,
+          400
         ]
       }
     }

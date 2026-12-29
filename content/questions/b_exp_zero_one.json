@@ -6,25 +6,30 @@
       "prompt": "$(#a#)^#n#$",
       "ans": "a**n",
       "bad": {
-        "0": [
+        "Piecewise((0,Eq(n,0)),(nan,True))": [
           "b_exp_zero",
-          "Pangkat nol memberi satu. Pangkat satu mempertahankan bilangan pokok."
+          "Pangkat nol memberi $1$. Nilainya didapat dari membagi bilangan dengan dirinya sendiri."
         ],
         "a**(1-n)": [
           "b_exp_zero",
-          "Periksa lagi apakah pangkatnya nol atau satu."
+          "#s:'Itu hasil pangkat satu. Di soal pangkatnya nol.' if n==0 else 'Itu hasil pangkat nol. Di soal pangkatnya satu.'#"
         ]
       },
       "steps": [
         {
-          "do": "Pilih aturan pangkat",
+          "do": "Baca pangkatnya",
           "line": "#s:'a^0=1' if n==0 else 'a^1=a'#",
-          "skill": "b_exp_zero"
+          "skill": "b_exp_zero",
+          "why": "#s:'Pangkat nol berarti bilangan dibagi dirinya sendiri.' if n==0 else 'Pangkat satu berarti bilangan itu muncul satu kali.'#",
+          "ask": "Pangkatnya nol atau satu? Apa aturannya?"
         },
         {
-          "do": "Masukkan bilangan pokok",
-          "line": "(#a#)^#n#=#a**n#",
-          "skill": "b_exp_zero"
+          "do": "Tulis nilainya",
+          "skill": "b_exp_zero",
+          "why": "Kurung menunjukkan bahwa seluruh $#a#$ adalah bilangan pokoknya.",
+          "ask": "Berapa nilai $(#a#)^#n#$?",
+          "a": "a**n",
+          "l": "(#a#)^#n# ="
         }
       ],
       "params": {
@@ -33,6 +38,7 @@
           -5,
           -3,
           -2,
+          0,
           2,
           3,
           5,
@@ -42,7 +48,8 @@
           0,
           1
         ]
-      }
+      },
+      "where": "a!=0 or n==1"
     }
   ]
 }

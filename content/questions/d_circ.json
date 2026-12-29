@@ -26,7 +26,7 @@
         },
         {
           "do": "Kalikan pi",
-          "why": "Lingkaran memuat sekitar $3{,}14$ persegi yang sisinya sepanjang jari-jari.",
+          "why": "Luas lingkaran sekitar $3{,}14$ kali luas persegi yang bersisi $r$.",
           "ask": "Berapa luasnya dalam $\\pi$?",
           "a": "pi*r**2",
           "l": "L ="
@@ -52,18 +52,16 @@
       },
       "steps": [
         {
-          "do": "Cari jari-jari",
-          "skill": "a_divfact",
-          "why": "Diameter melewati pusat, jadi panjangnya dua jari-jari.",
-          "ask": "Berapa setengah dari diameter?",
-          "a": "Rational(d,2)",
-          "l": "r ="
+          "do": "Pilih rumus",
+          "line": "K=\\pi d",
+          "why": "Yang diketahui diameter, jadi rumus ini bisa langsung dipakai.",
+          "ask": "Rumus keliling mana yang memakai diameter?"
         },
         {
-          "do": "Hitung keliling",
-          "line": "K=2\\pi\\times#d/2#=#pi*d#",
-          "why": "Dua jari-jari sama dengan diameter, jadi $\\pi d$ langsung memberi hasil yang sama.",
-          "ask": "Berapa $2\\pi r$?",
+          "do": "Masukkan diameter",
+          "line": "K=\\pi\\times#d#=#pi*d#",
+          "why": "Sama saja dengan $2\\pi r$, karena $2r=d$.",
+          "ask": "Berapa kelilingnya dalam $\\pi$?",
           "a": "pi*d",
           "l": "K ="
         }
@@ -71,16 +69,89 @@
       "params": {
         "d": [
           6,
-          8,
           10,
           12,
           14,
           16,
           18,
           20,
+          22,
           24,
-          30
+          26,
+          30,
+          40
         ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa luas lingkaran berdiameter $#2*r#$? Tulis dalam $\\pi$.",
+      "ans": "pi*r**2",
+      "bad": {
+        "4*pi*r**2": [
+          "",
+          "Rumus $\\pi r^2$ memakai jari-jari. Berapa setengah dari $#2*r#$?"
+        ],
+        "2*pi*r": [
+          "",
+          "Itu kelilingnya. Luas memakai kuadrat jari-jari."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari jari-jari",
+          "line": "r=\\frac{#2*r#}{2}=#r#",
+          "skill": "a_divfact",
+          "why": "Diameter adalah dua kali jari-jari.",
+          "ask": "Berapa setengah dari diameter?",
+          "a": "r",
+          "l": "r ="
+        },
+        {
+          "do": "Hitung luas",
+          "line": "L=\\pi\\cdot#r#^2=#pi*r**2#",
+          "why": "Rumus luasnya $L=\\pi r^2$.",
+          "ask": "Berapa luasnya dalam $\\pi$?",
+          "a": "pi*r**2",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "r": "3..15"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa keliling lingkaran berjari-jari $#r#$? Tulis dalam $\\pi$.",
+      "ans": "2*pi*r",
+      "bad": {
+        "pi*r**2": [
+          "",
+          "Itu luasnya. Yang ditanya panjang garis tepinya."
+        ],
+        "pi*r": [
+          "",
+          "Itu baru setengah keliling. Diameternya berapa?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih rumus",
+          "line": "K=2\\pi r",
+          "why": "Yang diketahui jari-jari.",
+          "ask": "Rumus keliling mana yang memakai jari-jari?"
+        },
+        {
+          "do": "Masukkan jari-jari",
+          "line": "K=2\\pi\\times#r#=#2*pi*r#",
+          "why": "Dua kali jari-jari adalah diameternya, yaitu $#2*r#$.",
+          "ask": "Berapa kelilingnya dalam $\\pi$?",
+          "a": "2*pi*r",
+          "l": "K ="
+        }
+      ],
+      "params": {
+        "r": "3..15"
       }
     }
   ]

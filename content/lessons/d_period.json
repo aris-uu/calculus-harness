@@ -1,7 +1,21 @@
 {
   "skill": "d_period",
-  "idea": "Setelah satu putaran penuh, titik kembali ke tempat semula. Karena itu $\\sin$ dan $\\cos$ berulang setiap $2\\pi$.",
-  "rule": "\\sin(\\theta+2\\pi)=\\sin\\theta,\\qquad\\cos(\\theta+2\\pi)=\\cos\\theta",
-  "trap": "Setengah putaran membawa titik ke seberang: $\\sin(\\theta+\\pi)=-\\sin\\theta$.",
+  "idea": "Setelah satu putaran penuh ($2\\pi$), titik kembali ke tempat semula sehingga $\\sin$ dan $\\cos$ tetap. Setelah setengah putaran ($\\pi$), titik pindah ke seberang pusat sehingga tandanya berbalik. Geser $t$ melewati $2\\pi$ dan lihat titik $P$ kembali ke posisi yang sama.",
+  "rule": "\\begin{aligned}\\sin(\\theta+2\\pi)&=\\sin\\theta,&\\quad\\cos(\\theta+2\\pi)&=\\cos\\theta\\\\\\sin(\\theta+\\pi)&=-\\sin\\theta,&\\quad\\cos(\\theta+\\pi)&=-\\cos\\theta\\end{aligned}",
+  "viz": {
+    "$gen": "circle",
+    "args": {
+      "pts": [
+        [
+          "cos(t)",
+          "sin(t)",
+          "P"
+        ]
+      ],
+      "hi": "4*pi",
+      "at": "pi/3"
+    }
+  },
+  "trap": "Bedakan putaran penuh ($2\\pi$) dengan setengah putaran ($\\pi$): $\\cos(3\\pi)=\\cos\\pi=-1$, bukan $1$.",
   "ex": 1
 }

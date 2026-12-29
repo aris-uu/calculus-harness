@@ -1,7 +1,8 @@
 {
   "skill": "d_sim_var",
-  "idea": "Air di dalam kerucut membentuk kerucut kecil yang sebangun dengan wadahnya. Jadi perbandingan jari-jari dan tinggi sama di setiap ketinggian air.",
-  "rule": "\\frac rh=\\frac RH\\implies r=\\frac RH\\,h",
+  "idea": "Kerucut dengan ujung lancip di bawah diisi air. Airnya membentuk kerucut kecil yang sebangun dengan wadahnya. Jadi perbandingan jari-jari dan tinggi sama di setiap ketinggian air.",
+  "rule": "\\frac rh=\\frac RH\\qquad r=\\frac RH\\,h",
   "trap": "$R$ dan $H$ milik wadah dan nilainya tetap. $r$ dan $h$ milik air dan berubah bersama.",
-  "ex": 1
+  "ex": 1,
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 240 152\" role=\"img\"><path class=\"sh\" d=\"M60 28L120 146L180 28\"/><ellipse class=\"em\" cx=\"120\" cy=\"28\" rx=\"60\" ry=\"10\"/><path class=\"fl\" fill-opacity=\".45\" d=\"M90 87L120 146L150 87A30 5 0 0 1 90 87Z\"/><ellipse class=\"fl\" fill-opacity=\".8\" cx=\"120\" cy=\"87\" rx=\"30\" ry=\"5\"/><path class=\"c1\" d=\"M120 87H150\"/><path class=\"c2\" d=\"M120 28H180\"/><text class=\"lb\" x=\"150\" y=\"13\" text-anchor=\"middle\">R</text><path class=\"ax\" d=\"M206 28V146M202 28H210M202 146H210\"/><text class=\"lb\" x=\"214\" y=\"91\" text-anchor=\"start\">H</text><path class=\"ax\" d=\"M50 87V146M46 87H54M46 146H54\"/><text class=\"lb\" x=\"41\" y=\"121\" text-anchor=\"end\">h</text><text class=\"lb\" x=\"158\" y=\"91\" text-anchor=\"start\">r</text></svg>"
 }

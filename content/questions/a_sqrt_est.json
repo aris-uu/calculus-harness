@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "$\\sqrt{#n#}$ terletak di antara",
+      "prompt": "Di antara dua bilangan bulat berurutan mana $\\sqrt{#n#}$ berada?",
       "right": "$#a#$ dan $#a+1#$",
       "wrongs": [
         [
@@ -28,29 +28,29 @@
       "where": "n**0.5%1!=0",
       "steps": [
         {
-          "do": "Cari batas bawah",
+          "do": "Cari kuadrat bawah",
           "line": "#a#^2=#a*a#<#n#",
           "skill": "a_pow",
-          "why": "Untuk bilangan positif, sisi persegi yang lebih pendek memberi luas lebih kecil.",
-          "ask": "Kuadrat sempurna mana yang tepat di bawah $#n#$?",
+          "why": "Cari kuadrat sempurna terbesar yang masih lebih kecil dari $#n#$.",
+          "ask": "Berapa kuadrat sempurna terbesar yang masih lebih kecil dari $#n#$?",
           "a": "a*a",
-          "l": "#a#^2 ="
+          "l": "\\text{Kuadrat bawah} ="
         },
         {
-          "do": "Uji tetangganya",
+          "do": "Cari kuadrat atas",
           "line": "#a+1#^2=#(a+1)**2#>#n#",
           "skill": "a_pow",
-          "why": "Kuadrat ini sudah melampaui bilangan di dalam akar.",
-          "ask": "Berapa kuadrat bilangan bulat berikutnya?",
+          "why": "Kuadrat bilangan bulat berikutnya sudah melampaui $#n#$.",
+          "ask": "Berapa kuadrat sempurna tepat di atas $#n#$?",
           "a": "(a+1)**2",
-          "l": "#a+1#^2 ="
+          "l": "\\text{Kuadrat atas} ="
         },
         {
-          "do": "Apit akar",
+          "do": "Apit akarnya",
           "line": "#a#<\\sqrt{#n#}<#a+1#",
           "skill": "a_sqrt",
-          "why": "Pada bilangan tak negatif, mengambil akar kuadrat mempertahankan urutan.",
-          "ask": "Di antara bilangan bulat mana akarnya berada?"
+          "why": "Karena $#a*a#<#n#<#(a+1)**2#$, akar kuadratnya berada di antara $#a#$ dan $#a+1#$.",
+          "ask": "Di antara dua bilangan bulat mana $\\sqrt{#n#}$ berada?"
         }
       ],
       "params": {

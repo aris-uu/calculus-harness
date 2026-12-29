@@ -18,23 +18,30 @@
       "steps": [
         {
           "do": "Beri nama",
-          "line": "n,\\quad n+1,\\quad n+2",
+          "boxes": "n,\\quad [[Symbol('n')+1]],\\quad [[Symbol('n')+2]]",
           "skill": "b_words",
           "why": "Bilangan bulat berurutan berselisih satu.",
           "ask": "Kalau yang terkecil $n$, berapa dua bilangan berikutnya?"
         },
         {
-          "do": "Tulis jumlahnya",
-          "line": "3n+3=#3*n+3#",
+          "do": "Tulis persamaannya",
+          "line": "n+(n+1)+(n+2)=#3*n+3#",
+          "skill": "b_words",
+          "why": "Kata “jumlah” berarti ketiganya ditambahkan, dan hasilnya $#3*n+3#$.",
+          "ask": "Bagaimana menulis jumlah ketiganya sama dengan $#3*n+3#$?"
+        },
+        {
+          "do": "Gabungkan suku sejenis",
+          "boxes": "[[3]]n+[[3]]=#3*n+3#",
           "skill": "b_like",
-          "why": "Ada tiga $n$, ditambah $1$ dan $2$.",
-          "ask": "Berapa jumlah ketiganya dalam $n$?"
+          "why": "$1+2=3$, dan ada tiga $n$.",
+          "ask": "Ada berapa $n$, dan berapa jumlah bilangannya?"
         },
         {
           "do": "Selesaikan",
           "line": "n=#n#",
           "skill": "b_eq2",
-          "why": "Cek: $#n#+#n+1#+#n+2#=#3*n+3#$.",
+          "why": "Cek: $#n#+#n+1#+#n+2#=#3*n+3#$. Jalan pintas: rata-ratanya, $#3*n+3#\\div3=#n+1#$, adalah bilangan yang di tengah.",
           "ask": "Berapa $n$ dari persamaan itu?",
           "a": "n"
         }
@@ -68,17 +75,24 @@
       "steps": [
         {
           "do": "Beri nama",
-          "line": "\\text{Budi}=x,\\quad\\text{Ali}=x+#d#",
+          "boxes": "\\text{Budi}=x,\\quad \\text{Ali}=[[x+d]]",
           "skill": "b_words",
           "why": "Yang ditanya diberi nama $x$ supaya jawabannya langsung terbaca.",
           "ask": "Kalau umur Budi $x$, berapa umur Ali?"
         },
         {
-          "do": "Tulis jumlahnya",
-          "line": "2x+#d#=#2*b+d#",
+          "do": "Tulis persamaannya",
+          "line": "x+(x+#d#)=#2*b+d#",
+          "skill": "b_words",
+          "why": "Umur Budi ditambah umur Ali adalah $#2*b+d#$.",
+          "ask": "Bagaimana menulis jumlah umur mereka sama dengan $#2*b+d#$?"
+        },
+        {
+          "do": "Gabungkan suku sejenis",
+          "boxes": "[[2]]x+#d#=#2*b+d#",
           "skill": "b_like",
-          "why": "$x+(x+#d#)$ berisi dua $x$.",
-          "ask": "Berapa jumlah umur mereka dalam $x$?"
+          "why": "$x+x=2x$.",
+          "ask": "Ada berapa $x$ di ruas kiri?"
         },
         {
           "do": "Selesaikan",
@@ -89,6 +103,41 @@
           "a": "b"
         }
       ],
+      "params": {
+        "b": "9..25",
+        "d": "2..9"
+      },
+      "work": {
+        "solve": [
+          "x",
+          [
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Ali $#d#$ tahun lebih tua dari Budi. Jumlah umur mereka $#2*b+d#$ tahun. Kalau umur Budi $x$, persamaan mana yang cocok?",
+      "right": "$x+(x+#d#)=#2*b+d#$",
+      "wrongs": [
+        [
+          "$x+#d#=#2*b+d#$",
+          "",
+          "Itu baru umur Ali. Umur Budi juga ikut dijumlahkan."
+        ],
+        [
+          "$x+(x-#d#)=#2*b+d#$",
+          "b_words",
+          "Di sini Ali lebih muda dari Budi. Siapa yang lebih tua menurut ceritanya?"
+        ],
+        [
+          "$x+#d#x=#2*b+d#$",
+          "b_words",
+          "$#d#x$ berarti $#d#$ kali umur Budi. “$#d#$ tahun lebih tua” berarti ditambah atau dikali?"
+        ]
+      ],
+      "msg": "Umur Budi $x$ dan umur Ali $x+#d#$. Jumlah keduanya $#2*b+d#$.",
       "params": {
         "b": "9..25",
         "d": "2..9"

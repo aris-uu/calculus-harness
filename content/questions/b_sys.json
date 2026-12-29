@@ -32,9 +32,16 @@
         },
         {
           "do": "Gabungkan suku x",
+          "line": "#a+c#x-#b#=#(a+c)*s-b#",
+          "skill": "b_like",
+          "why": "Konstantanya belum dipindahkan.",
+          "ask": "Berapa $#c#x+#a#x$?"
+        },
+        {
+          "do": "Sendirikan suku x",
           "skill": "b_eq2",
           "why": "Tambahkan $#b#$ ke kedua ruas.",
-          "ask": "Seperti apa persamaannya setelah suku sejenis digabung?",
+          "ask": "Berapa $#a+c#x$ setelah $#b#$ ditambahkan ke kedua ruas?",
           "a": "(a+c)*s",
           "l": "#a+c#x ="
         },
@@ -94,7 +101,7 @@
           "do": "Jumlahkan kedua persamaan",
           "skill": "b_like",
           "why": "$+#b#y$ dan $-#b#y$ saling menghapus.",
-          "ask": "Huruf mana yang hilang kalau kedua persamaan dijumlahkan?",
+          "ask": "Jumlahkan ruas kiri dengan ruas kiri, ruas kanan dengan ruas kanan. Berapa $#a+c#x$?",
           "a": "(a+c)*s",
           "l": "#a+c#x ="
         },

@@ -77,6 +77,109 @@
         ],
         "b": "2..6"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apa irisan $(-\\infty, #a##s:r[0]# \\cap #s:r[1]##b#, \\infty)$?",
+      "right": "$\\varnothing$",
+      "wrongs": [
+        [
+          "$(#a#, #b#)$",
+          "",
+          "Coba $x=#Rational(a+b,2)#$. Apakah ia ada di selang pertama?"
+        ],
+        [
+          "$(-\\infty, #a##s:r[0]# \\cup #s:r[1]##b#, \\infty)$",
+          "",
+          "Itu gabungannya. Irisan hanya berisi bilangan yang ada di kedua selang."
+        ],
+        [
+          "$(-\\infty, \\infty)$",
+          "",
+          "Coba $x=#a-1#$. Apakah ia ada di selang kedua?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis kedua syarat",
+          "line": "x#s:r[2]# #a#\\quad\\text{dan}\\quad x#s:r[3]# #b#",
+          "skill": "b_ineq_not",
+          "why": "Untuk irisan, kedua syarat harus benar.",
+          "ask": "Apa syarat untuk berada di setiap selang?"
+        },
+        {
+          "do": "Cari yang memenuhi keduanya",
+          "line": "\\varnothing",
+          "why": "$#a#$ lebih kecil dari $#b#$, jadi kedua selang tidak bertemu.",
+          "ask": "Adakah bilangan yang memenuhi kedua syarat?"
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -2,
+          -1,
+          1
+        ],
+        "b": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "r": [
+          [
+            ")",
+            "(",
+            "<",
+            ">"
+          ],
+          [
+            "]",
+            "(",
+            "\\le",
+            ">"
+          ],
+          [
+            ")",
+            "[",
+            "<",
+            "\\ge"
+          ],
+          [
+            "]",
+            "[",
+            "\\le",
+            "\\ge"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apa irisan $(-\\infty, #a#] \\cap [#a#, \\infty)$?",
+      "right": "$\\{#a#\\}$",
+      "wrongs": [
+        [
+          "$\\varnothing$",
+          "b_ineq_not",
+          "Coba $x=#a#$. Kurung siku menyertakan ujungnya di kedua selang."
+        ],
+        [
+          "$(-\\infty, \\infty)$",
+          "",
+          "Itu gabungannya. Coba $x=#a+1#$. Apakah ia ada di selang pertama?"
+        ],
+        [
+          "$(-\\infty, #a#]$",
+          "",
+          "Coba $x=#a-1#$. Apakah ia ada di selang kedua?"
+        ]
+      ],
+      "msg": "Hanya $x=#a#$ yang memenuhi $x\\le#a#$ dan $x\\ge#a#$ sekaligus.",
+      "params": {
+        "a": "-9..9"
+      }
     }
   ]
 }

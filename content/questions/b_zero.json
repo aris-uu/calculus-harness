@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Selesaikan $(x - #a#)(#p#x + #b#) = 0$",
+      "prompt": "Selesaikan $(x #+-a#)(#p#x #+b#) = 0$",
       "ans": [
         "a",
         "-Rational(b,p)"
@@ -11,15 +11,15 @@
       "bad": {
         "-a": [
           "b_eq1",
-          "Masukkan $x=-#a#$ ke kurung pertama. Hasilnya $-#2*a#$, bukan nol."
+          "Masukkan $x=#-a#$ ke kurung pertama. Hasilnya $#-2*a#$, bukan nol."
         ],
         "Rational(b,p)": [
           "b_eq2",
-          "Masukkan jawabanmu ke kurung kedua. Kedua sukunya positif, jadi jumlahnya tidak nol."
+          "Masukkan jawabanmu ke kurung kedua. Hasilnya $#2*b#$, bukan nol."
         ],
-        "Piecewise((-b, Ne(a,b)),(nan,True))": [
+        "Piecewise((-b, And(Ne(a,b),Ne(a,-b))),(nan,True))": [
           "b_eq2",
-          "$-#b#$ adalah nilai $#p#x$. Masih perlu dibagi."
+          "$#-b#$ adalah nilai $#p#x$. Masih perlu dibagi."
         ]
       },
       "labels": [
@@ -31,14 +31,14 @@
       "steps": [
         {
           "do": "Pecah menjadi dua",
-          "line": "x-#a#=0\\quad\\text{atau}\\quad #p#x+#b#=0",
+          "line": "x#+-a#=0\\quad\\text{atau}\\quad #p#x#+b#=0",
           "why": "Kedua kurung diperiksa sendiri-sendiri.",
           "ask": "Kapan hasil kali dua bilangan bernilai nol?"
         },
         {
           "do": "Selesaikan yang pertama",
           "skill": "b_eq1",
-          "why": "Selisihnya nol saat $x$ sama dengan $#a#$.",
+          "why": "Cek: $#a##+-a#=0$.",
           "ask": "Berapa $x$ yang membuat kurung pertama nol?",
           "a": "a",
           "l": "x_1 ="
@@ -46,7 +46,7 @@
         {
           "do": "Selesaikan yang kedua",
           "skill": "b_eq2",
-          "why": "$#p#x=-#b#$, lalu dibagi $#p#$.",
+          "why": "$#p#x=#-b#$, lalu dibagi $#p#$.",
           "ask": "Berapa $x$ yang membuat kurung kedua nol?",
           "a": "-Rational(b,p)",
           "l": "x_2 ="
@@ -62,9 +62,206 @@
         ]
       },
       "params": {
-        "a": "2..7",
+        "a": [
+          -7,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
         "p": "2..3",
-        "b": "1..7"
+        "b": [
+          -7,
+          -5,
+          -4,
+          -2,
+          -1,
+          1,
+          2,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $(x - #a#)(x + #b#) = 0$",
+      "ans": [
+        "a",
+        "-b"
+      ],
+      "bad": {
+        "-a": [
+          "b_eq1",
+          "Masukkan $x=-#a#$ ke kurung pertama. Hasilnya $-#2*a#$, bukan nol."
+        ],
+        "b": [
+          "b_eq1",
+          "Masukkan $x=#b#$ ke kurung kedua. Hasilnya $#2*b#$, bukan nol."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Nolkan kurung pertama",
+          "skill": "b_eq1",
+          "why": "Kalau satu kurung nol, seluruh hasil kalinya nol.",
+          "ask": "Berapa $x$ yang membuat $x-#a#$ nol?",
+          "a": "a",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Nolkan kurung kedua",
+          "skill": "b_eq1",
+          "why": "Tandanya berlawanan dengan bilangan di dalam kurung.",
+          "ask": "Berapa $x$ yang membuat $x+#b#$ nol?",
+          "a": "-b",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "a",
+            "-b"
+          ]
+        ]
+      },
+      "params": {
+        "a": "1..9",
+        "b": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x(x #+-a#) = 0$",
+      "ans": [
+        "0",
+        "a"
+      ],
+      "bad": {
+        "-a": [
+          "b_eq1",
+          "Masukkan $x=#-a#$ ke dalam kurung. Hasilnya $#-2*a#$, bukan nol."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Nolkan faktor pertama",
+          "why": "$x$ yang berdiri sendiri juga sebuah faktor.",
+          "ask": "Faktor pertamanya hanya $x$. Kapan ia nol?",
+          "a": "0",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Nolkan kurungnya",
+          "skill": "b_eq1",
+          "why": "Cek: $#a##+-a#=0$.",
+          "ask": "Berapa $x$ yang membuat $x#+-a#$ nol?",
+          "a": "a",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "0",
+            "a"
+          ]
+        ]
+      },
+      "params": {
+        "a": [
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $(x #+-a#)^2 = 0$",
+      "ans": "a",
+      "bad": {
+        "-a": [
+          "b_eq1",
+          "Masukkan $x=#-a#$ ke dalam kurung. Hasilnya $#-2*a#$, bukan nol."
+        ],
+        "0": [
+          "",
+          "Coba $x=0$: hasilnya $#a*a#$. Yang harus nol isi kurungnya."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Nolkan isi kurungnya",
+          "line": "x#+-a#=0",
+          "why": "Kedua faktornya sama, jadi hanya ada satu persamaan.",
+          "ask": "Berapa isi kurungnya supaya kuadratnya nol?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Kedua kurung memberi penyelesaian yang sama.",
+          "ask": "Berapa $x$?",
+          "a": "a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": [
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
       }
     }
   ]

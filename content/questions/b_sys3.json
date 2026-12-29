@@ -30,14 +30,18 @@
           "line": "x=#a+b+c#-#b+c#=#a#",
           "skill": "b_sys",
           "why": "$y+z$ habis sekaligus, jadi tersisa $x$.",
-          "ask": "Kelompok huruf mana yang muncul di persamaan pertama dan ketiga?"
+          "ask": "Kurangkan persamaan ketiga dari yang pertama. Berapa $x$?",
+          "a": "a",
+          "l": "x ="
         },
         {
           "do": "Hitung y",
           "line": "y=#a#-#a-b#=#b#",
           "skill": "b_eq1",
           "why": "$y$ adalah selisih antara $x$ dan $#a-b#$.",
-          "ask": "Berapa $y$ dari $x-y=#a-b#$?"
+          "ask": "Berapa $y$ dari $x-y=#a-b#$?",
+          "a": "b",
+          "l": "y ="
         },
         {
           "do": "Hitung z",
@@ -52,6 +56,99 @@
         "a": "3..6",
         "b": "1..2",
         "c": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x + y + z = #a+b+c#$, $2x - y + z = #2*a-b+c#$, dan $x + 2y - z = #a+2*b-c#$.",
+      "ans": [
+        "a",
+        "b",
+        "c"
+      ],
+      "bad": {
+        "2*a+3*b": [
+          "b_sys",
+          "Itu nilai $2x+3y$ setelah $z$ dihilangkan. Masih ada dua huruf."
+        ],
+        "-7*a": [
+          "b_eq1",
+          "Itu nilai $-7x$. Masih perlu dibagi."
+        ]
+      },
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "where": "2*a+3*b not in [b,c,a] and len({a,b,c})>1 and 2*a+3*b!=-7*a",
+      "steps": [
+        {
+          "do": "Hilangkan z dari yang pertama",
+          "skill": "b_sys",
+          "why": "$+z$ dan $-z$ saling menghapus.",
+          "ask": "Jumlahkan persamaan pertama dan ketiga. Berapa $2x+3y$?",
+          "a": "2*a+3*b",
+          "l": "2x+3y ="
+        },
+        {
+          "do": "Hilangkan z dari yang kedua",
+          "skill": "b_sys",
+          "why": "Huruf yang dihilangkan harus sama, yaitu $z$.",
+          "ask": "Jumlahkan persamaan kedua dan ketiga. Berapa $3x+y$?",
+          "a": "3*a+b",
+          "l": "3x+y ="
+        },
+        {
+          "do": "Ganti y",
+          "line": "2x+3(#3*a+b#-3x)=#2*a+3*b#",
+          "skill": "b_sys",
+          "why": "Sekarang tinggal dua persamaan dengan dua huruf.",
+          "ask": "Dari $3x+y=#3*a+b#$, apa pengganti $y$?"
+        },
+        {
+          "do": "Sendirikan suku x",
+          "skill": "b_eq_paren",
+          "why": "$2x-9x=-7x$, dan $#9*a+3*b#$ dikurangkan dari kedua ruas.",
+          "ask": "Buka kurungnya. Berapa $-7x$?",
+          "a": "-7*a",
+          "l": "-7x ="
+        },
+        {
+          "do": "Hitung x",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $-7$.",
+          "ask": "Berapa $x$?",
+          "a": "a",
+          "l": "x ="
+        },
+        {
+          "do": "Hitung y",
+          "skill": "b_eval",
+          "why": "$#3*a+b#-3\\cdot#a#$.",
+          "ask": "Berapa $y$ dari $3x+y=#3*a+b#$?",
+          "a": "b",
+          "l": "y ="
+        },
+        {
+          "do": "Hitung z",
+          "skill": "b_eval",
+          "why": "Cek juga di persamaan kedua dan ketiga.",
+          "ask": "Berapa $z$ dari persamaan pertama?",
+          "a": "c",
+          "l": "z ="
+        }
+      ],
+      "params": {
+        "a": "1..4",
+        "b": [
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "c": "1..5"
       }
     }
   ]

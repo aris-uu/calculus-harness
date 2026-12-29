@@ -42,8 +42,15 @@
           "do": "Uji setiap selang",
           "line": "+\\quad(-#b#)\\quad-\\quad(#a#)\\quad+",
           "skill": "b_sign",
-          "why": "Di $x=0$ nilainya $-#a*b#$, dan tandanya berganti di setiap titik nol. Yang diminta adalah bagian positif.",
+          "why": "Di $x=0$ nilainya $-#a*b#$, dan tandanya berganti di setiap titik nol.",
           "ask": "Apa tanda ruas kiri di setiap selang?"
+        },
+        {
+          "do": "Ambil yang positif",
+          "line": "x<-#b#\\quad\\text{atau}\\quad x>#a#",
+          "skill": "b_set",
+          "why": "Tanda $>$ tidak menyertakan titik nolnya.",
+          "ask": "Di selang mana tandanya positif?"
         }
       ],
       "params": {
@@ -75,10 +82,17 @@
       "steps": [
         {
           "do": "Nolkan ruas kanan",
+          "line": "x^2-#a*a#<0",
+          "skill": "b_ineq",
+          "why": "Mengakarkan kedua ruas langsung sering menghilangkan sisi negatifnya.",
+          "ask": "Bagaimana supaya ruas kanannya nol?"
+        },
+        {
+          "do": "Faktorkan",
           "line": "(x-#a#)(x+#a#)<0",
           "skill": "b_fac_ds",
-          "why": "Mengakarkan kedua ruas langsung sering menghilangkan sisi negatifnya.",
-          "ask": "Seperti apa bentuk faktornya setelah semua dikumpulkan di kiri?"
+          "why": "Ini selisih dua kuadrat.",
+          "ask": "Apa faktor ruas kirinya?"
         },
         {
           "do": "Ambil bagian negatif",
@@ -90,6 +104,79 @@
       ],
       "params": {
         "a": "2..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#expand(-(x-a)*(x+b))# #s:r[0]# 0$ adalah",
+      "right": "$-#b# #s:r[1]# x #s:r[1]# #a#$",
+      "wrongs": [
+        [
+          "$x #s:r[1]# -#b#$ atau $x #s:r[2]# #a#$",
+          "b_ineq_flip",
+          "Coba $x=0$. Ruas kiri $#a*b#$, jadi memenuhi. Apakah $0$ ada di pilihanmu?"
+        ],
+        [
+          "$-#b# #s:r[3]# x #s:r[3]# #a#$",
+          "b_ineq_not",
+          "Selangnya sudah benar. Di $x=#a#$ ruas kirinya nol. Apakah nol diminta?"
+        ],
+        [
+          "$x #s:r[1]# #a#$",
+          "b_sign",
+          "Coba $x=-#b+1#$. Kedua kurungnya negatif, dan ada minus di depan. Apa tanda hasilnya?"
+        ]
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Kalikan dengan −1",
+          "line": "#expand((x-a)*(x+b))# #s:r[4]# 0",
+          "skill": "b_ineq_flip",
+          "why": "Dikali bilangan negatif, jadi arah tandanya berbalik.",
+          "ask": "Apa yang terjadi pada tandanya kalau kedua ruas dikali $-1$?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(x-#a#)(x+#b#) #s:r[4]# 0",
+          "skill": "b_fac_tri",
+          "why": "Titik nolnya $-#b#$ dan $#a#$.",
+          "ask": "Apa faktor ruas kirinya?"
+        },
+        {
+          "do": "Uji setiap selang",
+          "line": "+\\quad(-#b#)\\quad-\\quad(#a#)\\quad+",
+          "skill": "b_sign",
+          "why": "Di $x=0$ nilainya $-#a*b#$.",
+          "ask": "Apa tanda ruas kiri di setiap selang?"
+        },
+        {
+          "do": "Ambil bagian negatif",
+          "line": "-#b# #s:r[1]# x #s:r[1]# #a#",
+          "skill": "b_set",
+          "why": "Titik nol ikut hanya kalau tandanya memuat sama dengan.",
+          "ask": "Selang mana yang diminta, dan apakah ujungnya ikut?"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..6",
+        "r": [
+          [
+            "\\geq",
+            "\\leq",
+            "\\geq",
+            "<",
+            "\\leq"
+          ],
+          [
+            ">",
+            "<",
+            ">",
+            "\\leq",
+            "<"
+          ]
+        ]
       }
     }
   ]

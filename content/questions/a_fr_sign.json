@@ -22,26 +22,112 @@
           "Garis pecahan dan tanda bagi bermakna sama. Berapa tanda negatif yang ada?"
         ]
       ],
+      "where": "gcd(a,b)==1",
       "steps": [
         {
-          "do": "Hitung tanda",
+          "do": "Sederhanakan pecahan bertanda ganda",
           "line": "\\frac{-#a#}{-#b#}=\\frac{#a#}{#b#}",
           "skill": "a_neg_div",
-          "why": "Hasil bagi dua bilangan negatif positif karena hasil positif dikali pembagi negatif mengembalikan pembilang negatif.",
-          "ask": "Pilihan mana yang memuat dua tanda negatif?",
-          "a": "a/b",
+          "why": "Bilangan negatif dibagi bilangan negatif menghasilkan bilangan positif.",
+          "ask": "Berapa nilai $\\frac{-#a#}{-#b#}$ setelah tandanya disederhanakan?",
+          "a": "Rational(a,b)",
           "l": "\\frac{-#a#}{-#b#} ="
         },
         {
           "do": "Bandingkan tanda",
           "line": "\\frac{#a#}{#b#}>0>-\\frac{#a#}{#b#}",
-          "why": "Tiga pilihan lain masing-masing hanya memiliki satu tanda negatif.",
-          "ask": "Apakah tandanya sama dengan pecahan pada soal?"
+          "why": "Tiga pilihan lain masing-masing hanya memiliki satu tanda negatif sehingga bernilai $-\\frac{#a#}{#b#}$.",
+          "ask": "Apakah nilainya sama dengan $-\\frac{#a#}{#b#}$?"
         }
       ],
       "params": {
         "a": "2..5",
         "b": "6..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan tanda pada $\\dfrac{#a#}{-#b#}$.",
+      "ans": "-Rational(a,b)",
+      "bad": {
+        "Rational(a,b)": [
+          "a_neg_div",
+          "Ada satu tanda negatif di penyebut. Apakah hasilnya positif atau negatif?"
+        ],
+        "-Rational(b,a)": [
+          "",
+          "Tandanya sudah negatif, tetapi posisi pembilang dan penyebut tidak dibalik."
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Tentukan tanda hasil",
+          "line": "\\frac{#a#}{-#b#}=-\\frac{#a#}{#b#}",
+          "skill": "a_neg_div",
+          "why": "Positif dibagi negatif menghasilkan negatif, jadi tanda negatif diletakkan di depan pecahan.",
+          "ask": "Bagaimana menulis $\\frac{#a#}{-#b#}$ dengan tanda negatif di depan?",
+          "a": "-Rational(a,b)",
+          "l": "\\frac{#a#}{-#b#} ="
+        }
+      ],
+      "params": {
+        "a": "1..7",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan tanda pada $\\dfrac{-#a#}{-#b#}$.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "-Rational(a,b)": [
+          "a_neg_div",
+          "Pembilang dan penyebut sama-sama negatif. Apa tanda hasil bagi dua bilangan negatif?"
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Hilangkan tanda ganda",
+          "line": "\\frac{-#a#}{-#b#}=\\frac{#a#}{#b#}",
+          "skill": "a_neg_div",
+          "why": "Negatif dibagi negatif menghasilkan positif.",
+          "ask": "Berapa nilai $\\frac{-#a#}{-#b#}$ tanpa tanda negatif?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{-#a#}{-#b#} ="
+        }
+      ],
+      "params": {
+        "a": "1..7",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan tanda pada $-\\dfrac{-#a#}{#b#}$.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "-Rational(a,b)": [
+          "a_neg_div",
+          "Ada dua tanda negatif. Lawan dari bilangan negatif adalah bilangan positif."
+        ]
+      },
+      "where": "gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Sederhanakan dua tanda negatif",
+          "line": "-\\frac{-#a#}{#b#}=\\frac{#a#}{#b#}",
+          "skill": "a_neg_div",
+          "why": "Dua tanda negatif saling meniadakan sehingga hasilnya positif.",
+          "ask": "Berapa nilai $-\\frac{-#a#}{#b#}$?",
+          "a": "Rational(a,b)",
+          "l": "-\\frac{-#a#}{#b#} ="
+        }
+      ],
+      "params": {
+        "a": "1..7",
+        "b": "2..9"
       }
     }
   ]

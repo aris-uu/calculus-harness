@@ -1,7 +1,7 @@
 {
   "skill": "a_pct_change",
-  "idea": "Selisih menyatakan besar perubahan. Untuk mencari persentasenya, bandingkan selisih dengan nilai awal. Untuk mencari nilai baru, tambahkan kenaikan atau kurangi penurunan.",
-  "rule": "p=\\frac{\\text{baru}-\\text{awal}}{\\text{awal}}\\times100\\%",
+  "idea": "Selisih menunjukkan besar perubahan. Untuk mencari persentase kenaikan atau penurunan, bandingkan selisih dengan nilai awal. Untuk mencari nilai baru, tambahkan kenaikan atau kurangkan penurunan dari nilai awal.",
+  "rule": "\\text{persen perubahan}=\\frac{|\\text{baru}-\\text{awal}|}{\\text{awal}}\\times100\\%",
   "ex": 2,
-  "trap": "Nilai awal menjadi acuan $100\\%$, termasuk saat nilainya turun."
+  "trap": "Nilai awal selalu menjadi acuan $100\\%$, baik saat nilainya naik maupun saat nilainya turun."
 }

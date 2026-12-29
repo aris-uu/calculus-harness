@@ -26,5 +26,5 @@
       ]
     }
   },
-  "trap": "Tandanya hanya berbalik saat mengalikan atau membagi, tidak saat menambah atau mengurangi."
+  "trap": "Balik tandanya hanya saat kedua ruas dikali atau dibagi bilangan negatif. Dari $x-5<2$ menjadi $x<7$, tandanya tetap."
 }

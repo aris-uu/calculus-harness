@@ -19,7 +19,7 @@
         {
           "do": "Kuadratkan dulu",
           "skill": "a_pow",
-          "why": "Kuadratnya biasanya sudah kamu hafal.",
+          "why": "Kalau $#a#^3$ lupa, mulai dari kuadratnya.",
           "ask": "Berapa $#a#\\times#a#$?",
           "a": "a*a",
           "l": "#a#^2 ="
@@ -58,18 +58,11 @@
       },
       "steps": [
         {
-          "do": "Lihat satuannya",
-          "skill": "a_place",
-          "why": "Dari $2^3$ sampai $10^3$, angka satuannya berbeda semua, jadi satuan saja cukup untuk mengenali akarnya.",
-          "ask": "Berapa angka satuan dari $#a**3#$?",
-          "a": "Mod(a**3,10)",
-          "l": "\\text{Satuan} ="
-        },
-        {
-          "do": "Cocokkan akarnya",
+          "do": "Cari pangkat tiga yang cocok",
+          "line": "#a#\\times#a#\\times#a#=#a**3#",
           "skill": "a_cbrt",
-          "why": "$#a#\\times#a#=#a*a#$, lalu $#a*a#\\times#a#=#a**3#$.",
-          "ask": "Bilangan dari $2$ sampai $10$ mana yang pangkat tiganya bersatuan $#Mod(a**3,10)#$?",
+          "why": "Kalau lupa, lihat satuannya. Dari $2^3$ sampai $10^3$, hanya $#a#^3$ yang satuannya $#Mod(a**3,10)#$.",
+          "ask": "Bilangan mana yang pangkat tiganya $#a**3#$?",
           "a": "a",
           "l": "\\sqrt[3]{#a**3#} ="
         }

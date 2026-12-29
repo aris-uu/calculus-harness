@@ -27,7 +27,7 @@
           "do": "Pilih bentuk cos 2x",
           "line": "\\cos2#v#=#s:f[3]# #v##s:f[4]#",
           "skill": "d_double",
-          "why": "Dengan satu fungsi saja, kuadratnya bisa dibebaskan.",
+          "why": "Dengan satu fungsi saja, kuadratnya bisa ditulis sendirian.",
           "ask": "Bentuk $\\cos2#v#$ mana yang hanya memuat $#s:f[0]#^2 #v#$?"
         },
         {
@@ -84,11 +84,11 @@
       "bad": {
         "(a+1)/(2*a)": [
           "",
-          "Tanda tambah memberi kuadrat cosinus."
+          "#s:'Untuk $a=3$, $\\\\frac23$ bisa dari tanda $+$ ($\\\\cos^2x$) atau lupa bagi $2$ dari $2\\\\sin^2x$.' if a==3 else 'Tanda tambah memberi kuadrat cosinus.'#"
         ],
-        "(a-1)/a": [
+        "Piecewise(((a-1)/a, Ne(a, 3)), (nan, True))": [
           "",
-          "Periksa koefisien kuadrat sinus dalam rumus sudut ganda."
+          "Itu baru $2\\sin^2x$. Jangan lupa membagi dengan $2$."
         ]
       },
       "steps": [
@@ -100,9 +100,18 @@
           "ask": "Rumus mana yang hanya memuat sinus di ruas kiri?"
         },
         {
-          "do": "Isolasi kuadrat sinus",
-          "why": "Kurangkan nilai cosinus dari satu, lalu bagi dua.",
-          "ask": "Bagaimana menghilangkan faktor dua?",
+          "do": "Pindahkan suku",
+          "line": "2\\sin^2 x=1-\\frac{1}{#a#}=#(a-1)/a#",
+          "skill": "b_formula",
+          "why": "Pindahkan $2\\sin^2x$ ke kanan dan $\\frac{1}{#a#}$ ke kiri.",
+          "ask": "Berapa $2\\sin^2x$?",
+          "a": "(a-1)/a",
+          "l": "2\\sin^2 x="
+        },
+        {
+          "do": "Bagi dua",
+          "why": "Bagi kedua ruas dengan $2$ supaya $\\sin^2x$ berdiri sendiri.",
+          "ask": "Berapa $\\sin^2x$ setelah dibagi $2$?",
           "a": "(a-1)/(2*a)",
           "l": "\\sin^2 x="
         }

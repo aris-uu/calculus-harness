@@ -20,13 +20,13 @@
           "do": "Jadikan pembaginya $10$",
           "boxes": "[[10*k]]\\div[[10]]",
           "why": "$5\\times2=10$. Hasil bagi tidak berubah kalau kedua bilangan dikali $2$.",
-          "ask": "Kalikan kedua bilangan dengan angka yang sama."
+          "ask": "$5$ dikali berapa supaya menjadi $10$? Kalikan kedua bilangan dengan itu."
         },
         {
           "do": "Bagi dengan $10$",
           "line": "#10*k#\\div10=#k#",
           "skill": "a_place",
-          "why": "$5\\times2=10$, dan membagi $10$ cukup menghapus satu nol.",
+          "why": "$#10*k#$ berakhiran $0$, jadi membaginya dengan $10$ cukup dengan menghapus satu nol.",
           "ask": "Berapa hasilnya setelah dibagi $10$?",
           "a": "k",
           "l": "#5*k#\\div5 ="
@@ -89,13 +89,13 @@
           "do": "Jadikan pembaginya $100$",
           "boxes": "[[100*k]]\\div[[100]]",
           "why": "$25\\times4=100$. Hasil bagi tidak berubah kalau kedua bilangan dikali $4$.",
-          "ask": "Kalikan kedua bilangan dengan angka yang sama."
+          "ask": "Kalikan kedua bilangan dengan $4$. Kalikan dua, lalu kalikan dua lagi."
         },
         {
           "do": "Bagi dengan $100$",
           "line": "#100*k#\\div100=#k#",
           "skill": "a_place",
-          "why": "$25\\times4=100$, dan membagi $100$ cukup menghapus dua nol.",
+          "why": "$#100*k#$ berakhiran dua nol, jadi membaginya dengan $100$ cukup dengan menghapus dua nol.",
           "ask": "Berapa hasilnya setelah dibagi $100$?",
           "a": "k",
           "l": "#25*k#\\div25 ="

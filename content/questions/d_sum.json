@@ -22,7 +22,7 @@
           "Itu $\\sin(#s:v[0]#-#s:v[1]#)$. Untuk $\\sin$, tanda di tengah mengikuti tanda di dalam kurung."
         ]
       ],
-      "msg": "Cek dengan $#s:v[1]#=0$: rumus ini menjadi $\\sin #s:v[0]#\\cdot1+\\cos #s:v[0]#\\cdot0=\\sin #s:v[0]#$.",
+      "msg": "Cek dengan $#s:v[0]#=#s:v[1]#=45^\\circ$: rumus ini memberi $\\frac{\\sqrt2}2\\cdot\\frac{\\sqrt2}2+\\frac{\\sqrt2}2\\cdot\\frac{\\sqrt2}2=1=\\sin90^\\circ$.",
       "params": {
         "v": [
           [
@@ -107,8 +107,12 @@
         "C": "r[9]",
         "k": "r[10]",
         "F": "pi/180",
-        "u": "r[11](A*F)*r[12](B*F)",
-        "w": "r[13](A*F)*r[14](B*F)",
+        "u1": "r[11](A*F)",
+        "u2": "r[12](B*F)",
+        "w1": "r[13](A*F)",
+        "w2": "r[14](B*F)",
+        "u": "u1*u2",
+        "w": "w1*w2",
         "f": "r[15]"
       },
       "steps": [
@@ -120,16 +124,18 @@
         },
         {
           "do": "Hitung hasil kali pertama",
+          "line": "#s:r[4]# #A#^\\circ#s:r[5]# #B#^\\circ=#u1#\\cdot#u2#=#u#",
           "skill": "b_rad_mul",
-          "why": "Kalikan pembilang dan penyebut. $\\sqrt2\\cdot\\sqrt3=\\sqrt6$.",
+          "why": "Masukkan nilai sudut istimewa, lalu kalikan pembilang dan penyebutnya.",
           "ask": "Berapa hasil kali kedua nilai istimewanya?",
           "a": "u",
           "l": "#s:r[4]# #A#^\\circ#s:r[5]# #B#^\\circ ="
         },
         {
           "do": "Hitung hasil kali kedua",
+          "line": "#s:r[6]# #A#^\\circ#s:r[7]# #B#^\\circ=#w1#\\cdot#w2#=#w#",
           "skill": "b_rad_mul",
-          "why": "Nilainya diambil dari tabel sudut istimewa.",
+          "why": "Masukkan nilai sudut istimewa pada suku kedua, lalu kalikan.",
           "ask": "Berapa hasil kali pada suku kedua?",
           "a": "w",
           "l": "#s:r[6]# #A#^\\circ#s:r[7]# #B#^\\circ ="
@@ -337,6 +343,79 @@
                 "fn": "cos"
               }
             }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#s:f[0]#(#s:v[0]# - #s:v[1]#)$ sama dengan",
+      "right": "$#s:f[1]# #s:v[0]# #s:f[2]# #s:v[1]# #s:f[3]# #s:f[4]# #s:v[0]# #s:f[5]# #s:v[1]#$",
+      "wrongs": [
+        [
+          "$#s:f[1]# #s:v[0]# #s:f[2]# #s:v[1]# #s:f[6]# #s:f[4]# #s:v[0]# #s:f[5]# #s:v[1]#$",
+          "",
+          "Cek dengan $#s:v[0]#=#s:v[1]#=45^\\circ$: $#s:f[0]# 0^\\circ=#s:f[12]#$. Berapa nilai pilihan ini?"
+        ],
+        [
+          "$#s:f[0]# #s:v[0]# - #s:f[0]# #s:v[1]#$",
+          "d_trig_fn",
+          "Fungsi $#s:f[0]#$ tidak bisa dipecah per suku. Coba $#s:v[0]#=90^\\circ$ dan $#s:v[1]#=45^\\circ$."
+        ],
+        [
+          "$#s:f[7]# #s:v[0]# #s:f[8]# #s:v[1]# #s:f[9]# #s:f[10]# #s:v[0]# #s:f[11]# #s:v[1]#$",
+          "",
+          "Itu rumus untuk $#s:f[13]#(#s:v[0]#-#s:v[1]#)$."
+        ]
+      ],
+      "msg": "Cek dengan $#s:v[0]#=#s:v[1]#=45^\\circ$: rumus ini memberi $#s:f[12]#=#s:f[0]# 0^\\circ$.",
+      "params": {
+        "f": [
+          [
+            "\\sin",
+            "\\sin",
+            "\\cos",
+            "-",
+            "\\cos",
+            "\\sin",
+            "+",
+            "\\cos",
+            "\\cos",
+            "+",
+            "\\sin",
+            "\\sin",
+            "0",
+            "\\cos"
+          ],
+          [
+            "\\cos",
+            "\\cos",
+            "\\cos",
+            "+",
+            "\\sin",
+            "\\sin",
+            "-",
+            "\\sin",
+            "\\cos",
+            "-",
+            "\\cos",
+            "\\sin",
+            "1",
+            "\\sin"
+          ]
+        ],
+        "v": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "\\alpha",
+            "\\beta"
           ]
         ]
       }

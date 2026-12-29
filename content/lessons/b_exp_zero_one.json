@@ -1,7 +1,7 @@
 {
   "skill": "b_exp_zero_one",
-  "idea": "Pangkat satu mempertahankan bilangan pokok. Pangkat nol memberi satu untuk setiap bilangan pokok tak nol.",
-  "rule": "a^1=a,\\quad a^0=1\\quad(a\\ne0)",
-  "trap": "Baca pangkatnya sebelum menghitung.",
+  "idea": "Hafalkan keduanya supaya langsung terjawab tanpa menghitung. Pangkat satu tidak mengubah bilangannya. Pangkat nol selalu memberi $1$, asal bilangan pokoknya bukan nol.",
+  "rule": "a^1=a\\qquad a^0=1\\quad(a\\ne0)",
+  "trap": "Pangkat nol tidak memberi $0$: $5^0=1$ dan $(-5)^0=1$.",
   "ex": 1
 }

@@ -31,7 +31,7 @@
           "do": "Hitung kuadratnya",
           "skill": "a_pow_neg",
           "why": "Dua faktor negatif menghasilkan bilangan positif.",
-          "ask": "Apa tanda bilangan negatif yang dikuadratkan?",
+          "ask": "Berapa nilai $(-#v#)^2$?",
           "a": "v**2",
           "l": "(-#v#)^2 ="
         },
@@ -62,7 +62,8 @@
       "params": {
         "a": "2..5",
         "v": "2..6"
-      }
+      },
+      "where": "a!=v"
     },
     {
       "kind": "input",
@@ -72,6 +73,10 @@
         "b+v**2": [
           "a_pow_neg",
           "$(-#v#)^2$ memang positif. Di depannya masih ada satu tanda minus. Sudah kamu pakai?"
+        ],
+        "Piecewise((b+2*v,Ne(v,2)),(nan,True))": [
+          "a_pow_neg",
+          "$(-#v#)^2$ kamu hitung sebagai $2\\times(-#v#)$. Apa yang dikalikan pada kuadrat?"
         ]
       },
       "steps": [
@@ -103,6 +108,72 @@
       "params": {
         "b": "3..9",
         "v": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-#a#x^2 - #b#x$ untuk $x = -#v#$.",
+      "ans": "b*v-a*v**2",
+      "bad": {
+        "a*v**2+b*v": [
+          "a_pow_neg",
+          "Suku kedua sudah benar. $(-#v#)^2$ memang positif, tetapi masih dikali $-#a#$."
+        ],
+        "-a*v**2-b*v": [
+          "a_neg_mul",
+          "Suku pertama sudah benar. Berapa $-#b#$ kali $-#v#$?"
+        ],
+        "b*v-(a*v)**2": [
+          "b_coef_pow",
+          "Kamu ikut mengkuadratkan $#a#$. Pangkat dua hanya menempel pada $x$."
+        ]
+      },
+      "where": "a*(a-1)*v!=2*b",
+      "steps": [
+        {
+          "do": "Masukkan dengan kurung",
+          "line": "-#a#(-#v#)^2-#b#(-#v#)",
+          "skill": "b_eval",
+          "why": "Kurung menjaga tanda minus milik $x$ terpisah dari tanda minus di luar.",
+          "ask": "Seperti apa ekspresinya setelah kedua $x$ diganti?"
+        },
+        {
+          "do": "Hitung kuadratnya",
+          "skill": "a_pow_neg",
+          "why": "Pangkat dikerjakan sebelum dikali $-#a#$.",
+          "ask": "Berapa nilai $(-#v#)^2$?",
+          "a": "v**2",
+          "l": "(-#v#)^2 ="
+        },
+        {
+          "do": "Hitung suku pertama",
+          "skill": "a_neg_mul",
+          "why": "Tanda minus di depan $#a#$ tidak ikut dikuadratkan.",
+          "ask": "Berapa $-#a#$ kali $#v**2#$?",
+          "a": "-a*v**2",
+          "l": "-#a#x^2 ="
+        },
+        {
+          "do": "Hitung suku kedua",
+          "skill": "a_neg_mul",
+          "why": "Dua faktor negatif menghasilkan bilangan positif.",
+          "ask": "Berapa $-#b#$ kali $-#v#$?",
+          "a": "b*v",
+          "l": "-#b#x ="
+        },
+        {
+          "do": "Jumlahkan",
+          "skill": "a_neg_add",
+          "why": "Suku pertama negatif dan suku kedua positif.",
+          "ask": "Berapa jumlah kedua suku?",
+          "a": "b*v-a*v**2",
+          "l": "-#a#x^2-#b#x ="
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..6",
+        "v": "2..4"
       }
     }
   ]

@@ -44,6 +44,193 @@
         "a": "2..7",
         "b": "1..8"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x$ berapa $\\dfrac{x - #a#}{x + #b#}$ tidak terdefinisi?",
+      "ans": "-b",
+      "bad": {
+        "a": [
+          "",
+          "Di sana pembilangnya nol, jadi pecahannya bernilai $0$. Bagian mana yang tidak boleh nol?"
+        ],
+        "b": [
+          "b_eq1",
+          "Masukkan $x=#b#$ ke penyebutnya: hasilnya $#2*b#$, bukan nol."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Nolkan penyebutnya",
+          "line": "x+#b#=0",
+          "skill": "a_zero",
+          "why": "Membagi dengan nol tidak boleh.",
+          "ask": "Bagian mana yang tidak boleh bernilai nol?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Cek: $-#b#+#b#=0$.",
+          "ask": "Berapa $x$ yang membuat penyebutnya nol?",
+          "a": "-b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "1..8",
+        "b": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x$ berapa $\\dfrac{x}{#p#x #+-p*b#}$ tidak terdefinisi?",
+      "ans": "b",
+      "bad": {
+        "p*b": [
+          "b_eq2",
+          "Itu nilai $#p#x$. Masih perlu dibagi $#p#$."
+        ],
+        "-b": [
+          "b_eq2",
+          "Masukkan $x=#-b#$ ke penyebutnya: hasilnya $#-2*p*b#$, bukan nol."
+        ],
+        "0": [
+          "",
+          "Di $x=0$ pembilangnya nol dan penyebutnya tidak, jadi nilainya $0$."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Nolkan penyebutnya",
+          "line": "#p#x#+-p*b#=0",
+          "skill": "a_zero",
+          "why": "Membagi dengan nol tidak boleh.",
+          "ask": "Bagian mana yang tidak boleh bernilai nol?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq2",
+          "why": "$#p#x=#p*b#$, lalu dibagi $#p#$.",
+          "ask": "Berapa $x$ yang membuat penyebutnya nol?",
+          "a": "b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "p": "2..5",
+        "b": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x$ berapa $\\dfrac{x + #c#}{(x - #a#)(x + #b#)}$ tidak terdefinisi?",
+      "ans": [
+        "a",
+        "-b"
+      ],
+      "bad": {
+        "-a": [
+          "b_zero",
+          "Masukkan $x=-#a#$ ke kurung pertama. Hasilnya bukan nol."
+        ],
+        "b": [
+          "b_zero",
+          "Masukkan $x=#b#$ ke kurung kedua. Hasilnya bukan nol."
+        ],
+        "-c": [
+          "",
+          "Di sana pembilangnya nol. Penyebutnya nol di mana?"
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "len({a,b,c})==3",
+      "steps": [
+        {
+          "do": "Nolkan kurung pertama",
+          "skill": "b_zero",
+          "why": "Penyebutnya nol kalau salah satu kurungnya nol.",
+          "ask": "Berapa $x$ yang membuat $x-#a#$ nol?",
+          "a": "a",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Nolkan kurung kedua",
+          "skill": "b_zero",
+          "why": "Ada dua nilai yang dilarang.",
+          "ask": "Berapa $x$ yang membuat $x+#b#$ nol?",
+          "a": "-b",
+          "l": "x_2 ="
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..6",
+        "c": "1..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x$ berapa $\\dfrac{x^2 - #a*a#}{x #+-s*a#}$ tidak terdefinisi?",
+      "ans": "s*a",
+      "bad": {
+        "-s*a": [
+          "",
+          "Di sana hanya pembilangnya yang nol, jadi pecahannya bernilai $0$."
+        ],
+        "0": [
+          "",
+          "Di $x=0$ penyebutnya $#-s*a#$, jadi pecahannya punya nilai."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Nolkan penyebutnya",
+          "line": "x#+-s*a#=0",
+          "skill": "a_zero",
+          "why": "Membagi dengan nol tidak boleh.",
+          "ask": "Bagian mana yang tidak boleh bernilai nol?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Pembilangnya juga nol di sini. $\\frac00$ tetap tidak punya nilai.",
+          "ask": "Berapa $x$ yang membuat penyebutnya nol?",
+          "a": "s*a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "s": [
+          -1,
+          1
+        ]
+      }
     }
   ]
 }

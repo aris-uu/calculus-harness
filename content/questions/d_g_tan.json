@@ -55,30 +55,30 @@
     },
     {
       "kind": "input",
-      "prompt": "Berapa absis asimtot tegak pertama di kanan nol untuk $y=\\tan(#a#x)$?",
+      "prompt": "Berapa nilai $x$ untuk asimtot tegak pertama di kanan nol dari $y=\\tan(#a#x)$?",
       "ans": "pi/(2*a)",
       "bad": {
         "pi/2": [
           "",
-          "Yang mencapai $\\pi/2$ adalah seluruh sudut."
+          "#s:'Di $x=\\\\frac{\\\\pi}{2}$ berlaku $2x=\\\\pi$: itu periodenya sekaligus tanda belum dibagi $2$.' if a==2 else 'Yang mencapai $\\\\frac{\\\\pi}{2}$ adalah seluruh sudutnya, jadi bagi dengan koefisien $x$.'#"
         ],
-        "pi/a": [
+        "Piecewise((pi/a, Ne(a, 2)), (nan, True))": [
           "",
-          "Itu periode tangen. Pada absis itu grafik memotong sumbu mendatar."
+          "Itu periode tangen. Pada nilai $x$ itu grafik memotong sumbu-$x$."
         ]
       },
       "form": "any",
       "steps": [
         {
           "do": "Cari nol penyebut",
-          "line": "#a#x=\\pi/2",
+          "line": "#a#x=\\frac{\\pi}{2}",
           "why": "Di sana sinus tidak nol.",
           "ask": "Kapan cosinus pertama kali nol untuk sudut positif?"
         },
         {
-          "do": "Cari absis",
+          "do": "Cari nilai x",
           "why": "Bagi sudut dengan koefisien $x$.",
-          "ask": "Berapa absisnya?",
+          "ask": "Berapa nilai $x$ asimtotnya?",
           "a": "pi/(2*a)",
           "l": "x="
         }
@@ -86,6 +86,29 @@
       "params": {
         "a": "2..10"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apa yang membedakan grafik $y=\\sec x$ dari $y=\\tan x$ di sekitar $x=0$?",
+      "right": "$\\sec 0=1$ dan nilainya tidak pernah berada di antara $-1$ dan $1$",
+      "wrongs": [
+        [
+          "$\\sec x$ tidak punya asimtot tegak",
+          "d_tan",
+          "Kedua fungsi punya penyebut $\\cos x$. Di mana $\\cos x=0$, keduanya punya asimtot tegak."
+        ],
+        [
+          "$\\sec 0=0$ sedangkan $\\tan 0=1$",
+          "d_axis",
+          "Hitung lagi di $x=0$: $\\cos 0=1$ dan $\\sin 0=0$. Mana yang bernilai $1$?"
+        ],
+        [
+          "$\\sec x$ memotong sumbu-$x$ di $x=\\pi$",
+          "d_axis",
+          "Di $x=\\pi$, $\\sec\\pi=\\frac{1}{-1}=-1$. Bisakah $\\frac{1}{\\cos x}$ bernilai nol?"
+        ]
+      ],
+      "msg": "Karena $|\\cos x|\\le 1$, berlaku $|\\sec x|=\\frac{1}{|\\cos x|}\\ge 1$, dengan $\\sec 0=1$. Sementara $\\tan x$ melalui $(0,0)$ dan menjangkau semua bilangan real."
     }
   ]
 }

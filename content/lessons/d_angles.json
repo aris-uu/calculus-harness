@@ -1,7 +1,8 @@
 {
   "skill": "d_angles",
-  "idea": "Kalau ketiga sudut segitiga dipotong dan dijejerkan, hasilnya membentuk garis lurus. Jadi jumlahnya setengah putaran.",
-  "rule": "\\alpha+\\beta+\\gamma=180^\\circ",
+  "idea": "Kalau ketiga sudut segitiga dipotong dan dijejerkan, hasilnya membentuk garis lurus. Jadi jumlahnya setengah putaran. Dua sudut berpelurus juga membentuk garis lurus.",
+  "rule": "\\alpha+\\beta+\\gamma=180^\\circ\\qquad\\text{berpelurus: }\\alpha+\\beta=180^\\circ",
   "trap": "$360^\\circ$ adalah satu putaran penuh. Itu jumlah sudut segi empat.",
-  "ex": 1
+  "ex": 1,
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 270 112\" role=\"img\"><path class=\"sh\" d=\"M12 92L118 92L42 22Z\"/><text class=\"lb\" x=\"36\" y=\"86\" text-anchor=\"middle\">α</text><text class=\"lb\" x=\"92\" y=\"87\" text-anchor=\"middle\">β</text><text class=\"lb\" x=\"47\" y=\"48\" text-anchor=\"middle\">γ</text><path class=\"sh\" d=\"M146 92H262\"/><path class=\"sh\" d=\"M204 92L176.2 26M204 92L254.2 44.2\"/><text class=\"lb\" x=\"172\" y=\"82\" text-anchor=\"middle\">α</text><text class=\"lb\" x=\"212\" y=\"58\" text-anchor=\"middle\">γ</text><text class=\"lb\" x=\"243\" y=\"84\" text-anchor=\"middle\">β</text></svg>"
 }

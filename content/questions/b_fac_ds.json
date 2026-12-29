@@ -46,7 +46,7 @@
         ],
         "(p**2*x-a)*(x+a)": [
           "b_coef_pow",
-          "Kalikan kembali. Muncul suku $x$ yang tidak habis. Berapa akar $#p*p#x^2$ seluruhnya?"
+          "Kalikan kembali. Muncul suku $x$ yang tidak habis. $#p*p#x^2$ adalah kuadrat dari apa?"
         ],
         "(p*x-a**2)*(p*x+a**2)": [
           "a_sqrt",
@@ -60,7 +60,7 @@
           "do": "Tulis sebagai dua kuadrat",
           "line": "(#p#x)^2-#a#^2",
           "skill": "b_coef_pow",
-          "why": "Koefisien $#p*p#$ ikut diakarkan menjadi $#p#$.",
+          "why": "$(#p#x)^2=#p*p#x^2$, jadi $#p#$ ikut di dalam kurung.",
           "ask": "Apa yang kuadratnya $#p*p#x^2$, dan apa yang kuadratnya $#a*a#$?"
         },
         {

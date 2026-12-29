@@ -29,10 +29,10 @@
           "mental": true
         },
         {
-          "do": "Tulis selisih yang baru",
+          "do": "Tulis pengurangan yang baru",
           "boxes": "[[a+d]]-[[t]]",
           "why": "Keduanya bergeser sejauh $#d#$, jadi jaraknya tetap.",
-          "ask": "Pengurangnya sekarang berakhiran $0$."
+          "ask": "Pengurangnya sekarang berakhiran $0$. Berapa kedua bilangannya?"
         },
         {
           "do": "Kurangkan",
@@ -109,10 +109,10 @@
           "mental": true
         },
         {
-          "do": "Tulis selisih yang baru",
+          "do": "Tulis pengurangan yang baru",
           "boxes": "[[a-d]]-[[t]]",
           "why": "Keduanya bergeser sejauh $#d#$, jadi jaraknya tetap.",
-          "ask": "Pengurangnya sekarang berakhiran $0$."
+          "ask": "Pengurangnya sekarang berakhiran $0$. Berapa kedua bilangannya?"
         },
         {
           "do": "Kurangkan",

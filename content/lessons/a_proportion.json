@@ -1,7 +1,7 @@
 {
   "skill": "a_proportion",
-  "idea": "Pada perbandingan senilai, kedua besaran berubah dengan faktor yang sama. Kalau nilai per satuan diketahui, kalikan dengan banyak satuan yang diminta.",
-  "rule": "\\frac xa=\\frac cd\\implies x=a\\times\\frac cd\\quad(a,d\\ne0)",
-  "trap": "Saat mengalikan kedua ruas, perhatikan pecahan mana yang menyatakan nilai per satuan.",
+  "idea": "Pada perbandingan senilai, kedua besaran berubah dengan faktor pengali yang sama. Jika penyebut menjadi $k$ kali lipat, pembilang juga menjadi $k$ kali lipat. Secara umum, kalikan pecahan pembanding dengan penyebut yang dicari.",
+  "rule": "\\frac{x}{dk}=\\frac{c}{d}\\implies x=ck,\\qquad \\frac{x}{a}=\\frac{c}{d}\\implies x=a\\times\\frac{c}{d}",
+  "trap": "Perbandingan senilai berlaku jika kedua besaran dikali faktor yang sama, bukan ditambah bilangan tetap.",
   "ex": 1
 }

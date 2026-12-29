@@ -30,7 +30,7 @@
           "do": "Hitung perubahan tegak",
           "line": "\\Delta y=#d#-(#b#)=#d-b#",
           "skill": "a_neg_sub",
-          "why": "Jika titik kedua lebih rendah, selisih ini negatif.",
+          "why": "Mulai dari titik yang sama seperti pada $\\Delta x$. Kalau titik kedua lebih rendah, hasilnya negatif.",
           "ask": "Berapa perubahan $y$ dengan urutan yang sama?",
           "a": "d-b",
           "l": "\\Delta y ="
@@ -55,8 +55,8 @@
         "a": [
           -3,
           -1,
-          1,
-          2
+          2,
+          5
         ],
         "b": [
           -4,
@@ -64,6 +64,7 @@
           5
         ],
         "c": [
+          -2,
           3,
           4,
           6
@@ -72,6 +73,47 @@
           -2,
           2,
           7
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana perhitungan yang benar untuk kemiringan garis melalui $(#a#, #b#)$ dan $(#c#, #d#)$?",
+      "right": "$\\dfrac{#d#-#b#}{#c#-#a#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{#d#-#b#}{#a#-#c#}$",
+          "a_neg_sub",
+          "Di atas mulai dari titik kedua, di bawah mulai dari titik pertama. Urutannya harus sama."
+        ],
+        [
+          "$\\dfrac{#c#-#a#}{#d#-#b#}$",
+          "",
+          "Pecahan ini terbalik. Perubahan $y$ ada di pembilang."
+        ]
+      ],
+      "where": "abs(d-b)!=abs(c-a)",
+      "msg": "Pembilang dan penyebut sama-sama titik kedua dikurangi titik pertama.",
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          6
+        ],
+        "c": [
+          5,
+          7,
+          8
+        ],
+        "d": [
+          2,
+          3,
+          9
         ]
       }
     }

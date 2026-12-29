@@ -8,7 +8,7 @@
       "bad": {
         "r": [
           "",
-          "Ubah dulu ke derajat: $\\frac{\\pi}{#b#}$ sama dengan $#180/b#^\\circ$. Berapa $\\sin#180/b#^\\circ$?"
+          "#s:'Di $\\\\frac{\\\\pi}{4}$, $x=y$ sehingga $\\\\sin\\\\frac{\\\\pi}{4}=\\\\frac{\\\\sqrt2}{2}$.' if b==4 else 'Jangan tertukar $\\\\frac{\\\\pi}{6}$ dan $\\\\frac{\\\\pi}{3}$; di kuadran I, nilai $\\\\sin$ naik.'#"
         ],
         "Rational(1,b)": [
           "d_trig_fn",
@@ -52,7 +52,7 @@
       "bad": {
         "r": [
           "",
-          "Ubah dulu ke derajat: $\\frac{\\pi}{#b#}$ sama dengan $#180/b#^\\circ$. Berapa $\\cos#180/b#^\\circ$?"
+          "#s:'Di $\\\\frac{\\\\pi}{4}$, $x=y$ sehingga $\\\\cos\\\\frac{\\\\pi}{4}=\\\\frac{\\\\sqrt2}{2}$.' if b==4 else 'Jangan tertukar $\\\\frac{\\\\pi}{6}$ dan $\\\\frac{\\\\pi}{3}$; di kuadran I, nilai $\\\\cos$ turun.'#"
         ],
         "Rational(1,b)": [
           "d_trig_fn",
@@ -104,16 +104,17 @@
       },
       "steps": [
         {
-          "do": "Cari sin dan cos",
-          "line": "\\sin\\frac{\\pi}{#b#}=#sin(pi/b)#,\\quad\\cos\\frac{\\pi}{#b#}=#cos(pi/b)#",
+          "do": "Baca koordinat (cos, sin)",
+          "line": "P\\left(\\frac{\\pi}{#b#}\\right)=\\left(#cos(pi/b)#,\\,#sin(pi/b)#\\right)",
           "skill": "d_special",
-          "why": "$\\frac{\\pi}{#b#}$ radian sama dengan $#180/b#^\\circ$.",
-          "ask": "Berapa koordinat titik pada sudut $#180/b#^\\circ$?"
+          "why": "Koordinat lingkaran satuan adalah $(\\cos t,\\sin t)$, dengan $\\frac{\\pi}{#b#}=#180/b#^\\circ$.",
+          "ask": "Berapa koordinat $(\\cos t,\\sin t)$ pada sudut $\\frac{\\pi}{#b#}$?"
         },
         {
-          "do": "Bagi",
+          "do": "Bagi sin dengan cos",
+          "line": "\\tan\\frac{\\pi}{#b#}=\\frac{#sin(pi/b)#}{#cos(pi/b)#}=#tan(pi/b)#",
           "skill": "a_fr_div",
-          "why": "Penyebut $2$ pada keduanya saling menghapus.",
+          "why": "$\\tan t=\\frac{\\sin t}{\\cos t}$; penyebut $2$ pada keduanya saling menghapus.",
           "ask": "Berapa $\\sin$ dibagi $\\cos$?",
           "a": "tan(pi/b)",
           "l": "\\tan\\frac{\\pi}{#b#} ="

@@ -28,7 +28,9 @@
           "line": "#a#\\cdot#s#-#b#=#a*s#-#b#",
           "skill": "b_eval",
           "why": "Persamaan adalah pertanyaan: untuk $x$ berapa kedua ruas sama?",
-          "ask": "Berapa ruas kiri kalau $x$ diganti pilihan ini?"
+          "ask": "Berapa ruas kiri kalau $x$ diganti pilihan ini?",
+          "a": "a*s-b",
+          "l": "#a#\\cdot#s#-#b# ="
         },
         {
           "do": "Bandingkan kedua ruas",
@@ -42,6 +44,54 @@
         "a": "2..5",
         "b": "3..9",
         "s": "4..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apakah $x = #s#$ penyelesaian $#a#x - #b# = #a*(s+t[2])-b#$?",
+      "right": "#s:t[0]#",
+      "wrongs": [
+        [
+          "#s:t[1]#",
+          "",
+          "Masukkan $x=#s#$ ke ruas kiri. Hasilnya $#a*s-b#$. Apakah sama dengan ruas kanan?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Masukkan ke ruas kiri",
+          "skill": "b_eval",
+          "why": "Penyelesaian harus membuat ruas kiri sama dengan ruas kanan.",
+          "ask": "Berapa ruas kiri kalau $x=#s#$?",
+          "a": "a*s-b",
+          "l": "#a#\\cdot#s#-#b# ="
+        },
+        {
+          "do": "Bandingkan kedua ruas",
+          "line": "#a*s-b##s:t[3]##a*(s+t[2])-b#",
+          "skill": "a_equals",
+          "why": "$x=#s#$ adalah penyelesaian hanya kalau kedua ruas bernilai sama.",
+          "ask": "Apakah nilainya sama dengan ruas kanan?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..7",
+        "s": "2..7",
+        "t": [
+          [
+            "Ya",
+            "Tidak",
+            0,
+            "="
+          ],
+          [
+            "Tidak",
+            "Ya",
+            1,
+            "\\ne "
+          ]
+        ]
       }
     }
   ]

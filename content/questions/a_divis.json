@@ -4,92 +4,406 @@
     {
       "kind": "mc",
       "prompt": "Bilangan mana yang habis dibagi $3$?",
-      "right": "$#3*a#$",
+      "right": "$#n#$",
       "wrongs": [
         [
-          "$#3*a+1#$",
+          "$#u#$",
           "",
-          "Bilangan ini satu lebihnya dari $#3*a#$, kelipatan $3$."
+          "Jumlah angkanya $#U#$. Apakah $#U#$ kelipatan $3$?"
         ],
         [
-          "$#3*a+2#$",
+          "$#v#$",
           "",
-          "Tambahkan satu. Kalau hasilnya kelipatan $3$, apakah bilangan semula juga kelipatan $3$?"
+          "Coba jumlahkan angkanya. Hasilnya $#V#$, bersisa $#V%3#$ kalau dibagi $3$."
         ],
         [
-          "$#3*a-2#$",
+          "$#w#$",
           "",
-          "Coba jumlahkan angkanya. Jumlahnya bersisa satu saat dibagi $3$."
+          "Angka satuan tidak menentukan di sini. Jumlah semua angkanya $#W#$, tidak habis dibagi $3$."
         ]
       ],
       "let": {
-        "D": "floor(3*a/100)+floor(3*a/10)%10+(3*a)%10"
+        "n": "3*a",
+        "u": "n+o[0]",
+        "v": "n+o[1]",
+        "w": "n+o[2]",
+        "D": "floor((n)/100)+floor((n)/10)%10+(n)%10",
+        "U": "floor((u)/100)+floor((u)/10)%10+(u)%10",
+        "V": "floor((v)/100)+floor((v)/10)%10+(v)%10",
+        "W": "floor((w)/100)+floor((w)/10)%10+(w)%10"
       },
       "steps": [
         {
-          "do": "Jumlahkan angka",
-          "line": "#floor(3*a/100)#+#floor(3*a/10)%10#+#3*a%10#=#D#",
+          "do": "Jumlahkan angkanya",
+          "line": "#floor(n/100)#+#floor(n/10)%10#+#n%10#=#D#",
           "skill": "a_add",
-          "why": "Mengganti setiap ratusan dan puluhan dengan satu satuan hanya membuang kelipatan $3$.",
-          "ask": "Berapa jumlah angka pada $#3*a#$?",
+          "why": "$100$ dan $10$ bersisa $1$ kalau dibagi $3$. Jadi sisa $#n#$ sama dengan sisa jumlah angkanya.",
+          "ask": "Berapa jumlah angka pada $#n#$?",
           "a": "D",
-          "l": "#floor(3*a/100)#+#floor(3*a/10)%10#+#3*a%10# ="
+          "l": "#floor(n/100)#+#floor(n/10)%10#+#n%10# ="
         },
         {
-          "do": "Uji jumlah",
-          "line": "#D#=3\\times#D/3#",
-          "why": "Jumlah angkanya habis dibagi $3$, jadi $#3*a#$ juga habis dibagi $3$.",
-          "ask": "Apakah jumlahnya kelipatan $3$?"
+          "do": "Uji jumlahnya",
+          "why": "Jumlah angkanya habis dibagi $3$, jadi $#n#$ juga habis dibagi $3$.",
+          "ask": "Berapa $#D#\\div3$?",
+          "line": "#D#\\div3=#D/3#",
+          "a": "D/3",
+          "l": "#D#\\div3 ="
         }
       ],
       "params": {
-        "a": "41..330"
+        "a": "41..330",
+        "o": [
+          [
+            -4,
+            -2,
+            -1
+          ],
+          [
+            -2,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            -5,
+            2,
+            4
+          ],
+          [
+            -4,
+            -1,
+            5
+          ]
+        ]
+      },
+      "first": {
+        "a": 114,
+        "o": [
+          -1,
+          1,
+          2
+        ]
       }
     },
     {
       "kind": "mc",
       "prompt": "Bilangan mana yang habis dibagi $9$?",
-      "right": "$#9*a#$",
+      "right": "$#n#$",
       "wrongs": [
         [
-          "$#9*a+3#$",
+          "$#u#$",
           "",
-          "Kelipatan $3$ ini berjarak $3$ dari $#9*a#$. Kelipatan $9$ berikutnya berjarak berapa?"
+          "Jumlah angkanya $#U#$. Itu kelipatan $3$, tetapi apakah kelipatan $9$?"
         ],
         [
-          "$#9*a-3#$",
+          "$#v#$",
           "",
-          "Kalau ditambah $3$ hasilnya kelipatan $9$. Mungkinkah keduanya kelipatan $9$?"
+          "Coba jumlahkan angkanya. Hasilnya $#V#$, bersisa $#V%9#$ kalau dibagi $9$."
         ],
         [
-          "$#10*a+9#$",
+          "$#w#$",
           "",
-          "Angka terakhir $9$ saja belum cukup. Jumlahkan semua angkanya."
+          "Angka terakhir $9$ saja belum cukup. Jumlah semua angkanya $#W#$."
         ]
       ],
       "let": {
-        "D": "floor(9*a/100)+floor(9*a/10)%10+(9*a)%10"
+        "n": "9*a",
+        "u": "n+o[0]",
+        "v": "n+o[1]",
+        "w": "10*(a-k)+9",
+        "D": "floor((n)/100)+floor((n)/10)%10+(n)%10",
+        "U": "floor((u)/100)+floor((u)/10)%10+(u)%10",
+        "V": "floor((v)/100)+floor((v)/10)%10+(v)%10",
+        "W": "floor((w)/100)+floor((w)/10)%10+(w)%10"
       },
-      "where": "a%9!=0",
+      "where": "a%9!=0 and (a-k)%9!=0 and a-k>=10",
       "steps": [
         {
-          "do": "Jumlahkan angka",
-          "line": "#floor(9*a/100)#+#floor(9*a/10)%10#+#9*a%10#=#D#",
+          "do": "Jumlahkan angkanya",
+          "line": "#floor(n/100)#+#floor(n/10)%10#+#n%10#=#D#",
           "skill": "a_add",
-          "why": "Selisih antara bilangan dan jumlah angkanya selalu kelipatan $9$.",
-          "ask": "Berapa jumlah angka pada $#9*a#$?",
+          "why": "$100$ dan $10$ bersisa $1$ kalau dibagi $9$. Jadi sisa $#n#$ sama dengan sisa jumlah angkanya.",
+          "ask": "Berapa jumlah angka pada $#n#$?",
           "a": "D",
-          "l": "#floor(9*a/100)#+#floor(9*a/10)%10#+#9*a%10# ="
+          "l": "#floor(n/100)#+#floor(n/10)%10#+#n%10# ="
         },
         {
-          "do": "Uji jumlah",
-          "line": "#D#=9\\times#D/9#",
-          "why": "Jumlah angkanya habis dibagi $9$, jadi $#9*a#$ juga habis dibagi $9$.",
-          "ask": "Apakah jumlah itu kelipatan $9$?"
+          "do": "Uji jumlahnya",
+          "why": "Jumlah angkanya habis dibagi $9$, jadi $#n#$ juga habis dibagi $9$.",
+          "ask": "Berapa $#D#\\div9$?",
+          "line": "#D#\\div9=#D/9#",
+          "a": "D/9",
+          "l": "#D#\\div9 ="
         }
       ],
       "params": {
-        "a": "14..99"
+        "a": "14..99",
+        "k": [
+          0,
+          12
+        ],
+        "o": [
+          [
+            -3,
+            -6
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            -3
+          ]
+        ]
+      },
+      "first": {
+        "a": 38,
+        "k": 12,
+        "o": [
+          -3,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $2$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#n+o[0]#$",
+          "",
+          "Satuannya $#(n+o[0])%10#$. Genap atau ganjil?"
+        ],
+        [
+          "$#n+o[1]#$",
+          "",
+          "Satuannya $#(n+o[1])%10#$, ganjil. Bilangan yang habis dibagi $2$ satuannya genap."
+        ],
+        [
+          "$#z#$",
+          "",
+          "Angka $#z%10#$ di satuannya ganjil. Angka genap di depannya tidak berpengaruh."
+        ]
+      ],
+      "let": {
+        "n": "2*h",
+        "z": "200*g+40+s"
+      },
+      "steps": [
+        {
+          "do": "Lihat satuannya",
+          "line": "#n#\\to #n%10#",
+          "skill": "a_place",
+          "why": "$#n%10#$ genap, jadi $#n#$ habis dibagi $2$.",
+          "ask": "Berapa angka satuan dari $#n#$?",
+          "a": "n%10",
+          "l": "\\text{Satuan }#n# ="
+        }
+      ],
+      "params": {
+        "h": "61..480",
+        "g": "1..4",
+        "s": [
+          1,
+          3,
+          7,
+          9
+        ],
+        "o": [
+          [
+            -3,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            -1,
+            5
+          ]
+        ]
+      },
+      "first": {
+        "h": 179,
+        "g": 2,
+        "s": 7,
+        "o": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $5$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#n+o[0]#$",
+          "",
+          "Satuannya $#(n+o[0])%10#$. Untuk $5$, satuannya harus $0$ atau $5$."
+        ],
+        [
+          "$#n+o[1]#$",
+          "",
+          "Coba bagi dengan $5$. Sisanya $#(n+o[1])%5#$."
+        ],
+        [
+          "$#z#$",
+          "",
+          "Angka $5$ di sini ada di puluhan. Yang dilihat satuannya, yaitu $#s#$."
+        ]
+      ],
+      "let": {
+        "n": "5*h",
+        "z": "100*g+50+s"
+      },
+      "steps": [
+        {
+          "do": "Lihat satuannya",
+          "line": "#n#\\to #n%10#",
+          "skill": "a_place",
+          "why": "Satuannya $#n%10#$, jadi $#n#$ habis dibagi $5$.",
+          "ask": "Berapa angka satuan dari $#n#$?",
+          "a": "n%10",
+          "l": "\\text{Satuan }#n# ="
+        }
+      ],
+      "params": {
+        "h": "21..198",
+        "g": "1..9",
+        "s": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "o": [
+          [
+            -3,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            -4,
+            -1
+          ],
+          [
+            -2,
+            3
+          ]
+        ]
+      },
+      "first": {
+        "h": 67,
+        "g": 3,
+        "s": 2,
+        "o": [
+          -4,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang habis dibagi $10$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#n+o[0]#$",
+          "",
+          "Satuannya $5$, jadi habis dibagi $5$. Untuk $10$, satuannya harus $0$."
+        ],
+        [
+          "$#n+o[1]#$",
+          "",
+          "Bilangan ini genap, tetapi sisanya $#(n+o[1])%10#$ kalau dibagi $10$."
+        ],
+        [
+          "$#z#$",
+          "",
+          "Angka $0$ di sini ada di puluhan. Yang dilihat satuannya, yaitu $#s#$."
+        ]
+      ],
+      "let": {
+        "n": "10*h",
+        "z": "100*g+s"
+      },
+      "where": "h%10!=0",
+      "steps": [
+        {
+          "do": "Lihat satuannya",
+          "line": "#n#\\to #n%10#",
+          "skill": "a_place",
+          "why": "Satuannya $0$, jadi $#n#$ habis dibagi $10$.",
+          "ask": "Berapa angka satuan dari $#n#$?",
+          "a": "n%10",
+          "l": "\\text{Satuan }#n# ="
+        }
+      ],
+      "params": {
+        "h": "11..98",
+        "g": "1..9",
+        "s": "1..9",
+        "o": [
+          [
+            -5,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            -5,
+            -2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            -5,
+            -6
+          ]
+        ]
+      },
+      "first": {
+        "h": 34,
+        "g": 3,
+        "s": 4,
+        "o": [
+          5,
+          2
+        ]
       }
     }
   ]

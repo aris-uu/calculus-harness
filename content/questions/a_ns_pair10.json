@@ -30,7 +30,7 @@
         {
           "do": "Jumlahkan isi kurungnya",
           "boxes": "[[p]]+[[b]]",
-          "why": "Satuan $#a%10#$ dan $#c%10#$ berjumlah $10$. Urutan penjumlahan boleh diubah, jadi keduanya boleh dihitung lebih dulu.",
+          "why": "Satuan $#a%10#$ dan $#c%10#$ berjumlah $10$, jadi hasilnya kelipatan $10$.",
           "ask": "Tulis jumlahnya, lalu bilangan yang tersisa."
         },
         {
@@ -111,8 +111,8 @@
         {
           "do": "Jumlahkan kedua kurung",
           "boxes": "[[100]]+[[q]]",
-          "why": "Satuannya berjumlah $10$ dan puluhannya berjumlah $90$.",
-          "ask": "Kurung pertama dulu."
+          "why": "$#a#+#c#=100$ dan $#b#+#d#=#q#$.",
+          "ask": "Tulis jumlah kurung pertama, lalu kurung kedua."
         },
         {
           "do": "Jumlahkan pasangannya",

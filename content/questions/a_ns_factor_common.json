@@ -31,7 +31,7 @@
           "do": "Jumlahkan isi kurungnya",
           "boxes": "[[a]]\\times[[p]]",
           "skill": "a_add",
-          "why": "Satuannya berjumlah $10$, jadi hasilnya bulat.",
+          "why": "Satuan $#b#$ dan $#c#$ berjumlah $10$, jadi hasilnya kelipatan $10$.",
           "ask": "Tulis faktor yang sama, lalu jumlahnya."
         },
         {
@@ -109,7 +109,7 @@
           "do": "Kurangkan isi kurungnya",
           "boxes": "[[a]]\\times[[s]]",
           "skill": "a_sub",
-          "why": "Satuan keduanya sama, jadi selisihnya bulat.",
+          "why": "Satuan $#b#$ dan $#c#$ sama, jadi selisihnya kelipatan $10$.",
           "ask": "Tulis faktor yang sama, lalu selisihnya."
         },
         {

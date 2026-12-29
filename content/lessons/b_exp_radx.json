@@ -1,7 +1,7 @@
 {
   "skill": "b_exp_radx",
   "idea": "Kerjakan dua langkah berurutan. Akar menjadi pangkat pecahan, lalu naik dari penyebut membuat pangkatnya negatif.",
-  "rule": "\\frac{1}{\\sqrt x}=\\frac{1}{x^{1/2}}=x^{-1/2}",
+  "rule": "\\frac{1}{\\sqrt x}=\\frac{1}{x^{1/2}}=x^{-1/2}\\quad(x>0)",
   "ex": 2,
   "trap": "Yang berganti tanda adalah pangkatnya. Pecahannya tidak dibalik."
 }

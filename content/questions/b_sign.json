@@ -124,6 +124,125 @@
         "a": "1..5",
         "b": "1..6"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Saat $x$ melewati $#a#$ dari kiri ke kanan, tanda dari $#s:r[0]#(x - #a#)#s:r[1]#(x - #a+d#)$",
+      "right": "#s:r[2]#",
+      "wrongs": [
+        [
+          "#s:r[3]#",
+          "a_neg_mul",
+          "#s:r[5]#"
+        ],
+        [
+          "#s:r[4]#",
+          "",
+          "Di dekat $x=#a#$, berapa kira-kira $x-#a+d#$? Kalikan tandanya dengan tanda faktor lainnya."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa faktor sisanya",
+          "line": "x-#a+d#\\approx-#d#<0",
+          "skill": "b_eval",
+          "why": "Titik nolnya di $#a+d#$, jadi di dekat $#a#$ tandanya tidak berubah.",
+          "ask": "Apa tanda $x-#a+d#$ di dekat $x=#a#$?"
+        },
+        {
+          "do": "Gabungkan tandanya",
+          "line": "#s:r[6]#",
+          "skill": "a_neg_mul",
+          "why": "#s:r[7]#",
+          "ask": "Apa tanda hasil kalinya di kiri dan di kanan $#a#$?"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "d": "2..4",
+        "r": [
+          [
+            "",
+            "^2",
+            "Tetap negatif",
+            "Berubah dari $-$ ke $+$",
+            "Tetap positif",
+            "Faktor yang nol di sini dikuadratkan. Apakah tanda kuadratnya berubah?",
+            "(+)(-)=-\\ \\text{ di kedua sisi}",
+            "Kuadratnya positif di kedua sisi, dan faktor sisanya negatif."
+          ],
+          [
+            "",
+            "",
+            "Berubah dari $+$ ke $-$",
+            "Berubah dari $-$ ke $+$",
+            "Tetap negatif",
+            "Di kiri, kedua kurungnya negatif. Apa tanda hasil kalinya?",
+            "(-)(-)=+\\ \\text{ lalu }\\ (+)(-)=-",
+            "Kurung pertama berganti dari negatif ke positif. Faktor sisanya tetap negatif."
+          ],
+          [
+            "-",
+            "",
+            "Berubah dari $-$ ke $+$",
+            "Berubah dari $+$ ke $-$",
+            "Tetap positif",
+            "Kedua kurungnya sudah benar. Tanda minus di depan membalik semuanya.",
+            "-(-)(-)=-\\ \\text{ lalu }\\ -(+)(-)=+",
+            "Tanda minus di depan membalik kedua tanda."
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "signs",
+      "prompt": "Lengkapi tabel tanda untuk $#s:r[0]#(x + #a#)(x - #b#)$.",
+      "points": [
+        "-a",
+        "b"
+      ],
+      "rows": [
+        [
+          "$x + #a#$",
+          "-++",
+          "0+"
+        ],
+        [
+          "$x - #b#$",
+          "--+",
+          "-0"
+        ],
+        [
+          "$#s:r[0]#(x + #a#)(x - #b#)$",
+          {
+            "$gen": "outer_signs",
+            "args": {
+              "key": "k"
+            }
+          },
+          "00"
+        ]
+      ],
+      "msg": "Setiap kurung hanya berganti tanda di titik nolnya sendiri. Baris terakhir mengalikan tanda di atasnya#s:r[2]#",
+      "let": {
+        "k": "r[1]"
+      },
+      "params": {
+        "a": "1..5",
+        "b": "1..5",
+        "r": [
+          [
+            "",
+            1,
+            "."
+          ],
+          [
+            "-",
+            -1,
+            ", lalu membaliknya karena ada minus di depan."
+          ]
+        ]
+      }
     }
   ]
 }

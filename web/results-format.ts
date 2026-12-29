@@ -66,8 +66,10 @@ function variant(v: any) {
   if (!fields(v,"p f g st hints msg w a l un form pos bad o t m e ok lines fix items extra r x rows lo hi task") ||
     !str(v.p,8192) || (v.f !== undefined && !str(v.f,16384)) || (v.g !== undefined && !plotSpec(v.g)) || (v.msg !== undefined && !str(v.msg,8192)) ||
     (v.hints !== undefined && !list(v.hints, s => str(s, 4096), 16)) ||
-    (v.st !== undefined && !list(v.st,s => fields(s,"d x a l k w q") && str(s.x,4096) && str(s.d,4096) &&
-      Object.values(s).every(v => str(v,4096)))) || (v.l !== undefined && !strings(v.l)) ||
+    (v.st !== undefined && !list(v.st, s => fields(s, "d x a l k w q b ba m") && str(s.x, 4096) && str(s.d, 4096) &&
+      ["a", "l", "k", "w", "q", "b"].every(k => s[k] === undefined || str(s[k], 4096)) &&
+      (s.ba === undefined || list(s.ba, t => str(t, 4096), 16)) &&
+      (s.m === undefined || s.m === 1))) || (v.l !== undefined && !strings(v.l)) ||
     (v.bad !== undefined && !list(v.bad,b => strings(b) && b.length >= 2 && b.length <= 3))) return false;
   if (Object.hasOwn(v, "a")) return strings(v.a) && v.a.length > 0;
   if (Object.hasOwn(v, "o")) return strings(v.o) && v.o.length > 1;

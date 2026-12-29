@@ -27,7 +27,7 @@
           "do": "Hapus faktor bersama",
           "skill": "a_fr_simp",
           "why": "$x^{#b#}$ dibagi $x^{#b#}$ adalah $1$.",
-          "ask": "Berapa faktor $x$ yang tersisa di atas?",
+          "ask": "Bagaimana menulis sisanya sebagai satu pangkat $x$?",
           "a": "x**(a-b)",
           "l": "\\frac{x^{#a#}}{x^{#b#}} ="
         }
@@ -41,7 +41,8 @@
           12
         ],
         "b": "2..4"
-      }
+      },
+      "form": "singlepow"
     }
   ]
 }

@@ -123,17 +123,18 @@
           "l": "\\sin x ="
         },
         {
-          "do": "Cari sudut pertama",
+          "do": "Cari sudut terkecil",
           "skill": "d_ref",
           "why": "$\\sin$ positif di kuadran I dan II, negatif di kuadran III dan IV.",
-          "ask": "Sudut mana yang cocok?",
+          "ask": "Sudut terkecil mana pada $[0,2\\pi)$ yang cocok?",
           "a": "pi*r[1]",
           "l": "x_1 ="
         },
         {
           "do": "Cari pasangannya",
-          "why": "Pencerminan terhadap sumbu-$y$ tidak mengubah koordinat $y$.",
-          "ask": "Titik mana lagi yang tingginya sama?",
+          "line": "x_2=\\pi-#pi*r[1]##s:'' if r[1]<1 else '+2\\\\pi'#=#pi*r[2]#",
+          "why": "#s:'Pencerminan terhadap sumbu-$y$ memberi $\\\\pi-x_1$.' if r[1]<1 else 'Karena $\\\\pi-x_1<0$, tambah $2\\\\pi$ agar hasilnya masuk ke $[0,2\\\\pi)$.'#",
+          "ask": "Titik mana lagi pada $[0,2\\pi)$ yang tingginya sama?",
           "a": "pi*r[2]",
           "l": "x_2 ="
         }

@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "$\\dfrac{1}{#s:r[0]#}$ sama dengan",
+      "prompt": "$\\dfrac{1}{#s:r[0]#}$ untuk $#v# > 0$ sama dengan",
       "right": "$#v#^{-1/#r[1]#}$",
       "wrongs": [
         [
@@ -26,17 +26,17 @@
       "steps": [
         {
           "do": "Ubah akarnya",
-          "line": "\\frac{1}{#s:r[0]#}=\\frac{1}{#v#^{1/#r[1]#}}",
           "skill": "b_exp_fr",
           "why": "Jenis akarnya menjadi penyebut pangkat.",
-          "ask": "Pangkat berapa yang sama dengan akar itu?"
+          "ask": "Pangkat berapa yang sama dengan akar itu?",
+          "boxes": "\\frac{1}{#s:r[0]#}=\\frac{1}{#v#^{[[(1/r[1])]]}}"
         },
         {
           "do": "Naikkan ke pembilang",
-          "line": "#v#^{-1/#r[1]#}",
           "skill": "b_exp_negx",
           "why": "Hanya tandanya yang berganti.",
-          "ask": "Apa yang berubah saat pangkat naik dari penyebut?"
+          "ask": "Menjadi berapa pangkatnya saat naik dari penyebut?",
+          "boxes": "\\frac{1}{#v#^{1/#r[1]#}}=#v#^{[[(-1/r[1])]]}"
         }
       ],
       "params": {
@@ -97,7 +97,7 @@
     },
     {
       "kind": "mc",
-      "prompt": "$\\dfrac{#a#}{\\sqrt[#n#]{x^#m#}}$ sama dengan",
+      "prompt": "$\\dfrac{#a#}{\\sqrt[#n#]{x^#m#}}$ untuk $x > 0$ sama dengan",
       "right": "$#a#x^{-#m#/#n#}$",
       "wrongs": [
         [
@@ -120,17 +120,17 @@
       "steps": [
         {
           "do": "Ubah akarnya",
-          "line": "\\frac{#a#}{x^{#m#/#n#}}",
           "skill": "b_exp_fr",
           "why": "$#m#$ tetap menjadi pembilang pangkat, dan jenis akar $#n#$ menjadi penyebutnya.",
-          "ask": "Bagaimana menulis akar itu sebagai pangkat pecahan?"
+          "ask": "Pangkat pecahan berapa yang sama dengan akar itu?",
+          "boxes": "\\frac{#a#}{\\sqrt[#n#]{x^{#m#}}}=\\frac{#a#}{x^{[[Rational(m,n)]]}}"
         },
         {
           "do": "Naikkan ke pembilang",
-          "line": "#a#x^{-#m#/#n#}",
           "skill": "b_exp_negx",
           "why": "Bentuk seperti ini siap diturunkan dengan aturan pangkat.",
-          "ask": "Faktor mana yang pindah, dan apa yang berubah?"
+          "ask": "Menjadi berapa pangkatnya saat naik dari penyebut?",
+          "boxes": "\\frac{#a#}{x^{#m#/#n#}}=#a#x^{[[-Rational(m,n)]]}"
         }
       ],
       "params": {

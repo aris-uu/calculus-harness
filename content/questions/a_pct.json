@@ -18,19 +18,19 @@
       "form": "decimal",
       "steps": [
         {
-          "do": "Tulis pecahan",
+          "do": "Ubah ke per seratus",
           "line": "#p#\\%=\\frac{#p#}{100}",
-          "why": "Satu persen menyatakan satu dari seratus bagian.",
-          "ask": "Apa penyebut yang dinyatakan oleh tanda persen?",
-          "a": "p/100",
-          "l": "#p#\\% ="
+          "why": "Persen berarti per seratus, jadi $#p#\\%$ sama dengan $#p#$ dibagi $100$.",
+          "ask": "Tanda persen berarti dibagi berapa?",
+          "a": "100",
+          "l": "\\text{Penyebut} ="
         },
         {
           "do": "Ubah ke desimal",
           "line": "\\frac{#p#}{100}=#d:p/100#",
           "skill": "a_dec_fr",
-          "why": "Dua kali pembagian dengan sepuluh menggeser koma dua tempat ke kiri.",
-          "ask": "Di mana letak koma setelah dibagi seratus?",
+          "why": "Membagi dengan $100$ menggeser koma dua tempat ke kiri.",
+          "ask": "Berapa nilainya dalam desimal?",
           "a": "Rational(p,100)",
           "l": "\\frac{#p#}{100} ="
         }
@@ -59,6 +59,104 @@
           150,
           175,
           250
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#d:p/100#$ sama dengan berapa persen?",
+      "ans": "p",
+      "bad": {
+        "Rational(p,10)": [
+          "",
+          "Kamu baru mengalikannya dengan $10$. Karena $1=100\\%$, kalikan dengan $100$."
+        ],
+        "Rational(p,100)": [
+          "",
+          "Itu masih bentuk desimalnya. Kalikan dengan $100$ untuk mengubah ke persen."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan seratus",
+          "line": "#d:p/100#\\times100\\%=#p#\\%",
+          "skill": "a_place",
+          "why": "Karena $1=100\\%$, mengalikan desimal dengan $100$ menggeser koma dua tempat ke kanan.",
+          "ask": "Berapa hasilnya setelah $#d:p/100#$ dikali $100$?",
+          "a": "p",
+          "l": "#d:p/100#\\times100 ="
+        }
+      ],
+      "params": {
+        "p": [
+          3,
+          5,
+          8,
+          12,
+          15,
+          25,
+          35,
+          45,
+          60,
+          75,
+          84,
+          120,
+          150,
+          240
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tulis $#p#\\%$ sebagai pecahan paling sederhana.",
+      "ans": "Rational(p,100)",
+      "bad": {
+        "Rational(p,10)": [
+          "",
+          "Itu membagi dengan $10$. Persen berarti per seratus."
+        ],
+        "p": [
+          "",
+          "Hilangkan tanda persen dengan membagi $#p#$ oleh $100$."
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Tulis per seratus",
+          "line": "#p#\\%=\\frac{#p#}{100}",
+          "why": "Persen berarti per seratus.",
+          "ask": "Tanda persen berarti penyebutnya berapa?",
+          "a": "100",
+          "l": "\\text{Penyebut} ="
+        },
+        {
+          "do": "Sederhanakan pecahan",
+          "line": "\\frac{#p#}{100}=#Rational(p,100)#",
+          "skill": "a_fr_simp",
+          "why": "Bagi pembilang dan penyebut dengan FPB-nya sampai paling sederhana.",
+          "ask": "Berapa bentuk paling sederhana dari $\\frac{#p#}{100}$?",
+          "a": "Rational(p,100)",
+          "l": "\\frac{#p#}{100} ="
+        }
+      ],
+      "params": {
+        "p": [
+          4,
+          5,
+          8,
+          12,
+          15,
+          20,
+          25,
+          35,
+          40,
+          45,
+          60,
+          75,
+          80,
+          125,
+          150
         ]
       }
     }

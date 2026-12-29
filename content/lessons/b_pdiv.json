@@ -1,7 +1,7 @@
 {
   "skill": "b_pdiv",
-  "idea": "Caranya sama dengan pembagian bersusun biasa. Bagi suku tertinggi, kalikan kembali dengan pembagi, kurangkan, lalu ulangi dengan sisanya.",
+  "idea": "Caranya sama dengan pembagian bersusun biasa. Bagi suku tertinggi, kalikan kembali dengan pembagi, kurangkan, lalu ulangi dengan sisanya. Kalau ada pangkat yang tidak muncul, tulis dulu dengan koefisien $0$.",
   "rule": "p(x)=(x-a)\\,q(x)+\\text{sisa}",
-  "trap": "Saat mengurangkan, semua tanda suku yang dikurangkan berbalik.",
+  "trap": "Saat mengurangkan, semua tanda suku yang dikurangkan berbalik: $-x^2-(-3x^2)=2x^2$.",
   "ex": 1
 }

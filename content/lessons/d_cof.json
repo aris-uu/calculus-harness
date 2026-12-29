@@ -1,7 +1,7 @@
 {
   "skill": "d_cof",
-  "idea": "Kedua sudut lancip segitiga siku-siku berjumlah $\\frac\\pi2$. Sisi depan bagi sudut yang satu adalah sisi samping bagi yang lain, jadi $\\sin$ dan $\\cos$ bertukar.",
-  "rule": "\\sin\\theta=\\frac bc=\\cos\\alpha,\\qquad\\alpha=\\frac\\pi2-\\theta",
+  "idea": "Kedua sudut lancip segitiga siku-siku berjumlah $\\frac\\pi2$, jadi sisi depan yang satu adalah sisi samping yang lain. Di lingkaran satuan, pencerminan terhadap garis $y=x$ menukar koordinat, sehingga rumus ini berlaku untuk semua sudut.",
+  "rule": "\\begin{aligned}\\sin\\left(\\frac\\pi2-x\\right)&=\\cos x\\\\\\cos\\left(\\frac\\pi2-x\\right)&=\\sin x\\end{aligned}",
   "fig": {
     "$gen": "rtri",
     "args": {

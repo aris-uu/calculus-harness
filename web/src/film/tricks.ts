@@ -4,7 +4,7 @@ import { close, copy, hop, mark, num, op, open, pow, rel, step, type Step, type 
 
 const X = "\\times", D = "\\div";
 type Variant = { p: string; st?: { x: string }[] };
-type Make = (n: number[], v: Variant) => Step[] | undefined;
+type Make = (n: number[], v: Variant, qid: string) => Step[] | undefined;
 const ints = (s: string) => (s.match(/\d+/g) ?? []).map(Number);
 /** The next multiple of 10 above, and how far it is. */
 const up = (n: number) => 10 - n % 10;
@@ -68,13 +68,6 @@ const spread = (k: number, n: number): Step[] => {
     step(`$${k * p} ${s} ${k * q} = ${k * n}$.`, [mark("z", "z", "z", "u", "v")], num("z", k * n, "a", "u", "v")),
   ];
 };
-/** b^n as the power before it times b once more. */
-const climb = (b: number, n: number): Step[] => [
-  step(L(`$${b}^{${n}}$ itu $${n}$ kali faktor $${b}$.`, `$${b}^{${n}}$ is $${n}$ factors of $${b}$.`), [mark("g", "b", "e")], num("b", b, "a"), pow("e", n, "b")),
-  step(L(`Pisahkan satu faktor: $${b}^{${n - 1}}$ dan satu $${b}$ lagi.`, `Set one factor aside: $${b}^{${n - 1}}$ and one more $${b}$.`), [mark("g", "b", "f"), mark("h", "c", "c", "g")], num("b", b, "a"), pow("f", n - 1, "b", "e"), op("x", X), copy("b", num("c", b, "a"))),
-  step(`$${b}^{${n - 1}} = ${b ** (n - 1)}$.`, [mark("g", "p"), mark("h", "c")], num("p", b ** (n - 1), "b", "b", "f"), op("x", X), num("c", b, "a")),
-  step(`$${b ** (n - 1)} ${X} ${b} = ${b ** n}$.`, [mark("g", "z", "z", "g", "h")], num("z", b ** n, "a", "p", "c")),
-];
 /** Pairs of factors, from 2 on: 2 × 15, 3 × 10, … */
 const pairs = (m: number) => Array.from({ length: Math.floor(Math.sqrt(m)) }, (_, i) => i + 1).filter(a => m % a === 0).map(a => [a, m / a] as const);
 const search = (m: number, want: number, plus: boolean): Step[] | undefined => {
@@ -88,43 +81,19 @@ const search = (m: number, want: number, plus: boolean): Step[] | undefined => {
     }),
   ];
 };
-/** Splits off the smallest prime until only primes are left, then writes equal ones as a power. */
-const primes = (n: number): Step[] => {
-  const out: number[] = [], steps = [step(L("Bagi dengan prima terkecil yang bisa.", "Divide by the smallest prime that goes into it."), [mark("g", "r0")], num("r0", n))];
-  let rest = n, i = 0;
-  for (let p = 2; p * p <= rest;) {
-    if (rest % p) { p++; continue; }
-    const was = rest; rest /= p; out.push(p); i++;
-    steps.push(step(`$${was} = ${p} ${X} ${rest}$.`, [mark("g", `r${i}`)], ...out.flatMap((q, k) => [num(`p${k}`, q, "a", ...(k === i - 1 ? [`r${i - 1}`] : [])), op(`x${k}`, X)]), num(`r${i}`, rest, "plain", `r${i - 1}`)));
-  }
-  out.push(rest);
-  const ids = out.map((_, k) => (k < i ? `p${k}` : `r${i}`)), kinds = [...new Set(out)];
-  if (kinds.length < out.length) steps.push(step(L("Semuanya prima. Yang sama ditulis sebagai pangkat.", "All of them are prime. Equal ones become a power."), [],
-    ...kinds.flatMap((p, k) => { const own = ids.filter((_, j) => out[j] === p); return [...(k ? [op(`y${k}`, X)] : []), num(`q${k}`, p, "a", ...own), ...(own.length > 1 ? [pow(`e${k}`, own.length, "b")] : [])]; })));
-  return steps;
-};
-const digits = (n: number, by: number, first: string): Step[] => {
-  const d = String(n).split("").map(Number), t = d.reduce((a, b) => a + b, 0);
-  return [
-    step(first, [mark("g", "d0", `d${d.length - 1}`)], ...d.map((x, i) => num(`d${i}`, x, "a"))),
-    step(L("Jumlahkan angkanya.", "Add up the digits."), [mark("g", "d0", `d${d.length - 1}`)], ...d.flatMap((x, i) => [...(i ? [op(`s${i}`, "+")] : []), num(`d${i}`, x, "a")])),
-    step(`$${d.join(" + ")} = ${t}$.`, [mark("g", "t")], num("t", t, "b", ...d.map((_, i) => `d${i}`))),
-    step(L(`$${t}$ kelipatan $${by}$, jadi $${n}$ juga.`, `$${t}$ is a multiple of $${by}$, so $${n}$ is too.`), [mark("g", "u", "v")], num("u", by, "b", "t"), op("x", X), num("v", t / by, "b", "t")),
-  ];
-};
 
 const TRICKS: Record<string, Make> = {
   a_ns_pair10: pair("+"),
   a_ns_mul_pair: pair(X),
-  a_ns_cancel_add: ([a, b, c], v) => {
+  a_ns_cancel_add: ([a, b, c], v, qid) => {
     const q = c - b;
-    if (/-/.test(v.p.split("+").at(-1)!) && c === a) return [
+    if (qid.endsWith(".1") || (!/\.([23])$/.test(qid) && /-/.test(v.p.split("+").at(-1)!) && c === a)) return [
       step(L(`$${a}$ ditambah lalu dikurangi lagi.`, `$${a}$ is added, then taken away.`), [mark("u", "a"), mark("v", "c")], num("a", a, "a"), op("s1", "+"), num("b", b), op("s2", "-"), num("c", c, "a")),
       step(L("Dekatkan keduanya, beserta tandanya.", "Bring them together, each with its sign."), [mark("u", "a"), mark("v", "c")], num("a", a, "a"), hop(op("s2", "-")), hop(num("c", c, "a")), op("s1", "+"), num("b", b)),
       step(`$${a} - ${a} = 0$.`, [mark("u", "o", "o", "u", "v")], num("o", 0, "a", "a", "c"), op("s1", "+"), num("b", b)),
       step(L(`Tinggal $${b}$.`, `Only $${b}$ is left.`), [mark("u", "z")], num("z", b, "a", "o", "b")),
     ];
-    if (Math.abs(q) < 5) return [
+    if (qid.endsWith(".2") || (!qid.endsWith(".3") && Math.abs(q) < 5)) return [
       step(L(`Kurangi $${b}$, lalu tambah $${c}$. Keduanya hampir sama.`, `Take away $${b}$, then add $${c}$. They are nearly equal.`), [mark("u", "b"), mark("v", "c")], num("a", a, "a"), op("s1", "-"), num("b", b, "b"), op("s2", "+"), num("c", c, "b")),
       step(q > 0 ? L(`Perubahan totalnya hanya $+${q}$.`, `The change in total is just $+${q}$.`) : L(`Perubahan totalnya hanya $-${-q}$.`, `The change in total is just $-${-q}$.`), [mark("u", "q", "q", "u", "v")], num("a", a, "a"), q > 0 ? op("s2", "+") : op("s1", "-"), num("q", Math.abs(q), "b", "b", "c")),
       step(`$${a} ${q > 0 ? "+" : "-"} ${Math.abs(q)} = ${a + q}$.`, [mark("u", "z")], num("z", a + q, "a", "a", "q")),
@@ -136,8 +105,8 @@ const TRICKS: Record<string, Make> = {
       step(`$${a + c} - ${b} = ${a + c - b}$.`, [mark("u", "z")], num("z", a + c - b, "a", "o", "b")),
     ];
   },
-  a_ns_comp_add: ([x, y]) => {
-    if (up(x) <= 3 && y > up(x)) return regroup("+", x, y, up(x), y - up(x), L(`$${x}$ kurang $${up(x)}$ untuk menjadi $${x + up(x)}$.`, `$${x}$ needs $${up(x)}$ more to reach $${x + up(x)}$.`));
+  a_ns_comp_add: ([x, y], _, qid) => {
+    if (!qid.endsWith(".2") && up(x) <= 3 && y > up(x)) return regroup("+", x, y, up(x), y - up(x), L(`$${x}$ kurang $${up(x)}$ untuk menjadi $${x + up(x)}$.`, `$${x}$ needs $${up(x)}$ more to reach $${x + up(x)}$.`));
     const d = up(y), t = y + d;
     return [
       step(L(`$${y}$ kurang $${d}$ dari $${t}$.`, `$${y}$ is $${d}$ less than $${t}$.`), [mark("g", "y")], num("x", x), op("s", "+"), num("y", y, "a")),
@@ -158,7 +127,7 @@ const TRICKS: Record<string, Make> = {
   },
   a_ns_double_half: ([x, y]) => regroup(X, x, y, 2, y / 2, L(`$${y}$ genap, dan $${x}$ dikali dua menjadi $${2 * x}$.`, `$${y}$ is even, and $${x}$ doubles to $${2 * x}$.`)),
   a_ns_mul_5_25: ([n, m]) => {
-    const k = { 5: 2, 25: 4, 125: 8 }[m]; if (!k) return;
+    const k = { 5: 2, 25: 4, 50: 2, 125: 8 }[m]; if (!k) return;
     const P = m * k, first = step(L(`$${m}$ itu $${P} ${D} ${k}$.`, `$${m}$ is $${P} ${D} ${k}$.`), [mark("g", "m")], num("n", n, "a"), op("x", X), num("m", m, "b"));
     const split = step(L(`Ganti $${m}$ dengan $${P} ${D} ${k}$.`, `Put $${P} ${D} ${k}$ in place of $${m}$.`), [mark("g", "P", "k")], num("n", n, "a"), op("x", X), num("P", P, "b", "m"), op("d", D), num("k", k, "b", "m"));
     return n % k ? [first, split,
@@ -170,7 +139,7 @@ const TRICKS: Record<string, Make> = {
       step(`$${n / k} ${X} ${P} = ${n * m}$.`, [mark("g", "z")], num("z", n * m, "a", "u", "P"))];
   },
   a_ns_div_5_25: ([n, m]) => {
-    const k = { 5: 2, 25: 4 }[m]; if (!k) return;
+    const k = { 5: 2, 25: 4, 50: 2 }[m]; if (!k) return;
     return [
       step(L(`$${m}$ menjadi $${m * k}$ kalau dikali $${k}$.`, `$${m}$ becomes $${m * k}$ when multiplied by $${k}$.`), [mark("u", "n"), mark("v", "m")], num("n", n, "a"), op("d", D), num("m", m, "b")),
       step(L(`Kalikan keduanya dengan $${k}$. Hasil baginya tetap.`, `Multiply both by $${k}$. The quotient stays the same.`), [mark("u", "l1", "r1"), mark("v", "l2", "r2")], open("l1"), num("n", n, "a"), op("x1", X), num("k1", k), close("r1"), op("d", D), open("l2"), num("m", m, "b"), op("x2", X), num("k2", k), close("r2")),
@@ -230,95 +199,6 @@ const TRICKS: Record<string, Make> = {
       step(`$${t * t} ${s} ${2 * t} + 1 = ${n * n}$.`, [mark("g", "z", "z", "g", "h", "i")], num("z", n * n, "a", "u", "v", "o")),
     ];
   },
-  a_ns_pow2: ([, n], v) => {
-    if (v.p.includes("^n")) {
-      const N = Number(v.p.match(/= (\d+)/)?.[1]), e = Math.log2(N), k = e > 5 ? 5 : e > 3 ? 3 : e - 1;
-      return [
-        step(L(`Patokan terdekat: $2^{${k}} = ${2 ** k}$.`, `The nearest one to know: $2^{${k}} = ${2 ** k}$.`), [mark("g", "N")], num("N", N)),
-        step(`$${N} = ${2 ** k} ${X} ${2 ** (e - k)}$.`, [mark("g", "u"), mark("h", "w", "w", "g")], num("u", 2 ** k, "a", "N"), op("x", X), num("w", 2 ** (e - k), "b", "N")),
-        step(L(`$${2 ** k} = 2^{${k}}$ dan $${2 ** (e - k)} = 2^{${e - k}}$.`, `$${2 ** k} = 2^{${k}}$ and $${2 ** (e - k)} = 2^{${e - k}}$.`), [mark("g", "a", "i"), mark("h", "b", "j")], num("a", 2, "a", "u"), pow("i", k, "a", "u"), op("x", X), num("b", 2, "b", "w"), pow("j", e - k, "b", "w")),
-        step(L(`Jumlahkan pangkatnya: $${k} + ${e - k} = ${e}$.`, `Add the exponents: $${k} + ${e - k} = ${e}$.`), [mark("g", "c", "f", "g", "h")], num("c", 2, "a", "a", "b"), pow("f", e, "a", "i", "j")),
-      ];
-    }
-    const k = n > 5 ? 5 : n > 3 ? 3 : n - 1, u = 2 ** k, w = 2 ** (n - k);
-    return [
-      step(L(`Patokan terdekat: $2^{${k}} = ${u}$.`, `The nearest one to know: $2^{${k}} = ${u}$.`), [mark("g", "a", "e")], num("a", 2, "a"), pow("e", n, "a")),
-      step(`$${n} = ${k} + ${n - k}$.`, [mark("g", "a", "i"), mark("h", "b", "j", "g")], num("a", 2, "a"), pow("i", k, "a", "e"), op("x", X), copy("a", num("b", 2, "b")), pow("j", n - k, "b", "e")),
-      step(L(`$2^{${k}} = ${u}$ dan $2^{${n - k}} = ${w}$.`, `$2^{${k}} = ${u}$ and $2^{${n - k}} = ${w}$.`), [mark("g", "u"), mark("h", "w")], num("u", u, "a", "a", "i"), op("x", X), num("w", w, "b", "b", "j")),
-      step(`$${u} ${X} ${w} = ${u * w}$.`, [mark("g", "z", "z", "g", "h")], num("z", u * w, "a", "u", "w")),
-    ];
-  },
-  a_ns_pow35: ([b, n], v) => {
-    if (!v.p.includes("^n")) return climb(b, n);
-    const N = n, k = Math.round(Math.log(N) / Math.log(b));
-    return [
-      step(L(`Bagi $${N}$ dengan $${b}$.`, `Divide $${N}$ by $${b}$.`), [mark("g", "N")], num("N", N)),
-      step(`$${N} = ${N / b} ${X} ${b}$.`, [mark("g", "u"), mark("h", "c", "c", "g")], num("u", N / b, "b", "N"), op("x", X), num("c", b, "a", "N")),
-      step(`$${N / b} = ${b}^{${k - 1}}$.`, [mark("g", "d", "e"), mark("h", "c")], num("d", b, "a", "u"), pow("e", k - 1, "b", "u"), op("x", X), num("c", b, "a")),
-      step(L(`Satu faktor lagi, jadi pangkatnya $${k}$.`, `One more factor, so the exponent is $${k}$.`), [mark("g", "z", "f", "g", "h")], num("z", b, "a", "d", "c"), pow("f", k, "b", "e")),
-    ];
-  },
-  a_ns_cubes: ([a, , r], v) => (v.p.includes("sqrt") ? undefined : r === undefined ? climb(a, 3) : undefined),
-  a_ns_missing: (n, v) => {
-    const first = /^\$\d+ .*p =/.test(v.p), [a, c] = first ? n : [n[1], n[0]], b = c / a;
-    const says = [L(`$${a}$ kali berapa sama dengan $${c}$?`, `$${a}$ times what makes $${c}$?`), L(`Pindahkan $${a}$ ke seberang: kali menjadi bagi.`, `Move the $${a}$ across: times becomes divided by.`), `$${c} ${D} ${a} = ${b}$.`];
-    return first ? [
-      step(says[0], [mark("g", "a")], num("a", a, "b"), op("x", X), num("p", "p"), rel("q"), num("c", c, "a")),
-      step(says[1], [mark("g", "a")], num("p", "p"), rel("q"), num("c", c, "a"), op("d", D), hop(num("a", a, "b"))),
-      step(says[2], [mark("g", "z")], num("p", "p"), rel("q"), num("z", b, "a", "c", "a"))]
-      : [step(says[0], [mark("g", "a")], num("c", c, "a"), rel("q"), num("p", "p"), op("x", X), num("a", a, "b")),
-      step(says[1], [mark("g", "a")], num("c", c, "a"), op("d", D), hop(num("a", a, "b")), rel("q"), num("p", "p")),
-      step(says[2], [mark("g", "z")], num("z", b, "a", "c", "a"), rel("q"), num("p", "p"))];
-  },
-  a_ns_divis_fast: ([d], v) => {
-    const N = Number(v.st?.map(s => s.x).join(" ").match(/\d{3}/)?.[0] ?? v.st?.[0].x.replace(/=.*/, "").replace(/\D/g, ""));
-    if (!N) return;
-    if (d === 3 || d === 9) return digits(N, d, L("Tidak perlu membagi. Lihat angkanya.", "No need to divide. Look at the digits."));
-    if (d === 6) return digits(N, 3, L(`$${N}$ genap, jadi habis dibagi $2$. Tinggal uji $3$.`, `$${N}$ is even, so $2$ goes into it. Now test $3$.`));
-    const r = N % (25 * d), c = N - r;
-    return [
-      step(L(`Kelipatan $${25 * d}$ pasti habis dibagi $${d}$.`, `Multiples of $${25 * d}$ can always be divided by $${d}$.`), [mark("g", "N")], num("N", N, "a")),
-      step(L(`Pisahkan $${c}$.`, `Split off $${c}$.`), [mark("u", "c", "c", "g"), mark("g", "r")], num("c", c, "plain", "N"), op("s", "+"), num("r", r, "a", "N")),
-      step(L(`Cukup uji $${r}$: $${r} = ${d} ${X} ${r / d}$.`, `Only $${r}$ matters: $${r} = ${d} ${X} ${r / d}$.`), [mark("u", "c"), mark("g", "d", "q")], num("c", c), op("s", "+"), num("d", d, "b", "r"), op("x", X), num("q", r / d, "b", "r")),
-    ];
-  },
-  a_ns_primefac: ([n]) => primes(n),
-  a_ns_prime: ([n], v) => {
-    if (v.st?.[0].x.includes("times")) {
-      const [, p, q] = ints(v.st[0].x);
-      return [
-        step(L(`Coba bagi $${n}$ dengan $2$, $3$, $5$, dan $7$.`, `Try dividing $${n}$ by $2$, $3$, $5$ and $7$.`), [mark("g", "n")], num("n", n)),
-        step(L(`$${p}$ membagi $${n}$, jadi $${n}$ bukan prima.`, `$${p}$ goes into $${n}$, so $${n}$ is not prime.`), [mark("g", "p", "q")], num("p", p, "b", "n"), op("x", X), num("q", q, "a", "n")),
-      ];
-    }
-    const ds = String(n).split("").map(Number), t = ds[0] + ds[1], q = Math.floor(n / 7), r = n % 7;
-    if (n < 11) return;
-    return [
-      step(L(`Angka terakhirnya $${ds[1]}$, jadi bukan kelipatan $2$ atau $5$.`, `It ends in $${ds[1]}$, so it is no multiple of $2$ or $5$.`), [mark("g", "d1")], num("d0", ds[0], "a"), num("d1", ds[1], "a")),
-      step(L(`Jumlah angkanya $${t}$, jadi bukan kelipatan $3$.`, `Its digits add up to $${t}$, so it is no multiple of $3$.`), [mark("g", "d0", "d1")], num("d0", ds[0], "a"), op("s", "+"), num("d1", ds[1], "a")),
-      ...(q ? [step(L(`Dibagi $7$ bersisa $${r}$. Jadi $${n}$ prima.`, `Divided by $7$ it leaves $${r}$. So $${n}$ is prime.`), [mark("g", "r")], num("a", 7, "b", "d0"), op("x", X), num("q", q, "b", "d0"), op("s", "+"), num("r", r, "a", "d1"))] : []),
-    ];
-  },
-  a_ns_factor_pairs: ([m, w], v) => search(m, w, v.p.includes("p + q")),
-  a_ns_gcf_lcm: ([a, b], v) => {
-    const gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : x), k = gcd(a, b), m = a / k, n = b / k, lcm = !v.p.includes("FPB") && !/GCF|greatest/i.test(v.p);
-    const base = [
-      step(L(`Bilangan terbesar yang membagi keduanya: $${k}$.`, `The largest number that goes into both: $${k}$.`), [mark("u", "a"), mark("v", "b")], num("a", a), op("c", ","), num("b", b)),
-      step(L("Pecah keduanya dengan bilangan itu.", "Split both with that number."), [mark("u", "k1", "m"), mark("v", "k2", "n")], num("k1", k, "a", "a"), op("x1", X), num("m", m, "b", "a"), op("c", ","), num("k2", k, "a", "b"), op("x2", X), num("n", n, "b", "b")),
-    ];
-    return lcm ? [...base,
-      step(L(`Yang sama, $${k}$, cukup ditulis sekali.`, `The shared $${k}$ is only written once.`), [mark("u", "k", "n", "u", "v")], num("k", k, "a", "k1", "k2"), op("x1", X), num("m", m, "b"), op("x2", X), num("n", n, "b")),
-      step(`$${k} ${X} ${m} ${X} ${n} = ${k * m * n}$.`, [mark("u", "z")], num("z", k * m * n, "a", "k", "m", "n"))]
-      : [...base, step(L(`Yang sama itulah FPB-nya: $${k}$.`, `What they share is the greatest common factor: $${k}$.`), [mark("u", "k", "k", "u", "v")], num("k", k, "a", "k1", "k2"))];
-  },
-  a_ns_sqfactor: (_, v) => {
-    const [N, s, f] = ints(v.st?.[0].x ?? ""), r = Math.sqrt(s); if (s * f !== N) return;
-    return [
-      step(L(`Kuadrat terbesar yang membagi $${N}$?`, `The largest square that goes into $${N}$?`), [mark("g", "N")], num("N", N)),
-      step(`$${N} = ${s} ${X} ${f}$.`, [mark("g", "s")], num("s", s, "a", "N"), op("x", X), num("f", f, "plain", "N")),
-      step(L(`$${s} = ${r}^2$, jadi $${s}$ faktor kuadratnya.`, `$${s} = ${r}^2$, so $${s}$ is the square factor.`), [mark("g", "r", "e")], num("r", r, "a", "s"), pow("e", 2, "a", "s"), op("x", X), num("f", f)),
-    ];
-  },
   a_ns_pct_bench: ([p, n]) => {
     const t = n / 10;
     if (p === 5) return [
@@ -360,11 +240,14 @@ const TRICKS: Record<string, Make> = {
   },
   b_ns_psq_fast: (_, v) => {
     const m = v.p.match(/x\^2 ([+-])(\d+)x \+ (c|\d+)/); if (!m) return;
-    const s = m[1], h = Number(m[2]) / 2, c = m[3] === "c";
+    const s = m[1], h = Number(m[2]) / 2, c = m[3] === "c", sg = s === "-" ? "-" : "";
+    const hS = `${sg}${h}`, twoHS = `${sg}${2 * h}`;
     return [
-      step(L(`Separuh dari $${2 * h}$ adalah $${h}$.`, `Half of $${2 * h}$ is $${h}$.`), [mark("g", "b")], num("x", "x", "a"), pow("e", 2, "a"), op("s", s), num("b", 2 * h, "b"), num("y", "x", "a"), op("p", "+"), num("c", c ? "c" : h * h, "b")),
-      step(L(`Tulis suku tengahnya sebagai $2 ${X} ${h}x$.`, `Write the middle term as $2 ${X} ${h}x$.`), [mark("g", "w", "h")], num("x", "x", "a"), pow("e", 2, "a"), op("s", s), num("w", 2, "plain", "b"), op("t", X), num("h", h, "b", "b"), num("y", "x", "a"), op("p", "+"), num("c", c ? "c" : h * h, "b")),
-      step(c ? L(`$c$ harus kuadratnya: $${h}^2 = ${h * h}$.`, `$c$ has to be its square: $${h}^2 = ${h * h}$.`) : L(`Konstantanya cocok: $${h * h} = ${h}^2$.`, `The constant fits: $${h * h} = ${h}^2$.`), [mark("g", "h"), mark("i", "k", "f")], num("x", "x", "a"), pow("e", 2, "a"), op("s", s), num("w", 2), op("t", X), num("h", h, "b"), num("y", "x", "a"), op("p", "+"), num("k", h, "b", "c"), pow("f", 2, "b", "c")),
+      step(L(`Koefisien $x$ adalah $${twoHS}$. Separuhnya $${hS}$.`, `The coefficient of $x$ is $${twoHS}$. Half is $${hS}$.`), [mark("g", "b")], num("x", "x", "a"), pow("e", 2, "a"), op("s", s), num("b", 2 * h, "b"), num("y", "x", "a"), op("p", "+"), num("c", c ? "c" : h * h, "b")),
+      step(s === "-" ? L(`Tulis suku tengahnya sebagai $2 ${X} (${hS})x$.`, `Write the middle term as $2 ${X} (${hS})x$.`) : L(`Tulis suku tengahnya sebagai $2 ${X} ${h}x$.`, `Write the middle term as $2 ${X} ${h}x$.`), [mark("g", "w", "h")], num("x", "x", "a"), pow("e", 2, "a"), op("s", s), num("w", 2, "plain", "b"), op("t", X), num("h", h, "b", "b"), num("y", "x", "a"), op("p", "+"), num("c", c ? "c" : h * h, "b")),
+      step(c ? (s === "-" ? L(`$c$ harus kuadratnya: $(${hS})^2 = ${h * h}$.`, `$c$ has to be its square: $(${hS})^2 = ${h * h}$.`) : L(`$c$ harus kuadratnya: $${h}^2 = ${h * h}$.`, `$c$ has to be its square: $${h}^2 = ${h * h}$.`))
+        : (s === "-" ? L(`Konstantanya cocok: $${h * h} = (${hS})^2$.`, `The constant fits: $${h * h} = (${hS})^2$.`) : L(`Konstantanya cocok: $${h * h} = ${h}^2$.`, `The constant fits: $${h * h} = ${h}^2$.`)),
+        [mark("g", "h"), mark("i", "k", "f")], num("x", "x", "a"), pow("e", 2, "a"), op("s", s), num("w", 2), op("t", X), num("h", h, "b"), num("y", "x", "a"), op("p", "+"), num("k", h, "b", "c"), pow("f", 2, "b", "c")),
       step(L(`Jadi bentuknya $(x ${s} ${h})^2$.`, `So it is $(x ${s} ${h})^2$.`), [mark("g", "l", "f", "g", "i")], open("l"), num("x", "x", "a"), op("s", s), num("k", h, "b"), close("r"), pow("f", 2, "b")),
     ];
   },
@@ -373,9 +256,9 @@ const TRICKS: Record<string, Make> = {
     const last = run.at(-1)!, a = last.toks[0], b = last.toks[2], neg = (t: typeof a, on: boolean, k: string) => (on ? [open(`l${k}`), num(`n${k}`, `-${t.tex}`, "a", t.id), close(`r${k}`)] : [num(t.id, t.tex, "a")]);
     const na = m > 0 ? s < 0 : s > 0, nb = s < 0; // the larger one has the sign of the sum
     const first = { ...run[0], say: m > 0 ? L(`Hasil kali $${m}$ positif, jadi tandanya sama. Cari yang jumlahnya $${Math.abs(s)}$.`, `The product $${m}$ is positive, so the signs are the same. Look for a sum of $${Math.abs(s)}$.`) : L(`Hasil kali $${m}$ negatif, jadi tandanya berlawanan. Cari yang selisihnya $${Math.abs(s)}$.`, `The product $${m}$ is negative, so the signs differ. Look for a difference of $${Math.abs(s)}$.`) };
-    if (!na && !nb) return [first, ...run.slice(1)];
     const A = (na ? -1 : 1) * Number(a.tex), B = (nb ? -1 : 1) * Number(b.tex), par = (x: number) => (x < 0 ? `(${x})` : x);
-    return [first, ...run.slice(1), step(L(`Beri tanda supaya jumlahnya $${s}$: $${A} + ${par(B)} = ${s}$.`, `Choose the signs so that the sum is $${s}$: $${A} + ${par(B)} = ${s}$.`), [], ...neg(a, na, "a"), op("x", X), ...neg(b, nb, "b"))];
+    if (!na && !nb) return [first, ...run.slice(1), step(L(`Tulis yang lebih besar dulu: $${B}$ dan $${A}$, karena $${B} + ${A} = ${s}$.`, `Write the larger one first: $${B}$ and $${A}$, since $${B} + ${A} = ${s}$.`), [], num(b.id, b.tex, "a"), op("x", X), num(a.id, a.tex, "a"))];
+    return [first, ...run.slice(1), step(L(`Beri tanda supaya jumlahnya $${s}$: $${B} + ${par(A)} = ${s}$.`, `Choose the signs so that the sum is $${s}$: $${B} + ${par(A)} = ${s}$.`), [], ...neg(b, nb, "b"), op("x", X), ...neg(a, na, "a"))];
   },
   b_ns_samebase: (_, v) => {
     const one = v.p.match(/(\d+)\^\{(\d+)\/(\d+)\}/);
@@ -395,7 +278,8 @@ const TRICKS: Record<string, Make> = {
       return [
         step(L(`$${N}$ dan $${M}$ sama-sama pangkat $${b}$.`, `$${N}$ and $${M}$ are both powers of $${b}$.`), [mark("u", "N"), mark("v", "M")], num("N", N, "a"), pow("x", "x", "b"), rel("q"), num("M", M, "a")),
         step(L(`$${N} = ${b}^{${k}}$ dan $${M} = ${b}^{${m}}$.`, `$${N} = ${b}^{${k}}$ and $${M} = ${b}^{${m}}$.`), [mark("u", "l", "r"), mark("v", "c", "m")], open("l"), num("b", b, "a", "N"), pow("k", k, "b", "N"), close("r"), pow("x", "x", "b"), rel("q"), num("c", b, "a", "M"), pow("m", m, "b", "M")),
-        step(L("Basisnya sama, jadi pangkatnya juga sama.", "The bases are equal, so the exponents are too."), [mark("u", "k2", "x2"), mark("v", "m2")], num("k2", k, "b", "b", "k"), num("x2", "x", "b", "x"), rel("q"), num("m2", m, "b", "c", "m")),
+        step(L(`Kalikan pangkatnya: $${k} ${X} x = ${k}x$.`, `Multiply the exponents: $${k} ${X} x = ${k}x$.`), [mark("u", "b", "kx"), mark("v", "c", "m")], num("b", b, "a"), pow("kx", `${k}x`, "b", "k", "x"), rel("q"), num("c", b, "a"), pow("m", m, "b")),
+        step(L("Basisnya sama, jadi pangkatnya juga sama.", "The bases are equal, so the exponents are too."), [mark("u", "k2", "x2"), mark("v", "m2")], num("k2", k, "b", "kx"), num("x2", "x", "b", "kx"), rel("q"), num("m2", m, "b", "m")),
         step(L(`Bagi dengan $${k}$.`, `Divide by $${k}$.`), [mark("v", "m2", "k2")], num("x2", "x", "b"), rel("q"), num("m2", m, "b"), num("s", "/"), hop(num("k2", k, "b"))),
       ];
     }
@@ -405,13 +289,46 @@ const TRICKS: Record<string, Make> = {
       step(`$${N} = ${b}^{${k}}$.`, [mark("g", "N")], num("N", N, "a"), pow("j", j, "b"), rel("q"), num("b", b, "a"), pow("n", "n", "b")),
       step(L(`Ganti $${N}$ dengan $${b}^{${k}}$.`, `Put $${b}^{${k}}$ in place of $${N}$.`), [mark("g", "l", "r")], open("l"), num("c", b, "a", "N"), pow("k", k, "b", "N"), close("r"), pow("j", j, "b"), rel("q"), num("b", b, "a"), pow("n", "n", "b")),
       step(L(`Kalikan pangkatnya: $${k} ${X} ${j} = ${k * j}$.`, `Multiply the exponents: $${k} ${X} ${j} = ${k * j}$.`), [mark("g", "c", "f"), mark("h", "b", "n")], num("c", b, "a"), pow("f", k * j, "b", "k", "j"), rel("q"), num("b", b, "a"), pow("n", "n", "b")),
+      step(L(`Basisnya sama, jadi $n = ${k * j}$.`, `The bases are equal, so $n = ${k * j}$.`), [mark("g", "f"), mark("h", "n")], num("n", "n", "b"), rel("q"), num("f", k * j, "b")),
+    ];
+  },
+  d_ns_pyth_scaled: (n, _, qid) => {
+    if (n.length !== 2) return;
+    const [u, w] = n, gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : x), k = gcd(u, w);
+    if (k < 2) return;
+    const p1 = u / k, p2 = w / k, leg = qid.endsWith(".2");
+    const m = leg ? Math.round(Math.sqrt(p1 * p1 - p2 * p2)) : Math.round(Math.hypot(p1, p2));
+    if (m <= 0 || (leg ? p1 * p1 - p2 * p2 !== m * m : p1 * p1 + p2 * p2 !== m * m)) return;
+    const [s1, s2] = (leg ? [m, p2] : [p1, p2]).sort((a, b) => a - b), s3 = leg ? p1 : m;
+    const slots = leg
+      ? [
+          { id: s1 === m ? "m" : "p2", v: s1, role: (s1 === m ? "b" : "a") as "a" | "b", from: s1 === m ? ["p1", "p2"] : ["p2"] },
+          { id: s2 === m ? "m" : "p2", v: s2, role: (s2 === m ? "b" : "a") as "a" | "b", from: s2 === m ? ["p1", "p2"] : ["p2"] },
+          { id: "p1", v: s3, role: "a" as "a" | "b", from: ["p1"] },
+        ]
+      : [
+          { id: s1 === p1 ? "p1" : "p2", v: s1, role: "a" as "a" | "b", from: [s1 === p1 ? "p1" : "p2"] },
+          { id: s2 === p1 ? "p1" : "p2", v: s2, role: "a" as "a" | "b", from: [s2 === p1 ? "p1" : "p2"] },
+          { id: "m", v: s3, role: "b" as "a" | "b", from: ["p1", "p2"] },
+        ];
+    const [t0, t1, t2] = slots;
+    return [
+      step(L(`Kedua sisi kelipatan $${k}$.`, `Both sides are multiples of $${k}$.`), [mark("u", "u"), mark("v", "w")], num("u", u, "a"), op("c", ","), num("w", w, "a")),
+      step(L(`Keluarkan faktor $${k}$: $${u} = ${k} ${X} ${p1}$ dan $${w} = ${k} ${X} ${p2}$.`, `Pull out $${k}$: $${u} = ${k} ${X} ${p1}$ and $${w} = ${k} ${X} ${p2}$.`), [mark("u", "k1", "p1"), mark("v", "k2", "p2")],
+        num("k1", k, "b", "u"), op("x1", X), num("p1", p1, "a", "u"), op("c", ","), num("k2", k, "b", "w"), op("x2", X), num("p2", p2, "a", "w")),
+      step(leg ? L(`Tripel dasarnya $(${s1}, ${s2}, ${s3})$, jadi sisi siku-siku yang lain $${m}$.`, `The base triple is $(${s1}, ${s2}, ${s3})$, so the other leg is $${m}$.`)
+        : L(`Tripel dasarnya $(${s1}, ${s2}, ${s3})$, jadi sisi miringnya $${m}$.`, `The base triple is $(${s1}, ${s2}, ${s3})$, so the hypotenuse is $${m}$.`),
+        [mark("g", t0.id, t2.id)],
+        num("k", k, "b", "k1", "k2"), open("l"), num(t0.id, t0.v, t0.role, ...t0.from), op("c1", ","), num(t1.id, t1.v, t1.role, ...t1.from), op("c2", ","), num(t2.id, t2.v, t2.role, ...t2.from), close("r")),
+      step(L(`Kalikan kembali dengan $${k}$.`, `Scale back by $${k}$.`), [mark("g", "k", "m")], num("k", k, "b"), op("x", X), num("m", m, "b")),
+      step(`$${k} ${X} ${m} = ${k * m}$.`, [mark("g", "z")], num("z", k * m, "a", "k", "m")),
     ];
   },
 };
 
 /** q: a skill or one of its questions, "a_ns_sq_5.1". */
 export function film(q: string, v: Variant): Strategy | undefined {
-  const steps = TRICKS[q.split(".")[0]]?.(ints(v.p), v);
+  const steps = TRICKS[q.split(".")[0]]?.(ints(v.p), v, q);
   return steps && { steps };
 }
 /** Whether a skill has animations at all. */

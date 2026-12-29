@@ -27,10 +27,10 @@
       "where": "gcd(a,b)==1 and a<b and (a==1 or b in (4,5,8))",
       "steps": [
         {
-          "do": "Ubah penyebutnya",
+          "do": "Jadikan per $#D#$",
           "line": "\\frac{#a#}{#b#}=\\frac{#a#\\times#D/b#}{#b#\\times#D/b#}=\\frac{#N#}{#D#}",
           "skill": "a_fr_equiv",
-          "why": "$\\frac{1}{#b#}=\\frac{#D/b#}{#D#}$, dan di sini ada $#a#$ bagian seperti itu.",
+          "why": "$#b#\\times#D/b#=#D#$, jadi pembilangnya juga dikali $#D/b#$.",
           "ask": "Berapa pembilangnya kalau penyebutnya dijadikan $#D#$?",
           "a": "N",
           "l": "\\text{Pembilang baru} ="
@@ -39,7 +39,7 @@
           "do": "Baca desimalnya",
           "line": "\\frac{#N#}{#D#}=#d:a/b#",
           "skill": "a_dec_place",
-          "why": "Patokannya $\\frac{1}{#b#}=#d:1/b#$.",
+          "why": "Banyak angka di belakang koma sama dengan banyak nol pada $#D#$.",
           "ask": "Berapa $#N#$ per $#D#$ dalam desimal?",
           "a": "Rational(a,b)",
           "l": "\\frac{#a#}{#b#} ="
@@ -56,6 +56,10 @@
           25,
           50
         ]
+      },
+      "first": {
+        "a": 3,
+        "b": 8
       }
     },
     {
@@ -93,10 +97,10 @@
           "l": "\\text{Pembilang} ="
         },
         {
-          "do": "Bagi dengan patokannya",
+          "do": "Sederhanakan",
           "line": "\\frac{#N#\\div#D/b#}{#D#\\div#D/b#}=\\frac{#a#}{#b#}",
           "skill": "a_fr_simp",
-          "why": "$#d:1/b#=\\frac{1}{#b#}$ sudah dihafal, jadi $#D/b#$ adalah pembagi yang tepat.",
+          "why": "$#N#$ dan $#D#$ sama-sama habis dibagi $#D/b#$.",
           "ask": "Berapa hasilnya setelah pembilang dan penyebut dibagi $#D/b#$?",
           "a": "Rational(a,b)",
           "l": "#d:a/b# ="
@@ -113,6 +117,10 @@
           25,
           50
         ]
+      },
+      "first": {
+        "a": 3,
+        "b": 8
       }
     }
   ]

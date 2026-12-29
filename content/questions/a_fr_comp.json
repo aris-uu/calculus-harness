@@ -25,16 +25,16 @@
       "where": "a<b and b<=2*a",
       "steps": [
         {
-          "do": "Samakan pembilang",
+          "do": "Bandingkan ukuran potongan",
           "line": "\\frac{#a#}{#b#}>\\frac{#a#}{#b+2#}",
-          "why": "Mengambil sama banyak potongan yang lebih besar memberi bagian lebih besar.",
+          "why": "Keduanya sama-sama $#a#$ potongan, dan potongan $1/#b#$ lebih besar daripada $1/#b+2#$.",
           "ask": "Di antara dua pecahan berpembilang $#a#$, mana yang lebih besar?"
         },
         {
           "do": "Bandingkan sisanya",
           "line": "\\frac{#a#}{#b#}>\\frac{#a-1#}{#b#}>\\frac1{#b+4#}",
           "why": "Pecahan tengah punya setidaknya satu potongan berukuran $1/#b#$, lebih besar dari $1/#b+4#$.",
-          "ask": "Apakah dua pecahan lain bisa mengalahkan pilihan tadi?"
+          "ask": "Apakah ada pecahan lain yang lebih besar?"
         }
       ],
       "params": {
@@ -65,11 +65,11 @@
       ],
       "steps": [
         {
-          "do": "Gandakan pembilang",
-          "line": "2\\times#a+1#=#2*a+2#",
+          "do": "Uji dengan menggandakan",
+          "line": "\\text{Untuk }\\frac{#a+1#}{#2*a+1#}:\\;2\\times#a+1#=#2*a+2#",
           "skill": "a_mulfact",
-          "why": "Jika dua kali bagian yang diambil melebihi satu utuh, bagian itu melebihi setengah.",
-          "ask": "Berapa dua kali pembilang pada $\\frac{#a+1#}{#2*a+1#}$?",
+          "why": "Pecahan lebih dari setengah jika dua kali pembilangnya lebih besar dari penyebut. Di antara pilihan, hanya $\\frac{#a+1#}{#2*a+1#}$ yang memenuhi.",
+          "ask": "Pada tiap pilihan, gandakan pembilangnya. Untuk $\\frac{#a+1#}{#2*a+1#}$, berapa dua kali pembilangnya?",
           "a": "2*(a+1)",
           "l": "2\\times#a+1# ="
         },
@@ -82,6 +82,76 @@
       ],
       "params": {
         "a": "3..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang lebih besar: $\\dfrac{#a#}{#b#}$ atau $\\dfrac{#c#}{#d#}$?",
+      "right": "$\\dfrac{#a#}{#b#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{#c#}{#d#}$",
+          "a_fr_equiv",
+          "Samakan penyebutnya ke $#b*d#$. Berapa pembilang masing-masing?"
+        ],
+        [
+          "Keduanya sama besar",
+          "a_fr_equiv",
+          "Setelah berpenyebut $#b*d#$, pembilangnya $#a*d#$ dan $#c*b#$. Apakah sama?"
+        ]
+      ],
+      "where": "gcd(a,b)==1 and gcd(c,d)==1 and a!=c and b!=d and a*d>c*b and 2*a>b and 2*c>d",
+      "steps": [
+        {
+          "do": "Samakan penyebut",
+          "line": "#b#\\times#d#=#b*d#",
+          "skill": "a_mulfact",
+          "why": "Dengan penyebut bersama $#b*d#$, ukuran potongannya sama sehingga pembilang bisa langsung dibandingkan.",
+          "ask": "Berapa hasil kali kedua penyebutnya?",
+          "a": "b*d",
+          "l": "#b#\\times#d# ="
+        },
+        {
+          "do": "Ubah kedua pecahan",
+          "line": "\\frac{#a#}{#b#}=\\frac{#a*d#}{#b*d#},\\quad\\frac{#c#}{#d#}=\\frac{#c*b#}{#b*d#}",
+          "skill": "a_fr_equiv",
+          "why": "Kalikan pembilang dan penyebut tiap pecahan dengan penyebut pecahan lainnya.",
+          "ask": "Berapa pembilang baru untuk $\\frac{#a#}{#b#}$ dengan penyebut $#b*d#$?",
+          "a": "a*d",
+          "l": "\\text{Pembilang pertama} ="
+        },
+        {
+          "do": "Bandingkan pembilang",
+          "line": "#a*d#>#c*b#\\implies\\frac{#a#}{#b#}>\\frac{#c#}{#d#}",
+          "why": "Karena $#a*d#>#c*b#$, pecahan $\\frac{#a#}{#b#}$ lebih besar.",
+          "ask": "Pecahan mana yang pembilang barunya lebih besar?"
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "b": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "c": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "d": [
+          3,
+          5,
+          7,
+          8
+        ]
       }
     }
   ]

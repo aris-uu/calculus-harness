@@ -60,7 +60,7 @@
         [
           "Salah, karena seharusnya $#a+b+2#$",
           "",
-          "Mengalikan dengan $2$ berarti menggandakan nilai. Apakah itu sama dengan menambah $2$?"
+          "Mengalikan dengan $2$ berarti menjumlahkan bilangan itu dua kali, yaitu $#a+b#+#a+b#$."
         ]
       ],
       "steps": [
@@ -68,16 +68,16 @@
           "do": "Hitung bagian pertama",
           "line": "#a#+#b#=#a+b#",
           "skill": "a_add",
-          "why": "Nilai ini harus tetap sama di sepanjang rangkaian.",
+          "why": "Nilai ini harus tetap sama di sepanjang rangkaian tanda $=$.",
           "ask": "Berapa nilai sebelum tanda sama dengan pertama?",
           "a": "a+b",
           "l": "#a#+#b# ="
         },
         {
           "do": "Periksa bagian tengah",
-          "line": "#a+b#\\times2=#2*(a+b)#",
-          "skill": "a_mulfact",
-          "why": "Faktor $2$ membuat nilainya dua kali jumlah semula.",
+          "line": "#a+b#\\times2=#a+b#+#a+b#=#2*(a+b)#",
+          "skill": "a_add",
+          "why": "Mengalikan dengan $2$ menggandakan nilainya menjadi $#2*(a+b)#$.",
           "ask": "Berapa nilai di antara kedua tanda sama dengan?",
           "a": "2*(a+b)",
           "l": "#a+b#\\times2 ="
@@ -85,7 +85,7 @@
         {
           "do": "Bandingkan",
           "line": "#a+b#\\ne#2*(a+b)#",
-          "why": "Hitungan kedua bisa ditulis di baris tersendiri agar kedua nilai berbeda ini tidak dihubungkan dengan tanda $=$.",
+          "why": "Tulis sebagai dua baris terpisah: $#a#+#b#=#a+b#$, lalu $#a+b#\\times2=#2*(a+b)#$.",
           "ask": "Apakah tanda sama dengan pertama berlaku?"
         }
       ],

@@ -26,6 +26,6 @@
       7
     ]
   },
-  "trap": "Parabola dan garis bisa berpotongan di dua titik. Cari keduanya.",
+  "trap": "Banyaknya titik potong bisa dua, satu, atau tidak ada. Dari $(x-2)(x+1)=0$ ada dua, jadi tulis keduanya.",
   "ex": 1
 }

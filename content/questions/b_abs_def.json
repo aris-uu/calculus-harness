@@ -41,6 +41,139 @@
       "params": {
         "a": "1..15"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $x > #a#$, maka $|x - #a#|$ sama dengan",
+      "right": "$x - #a#$",
+      "wrongs": [
+        [
+          "$#a# - x$",
+          "",
+          "Coba $x=#a+1#$, yang memenuhi syarat. Pilihan ini bernilai $-1$. Bisakah jarak negatif?"
+        ],
+        [
+          "$x + #a#$",
+          "",
+          "Jaraknya nol kalau $x=#a#$. Berapa nilai pilihan ini di sana?"
+        ],
+        [
+          "$-x - #a#$",
+          "",
+          "Untuk $x$ positif pilihan ini negatif. Bisakah jarak negatif?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa tanda isinya",
+          "line": "x-#a#>0",
+          "skill": "b_ineq",
+          "why": "Kurangi kedua ruas dari $x>#a#$ dengan $#a#$.",
+          "ask": "Positif atau negatifkah $x-#a#$ kalau $x>#a#$?"
+        },
+        {
+          "do": "Biarkan isinya",
+          "line": "|x-#a#|=x-#a#",
+          "why": "Isinya sudah positif, jadi nilai mutlaknya sama dengan isinya.",
+          "ask": "Apakah tandanya perlu dibalik?"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $x > #a#$, maka $|#a# - x|$ sama dengan",
+      "right": "$x - #a#$",
+      "wrongs": [
+        [
+          "$#a# - x$",
+          "",
+          "Coba $x=#a+1#$, yang memenuhi syarat. Pilihan ini bernilai $-1$. Bisakah jarak negatif?"
+        ],
+        [
+          "$x + #a#$",
+          "",
+          "Jaraknya nol kalau $x=#a#$. Berapa nilai pilihan ini di sana?"
+        ],
+        [
+          "$-x - #a#$",
+          "",
+          "Untuk $x$ positif pilihan ini negatif. Bisakah jarak negatif?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa tanda isinya",
+          "line": "#a#-x<0",
+          "skill": "b_ineq",
+          "why": "Yang dikurangkan lebih besar dari $#a#$.",
+          "ask": "Positif atau negatifkah $#a#-x$ kalau $x>#a#$?"
+        },
+        {
+          "do": "Balik tandanya",
+          "line": "-(#a#-x)=x-#a#",
+          "skill": "b_dist_neg",
+          "why": "Isi yang negatif dibalik tandanya, dan kedua suku ikut berganti tanda.",
+          "ask": "Apakah tandanya perlu dibalik?"
+        }
+      ],
+      "params": {
+        "a": "1..15"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jika $#u# #s:r[0]# 0$, maka $|#u#|$ sama dengan",
+      "right": "$#r[1]*u#$",
+      "wrongs": [
+        [
+          "$#-r[1]*u#$",
+          "",
+          "Coba $#u#=#3*r[1]#$, yang memenuhi syarat. Pilihan ini bernilai $-3$. Bisakah jarak negatif?"
+        ],
+        [
+          "$0$",
+          "",
+          "Nilai mutlak hanya nol kalau isinya nol. Coba $#u#=#3*r[1]#$."
+        ]
+      ],
+      "msg": "#s:r[2]#",
+      "params": {
+        "u": [
+          {
+            "$expr": "u"
+          },
+          {
+            "$expr": "t"
+          },
+          {
+            "$expr": "h"
+          },
+          {
+            "$expr": "k"
+          },
+          {
+            "$expr": "m"
+          },
+          {
+            "$expr": "p"
+          }
+        ],
+        "r": [
+          [
+            "<",
+            -1,
+            "Isinya negatif, jadi tandanya dibalik. Hasilnya positif."
+          ],
+          [
+            ">",
+            1,
+            "Isinya sudah positif, jadi dibiarkan."
+          ]
+        ]
+      }
     }
   ]
 }

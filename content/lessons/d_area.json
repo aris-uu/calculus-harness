@@ -1,14 +1,8 @@
 {
   "skill": "d_area",
   "idea": "Luas menghitung banyaknya persegi satuan di dalam bangun. Segitiga mengisi separuh persegi panjang dengan alas dan tinggi yang sama.",
-  "rule": "L_{\\text{persegi panjang}}=pl,\\qquad L_{\\text{segitiga}}=\\frac12at",
-  "fig": {
-    "$gen": "rtri",
-    "args": {
-      "base": "a",
-      "height": "t"
-    }
-  },
-  "trap": "Tinggi segitiga selalu tegak lurus dengan alasnya.",
+  "rule": "L_{\\text{persegi panjang}}=p\\,l\\qquad L_{\\text{segitiga}}=\\tfrac12\\,a\\,t",
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 240 140\" role=\"img\"><path class=\"ax d\" d=\"M30 24H210V112H30Z\"/><path class=\"fl\" fill-opacity=\".45\" d=\"M30 112L90 24L210 112Z\"/><path class=\"c1\" d=\"M90 24V112\"/><path class=\"ax\" d=\"M90 102H100V112\"/><text class=\"lb\" x=\"98\" y=\"76\" text-anchor=\"start\">t</text><text class=\"lb\" x=\"120\" y=\"130\" text-anchor=\"middle\">a</text></svg>",
+  "trap": "Tinggi harus tegak lurus dengan alas. Segitiga beralas $8$ dengan sisi miring $5$ dan tinggi $4$ luasnya $\\frac12\\cdot8\\cdot4=16$. Sisi $5$ tidak dipakai.",
   "ex": 1
 }

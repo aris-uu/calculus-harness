@@ -87,11 +87,18 @@
           "ask": "Berapa selisihnya sebagai satu pecahan?"
         },
         {
-          "do": "Baca tandanya",
-          "line": "-\\ (0)\\ +\\ (#a#)\\ -\\quad\\Rightarrow\\quad x<0\\text{ atau }x>#a#",
+          "do": "Isi tandanya",
+          "line": "-\\quad(0)\\quad+\\quad(#a#)\\quad-",
           "skill": "b_sign",
           "why": "Pembilangnya positif di kiri $#a#$, penyebutnya positif di kanan $0$.",
-          "ask": "Di selang mana pembilang dan penyebutnya berlawanan tanda?"
+          "ask": "Apa tanda pecahannya di setiap selang?"
+        },
+        {
+          "do": "Ambil yang negatif",
+          "line": "x<0\\quad\\text{atau}\\quad x>#a#",
+          "skill": "b_set",
+          "why": "Di $x=0$ pecahannya tidak terdefinisi, dan di $x=#a#$ kedua ruas sama.",
+          "ask": "Selang mana yang diminta?"
         }
       ],
       "params": {

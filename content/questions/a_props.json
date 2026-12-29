@@ -51,12 +51,12 @@
         [
           "$#a# - #b# = #b# - #a#$",
           "",
-          "Yang pertama positif. Apa tanda hasilnya kalau urutan kedua bilangan dibalik?"
+          "$#a#-#b#=#a-b#$, sedangkan $#b#-#a#$ tidak memberi bilangan cacah yang sama karena $#b#<#a#$."
         ],
         [
           "$#a# \\div #b# = #b# \\div #a#$",
           "",
-          "Bandingkan kedua hasil bagi dengan $1$. Apakah keduanya lebih besar dari $1$?"
+          "Pada pembagian, menukar bilangan yang dibagi dan pembagi mengubah hasilnya."
         ],
         [
           "$#a# - (#b# - #c#) = (#a# - #b#) - #c#$",
@@ -69,6 +69,60 @@
         "a": "6..12",
         "b": "3..5",
         "c": "1..2"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang benar karena sifat asosiatif (pengelompokan)?",
+      "right": "$#a# + (#b# + #c#) = (#a# + #b#) + #c#$",
+      "wrongs": [
+        [
+          "$#a+10# - (#b# - 1) = (#a+10# - #b#) - 1$",
+          "",
+          "Di kiri dikurangi $#b-1#$, sedangkan di kanan dikurangi $#b#$ lalu dikurangi lagi $1$."
+        ],
+        [
+          "$#a# + #b# \\times #c# = (#a# + #b#) \\times #c#$",
+          "",
+          "Memindah kurung hanya aman jika semua operasinya sama, sama-sama penjumlahan atau sama-sama perkalian."
+        ],
+        [
+          "$(#a+b# + #c#) - #b# = #a+b# - (#c# - #b#)$",
+          "",
+          "Coba hitung kedua ruas. Pada pengurangan, memindah kurung mengubah hasilnya."
+        ]
+      ],
+      "let": {
+        "b": "10 - a"
+      },
+      "where": "a!=10-a and 10-a!=c and a!=c",
+      "first": {
+        "a": 8,
+        "c": 7
+      },
+      "steps": [
+        {
+          "do": "Hitung ruas kiri",
+          "line": "#a#+(#b#+#c#)=#a#+#b+c#=#a+b+c#",
+          "skill": "a_add",
+          "why": "Kerjakan operasi di dalam kurung dulu.",
+          "ask": "Berapa hasil $#a#+(#b#+#c#)$?",
+          "a": "a+b+c",
+          "l": "#a#+(#b#+#c#) ="
+        },
+        {
+          "do": "Hitung ruas kanan",
+          "line": "(#a#+#b#)+#c#=#a+b#+#c#=#a+b+c#",
+          "skill": "a_add",
+          "why": "Pada penjumlahan (dan perkalian), mengelompokkan $#a#+#b#=10$ lebih dulu memberi hasil yang sama. Pengurangan tidak bersifat asosiatif.",
+          "ask": "Berapa hasil $(#a#+#b#)+#c#$?",
+          "a": "a+b+c",
+          "l": "(#a#+#b#)+#c# ="
+        }
+      ],
+      "params": {
+        "a": "2..8",
+        "c": "3..9"
       }
     }
   ]

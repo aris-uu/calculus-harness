@@ -18,37 +18,34 @@
       "where": "a!=b and c!=d and gcd(a,b)==1 and gcd(c,d)==1",
       "steps": [
         {
-          "do": "Cari kebalikan",
-          "line": "\\frac{#c#}{#d#}\\times\\frac{#d#}{#c#}=1",
-          "skill": "a_fr_mul",
-          "why": "Pembilang dan penyebut hasil kali sama-sama $#c*d#$, sehingga hasilnya satu.",
-          "ask": "Dikalikan berapa agar pembagi menjadi satu?",
-          "a": "d/c",
+          "do": "Cari kebalikan pembagi",
+          "line": "\\text{Kebalikan }\\frac{#c#}{#d#}=\\frac{#d#}{#c#}",
+          "skill": "a_fr_recip",
+          "why": "Tukar pembilang dan penyebut pembagi karena $\\frac{#c#}{#d#}\\times\\frac{#d#}{#c#}=1$.",
+          "ask": "Apa kebalikan dari pembagi $\\frac{#c#}{#d#}$?",
+          "a": "Rational(d,c)",
           "l": "\\text{Kebalikan} ="
         },
         {
-          "do": "Ubah pembagian",
-          "line": "\\frac{#a#}{#b#}\\div\\frac{#c#}{#d#}=\\frac{#a#}{#b#}\\times\\frac{#d#}{#c#}",
-          "why": "Kalikan keduanya dengan $#d#/#c#$ agar hasil bagi tetap. Pembagian dengan satu tak mengubah nilai.",
-          "ask": "Apa yang terjadi pada pecahan pertama jika pembaginya dijadikan satu?",
-          "a": "a*d/(b*c)",
-          "l": "\\frac{#a#}{#b#}\\div\\frac{#c#}{#d#} ="
+          "do": "Ubah menjadi perkalian",
+          "boxes": "\\frac{#a#}{#b#}\\times\\frac{[[d]]}{[[c]]}",
+          "why": "Membagi dengan $\\frac{#c#}{#d#}$ sama dengan mengalikan dengan kebalikannya.",
+          "ask": "Isi pembilang dan penyebut kebalikan pembagi pada perkalian ini."
         },
         {
-          "do": "Kalikan",
-          "line": "\\frac{#a#\\times#d#}{#b#\\times#c#}=#a*d/(b*c)#",
+          "do": "Kalikan pecahan",
+          "line": "\\frac{#a#\\times#d#}{#b#\\times#c#}=#Rational(a*d,b*c)#",
           "skill": "a_fr_mul",
-          "why": "Pembilang menghitung banyak bagian baru dan penyebut menentukan ukurannya.",
-          "ask": "Berapa hasil kali setelah pembagi dibalik?",
+          "why": "Kalikan pembilang dengan pembilang dan penyebut dengan penyebut, lalu sederhanakan bila perlu.",
+          "ask": "Berapa hasil perkalian $\\frac{#a#}{#b#}\\times\\frac{#d#}{#c#}$?",
           "a": "Rational(a*d,b*c)",
-          "l": "\\frac{#a#\\times#d#}{#b#\\times#c#} ="
+          "l": "\\frac{#a#}{#b#}\\times\\frac{#d#}{#c#} ="
         }
       ],
       "work": {
         "vals": {
-          "\\text{Kebalikan}": "d/c",
-          "\\frac{#a#}{#b#}\\div\\frac{#c#}{#d#}": "a*d/(b*c)",
-          "\\frac{#a#\\times#d#}{#b#\\times#c#}": "Rational(a*d,b*c)"
+          "\\text{Kebalikan}": "Rational(d,c)",
+          "\\frac{#a#}{#b#}\\times\\frac{#d#}{#c#}": "Rational(a*d,b*c)"
         }
       },
       "params": {

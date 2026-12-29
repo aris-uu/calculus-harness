@@ -4,7 +4,7 @@
     {
       "kind": "mc",
       "prompt": "Bentuk paling sederhana dari $#a#x - #b#$ adalah",
-      "right": "$#a#x - #b#$ (sudah sederhana)",
+      "right": "$#a#x - #b#$",
       "wrongs": [
         [
           "$#a-b#x$",
@@ -31,7 +31,7 @@
     {
       "kind": "mc",
       "prompt": "Bentuk paling sederhana dari $x^2 + #a#x$ adalah",
-      "right": "$x^2 + #a#x$ (sudah sederhana)",
+      "right": "$x^2 + #a#x$",
       "wrongs": [
         [
           "$#a+1#x^3$",
@@ -52,6 +52,50 @@
       "msg": "$x^2$ adalah $x\\cdot x$, sedangkan $#a#x$ adalah $#a#$ buah $x$. Pangkatnya berbeda, jadi tidak sejenis.",
       "params": {
         "a": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk paling sederhana dari $#a#x^2 + #b#x - #c#x^2$ adalah",
+      "right": "$#a-c#x^2 + #b#x$",
+      "wrongs": [
+        [
+          "$#a+b-c#x^2$",
+          "",
+          "$#b#x$ ikut kamu gabung. Coba $x=10$. Apakah $#b#x$ dan $#b#x^2$ sama?"
+        ],
+        [
+          "$#a+b-c#x^3$",
+          "b_exp_prod",
+          "Pangkatnya kamu jumlahkan. Itu untuk perkalian. Di soal suku-sukunya dijumlahkan dan dikurangkan."
+        ],
+        [
+          "$#a+c#x^2 + #b#x$",
+          "b_like",
+          "Suku yang digabung sudah tepat. Tanda apa yang ada di depan $#c#x^2$?"
+        ]
+      ],
+      "msg": "$#a#x^2$ dan $-#c#x^2$ sejenis, jadi digabung. $#b#x$ berpangkat lain, jadi tetap terpisah.",
+      "steps": [
+        {
+          "do": "Cari suku sejenis",
+          "line": "(#a#x^2-#c#x^2)+#b#x",
+          "skill": "b_terms",
+          "why": "Sejenis berarti huruf dan pangkatnya sama persis.",
+          "ask": "Suku mana yang huruf dan pangkatnya sama?"
+        },
+        {
+          "do": "Gabungkan",
+          "boxes": "[[a-c]]x^2+#b#x",
+          "skill": "b_like",
+          "why": "$#b#x$ tidak punya pasangan sejenis, jadi berhenti di sini.",
+          "ask": "Berapa koefisien $x^2$ sekarang?"
+        }
+      ],
+      "params": {
+        "a": "5..9",
+        "b": "2..6",
+        "c": "2..3"
       }
     }
   ]

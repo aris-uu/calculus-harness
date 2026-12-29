@@ -52,7 +52,7 @@
     },
     {
       "kind": "mc",
-      "prompt": "Jika $p(#a#) = 0$ untuk polinom $p$, maka faktor dari $p(x)$ adalah",
+      "prompt": "Jika $p(#a#) = 0$ untuk polinom $p$, faktor mana yang pasti dimiliki $p(x)$?",
       "right": "$x - #a#$",
       "wrongs": [
         [

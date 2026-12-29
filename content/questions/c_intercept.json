@@ -21,17 +21,26 @@
       "where": "a!=b",
       "steps": [
         {
-          "do": "Tetapkan tinggi nol",
+          "do": "Buat y nol",
           "line": "0=#a#x-#b#",
-          "why": "Semua titik pada sumbu mendatar berbentuk $(x,0)$.",
-          "ask": "Berapa nilai $y$ pada sumbu-$x$?"
+          "why": "Semua titik di sumbu-$x$ punya $y=0$.",
+          "ask": "Berapa nilai $y$ di sumbu-$x$?"
         },
         {
-          "do": "Cari x",
-          "line": "#a#x=#b#\\ \\Rightarrow\\ x=#Rational(b,a)#",
+          "do": "Pindahkan konstanta",
+          "line": "#a#x=#b#",
           "skill": "b_eq2",
-          "why": "Tambahkan $#b#$ pada kedua ruas, lalu bagi dengan $#a#$.",
-          "ask": "Berapa $x$ yang memenuhi persamaan itu?",
+          "why": "Tambahkan $#b#$ ke kedua ruas.",
+          "ask": "Berapa $#a#x$?",
+          "a": "b",
+          "l": "#a#x ="
+        },
+        {
+          "do": "Bagi",
+          "line": "x=#Rational(b,a)#",
+          "skill": "b_eq2",
+          "why": "Bagi kedua ruas dengan $#a#$.",
+          "ask": "Berapa $x$?",
           "a": "Rational(b,a)",
           "l": "x ="
         }
@@ -43,39 +52,106 @@
     },
     {
       "kind": "input",
-      "prompt": "Berapa nilai $y$ di titik potong $y = #expand((x-a)*(x+b))#$ dengan sumbu-$y$?",
+      "prompt": "Berapa nilai $y$ di titik potong $y = #(expand((x-a)*(x+b)) if e==1 else a*x-a*b)#$ dengan sumbu-$y$?",
       "ans": "-a*b",
       "bad": {
         "a*b": [
           "",
           "Lihat tanda suku yang tersisa saat $x=0$."
         ],
-        "a": [
+        "z": [
           "",
-          "Di $x=#a#$ grafik memotong sumbu-$x$. Sumbu mana yang ditanyakan?"
+          "Di $x=#z#$ grafik memotong sumbu-$x$. Sumbu mana yang ditanyakan?"
         ]
       },
       "where": "a!=b",
       "steps": [
         {
-          "do": "Tetapkan x nol",
+          "do": "Buat x nol",
           "line": "x=0",
-          "why": "Jarak mendatarnya dari sumbu-$y$ nol.",
-          "ask": "Apa ciri semua titik pada sumbu-$y$?"
+          "why": "Semua titik di sumbu-$y$ punya $x=0$.",
+          "ask": "Berapa nilai $x$ di sumbu-$y$?"
         },
         {
           "do": "Baca suku tetap",
           "line": "y=#-a*b#",
           "skill": "b_eval",
           "why": "Setiap suku yang mengandung faktor $x$ bernilai nol.",
-          "ask": "Suku mana yang tersisa?",
+          "ask": "Berapa $y$ saat $x=0$?",
           "a": "-a*b",
           "l": "y ="
         }
       ],
       "params": {
         "a": "2..5",
-        "b": "1..6"
+        "b": "2..6",
+        "e": [
+          0,
+          1
+        ]
+      },
+      "let": {
+        "z": "a if e==1 else b"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Garis $#a#x + #b#y = #n#$ memotong sumbu-$x$ di $x=p$ dan sumbu-$y$ di $y=q$. Berapa $p$ dan $q$?",
+      "ans": [
+        "n/a",
+        "n/b"
+      ],
+      "bad": {
+        "n": [
+          "",
+          "Itu ruas kanannya. Bagi dengan koefisien di depan variabelnya."
+        ]
+      },
+      "where": "a!=b and n%a==0 and n%b==0",
+      "labels": [
+        "$p =$",
+        "$q =$"
+      ],
+      "steps": [
+        {
+          "do": "Buat y nol",
+          "line": "#a#p=#n#\\ \\Rightarrow\\ p=#n/a#",
+          "skill": "b_eq1",
+          "why": "Di sumbu-$x$, $y=0$, jadi suku $#b#y$ hilang.",
+          "ask": "Berapa $x$ saat $y=0$?",
+          "a": "n/a",
+          "l": "p ="
+        },
+        {
+          "do": "Buat x nol",
+          "line": "#b#q=#n#\\ \\Rightarrow\\ q=#n/b#",
+          "skill": "b_eq1",
+          "why": "Di sumbu-$y$, $x=0$, jadi suku $#a#x$ hilang.",
+          "ask": "Berapa $y$ saat $x=0$?",
+          "a": "n/b",
+          "l": "q ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "n": [
+          12,
+          20,
+          24,
+          30,
+          60
+        ]
       }
     }
   ]

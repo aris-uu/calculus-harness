@@ -16,6 +16,8 @@ export interface AutoConfig {
   probe?: boolean;
   /** A mental-math trick: its group on the page, and the formula shown there. */
   trick?: { set: string; ex: string };
+  /** A memorized fact: its group on the page, and the formula shown there. */
+  fact?: { set: string; ex: string };
 }
 export interface CurriculumNode {
   id: string;

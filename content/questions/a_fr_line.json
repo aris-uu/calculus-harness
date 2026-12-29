@@ -13,6 +13,10 @@
         "Rational(n,2*d)": [
           "",
           "Penyebutmu menghitung selang sampai $2$. Ada berapa selang sampai $1$?"
+        ],
+        "Rational(n,d+1)": [
+          "",
+          "Kamu menghitung banyak garis tanda dari $0$ sampai $1$. Penyebut dihitung dari banyak selang di antaranya."
         ]
       },
       "fig": {
@@ -22,23 +26,39 @@
       "where": "gcd(n,d)==1 and n<2*d",
       "steps": [
         {
+          "do": "Hitung selang sampai 1",
+          "line": "\\text{Banyak selang}=#d#",
+          "skill": "a_fr_mean",
+          "why": "Satu satuan dari $0$ ke $1$ dibagi rata menjadi $#d#$ selang sama panjang.",
+          "ask": "Ada berapa selang sama panjang dari $0$ ke $1$?",
+          "a": "d",
+          "l": "\\text{Banyak selang} ="
+        },
+        {
           "do": "Ukur satu langkah",
           "line": "1\\div#d#=\\frac{1}{#d#}",
           "skill": "a_fr_mean",
-          "why": "Satu satuan dibagi rata ke semua selang antara $0$ dan $1$.",
-          "ask": "Ada berapa selang sama panjang dari $0$ ke $1$?",
-          "a": "1/d",
+          "why": "Satu satuan dibagi rata ke $#d#$ selang, jadi tiap langkah bernilai $1/#d#$.",
+          "ask": "Berapa nilai satu langkah pada garis bilangan ini?",
+          "a": "Rational(1,d)",
           "l": "1\\div#d# ="
         },
         {
-          "do": "Hitung dari nol",
+          "do": "Hitung posisi titik",
           "line": "P=#n#\\times\\frac{1}{#d#}=\\frac{#n#}{#d#}",
-          "why": "Setiap langkah menambah nilai yang sama, termasuk setelah melewati $1$.",
-          "ask": "Berapa langkah dari $0$ ke $P$?",
+          "why": "Setiap langkah menambah $1/#d#$, termasuk setelah melewati $1$.",
+          "ask": "Setelah $#n#$ langkah dari $0$, di bilangan berapa titik $P$?",
           "a": "Rational(n,d)",
           "l": "P ="
         }
       ],
+      "work": {
+        "vals": {
+          "\\text{Banyak selang}": "d",
+          "1\\div#d#": "Rational(1,d)",
+          "P": "Rational(n,d)"
+        }
+      },
       "params": {
         "n": "1..11",
         "d": "2..6"

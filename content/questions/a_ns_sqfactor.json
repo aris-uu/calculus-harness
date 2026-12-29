@@ -3,45 +3,286 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Apa faktor kuadrat sempurna terbesar dari $#s**2*f#$?",
+      "prompt": "Apa faktor kuadrat sempurna terbesar dari $#n#$?",
       "ans": "s**2",
-      "where": "s**2*f<=250",
       "bad": {
         "s": [
           "a_sqrt",
           "Itu akarnya. Yang dicari kuadratnya."
         ],
-        "f": [
+        "Piecewise((f,Ne(f,s)),(nan,True))": [
           "a_factors",
-          "Itu sisanya, bukan bilangan kuadrat."
+          "$#n#=#s**2#\\times#f#$. Dari dua faktor ini, mana yang bilangan kuadrat?"
+        ],
+        "Piecewise((4,And(Eq(Mod(s,2),0),s>4)),(nan,True))": [
+          "",
+          "$4$ memang membagi $#n#$, tetapi $#n#\\div4=#n/4#$ masih punya faktor kuadrat."
         ]
       },
       "steps": [
         {
-          "do": "Pisahkan kuadratnya",
-          "boxes": "#s**2*f#=[[s**2]]\\times[[f]]",
-          "skill": "a_factors",
-          "why": "$#f#$ tidak punya faktor kuadrat lagi selain $1$.",
-          "ask": "Tulis kuadrat terbesar yang membagi $#s**2*f#$ lebih dulu."
+          "do": "Cari kuadrat terbesar yang mungkin",
+          "line": "\\text{Yang dicoba: }#s:r[2]#",
+          "skill": "a_sqrt",
+          "why": "Faktor $#n#$ selain $#n#$ sendiri paling besar separuhnya, jadi kuadrat yang lebih besar tidak perlu dicoba.",
+          "ask": "Bilangan kuadrat terbesar yang tidak lebih dari separuh $#n#$ berapa?",
+          "a": "r[3]",
+          "l": "\\text{Mulai dari} ="
         },
         {
-          "do": "Ambil kuadratnya",
-          "ask": "Faktor mana yang kuadrat sempurna?",
+          "do": "Coba dari yang terbesar",
+          "line": "#n#=#s**2#\\times#f#",
+          "skill": "a_factors",
+          "why": "$#s**2#=#s#^2$. Tidak ada kuadrat yang lebih besar di daftar itu yang membagi $#n#$.",
+          "ask": "Bilangan kuadrat terbesar mana yang membagi $#n#$ tanpa sisa?",
           "a": "s**2",
-          "l": "\\text{faktor kuadrat} ="
+          "l": "\\text{Kuadrat terbesar} ="
         }
       ],
       "params": {
-        "s": "2..9",
-        "f": [
-          2,
-          3,
-          5,
-          6,
-          7,
-          10,
-          11
+        "r": [
+          [
+            2,
+            2,
+            "4",
+            4
+          ],
+          [
+            2,
+            3,
+            "4",
+            4
+          ],
+          [
+            2,
+            5,
+            "9,\\ 4",
+            9
+          ],
+          [
+            2,
+            6,
+            "9,\\ 4",
+            9
+          ],
+          [
+            2,
+            7,
+            "9,\\ 4",
+            9
+          ],
+          [
+            2,
+            10,
+            "16,\\ 9,\\ 4",
+            16
+          ],
+          [
+            2,
+            11,
+            "16,\\ 9,\\ 4",
+            16
+          ],
+          [
+            3,
+            2,
+            "9,\\ 4",
+            9
+          ],
+          [
+            3,
+            3,
+            "9,\\ 4",
+            9
+          ],
+          [
+            3,
+            5,
+            "16,\\ 9,\\ 4",
+            16
+          ],
+          [
+            3,
+            6,
+            "25,\\ 16,\\ 9,\\ 4",
+            25
+          ],
+          [
+            3,
+            7,
+            "25,\\ 16,\\ 9,\\ 4",
+            25
+          ],
+          [
+            3,
+            10,
+            "36,\\ 25,\\ 16,\\ 9,\\ 4",
+            36
+          ],
+          [
+            3,
+            11,
+            "49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            49
+          ],
+          [
+            4,
+            2,
+            "16,\\ 9,\\ 4",
+            16
+          ],
+          [
+            4,
+            3,
+            "16,\\ 9,\\ 4",
+            16
+          ],
+          [
+            4,
+            5,
+            "36,\\ 25,\\ 16,\\ 9,\\ 4",
+            36
+          ],
+          [
+            4,
+            6,
+            "36,\\ 25,\\ 16,\\ 9,\\ 4",
+            36
+          ],
+          [
+            4,
+            7,
+            "49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            49
+          ],
+          [
+            4,
+            10,
+            "64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            64
+          ],
+          [
+            4,
+            11,
+            "81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            81
+          ],
+          [
+            5,
+            2,
+            "25,\\ 16,\\ 9,\\ 4",
+            25
+          ],
+          [
+            5,
+            3,
+            "36,\\ 25,\\ 16,\\ 9,\\ 4",
+            36
+          ],
+          [
+            5,
+            5,
+            "49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            49
+          ],
+          [
+            5,
+            6,
+            "64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            64
+          ],
+          [
+            5,
+            7,
+            "81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            81
+          ],
+          [
+            5,
+            10,
+            "121,\\ 100,\\ 81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            121
+          ],
+          [
+            6,
+            2,
+            "36,\\ 25,\\ 16,\\ 9,\\ 4",
+            36
+          ],
+          [
+            6,
+            3,
+            "49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            49
+          ],
+          [
+            6,
+            5,
+            "81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            81
+          ],
+          [
+            6,
+            6,
+            "100,\\ 81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            100
+          ],
+          [
+            7,
+            2,
+            "49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            49
+          ],
+          [
+            7,
+            3,
+            "64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            64
+          ],
+          [
+            7,
+            5,
+            "121,\\ 100,\\ 81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            121
+          ],
+          [
+            8,
+            2,
+            "64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            64
+          ],
+          [
+            8,
+            3,
+            "81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            81
+          ],
+          [
+            9,
+            2,
+            "81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            81
+          ],
+          [
+            9,
+            3,
+            "121,\\ 100,\\ 81,\\ 64,\\ 49,\\ 36,\\ 25,\\ 16,\\ 9,\\ 4",
+            121
+          ]
         ]
+      },
+      "first": {
+        "r": [
+          6,
+          2,
+          "36,\\ 25,\\ 16,\\ 9,\\ 4",
+          36
+        ]
+      },
+      "let": {
+        "s": "r[0]",
+        "f": "r[1]",
+        "n": "s**2*f"
       }
     }
   ]

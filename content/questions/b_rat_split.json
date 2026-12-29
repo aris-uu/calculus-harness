@@ -43,7 +43,7 @@
     },
     {
       "kind": "mc",
-      "prompt": "Mana yang BENAR?",
+      "prompt": "Pecahan mana yang dipecah dengan benar?",
       "right": "$\\dfrac{x + #a#}{x} = 1 + \\dfrac{#a#}{x}$",
       "wrongs": [
         [
@@ -65,6 +65,33 @@
       "msg": "Pembilangnya yang dipecah: $\\frac xx+\\frac{#a#}{x}$, dan $\\frac xx=1$.",
       "params": {
         "a": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\dfrac{x^2 + #a#}{x + #b#}$ sama dengan",
+      "right": "$\\dfrac{x^2}{x + #b#} + \\dfrac{#a#}{x + #b#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{x^2}{x} + \\dfrac{#a#}{#b#}$",
+          "",
+          "Penyebutnya tidak bisa dipecah. Kedua suku di atas dibagi seluruh $x+#b#$."
+        ],
+        [
+          "$\\dfrac{x^2}{x + #b#} + #a#$",
+          "",
+          "Suku pertama sudah benar. $#a#$ juga harus dibagi $x+#b#$."
+        ],
+        [
+          "$x + \\dfrac{#a#}{x + #b#}$",
+          "b_rat_cancel",
+          "Suku kedua sudah benar. $\\frac{x^2}{x+#b#}$ tidak sama dengan $x$, karena $x$ di penyebut hanya sebuah suku."
+        ]
+      ],
+      "msg": "Penyebut $x+#b#$ membagi setiap suku di pembilang.",
+      "params": {
+        "a": "2..9",
+        "b": "1..7"
       }
     }
   ]

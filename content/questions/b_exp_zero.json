@@ -54,7 +54,7 @@
         {
           "do": "Hitung pangkatnya",
           "why": "Tanpa kurung, pangkat hanya mengenai $x$.",
-          "ask": "Bagian mana yang berpangkat nol?",
+          "ask": "Berapa $x^0$?",
           "a": "1",
           "l": "x^0 ="
         },
@@ -65,6 +65,67 @@
           "ask": "Berapa setelah dikali $#a#$?",
           "a": "a",
           "l": "#a#x^0 ="
+        }
+      ],
+      "params": {
+        "a": "2..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mengapa $#a#^0$ bernilai $1$?",
+      "right": "Karena $\\dfrac{#a#^{#n#}}{#a#^{#n#}}=1$, dan menurut aturan pembagian itu $#a#^{#n#-#n#}$",
+      "wrongs": [
+        [
+          "Karena $#a#\\times0=0$, lalu ditambah $1$",
+          "",
+          "Pangkat nol tidak berarti dikali nol. Pembagian mana yang menghasilkan selisih pangkat nol?"
+        ],
+        [
+          "Karena $#a#^1=1$, dan $#a#^0$ sama dengan itu",
+          "",
+          "$#a#^1=#a#$. Dari $#a#^1$ ke $#a#^0$ nilainya dibagi $#a#$."
+        ],
+        [
+          "Karena semua bilangan yang dipangkatkan bernilai $1$",
+          "",
+          "Coba $#a#^2=#a*a#$. Apa yang khusus pada pangkat nol?"
+        ]
+      ],
+      "msg": "Bilangan yang dibagi dirinya sendiri adalah $1$. Karena harus membagi, bilangan pokoknya tidak boleh nol.",
+      "params": {
+        "a": "2..9",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $(#a#x)^0$ untuk $x \\neq 0$.",
+      "ans": "1",
+      "bad": {
+        "a": [
+          "b_coef_pow",
+          "Itu nilai $#a#x^0$. Di soal ada kurung. Apa bilangan pokok dari pangkat nol?"
+        ],
+        "0": [
+          "",
+          "Pangkat nol tidak membuat hasilnya nol. Berapa bilangan yang dibagi dirinya sendiri?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Lihat bilangan pokoknya",
+          "line": "(#a#x)^0=\\frac{(#a#x)^1}{(#a#x)^1}",
+          "skill": "b_coef_pow",
+          "why": "Dengan kurung, seluruh $#a#x$ dipangkatkan nol. Karena $x\\ne0$, $#a#x$ juga bukan nol.",
+          "ask": "Apa saja yang ada di bawah pangkat nol?"
+        },
+        {
+          "do": "Hitung",
+          "why": "Bandingkan dengan $#a#x^0=#a#$, yang tanpa kurung.",
+          "ask": "Berapa bilangan yang dibagi dirinya sendiri?",
+          "a": "1",
+          "l": "(#a#x)^0 ="
         }
       ],
       "params": {

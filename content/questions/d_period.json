@@ -3,73 +3,112 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Hitung $\\cos #2*k#\\pi$",
-      "ans": "1",
+      "prompt": "Hitung $\\cos(#n#\\pi)$",
+      "ans": "cos(n*pi)",
       "bad": {
-        "-1": [
+        "-cos(n*pi)": [
           "",
-          "Itu $\\cos\\pi$, setelah setengah putaran. Di mana titiknya setelah $#k#$ putaran penuh?"
+          "$#n#\\pi$ #s:'kelipatan genap $\\\\pi$, jadi titik berakhir di $(1,0)$.' if n%2==0 else 'menyisakan setengah putaran ($\\\\pi$), jadi titik di $(-1,0)$.'#"
         ],
         "0": [
           "",
-          "Itu $\\sin$, koordinat $y$. $\\cos$ membaca koordinat $x$."
+          "Itu nilai $\\sin$, koordinat $y$. $\\cos$ membaca koordinat $x$."
         ]
       },
       "steps": [
         {
-          "do": "Hitung putarannya",
+          "do": "Buang putaran penuh",
+          "line": "#n#\\pi=#n-Mod(n,2)#\\pi#s:'' if n%2==0 else '+\\\\pi'#",
           "skill": "a_divfact",
-          "why": "Satu putaran penuh adalah $2\\pi$.",
-          "ask": "Berapa putaran penuh yang ditempuh?",
-          "a": "k",
-          "l": "#2*k#\\pi\\div2\\pi ="
+          "why": "Setiap $2\\pi$ adalah satu putaran penuh yang mengembalikan titik ke $(1,0)$.",
+          "ask": "Setelah membuang semua kelipatan $2\\pi$, berapa sudut sisanya?",
+          "a": "Mod(n,2)*pi",
+          "l": "\\text{Sisa sudut} ="
         },
         {
           "do": "Baca koordinat x",
-          "line": "\\cos #2*k#\\pi=\\cos0=1",
+          "line": "\\cos(#n#\\pi)=\\cos(#Mod(n,2)*pi#)=#cos(n*pi)#",
           "skill": "d_axis",
-          "why": "Setelah putaran penuh, titik kembali ke $(1,0)$.",
-          "ask": "Di mana titiknya sekarang?",
-          "a": "1",
-          "l": "\\cos #2*k#\\pi ="
+          "why": "#s:'Titik kembali ke $(1,0)$, sehingga $\\\\cos=1$.' if n%2==0 else 'Sisa setengah putaran membawa titik ke $(-1,0)$, sehingga $\\\\cos=-1$.'#",
+          "ask": "Berapa koordinat $x$ di titik akhirnya?",
+          "a": "cos(n*pi)",
+          "l": "\\cos(#n#\\pi) ="
         }
       ],
       "params": {
-        "k": "2..12"
+        "n": "2..15"
       }
     },
     {
       "kind": "mc",
-      "prompt": "$#s:f#(\\theta #s:k#)$ sama dengan",
-      "right": "$#s:f#\\theta$",
+      "prompt": "$#s:f#(\\theta #s:k[0]#)$ sama dengan",
+      "right": "$#s:k[1]##s:f#\\theta$",
       "wrongs": [
         [
-          "$#s:f#\\theta #s:k#$",
+          "$#s:f#\\theta #s:k[0]#$",
           "d_trig_fn",
           "Yang berubah adalah sudut di dalam $#s:f#$. Apakah hasil $#s:f#$ ikut berubah sebesar itu?"
         ],
         [
-          "$-#s:f#\\theta$",
+          "$#s:k[2]##s:f#\\theta$",
           "",
-          "Tanda berbalik setelah setengah putaran. Berapa putaran yang ditempuh di sini?"
+          "#s:k[3]#"
         ],
         [
           "$2\\pi #s:f#\\theta$",
           "d_trig_fn",
-          "$2\\pi$ ada di dalam masukan. Bisakah ia keluar menjadi pengali?"
+          "Pergeseran ada di dalam masukan sudut, bukan menjadi pengali di luar."
         ]
       ],
-      "msg": "Putaran penuh, searah atau berlawanan jarum jam, mengembalikan titik ke tempat semula. Koordinatnya tidak berubah.",
+      "msg": "#s:k[4]#",
       "params": {
         "f": [
           "\\sin",
           "\\cos"
         ],
         "k": [
-          "+ 2\\pi",
-          "- 2\\pi",
-          "+ 4\\pi",
-          "+ 6\\pi"
+          [
+            "+ 2\\pi",
+            "",
+            "-",
+            "Tanda hanya berbalik setelah kelipatan ganjil $\\pi$. Di sini tambahannya satu putaran penuh ($2\\pi$).",
+            "Satu putaran penuh ($2\\pi$) mengembalikan titik ke posisi semula, jadi nilainya tetap."
+          ],
+          [
+            "- 2\\pi",
+            "",
+            "-",
+            "Satu putaran penuh searah jarum jam ($-2\\pi$) mengembalikan titik ke posisi semula, bukan ke seberangnya.",
+            "Satu putaran penuh searah jarum jam ($-2\\pi$) tetap mengembalikan titik ke posisi semula."
+          ],
+          [
+            "+ 4\\pi",
+            "",
+            "-",
+            "Dua putaran penuh ($4\\pi$) mengembalikan titik ke posisi semula.",
+            "Dua putaran penuh ($4\\pi$) tidak mengubah posisi titik pada lingkaran satuan."
+          ],
+          [
+            "+ \\pi",
+            "-",
+            "",
+            "Tambah $\\pi$ baru setengah putaran, bukan putaran penuh. Titiknya berpindah ke seberang pusat.",
+            "Setengah putaran ($\\pi$) memindahkan titik ke $(-x,-y)$, sehingga tanda $\\sin$ dan $\\cos$ berbalik."
+          ],
+          [
+            "- \\pi",
+            "-",
+            "",
+            "Kurang $\\pi$ adalah setengah putaran, sehingga titik berpindah ke seberang pusat.",
+            "Setengah putaran ($-\\pi$) memindahkan titik ke $(-x,-y)$, sehingga tanda $\\sin$ dan $\\cos$ berbalik."
+          ],
+          [
+            "+ 3\\pi",
+            "-",
+            "",
+            "$3\\pi=2\\pi+\\pi$: satu putaran penuh ditambah setengah putaran, jadi titik pindah ke seberang pusat.",
+            "Buang $2\\pi$, tersisa $+\\pi$ (setengah putaran), sehingga tandanya berbalik."
+          ]
         ]
       }
     }

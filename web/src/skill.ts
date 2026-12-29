@@ -6,7 +6,7 @@ import { html, nothing, render } from "lit";
 import { key } from "./answers.ts";
 import { pace } from "./basics.ts";
 import { chart } from "./chart.ts";
-import { isAtomic, isTrick, loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
+import { isAtomic, isFact, isTrick, loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
 import type { FilmView } from "./film/film.ts";
 import type { Strategy } from "./film/tokens.ts";
 import { L, lang, title } from "./i18n.ts";
@@ -31,7 +31,7 @@ export async function show(root: HTMLElement, id: string) {
   let made: Strategy | undefined, lesson: Lesson | undefined, q: Question | undefined, missing = false, plot: { destroy(): void } | undefined, alive = true;
   const fl = learner.fluency(id), f = fl?.state === "no" ? undefined : fl; // how quick, once it goes right
   let shown = 0, at = -1, film: FilmView | undefined;
-  const why = new Set<number>(), trick = isTrick(n), stage = document.createElement("div"); // stage: where the animation of a trick goes, if it has one
+  const why = new Set<number>(), trick = isTrick(n), fact = isFact(n) && !parent && !summary, stage = document.createElement("div"); // stage: where the animation of a trick goes, if it has one
   stage.className = "stage";
 
   const example = () => {
@@ -67,10 +67,10 @@ export async function show(root: HTMLElement, id: string) {
     : html`<md-filled-button class="mid" @click=${() => go({ t: "skill", id })}>${icon("play", "icon")}${fresh ? L("Pelajari", "Learn") : L("Latihan", "Practise")}</md-filled-button>${plain(L("Aku sudah bisa", "I can do this"), () => go({ t: "test", id }))}`;
   const draw = () => {
     if (!alive) return;
-    render(html`<div class="skill detail">${top({ cls: "w2", back: parent ? `#/materi/${parent.id}` : trick ? "#/keterampilan/trik" : topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${parent?.id ?? id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
+    render(html`<div class="skill detail">${top({ cls: "w2", back: parent ? `#/materi/${parent.id}` : trick ? "#/keterampilan/trik" : fact ? "#/keterampilan/fakta" : topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${parent?.id ?? id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
       <div class="pg w2"><div class="read">
-        <header>${parent ? html`<a class="title-m" href="#/materi/${parent.id}">${icon("left")}${title(parent)}</a>` : trick ? html`<a class="title-m" href="#/keterampilan/trik">${L("Trik berhitung", "Mental math tricks")}</a>` : topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
-          <div class="kind label-l">${nodeKindBadge(n.kind)}${n.auto ? html`<span>≤ ${n.auto.s.toLocaleString(lang === "en" ? "en-GB" : "id-ID")} ${L("dtk", "s")}</span>` : nothing}</div>
+        <header>${parent ? html`<a class="title-m" href="#/materi/${parent.id}">${icon("left")}${title(parent)}</a>` : trick ? html`<a class="title-m" href="#/keterampilan/trik">${L("Trik berhitung", "Math tricks")}</a>` : fact ? html`<a class="title-m" href="#/keterampilan/fakta">${L("Fakta hafalan", "Facts to remember")}</a>` : topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
+          <div class="kind label-l">${nodeKindBadge(n)}${n.auto ? html`<span>≤ ${n.auto.s.toLocaleString(lang === "en" ? "en-GB" : "id-ID")} ${L("dtk", "s")}</span>` : nothing}</div>
           <p class="state title-m">${f && st !== "refresh" ? html`${fluencyMark(f.state)}${fluencyName(f.state)}` : html`${mark(learner.status(id), m)}${stateName(learner.status(id))}`}${st === "learning" ? html`<span class="muted">${ofTotal(m.wins, m.need)}</span>` : nothing}</p></header>
         ${summary ? html`<section class="family"><h2 class="sec">${L("Grid kefasihan", "Fluency grid")}</h2>
           <p class="body-m muted">${summary}</p>

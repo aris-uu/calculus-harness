@@ -43,10 +43,11 @@
         {
           "do": "Hitung koreksinya",
           "skill": "a_neg_mul",
-          "why": "Faktor $2$ habis dengan penyebut $\\cos #t#^\\circ$.",
+          "why": "Masukkan nilai $\\cos #t#^\\circ$, lalu perhatikan tandanya.",
           "ask": "Berapa suku yang ditambahkan ke Pythagoras?",
           "a": "s*a*b",
-          "l": "-2\\cdot#a#\\cdot#b#\\cos #t#^\\circ ="
+          "l": "-2\\cdot#a#\\cdot#b#\\cos #t#^\\circ =",
+          "line": "-2\\cdot#a#\\cdot#b#\\cdot\\left(#cos(t*pi/180)#\\right)=#s*a*b#"
         },
         {
           "do": "Gabungkan",
@@ -54,7 +55,8 @@
           "why": "Yang ditanya kuadratnya, jadi tidak perlu diakarkan.",
           "ask": "Berapa kuadrat sisi ketiganya?",
           "a": "a*a+b*b+s*a*b",
-          "l": "c^2 ="
+          "l": "c^2 =",
+          "line": "c^2=#a*a+b*b##+s*a*b#=#a*a+b*b+s*a*b#"
         }
       ],
       "work": {
@@ -76,40 +78,66 @@
     },
     {
       "kind": "input",
-      "prompt": "Dua sisi segitiga panjangnya $#a#$ dan $#b#$. Kuadrat panjang sisi ketiga $#a*a+b*b+a*b#$. Berapa derajat sudut apit kedua sisi pertama?",
-      "ans": "120",
+      "prompt": "Dua sisi segitiga panjangnya $#a#$ dan $#b#$. Kuadrat panjang sisi ketiga $#c#$. Berapa derajat sudut yang diapit kedua sisi pertama?",
+      "ans": "90+30*k",
       "bad": {
-        "60": [
+        "90-30*k if k!=0 else 60": [
           "",
-          "Sisi ketiga lebih panjang daripada sisi miring untuk sudut siku-siku. Sudut apitnya tumpul."
+          "Bandingkan $#c#$ dengan $#a#^2+#b#^2=#a*a+b*b#$. Kalau lebih besar, sudutnya tumpul. Kalau lebih kecil, sudutnya lancip."
         ],
-        "90": [
+        "90 if k!=0 else 120": [
           "",
-          "Bandingkan kuadrat sisi ketiga dengan jumlah kedua kuadrat lainnya."
+          "Sudutnya $90^\\circ$ tepat kalau kuadrat sisi ketiga sama dengan $#a#^2+#b#^2=#a*a+b*b#$. Cek dulu."
         ]
+      },
+      "let": {
+        "c": "a*a+b*b+k*a*b"
       },
       "where": "a<b",
       "steps": [
         {
-          "do": "Cari cosinus",
-          "line": "\\cos C=\\frac{#a*a#+#b*b#-#a*a+b*b+a*b#}{#2*a*b#}=-\\frac12",
-          "why": "Pindahkan kuadrat sisi ketiga ke ruas lain lalu bagi dengan dua kali hasil kali kedua sisi.",
-          "ask": "Bagaimana mengisolasi cosinus dalam aturan cosinus?",
-          "a": "-1/2",
-          "l": "\\cos C="
+          "do": "Pisahkan cosinus",
+          "line": "2ab\\cos C=a^2+b^2-c^2",
+          "skill": "b_formula",
+          "why": "Mulai dari $c^2=a^2+b^2-2ab\\cos C$. Pindahkan $2ab\\cos C$ ke kiri dan $c^2$ ke kanan.",
+          "ask": "Bagaimana suku yang memuat $\\cos C$ dibuat berdiri sendiri?"
+        },
+        {
+          "do": "Hitung ruas kanan",
+          "line": "#a*a#+#b*b#-#c#=#-k*a*b#",
+          "skill": "a_neg_add",
+          "why": "Hasil negatif berarti sudutnya tumpul, positif berarti lancip, nol berarti siku-siku.",
+          "ask": "Berapa $a^2+b^2-c^2$?",
+          "a": "-k*a*b",
+          "l": "a^2+b^2-c^2 ="
+        },
+        {
+          "do": "Bagi dengan 2ab",
+          "line": "\\cos C=\\frac{#-k*a*b#}{2\\cdot#a#\\cdot#b#}=#-k/2#",
+          "skill": "a_fr_simp",
+          "why": "$2ab=#2*a*b#$.",
+          "ask": "Berapa $\\cos C$?",
+          "a": "-k/2",
+          "l": "\\cos C ="
         },
         {
           "do": "Pilih sudut",
-          "line": "C=120^\\circ",
-          "why": "Sudutnya di kuadran II dengan sudut acuan 60 derajat.",
-          "ask": "Sudut segitiga mana yang cosinusnya negatif setengah?",
-          "a": "120",
-          "l": "C="
+          "line": "C=#90+30*k#^\\circ",
+          "skill": "d_special",
+          "why": "Sudut segitiga ada di antara $0^\\circ$ dan $180^\\circ$, jadi hanya satu yang cocok.",
+          "ask": "Berapa derajat sudut yang cosinusnya $#-k/2#$?",
+          "a": "90+30*k",
+          "l": "C ="
         }
       ],
       "params": {
         "a": "2..6",
-        "b": "4..9"
+        "b": "4..9",
+        "k": [
+          -1,
+          0,
+          1
+        ]
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "skill": "d_pyth",
   "idea": "Pada segitiga siku-siku, kuadrat sisi miring sama dengan jumlah kuadrat dua sisi lainnya. Sisi miring adalah sisi terpanjang, di depan sudut siku-siku.",
-  "rule": "a^2+b^2=c^2",
+  "rule": "c^2=a^2+b^2\\qquad a^2=c^2-b^2",
   "fig": {
     "$gen": "rtri",
     "args": {

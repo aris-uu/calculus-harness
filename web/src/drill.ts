@@ -6,7 +6,7 @@ import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
 import { key } from "./answers.ts";
 import { attempt, draft0, response, uid } from "./coach.ts";
-import { isAtomic, isInput, isTrick, loadGraph, loadQuestions, type ChoiceVariant, type InputVariant, type Question, type Variant } from "./data.ts";
+import { isAtomic, isFact, isInput, isTrick, loadGraph, loadQuestions, type ChoiceVariant, type InputVariant, type Question, type Variant } from "./data.ts";
 import type { FilmView } from "./film/film.ts";
 import { icon } from "./icon.ts";
 import { L, title } from "./i18n.ts";
@@ -18,7 +18,7 @@ import type { MathInput } from "./mathinput.ts";
 import { fluencyGrid, go, goBack, gridSummary, noLoad, row, secs, swap } from "./parts.ts";
 import { pauses, stopwatch } from "./playerui.ts";
 import { svg, tex, text } from "./tex.ts";
-import { LESSON, nextTrick } from "./tricks.ts";
+import { LESSON, nextFact, nextTrick } from "./tricks.ts";
 import { typed as asTyped } from "./typed.ts";
 import "./drill.css";
 
@@ -29,9 +29,11 @@ interface Said { card: Card; q: Question; item: Variant; p: string; grade: Grade
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
 
 export async function show(root: HTMLElement, id: string) {
-  const g = await loadGraph(), n = g.byId.get(id), mix = /^campur(\/|$)/.test(id), area = mix ? g.strands.find(s => s.id === id.split("/")[1]) : undefined;
+  const g = await loadGraph(), n = g.byId.get(id), mix = /^campur(\/|$)/.test(id), sub = mix ? id.split("/")[1] : undefined;
+  const mixKind = sub === "trik" || sub === "fakta" ? sub : undefined, area = mix && !mixKind ? g.strands.find(s => s.id === sub) : undefined, scope = mixKind ?? area?.id;
   if (!mix && (!n || !drillable(n) && !g.children.get(id)?.length)) { location.replace("#/keterampilan"); return; }
-  const ids = mix ? [] : facts(g, id), group = ids.length ? n!.auto?.group ?? id : undefined, up = mix ? "#/keterampilan" : `#/materi/${group ?? id}`;
+  const ids = mix ? [] : facts(g, id), group = ids.length ? n!.auto?.group ?? id : undefined;
+  const up = mixKind === "trik" ? "#/keterampilan/trik" : mixKind === "fakta" ? "#/keterampilan/fakta" : mix ? "#/keterampilan" : `#/materi/${group ?? id}`;
   const cards = new Map<string, Card>();
   const fetchCards = async (from: string[]) => {
     const all = await Promise.all(from.map(async k => ({ k, qs: (await loadQuestions(k)).filter(q => g.byId.get(k)!.auto!.q.includes(q.id) && (q.kind === "input" || q.kind === "mc")) })));
@@ -53,13 +55,13 @@ export async function show(root: HTMLElement, id: string) {
     const l0 = await learn.learner(g);
     if (!alive) return;
     if (mix) { // chosen anew every round: what was missed twice is no longer known
-      const chosen = mixed(g, l0, area?.id);
+      const chosen = mixed(g, l0, scope);
       cards.clear();
       try { await fetchCards(chosen); } catch (e) { console.warn(e); }
       if (!alive) return;
       if (chosen.length && !cards.size) { render(noLoad(() => location.reload()), el); return; }
       if (!cards.size) {
-        render(html`<div class="ask"><p class="title-l">${L("Belum ada yang bisa dicampur", "Nothing to mix yet")}</p><p class="body-l muted">${L("Latihan campuran hanya memakai materi yang sudah kamu bisa. Pelajari satu dulu.", "The mixed drill only uses skills you already know. Learn one first.")}</p></div>
+        render(html`<div class="ask"><p class="title-l">${mixKind === "trik" ? L("Belum ada trik yang dipelajari", "No tricks learned yet") : mixKind === "fakta" ? L("Belum ada fakta yang dipelajari", "No facts learned yet") : L("Belum ada yang bisa dicampur", "Nothing to mix yet")}</p><p class="body-l muted">${mixKind === "trik" ? L("Pelajari satu trik dulu, lalu latih semuanya di sini.", "Learn a trick first, then drill them all here.") : mixKind === "fakta" ? L("Pelajari satu fakta dulu, lalu latih semuanya di sini.", "Learn a fact first, then drill them all here.") : L("Latihan campuran hanya memakai materi yang sudah kamu bisa. Pelajari satu dulu.", "The mixed drill only uses skills you already know. Learn one first.")}</p></div>
           <footer><md-filled-button @click=${leave}>${L("Kembali", "Back")}</md-filled-button></footer>`, el);
         return;
       }
@@ -141,7 +143,7 @@ export async function show(root: HTMLElement, id: string) {
         const s = Math.ceil(left() / 1000);
         render(html`<header><md-icon-button aria-label=${L("Berhenti", "Stop")} title=${L("Berhenti", "Stop")} @click=${() => { end(); said.length ? void result(said, l0) : leave(); }}>${icon("close")}</md-icon-button>
             <div class="clock" role="timer" aria-label=${L(`${s} detik lagi`, `${s} seconds left`)}><i style="scale:${left() / ROUND} 1"></i></div><b class="title-m">${s}</b></header>
-          <div class="ask ${phase}"><div class="p">${text(v.p)}${v.f ? svg(v.f) : nothing}</div>
+          <div class="ask ${phase}"><div class=${v.p.replace(/\$[^$]*\$/g, "00").length > 60 ? "p long" : "p"}>${text(v.p)}${v.f ? svg(v.f) : nothing}</div>
             ${whole !== null ? html`<output class="x" aria-live="off">${isInput(v) && v.l?.[0] ? html`<span class="l">${text(v.l[0])}</span>` : nothing}<span>${x.replace("-", "−") || html`&nbsp;`}</span></output>`
               : words ? html`<div class="names">${names.map((k, i) => html`<button type="button" class="title-m ${phase !== "work" && k === words[0] ? "ok" : ""}" ?disabled=${phase !== "work"} @click=${() => choose(k)}><kbd aria-hidden="true">${i + 1}</kbd><span>${text(k)}</span></button>`)}</div>` : work}
             <div class="fix" role="status">${phase === "wrong" ? html`<b class="headline-m">${key(v)}</b>${note ? html`<span class="body-m">${text(note)}</span>` : nothing}
@@ -204,27 +206,27 @@ export async function show(root: HTMLElement, id: string) {
     const right = said.filter(s => s.grade !== "wrong").length, weak = [...new Map(said.filter(s => s.grade === "wrong" || s.grade === "slow" && s.ms !== undefined).map(s => [s.card.id, s])).values()];
     const today = ids.filter(k => quickToday(l.fluency(k))).length, more = today - ids.filter(k => quickToday(l0.fluency(k))).length;
     const fluent = ids.filter(k => l.fluency(k)?.state === "fluent" && l0.fluency(k)?.state !== "fluent").length;
-    const from = mix ? pool(g, l, area?.id) : [], fluentNow = from.filter(k => l.fluency(k)?.state === "fluent").length;
+    const from = mix ? pool(g, l, scope) : [], fluentNow = from.filter(k => l.fluency(k)?.state === "fluent").length;
     const lost = mix ? [...new Set(said.filter(s => s.grade === "wrong").map(s => s.card.skill))].filter(k => !l.known(k)) : [];
     const all = ids.length > 0 && today === ids.length;
     let selected: string | undefined;
     // one skill: how long an answer took, next to how it was before this round
     const one = !group && !mix, was = l0.fluency(id)?.days.at(-1)?.ms, good = said.filter(s => s.grade !== "wrong" && s.ms !== undefined).map(s => s.ms!), now = good.length ? median(good) : undefined;
-    const most = Math.max(was ?? 0, now ?? 0), after = one && isTrick(n!) ? nextTrick(g, l, id) : undefined, f = one ? l.fluency(id) : undefined;
+    const most = Math.max(was ?? 0, now ?? 0), after = one && isTrick(n!) ? nextTrick(g, l, id) : undefined, afterFact = one && !after && isFact(n!) ? nextFact(g, l, id) : undefined, f = one ? l.fluency(id) : undefined;
     const bar = (name: string, ms: number, cls = "") => html`<div class="bar-row ${cls}"><span class="label-l">${name}</span><div><i style="width:${100 * ms / most}%"></i></div><b class="label-l">${secs(ms)}</b></div>`;
     const again = () => void round();
-    const draw = () => render(html`<header><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${leave}>${icon("close")}</md-icon-button><b class="title-m">${mix ? area ? title(area) : L("Latihan campuran", "Mixed drill") : title(n!)}</b></header>
+    const draw = () => render(html`<header><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${leave}>${icon("close")}</md-icon-button><b class="title-m">${mixKind === "trik" ? L("Latihan semua trik", "All learned tricks") : mixKind === "fakta" ? L("Latihan semua fakta", "All learned facts") : mix ? area ? title(area) : L("Latihan campuran", "Mixed drill") : title(n!)}</b></header>
       <div class="sum"><h1 class="headline-m">${one && full ? L(`${right} benar dalam 1 menit`, `${right} right in 1 minute`) : L(`${right} dari ${said.length} benar`, `${right} of ${said.length} right`)}</h1>
         ${one && now ? html`<div class="bars">${was ? bar(L("Sebelumnya", "Before"), was) : nothing}${bar(L("Sekarang", "Now"), now, "now")}</div>` : nothing}
         ${one ? html`<p class="body-l">${f?.state === "fluent" ? L("Sudah lancar.", "This is fluent now.") : L(`Target: ${secs(n!.auto!.s * 1000)}, di dua hari berbeda`, `Target: ${secs(n!.auto!.s * 1000)}, on two different days`)}</p>` : nothing}
         ${group ? html`<p class="title-m">${L(`${today} dari ${ids.length} cepat hari ini`, `${today} of ${ids.length} quick today`)}${more > 0 ? ` (+${more})` : ""}</p>
           <p class="body-m muted">${fluent ? L(`${fluent} fakta baru lancar. `, `${fluent} facts newly fluent. `) : ""}${all ? L("Semua sudah cepat hari ini. Ulangi di hari lain supaya jadi lancar.", "All quick for today. Repeat on another day to make them fluent.") : L("Cepat di dua hari berbeda berarti lancar.", "Quick on two different days means fluent.")}</p>` : nothing}
-        ${mix ? html`<p class="title-m">${area ? L(`${fluentNow} dari ${from.length} lancar di bidang ini`, `${fluentNow} of ${from.length} fluent in this area`) : L(`${fluentNow} dari ${from.length} yang kamu bisa sudah lancar`, `${fluentNow} of the ${from.length} you know are fluent`)}</p>` : nothing}
+        ${mix ? html`<p class="title-m">${mixKind === "trik" ? L(`${fluentNow} dari ${from.length} trik yang dipelajari sudah lancar`, `${fluentNow} of ${from.length} learned tricks are fluent`) : mixKind === "fakta" ? L(`${fluentNow} dari ${from.length} fakta yang dipelajari sudah lancar`, `${fluentNow} of ${from.length} learned facts are fluent`) : area ? L(`${fluentNow} dari ${from.length} lancar di bidang ini`, `${fluentNow} of ${from.length} fluent in this area`) : L(`${fluentNow} dari ${from.length} yang kamu bisa sudah lancar`, `${fluentNow} of the ${from.length} you know are fluent`)}</p>` : nothing}
         ${lost.length ? html`<section><h2 class="sec">${area ? L("Pelajari dulu", "Learn first") : L("Pelajari lagi dulu", "Learn again first")}</h2><ul>${lost.map(k => html`<li><a href="#/materi/${k}">${title(g.byId.get(k)!)}</a></li>`)}</ul></section>` : nothing}
         ${one && weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul class="group">${weak.map(s => row({ head: text(s.p), end: html`<span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : secs(s.ms!)}</span>${how(s) ? icon("restart") : nothing}`, ...(how(s) ? { click: () => void replay(s, { back: true, on: () => void result(said, l0, full) }) } : {}) }))}</ul></section>` : nothing}
         ${!one && weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul>${weak.map(s => html`<li><span>${title(g.byId.get(s.card.skill)!)}</span><span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : `${(s.ms! / 1000).toFixed(1)} ${L("dtk", "s")}`}</span></li>`)}</ul></section>` : nothing}
         ${group ? html`<section><p class="body-m muted">${gridSummary(g, l, group)}</p>${fluencyGrid(g, l, group, selected, k => { selected = k; draw(); })}</section>` : nothing}</div>
-      <footer class=${one ? "end" : ""}>${one ? html`<md-filled-button @click=${again}>${L("Lagi · 1 menit", "Again · 1 min")}</md-filled-button><div>${after ? html`<md-text-button @click=${() => swap(`#/materi/${after.id}`)}>${L("Trik berikutnya", "Next trick")}</md-text-button>` : nothing}<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button></div>`
+      <footer class=${one ? "end" : ""}>${one ? html`<md-filled-button @click=${again}>${L("Lagi · 1 menit", "Again · 1 min")}</md-filled-button><div>${after ? html`<md-text-button @click=${() => swap(`#/materi/${after.id}`)}>${L("Trik berikutnya", "Next trick")}</md-text-button>` : afterFact ? html`<md-text-button @click=${() => swap(`#/materi/${afterFact.id}`)}>${L("Fakta berikutnya", "Next fact")}</md-text-button>` : nothing}<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button></div>`
         : all ? html`<md-text-button @click=${again}>${L("Lagi", "Again")}</md-text-button><md-filled-button @click=${leave}>${L("Selesai", "Done")}</md-filled-button>`
         : html`<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button><md-filled-button @click=${again}>${L("Lagi 1 menit", "Another minute")}</md-filled-button>`}</footer>`, el);
     const since = performance.now(), keys = (e: KeyboardEvent) => { // someone still typing doesn't skip the result

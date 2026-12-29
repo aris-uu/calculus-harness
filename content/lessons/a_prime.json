@@ -1,7 +1,7 @@
 {
   "skill": "a_prime",
-  "idea": "Bilangan prima punya tepat dua faktor positif, yaitu satu dan dirinya sendiri. Untuk menyingkirkan satu pilihan, cukup temukan satu faktor lain.",
-  "rule": "13=1\\times13,\\qquad15=3\\times5",
-  "trap": "Bilangan $1$ hanya punya satu faktor positif.",
+  "idea": "Bilangan prima punya tepat dua faktor positif, yaitu $1$ dan dirinya sendiri. Kalau kamu menemukan satu faktor lain, bilangan itu bukan prima.",
+  "rule": "13=1\\times13 \\qquad 15=1\\times15=3\\times5",
+  "trap": "$1$ bukan prima karena faktor positifnya hanya satu. $2$ prima, walaupun genap.",
   "ex": 1
 }

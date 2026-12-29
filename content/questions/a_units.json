@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Ubah $#n#$ menit menjadi jam.",
+      "prompt": "Ubah $#n#$ menit menjadi jam. Tulis dalam satuan jam (boleh memakai pecahan).",
       "ans": "Rational(n,60)",
       "bad": {
         "Rational(n,100)": [
@@ -26,10 +26,10 @@
         },
         {
           "do": "Bagi dengan enam puluh",
-          "line": "#n#\\div60=#n/60#",
+          "line": "#n#\\,\\text{menit}\\times\\frac{1\\,\\text{jam}}{60\\,\\text{menit}}=#Rational(n,60)#\\,\\text{jam}",
           "skill": "a_fr_simp",
-          "why": "Sisa menit menyatakan sebagian dari satu jam, sehingga hasilnya boleh berupa pecahan.",
-          "ask": "Berapa kelompok satu jam dalam $#n#$ menit?",
+          "why": "Satuan menit saling menghapus. Sisa menit menjadi bagian pecahan dari satu jam.",
+          "ask": "Berapa jam yang setara dengan $#n#$ menit?",
           "a": "Rational(n,60)",
           "l": "#n#\\div60 ="
         }
@@ -37,17 +37,17 @@
       "params": {
         "n": [
           15,
-          24,
-          36,
+          20,
+          30,
           40,
           45,
-          50,
+          60,
           75,
-          80,
           90,
           100,
+          120,
           150,
-          210
+          180
         ]
       }
     },
@@ -67,8 +67,8 @@
       },
       "steps": [
         {
-          "do": "Ubah jarak",
-          "line": "#v#\\times1\\,000=#v*1000#",
+          "do": "Ubah jarak ke meter",
+          "line": "#v#\\,\\text{km}=#v#\\times1\\,000\\,\\text{m}=#v*1000#\\,\\text{m}",
           "skill": "a_place",
           "why": "Setiap kilometer memuat seribu meter.",
           "ask": "Berapa meter yang ditempuh dalam satu jam?",
@@ -76,8 +76,8 @@
           "l": "#v#\\times1\\,000 ="
         },
         {
-          "do": "Ubah waktu",
-          "line": "60\\times60=3\\,600",
+          "do": "Ubah waktu ke detik",
+          "line": "1\\,\\text{jam}=60\\times60\\,\\text{detik}=3\\,600\\,\\text{detik}",
           "skill": "a_mulmulti",
           "why": "Ada $60$ menit per jam dan $60$ detik per menit.",
           "ask": "Berapa detik dalam satu jam?",
@@ -86,9 +86,9 @@
         },
         {
           "do": "Cari laju",
-          "line": "#v*1000#\\div3\\,600=#v*1000/3600#",
+          "line": "\\frac{#v*1000#\\,\\text{m}}{3\\,600\\,\\text{detik}}=#Rational(v*1000,3600)#\\,\\text{m/detik}",
           "skill": "a_rate",
-          "why": "Jarak yang sama sekarang dinyatakan dalam meter dan waktunya dalam detik.",
+          "why": "Jarak yang sama kini dalam meter dan waktunya dalam detik.",
           "ask": "Berapa meter yang ditempuh per detik?",
           "a": "Rational(v*1000,3600)",
           "l": "#v*1000#\\div3\\,600 ="
@@ -111,6 +111,162 @@
           108,
           126,
           144
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#d:n/10#$ km menjadi meter.",
+      "ans": "n*100",
+      "bad": {
+        "n*10": [
+          "",
+          "Itu baru dikali $100$. Satu kilometer sama dengan $1\\,000$ meter."
+        ],
+        "Rational(n,10000)": [
+          "",
+          "Meter lebih kecil dari kilometer, jadi angkanya harus membesar (dikali $1\\,000$)."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan seribu",
+          "line": "#d:n/10#\\,\\text{km}\\times\\frac{1\\,000\\,\\text{m}}{1\\,\\text{km}}=#n*100#\\,\\text{m}",
+          "skill": "a_dec_mul",
+          "why": "Karena $1\\,\\text{km}=1\\,000\\,\\text{m}$, kalikan dengan $1\\,000$ sehingga satuan km saling menghapus.",
+          "ask": "Berapa meter dalam $#d:n/10#$ km?",
+          "a": "n*100",
+          "l": "#d:n/10#\\times1\\,000 ="
+        }
+      ],
+      "params": {
+        "n": [
+          5,
+          12,
+          15,
+          24,
+          25,
+          32,
+          45,
+          68,
+          75
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#n#$ cm menjadi meter.",
+      "ans": "Rational(n,100)",
+      "bad": {
+        "Rational(n,10)": [
+          "",
+          "Itu baru dibagi $10$. Satu meter sama dengan $100$ cm."
+        ],
+        "n*100": [
+          "",
+          "Meter lebih besar dari sentimeter, jadi bagi dengan $100$, bukan dikali."
+        ]
+      },
+      "form": "decimal",
+      "steps": [
+        {
+          "do": "Bagi dengan seratus",
+          "line": "#n#\\,\\text{cm}\\times\\frac{1\\,\\text{m}}{100\\,\\text{cm}}=#d:n/100#\\,\\text{m}",
+          "skill": "a_dec_fr",
+          "why": "Karena $1\\,\\text{m}=100\\,\\text{cm}$, bagi $#n#$ dengan $100$ (geser koma dua tempat ke kiri).",
+          "ask": "Berapa meter yang setara dengan $#n#$ cm?",
+          "a": "Rational(n,100)",
+          "l": "#n#\\div100 ="
+        }
+      ],
+      "params": {
+        "n": [
+          25,
+          40,
+          50,
+          75,
+          120,
+          150,
+          180,
+          240,
+          350
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#d:n/10#$ kg menjadi gram.",
+      "ans": "n*100",
+      "bad": {
+        "n*10": [
+          "",
+          "Itu baru dikali $100$. Satu kilogram sama dengan $1\\,000$ gram."
+        ],
+        "Rational(n,10000)": [
+          "",
+          "Gram lebih kecil dari kilogram, jadi kalikan dengan $1\\,000$, bukan dibagi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan dengan seribu",
+          "line": "#d:n/10#\\,\\text{kg}\\times\\frac{1\\,000\\,\\text{g}}{1\\,\\text{kg}}=#n*100#\\,\\text{g}",
+          "skill": "a_dec_mul",
+          "why": "Karena $1\\,\\text{kg}=1\\,000\\,\\text{g}$, kalikan dengan $1\\,000$ agar satuan kg saling menghapus.",
+          "ask": "Berapa gram dalam $#d:n/10#$ kg?",
+          "a": "n*100",
+          "l": "#d:n/10#\\times1\\,000 ="
+        }
+      ],
+      "params": {
+        "n": [
+          5,
+          12,
+          15,
+          25,
+          34,
+          48,
+          65,
+          75
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#n#$ gram menjadi kilogram.",
+      "ans": "Rational(n,1000)",
+      "bad": {
+        "Rational(n,100)": [
+          "",
+          "Itu baru dibagi $100$. Satu kilogram sama dengan $1\\,000$ gram."
+        ],
+        "n*1000": [
+          "",
+          "Kilogram lebih besar dari gram, jadi bagi dengan $1\\,000$, bukan dikali."
+        ]
+      },
+      "form": "decimal",
+      "steps": [
+        {
+          "do": "Bagi dengan seribu",
+          "line": "#n#\\,\\text{g}\\times\\frac{1\\,\\text{kg}}{1\\,000\\,\\text{g}}=#d:n/1000#\\,\\text{kg}",
+          "skill": "a_dec_fr",
+          "why": "Karena $1\\,\\text{kg}=1\\,000\\,\\text{g}$, bagi $#n#$ dengan $1\\,000$ (geser koma tiga tempat ke kiri).",
+          "ask": "Berapa kilogram yang setara dengan $#n#$ gram?",
+          "a": "Rational(n,1000)",
+          "l": "#n#\\div1\\,000 ="
+        }
+      ],
+      "params": {
+        "n": [
+          250,
+          400,
+          500,
+          750,
+          1200,
+          1500,
+          2400,
+          3500
         ]
       }
     }

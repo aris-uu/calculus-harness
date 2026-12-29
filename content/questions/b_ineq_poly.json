@@ -76,7 +76,7 @@
           "do": "Periksa faktor kuadrat",
           "line": "x^2>0\\ \\text{ untuk }x\\ne0",
           "skill": "a_pow_neg",
-          "why": "Faktor ini tidak pernah negatif, jadi tidak menentukan tandanya.",
+          "why": "Di luar $x=0$, faktor $x^2$ positif. Di $x=0$, hasil kalinya nol.",
           "ask": "Apa tanda $x^2$?"
         },
         {
@@ -89,6 +89,54 @@
       ],
       "params": {
         "a": "1..25"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $x^3 - #a*a#x \\leq 0$ adalah",
+      "right": "$(-\\infty, -#a#] \\cup [0, #a#]$",
+      "wrongs": [
+        [
+          "$[-#a#, 0] \\cup [#a#, \\infty)$",
+          "b_sign",
+          "Itu bagian yang positif. Coba $x=#a+1#$. Ketiga faktornya positif. Apakah hasilnya kurang dari nol?"
+        ],
+        [
+          "$[-#a#, #a#]$",
+          "",
+          "Coba $x=-1$. Ruas kiri $#a*a-1#$. Apakah kurang dari nol?"
+        ],
+        [
+          "$[0, #a#]$",
+          "b_fac_ds",
+          "Bagian ini sudah benar. Coba juga $x=-#a+1#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Faktorkan sampai tuntas",
+          "line": "x(x-#a#)(x+#a#)\\leq0",
+          "skill": "b_fac_full",
+          "why": "Keluarkan $x$ dulu, lalu $x^2-#a*a#$ selisih kuadrat.",
+          "ask": "Apa ketiga faktornya?"
+        },
+        {
+          "do": "Isi tandanya",
+          "line": "-\\ (-#a#)\\ +\\ (0)\\ -\\ (#a#)\\ +",
+          "skill": "b_sign",
+          "why": "Tandanya berganti di setiap titik nol.",
+          "ask": "Apa tanda di selang paling kanan, dan bagaimana seterusnya ke kiri?"
+        },
+        {
+          "do": "Ambil yang negatif atau nol",
+          "line": "(-\\infty,-#a#]\\cup[0,#a#]",
+          "skill": "b_set",
+          "why": "Tanda $\\le$ menyertakan titik nolnya.",
+          "ask": "Selang mana yang diminta, dan apakah ujungnya ikut?"
+        }
+      ],
+      "params": {
+        "a": "2..15"
       }
     }
   ]

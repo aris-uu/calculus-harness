@@ -8,7 +8,7 @@
       "bad": {
         "100*t*t+25": [
           "",
-          "Dua angka terakhirnya cocok. Depannya $#t#$ dikali bilangan sesudahnya, bukan $#t#\\times#t#$."
+          "Dua angka terakhirnya cocok. Bilangan depannya $#t#\\times#t+1#$, karena $#t#$ dikali bilangan sesudahnya."
         ],
         "10*t*(t+1)+25": [
           "a_place",
@@ -20,24 +20,24 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $t\\times(t+1)$",
+          "do": "Kalikan $#t#$ dengan bilangan sesudahnya",
           "boxes": "[[t]]\\times[[t+1]]",
           "skill": "a_mulfact",
           "why": "$#n#\\times#n#$ sama dengan $#10*t#\\times#10*t+10#+25$.",
-          "ask": "$t$ angka di depan $5$.",
-          "mental": true
+          "ask": "Ambil bilangan di depan $5$, lalu bilangan sesudahnya."
         },
         {
           "do": "Jadikan ratusan, tambah $25$",
           "boxes": "[[100*t*(t+1)]]+[[25]]",
           "skill": "a_place",
-          "why": "$#10*t#\\times#10*t+10#$ punya dua faktor $10$.",
-          "ask": "Hasil kali $#t#$ dan $#t+1#$, dikali $100$."
+          "why": "$#t*(t+1)#$ menempati ratusan, dan $25$ mengisi dua angka terakhir.",
+          "ask": "Kalikan $#t#\\times#t+1#$ dengan $100$. Lalu tambah berapa?",
+          "mental": true
         },
         {
           "do": "Jumlahkan",
           "line": "#100*t*(t+1)#+25=#n*n#",
-          "why": "$5\\times5=25$ mengisi dua angka terakhir.",
+          "why": "Sama saja dengan menulis $25$ di belakang $#t*(t+1)#$.",
           "ask": "Berapa hasil akhirnya?",
           "a": "n*n",
           "l": "#n#^2 ="

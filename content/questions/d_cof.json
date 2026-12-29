@@ -66,7 +66,7 @@
     },
     {
       "kind": "input",
-      "prompt": "Jika $\\sin x=\\dfrac{#a#}{#b#}$, hitung $\\cos(\\pi/2-x)$.",
+      "prompt": "Jika $#s:f[0]# x=\\dfrac{#a#}{#b#}$, hitung $#s:f[1]#\\left(\\dfrac{\\pi}{2}-x\\right)$.",
       "ans": "a/b",
       "bad": {
         "-a/b": [
@@ -75,21 +75,31 @@
         ],
         "sqrt(b**2-a**2)/b": [
           "",
-          "Ini nilai $|\\cos x|$. Sudut yang ditanyakan adalah komplemen $x$."
+          "Ini nilai $|#s:f[1]# x|$. Sudut yang ditanyakan adalah komplemen $x$."
         ]
       },
       "where": "a<b and gcd(a,b)==1",
       "steps": [
         {
           "do": "Gunakan komplemen",
-          "line": "\\cos(\\pi/2-x)=\\sin x=#a/b#",
+          "line": "#s:f[1]#\\left(\\frac\\pi2-x\\right)=#s:f[0]# x=#a/b#",
           "why": "Pada lingkaran satuan, pencerminan terhadap garis $y=x$ menukar kedua koordinat.",
-          "ask": "Fungsi apa yang berubah menjadi cosinus sudut komplemen?",
+          "ask": "Berapa nilai $#s:f[1]#\\left(\\frac\\pi2-x\\right)$?",
           "a": "a/b",
-          "l": "\\cos(\\pi/2-x)="
+          "l": "#s:f[1]#\\left(\\frac\\pi2-x\\right)="
         }
       ],
       "params": {
+        "f": [
+          [
+            "\\sin",
+            "\\cos"
+          ],
+          [
+            "\\cos",
+            "\\sin"
+          ]
+        ],
         "a": "2..6",
         "b": "3..10"
       }

@@ -3,50 +3,100 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Berapa jari-jari lingkaran $x^2 + y^2 - #2*a#x + #2*b#y + #a*a+b*b-r*r# = 0$?",
+      "prompt": "Berapa jari-jari lingkaran $x^2 + y^2 #+-2*h#x #+-2*k#y #+f# = 0$?",
       "ans": "r",
       "bad": {
         "r*r": [
           "",
-          "Itu kuadrat jari-jari. Panjang berapa yang kuadratnya sebesar itu?"
+          "Itu kuadrat jari-jari. Bilangan positif mana yang kuadratnya sebesar itu?"
+        ],
+        "sqrt(2*(h*h+k*k)-r*r)": [
+          "b_eq1",
+          "Cek tanda konstanta saat dipindahkan ke ruas kanan."
         ]
       },
-      "where": "a*a+b*b-r*r>0",
-      "steps": [
-        {
-          "do": "Lengkapi kedua kuadrat",
-          "line": "(x-#a#)^2+(y+#b#)^2=#a#^2+#b#^2-#a*a+b*b-r*r#",
-          "skill": "b_q_csq",
-          "why": "Kuadrat dari setengah koefisien linear melengkapi masing-masing kuadrat.",
-          "ask": "Berapa yang perlu ditambahkan untuk tiap variabel?"
-        },
-        {
-          "do": "Hitung ruas kanan",
-          "skill": "c_circle",
-          "why": "Tambahan dari dua kuadrat dikurangi konstanta awal menghasilkan $r^2$.",
-          "ask": "Berapa kuadrat jarak ke pusat?",
-          "a": "r*r",
-          "l": "r^2 ="
-        },
-        {
-          "do": "Ambil akar",
-          "skill": "a_sqrt",
-          "why": "Jari-jari menyatakan jarak, jadi ambil akar positif.",
-          "ask": "Berapa panjang jari-jarinya?",
-          "a": "r",
-          "l": "r ="
-        }
-      ],
+      "let": {
+        "f": "h*h+k*k-r*r"
+      },
+      "where": "h*h+k*k!=r*r and 2*(h*h+k*k)>r*r and 2*(h*h+k*k)-r*r!=r**4",
       "work": {
         "vals": {
           "r^2": "r*r",
           "r": "r"
         }
       },
+      "steps": [
+        {
+          "do": "Pindahkan konstanta",
+          "line": "x^2#+-2*h#x+y^2#+-2*k#y=#-f#",
+          "skill": "b_eq1",
+          "why": "Kumpulkan suku $x$ dan suku $y$ di kiri.",
+          "ask": "Berapa ruas kanannya setelah konstanta dipindahkan?",
+          "a": "-f",
+          "l": "x^2#+-2*h#x+y^2#+-2*k#y ="
+        },
+        {
+          "do": "Lengkapi kuadrat x",
+          "line": "\\left(\\tfrac{#-2*h#}{2}\\right)^2=#h*h#",
+          "skill": "b_q_csq",
+          "why": "Ambil koefisien $x$, bagi dua, lalu kuadratkan.",
+          "ask": "Berapa yang perlu ditambahkan supaya suku $x$ menjadi kuadrat sempurna?",
+          "a": "h*h",
+          "l": "\\left(\\tfrac{#-2*h#}{2}\\right)^2 ="
+        },
+        {
+          "do": "Lengkapi kuadrat y",
+          "line": "\\left(\\tfrac{#-2*k#}{2}\\right)^2=#k*k#",
+          "skill": "b_q_csq",
+          "why": "Caranya sama untuk koefisien $y$.",
+          "ask": "Berapa yang perlu ditambahkan supaya suku $y$ menjadi kuadrat sempurna?",
+          "a": "k*k",
+          "l": "\\left(\\tfrac{#-2*k#}{2}\\right)^2 ="
+        },
+        {
+          "do": "Tambahkan ke kedua ruas",
+          "line": "#(x-h)**2#+#(y-k)**2#=#-f#+#h*h#+#k*k#",
+          "skill": "b_q_csq",
+          "why": "Yang ditambahkan di kiri harus ditambahkan juga di kanan.",
+          "ask": "Bagaimana ruas kiri ditulis sebagai dua kuadrat?"
+        },
+        {
+          "do": "Hitung ruas kanan",
+          "line": "r^2=#-f#+#h*h#+#k*k#=#r*r#",
+          "skill": "c_circle",
+          "why": "Bentuknya sekarang $(x-a)^2+(y-b)^2=r^2$.",
+          "ask": "Berapa $r^2$?",
+          "a": "r*r",
+          "l": "r^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "line": "r=\\sqrt{#r*r#}=#r#",
+          "skill": "a_sqrt",
+          "why": "Jari-jari selalu positif.",
+          "ask": "Berapa jari-jarinya?",
+          "a": "r",
+          "l": "r ="
+        }
+      ],
       "params": {
-        "a": "2..4",
-        "b": "2..5",
-        "r": "2..4"
+        "h": [
+          -4,
+          -3,
+          -2,
+          1,
+          2,
+          3
+        ],
+        "k": [
+          -5,
+          -4,
+          -1,
+          2,
+          3,
+          4
+        ],
+        "r": "2..6"
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "skill": "a_neg_mul",
-  "idea": "Mengalikan dengan $-1$ membalik tanda. Dua pembalikan mengembalikan tanda semula, jadi dua faktor negatif menghasilkan perkalian positif.",
-  "rule": "(-a)(-b)=ab",
-  "trap": "Hitung semua faktor negatif, termasuk $-1$. Setiap pasangan menyisakan tanda positif.",
+  "idea": "Tentukan dulu tanda hasil kali dari tanda kedua faktornya, lalu kalikan besarnya. Tanda yang sama memberi hasil positif; tanda yang berbeda memberi hasil negatif.",
+  "rule": "(-6)(7)=-42,\\quad 6(-7)=-42,\\quad (-6)(-7)=42",
+  "trap": "Dua bilangan negatif yang dikalikan menghasilkan positif, berbeda dengan penjumlahan dua bilangan negatif.",
   "ex": 1
 }

@@ -3,85 +3,114 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Hitung $(-#a#) \\times (-#b#)$",
-      "ans": "a*b",
+      "prompt": "Hitung $#s:'(-' if sa<0 else ''##a##s:')' if sa<0 else ''# \\times #s:'(-' if sb<0 else ''##b##s:')' if sb<0 else ''#$",
+      "ans": "x*y",
       "bad": {
-        "-a*b": [
-          "",
-          "Satu faktor negatif membalik tanda. Apa yang terjadi saat faktor kedua juga negatif?"
+        "-x*y": [
+          "a_neg_mul_sign",
+          "#s:'Kedua faktor negatif (bertanda sama), jadi hasilnya positif.' if sa<0 and sb<0 else 'Hanya satu faktor yang negatif (bertanda berbeda), jadi hasilnya negatif.'#"
+        ],
+        "x+y": [
+          "a_mulfact",
+          "Operasinya perkalian, bukan penjumlahan."
         ]
+      },
+      "let": {
+        "x": "sa*a",
+        "y": "sb*b"
+      },
+      "where": "sa==-1 or sb==-1",
+      "first": {
+        "a": 6,
+        "b": 7,
+        "sa": -1,
+        "sb": 1
       },
       "steps": [
         {
-          "do": "Kalikan besarnya",
-          "line": "#a#\\times#b#=#a*b#",
-          "skill": "a_mulfact",
-          "why": "Membalik tanda tidak mengubah jarak dari nol.",
-          "ask": "Berapa hasil kalinya tanpa tanda negatif?",
-          "a": "a*b",
-          "l": "#a#\\times#b# ="
+          "do": "Tentukan tanda",
+          "line": "(#s:'-' if sa<0 else '+'#)\\times(#s:'-' if sb<0 else '+'#)=#s:'+' if sa*sb>0 else '-'#",
+          "skill": "a_neg_mul_sign",
+          "why": "#s:'Kedua faktor bertanda sama, sehingga hasil kalinya positif.' if sa*sb>0 else 'Kedua faktor bertanda berbeda, sehingga hasil kalinya negatif.'#",
+          "ask": "Apakah hasil kalinya positif atau negatif?"
         },
         {
-          "do": "Pasangkan tanda",
-          "line": "(-#a#)(-#b#)=#a*b#",
-          "why": "Hasil $(-#a#)\\times#b#$ negatif. Mengganti $#b#$ dengan lawannya membalik tanda sekali lagi.",
-          "ask": "Berapa kali tanda hasil kali berbalik?",
-          "a": "a*b",
-          "l": "(-#a#)(-#b#) ="
+          "do": "Kalikan dan beri tanda",
+          "line": "#s:'(-' if sa<0 else ''##a##s:')' if sa<0 else ''#\\times#s:'(-' if sb<0 else ''##b##s:')' if sb<0 else ''#=#x*y#",
+          "skill": "a_mulfact",
+          "why": "Besarnya $#a#\\times#b#=#a*b#$, lalu beri tanda dari langkah pertama.",
+          "ask": "Berapa hasil kalinya, lengkap dengan tandanya?",
+          "a": "x*y",
+          "l": "\\text{Hasil} ="
         }
       ],
       "params": {
-        "a": "3..8",
-        "b": "4..9"
+        "a": "3..9",
+        "b": "3..9",
+        "sa": [
+          -1,
+          1
+        ],
+        "sb": [
+          -1,
+          1
+        ]
       }
     },
     {
       "kind": "input",
-      "prompt": "Hitung $-#a# \\times #b# \\times (-1) \\times (-#c#)$",
-      "ans": "-a*b*c",
+      "prompt": "Hitung $#s:'(-' if sa<0 else ''##a##s:')' if sa<0 else ''#(#s:'-' if sb<0 else ''##b#)$",
+      "ans": "x*y",
       "bad": {
-        "a*b*c": [
-          "",
-          "Ada tiga faktor negatif. Setelah dua dipasangkan, apa yang tersisa?"
+        "-x*y": [
+          "a_neg_mul_sign",
+          "#s:'Kedua faktor bertanda sama, jadi hasil kalinya positif.' if sa*sb>0 else 'Hanya satu faktor yang negatif, jadi hasil kalinya negatif.'#"
+        ],
+        "x+y": [
+          "a_mulfact",
+          "Kurung yang langsung bersebelahan berarti perkalian, bukan penjumlahan."
         ]
+      },
+      "let": {
+        "x": "sa*a",
+        "y": "sb*b"
+      },
+      "where": "sa==-1 or sb==-1",
+      "first": {
+        "a": 6,
+        "b": 7,
+        "sa": -1,
+        "sb": -1
       },
       "steps": [
         {
-          "do": "Kalikan dua pertama",
-          "line": "(-#a#)\\times#b#=-#a*b#",
-          "why": "Hanya satu dari dua faktor ini yang negatif.",
-          "ask": "Apa hasil kali dua faktor pertama?",
-          "a": "-a*b",
-          "l": "(-#a#)\\times#b# ="
+          "do": "Tentukan tanda",
+          "line": "(#s:'-' if sa<0 else '+'#)(#s:'-' if sb<0 else '+'#)=#s:'+' if sa*sb>0 else '-'#",
+          "skill": "a_neg_mul_sign",
+          "why": "Penulisan tanpa tanda kali di depan kurung berarti perkalian. #s:'Tanda sama memberi hasil positif.' if sa*sb>0 else 'Tanda berbeda memberi hasil negatif.'#",
+          "ask": "Apakah hasil kalinya positif atau negatif?"
         },
         {
-          "do": "Balik tanda",
-          "line": "(-#a*b#)\\times(-1)=#a*b#",
-          "why": "Lawan dari bilangan negatif ada di kanan nol.",
-          "ask": "Apa pengaruh faktor $-1$?",
-          "a": "a*b",
-          "l": "(-#a*b#)\\times(-1) ="
-        },
-        {
-          "do": "Kalikan faktor terakhir",
-          "line": "#a*b#\\times(-#c#)=-#a*b*c#",
-          "why": "Dua tanda negatif sudah berpasangan. Satu lagi membalik hasil menjadi negatif.",
-          "ask": "Apa tanda hasil setelah faktor terakhir ikut dikalikan?",
-          "a": "-a*b*c",
-          "l": "#a*b#\\times(-#c#) ="
+          "do": "Kalikan dan beri tanda",
+          "line": "#s:'(-' if sa<0 else ''##a##s:')' if sa<0 else ''#(#s:'-' if sb<0 else ''##b#)=#x*y#",
+          "skill": "a_mulfact",
+          "why": "Besarnya $#a#\\times#b#=#a*b#$, lalu beri tanda dari langkah pertama.",
+          "ask": "Berapa hasil kalinya, lengkap dengan tandanya?",
+          "a": "x*y",
+          "l": "\\text{Hasil} ="
         }
       ],
-      "work": {
-        "vals": {
-          "(-#a#)\\times#b#": "-a*b",
-          "(-#a*b#)\\times(-1)": "a*b",
-          "#a*b#\\times(-#c#)": "-a*b*c"
-        }
-      },
       "params": {
-        "a": "2..4",
-        "b": "3..5",
-        "c": "2..3"
+        "a": "3..9",
+        "b": "3..9",
+        "sa": [
+          -1,
+          1
+        ],
+        "sb": [
+          -1,
+          1
+        ]
       }
     }
   ]

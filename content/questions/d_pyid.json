@@ -73,7 +73,7 @@
           "Besarnya sudah benar. Di kuadran II, titiknya di kiri atau di kanan sumbu-$y$?"
         ],
         "1-Rational(a,c)": [
-          "b_rad_sum",
+          "",
           "Itu memakai $\\sin\\theta+\\cos\\theta=1$. Yang berjumlah $1$ adalah kuadratnya."
         ]
       },
@@ -81,7 +81,7 @@
       "steps": [
         {
           "do": "Cari kuadratnya",
-          "line": "\\cos^2\\theta=1-\\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#",
+          "line": "\\cos^2\\theta=1-\\left(\\frac{#a#}{#c#}\\right)^2=1-\\frac{#a*a#}{#c*c#}=#Rational(b*b,c*c)#",
           "skill": "a_fr_addint",
           "why": "Kuadratkan pembilang dan penyebut, lalu kurangkan dari $1$.",
           "ask": "Berapa $1-\\sin^2\\theta$?",

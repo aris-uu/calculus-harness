@@ -81,6 +81,127 @@
           5
         ]
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sqrt{#r[0]#} \\cdot \\sqrt{#r[1]#}$",
+      "ans": "r[2]*sqrt(r[3])",
+      "form": "surd",
+      "bad": {
+        "sqrt(r[0]+r[1])": [
+          "",
+          "Isi akarnya kamu jumlahkan. Di antara kedua akar ada tanda kali."
+        ],
+        "r[2]**2*sqrt(r[3])": [
+          "b_rad_simp",
+          "Faktor kuadratnya sudah tepat. Yang keluar adalah $\\sqrt{#r[2]**2#}$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gabungkan akarnya",
+          "boxes": "\\sqrt{#r[0]#}\\cdot\\sqrt{#r[1]#}=\\sqrt{[[(r[0]*r[1])]]}",
+          "why": "Akar dikali akar boleh ditulis di bawah satu akar.",
+          "ask": "Berapa isi akarnya sekarang?"
+        },
+        {
+          "do": "Cari faktor kuadrat",
+          "line": "\\sqrt{#r[0]*r[1]#}=\\sqrt{#r[2]**2#\\cdot#r[3]#}",
+          "skill": "b_rad_simp",
+          "why": "$#r[2]**2#$ kuadrat sempurna, dan $#r[3]#$ tidak punya faktor kuadrat lagi.",
+          "ask": "Kuadrat sempurna terbesar mana yang membagi $#r[0]*r[1]#$?"
+        },
+        {
+          "do": "Keluarkan",
+          "skill": "b_rad_simp",
+          "why": "Dari $\\sqrt{#r[2]**2#}$ yang keluar $#r[2]#$.",
+          "ask": "Seperti apa hasilnya?",
+          "a": "r[2]*sqrt(r[3])",
+          "l": "\\sqrt{#r[0]#}\\cdot\\sqrt{#r[1]#} ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            2,
+            6,
+            2,
+            3
+          ],
+          [
+            2,
+            10,
+            2,
+            5
+          ],
+          [
+            3,
+            6,
+            3,
+            2
+          ],
+          [
+            3,
+            15,
+            3,
+            5
+          ],
+          [
+            5,
+            10,
+            5,
+            2
+          ],
+          [
+            2,
+            14,
+            2,
+            7
+          ],
+          [
+            6,
+            2,
+            2,
+            3
+          ],
+          [
+            6,
+            3,
+            3,
+            2
+          ],
+          [
+            5,
+            15,
+            5,
+            3
+          ],
+          [
+            7,
+            14,
+            7,
+            2
+          ],
+          [
+            6,
+            10,
+            2,
+            15
+          ],
+          [
+            6,
+            15,
+            3,
+            10
+          ],
+          [
+            10,
+            5,
+            5,
+            2
+          ]
+        ]
+      }
     }
   ]
 }

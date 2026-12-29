@@ -44,8 +44,8 @@
         },
         {
           "do": "Periksa akar lain",
-          "line": "#floor(sqrt(p))#^2<#p#<#floor(sqrt(p))+1#^2",
-          "why": "Kuadrat pecahan paling sederhana dengan penyebut lebih dari satu tetap berpenyebut lebih dari satu. Jadi akar bilangan bulat yang bukan kuadrat sempurna, seperti $\\sqrt{#p#}$, irasional.",
+          "line": "#floor(sqrt(p))#^2<#p#<#floor(sqrt(p))+1#^2\\implies\\sqrt{#p#}\\notin\\mathbb Q",
+          "why": "Bilangan bulat $#p#$ terletak di antara dua kuadrat berurutan sehingga bukan kuadrat sempurna. Akar bilangan bulat yang bukan kuadrat sempurna bersifat irasional.",
           "ask": "Apakah $#p#$ kuadrat sempurna?"
         }
       ],
@@ -58,6 +58,82 @@
           6,
           8,
           9
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan bilangan rasional?",
+      "right": "$#u#{,}#d##d##d#\\ldots$",
+      "wrongs": [
+        [
+          "$\\sqrt{#p#}$",
+          "",
+          "$#p#$ bukan kuadrat sempurna, sehingga $\\sqrt{#p#}$ irasional."
+        ],
+        [
+          "$\\sqrt{#q#}$",
+          "",
+          "$#q#$ bukan kuadrat sempurna, sehingga $\\sqrt{#q#}$ irasional."
+        ],
+        [
+          "$\\sqrt{#r#}$",
+          "",
+          "$#r#$ bukan kuadrat sempurna, sehingga $\\sqrt{#r#}$ irasional."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Ubah desimal berulang",
+          "line": "#u#{,}#d##d##d#\\ldots=#u#+\\frac{#d#}{9}=\\frac{#9*u+d#}{9}",
+          "skill": "a_dec_fr",
+          "why": "Desimal berulang selalu dapat ditulis sebagai hasil bagi dua bilangan bulat, sehingga merupakan bilangan rasional.",
+          "ask": "Pecahan apa yang sama dengan $#u#{,}#d##d##d#\\ldots$?",
+          "a": "Rational(9*u+d,9)",
+          "l": "#u#{,}#d##d##d#\\ldots ="
+        },
+        {
+          "do": "Periksa ketiga akar",
+          "line": "\\sqrt{#p#},\\ \\sqrt{#q#},\\ \\sqrt{#r#}\\notin\\mathbb Q",
+          "skill": "a_sqrt",
+          "why": "Tidak satu pun dari $#p#$, $#q#$, atau $#r#$ merupakan kuadrat sempurna, sehingga ketiganya irasional.",
+          "ask": "Apakah ada di antara $#p#$, $#q#$, dan $#r#$ yang merupakan kuadrat sempurna?"
+        }
+      ],
+      "params": {
+        "p": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "q": [
+          6,
+          10,
+          13,
+          14,
+          15
+        ],
+        "r": [
+          8,
+          12,
+          18,
+          19,
+          20
+        ],
+        "u": [
+          0,
+          1,
+          2
+        ],
+        "d": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8
         ]
       }
     }

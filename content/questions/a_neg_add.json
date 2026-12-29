@@ -8,41 +8,44 @@
       "bad": {
         "-(a+b)": [
           "",
-          "Dari $-#a#$ kamu bergerak ke kiri. Ke arah mana kalau menambah bilangan positif?"
+          "Dari $-#a#$ kamu bergerak ke kiri. Menambah bilangan positif menggeser ke kanan."
         ],
-        "a-b": [
+        "(a-b) if a!=b else (2*a)": [
           "",
-          "Jarak dari nol sudah sesuai. Apakah $#b#$ langkah ke kanan cukup untuk melewati nol?"
+          "#s:'Jarak dari nol sudah sesuai. Cek apakah langkah ke kanan cukup untuk melewati nol.' if a!=b else 'Langkah ke kiri dan ke kanan sama jauh, sehingga saling menghapus di nol.'#"
         ],
-        "a+b": [
+        "(a+b) if a!=b else (-a)": [
           "",
-          "Coba mulai di $-#a#$, di sebelah kiri nol. Berapa langkah yang diperlukan untuk sampai ke nol?"
+          "#s:'Kedua langkah berlawanan arah, jadi cari selisih jaraknya, bukan jumlahnya.' if a!=b else 'Dari kiri nol, melangkah sama jauh ke kanan membawa kamu tepat ke nol.'#"
         ]
       },
-      "where": "a!=b and a>b",
+      "first": {
+        "a": 8,
+        "b": 3
+      },
       "steps": [
         {
-          "do": "Cari sisa jarak",
-          "line": "#a#-#b#=#a-b#",
+          "do": "Cari selisih jarak",
+          "line": "#max(a,b)#-#min(a,b)#=#abs(a-b)#",
           "skill": "a_sub",
-          "why": "Setiap langkah ke kanan meniadakan satu langkah ke kiri sampai mencapai nol.",
-          "ask": "Setelah bergerak $#b#$ satuan ke kanan, berapa jarak ke nol?",
-          "a": "a-b",
-          "l": "#a#-#b# ="
+          "why": "Langkah yang sama jauh ke kanan dan ke kiri saling menghapus.",
+          "ask": "Berapa selisih jarak kedua bilangan dari nol?",
+          "a": "abs(a-b)",
+          "l": "#max(a,b)#-#min(a,b)# ="
         },
         {
-          "do": "Tentukan sisi",
-          "line": "-#a#+#b#=-#a-b#",
+          "do": "Tentukan nilai akhir",
+          "line": "-#a#+#b#=#b-a#",
           "skill": "a_neg_order",
-          "why": "Karena $#b#<#a#$, titik akhir masih di kiri nol.",
-          "ask": "Di sisi mana kamu berhenti?",
+          "why": "#s:'Kedua jarak sama besar, sehingga saling menghapus di nol.' if a==b else ('Langkah ke kanan lebih jauh, sehingga titik akhir melewati nol ke sisi kanan.' if b>a else 'Langkah ke kiri lebih jauh, sehingga titik akhir masih di sisi kiri nol.')#",
+          "ask": "Berapa nilai akhirnya?",
           "a": "b-a",
           "l": "-#a#+#b# ="
         }
       ],
       "params": {
-        "a": "8..17",
-        "b": "3..9"
+        "a": "3..14",
+        "b": "3..14"
       }
     },
     {
@@ -56,10 +59,9 @@
         ],
         "a+b": [
           "",
-          "Jaraknya sudah sesuai. Di sisi mana kedua gerakan berakhir?"
+          "Jaraknya sudah sesuai. Kedua gerakan mengarah ke kiri, jadi hasilnya negatif."
         ]
       },
-      "where": "a!=b",
       "steps": [
         {
           "do": "Gabungkan jarak",
@@ -71,18 +73,65 @@
           "l": "#a#+#b# ="
         },
         {
-          "do": "Tentukan tanda",
+          "do": "Tentukan nilai akhir",
           "line": "-#a#+(-#b#)=-#a+b#",
           "skill": "a_neg_order",
           "why": "Kedua gerakan membawa titik ke kiri dari nol.",
-          "ask": "Apa tanda posisi akhirnya?",
+          "ask": "Berapa nilai akhirnya?",
           "a": "-a-b",
           "l": "-#a#+(-#b#) ="
         }
       ],
       "params": {
-        "a": "6..16",
+        "a": "3..15",
         "b": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# + (-#b#)$",
+      "ans": "a-b",
+      "bad": {
+        "a+b": [
+          "",
+          "Menambah bilangan negatif bergerak ke kiri, bukan ke kanan."
+        ],
+        "-(a+b)": [
+          "",
+          "Kamu mulai di $#a#$ (di kanan nol), lalu bergerak ke kiri."
+        ],
+        "(b-a) if a!=b else (-a)": [
+          "",
+          "#s:'Jarak dari nol sudah sesuai. Cek apakah langkah ke kiri melewati nol.' if a!=b else 'Langkah ke kanan dan ke kiri sama jauh, sehingga hasilnya nol.'#"
+        ]
+      },
+      "first": {
+        "a": 3,
+        "b": 8
+      },
+      "steps": [
+        {
+          "do": "Cari selisih jarak",
+          "line": "#max(a,b)#-#min(a,b)#=#abs(a-b)#",
+          "skill": "a_sub",
+          "why": "Langkah yang sama jauh ke kanan dan ke kiri saling menghapus.",
+          "ask": "Berapa selisih jarak kedua bilangan dari nol?",
+          "a": "abs(a-b)",
+          "l": "#max(a,b)#-#min(a,b)# ="
+        },
+        {
+          "do": "Tentukan nilai akhir",
+          "line": "#a#+(-#b#)=#a-b#",
+          "skill": "a_neg_order",
+          "why": "#s:'Kedua jarak sama besar, sehingga saling menghapus di nol.' if a==b else ('Langkah ke kiri lebih jauh, sehingga titik akhir melewati nol ke sisi kiri.' if b>a else 'Titik akhir masih berada di sisi kanan nol.')#",
+          "ask": "Berapa nilai akhirnya?",
+          "a": "a-b",
+          "l": "#a#+(-#b#) ="
+        }
+      ],
+      "params": {
+        "a": "3..12",
+        "b": "3..12"
       }
     }
   ]

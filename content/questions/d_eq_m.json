@@ -36,7 +36,7 @@
           "line": "#n#\\times1=#n#",
           "skill": "d_axis",
           "why": "Tiap putaran memberi satu sudut, dan setiap sudut memberi $x$ yang berbeda.",
-          "ask": "Berapa kali $#s:f#$ mencapai $#a#$ tiap putaran?",
+          "ask": "Dengan $1$ penyelesaian tiap putaran, berapa total penyelesaiannya?",
           "a": "n",
           "l": "\\text{Banyak penyelesaian} ="
         }
@@ -58,13 +58,13 @@
       "prompt": "Berapa banyak penyelesaian $\\cos(#a#x)=0$ pada $0\\le x<2\\pi$?",
       "ans": "2*a",
       "bad": {
-        "a": [
-          "",
-          "Ada lebih dari satu nol cosinus tiap putaran."
-        ],
         "2": [
           "",
-          "Itu hitungan untuk satu putaran saja."
+          "#s:'Untuk $a=2$, angka $2$ baru satu putaran atau satu nol per putaran; totalnya $2\\\\times2=4$.' if a==2 else 'Itu hitungan untuk satu putaran saja.'#"
+        ],
+        "Piecewise((a, Ne(a, 2)), (nan, True))": [
+          "",
+          "Ada dua nol cosinus tiap putaran ($\\frac{\\pi}{2}$ dan $\\frac{3\\pi}{2}$), bukan satu."
         ]
       },
       "steps": [
@@ -85,6 +85,158 @@
       ],
       "params": {
         "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#s:r[0]#$ untuk $0 \\leq x < 2\\pi$.",
+      "ans": [
+        "pi*r[1]/2",
+        "pi*r[2]/2",
+        "pi*(r[1]+2)/2",
+        "pi*(r[2]+2)/2"
+      ],
+      "bad": {
+        "pi*(r[1]+2)": [
+          "",
+          "Itu nilai $2x$ (di luar $[0,2\\pi)$), bukan $x$. Jangan lupa membagi semua sudut dengan $2$."
+        ],
+        "Piecewise((pi*r[2], And(Ne(r[2], r[1]/2), Ne(r[2], (r[1]+2)/2), Ne(r[2], (r[2]+2)/2))), (nan, True))": [
+          "",
+          "Itu nilai $2x$, bukan $x$. Bagi semua sudut dengan $2$."
+        ],
+        "Piecewise((2*pi, Ne(r[1], 0)), (nan, True))": [
+          "d_eq",
+          "$2\\pi$ tidak termasuk dalam selang $0\\le x<2\\pi$."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$",
+        "$x_3 =$",
+        "$x_4 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Cari rentang 2x",
+          "line": "0\\le 2x<4\\pi",
+          "skill": "b_ineq",
+          "why": "Karena $0\\le x<2\\pi$, sudut $2x$ menempuh dua putaran penuh.",
+          "ask": "Dari mana sampai mana $2x$ bergerak?"
+        },
+        {
+          "do": "Putaran pertama 2x",
+          "line": "2x=#pi*r[1]#,\\ #pi*r[2]#",
+          "skill": "d_eq",
+          "why": "Cari dulu kedua penyelesaian $2x$ di $[0,2\\pi)$.",
+          "ask": "Nilai $2x$ mana saja yang cocok di putaran pertama?"
+        },
+        {
+          "do": "Tambah satu putaran",
+          "line": "2x=#pi*(r[1]+2)#,\\ #pi*(r[2]+2)#",
+          "skill": "d_period",
+          "why": "Di putaran kedua $[2\\pi,4\\pi)$, setiap sudut bertambah $2\\pi$.",
+          "ask": "Apa dua nilai $2x$ berikutnya di $[2\\pi,4\\pi)$?"
+        },
+        {
+          "do": "Bagi dua",
+          "line": "x=#pi*r[1]/2#,\\ #pi*r[2]/2#,\\ #pi*(r[1]+2)/2#,\\ #pi*(r[2]+2)/2#",
+          "skill": "b_eq1",
+          "why": "Keempat nilai $2x$ dibagi $2$ untuk mendapatkan $x$ di $[0,2\\pi)$.",
+          "ask": "Berapa penyelesaian terbesar setelah semua dibagi $2$?",
+          "a": "pi*(r[2]+2)/2",
+          "l": "x_4 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "pi*r[1]/2",
+            "pi*r[2]/2",
+            "pi*(r[1]+2)/2",
+            "pi*(r[2]+2)/2"
+          ]
+        ]
+      },
+      "first": {
+        "r": [
+          "\\cos 2x = 0",
+          {
+            "$expr": "1/2"
+          },
+          {
+            "$expr": "3/2"
+          }
+        ]
+      },
+      "params": {
+        "r": [
+          [
+            "\\cos 2x = 0",
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "3/2"
+            }
+          ],
+          [
+            "\\sin 2x = 0",
+            {
+              "$expr": "0"
+            },
+            {
+              "$expr": "1"
+            }
+          ],
+          [
+            "2\\cos 2x = 1",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "5/3"
+            }
+          ],
+          [
+            "2\\cos 2x = -1",
+            {
+              "$expr": "2/3"
+            },
+            {
+              "$expr": "4/3"
+            }
+          ],
+          [
+            "2\\sin 2x = \\sqrt{3}",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "2/3"
+            }
+          ],
+          [
+            "2\\sin 2x = -\\sqrt{3}",
+            {
+              "$expr": "4/3"
+            },
+            {
+              "$expr": "5/3"
+            }
+          ],
+          [
+            "2\\sin 2x = 1",
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "5/6"
+            }
+          ]
+        ]
       }
     }
   ]

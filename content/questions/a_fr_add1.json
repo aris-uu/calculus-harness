@@ -28,22 +28,68 @@
         },
         {
           "do": "Tulis nilainya",
-          "line": "\\frac{#a+b#}{#d#}=#(a+b)/d#",
-          "why": "Penyebut tetap menyatakan banyak potongan per satuan. Pecahan senilai boleh ditulis dalam bentuk paling sederhana.",
+          "line": "\\frac{#a#+#b#}{#d#}=#(a+b)/d#",
+          "why": "Penyebut tetap $#d#$ karena ukuran potongan tidak berubah. Sederhanakan bila ada faktor bersama.",
           "ask": "Berapa nilai semua potongan jika satu utuh terdiri dari $#d#$ potongan?",
           "a": "Rational(a+b,d)",
-          "l": "\\frac{#a+b#}{#d#} ="
+          "l": "\\frac{#a#}{#d#}+\\frac{#b#}{#d#} ="
         }
       ],
       "params": {
-        "a": "1..5",
-        "b": "1..5",
+        "a": "1..7",
+        "b": "1..7",
         "d": [
-          5,
-          7,
+          4,
+          6,
           8,
           9,
-          11
+          10
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a#}{#d#} - \\dfrac{#b#}{#d#}$",
+      "ans": "Rational(a-b,d)",
+      "bad": {
+        "Rational(a+b,d)": [
+          "",
+          "Operasinya pengurangan, jadi banyaknya potongan berkurang."
+        ],
+        "Rational(a-b,2*d) if a!=b else nan": [
+          "",
+          "Selisih pembilangnya sudah sesuai, tetapi penyebut tetap $#d#$."
+        ]
+      },
+      "where": "a>=b and a<=d",
+      "steps": [
+        {
+          "do": "Kurangkan pembilang",
+          "line": "#a#-#b#=#a-b#",
+          "skill": "a_sub",
+          "why": "Ukuran potongannya sama, jadi cukup kurangkan banyaknya potongan.",
+          "ask": "Berapa potongan yang tersisa?",
+          "a": "a-b",
+          "l": "#a#-#b# ="
+        },
+        {
+          "do": "Tulis nilainya",
+          "line": "\\frac{#a#-#b#}{#d#}=#(a-b)/d#",
+          "why": "Penyebut tetap $#d#$, lalu sederhanakan bila bisa. Jika sisanya $0$ potong, nilainya $0$.",
+          "ask": "Berapa hasil pengurangan kedua pecahan itu?",
+          "a": "Rational(a-b,d)",
+          "l": "\\frac{#a#}{#d#}-\\frac{#b#}{#d#} ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "1..7",
+        "d": [
+          4,
+          6,
+          8,
+          9,
+          10
         ]
       }
     }

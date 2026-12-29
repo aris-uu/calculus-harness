@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Sederhanakan $#s:f[0]#(#s:f[1]# #a*x#)$ (untuk $x$ yang terdefinisi).",
+      "prompt": "Sederhanakan $#s:f[0]#(#s:f[1]# #a*x#)$ untuk $|#a*x#|\\le 1$.",
       "ans": "sqrt(1-(a*x)**2)",
       "bad": {
         "1-a*x": [
@@ -34,10 +34,10 @@
           "l": "#s:f[0]#^2y ="
         },
         {
-          "do": "Ambil akar positif",
+          "do": "Ambil akar tak negatif",
           "skill": "d_inv_r",
-          "why": "Hasil $#s:f[1]#$ ada di $#s:f[3]#$. Di sana $#s:f[0]#$ tidak negatif.",
-          "ask": "Apa tanda $#s:f[0]# y$ di selang hasil $#s:f[1]#$?",
+          "why": "Hasil $#s:f[1]#$ ada di $#s:f[3]#$, sehingga $#s:f[0]# y\\ge0$.",
+          "ask": "Apakah $#s:f[0]# y$ tak negatif atau negatif di selang hasil $#s:f[1]#$?",
           "a": "sqrt(1-(a*x)**2)",
           "l": "#s:f[0]# y ="
         }
@@ -144,6 +144,100 @@
           13,
           17,
           25
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#s:r[0]#\\left(#s:r[1]#\\left(-\\dfrac{#a#}{#c#}\\right)\\right)$.",
+      "ans": "r[2]*Rational(b,c) if r[3]==0 else -Rational(a,b) if r[3]==1 else -Rational(b,a)",
+      "bad": {
+        "-(r[2]*Rational(b,c) if r[3]==0 else -Rational(a,b) if r[3]==1 else -Rational(b,a))": [
+          "d_inv_r",
+          "Besarnya sudah benar. Periksa lagi selang hasil $#s:r[1]#$ untuk menentukan tanda $#s:r[0]# y$."
+        ]
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Tentukan kuadran sudut",
+          "line": "y=#s:r[1]#\\left(-\\frac{#a#}{#c#}\\right)\\in#s:r[4]#",
+          "skill": "d_inv_r",
+          "why": "#s:r[5]#",
+          "ask": "Di selang mana $y$ berada?"
+        },
+        {
+          "do": "Cari besarnya dengan Pythagoras",
+          "line": "\\sqrt{#c#^2-#a#^2}=#b#",
+          "skill": "d_pyth",
+          "why": "Gunakan besar $|#a#|$ dan $#c#$ untuk mencari komponen lainnya.",
+          "ask": "Berapa komponen ketiganya?",
+          "a": "b",
+          "l": "\\text{Komponen lain} ="
+        },
+        {
+          "do": "Beri tanda sesuai kuadran",
+          "skill": "d_quad",
+          "why": "#s:r[6]#",
+          "ask": "Berapa nilai $#s:r[0]# y$ beserta tandanya?",
+          "a": "r[2]*Rational(b,c) if r[3]==0 else -Rational(a,b) if r[3]==1 else -Rational(b,a)",
+          "l": "#s:r[0]# y ="
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          5,
+          4,
+          12
+        ],
+        "b": [
+          3,
+          5,
+          4,
+          12
+        ],
+        "c": [
+          5,
+          13
+        ],
+        "r": [
+          [
+            "\\cos",
+            "\\arcsin",
+            1,
+            0,
+            "\\left[-\\frac\\pi2,0\\right)",
+            "Karena masukannya negatif, hasil $\\arcsin$ berada di kuadran IV.",
+            "Di kuadran IV, $\\cos y>0$."
+          ],
+          [
+            "\\sin",
+            "\\arccos",
+            1,
+            0,
+            "\\left(\\frac\\pi2,\\pi\\right]",
+            "Karena masukannya negatif, hasil $\\arccos$ berada di kuadran II.",
+            "Di kuadran II, $\\sin y>0$."
+          ],
+          [
+            "\\tan",
+            "\\arcsin",
+            -1,
+            1,
+            "\\left[-\\frac\\pi2,0\\right)",
+            "Karena masukannya negatif, hasil $\\arcsin$ berada di kuadran IV.",
+            "Di kuadran IV, $\\tan y<0$."
+          ],
+          [
+            "\\tan",
+            "\\arccos",
+            -1,
+            2,
+            "\\left(\\frac\\pi2,\\pi\\right]",
+            "Karena masukannya negatif, hasil $\\arccos$ berada di kuadran II.",
+            "Di kuadran II, $\\tan y<0$."
+          ]
         ]
       }
     }

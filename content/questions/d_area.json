@@ -28,7 +28,7 @@
           "do": "Ambil separuhnya",
           "skill": "a_fr_mul",
           "why": "Dua segitiga yang sama besar tepat menyusun bangun dengan luas alas kali tinggi.",
-          "ask": "Berapa bagian yang ditempati segitiga?",
+          "ask": "Berapa luas segitiganya?",
           "a": "Rational(a*b,2)",
           "l": "\\frac12\\times#a*b# ="
         }
@@ -56,15 +56,85 @@
         {
           "do": "Bagi dengan lebar",
           "line": "p=\\frac{#a*b#}{#a#}=#b#",
-          "why": "Lebar kali panjang sama dengan luas.",
-          "ask": "Operasi apa yang membalik perkalian?",
+          "why": "Luas adalah lebar kali panjang, jadi panjangnya luas dibagi lebar.",
+          "ask": "Berapa meter panjangnya?",
           "a": "b",
-          "l": "p="
+          "l": "p=",
+          "skill": "a_divfact"
         }
       ],
       "params": {
         "a": "2..5",
         "b": "6..10"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sebuah segitiga punya alas $#a#$. Sisi kirinya miring, panjangnya $#r[0]#$. Tinggi segitiga itu $#r[1]#$. Berapa luasnya?",
+      "ans": "Rational(a*r[1],2)",
+      "bad": {
+        "Rational(a*r[0],2)": [
+          "",
+          "Itu memakai sisi miring $#r[0]#$. Ukuran mana yang tegak lurus dengan alas?"
+        ],
+        "a*r[1]": [
+          "",
+          "Itu luas persegi panjang dengan alas dan tinggi yang sama. Segitiga mengisi separuhnya."
+        ]
+      },
+      "where": "a!=r[0] and a!=r[1]",
+      "steps": [
+        {
+          "do": "Pilih tingginya",
+          "line": "a=#a#,\\quad t=#r[1]#",
+          "why": "Tinggi diukur tegak lurus dari alas. Sisi miring $#r[0]#$ tidak dipakai.",
+          "ask": "Berapa ukuran yang tegak lurus dengan alas?",
+          "a": "r[1]",
+          "l": "t ="
+        },
+        {
+          "do": "Hitung luas",
+          "line": "L=\\frac12\\cdot#a#\\cdot#r[1]#=#a*r[1]/2#",
+          "skill": "a_fr_mul",
+          "why": "Segitiga mengisi separuh persegi panjang dengan alas dan tinggi yang sama.",
+          "ask": "Berapa setengah alas kali tinggi?",
+          "a": "Rational(a*r[1],2)",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "a": [
+          8,
+          9,
+          12,
+          14
+        ],
+        "r": [
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            13,
+            12
+          ],
+          [
+            13,
+            5
+          ]
+        ]
       }
     }
   ]

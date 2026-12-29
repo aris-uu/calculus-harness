@@ -35,9 +35,10 @@
         {
           "do": "Bentuk perbandingan",
           "why": "Sisi miring paling panjang, jadi hasilnya selalu kurang dari $1$.",
-          "ask": "Mana yang menjadi pembilang?",
+          "ask": "Berapa sisi depan dibagi sisi miring?",
           "a": "Rational(b,c)",
-          "l": "\\sin\\theta ="
+          "l": "\\sin\\theta =",
+          "line": "\\sin\\theta=\\frac{\\text{depan}}{\\text{miring}}=#Rational(b,c)#"
         }
       ],
       "params": {
@@ -101,14 +102,15 @@
           "do": "Kenali sisinya",
           "line": "\\text{depan}=#b#,\\quad\\text{samping}=#a#",
           "why": "Sisi samping menyentuh $\\theta$ tetapi bukan sisi miring.",
-          "ask": "Dua sisi mana yang mengapit sudut siku-siku?"
+          "ask": "Sisi siku-siku mana yang berhadapan dengan $\\theta$, dan mana yang menyentuhnya?"
         },
         {
           "do": "Bentuk perbandingan",
           "why": "Tangen mengukur kemiringan: naik dibagi mendatar.",
-          "ask": "Mana yang menjadi pembilang?",
+          "ask": "Berapa sisi depan dibagi sisi samping?",
           "a": "Rational(b,a)",
-          "l": "\\tan\\theta ="
+          "l": "\\tan\\theta =",
+          "line": "\\tan\\theta=\\frac{\\text{depan}}{\\text{samping}}=#Rational(b,a)#"
         }
       ],
       "params": {
@@ -140,6 +142,173 @@
           13,
           17,
           25
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\cos\\theta$.",
+      "ans": "Rational(a,c)",
+      "bad": {
+        "Rational(b,c)": [
+          "",
+          "Itu $\\sin\\theta$. Sisi siku-siku mana yang menyentuh $\\theta$?"
+        ],
+        "Rational(a,b)": [
+          "",
+          "Cosinus memakai sisi miring sebagai penyebut."
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#a#",
+          "height": "#b#",
+          "hyp": "#c#",
+          "angle": "θ"
+        }
+      },
+      "where": "a*a+b*b==c*c",
+      "steps": [
+        {
+          "do": "Kenali sisinya",
+          "line": "\\text{samping}=#a#,\\quad\\text{miring}=#c#",
+          "why": "Sisi samping menyentuh $\\theta$, tetapi bukan sisi miring.",
+          "ask": "Sisi siku-siku mana yang menyentuh $\\theta$, dan mana sisi miringnya?"
+        },
+        {
+          "do": "Bentuk perbandingan",
+          "line": "\\cos\\theta=\\frac{\\text{samping}}{\\text{miring}}=#Rational(a,c)#",
+          "why": "Sisi miring paling panjang, jadi hasilnya selalu kurang dari $1$.",
+          "ask": "Berapa sisi samping dibagi sisi miring?",
+          "a": "Rational(a,c)",
+          "l": "\\cos\\theta ="
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          24
+        ],
+        "b": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          24
+        ],
+        "c": [
+          5,
+          10,
+          13,
+          17,
+          25
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sudut $\\theta$ sekarang ada di atas. Tentukan $#s:r[0]#\\theta$.",
+      "ans": "a/c if r[1]==0 else b/c if r[1]==1 else a/b",
+      "bad": {
+        "b/c if r[1]==0 else a/c if r[1]==1 else b/a": [
+          "",
+          "Itu untuk sudut lancip yang di bawah. Sisi mana yang berhadapan dengan $\\theta$ di atas?"
+        ]
+      },
+      "let": {
+        "a": "t[0]",
+        "b": "t[1]",
+        "c": "t[2]"
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "#a#",
+          "height": "#b#",
+          "hyp": "#c#",
+          "top": "θ"
+        }
+      },
+      "steps": [
+        {
+          "do": "Kenali sisinya",
+          "line": "\\text{depan}=#a#,\\quad\\text{samping}=#b#,\\quad\\text{miring}=#c#",
+          "why": "Dari sudut atas, alasnya yang berhadapan. Sisi tegak menyentuh $\\theta$.",
+          "ask": "Sisi mana yang berhadapan dengan $\\theta$?"
+        },
+        {
+          "do": "Bentuk perbandingan",
+          "line": "#s:r[0]#\\theta=\\frac{\\text{#s:r[2]#}}{\\text{#s:r[3]#}}=#(a/c if r[1]==0 else b/c if r[1]==1 else a/b)#",
+          "why": "Definisinya tetap. Yang berubah hanya sisi depan dan sisi samping.",
+          "ask": "Berapa sisi #s:r[2]# dibagi sisi #s:r[3]#?",
+          "a": "a/c if r[1]==0 else b/c if r[1]==1 else a/b",
+          "l": "#s:r[0]#\\theta ="
+        }
+      ],
+      "params": {
+        "t": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            12,
+            5,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ]
+        ],
+        "r": [
+          [
+            "\\sin",
+            0,
+            "depan",
+            "miring"
+          ],
+          [
+            "\\cos",
+            1,
+            "samping",
+            "miring"
+          ],
+          [
+            "\\tan",
+            2,
+            "depan",
+            "samping"
+          ]
         ]
       }
     }

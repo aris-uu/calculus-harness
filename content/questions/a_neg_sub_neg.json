@@ -8,23 +8,31 @@
       "bad": {
         "a-b": [
           "a_neg_sub",
-          "Lawan dari $-#b#$ ialah $#b#$."
+          "Mengurangi $-#b#$ sama dengan menambah lawannya, yaitu $#b#$."
         ],
-        "-a+b": [
+        "(-a+b) if a!=b else (-a-b)": [
           "a_neg_sub",
-          "Pertahankan tanda bilangan pertama."
+          "Yang berubah tanda hanya bilangan kedua. Bilangan pertama tetap $#a#$."
         ]
       },
       "steps": [
         {
-          "do": "Ganti pengurangan dengan penjumlahan",
+          "do": "Ubah ke penjumlahan",
           "line": "#a#-(-#b#)=#a#+#b#",
-          "skill": "a_neg_sub"
+          "skill": "a_neg_sub",
+          "why": "Lawan dari $-#b#$ adalah $#b#$, jadi mengurangi $-#b#$ sama dengan menambah $#b#$.",
+          "ask": "Bilangan apa yang ditambahkan sebagai ganti mengurangi $-#b#$?",
+          "a": "b",
+          "l": "-(-#b#) ="
         },
         {
           "do": "Jumlahkan",
           "line": "#a#+#b#=#a+b#",
-          "skill": "a_neg_add"
+          "skill": "a_neg_add",
+          "why": "Bilangan pertama tetap $#a#$, lalu ditambah $#b#$.",
+          "ask": "Berapa hasil $#a#+#b#$?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
         }
       ],
       "params": {
@@ -37,8 +45,7 @@
           8
         ],
         "b": "2..8"
-      },
-      "where": "a!=b"
+      }
     }
   ]
 }

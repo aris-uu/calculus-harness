@@ -3,28 +3,30 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Apa kebalikan dari $#a/b#$?",
-      "ans": "b/a",
+      "prompt": "Apa kebalikan dari $\\dfrac{#a#}{#b#}$?",
+      "ans": "Rational(b,a)",
       "bad": {
-        "a/b": [
-          "a_fr_div",
-          "Tukar kedua bilangan."
+        "Rational(a,b)": [
+          "",
+          "Itu pecahan semula. Coba kalikan dengan $\\frac{#a#}{#b#}$: apakah hasilnya $1$?"
         ],
-        "-a/b": [
-          "a_fr_div",
-          "Mengubah tanda menghasilkan lawan bilangan. Cari pecahan yang membuat hasil kali satu."
+        "-Rational(a,b)": [
+          "",
+          "Mengubah tanda menghasilkan lawan bilangan. Cari pecahan yang jika dikali $\\frac{#a#}{#b#}$ menghasilkan $1$."
+        ],
+        "-Rational(b,a)": [
+          "",
+          "Pembilang dan penyebut sudah ditukar, tetapi tanda kebalikan sama dengan tanda pecahan semula."
         ]
       },
       "steps": [
         {
           "do": "Tukar pembilang dan penyebut",
-          "line": "\\left(#a/b#\\right)^{-1}=#b/a#",
-          "skill": "a_fr_div"
-        },
-        {
-          "do": "Periksa hasil kali",
-          "line": "#a/b#\\times #b/a#=1",
-          "skill": "a_fr_mul"
+          "line": "\\text{Kebalikan }\\frac{#a#}{#b#}=\\frac{#b#}{#a#}",
+          "ask": "Berapa pecahan yang didapat setelah pembilang dan penyebut ditukar?",
+          "a": "Rational(b,a)",
+          "l": "\\text{Kebalikan} =",
+          "why": "Cek hasil kalinya: $\\frac{#a#}{#b#}\\times\\frac{#b#}{#a#}=1$, jadi $\\frac{#b#}{#a#}$ adalah kebalikannya."
         }
       ],
       "params": {
@@ -32,6 +34,94 @@
         "b": "2..8"
       },
       "where": "gcd(a,b)==1"
+    },
+    {
+      "kind": "input",
+      "prompt": "Apa kebalikan dari $#n#$?",
+      "ans": "Rational(1,n)",
+      "bad": {
+        "-n": [
+          "",
+          "Itu lawan dari $#n#$. Bilangan berapa yang jika dikali $#n#$ menghasilkan $1$?"
+        ],
+        "n": [
+          "",
+          "Tulis $#n#$ sebagai $\\frac{#n#}{1}$ dulu, lalu tukar pembilang dan penyebutnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis sebagai pecahan",
+          "line": "#n#=\\frac{#n#}{1}",
+          "skill": "a_fr_int",
+          "ask": "Jika $#n#$ ditulis dengan pembilang $#n#$, berapa penyebutnya?",
+          "a": "1",
+          "l": "\\text{Penyebut} =",
+          "why": "Setiap bilangan bulat sama dengan dirinya sendiri dibagi $1$."
+        },
+        {
+          "do": "Tukar posisi",
+          "line": "\\text{Kebalikan }\\frac{#n#}{1}=\\frac{1}{#n#}",
+          "ask": "Apa kebalikan dari $\\frac{#n#}{1}$?",
+          "a": "Rational(1,n)",
+          "l": "\\text{Kebalikan} =",
+          "why": "Karena $#n#\\times\\frac{1}{#n#}=1$."
+        }
+      ],
+      "params": {
+        "n": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Apa kebalikan dari $\\dfrac{1}{#n#}$?",
+      "ans": "n",
+      "bad": {
+        "-Rational(1,n)": [
+          "",
+          "Itu lawannya. Kalikan dengan bilangan berapa agar $\\frac{1}{#n#}$ menjadi $1$?"
+        ],
+        "Rational(1,n)": [
+          "",
+          "Tukar pembilang dan penyebutnya agar hasil kalinya $1$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tukar pembilang dan penyebut",
+          "line": "\\frac{#n#}{1}=#n#",
+          "ask": "Apa kebalikan dari $\\frac{1}{#n#}$?",
+          "a": "n",
+          "l": "\\text{Kebalikan} =",
+          "why": "Karena $\\frac{1}{#n#}\\times#n#=1$."
+        }
+      ],
+      "params": {
+        "n": "2..12"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apakah bilangan $0$ memiliki kebalikan?",
+      "right": "Tidak, karena tidak ada bilangan yang jika dikali $0$ hasilnya $1$.",
+      "wrongs": [
+        [
+          "Ya, kebalikannya adalah $0$.",
+          "a_fr_recip",
+          "Coba cek: $0 \\times 0 = 0$, bukan $1$."
+        ],
+        [
+          "Ya, kebalikannya adalah $1$.",
+          "a_fr_recip",
+          "Coba cek: $0 \\times 1 = 0$, bukan $1$."
+        ],
+        [
+          "Ya, kebalikannya adalah $\\frac{1}{0}$.",
+          "a_fr_recip",
+          "Pembagian dengan $0$ tidak terdefinisi."
+        ]
+      ],
+      "msg": "Setiap bilangan dikali $0$ hasilnya $0$, tidak pernah $1$. Jadi $0$ tidak punya kebalikan."
     }
   ]
 }

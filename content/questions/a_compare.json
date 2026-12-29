@@ -46,13 +46,73 @@
         {
           "do": "Pilih yang terbesar",
           "line": "#a#>#b#>#c#>#d#",
-          "why": "Selisih satu ratusan pun tak bisa dikejar oleh puluhan dan satuan.",
+          "why": "Puluhan dan satuan paling banyak bernilai $99$, sedangkan satu ratusan bernilai $100$.",
           "ask": "Bilangan mana yang paling besar?"
         }
       ],
       "params": {
         "k": "1..9",
         "m": "2..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bilangan mana yang paling kecil?",
+      "right": "$#a#$",
+      "wrongs": [
+        [
+          "$#b#$",
+          "",
+          "Ribuan dan ratusannya sama dengan $#a#$. Bandingkan angka puluhannya."
+        ],
+        [
+          "$#c#$",
+          "",
+          "Pada $#a#$ angka puluhannya $0$, sedangkan pada $#c#$ angka puluhannya $#u#$."
+        ],
+        [
+          "$#d#$",
+          "",
+          "Meskipun satuannya kecil, angka ratusan $#d#$ lebih besar daripada $#m#$."
+        ]
+      ],
+      "let": {
+        "a": "k*1000+m*100+u",
+        "b": "k*1000+m*100+10+u",
+        "c": "k*1000+m*100+10*u",
+        "d": "k*1000+(m+1)*100+1"
+      },
+      "first": {
+        "k": 4,
+        "m": 1,
+        "u": 2
+      },
+      "steps": [
+        {
+          "do": "Bandingkan ratusan",
+          "line": "#m#<#m+1#",
+          "skill": "a_place",
+          "why": "Semua pilihan punya $#k#$ ribuan, tetapi $#d#$ punya $#m+1#$ ratusan, lebih besar dari tiga pilihan lainnya.",
+          "ask": "Pilihan mana yang ratusannya paling besar sehingga bisa langsung disingkirkan?"
+        },
+        {
+          "do": "Bandingkan puluhan",
+          "line": "0<1<#u#",
+          "skill": "a_place",
+          "why": "Karena ribuan dan ratusan sama, lihat angka puluhannya: pada $#a#$ adalah $0$, pada $#b#$ adalah $1$, dan pada $#c#$ adalah $#u#$.",
+          "ask": "Mana yang angka puluhannya paling kecil?"
+        },
+        {
+          "do": "Pilih yang terkecil",
+          "line": "#a#<#b#<#c#<#d#",
+          "why": "Perbedaan pertama dari kiri ada di tempat puluhan, jadi $#a#$ yang paling kecil.",
+          "ask": "Bilangan mana yang paling kecil?"
+        }
+      ],
+      "params": {
+        "k": "1..9",
+        "m": "1..8",
+        "u": "2..7"
       }
     }
   ]

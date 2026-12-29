@@ -1,7 +1,7 @@
 {
   "skill": "a_fr_addint",
-  "idea": "Tulis bilangan bulat sebagai pecahan dengan penyebut yang sama. Dengan begitu semua suku menghitung potongan yang sama besar.",
-  "rule": "\\frac35-1=\\frac35-\\frac55=-\\frac25",
+  "idea": "Tulis bilangan bulat sebagai pecahan dengan penyebut yang sama. Setelah itu jumlahkan atau kurangkan pembilangnya seperti biasa.",
+  "rule": "2+\\frac35=\\frac{10}{5}+\\frac35=\\frac{13}{5}",
   "trap": "Mengurangi satu utuh berbeda dari mengurangi satu potong.",
-  "ex": 1
+  "ex": 2
 }

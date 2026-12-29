@@ -83,6 +83,177 @@
         "b": "1..6",
         "s": "2..6"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tanda apa yang tepat? $#s:r[0]#\\ \\Rightarrow\\ x\\ \\square\\ #s:r[1]#$",
+      "right": "$#s:r[2]#$",
+      "wrongs": [
+        [
+          "$#s:r[3]#$",
+          "",
+          "Apa yang dilakukan pada kedua ruas: ditambah, dikurangi, dikali, atau dibagi? Kalau dikali atau dibagi, dengan bilangan positif atau negatif?"
+        ]
+      ],
+      "msg": "#s:r[4]#",
+      "params": {
+        "r": [
+          [
+            "-3x < 12",
+            "-4",
+            ">",
+            "<",
+            "Kedua ruas dibagi $-3$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "-2x > -10",
+            "5",
+            "<",
+            ">",
+            "Kedua ruas dibagi $-2$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "-4x \\leq -12",
+            "3",
+            "\\geq",
+            "\\leq",
+            "Kedua ruas dibagi $-4$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "-5x \\geq 10",
+            "-2",
+            "\\leq",
+            "\\geq",
+            "Kedua ruas dibagi $-5$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "3x < -12",
+            "-4",
+            "<",
+            ">",
+            "Kedua ruas dibagi $3$, bilangan positif. Ruas kanan yang negatif tidak berpengaruh."
+          ],
+          [
+            "2x > -14",
+            "-7",
+            ">",
+            "<",
+            "Kedua ruas dibagi $2$, bilangan positif. Ruas kanan yang negatif tidak berpengaruh."
+          ],
+          [
+            "4x \\leq -8",
+            "-2",
+            "\\leq",
+            "\\geq",
+            "Kedua ruas dibagi $4$, bilangan positif. Ruas kanan yang negatif tidak berpengaruh."
+          ],
+          [
+            "5x \\geq -15",
+            "-3",
+            "\\geq",
+            "\\leq",
+            "Kedua ruas dibagi $5$, bilangan positif. Ruas kanan yang negatif tidak berpengaruh."
+          ],
+          [
+            "x - 5 < 2",
+            "7",
+            "<",
+            ">",
+            "Kedua ruas hanya ditambah $5$, jadi tandanya tetap."
+          ],
+          [
+            "x - 3 > -8",
+            "-5",
+            ">",
+            "<",
+            "Kedua ruas hanya ditambah $3$, jadi tandanya tetap."
+          ],
+          [
+            "x - 6 \\geq -2",
+            "4",
+            "\\geq",
+            "\\leq",
+            "Kedua ruas hanya ditambah $6$, jadi tandanya tetap."
+          ],
+          [
+            "x + 4 < -1",
+            "-5",
+            "<",
+            ">",
+            "Kedua ruas hanya dikurangi $4$, jadi tandanya tetap."
+          ],
+          [
+            "x + 7 \\leq 3",
+            "-4",
+            "\\leq",
+            "\\geq",
+            "Kedua ruas hanya dikurangi $7$, jadi tandanya tetap."
+          ],
+          [
+            "x + 2 > -6",
+            "-8",
+            ">",
+            "<",
+            "Kedua ruas hanya dikurangi $2$, jadi tandanya tetap."
+          ],
+          [
+            "-x < 6",
+            "-6",
+            ">",
+            "<",
+            "Kedua ruas dikali $-1$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "-x \\geq -4",
+            "4",
+            "\\leq",
+            "\\geq",
+            "Kedua ruas dikali $-1$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "-x > 9",
+            "-9",
+            "<",
+            ">",
+            "Kedua ruas dikali $-1$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "\\dfrac{x}{-2} > 3",
+            "-6",
+            "<",
+            ">",
+            "Kedua ruas dikali $-2$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "\\dfrac{x}{-3} \\leq -2",
+            "6",
+            "\\geq",
+            "\\leq",
+            "Kedua ruas dikali $-3$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "\\dfrac{x}{-4} < 5",
+            "-20",
+            ">",
+            "<",
+            "Kedua ruas dikali $-4$, bilangan negatif, jadi tandanya berbalik."
+          ],
+          [
+            "\\dfrac{x}{2} < -3",
+            "-6",
+            "<",
+            ">",
+            "Kedua ruas dikali $2$, bilangan positif, jadi tandanya tetap."
+          ],
+          [
+            "\\dfrac{x}{5} > -2",
+            "-10",
+            ">",
+            "<",
+            "Kedua ruas dikali $5$, bilangan positif, jadi tandanya tetap."
+          ]
+        ]
+      }
     }
   ]
 }

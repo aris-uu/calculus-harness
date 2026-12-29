@@ -31,14 +31,18 @@
         {
           "do": "Baca posisi mendatar",
           "line": "x=#a#",
-          "why": "Semua titik pada satu garis tegak punya koordinat $x$ yang sama.",
-          "ask": "Di mana proyeksi $P$ pada sumbu-$x$?"
+          "why": "Dari titik asal ke kanan positif, ke kiri negatif.",
+          "ask": "Berapa nilai $x$ titik $P$?",
+          "a": "a",
+          "l": "x ="
         },
         {
           "do": "Baca posisi tegak",
-          "line": "y=#b#,\\quad P=(#a#,#b#)",
-          "why": "Koordinat kedua diukur dari sumbu-$x$.",
-          "ask": "Berapa tinggi bertanda titik itu?"
+          "line": "y=#b#",
+          "why": "Ke atas positif, ke bawah negatif. Nilai $x$ ditulis lebih dulu: $P=(#a#,#b#)$.",
+          "ask": "Berapa nilai $y$ titik $P$?",
+          "a": "b",
+          "l": "y ="
         }
       ],
       "params": {
@@ -54,6 +58,213 @@
           -2,
           1,
           3
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di mana letak titik $(#r[0]#, #r[1]#)$?",
+      "right": "#s:r[2]#",
+      "wrongs": [
+        [
+          "#s:r[3]#",
+          "",
+          "#s:r[6]#"
+        ],
+        [
+          "#s:r[4]#",
+          "",
+          "#s:r[6]#"
+        ],
+        [
+          "#s:r[5]#",
+          "",
+          "#s:r[6]#"
+        ]
+      ],
+      "msg": "#s:r[7]#",
+      "params": {
+        "r": [
+          [
+            3,
+            5,
+            "kuadran I",
+            "kuadran II",
+            "kuadran III",
+            "kuadran IV",
+            "Lihat tandanya: $x=3$ dan $y=5$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x>0$ dan $y>0$, titiknya di kanan atas titik asal."
+          ],
+          [
+            -2,
+            4,
+            "kuadran II",
+            "kuadran I",
+            "kuadran III",
+            "kuadran IV",
+            "Lihat tandanya: $x=-2$ dan $y=4$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x<0$ dan $y>0$, titiknya di kiri atas titik asal."
+          ],
+          [
+            -4,
+            -1,
+            "kuadran III",
+            "kuadran I",
+            "kuadran II",
+            "kuadran IV",
+            "Lihat tandanya: $x=-4$ dan $y=-1$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x<0$ dan $y<0$, titiknya di kiri bawah titik asal."
+          ],
+          [
+            5,
+            -3,
+            "kuadran IV",
+            "kuadran I",
+            "kuadran II",
+            "kuadran III",
+            "Lihat tandanya: $x=5$ dan $y=-3$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x>0$ dan $y<0$, titiknya di kanan bawah titik asal."
+          ],
+          [
+            1,
+            6,
+            "kuadran I",
+            "kuadran II",
+            "kuadran III",
+            "kuadran IV",
+            "Lihat tandanya: $x=1$ dan $y=6$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x>0$ dan $y>0$, titiknya di kanan atas titik asal."
+          ],
+          [
+            -6,
+            2,
+            "kuadran II",
+            "kuadran I",
+            "kuadran III",
+            "kuadran IV",
+            "Lihat tandanya: $x=-6$ dan $y=2$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x<0$ dan $y>0$, titiknya di kiri atas titik asal."
+          ],
+          [
+            -3,
+            -5,
+            "kuadran III",
+            "kuadran I",
+            "kuadran II",
+            "kuadran IV",
+            "Lihat tandanya: $x=-3$ dan $y=-5$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x<0$ dan $y<0$, titiknya di kiri bawah titik asal."
+          ],
+          [
+            2,
+            -7,
+            "kuadran IV",
+            "kuadran I",
+            "kuadran II",
+            "kuadran III",
+            "Lihat tandanya: $x=2$ dan $y=-7$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x>0$ dan $y<0$, titiknya di kanan bawah titik asal."
+          ],
+          [
+            4,
+            1,
+            "kuadran I",
+            "kuadran II",
+            "kuadran III",
+            "kuadran IV",
+            "Lihat tandanya: $x=4$ dan $y=1$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x>0$ dan $y>0$, titiknya di kanan atas titik asal."
+          ],
+          [
+            -1,
+            3,
+            "kuadran II",
+            "kuadran I",
+            "kuadran III",
+            "kuadran IV",
+            "Lihat tandanya: $x=-1$ dan $y=3$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x<0$ dan $y>0$, titiknya di kiri atas titik asal."
+          ],
+          [
+            -7,
+            -2,
+            "kuadran III",
+            "kuadran I",
+            "kuadran II",
+            "kuadran IV",
+            "Lihat tandanya: $x=-7$ dan $y=-2$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x<0$ dan $y<0$, titiknya di kiri bawah titik asal."
+          ],
+          [
+            6,
+            -4,
+            "kuadran IV",
+            "kuadran I",
+            "kuadran II",
+            "kuadran III",
+            "Lihat tandanya: $x=6$ dan $y=-4$. Dari titik asal, bergerak ke kanan atau ke kiri? Lalu ke atas atau ke bawah?",
+            "Karena $x>0$ dan $y<0$, titiknya di kanan bawah titik asal."
+          ],
+          [
+            0,
+            -3,
+            "pada sumbu-$y$",
+            "pada sumbu-$x$",
+            "kuadran III",
+            "kuadran IV",
+            "Salah satu koordinatnya nol, jadi titik itu ada di sebuah sumbu. Tandai titiknya: ke arah mana dari titik asal?",
+            "Nilai $x$-nya nol, jadi titiknya ada di sumbu-$y$. Titik di sumbu tidak masuk kuadran mana pun."
+          ],
+          [
+            4,
+            0,
+            "pada sumbu-$x$",
+            "pada sumbu-$y$",
+            "kuadran I",
+            "kuadran IV",
+            "Salah satu koordinatnya nol, jadi titik itu ada di sebuah sumbu. Tandai titiknya: ke arah mana dari titik asal?",
+            "Nilai $y$-nya nol, jadi titiknya ada di sumbu-$x$. Titik di sumbu tidak masuk kuadran mana pun."
+          ],
+          [
+            0,
+            5,
+            "pada sumbu-$y$",
+            "pada sumbu-$x$",
+            "kuadran I",
+            "kuadran II",
+            "Salah satu koordinatnya nol, jadi titik itu ada di sebuah sumbu. Tandai titiknya: ke arah mana dari titik asal?",
+            "Nilai $x$-nya nol, jadi titiknya ada di sumbu-$y$. Titik di sumbu tidak masuk kuadran mana pun."
+          ],
+          [
+            -2,
+            0,
+            "pada sumbu-$x$",
+            "pada sumbu-$y$",
+            "kuadran II",
+            "kuadran III",
+            "Salah satu koordinatnya nol, jadi titik itu ada di sebuah sumbu. Tandai titiknya: ke arah mana dari titik asal?",
+            "Nilai $y$-nya nol, jadi titiknya ada di sumbu-$x$. Titik di sumbu tidak masuk kuadran mana pun."
+          ],
+          [
+            -6,
+            0,
+            "pada sumbu-$x$",
+            "pada sumbu-$y$",
+            "kuadran II",
+            "kuadran III",
+            "Salah satu koordinatnya nol, jadi titik itu ada di sebuah sumbu. Tandai titiknya: ke arah mana dari titik asal?",
+            "Nilai $y$-nya nol, jadi titiknya ada di sumbu-$x$. Titik di sumbu tidak masuk kuadran mana pun."
+          ],
+          [
+            0,
+            2,
+            "pada sumbu-$y$",
+            "pada sumbu-$x$",
+            "kuadran I",
+            "kuadran II",
+            "Salah satu koordinatnya nol, jadi titik itu ada di sebuah sumbu. Tandai titiknya: ke arah mana dari titik asal?",
+            "Nilai $x$-nya nol, jadi titiknya ada di sumbu-$y$. Titik di sumbu tidak masuk kuadran mana pun."
+          ]
         ]
       }
     }

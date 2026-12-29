@@ -2,46 +2,51 @@
   "owner": "b_rad_sq",
   "questions": [
     {
-      "kind": "mc",
-      "prompt": "Sederhanakan $\\sqrt{#a*a*b#}$.",
-      "right": "$#a#\\sqrt{#b#}$",
-      "wrongs": [
-        [
-          "$#a*a#\\sqrt{#b#}$",
-          "a_sqrt",
-          "Ambil akar dari faktor kuadrat sebelum mengeluarkannya."
-        ],
-        [
-          "$#a*b#$",
-          "b_rad_simp",
-          "Faktor $#b#$ masih berada di dalam akar."
-        ]
-      ],
+      "kind": "input",
+      "prompt": "Sederhanakan $\\sqrt{#a*a# \\cdot #b#}$",
       "steps": [
         {
-          "do": "Pisahkan faktor kuadrat",
-          "line": "\\sqrt{#a*a*b#}=\\sqrt{#a*a#}\\sqrt{#b#}",
-          "skill": "b_rad_simp"
+          "do": "Pecah akarnya",
+          "boxes": "\\sqrt{#a*a#\\cdot#b#}=\\sqrt{[[a*a]]}\\cdot\\sqrt{[[b]]}",
+          "skill": "b_rad_simp",
+          "why": "Akar boleh dipecah pada perkalian.",
+          "ask": "Bilangan mana yang bisa keluar dari akar, dan mana yang tetap?"
         },
         {
-          "do": "Ambil akar faktor kuadrat",
-          "line": "\\sqrt{#a*a#}\\sqrt{#b#}=#a#\\sqrt{#b#}",
-          "skill": "a_sqrt"
+          "do": "Hitung akar kuadratnya",
+          "skill": "a_sqrt",
+          "why": "$#a#^2=#a*a#$.",
+          "ask": "Berapa $\\sqrt{#a*a#}$?",
+          "a": "a",
+          "l": "\\sqrt{#a*a#} ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "$\\sqrt{#b#}$ tetap ditulis di belakang $#a#$.",
+          "ask": "Seperti apa hasil lengkapnya?",
+          "a": "a*sqrt(b)",
+          "l": "\\sqrt{#a*a#\\cdot#b#} ="
         }
       ],
       "params": {
-        "a": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
+        "a": "2..9",
         "b": [
           2,
           3,
           5,
           7
+        ]
+      },
+      "ans": "a*sqrt(b)",
+      "form": "surd",
+      "bad": {
+        "a*a*sqrt(b)": [
+          "a_sqrt",
+          "Faktornya sudah tepat. Yang keluar adalah $\\sqrt{#a*a#}$, bukan $#a*a#$."
+        ],
+        "a*b": [
+          "b_rad_simp",
+          "$#b#$ bukan kuadrat sempurna, jadi tetap di dalam akar."
         ]
       }
     }

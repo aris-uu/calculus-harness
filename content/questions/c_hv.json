@@ -3,56 +3,107 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "Garis $y = #a#$ adalah garis",
-      "right": "mendatar, kemiringannya $0$",
+      "prompt": "Garis $#s:r[0]# = #a#$ adalah garis",
+      "right": "#s:r[1]#",
       "wrongs": [
         [
-          "tegak, kemiringannya $0$",
+          "#s:r[2]#",
           "",
-          "Coba tandai $(0,#a#)$ dan $(1,#a#)$. Bagaimana arah garisnya?"
+          "#s:r[5]#"
         ],
         [
-          "mendatar, kemiringannya tidak terdefinisi",
+          "#s:r[3]#",
           "",
-          "Pada garis mendatar, yang nol adalah pembilang rumus gradien."
+          "#s:r[6]#"
         ],
         [
-          "miring, kemiringannya $#a#$",
+          "#s:r[4]#",
           "",
-          "Nilai $#a#$ menyatakan tinggi. Apakah tinggi itu berubah?"
+          "#s:r[7]#"
         ]
       ],
-      "where": "a!=0",
-      "msg": "Dua titik berbeda pada garis ini punya $\\Delta y=0$ dan $\\Delta x\\ne0$, sehingga gradiennya nol.",
+      "msg": "#s:r[8]#",
       "params": {
+        "r": [
+          [
+            "y",
+            "mendatar, kemiringannya $0$",
+            "tegak, kemiringannya $0$",
+            "mendatar, kemiringannya tidak terdefinisi",
+            "tegak, kemiringannya tidak terdefinisi",
+            "Kemiringannya benar. Nilai $y$ tetap dan $x$ bebas, jadi ke arah mana garisnya?",
+            "Arahnya benar. Di garis mendatar $\\Delta y=0$ dan $\\Delta x$ tidak nol. Berapa hasil baginya?",
+            "Ambil dua titik dengan $y$ yang sama dan $x$ berbeda. Bagaimana arah garisnya?",
+            "Nilai $y$ tetap, jadi $\\Delta y=0$ dan kemiringannya $0$."
+          ],
+          [
+            "x",
+            "tegak, kemiringannya tidak terdefinisi",
+            "mendatar, kemiringannya tidak terdefinisi",
+            "tegak, kemiringannya $0$",
+            "mendatar, kemiringannya $0$",
+            "Kemiringannya benar. Nilai $x$ tetap dan $y$ bebas, jadi ke arah mana garisnya?",
+            "Arahnya benar. Di garis tegak $\\Delta x=0$. Bisakah dibagi nol?",
+            "Ambil dua titik dengan $x$ yang sama dan $y$ berbeda. Bagaimana arah garisnya?",
+            "Nilai $x$ tetap, jadi $\\Delta x=0$ dan kemiringannya tidak terdefinisi."
+          ]
+        ],
         "a": "-9..9"
       }
     },
     {
       "kind": "mc",
-      "prompt": "Kemiringan garis tegak $x = #a#$",
-      "right": "tidak terdefinisi",
+      "prompt": "Garis #s:r[0]# melalui titik $(#a#, #b#)$. Persamaannya",
+      "right": "$#s:r[1]# = #(a if r[2]==0 else b)#$",
       "wrongs": [
         [
-          "sama dengan $0$",
+          "$#s:r[3]# = #(b if r[2]==0 else a)#$",
           "",
-          "Apa bedanya $0/1$ dengan $1/0$?"
+          "#s:r[4]#"
         ],
         [
-          "sama dengan $#a#$",
+          "$#s:r[1]# = #(b if r[2]==0 else a)#$",
           "",
-          "Angka itu menunjukkan letak garis pada sumbu-$x$."
+          "Hurufnya benar. Berapa nilai $#s:r[1]#$ di titik itu?"
         ],
         [
-          "sama dengan $1$",
+          "$#s:r[3]# = #(a if r[2]==0 else b)#$",
           "",
-          "Gradien satu memerlukan perubahan $x$ dan $y$ yang sama dan tak nol."
+          "#s:r[4]#"
         ]
       ],
-      "where": "a!=0",
-      "msg": "Dua titik berbeda pada garis tegak punya $\\Delta x=0$, sehingga gradiennya memerlukan pembagian dengan nol.",
+      "where": "a!=b",
+      "msg": "Di garis #s:r[0]#, nilai $#s:r[1]#$ selalu sama dengan nilai $#s:r[1]#$ titik itu.",
       "params": {
-        "a": "-9..9"
+        "r": [
+          [
+            "tegak",
+            "x",
+            0,
+            "y",
+            "Di garis tegak, koordinat mana yang tidak berubah?"
+          ],
+          [
+            "mendatar",
+            "y",
+            1,
+            "x",
+            "Di garis mendatar, koordinat mana yang tidak berubah?"
+          ]
+        ],
+        "a": [
+          -4,
+          -1,
+          0,
+          2,
+          5
+        ],
+        "b": [
+          -3,
+          0,
+          1,
+          4
+        ]
       }
     }
   ]

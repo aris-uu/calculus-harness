@@ -40,7 +40,8 @@
           "why": "Hanya ada lima bagian: satu alas dan empat dinding.",
           "ask": "Berapa luas semua bagian?",
           "a": "a*a+4*a*h",
-          "l": "L ="
+          "l": "L =",
+          "line": "L=#a*a#+#4*a*h#=#a*a+4*a*h#"
         }
       ],
       "work": {
@@ -84,11 +85,59 @@
           "why": "Tinggi persegi panjang itu sama dengan tinggi tabung.",
           "ask": "Berapa luas persegi panjang yang terbentuk?",
           "a": "2*pi*r*h",
-          "l": "L ="
+          "l": "L =",
+          "line": "L=#2*pi*r#\\times#h#=#2*pi*r*h#"
         }
       ],
       "params": {
         "r": "3..6",
+        "h": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sebuah kaleng berbentuk tabung punya alas dan tutup. Jari-jarinya $#r#$ dan tingginya $#h#$. Berapa luas seluruh permukaannya? Tulis dalam $\\pi$.",
+      "ans": "2*pi*r*h+2*pi*r**2",
+      "bad": {
+        "2*pi*r*h": [
+          "",
+          "Itu baru selimutnya. Alas dan tutupnya juga dihitung."
+        ],
+        "2*pi*r*h+pi*r**2": [
+          "",
+          "Itu selimut dan satu lingkaran. Kaleng ini punya berapa lingkaran?"
+        ]
+      },
+      "where": "r!=h",
+      "steps": [
+        {
+          "do": "Hitung selimut",
+          "line": "2\\pi\\cdot#r#\\cdot#h#=#2*pi*r*h#",
+          "why": "Selimut yang dibuka berbentuk persegi panjang, lebarnya keliling alas.",
+          "ask": "Berapa luas selimutnya?",
+          "a": "2*pi*r*h",
+          "l": "L_{\\text{selimut}} ="
+        },
+        {
+          "do": "Hitung alas dan tutup",
+          "line": "2\\cdot\\pi\\cdot#r#^2=#2*pi*r**2#",
+          "skill": "d_circ",
+          "why": "Alas dan tutup adalah dua lingkaran yang sama.",
+          "ask": "Berapa luas kedua lingkarannya?",
+          "a": "2*pi*r**2",
+          "l": "2\\pi r^2 ="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "L=#2*pi*r*h#+#2*pi*r**2#=#2*pi*r*h+2*pi*r**2#",
+          "why": "Selimut, alas, dan tutup menutupi seluruh kaleng.",
+          "ask": "Berapa luas semua bagian?",
+          "a": "2*pi*r*h+2*pi*r**2",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "r": "2..6",
         "h": "4..9"
       }
     }

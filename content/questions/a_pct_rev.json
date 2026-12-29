@@ -30,9 +30,9 @@
           "do": "Ubah ke desimal",
           "line": "#100-p#\\%=#d:(100-p)/100#",
           "skill": "a_pct",
-          "why": "Persen menyatakan banyaknya perseratusan.",
+          "why": "Persen berarti per seratus.",
           "ask": "Berapa bagian harga awal dalam desimal?",
-          "a": "(100-p)/100",
+          "a": "Rational(100-p,100)",
           "l": "#100-p#\\% ="
         },
         {
@@ -48,7 +48,7 @@
       "work": {
         "vals": {
           "100-#p#": "100-p",
-          "#100-p#\\%": "(100-p)/100",
+          "#100-p#\\%": "Rational(100-p,100)",
           "#n*(100-p)/100#\\div#d:(100-p)/100#": "n"
         }
       },
@@ -58,6 +58,75 @@
           20,
           25,
           40,
+          50
+        ],
+        "n": [
+          40,
+          60,
+          80,
+          100,
+          120,
+          160,
+          200
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Setelah naik $#p#\\%$, harga barang menjadi $#n*(100+p)/100#$ ribu rupiah. Berapa harga awalnya (dalam ribu rupiah)?",
+      "ans": "n",
+      "bad": {
+        "n*(100+p)*(100-p)/10000": [
+          "",
+          "Kenaikannya dihitung dari harga awal, bukan dari harga akhir. Coba cek apakah hasilmu jika naik $#p#\\%$ menjadi $#n*(100+p)/100#$."
+        ],
+        "n*(100+p)**2/10000": [
+          "",
+          "Harga yang diketahui sudah naik. Harga awalnya harus lebih kecil dari $#n*(100+p)/100#$."
+        ]
+      },
+      "where": "n*(100+p)%100==0",
+      "steps": [
+        {
+          "do": "Cari persen harga baru",
+          "line": "100+#p#=#100+p#",
+          "skill": "a_add",
+          "why": "Harga awal mewakili $100\\%$, lalu bertambah $#p#\\%$.",
+          "ask": "Harga baru sama dengan berapa persen dari harga awal?",
+          "a": "100+p",
+          "l": "100+#p# ="
+        },
+        {
+          "do": "Ubah ke desimal",
+          "line": "#100+p#\\%=#d:(100+p)/100#",
+          "skill": "a_pct",
+          "why": "Bagi dengan $100$ untuk menulisnya sebagai pengali desimal.",
+          "ask": "Berapa $#100+p#\\%$ dalam desimal?",
+          "a": "Rational(100+p,100)",
+          "l": "#100+p#\\% ="
+        },
+        {
+          "do": "Pulihkan harga awal",
+          "line": "#n*(100+p)/100#\\div#d:(100+p)/100#=#n#",
+          "skill": "a_dec_div",
+          "why": "Bagi harga akhir dengan $#d:(100+p)/100#$ untuk mendapat harga sebelum naik.",
+          "ask": "Berapa harga awalnya dalam ribu rupiah?",
+          "a": "n",
+          "l": "#n*(100+p)/100#\\div#d:(100+p)/100# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "100+#p#": "100+p",
+          "#100+p#\\%": "Rational(100+p,100)",
+          "#n*(100+p)/100#\\div#d:(100+p)/100#": "n"
+        }
+      },
+      "params": {
+        "p": [
+          10,
+          20,
+          25,
           50
         ],
         "n": [

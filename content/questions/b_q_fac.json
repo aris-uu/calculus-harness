@@ -125,6 +125,54 @@
       "params": {
         "a": "2..20"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dari $x^2 = #a#x$, kedua ruas dibagi $x$, lalu didapat $x = #a#$. Penyelesaian mana yang hilang?",
+      "right": "$x = 0$",
+      "wrongs": [
+        [
+          "$x = -#a#$",
+          "",
+          "Coba $x=-#a#$. Ruas kiri $#a*a#$, ruas kanan $-#a*a#$."
+        ],
+        [
+          "$x = 1$",
+          "",
+          "Coba $x=1$. Ruas kiri $1$, ruas kanan $#a#$."
+        ],
+        [
+          "Tidak ada yang hilang",
+          "b_zero",
+          "Coba $x=0$ di persamaan awal. Berapa kedua ruasnya?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Nolkan ruas kanan",
+          "line": "x^2-#a#x=0",
+          "skill": "b_eq_both",
+          "why": "Kedua ruas dikurangi, tidak dibagi.",
+          "ask": "Bagaimana supaya salah satu ruas menjadi nol?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "x(x-#a#)=0",
+          "skill": "b_fac_gcf",
+          "why": "Faktor $x$ ini yang hilang kalau kedua ruas dibagi $x$.",
+          "ask": "Apa faktor bersama kedua suku?"
+        },
+        {
+          "do": "Baca kedua akarnya",
+          "line": "x=0\\quad\\text{atau}\\quad x=#a#",
+          "skill": "b_zero",
+          "why": "Membagi dengan $x$ hanya boleh kalau $x$ tidak nol, jadi $x=0$ terlewat.",
+          "ask": "Kapan setiap faktor nol?"
+        }
+      ],
+      "params": {
+        "a": "2..20"
+      }
     }
   ]
 }

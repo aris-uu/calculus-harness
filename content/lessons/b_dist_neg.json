@@ -1,7 +1,7 @@
 {
   "skill": "b_dist_neg",
   "idea": "Tanda minus di depan kurung berarti dikali $-1$. Ia mengenai setiap suku di dalam, jadi semua tandanya berbalik.",
-  "rule": "-(a-b)=-a+b",
+  "rule": "-(a-b)=-a+b\\qquad -k(a-b)=-ka+kb",
   "trap": "Uji dengan $x=0$. $-(x-3)$ bernilai $3$, dan $-x+3$ juga $3$.",
   "ex": 1
 }

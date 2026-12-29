@@ -17,16 +17,16 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $10n\\div2$",
+          "do": "Kalikan $10$ dulu",
           "boxes": "[[10*n]]\\div[[2]]",
-          "why": "$5$ itu setengah dari $10$.",
-          "ask": "$n$ di sini $#n#$."
+          "why": "$5=10\\div2$, jadi kali $5$ sama dengan kali $10$ lalu bagi $2$.",
+          "ask": "Berapa $#n#\\times10$? Lalu harus dibagi berapa?"
         },
         {
           "do": "Bagi dua",
           "line": "#10*n#\\div2=#5*n#",
-          "why": "Mengalikan $10$ memberi dua kali hasil yang dicari.",
-          "ask": "Berapa separuhnya?",
+          "why": "$#10*n#$ adalah dua kali hasil yang dicari.",
+          "ask": "Berapa separuh dari $#10*n#$?",
           "a": "5*n",
           "l": "#n#\\times5 ="
         }
@@ -85,16 +85,16 @@
       },
       "steps": [
         {
-          "do": "Ganti $#m#$ dengan $#P#$",
+          "do": "Bagi $#k#$, lalu kalikan $#P#$",
           "boxes": "[[q]]\\times[[P]]",
-          "why": "$#m#=#P#\\div#k#$. Pembagian dengan $#k#$ boleh dikerjakan dulu.",
-          "ask": "$#P#$ itu $#k#$ kali $#m#$, jadi $#n#$ dibagi $#k#$."
+          "why": "$#m#=#P#\\div#k#$. $#n#$ habis dibagi $#k#$, jadi pembagiannya dikerjakan dulu.",
+          "ask": "Berapa $#n#\\div#k#$? Lalu dikali berapa?"
         },
         {
           "do": "Kalikan",
           "line": "#q#\\times#P#=#q*P#",
           "skill": "a_place",
-          "why": "Membagi $#k#$ lalu mengalikan $#P#$ sama dengan mengalikan $#m#$.",
+          "why": "$#P#$ hanya menambah nol di belakang $#q#$.",
           "ask": "Berapa hasil kalinya?",
           "a": "q*P",
           "l": "#n#\\times#m# ="
@@ -137,6 +137,69 @@
           4
         ],
         "q": 9
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\times 25$",
+      "ans": "25*n",
+      "bad": {
+        "100*n": [
+          "",
+          "Itu $#n#\\times100$. $25$ adalah seperempat dari $100$."
+        ],
+        "50*n": [
+          "",
+          "Itu $#100*n#\\div2$. Untuk membagi $4$, bagi dua sekali lagi."
+        ],
+        "250*n": [
+          "",
+          "Nolnya kelebihan satu. Hitung lagi $#100*n#\\div4$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan $100$ dulu",
+          "boxes": "[[100*n]]\\div[[4]]",
+          "why": "$25=100\\div4$. $#n#$ tidak habis dibagi $4$, jadi kalikan dulu.",
+          "ask": "Berapa $#n#\\times100$? Lalu harus dibagi berapa?"
+        },
+        {
+          "do": "Bagi empat",
+          "line": "#100*n#\\div4=#25*n#",
+          "why": "$#100*n#\\div2=#50*n#$, dan $#50*n#\\div2=#25*n#$.",
+          "ask": "Bagi dua, lalu bagi dua lagi. Berapa hasilnya?",
+          "a": "25*n",
+          "l": "#n#\\times25 ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#n#\\times100": "100*n",
+          "#100*n#\\div4": "25*n"
+        }
+      },
+      "params": {
+        "n": [
+          6,
+          7,
+          9,
+          11,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          26,
+          30
+        ]
+      },
+      "first": {
+        "n": 14
       }
     }
   ]

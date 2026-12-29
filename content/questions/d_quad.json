@@ -121,6 +121,32 @@
             "Di kuadran IV, $x$ positif dan $y$ negatif, jadi hanya $\\cos$ yang positif.",
             "I, III",
             "III, IV"
+          ],
+          [
+            "\\sin\\theta > 0",
+            "\\cos\\theta > 0",
+            "I",
+            "II",
+            "III",
+            "IV",
+            "Di kuadran II, $x$ negatif sehingga $\\cos\\theta<0$.",
+            "Di kuadran III, $x$ dan $y$ negatif sehingga $\\sin\\theta<0$ dan $\\cos\\theta<0$.",
+            "Di kuadran IV, $y$ negatif sehingga $\\sin\\theta<0$.",
+            "I, II",
+            "I, IV"
+          ],
+          [
+            "\\tan\\theta > 0",
+            "\\cos\\theta > 0",
+            "I",
+            "II",
+            "III",
+            "IV",
+            "Di kuadran II, $\\cos\\theta<0$ dan $\\tan\\theta<0$.",
+            "Di kuadran III, $\\tan\\theta>0$, tetapi $\\cos\\theta<0$.",
+            "Di kuadran IV, $\\cos\\theta>0$, tetapi $\\tan\\theta<0$.",
+            "I, III",
+            "I, IV"
           ]
         ]
       }

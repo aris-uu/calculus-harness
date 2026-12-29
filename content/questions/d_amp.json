@@ -78,6 +78,45 @@
       "params": {
         "b": "3..25"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa periode $y = #s:f#\\left(\\dfrac{x}{#k#}\\right)$? Tulis dalam $\\pi$.",
+      "ans": "2*k*pi",
+      "bad": {
+        "2*pi/k": [
+          "",
+          "Sudutnya berjalan $\\frac{1}{#k#}$ kali lebih lambat. Satu gelombang menjadi lebih panjang atau lebih pendek dari $2\\pi$?"
+        ],
+        "2*pi": [
+          "",
+          "Itu periode $#s:f# x$. Apa pengaruh pembagian $x$ dengan $#k#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis satu putaran",
+          "line": "\\frac{x}{#k#}=2\\pi",
+          "skill": "d_period",
+          "why": "Satu gelombang selesai saat isi $#s:f#$ mencapai $2\\pi$.",
+          "ask": "Isi $#s:f#$ harus mencapai berapa agar satu gelombang selesai?"
+        },
+        {
+          "do": "Cari x",
+          "skill": "b_eq1",
+          "why": "Kalikan kedua ruas dengan $#k#$.",
+          "ask": "Berapa $x$ saat itu?",
+          "a": "2*k*pi",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "k": "2..6",
+        "f": [
+          "\\sin",
+          "\\cos"
+        ]
+      }
     }
   ]
 }

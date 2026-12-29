@@ -128,6 +128,53 @@
           25
         ]
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $#s:f[0]#\\theta = -\\dfrac{#a#}{#b#}$, berapa $#s:f[1]#\\theta$?",
+      "ans": "-Rational(b,a)",
+      "bad": {
+        "Rational(b,a)": [
+          "a_neg_div",
+          "Besarnya sudah benar. Membalik bilangan negatif tetap negatif."
+        ],
+        "-Rational(a,b)": [
+          "",
+          "Itu nilai $#s:f[0]#\\theta$ sendiri. $#s:f[1]#\\theta$ adalah satu dibagi $#s:f[0]#\\theta$."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Tulis definisinya",
+          "line": "#s:f[1]#\\theta=\\frac{1}{#s:f[0]#\\theta}",
+          "why": "$#s:f[1]#$ adalah kebalikan dari $#s:f[0]#$.",
+          "ask": "Bagaimana $#s:f[1]#\\theta$ ditulis dengan $#s:f[0]#\\theta$?"
+        },
+        {
+          "do": "Balik pecahannya",
+          "line": "#s:f[1]#\\theta=-\\frac{#b#}{#a#}",
+          "skill": "a_fr_div",
+          "why": "Membalik pecahan menukar pembilang dan penyebut tanpa mengubah tanda negatifnya.",
+          "ask": "Berapa satu dibagi $-\\frac{#a#}{#b#}$?",
+          "a": "-Rational(b,a)",
+          "l": "#s:f[1]#\\theta ="
+        }
+      ],
+      "params": {
+        "f": [
+          [
+            "\\cos",
+            "\\sec"
+          ],
+          [
+            "\\sin",
+            "\\csc"
+          ]
+        ],
+        "a": "2..7",
+        "b": "3..11"
+      }
     }
   ]
 }

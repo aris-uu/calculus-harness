@@ -3,10 +3,10 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Berapa jarak antara $(#a#, #b#)$ dan $(#a+c#, #b-d#)$?",
+      "prompt": "Berapa jarak antara $(#a#, #b#)$ dan $(#a+c#, #b+d#)$?",
       "ans": "sqrt(c*c+d*d)",
       "bad": {
-        "c+d": [
+        "abs(c)+abs(d)": [
           "b_rad_sum",
           "Itu jarak jika harus berjalan mendatar lalu tegak. Berapa panjang ruas langsung?"
         ],
@@ -17,26 +17,38 @@
       },
       "steps": [
         {
-          "do": "Cari selisih",
-          "line": "\\Delta x=#a+c#-(#a#)=#c#,\\quad\\Delta y=#b-d#-(#b#)=-#d#",
+          "do": "Cari selisih x",
+          "line": "\\Delta x=#a+c#-(#a#)=#c#",
           "skill": "a_neg_sub",
-          "why": "Kedua selisih memberi arah dan panjang langkah sepanjang sumbu.",
-          "ask": "Berapa perubahan tiap koordinat?"
+          "why": "Titik kedua dikurangi titik pertama.",
+          "ask": "Berapa perubahan $x$?",
+          "a": "c",
+          "l": "\\Delta x ="
+        },
+        {
+          "do": "Cari selisih y",
+          "line": "\\Delta y=#b+d#-(#b#)=#d#",
+          "skill": "a_neg_sub",
+          "why": "Urutan titiknya sama seperti tadi.",
+          "ask": "Berapa perubahan $y$?",
+          "a": "d",
+          "l": "\\Delta y ="
         },
         {
           "do": "Gunakan Pythagoras",
-          "line": "d^2=#c#^2+(-#d#)^2=#c*c+d*d#",
+          "line": "d^2=#c*c#+#d*d#=#c*c+d*d#",
           "skill": "d_pyth",
-          "why": "Kedua sumbu tegak lurus, sehingga kedua langkah membentuk sudut siku-siku.",
-          "ask": "Berapa kuadrat sisi miring?",
+          "why": "Langkah mendatar dan langkah tegak membentuk sudut siku-siku. Tandanya hilang setelah dikuadratkan.",
+          "ask": "Berapa kuadrat jaraknya?",
           "a": "c*c+d*d",
           "l": "d^2 ="
         },
         {
           "do": "Ambil akar",
+          "line": "d=\\sqrt{#c*c+d*d#}=#sqrt(c*c+d*d)#",
           "skill": "a_sqrt",
-          "why": "Panjang ruas selalu tak negatif.",
-          "ask": "Akar mana yang menyatakan jarak?",
+          "why": "Jarak tidak pernah negatif, jadi ambil akar positif.",
+          "ask": "Berapa jaraknya?",
           "a": "sqrt(c*c+d*d)",
           "l": "d ="
         }
@@ -58,18 +70,242 @@
           1,
           4
         ],
-        "c": [
-          3,
-          6,
-          5,
-          1,
+        "r": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            -4
+          ],
+          [
+            -6,
+            8
+          ],
+          [
+            6,
+            -8
+          ],
+          [
+            -8,
+            -6
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            -5,
+            12
+          ],
+          [
+            12,
+            -5
+          ],
+          [
+            8,
+            -15
+          ],
+          [
+            -4,
+            -3
+          ]
+        ]
+      },
+      "let": {
+        "c": "r[0]",
+        "d": "r[1]"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa jarak antara $(#a#, #b#)$ dan $(#a+c#, #b+d#)$? Sederhanakan akarnya.",
+      "ans": "sqrt(c*c+d*d)",
+      "bad": {
+        "abs(c)+abs(d)": [
+          "b_rad_sum",
+          "Itu jarak jika harus berjalan mendatar lalu tegak. Berapa panjang ruas langsung?"
+        ],
+        "c*c+d*d": [
+          "",
+          "Itu kuadrat jaraknya. Berapa jaraknya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari selisih x",
+          "line": "\\Delta x=#a+c#-(#a#)=#c#",
+          "skill": "a_neg_sub",
+          "why": "Titik kedua dikurangi titik pertama.",
+          "ask": "Berapa perubahan $x$?",
+          "a": "c",
+          "l": "\\Delta x ="
+        },
+        {
+          "do": "Cari selisih y",
+          "line": "\\Delta y=#b+d#-(#b#)=#d#",
+          "skill": "a_neg_sub",
+          "why": "Urutan titiknya sama seperti tadi.",
+          "ask": "Berapa perubahan $y$?",
+          "a": "d",
+          "l": "\\Delta y ="
+        },
+        {
+          "do": "Gunakan Pythagoras",
+          "line": "d^2=#c*c#+#d*d#=#c*c+d*d#",
+          "skill": "d_pyth",
+          "why": "Langkah mendatar dan langkah tegak membentuk sudut siku-siku. Tandanya hilang setelah dikuadratkan.",
+          "ask": "Berapa kuadrat jaraknya?",
+          "a": "c*c+d*d",
+          "l": "d^2 ="
+        },
+        {
+          "do": "Ambil akar",
+          "line": "d=\\sqrt{#c*c+d*d#}=\\sqrt{#r[2]#\\cdot#r[3]#}=#sqrt(c*c+d*d)#",
+          "skill": "b_rad_simp",
+          "why": "$#r[2]#$ bilangan kuadrat, jadi akarnya bisa dikeluarkan.",
+          "ask": "Berapa jaraknya?",
+          "a": "sqrt(c*c+d*d)",
+          "l": "d ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "d^2": "c*c+d*d",
+          "d": "sqrt(c*c+d*d)"
+        }
+      },
+      "params": {
+        "a": [
+          -3,
+          -1,
           2
         ],
-        "d": [
+        "b": [
+          -2,
+          1,
+          4
+        ],
+        "r": [
+          [
+            3,
+            -3,
+            9,
+            2
+          ],
+          [
+            2,
+            4,
+            4,
+            5
+          ],
+          [
+            -4,
+            2,
+            4,
+            5
+          ],
+          [
+            -2,
+            -2,
+            4,
+            2
+          ],
+          [
+            6,
+            3,
+            9,
+            5
+          ],
+          [
+            -3,
+            6,
+            9,
+            5
+          ],
+          [
+            4,
+            -4,
+            16,
+            2
+          ],
+          [
+            -6,
+            2,
+            4,
+            10
+          ],
+          [
+            2,
+            6,
+            4,
+            10
+          ],
+          [
+            -6,
+            -4,
+            4,
+            13
+          ]
+        ]
+      },
+      "let": {
+        "c": "r[0]",
+        "d": "r[1]"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa jarak antara $(#a#, #b#)$ dan $(#(a+c if e==0 else a)#, #(b if e==0 else b+c)#)$?",
+      "ans": "abs(c)",
+      "bad": {
+        "c*c": [
+          "",
+          "Itu kuadrat jaraknya. Kedua titik ini segaris mendatar atau tegak, jadi cukup hitung selisihnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari yang berubah",
+          "line": "#(a+c if e==0 else b+c)#-(#(a if e==0 else b)#)=#c#",
+          "skill": "a_neg_sub",
+          "why": "Satu koordinatnya sama, jadi hanya koordinat yang lain yang berubah.",
+          "ask": "Berapa selisih koordinat yang berubah?",
+          "a": "c",
+          "l": "#(a+c if e==0 else b+c)#-(#(a if e==0 else b)#) ="
+        },
+        {
+          "do": "Ambil nilai positif",
+          "line": "d=\\left|#c#\\right|=#abs(c)#",
+          "why": "Jarak tidak pernah negatif.",
+          "ask": "Berapa jaraknya?",
+          "a": "abs(c)",
+          "l": "d ="
+        }
+      ],
+      "params": {
+        "a": [
+          -3,
+          -1,
+          2
+        ],
+        "b": [
+          -2,
+          1,
+          4
+        ],
+        "c": [
+          -7,
+          -5,
+          -3,
+          3,
           4,
-          8,
-          12,
-          3
+          6
+        ],
+        "e": [
+          0,
+          1
         ]
       }
     }

@@ -12,24 +12,22 @@
         ],
         "-a": [
           "",
-          "Kuadratnya memang sesuai. Tanda akar meminta hasil yang tidak negatif."
+          "Kuadratnya memang $#a*a#$, tetapi tanda akar kuadrat selalu memilih bilangan tak negatif."
         ]
       },
       "steps": [
         {
-          "do": "Cari faktor kembar",
-          "line": "#a#\\times#a#=#a*a#",
+          "do": "Tulis persamaan kuadrat",
+          "line": "\\square\\times\\square=#a*a#",
           "skill": "a_pow",
-          "why": "Luas persegi adalah panjang sisi dikali panjang sisi.",
-          "ask": "Bilangan positif apa yang jika dikalikan dengan dirinya menghasilkan $#a*a#$?",
-          "a": "a",
-          "l": "\\text{Panjang sisi} ="
+          "why": "Mencari $\\sqrt{#a*a#}$ berarti mencari bilangan tak negatif yang jika dikuadratkan menghasilkan $#a*a#$.",
+          "ask": "Persamaan perkalian apa yang perlu dipenuhi?"
         },
         {
-          "do": "Pilih akar",
-          "line": "\\sqrt{#a*a#}=#a#",
-          "why": "Kedua tanda memberi kuadrat yang sama, tetapi simbol akar kuadrat memilih nilai tak negatif.",
-          "ask": "Mana yang dipilih oleh tanda akar, sisi positif atau lawannya?",
+          "do": "Pilih akar tak negatif",
+          "line": "#a#^2=#a*a#\\implies\\sqrt{#a*a#}=#a#",
+          "why": "Meskipun $(-#a#)^2=#a*a#$ juga benar, tanda akar kuadrat memilih hasil yang tidak negatif.",
+          "ask": "Berapa nilai $\\sqrt{#a*a#}$?",
           "a": "a",
           "l": "\\sqrt{#a*a#} ="
         }
@@ -66,14 +64,51 @@
         {
           "do": "Gunakan arti akar",
           "line": "\\sqrt{#a#}\\times\\sqrt{#a#}=#a#",
-          "why": "Justru sifat inilah yang mendefinisikan $\\sqrt{#a#}$. Nilai desimalnya tidak perlu dicari.",
-          "ask": "Kuadrat dari bilangan $\\sqrt{#a#}$ sama dengan apa?",
+          "why": "Sifat inilah yang mendefinisikan $\\sqrt{#a#}$. Nilai desimalnya tidak perlu dicari.",
+          "ask": "Berapa hasil $(\\sqrt{#a#})^2$?",
           "a": "a",
-          "l": "\\sqrt{#a#}\\times\\sqrt{#a#} ="
+          "l": "(\\sqrt{#a#})^2 ="
         }
       ],
       "params": {
         "a": "2..30"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\sqrt{(-#a#)^2}$",
+      "ans": "a",
+      "bad": {
+        "-a": [
+          "",
+          "Hitung dulu $(-#a#)^2=#a*a#$. Tanda akar kuadrat selalu memilih hasil tak negatif."
+        ],
+        "a*a": [
+          "",
+          "Itu baru hasil $(-#a#)^2$. Masih perlu diambil akar kuadratnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kuadratkan isi akar",
+          "line": "(-#a#)^2=#a*a#",
+          "skill": "a_pow",
+          "why": "Dua faktor negatif menghasilkan bilangan positif.",
+          "ask": "Berapa hasil $(-#a#)^2$ di dalam akar?",
+          "a": "a*a",
+          "l": "(-#a#)^2 ="
+        },
+        {
+          "do": "Ambil akar tak negatif",
+          "line": "\\sqrt{#a*a#}=#a#",
+          "why": "Tanda akar kuadrat memilih bilangan tak negatif yang kuadratnya $#a*a#$.",
+          "ask": "Berapa nilai $\\sqrt{#a*a#}$?",
+          "a": "a",
+          "l": "\\sqrt{#a*a#} ="
+        }
+      ],
+      "params": {
+        "a": "2..12"
       }
     }
   ]

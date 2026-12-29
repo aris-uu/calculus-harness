@@ -13,19 +13,17 @@
       },
       "steps": [
         {
-          "do": "Cari tiga faktor",
-          "line": "#a#\\times#a#\\times#a#=#a**3#",
+          "do": "Tulis persamaan pangkat tiga",
+          "line": "\\square^3=#a**3#",
           "skill": "a_pow",
           "why": "Faktor yang dicari harus sama di ketiga posisi.",
-          "ask": "Bilangan apa yang jika dipangkatkan tiga menghasilkan $#a**3#$?",
-          "a": "a",
-          "l": "\\text{Faktor} ="
+          "ask": "Persamaan pangkat tiga apa yang perlu dipenuhi?"
         },
         {
-          "do": "Baca akar",
-          "line": "\\sqrt[3]{#a**3#}=#a#",
-          "why": "Pangkat tiga mempertahankan tanda, sehingga akar dari bilangan positif juga positif.",
-          "ask": "Apa akar pangkat tiganya?",
+          "do": "Tentukan akar",
+          "line": "#a#^3=#a**3#\\implies\\sqrt[3]{#a**3#}=#a#",
+          "why": "Karena $#a#\\times#a#\\times#a#=#a**3#$, akar pangkat tiganya adalah $#a#$.",
+          "ask": "Berapa nilai $\\sqrt[3]{#a**3#}$?",
           "a": "a",
           "l": "\\sqrt[3]{#a**3#} ="
         }
@@ -38,7 +36,9 @@
           4,
           5,
           6,
+          7,
           8,
+          9,
           10
         ]
       }
@@ -62,8 +62,8 @@
           "do": "Cari besarnya",
           "line": "#a#^3=#a**3#",
           "skill": "a_pow",
-          "why": "Tanda negatif mengubah tanda hasil kali tanpa mengubah besarnya.",
-          "ask": "Berapa akar pangkat tiga dari bagian positifnya?",
+          "why": "Cari dulu besar bilangan yang pangkat tiganya $#a**3#$.",
+          "ask": "Berapa akar pangkat tiga dari bagian positifnya, $#a**3#$?",
           "a": "a",
           "l": "\\text{Besar akar} ="
         },
@@ -72,15 +72,15 @@
           "line": "(-#a#)^3=-#a**3#",
           "skill": "a_pow_neg",
           "why": "Dua faktor negatif pertama memberi hasil positif, lalu faktor ketiga membuatnya negatif.",
-          "ask": "Tanda apa yang diperlukan pada ketiga faktor?",
+          "ask": "Berapa hasil $(-#a#)^3$?",
           "a": "-a**3",
           "l": "(-#a#)^3 ="
         },
         {
-          "do": "Baca akar",
+          "do": "Tulis hasil akar",
           "line": "\\sqrt[3]{-#a**3#}=-#a#",
           "why": "Hanya satu bilangan real yang pangkat tiganya $-#a**3#$.",
-          "ask": "Bilangan mana yang pangkat tiganya sesuai?",
+          "ask": "Berapa nilai $\\sqrt[3]{-#a**3#}$?",
           "a": "-a",
           "l": "\\sqrt[3]{-#a**3#} ="
         }
@@ -100,7 +100,9 @@
           4,
           5,
           6,
+          7,
           8,
+          9,
           10
         ]
       }

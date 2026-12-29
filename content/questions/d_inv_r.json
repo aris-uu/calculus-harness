@@ -34,7 +34,7 @@
           "do": "Pilih sudutnya",
           "skill": "d_ref",
           "why": "#s:r[7]#",
-          "ask": "Di bagian mana selang itu nilainya negatif?",
+          "ask": "Di bagian mana dari $#s:r[6]#$ fungsi $#s:r[8]#$ bernilai negatif?",
           "a": "pi*r[1]",
           "l": "#s:r[0]# ="
         }
@@ -61,7 +61,8 @@
             "$\\cos$ tidak berubah kalau sudutnya diberi tanda minus, jadi $\\cos$ dari sudut itu masih positif.",
             "\\arccos\\frac12",
             "\\left[0,\\pi\\right]",
-            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan."
+            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan.",
+            "\\cos"
           ],
           [
             "\\arccos\\left(-\\dfrac{\\sqrt{2}}{2}\\right)",
@@ -77,7 +78,8 @@
             "$\\cos$ tidak berubah kalau sudutnya diberi tanda minus, jadi $\\cos$ dari sudut itu masih positif.",
             "\\arccos\\frac{\\sqrt2}2",
             "\\left[0,\\pi\\right]",
-            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan."
+            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan.",
+            "\\cos"
           ],
           [
             "\\arccos\\left(-\\dfrac{\\sqrt{3}}{2}\\right)",
@@ -93,7 +95,8 @@
             "$\\cos$ tidak berubah kalau sudutnya diberi tanda minus, jadi $\\cos$ dari sudut itu masih positif.",
             "\\arccos\\frac{\\sqrt3}2",
             "\\left[0,\\pi\\right]",
-            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan."
+            "$\\cos$ negatif di kuadran II, jadi jawabannya $\\pi$ dikurangi sudut acuan.",
+            "\\cos"
           ],
           [
             "\\arcsin\\left(-\\dfrac{1}{2}\\right)",
@@ -109,7 +112,8 @@
             "$\\sin$ dari sudut itu memang cocok, tetapi hasil $\\arcsin$ harus di selang $\\left[-\\frac\\pi2,\\frac\\pi2\\right]$.",
             "\\arcsin\\frac12",
             "\\left[-\\frac\\pi2,\\frac\\pi2\\right]",
-            "$\\sin$ negatif di bawah sumbu-$x$, jadi sudutnya negatif."
+            "$\\sin$ negatif di bawah sumbu-$x$, jadi sudutnya negatif.",
+            "\\sin"
           ],
           [
             "\\arcsin\\left(-\\dfrac{\\sqrt{3}}{2}\\right)",
@@ -125,7 +129,8 @@
             "$\\sin$ dari sudut itu memang cocok, tetapi hasil $\\arcsin$ harus di selang $\\left[-\\frac\\pi2,\\frac\\pi2\\right]$.",
             "\\arcsin\\frac{\\sqrt3}2",
             "\\left[-\\frac\\pi2,\\frac\\pi2\\right]",
-            "$\\sin$ negatif di bawah sumbu-$x$, jadi sudutnya negatif."
+            "$\\sin$ negatif di bawah sumbu-$x$, jadi sudutnya negatif.",
+            "\\sin"
           ],
           [
             "\\arctan(-1)",
@@ -141,7 +146,8 @@
             "$\\tan$ dari sudut itu memang cocok, tetapi hasil $\\arctan$ harus di selang $\\left(-\\frac\\pi2,\\frac\\pi2\\right)$.",
             "\\arctan1",
             "\\left(-\\frac\\pi2,\\frac\\pi2\\right)",
-            "Di selang ini $\\tan$ negatif untuk sudut negatif."
+            "Di selang ini $\\tan$ negatif untuk sudut negatif.",
+            "\\tan"
           ]
         ]
       }
@@ -259,6 +265,53 @@
               "$expr": "-1"
             },
             "\\left(-\\frac\\pi2,\\frac\\pi2\\right)"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pernyataan mana yang BENAR tentang selang hasil fungsi invers trigonometri?",
+      "right": "$#s:r[0]#$",
+      "wrongs": [
+        [
+          "$#s:r[1]#$",
+          "",
+          "#s:r[4]#"
+        ],
+        [
+          "$#s:r[2]#$",
+          "",
+          "#s:r[5]#"
+        ],
+        [
+          "$#s:r[3]#$",
+          "",
+          "#s:r[6]#"
+        ]
+      ],
+      "msg": "#s:r[7]#",
+      "params": {
+        "r": [
+          [
+            "\\arccos\\left(\\cos\\dfrac{2\\pi}{3}\\right)=\\dfrac{2\\pi}{3}",
+            "\\arcsin\\left(\\sin\\dfrac{2\\pi}{3}\\right)=\\dfrac{2\\pi}{3}",
+            "\\arctan x = \\dfrac{\\pi}{2}\\text{ untuk suatu }x",
+            "\\arccos(-1) = -\\pi",
+            "$\\frac{2\\pi}{3}$ berada di luar selang hasil $\\arcsin$, yaitu $\\left[-\\frac\\pi2,\\frac\\pi2\\right]$.",
+            "Selang hasil $\\arctan$ adalah $\\left(-\\frac\\pi2,\\frac\\pi2\\right)$ yang terbuka, karena $\\tan\\frac\\pi2$ tidak terdefinisi.",
+            "Hasil $\\arccos$ ada di $[0,\\pi]$, jadi $\\arccos(-1)=\\pi$.",
+            "Karena $\\frac{2\\pi}{3}\\in[0,\\pi]$, $\\arccos$ dan $\\cos$ langsung saling membatalkan."
+          ],
+          [
+            "\\arcsin\\left(\\sin\\left(-\\dfrac{\\pi}{3}\\right)\\right)=-\\dfrac{\\pi}{3}",
+            "\\arccos\\left(\\cos\\left(-\\dfrac{\\pi}{3}\\right)\\right)=-\\dfrac{\\pi}{3}",
+            "\\arctan x = -\\dfrac{\\pi}{2}\\text{ untuk suatu }x",
+            "\\arcsin(-1) = \\dfrac{3\\pi}{2}",
+            "$-\\frac\\pi3$ berada di luar selang hasil $\\arccos$, yaitu $[0,\\pi]$.",
+            "Selang hasil $\\arctan$ adalah $\\left(-\\frac\\pi2,\\frac\\pi2\\right)$ yang terbuka, karena $\\tan\\left(-\\frac\\pi2\\right)$ tidak terdefinisi.",
+            "Hasil $\\arcsin$ ada di $\\left[-\\frac\\pi2,\\frac\\pi2\\right]$, jadi $\\arcsin(-1)=-\\frac\\pi2$.",
+            "Karena $-\\frac\\pi3\\in\\left[-\\frac\\pi2,\\frac\\pi2\\right]$, $\\arcsin$ dan $\\sin$ langsung saling membatalkan."
           ]
         ]
       }

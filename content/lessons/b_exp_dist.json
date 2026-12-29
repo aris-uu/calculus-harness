@@ -1,7 +1,7 @@
 {
   "skill": "b_exp_dist",
   "idea": "Pangkat di luar kurung mengenai setiap faktor di dalamnya, termasuk angkanya. Itu karena seluruh isi kurung ditulis berulang.",
-  "rule": "(ab)^n=a^nb^n,\\qquad\\left(\\frac ab\\right)^n=\\frac{a^n}{b^n}",
+  "rule": "(ab)^n=a^nb^n\\qquad\\left(\\frac ab\\right)^n=\\frac{a^n}{b^n}\\quad(b\\ne0)",
   "trap": "Ini hanya untuk perkalian dan pembagian. $(a+b)^2$ bukan $a^2+b^2$.",
   "ex": 1
 }

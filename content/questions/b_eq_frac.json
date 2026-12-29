@@ -18,7 +18,7 @@
       "labels": [
         "$x =$"
       ],
-      "where": "gcd(a,b)==1 and a<b",
+      "where": "gcd(a,b)==1 and a<b and k*(a+b)**2!=2*k*a*b and (a+b)**2!=2",
       "steps": [
         {
           "do": "Cari KPK penyebut",
@@ -30,18 +30,30 @@
         },
         {
           "do": "Kalikan kedua ruas",
-          "line": "#b#x+#a#x=#k*(a+b)*a*b#",
+          "line": "#a*b#\\left(\\frac{x}{#a#}+\\frac{x}{#b#}\\right)=#a*b#\\cdot#k*(a+b)#",
+          "why": "Kedua ruas dikali bilangan yang sama, termasuk ruas kanan.",
+          "ask": "Bagaimana menulis kedua ruas setelah dikali KPK?"
+        },
+        {
+          "do": "Hilangkan pecahannya",
+          "boxes": "[[b]]x+[[a]]x=#(k*(a+b))*(a*b)#",
           "skill": "b_dist",
-          "why": "$#a*b#\\cdot\\frac{x}{#a#}=#b#x$, dan ruas kanan ikut dikali $#a*b#$.",
-          "ask": "Menjadi apa setiap suku setelah dikali $#a*b#$?"
+          "why": "$#a*b#\\cdot\\frac{x}{#a#}=#b#x$ dan $#a*b#\\cdot\\frac{x}{#b#}=#a#x$.",
+          "ask": "Berapa $#a*b#\\div#a#$ dan $#a*b#\\div#b#$?"
+        },
+        {
+          "do": "Gabungkan suku x",
+          "boxes": "[[b+a]]x=#(k*(a+b))*(a*b)#",
+          "skill": "b_like",
+          "why": "Kedua suku sejenis, jadi koefisiennya dijumlahkan.",
+          "ask": "Berapa banyak $x$ di ruas kiri?"
         },
         {
           "do": "Selesaikan",
-          "line": "#a+b#x=#k*(a+b)*a*b#\\ \\Rightarrow\\ x=#k*a*b#",
           "skill": "b_eq1",
-          "why": "Bagi kedua ruas dengan $#a+b#$.",
-          "ask": "Berapa $x$ setelah suku sejenis digabung?",
-          "a": "k*a*b",
+          "why": "Bagi kedua ruas dengan $#b+a#$.",
+          "ask": "Berapa $x$?",
+          "a": "(k*(a+b))*(a*b)/(b+a)",
           "l": "x ="
         }
       ],
@@ -57,6 +69,124 @@
         "a": "2..4",
         "b": "3..5",
         "k": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{x}{#r[0]#} + \\dfrac{x}{#r[1]#} = #k*(r[2]//r[0]+r[2]//r[1])#$",
+      "ans": "k*r[2]",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "Rational(k*(r[2]//r[0]+r[2]//r[1])*(r[0]+r[1]),2)": [
+          "a_fr_add",
+          "Kamu menulis ruas kiri sebagai $\\frac{2x}{#r[0]+r[1]#}$. Pembilang dan penyebut tidak dijumlahkan terpisah."
+        ],
+        "k": [
+          "",
+          "Ruas kiri sudah bebas pecahan. Ruas kanan juga harus dikali $#r[2]#$."
+        ]
+      },
+      "work": {
+        "solve": [
+          "x",
+          [
+            "k*r[2]"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari KPK penyebut",
+          "skill": "a_lcm",
+          "why": "$#r[0]*r[1]#$ juga habis dibagi keduanya, tetapi $#L#$ lebih kecil, jadi hitungannya lebih ringan.",
+          "ask": "Bilangan terkecil apa yang habis dibagi kedua penyebut?",
+          "a": "L",
+          "l": "\\operatorname{KPK}(#r[0]#,#r[1]#) ="
+        },
+        {
+          "do": "Kalikan kedua ruas",
+          "line": "#L#\\left(\\frac{x}{#r[0]#}+\\frac{x}{#r[1]#}\\right)=#L#\\cdot#R#",
+          "why": "Kedua ruas dikali bilangan yang sama, termasuk ruas kanan.",
+          "ask": "Bagaimana menulis kedua ruas setelah dikali KPK?"
+        },
+        {
+          "do": "Hilangkan pecahannya",
+          "boxes": "[[p]]x+[[w]]x=#(R)*(L)#",
+          "skill": "b_dist",
+          "why": "$#L#\\cdot\\frac{x}{#r[0]#}=#p#x$ dan $#L#\\cdot\\frac{x}{#r[1]#}=#w#x$.",
+          "ask": "Berapa $#L#\\div#r[0]#$ dan $#L#\\div#r[1]#$?"
+        },
+        {
+          "do": "Gabungkan suku x",
+          "boxes": "[[p+w]]x=#(R)*(L)#",
+          "skill": "b_like",
+          "why": "Kedua suku sejenis, jadi koefisiennya dijumlahkan.",
+          "ask": "Berapa banyak $x$ di ruas kiri?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#p+w#$.",
+          "ask": "Berapa $x$?",
+          "a": "(R)*(L)/(p+w)",
+          "l": "x ="
+        }
+      ],
+      "let": {
+        "L": "r[2]",
+        "p": "r[2]//r[0]",
+        "w": "r[2]//r[1]",
+        "R": "k*(p+w)"
+      },
+      "params": {
+        "r": [
+          [
+            4,
+            6,
+            12
+          ],
+          [
+            6,
+            9,
+            18
+          ],
+          [
+            6,
+            8,
+            24
+          ],
+          [
+            6,
+            10,
+            30
+          ],
+          [
+            10,
+            15,
+            30
+          ],
+          [
+            4,
+            10,
+            20
+          ],
+          [
+            9,
+            12,
+            36
+          ]
+        ],
+        "k": "1..3"
+      },
+      "first": {
+        "r": [
+          4,
+          6,
+          12
+        ],
+        "k": 1
       }
     }
   ]

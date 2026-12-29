@@ -7,34 +7,34 @@
       "right": "$#s:r[0]#$",
       "wrongs": [
         [
-          "$\\sin x + \\cos x = 1$",
+          "$#s:r[2]#$",
           "d_pyid",
-          "Coba $x=45^\\circ$. Berapa jumlah kedua nilainya?"
+          "#s:r[5]#"
         ],
         [
-          "$\\sin 2x = 2\\sin x$",
+          "$#s:r[3]#$",
           "d_trig_fn",
-          "Coba $x=90^\\circ$ pada kedua ruas."
+          "#s:r[6]#"
         ],
         [
-          "$\\sqrt{1 - \\sin^2 x} = \\cos x$",
-          "b_rad_var",
-          "Coba $x=180^\\circ$. Bisakah akar kuadrat menghasilkan bilangan negatif?"
+          "$#s:r[4]#$",
+          "",
+          "#s:r[7]#"
         ]
       ],
       "steps": [
         {
-          "do": "Bantah dengan contoh",
-          "line": "\\begin{aligned}x=45^\\circ&:\\ \\sin x+\\cos x=\\sqrt2\\\\x=90^\\circ&:\\ \\sin2x=0\\ne2\\\\x=180^\\circ&:\\ \\sqrt{1-0}=1\\ne-1\\end{aligned}",
+          "do": "Bantah pilihan salah",
+          "line": "#s:r[8]#",
           "skill": "d_axis",
-          "why": "Satu sudut yang gagal sudah menggugurkan sebuah pilihan.",
-          "ask": "Sudut mana yang mudah dipakai untuk menguji tiap pilihan?"
+          "why": "Cukup satu sudut yang membuat kedua ruas berbeda untuk menggugurkan pilihan.",
+          "ask": "Sudut mudah mana yang membuat pilihan lain gagal?"
         },
         {
-          "do": "Buktikan sisanya",
+          "do": "Buktikan identitasnya",
           "line": "#s:r[1]#",
           "skill": "d_simp",
-          "why": "Setiap langkah berlaku untuk semua $x$ yang terdefinisi.",
+          "why": "Setiap langkah aljabar berlaku untuk semua $x$ yang terdefinisi.",
           "ask": "Bagaimana mengubah ruas kiri menjadi ruas kanan?"
         }
       ],
@@ -42,47 +42,150 @@
         "r": [
           [
             "\\dfrac{\\sin x}{\\tan x} = \\cos x",
-            "\\frac{\\sin x}{\\tan x}=\\sin x\\cdot\\frac{\\cos x}{\\sin x}=\\cos x"
+            "\\frac{\\sin x}{\\tan x}=\\sin x\\cdot\\frac{\\cos x}{\\sin x}=\\cos x",
+            "\\sin x + \\cos x = 1",
+            "\\sin 2x = 2\\sin x",
+            "\\sqrt{1 - \\sin^2 x} = \\cos x",
+            "Coba $x=45^\\circ$. Berapa jumlah kedua nilainya?",
+            "Coba $x=90^\\circ$ pada kedua ruas.",
+            "Coba $x=180^\\circ$. Bisakah akar kuadrat menghasilkan bilangan negatif?",
+            "x=45^\\circ:\\ \\sin x+\\cos x=\\sqrt2\\ne1;\\quad x=90^\\circ:\\ \\sin2x=0\\ne2;\\quad x=180^\\circ:\\ \\sqrt1=1\\ne-1"
           ],
           [
             "\\cos x \\tan x = \\sin x",
-            "\\cos x\\tan x=\\cos x\\cdot\\frac{\\sin x}{\\cos x}=\\sin x"
+            "\\cos x\\tan x=\\cos x\\cdot\\frac{\\sin x}{\\cos x}=\\sin x",
+            "\\sin^2 x - \\cos^2 x = 1",
+            "\\cos(x+y) = \\cos x + \\cos y",
+            "\\sin(-x) = \\sin x",
+            "Coba $x=0$: $\\sin^20-\\cos^20=-1\\ne1$.",
+            "Coba $x=y=0$: ruas kiri $\\cos0=1$, ruas kanan $1+1=2$.",
+            "Coba $x=90^\\circ$: $\\sin(-90^\\circ)=-1$, sedangkan $\\sin90^\\circ=1$.",
+            "x=0:\\ 0-1\\ne1;\\quad x=y=0:\\ 1\\ne2;\\quad x=90^\\circ:\\ -1\\ne1"
           ],
           [
             "\\sec x \\cos x = 1",
-            "\\sec x\\cos x=\\frac{1}{\\cos x}\\cdot\\cos x=1"
+            "\\sec x\\cos x=\\frac{1}{\\cos x}\\cdot\\cos x=1",
+            "\\sin x + \\cos x = 1",
+            "\\cos 2x = 2\\cos x",
+            "\\sqrt{\\sin^2 x} = \\sin x",
+            "Coba $x=45^\\circ$: $\\sin45^\\circ+\\cos45^\\circ=\\sqrt2\\ne1$.",
+            "Coba $x=0$: $\\cos0=1$, sedangkan $2\\cos0=2$.",
+            "Coba $x=270^\\circ$: $\\sqrt{(-1)^2}=1$, sedangkan $\\sin270^\\circ=-1$.",
+            "x=45^\\circ:\\ \\sqrt2\\ne1;\\quad x=0:\\ 1\\ne2;\\quad x=270^\\circ:\\ \\sqrt1=1\\ne-1"
           ],
           [
             "(\\sin x + \\cos x)^2 = 1 + \\sin 2x",
-            "\\sin^2x+2\\sin x\\cos x+\\cos^2x=1+\\sin2x"
+            "\\begin{aligned}(\\sin x+\\cos x)^2&=\\sin^2x+2\\sin x\\cos x+\\cos^2x\\\\&=1+\\sin2x\\end{aligned}",
+            "\\sin^2 x - \\cos^2 x = 1",
+            "\\sin 2x = 2\\sin x",
+            "1 + \\tan x = \\sec x",
+            "Coba $x=0$: $\\sin^20-\\cos^20=-1\\ne1$.",
+            "Coba $x=90^\\circ$ pada kedua ruas.",
+            "Coba $x=45^\\circ$: $1+1=2$, sedangkan $\\sec45^\\circ=\\sqrt2$.",
+            "x=0:\\ 0-1\\ne1;\\quad x=90^\\circ:\\ 0\\ne2;\\quad x=45^\\circ:\\ 2\\ne\\sqrt2"
           ],
           [
             "\\cos^2 x - \\sin^2 x = 1 - 2\\sin^2 x",
-            "\\cos^2x-\\sin^2x=(1-\\sin^2x)-\\sin^2x=1-2\\sin^2x"
+            "\\cos^2x-\\sin^2x=(1-\\sin^2x)-\\sin^2x=1-2\\sin^2x",
+            "\\sin x + \\cos x = 1",
+            "\\cos 2x = 2\\cos x",
+            "\\sin(-x) = \\sin x",
+            "Coba $x=45^\\circ$: $\\sin45^\\circ+\\cos45^\\circ=\\sqrt2\\ne1$.",
+            "Coba $x=0$: ruas kiri $1$, ruas kanan $2$.",
+            "Coba $x=90^\\circ$: ruas kiri $-1$, ruas kanan $1$.",
+            "x=45^\\circ:\\ \\sqrt2\\ne1;\\quad x=0:\\ 1\\ne2;\\quad x=90^\\circ:\\ -1\\ne1"
           ]
         ]
       }
     },
     {
       "kind": "mc",
-      "prompt": "Mana nilai $x$ yang membantah dugaan $\\sin(#a#x)=#a#\\sin x$ untuk semua $x$?",
-      "right": "$\\pi/2$",
+      "prompt": "Mana nilai $x$ yang membantah dugaan $#s:r[0]#$ untuk semua $x$?",
+      "right": "$#s:r[1]#$",
       "wrongs": [
         [
-          "$0$",
+          "$#s:r[2]#$",
           "",
-          "Kedua ruas nol di sini."
+          "#s:r[4]#"
         ],
         [
-          "$\\pi$",
+          "$#s:r[3]#$",
           "",
-          "Sinus setiap kelipatan bulat dari pi bernilai nol."
+          "#s:r[5]#"
         ]
       ],
-      "msg": "Untuk $x=\\pi/2$, ruas kanan bernilai $#a#$, sementara nilai ruas kiri paling besar satu.",
+      "msg": "#s:r[6]#",
       "params": {
-        "a": "2..10"
+        "r": [
+          [
+            "\\sin(2x) = 2\\sin x",
+            "\\frac{\\pi}{2}",
+            "0",
+            "\\pi",
+            "Di $x=0$, kedua ruas bernilai $0$.",
+            "Di $x=\\pi$, kedua ruas bernilai $0$.",
+            "Di $x=\\frac\\pi2$, ruas kiri $\\sin\\pi=0$ sedangkan ruas kanan $2\\cdot1=2$."
+          ],
+          [
+            "\\sin(3x) = 3\\sin x",
+            "\\frac{\\pi}{2}",
+            "0",
+            "\\pi",
+            "Di $x=0$, kedua ruas bernilai $0$.",
+            "Di $x=\\pi$, kedua ruas bernilai $0$.",
+            "Di $x=\\frac\\pi2$, ruas kiri $\\sin\\frac{3\\pi}2=-1$ sedangkan ruas kanan $3\\cdot1=3$."
+          ],
+          [
+            "\\cos(3x) = 3\\cos x",
+            "0",
+            "\\frac{\\pi}{2}",
+            "\\frac{3\\pi}{2}",
+            "Di $x=\\frac\\pi2$, kedua ruas bernilai $0$.",
+            "Di $x=\\frac{3\\pi}2$, kedua ruas bernilai $0$.",
+            "Di $x=0$, ruas kiri $\\cos0=1$ sedangkan ruas kanan $3\\cdot1=3$."
+          ],
+          [
+            "\\cos(5x) = 5\\cos x",
+            "0",
+            "\\frac{\\pi}{2}",
+            "\\frac{3\\pi}{2}",
+            "Di $x=\\frac\\pi2$, kedua ruas bernilai $0$.",
+            "Di $x=\\frac{3\\pi}2$, kedua ruas bernilai $0$.",
+            "Di $x=0$, ruas kiri $\\cos0=1$ sedangkan ruas kanan $5\\cdot1=5$."
+          ],
+          [
+            "\\sin x + \\cos x = 1",
+            "\\frac{\\pi}{4}",
+            "0",
+            "\\frac{\\pi}{2}",
+            "Di $x=0$, $\\sin0+\\cos0=0+1=1$.",
+            "Di $x=\\frac\\pi2$, $\\sin\\frac\\pi2+\\cos\\frac\\pi2=1+0=1$.",
+            "Di $x=\\frac\\pi4$, $\\sin\\frac\\pi4+\\cos\\frac\\pi4=\\sqrt2\\ne1$."
+          ],
+          [
+            "\\sqrt{1-\\sin^2 x} = \\cos x",
+            "\\pi",
+            "0",
+            "\\frac{\\pi}{2}",
+            "Di $x=0$, kedua ruas bernilai $1$.",
+            "Di $x=\\frac\\pi2$, kedua ruas bernilai $0$.",
+            "Di $x=\\pi$, ruas kiri $\\sqrt{1-0}=1$ sedangkan ruas kanan $\\cos\\pi=-1$."
+          ]
+        ]
       }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Seseorang mencoba membuktikan bahwa $\\sin x+\\cos x=1$ untuk semua $x$. Ketuk baris pertama yang salah.",
+      "lines": [
+        "\\sin^2 x + \\cos^2 x = 1",
+        "\\sqrt{\\sin^2 x + \\cos^2 x} = \\sqrt{1}",
+        "\\sin x + \\cos x = 1"
+      ],
+      "wrong": 2,
+      "fix": "\\sqrt{\\sin^2 x + \\cos^2 x} = 1\\ \\text{(akar tidak bisa dipecah per suku)}",
+      "tag": "b_rad_sum",
+      "msg": "$\\sqrt{a^2+b^2}$ tidak sama dengan $a+b$. Coba $x=45^\\circ$: $\\sin45^\\circ+\\cos45^\\circ=\\sqrt2\\ne1$."
     }
   ]
 }

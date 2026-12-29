@@ -22,9 +22,9 @@
       "steps": [
         {
           "do": "Pangkatkan setiap faktor",
-          "line": "#c#^{#b#}\\cdot(x^{#a#})^{#b#}",
           "why": "Isi kurung ditulis $#b#$ kali, jadi $#c#$ dan $x^{#a#}$ masing-masing muncul $#b#$ kali.",
-          "ask": "Faktor apa saja yang ada di dalam kurung?"
+          "ask": "Pangkat berapa yang didapat setiap faktor di dalam kurung?",
+          "boxes": "(#c#x^{#a#})^{#b#}=#c#^{[[b]]}\\cdot(x^{#a#})^{[[b]]}"
         },
         {
           "do": "Hitung angkanya",
@@ -54,6 +54,82 @@
         "c": "2..4",
         "a": "3..5",
         "b": "2..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\left(\\dfrac{#c#x^{#a#}}{#d#}\\right)^{#b#}$",
+      "ans": "c**b*x**(a*b)/d**b",
+      "bad": {
+        "c**b*x**(a*b)/d": [
+          "",
+          "Pembilangnya sudah benar. Penyebut $#d#$ juga di dalam kurung."
+        ],
+        "c*x**(a*b)/d**b": [
+          "b_coef_pow",
+          "Penyebutnya sudah benar. Angka $#c#$ juga di dalam kurung. Berapa kali ia muncul?"
+        ],
+        "c**b*x**(a+b)/d**b": [
+          "b_exp_pow",
+          "Angkanya sudah benar. $x^{#a#}$ muncul $#b#$ kali. Berapa faktor $x$ semuanya?"
+        ]
+      },
+      "where": "gcd(c,d)==1 and a+b!=a*b",
+      "steps": [
+        {
+          "do": "Pangkatkan atas dan bawah",
+          "boxes": "\\frac{(#c#x^{#a#})^{[[b]]}}{#d#^{[[b]]}}",
+          "skill": "a_pow_frac",
+          "why": "Pecahannya ditulis $#b#$ kali, jadi pembilang dan penyebut masing-masing muncul $#b#$ kali.",
+          "ask": "Pangkat berapa yang didapat pembilang dan penyebut?"
+        },
+        {
+          "do": "Hitung pembilangnya",
+          "why": "Angka dan $x^{#a#}$ sama-sama dipangkatkan.",
+          "ask": "Berapa $(#c#x^{#a#})^{#b#}$?",
+          "a": "c**b*x**(a*b)",
+          "l": "(#c#x^{#a#})^{#b#} ="
+        },
+        {
+          "do": "Hitung penyebutnya",
+          "skill": "a_pow",
+          "why": "Pangkat berarti perkalian berulang.",
+          "ask": "Berapa $#d#^{#b#}$?",
+          "a": "d**b",
+          "l": "#d#^{#b#} ="
+        },
+        {
+          "do": "Tulis bersama",
+          "line": "\\frac{#c**b#x^{#a*b#}}{#d**b#}",
+          "why": "Pembilang dan penyebut tidak punya faktor bersama.",
+          "ask": "Seperti apa pecahannya sekarang?",
+          "a": "c**b*x**(a*b)/d**b"
+        }
+      ],
+      "params": {
+        "c": "2..3",
+        "a": "2..5",
+        "d": [
+          3,
+          5,
+          7
+        ],
+        "b": "2..3"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Tiga bentuk dijabarkan. Ketuk baris yang salah.",
+      "lines": [
+        "(#a#x)^2=#a*a#x^2",
+        "\\left(\\frac{x}{#a#}\\right)^2=\\frac{x^2}{#a*a#}",
+        "(x+#a#)^2=x^2+#a*a#"
+      ],
+      "wrong": 2,
+      "fix": "(x+#a#)^2=x^2+#2*a#x+#a*a#",
+      "msg": "Pangkat boleh dibagi ke faktor yang dikali atau dibagi. Pada penjumlahan tidak: coba $x=1$, $(1+#a#)^2=#(1+a)**2#$, sedangkan $1+#a*a#=#1+a*a#$.",
+      "params": {
+        "a": "2..12"
       }
     }
   ]

@@ -31,9 +31,9 @@
         },
         {
           "do": "Putar arah",
-          "line": "m_{\\perp}=-\\frac{1}{#Rational(a,b)#}=#Rational(-b,a)#",
-          "why": "Langkah $(#b#,#a#)$ berubah menjadi $(-#a#,#b#)$.",
-          "ask": "Apa gradien setelah arah diputar $90^\\circ$?",
+          "line": "m_{\\perp}=-\\frac{1}{m}=#Rational(-b,a)#",
+          "why": "Balik pecahannya, lalu ganti tandanya. Kalau garis diputar $90^\\circ$, langkah $(#b#,#a#)$ menjadi $(-#a#,#b#)$.",
+          "ask": "Berapa $-\\frac1m$?",
           "a": "Rational(-b,a)",
           "l": "m_{\\perp} ="
         }
@@ -42,6 +42,193 @@
         "a": "1..5",
         "b": "2..7",
         "c": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan garis yang tegak lurus dengan $y = #m#x #+c#$?",
+      "ans": "-1/m",
+      "bad": {
+        "1/m": [
+          "",
+          "Pecahannya sudah dibalik. Tandanya juga harus berubah."
+        ],
+        "-m": [
+          "",
+          "Tandanya sudah berubah. Bilangannya juga harus dibalik."
+        ],
+        "m": [
+          "",
+          "Itu kemiringan garis yang sejajar."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca kemiringan awal",
+          "skill": "c_line_eq",
+          "why": "Suku $#c#$ hanya menggeser garis.",
+          "ask": "Berapa koefisien $x$?",
+          "a": "m",
+          "l": "m ="
+        },
+        {
+          "do": "Balik dan ganti tanda",
+          "why": "Cek: hasil kali kedua kemiringan harus $-1$.",
+          "ask": "Berapa $-\\frac1m$?",
+          "a": "-1/m",
+          "l": "m_{\\perp} ="
+        }
+      ],
+      "params": {
+        "m": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          {
+            "$expr": "-1/2"
+          },
+          {
+            "$expr": "-1/3"
+          },
+          {
+            "$expr": "-2/3"
+          },
+          {
+            "$expr": "-3/2"
+          },
+          {
+            "$expr": "-3/4"
+          },
+          {
+            "$expr": "1/3"
+          },
+          {
+            "$expr": "3/4"
+          }
+        ],
+        "c": [
+          -4,
+          -1,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa kemiringan garis yang sejajar dengan $y = #m#x #+c#$?",
+      "ans": "m",
+      "bad": {
+        "-1/m": [
+          "",
+          "Itu kemiringan garis yang tegak lurus. Garis sejajar arahnya sama."
+        ],
+        "-m": [
+          "",
+          "Garis itu miring ke arah sebaliknya. Garis sejajar arahnya sama."
+        ],
+        "c": [
+          "",
+          "Itu titik potong dengan sumbu-$y$. Kemiringannya koefisien $x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca kemiringan",
+          "skill": "c_line_eq",
+          "why": "Kemiringan adalah koefisien $x$.",
+          "ask": "Berapa koefisien $x$?",
+          "a": "m",
+          "l": "m ="
+        },
+        {
+          "do": "Pakai yang sama",
+          "why": "Garis sejajar arahnya sama, jadi kemiringannya sama.",
+          "ask": "Berapa kemiringan garis yang sejajar?",
+          "a": "m",
+          "l": "m_{\\parallel} ="
+        }
+      ],
+      "params": {
+        "m": [
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          {
+            "$expr": "-1/2"
+          },
+          {
+            "$expr": "-1/3"
+          },
+          {
+            "$expr": "-2/3"
+          },
+          {
+            "$expr": "-3/2"
+          },
+          {
+            "$expr": "-3/4"
+          },
+          {
+            "$expr": "1/3"
+          },
+          {
+            "$expr": "3/4"
+          }
+        ],
+        "c": [
+          -6,
+          -1,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Garis yang tegak lurus dengan garis $#s:r[0]# = #a#$ adalah garis",
+      "right": "#s:r[1]#",
+      "wrongs": [
+        [
+          "#s:r[2]#",
+          "c_hv",
+          "#s:r[4]#"
+        ],
+        [
+          "miring, kemiringannya $-1$",
+          "",
+          "$#s:r[0]# = #a#$ mendatar atau tegak. Garis yang tegak lurus dengannya juga tidak miring."
+        ]
+      ],
+      "msg": "Garis mendatar dan garis tegak saling tegak lurus. Rumus $-\\frac1m$ tidak bisa dipakai di sini.",
+      "params": {
+        "r": [
+          [
+            "y",
+            "tegak, kemiringannya tidak terdefinisi",
+            "mendatar, kemiringannya $0$",
+            "c",
+            "$y$ tetap, jadi garis itu sendiri mendatar. Yang tegak lurus dengannya?"
+          ],
+          [
+            "x",
+            "mendatar, kemiringannya $0$",
+            "tegak, kemiringannya tidak terdefinisi",
+            "c",
+            "$x$ tetap, jadi garis itu sendiri tegak. Yang tegak lurus dengannya?"
+          ]
+        ],
+        "a": "-5..5"
       }
     }
   ]

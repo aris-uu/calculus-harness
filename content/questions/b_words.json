@@ -89,7 +89,7 @@
           "ask": "Berapa panjangnya kalau lebarnya $w$?"
         },
         {
-          "do": "Kalikan kedua sisi",
+          "do": "Kalikan panjang dan lebar",
           "line": "\\text{luas}=w(w+#a#)",
           "skill": "b_dist",
           "why": "Kurung diperlukan supaya seluruh panjang ikut dikalikan.",
@@ -98,6 +98,44 @@
       ],
       "params": {
         "a": "3..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Suatu bilangan $x$ dikali $#w#$, lalu hasilnya dikurangi $#a#$. Tulis ekspresinya.",
+      "ans": "w*x-a",
+      "bad": {
+        "w*(x-a)": [
+          "",
+          "Di sini $#a#$ dikurangkan sebelum dikali. Menurut kalimatnya, mana yang dikerjakan dulu?"
+        ],
+        "a-w*x": [
+          "",
+          "Urutannya terbalik. Yang dikurangi adalah hasil kalinya."
+        ],
+        "w*x+a": [
+          "",
+          "Perkaliannya sudah benar. Operasi apa yang terjadi pada $#a#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis hasil kalinya",
+          "skill": "b_var",
+          "why": "Kalimatnya menyebut perkalian lebih dulu.",
+          "ask": "Bagaimana menulis $x$ dikali $#w#$?",
+          "a": "w*x"
+        },
+        {
+          "do": "Kurangi",
+          "why": "Cek dengan $x=10$: $#10*w#-#a#=#10*w-a#$.",
+          "ask": "Bagaimana menulis hasil itu dikurangi $#a#$?",
+          "a": "w*x-a"
+        }
+      ],
+      "params": {
+        "w": "2..6",
+        "a": "2..9"
       }
     }
   ]

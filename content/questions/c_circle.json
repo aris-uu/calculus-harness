@@ -3,45 +3,70 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "Pusat dan jari-jari lingkaran $(x - #a#)^2 + (y + #b#)^2 = #r*r#$ adalah",
-      "right": "$(#a#, -#b#)$, $r = #r#$",
+      "prompt": "Pusat dan jari-jari lingkaran $#(x-h)**2# + #(y-k)**2# = #r*r#$ adalah",
+      "right": "$(#h#, #k#)$, $r = #r#$",
       "wrongs": [
         [
-          "$(-#a#, #b#)$, $r = #r#$",
+          "$(#-h#, #-k#)$, $r = #r#$",
           "",
           "Masukkan pusat pilihanmu. Apakah kedua isi kurung nol?"
         ],
         [
-          "$(#a#, -#b#)$, $r = #r*r#$",
+          "$(#h#, #k#)$, $r = #r*r#$",
           "",
           "Pusat sudah cocok. Bilangan di kanan adalah $r^2$."
         ],
         [
-          "$(-#a#, #b#)$, $r = #r*r#$",
+          "$(#-h#, #-k#)$, $r = #r*r#$",
           "",
-          "Cari nilai yang menolkan kedua kurung, lalu periksa apakah $r$ masih dikuadratkan."
+          "Cari nilai yang membuat isi kurung nol, lalu periksa apakah $r$ masih dikuadratkan."
         ]
       ],
+      "params": {
+        "h": [
+          -4,
+          -2,
+          0,
+          1,
+          3,
+          5
+        ],
+        "k": [
+          -5,
+          -3,
+          0,
+          2,
+          4
+        ],
+        "r": "2..6"
+      },
       "steps": [
         {
-          "do": "Temukan pusat",
-          "line": "x-#a#=y+#b#=0\\Rightarrow (#a#,-#b#)",
-          "why": "Selisih di dalam kurung diukur dari pusat.",
-          "ask": "Di titik mana kedua selisih koordinat nol?"
+          "do": "Cari x pusat",
+          "line": "x=#h#",
+          "why": "Isi kurung adalah selisih dari pusat. Di pusat selisihnya nol.",
+          "ask": "Nilai $x$ berapa yang membuat kuadrat pertama nol?",
+          "a": "h",
+          "l": "x ="
+        },
+        {
+          "do": "Cari y pusat",
+          "line": "y=#k#",
+          "why": "Caranya sama untuk kuadrat kedua. Pusatnya $(#h#,#k#)$, dan titik itu tidak terletak pada lingkarannya.",
+          "ask": "Nilai $y$ berapa yang membuat kuadrat kedua nol?",
+          "a": "k",
+          "l": "y ="
         },
         {
           "do": "Ambil akar",
           "line": "r=\\sqrt{#r*r#}=#r#",
           "skill": "a_sqrt",
-          "why": "Ruas kanan adalah kuadrat jarak ke pusat.",
-          "ask": "Berapa jari-jarinya?"
+          "why": "Ruas kanan adalah kuadrat jari-jari.",
+          "ask": "Berapa jari-jarinya?",
+          "a": "r",
+          "l": "r ="
         }
-      ],
-      "params": {
-        "a": "1..5",
-        "b": "1..5",
-        "r": "2..6"
-      }
+      ]
     },
     {
       "kind": "input",
@@ -51,6 +76,10 @@
         "r-x": [
           "b_rad_sum",
           "Coba kuadratkan $#r#-x$. Apakah hasilnya $#r*r#-x^2$?"
+        ],
+        "-sqrt(r*r-x*x)": [
+          "",
+          "Itu separuh bawah, karena nilainya negatif atau nol."
         ]
       },
       "labels": [
@@ -67,15 +96,50 @@
           "l": "y^2 ="
         },
         {
-          "do": "Pilih cabang atas",
-          "why": "Titik di separuh atas memenuhi $y\\ge0$ dan $-#r#\\le x\\le #r#$.",
-          "ask": "Tanda akar mana yang sesuai?",
+          "do": "Ambil akar positif",
+          "why": "Di separuh atas $y\\ge0$. Akar negatif memberi separuh bawah. Nilai $x$ dari $-#r#$ sampai $#r#$.",
+          "ask": "Fungsi mana yang nilai $y$-nya tidak negatif?",
           "a": "sqrt(r*r-x*x)",
           "l": "y ="
         }
       ],
       "params": {
         "r": "2..10"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Persamaan lingkaran berpusat di $(#h#, #k#)$ dengan jari-jari $#r#$ adalah",
+      "right": "$#(x-h)**2# + #(y-k)**2# = #r*r#$",
+      "wrongs": [
+        [
+          "$#(x+h)**2# + #(y+k)**2# = #r*r#$",
+          "",
+          "Masukkan pusatnya ke persamaan ini. Apakah kedua kuadratnya nol?"
+        ],
+        [
+          "$#(x-h)**2# + #(y-k)**2# = #r#$",
+          "",
+          "Pusatnya benar. Ruas kanan berisi $r^2$."
+        ]
+      ],
+      "msg": "Kuadrat jarak dari $(x,y)$ ke pusat sama dengan $#r#^2=#r*r#$.",
+      "params": {
+        "h": [
+          -4,
+          -2,
+          0,
+          1,
+          3
+        ],
+        "k": [
+          -5,
+          -3,
+          0,
+          2,
+          4
+        ],
+        "r": "2..6"
       }
     }
   ]

@@ -130,11 +130,18 @@
       },
       "steps": [
         {
+          "do": "Pindah ke satu ruas",
+          "line": "#s:r[8]#=0",
+          "skill": "b_eq1",
+          "why": "Ruas kanan dijadikan nol supaya bisa difaktorkan tanpa membuang akar.",
+          "ask": "Bagaimana bentuknya kalau semua suku dipindah ke ruas kiri?"
+        },
+        {
           "do": "Faktorkan",
           "line": "#s:r[5]#=0",
           "skill": "b_q_fac",
           "why": "Perlakukan $\\sin x$ atau $\\cos x$ seperti satu huruf.",
-          "ask": "Bagaimana bentuknya setelah semua dipindah ke satu ruas?"
+          "ask": "Bagaimana hasil pemfaktorannya?"
         },
         {
           "do": "Nolkan faktor pertama",
@@ -153,7 +160,7 @@
         {
           "do": "Hitung sudut berbeda",
           "skill": "b_set",
-          "why": "Semua sudut dari kedua faktor dikumpulkan.",
+          "why": "Semua sudut berbeda dari kedua faktor dikumpulkan.",
           "ask": "Ada berapa sudut yang berbeda?",
           "a": "r[1]*1",
           "l": "\\text{Banyak penyelesaian} ="
@@ -171,7 +178,8 @@
             "\\sin x",
             "\\sin x\\,(2\\sin x-1)",
             "\\sin x=0:\\ x=0,\\ \\pi",
-            "\\sin x=\\frac12:\\ x=\\frac\\pi6,\\ \\frac{5\\pi}6"
+            "\\sin x=\\frac12:\\ x=\\frac\\pi6,\\ \\frac{5\\pi}6",
+            "2\\sin^2 x - \\sin x"
           ],
           [
             "2\\cos^2 x = \\cos x",
@@ -183,7 +191,8 @@
             "\\cos x",
             "\\cos x\\,(2\\cos x-1)",
             "\\cos x=0:\\ x=\\frac\\pi2,\\ \\frac{3\\pi}2",
-            "\\cos x=\\frac12:\\ x=\\frac\\pi3,\\ \\frac{5\\pi}3"
+            "\\cos x=\\frac12:\\ x=\\frac\\pi3,\\ \\frac{5\\pi}3",
+            "2\\cos^2 x - \\cos x"
           ],
           [
             "\\sin^2 x = \\sin x",
@@ -195,7 +204,8 @@
             "\\sin x",
             "\\sin x\\,(\\sin x-1)",
             "\\sin x=0:\\ x=0,\\ \\pi",
-            "\\sin x=1:\\ x=\\frac\\pi2"
+            "\\sin x=1:\\ x=\\frac\\pi2",
+            "\\sin^2 x - \\sin x"
           ],
           [
             "\\cos^2 x = \\cos x",
@@ -207,7 +217,8 @@
             "\\cos x",
             "\\cos x\\,(\\cos x-1)",
             "\\cos x=0:\\ x=\\frac\\pi2,\\ \\frac{3\\pi}2",
-            "\\cos x=1:\\ x=0"
+            "\\cos x=1:\\ x=0",
+            "\\cos^2 x - \\cos x"
           ],
           [
             "\\sin^2 x = 1",
@@ -219,7 +230,8 @@
             "\\sin x",
             "(\\sin x-1)(\\sin x+1)",
             "\\sin x=1:\\ x=\\frac\\pi2",
-            "\\sin x=-1:\\ x=\\frac{3\\pi}2"
+            "\\sin x=-1:\\ x=\\frac{3\\pi}2",
+            "\\sin^2 x - 1"
           ],
           [
             "4\\cos^2 x = 1",
@@ -231,7 +243,181 @@
             "\\cos x",
             "(2\\cos x-1)(2\\cos x+1)",
             "\\cos x=\\frac12:\\ x=\\frac\\pi3,\\ \\frac{5\\pi}3",
-            "\\cos x=-\\frac12:\\ x=\\frac{2\\pi}3,\\ \\frac{4\\pi}3"
+            "\\cos x=-\\frac12:\\ x=\\frac{2\\pi}3,\\ \\frac{4\\pi}3",
+            "4\\cos^2 x - 1"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan semua penyelesaian $#s:r[0]#$ untuk $0 \\leq x < 2\\pi$.",
+      "ans": [
+        "pi*r[4]",
+        "pi*r[5]",
+        "pi*r[6]"
+      ],
+      "bad": {
+        "2*pi": [
+          "d_eq",
+          "$2\\pi$ tidak termasuk dalam selang $0\\le x<2\\pi$."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$",
+        "$x_3 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Pindah ke satu ruas",
+          "line": "#s:r[1]#=0",
+          "skill": "b_eq1",
+          "why": "Jangan membagi dengan faktor yang bisa bernilai nol; pindahkan semua suku ke kiri.",
+          "ask": "Bagaimana bentuk persamaan dengan ruas kanan nol?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "#s:r[2]#=0",
+          "skill": "b_q_fac",
+          "why": "Perlakukan fungsi trigonometri sebagai satu variabel lalu faktorkan.",
+          "ask": "Apa bentuk pemfaktorannya?"
+        },
+        {
+          "do": "Selesaikan faktor pertama",
+          "line": "#s:r[3]#",
+          "skill": "d_eq",
+          "why": "Faktor pertama memberi dua sudut pada $[0,2\\pi)$.",
+          "ask": "Sudut terkecil mana dari faktor pertama?",
+          "a": "pi*r[4]",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Cari pasangan faktor pertama",
+          "skill": "d_eq",
+          "why": "Cari sudut kedua pada $[0,2\\pi)$ yang juga menolkan faktor pertama.",
+          "ask": "Sudut kedua mana dari faktor pertama?",
+          "a": "pi*r[5]",
+          "l": "x_2 ="
+        },
+        {
+          "do": "Selesaikan faktor kedua",
+          "line": "#s:r[7]#",
+          "skill": "d_eq",
+          "why": "Faktor kedua memberi satu sudut pada $[0,2\\pi)$.",
+          "ask": "Sudut mana yang menolkan faktor kedua?",
+          "a": "pi*r[6]",
+          "l": "x_3 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "pi*r[4]",
+            "pi*r[5]",
+            "pi*r[6]"
+          ]
+        ]
+      },
+      "params": {
+        "r": [
+          [
+            "\\sin^2 x = \\sin x",
+            "\\sin^2 x - \\sin x",
+            "\\sin x(\\sin x - 1)",
+            "\\sin x = 0:\\ x = 0,\\ \\pi",
+            {
+              "$expr": "0"
+            },
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "1/2"
+            },
+            "\\sin x = 1:\\ x = \\frac\\pi2"
+          ],
+          [
+            "\\cos^2 x = \\cos x",
+            "\\cos^2 x - \\cos x",
+            "\\cos x(\\cos x - 1)",
+            "\\cos x = 0:\\ x = \\frac\\pi2,\\ \\frac{3\\pi}2",
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "3/2"
+            },
+            {
+              "$expr": "0"
+            },
+            "\\cos x = 1:\\ x = 0"
+          ],
+          [
+            "\\sin^2 x + \\sin x = 0",
+            "\\sin^2 x + \\sin x",
+            "\\sin x(\\sin x + 1)",
+            "\\sin x = 0:\\ x = 0,\\ \\pi",
+            {
+              "$expr": "0"
+            },
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "3/2"
+            },
+            "\\sin x = -1:\\ x = \\frac{3\\pi}2"
+          ],
+          [
+            "\\cos^2 x + \\cos x = 0",
+            "\\cos^2 x + \\cos x",
+            "\\cos x(\\cos x + 1)",
+            "\\cos x = 0:\\ x = \\frac\\pi2,\\ \\frac{3\\pi}2",
+            {
+              "$expr": "1/2"
+            },
+            {
+              "$expr": "3/2"
+            },
+            {
+              "$expr": "1"
+            },
+            "\\cos x = -1:\\ x = \\pi"
+          ],
+          [
+            "2\\sin^2 x - 3\\sin x + 1 = 0",
+            "2\\sin^2 x - 3\\sin x + 1",
+            "(2\\sin x - 1)(\\sin x - 1)",
+            "\\sin x = \\frac12:\\ x = \\frac\\pi6,\\ \\frac{5\\pi}6",
+            {
+              "$expr": "1/6"
+            },
+            {
+              "$expr": "5/6"
+            },
+            {
+              "$expr": "1/2"
+            },
+            "\\sin x = 1:\\ x = \\frac\\pi2"
+          ],
+          [
+            "2\\cos^2 x - 3\\cos x + 1 = 0",
+            "2\\cos^2 x - 3\\cos x + 1",
+            "(2\\cos x - 1)(\\cos x - 1)",
+            "\\cos x = \\frac12:\\ x = \\frac\\pi3,\\ \\frac{5\\pi}3",
+            {
+              "$expr": "1/3"
+            },
+            {
+              "$expr": "5/3"
+            },
+            {
+              "$expr": "0"
+            },
+            "\\cos x = 1:\\ x = 0"
           ]
         ]
       }

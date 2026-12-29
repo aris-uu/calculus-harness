@@ -1,7 +1,7 @@
 {
   "skill": "d_eq",
-  "idea": "Cari semua titik lingkaran satuan yang koordinatnya cocok. Satu putaran biasanya memuat dua. Geser $k$ dan hitung perpotongan $y=\\sin x$ dengan $y=k$.",
-  "rule": "\\cos x=\\cos\\alpha:\\ x=\\alpha,\\ 2\\pi-\\alpha\\qquad\\sin x=\\sin\\alpha:\\ x=\\alpha,\\ \\pi-\\alpha",
+  "idea": "Cari semua titik lingkaran satuan pada $[0,2\\pi)$ yang koordinatnya cocok; biasanya ada dua (di $k=\\pm1$ hanya satu, di luar $[-1,1]$ tidak ada). Geser $k$ dan hitung perpotongan $y=\\sin x$ dengan $y=k$ (ujung $2\\pi$ terbuka).",
+  "rule": "\\begin{aligned}\\cos x=\\cos\\alpha:&\\ x=\\alpha,\\ 2\\pi-\\alpha\\quad(0\\le\\alpha\\le\\pi)\\\\\\sin x=\\sin\\alpha:&\\ x=\\alpha,\\ \\pi-\\alpha\\quad(\\text{tambah }2\\pi\\text{ jika }<0)\\end{aligned}",
   "viz": {
     "x": [
       0,
@@ -14,6 +14,13 @@
     "pi": true,
     "fns": [
       "sin(x)"
+    ],
+    "pts": [
+      [
+        "2*pi",
+        0,
+        "open"
+      ]
     ],
     "hlines": [
       "k"
@@ -28,6 +35,6 @@
       ]
     ]
   },
-  "trap": "Setelah menemukan satu sudut, cari pasangannya: cerminkan terhadap sumbu-$x$ untuk $\\cos$, terhadap sumbu-$y$ untuk $\\sin$.",
+  "trap": "Untuk $\\sin x=-\\frac12$ pada $[0,2\\pi)$, pasangan dari $\\frac{7\\pi}6$ adalah $\\pi-\\frac{7\\pi}6+2\\pi=\\frac{11\\pi}6$, bukan $-\\frac\\pi6$.",
   "ex": 1
 }

@@ -27,7 +27,7 @@
           "do": "Uji hasil bagi",
           "line": "0\\times x=#a#",
           "skill": "a_divfact",
-          "why": "Pembagi dikali hasil bagi harus mengembalikan bilangan yang dibagi.",
+          "why": "Pembagi dikali hasil bagi harus menghasilkan bilangan yang dibagi.",
           "ask": "Persamaan apa yang harus dipenuhi hasil bagi $x$?"
         },
         {
@@ -66,6 +66,43 @@
       "params": {
         "a": "2..20"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mengapa $\\dfrac{0}{0}$ tidak punya satu jawaban tertentu?",
+      "right": "Karena setiap bilangan $x$ memenuhi $0\\times x=0$",
+      "wrongs": [
+        [
+          "Karena tidak ada bilangan $x$ yang memenuhi $0\\times x=0$",
+          "",
+          "Coba ganti $x$ dengan $7$. Bukankah $0\\times7=0$?"
+        ],
+        [
+          "Karena pembilang dan penyebutnya sama, sehingga hasilnya pasti $1$",
+          "",
+          "Selain $1$, bilangan $7$ juga memenuhi $0\\times7=0$. Mengapa $1$ harus dipilih?"
+        ],
+        [
+          "Karena setiap pembagian yang memuat nol selalu menghasilkan $0$",
+          "",
+          "Cek dengan perkalian: $0\\times5=0$ dan $0\\times1=0$ sama-sama benar, bukan hanya $0\\times0=0$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis persamaan cek",
+          "line": "0\\times x=0",
+          "skill": "a_divfact",
+          "why": "Pembagi $0$ dikali hasil bagi $x$ harus menghasilkan pembilang $0$.",
+          "ask": "Persamaan perkalian apa yang harus dipenuhi $x$?"
+        },
+        {
+          "do": "Uji beberapa nilai",
+          "line": "0\\times1=0,\\quad 0\\times7=0",
+          "why": "Berbeda dengan $0\\times x=5$ yang tidak punya penyelesaian, persamaan $0\\times x=0$ dipenuhi semua bilangan sehingga tidak ada satu hasil bagi yang unik.",
+          "ask": "Apakah hanya ada satu nilai $x$ yang memenuhi?"
+        }
+      ]
     }
   ]
 }

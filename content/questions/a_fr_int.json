@@ -12,7 +12,7 @@
         ],
         "a+b": [
           "",
-          "Setiap satuan menyumbang $#b#$ potongan. Apakah banyaknya potongan dijumlahkan sekali atau berulang?"
+          "Setiap satuan terdiri dari $#b#$ potongan. Apakah banyaknya potongan dijumlahkan sekali atau berulang?"
         ]
       },
       "where": "a!=b",
@@ -21,24 +21,55 @@
           "do": "Tulis satu utuh",
           "line": "1=\\frac{#b#}{#b#}",
           "skill": "a_fr_mean",
-          "why": "Mengambil seluruh bagian mengembalikan satu satuan.",
+          "why": "Semua $#b#$ potongan membentuk tepat satu satuan utuh.",
           "ask": "Berapa bagian berukuran $1/#b#$ yang membentuk satu utuh?",
           "a": "b",
           "l": "\\text{Potongan per satuan} ="
         },
         {
           "do": "Hitung potongan",
-          "line": "#a#\\times#b#=#a*b#",
+          "line": "#a#=\\frac{#a#\\times#b#}{#b#}=\\frac{#a*b#}{#b#}",
           "skill": "a_mulfact",
-          "why": "Ada $#a#$ kelompok, masing-masing berisi $#b#$ bagian.",
-          "ask": "Berapa bagian yang membentuk $#a#$ satuan utuh?",
+          "why": "Ada $#a#$ kelompok, masing-masing berisi $#b#$ bagian, jadi $#a#=\\frac{#a*b#}{#b#}$.",
+          "ask": "Berapa pembilangnya untuk $#a#$ satuan utuh?",
           "a": "a*b",
-          "l": "#a#\\times#b# ="
+          "l": "\\text{Pembilang} ="
         }
       ],
       "params": {
         "a": "2..6",
         "b": "3..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $#a# = \\dfrac{#a*b#}{\\ldots}$",
+      "ans": "b",
+      "bad": {
+        "a": [
+          "",
+          "Itu nilai bilangan bulatnya. Dibagi berapa agar $#a*b#$ menghasilkan $#a#$?"
+        ],
+        "a*b if b!=1 else nan": [
+          "",
+          "Kalau penyebutnya $#a*b#$, nilai pecahannya menjadi $1$. Penyebut berapa yang memberi hasil bagi $#a#$?"
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Cari penyebut",
+          "line": "#a*b#\\div#a#=#b#",
+          "skill": "a_divfact",
+          "why": "Garis pecahan berarti pembagian, sehingga $#a*b#\\div#b#=#a#$. Khusus saat pembilangnya sama dengan $#a#$, penyebutnya $1$.",
+          "ask": "Berapa penyebut agar $\\frac{#a*b#}{\\ldots}=#a#$?",
+          "a": "b",
+          "l": "#a*b#\\div#a# ="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "1..8"
       }
     }
   ]

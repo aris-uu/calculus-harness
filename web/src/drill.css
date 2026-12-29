@@ -4,7 +4,7 @@
 .drill .clock { flex: 1; height: 8px; border-radius: 4px; background: var(--md-sys-color-secondary-container); overflow: hidden; }
 .drill .clock i { display: block; height: 100%; background: var(--md-sys-color-primary); transform-origin: left; }
 .drill .ask { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
-.drill .p { font-size: 32px; line-height: 48px; max-width: 100%; }
+.drill .p { font-size: 32px; line-height: 48px; max-width: 100%; text-wrap: balance; }
 .drill .work { width: 100%; }
 .drill .x { display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-width: 200px; padding: 0 16px; height: 72px; border-radius: 16px; background: var(--md-sys-color-surface-container-high); font-size: 40px; font-variant-numeric: tabular-nums; }
 .drill .right .x { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
@@ -26,7 +26,7 @@
 /* a figure takes the height that is left, so that the keypad stays on the screen */
 .drill .p > svg { display: block; max-width: 100%; max-height: clamp(128px, 100dvh - 600px, 280px); margin: 8px auto 0; }
 .drill .wrong .p > svg { max-height: clamp(88px, 100dvh - 704px, 280px); }
-.drill .p:has(> svg) { font-size: 20px; line-height: 28px; }
+.drill .p:has(> svg), .drill .p.long { font-size: 20px; line-height: 28px; } /* long: a word problem, which must leave room for the keys */
 .drill .ask:has(.p > svg) .fix { min-height: 0; }
 .drill .x .l { font-size: 32px; color: var(--md-sys-color-on-surface-variant); }
 @media (max-height: 740px) {

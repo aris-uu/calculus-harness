@@ -27,7 +27,7 @@
           "mental": true
         },
         {
-          "do": "Gabungkan yang jadi bulat",
+          "do": "Gabungkan jadi $#t#$",
           "boxes": "[[t]]+[[b-d]]",
           "why": "Jumlahnya tetap karena yang ditambahkan ke satu bilangan diambil dari yang lain.",
           "ask": "$#a#$ ditambah $#d#$, lalu sisanya."
@@ -107,10 +107,10 @@
           "ask": "Mulai dari bilangan berakhiran $0$ terdekat."
         },
         {
-          "do": "Tambah yang bulat",
+          "do": "Tambahkan $#t#$ dulu",
           "line": "#b#+#t#=#b+t#",
           "skill": "a_place",
-          "why": "$#a#=#t#-#d#$. Menambah $#t#$ lebih mudah.",
+          "why": "$#t#$ berakhiran $0$, jadi lebih mudah ditambahkan daripada $#a#$.",
           "ask": "Berapa $#b#+#t#$?",
           "a": "b+t",
           "l": "#b#+#t# =",

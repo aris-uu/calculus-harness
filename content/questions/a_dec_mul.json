@@ -17,23 +17,39 @@
       },
       "steps": [
         {
-          "do": "Kalikan angka",
+          "do": "Kalikan tanpa koma",
           "line": "#a#\\times#b#=#a*b#",
           "skill": "a_mulmulti",
-          "why": "Kedua bilangan menyatakan banyaknya persepuluhan.",
-          "ask": "Berapa hasil kali jika kedua faktor dikali sepuluh dulu?",
+          "why": "Hitung dulu hasil kali angkanya tanpa koma.",
+          "ask": "Berapa hasil kali bilangan bulatnya, $#a#\\times#b#$?",
           "a": "a*b",
           "l": "#a#\\times#b# ="
         },
         {
-          "do": "Sesuaikan tempat",
-          "line": "\\frac{#a*b#}{10\\times10}=#d:a*b/100#",
-          "why": "Masing-masing faktor diperbesar sepuluh kali. Akibatnya hasil kali sementara seratus kali nilai semula.",
-          "ask": "Hasil tadi harus dibagi berapa?",
+          "do": "Hitung tempat desimal",
+          "line": "1+1=2",
+          "skill": "a_add",
+          "why": "Kedua faktor masing-masing punya $1$ tempat desimal, jadi hasilnya punya $2$ tempat desimal (dibagi $100$).",
+          "ask": "Ada berapa angka di belakang koma seluruhnya dari kedua faktor?",
+          "a": "2",
+          "l": "\\text{Tempat desimal} ="
+        },
+        {
+          "do": "Letakkan koma",
+          "line": "\\frac{#a*b#}{100}=#d:a*b/100#",
+          "why": "Geser koma $2$ tempat ke kiri dari $#a*b#$, tambahkan nol di depan bila perlu.",
+          "ask": "Berapa hasil akhirnya setelah dibagi $100$?",
           "a": "Rational(a*b,100)",
-          "l": "\\frac{#a*b#}{10\\times10} ="
+          "l": "\\frac{#a*b#}{100} ="
         }
       ],
+      "work": {
+        "vals": {
+          "#a#\\times#b#": "a*b",
+          "\\text{Tempat desimal}": "2",
+          "\\frac{#a*b#}{100}": "Rational(a*b,100)"
+        }
+      },
       "params": {
         "a": [
           2,
@@ -47,6 +63,80 @@
         "b": [
           3,
           4,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:a/10# \\times #d:b/100#$",
+      "ans": "Rational(a*b,1000)",
+      "bad": {
+        "Rational(a*b,100)": [
+          "",
+          "Hasilmu baru memakai $2$ tempat desimal. Faktor pertama punya $1$ tempat dan faktor kedua punya $2$ tempat."
+        ],
+        "Rational(a*b,10)": [
+          "",
+          "Hitung jumlah semua angka di belakang koma dari kedua faktor: $1 + 2 = 3$."
+        ],
+        "a*b": [
+          "",
+          "Hasil kali angkanya sudah benar. Sekarang bagi dengan $1000$ untuk meletakkan komanya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan tanpa koma",
+          "line": "#a#\\times#b#=#a*b#",
+          "skill": "a_mulmulti",
+          "why": "Kalikan dulu angkanya tanpa memperhatikan koma.",
+          "ask": "Berapa hasil $#a#\\times#b#$?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        },
+        {
+          "do": "Hitung tempat desimal",
+          "line": "1+2=3",
+          "skill": "a_add",
+          "why": "Faktor pertama punya $1$ tempat desimal dan faktor kedua punya $2$ tempat, jadi totalnya $3$ tempat (dibagi $1000$).",
+          "ask": "Ada berapa tempat desimal seluruhnya dari kedua faktor?",
+          "a": "3",
+          "l": "\\text{Tempat desimal} ="
+        },
+        {
+          "do": "Letakkan koma",
+          "line": "\\frac{#a*b#}{1000}=#d:a*b/1000#",
+          "why": "Geser koma $3$ tempat ke kiri dari $#a*b#$, dan tambahkan nol di depan bila perlu.",
+          "ask": "Berapa hasil akhirnya setelah dibagi $1000$?",
+          "a": "Rational(a*b,1000)",
+          "l": "\\frac{#a*b#}{1000} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "#a#\\times#b#": "a*b",
+          "\\text{Tempat desimal}": "3",
+          "\\frac{#a*b#}{1000}": "Rational(a*b,1000)"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          12
+        ],
+        "b": [
+          3,
+          4,
+          5,
           6,
           7,
           8,

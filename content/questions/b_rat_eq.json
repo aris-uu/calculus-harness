@@ -25,6 +25,13 @@
       "where": "a!=b and a*c%(b-a)==0",
       "steps": [
         {
+          "do": "Catat nilai yang dilarang",
+          "line": "x\\ne0,\\quad x\\ne-#c#",
+          "skill": "b_rat_undef",
+          "why": "Nilai ini harus dibuang kalau muncul sebagai jawaban.",
+          "ask": "Di $x$ berapa salah satu penyebutnya nol?"
+        },
+        {
           "do": "Kalikan silang",
           "line": "#a#(x+#c#)=#b*x#",
           "skill": "b_eq_frac",
@@ -46,10 +53,10 @@
           "ask": "Suku $x$ mana yang dikurangkan dari kedua ruas?"
         },
         {
-          "do": "Selesaikan dan periksa",
-          "skill": "b_rat_undef",
-          "why": "Di sini $x$ dan $x+#c#$ keduanya tidak nol, jadi jawabannya sah.",
-          "ask": "Berapa $x$, dan apakah kedua penyebut tidak nol?",
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#b-a#$. Nilainya bukan $0$ dan bukan $-#c#$, jadi jawabannya sah.",
+          "ask": "Berapa $x$, dan apakah nilainya termasuk yang dilarang?",
           "a": "Rational(a*c,b-a)",
           "l": "x ="
         }
@@ -91,6 +98,13 @@
       ],
       "steps": [
         {
+          "do": "Catat nilai yang dilarang",
+          "line": "x\\ne#a#",
+          "skill": "b_rat_undef",
+          "why": "Nilai ini harus dibuang kalau muncul sebagai jawaban.",
+          "ask": "Di $x$ berapa penyebutnya nol?"
+        },
+        {
           "do": "Hilangkan penyebut",
           "line": "x=#a#",
           "skill": "b_eq_frac",
@@ -98,15 +112,88 @@
           "ask": "Apa yang tersisa kalau kedua ruas dikali $x-#a#$?"
         },
         {
-          "do": "Periksa penyebutnya",
-          "line": "x-#a#=#a#-#a#=0",
-          "skill": "b_rat_undef",
-          "why": "Satu-satunya calon jawaban membuat pecahannya tidak terdefinisi, jadi tidak ada penyelesaian.",
-          "ask": "Berapa penyebutnya untuk nilai $x$ itu?"
+          "do": "Bandingkan dengan syaratnya",
+          "line": "x=#a#\\text{ dilarang}\\ \\Rightarrow\\ \\text{tidak ada }(\\varnothing)",
+          "why": "Satu-satunya calon jawaban membuat penyebutnya nol.",
+          "ask": "Apakah calon jawaban itu boleh dipakai?"
         }
       ],
       "params": {
         "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{x^2}{x - #a#} = \\dfrac{#(a+b)*x-a*b#}{x - #a#}$",
+      "ans": "b",
+      "bad": {
+        "a": [
+          "b_rat_undef",
+          "Hitungannya memang memberi $#a#$. Masukkan ke penyebutnya. Berapa nilainya?"
+        ],
+        "-b": [
+          "b_zero",
+          "Setelah difaktorkan ada kurung $x#+-b#$. Berapa $x$ yang membuatnya nol?"
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "a!=b and a!=-b",
+      "steps": [
+        {
+          "do": "Catat nilai yang dilarang",
+          "line": "x\\ne#a#",
+          "skill": "b_rat_undef",
+          "why": "Nilai ini harus dibuang kalau muncul sebagai jawaban.",
+          "ask": "Di $x$ berapa penyebutnya nol?"
+        },
+        {
+          "do": "Hilangkan penyebut",
+          "line": "x^2=#(a+b)*x-a*b#",
+          "skill": "b_eq_frac",
+          "why": "Kedua penyebutnya sama, jadi keduanya habis.",
+          "ask": "Apa yang tersisa kalau kedua ruas dikali $x-#a#$?"
+        },
+        {
+          "do": "Nolkan ruas kanan",
+          "line": "#expand((x-a)*(x-b))#=0",
+          "skill": "b_eq_both",
+          "why": "Persamaan kuadrat diselesaikan dengan ruas kanan nol.",
+          "ask": "Seperti apa persamaannya kalau semua suku di kiri?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(x-#a#)(x#+-b#)=0",
+          "skill": "b_fac_tri",
+          "why": "Calon jawabannya $#a#$ dan $#b#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $#a*b#$ dan jumlahnya $#-a-b#$?"
+        },
+        {
+          "do": "Buang yang dilarang",
+          "skill": "b_zero",
+          "why": "$x=#a#$ sudah dilarang di langkah pertama.",
+          "ask": "Calon mana yang tidak membuat penyebutnya nol?",
+          "a": "b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
       }
     }
   ]

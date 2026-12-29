@@ -37,6 +37,6 @@
       ]
     }
   },
-  "trap": "Dua hasil kali silang menjadi suku $x$. Kalau suku itu tidak ada di jawabanmu, periksa lagi.",
+  "trap": "$(x+2)(x+5)$ bukan $x^2+10$. Dua hasil kali silangnya, $5x$ dan $2x$, juga ditulis.",
   "ex": 1
 }

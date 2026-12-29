@@ -3,25 +3,27 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "Apa tanda hasil $(-#a#)\\times(#b#)$?",
-      "right": "#s:'Positif' if b<0 else 'Negatif'#",
+      "prompt": "Apa tanda hasil $#s:'(-' if sa<0 else ''##a##s:')' if sa<0 else ''# \\times #s:'(-' if sb<0 else ''##b##s:')' if sb<0 else ''#$?",
+      "right": "#s:'Positif' if sa*sb>0 else 'Negatif'#",
       "wrongs": [
         [
-          "#s:'Negatif' if b<0 else 'Positif'#",
-          "a_neg_mul",
-          "Hitung banyaknya faktor negatif. Dua tanda minus saling meniadakan."
+          "#s:'Negatif' if sa*sb>0 else 'Positif'#",
+          "",
+          "#s:'Kedua faktor bertanda sama, jadi hasil kalinya positif.' if sa*sb>0 else 'Satu faktor positif dan satu faktor negatif, jadi hasil kalinya negatif.'#"
         ]
       ],
       "steps": [
         {
-          "do": "Bandingkan tanda kedua faktor",
-          "line": "(-)\\times(#s:'-' if b<0 else '+'#)=#s:'+' if b<0 else '-'#",
-          "skill": "a_neg_mul"
+          "do": "Lihat tanda tiap faktor",
+          "line": "(#s:'-' if sa<0 else '+'#)\\times(#s:'-' if sb<0 else '+'#)",
+          "why": "Besar bilangannya tidak memengaruhi tanda hasil kali.",
+          "ask": "Apa tanda faktor pertama dan faktor kedua?"
         },
         {
-          "do": "Cek hasil kali",
-          "line": "(-#a#)\\times(#b#)=#-a*b#",
-          "skill": "a_mulfact"
+          "do": "Tentukan tanda hasil",
+          "line": "(#s:'-' if sa<0 else '+'#)\\times(#s:'-' if sb<0 else '+'#)=#s:'+' if sa*sb>0 else '-'#",
+          "why": "#s:'Kedua faktor bertanda sama, sehingga hasil kalinya positif.' if sa*sb>0 else 'Kedua faktor bertanda berbeda, sehingga hasil kalinya negatif.'#",
+          "ask": "Apakah kedua tandanya sama atau berbeda?"
         }
       ],
       "params": {
@@ -31,10 +33,17 @@
           8
         ],
         "b": [
-          -7,
-          -4,
           4,
-          7
+          7,
+          9
+        ],
+        "sa": [
+          -1,
+          1
+        ],
+        "sb": [
+          -1,
+          1
         ]
       }
     }

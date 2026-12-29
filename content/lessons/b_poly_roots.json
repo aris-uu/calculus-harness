@@ -2,6 +2,6 @@
   "skill": "b_poly_roots",
   "idea": "Kalau koefisiennya bulat dan koefisien depannya $1$, setiap akar bulat pasti membagi konstantanya. Coba pembagi itu satu per satu sampai ketemu satu akar. Setelah dibagi dengan faktornya, tinggal persamaan kuadrat.",
   "rule": "p(a)=0\\ \\Rightarrow\\ p(x)=(x-a)(x^2+\\cdots)",
-  "trap": "Coba juga pembagi yang negatif.",
+  "trap": "Coba juga pembagi yang negatif. Untuk $x^3+x^2-4x-4=0$, akar $-1$ dan $-2$ mudah terlewat.",
   "ex": 1
 }

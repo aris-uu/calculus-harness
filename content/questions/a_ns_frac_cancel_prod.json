@@ -20,34 +20,37 @@
         ]
       },
       "form": "lowest",
-      "where": "gcd(a,b)==1 and gcd(c,d)==1 and k!=m and gcd(a*c,b*d)>1 and a*c!=b*d and max(a*k,b*k,c*m,d*m)<=36 and a*a*c*c*m!=b*b*d*d and a*a*c*c!=b*b*d*d*m",
+      "where": "gcd(a,b)==1 and gcd(c,d)==1 and k!=m and gcd(a,d)>1 and gcd(b,c)>1 and a*c!=b*d and max(a*k,b*k,c*m,d*m)<=36 and a*a*c*c*m!=b*b*d*d and a*a*c*c!=b*b*d*d*m",
       "steps": [
         {
           "do": "Coret pasangan pertama",
-          "line": "\\frac{#a*k#}{#b*k#}=\\frac{#a#}{#b#}",
+          "boxes": "\\frac{#a*k#}{#b*k#}=\\frac{[[a]]}{[[b]]}",
           "skill": "a_fr_cancel",
-          "why": "$#a*k#$ dan $#b*k#$ sama-sama habis dibagi $#k#$.",
-          "ask": "Berapa $\\frac{#a*k#}{#b*k#}$ setelah disederhanakan?",
-          "a": "Rational(a,b)",
-          "l": "\\frac{#a*k#}{#b*k#} ="
+          "why": "$#k#$ adalah faktor terbesar yang sama dari $#a*k#$ dan $#b*k#$.",
+          "ask": "Bagi $#a*k#$ dan $#b*k#$ dengan $#k#$."
         },
         {
           "do": "Coret pasangan kedua",
-          "line": "\\frac{#c*m#}{#d*m#}=\\frac{#c#}{#d#}",
+          "boxes": "\\frac{#c*m#}{#d*m#}=\\frac{[[c]]}{[[d]]}",
           "skill": "a_fr_cancel",
-          "why": "$#c*m#$ dan $#d*m#$ sama-sama habis dibagi $#m#$.",
-          "ask": "Berapa $\\frac{#c*m#}{#d*m#}$ setelah disederhanakan?",
-          "a": "Rational(c,d)",
-          "l": "\\frac{#c*m#}{#d*m#} ="
+          "why": "$#m#$ adalah faktor terbesar yang sama dari $#c*m#$ dan $#d*m#$.",
+          "ask": "Bagi $#c*m#$ dan $#d*m#$ dengan $#m#$."
+        },
+        {
+          "do": "Coret menyilang",
+          "boxes": "\\frac{#a#\\times#c#}{#b#\\times#d#}=\\frac{[[a/x]]\\times[[c/y]]}{[[b/y]]\\times[[d/x]]}",
+          "skill": "a_fr_cancel",
+          "why": "Semua faktor di atas dan di bawah dihubungkan tanda kali, jadi pasangan menyilang juga boleh dicoret.",
+          "ask": "Bagi $#a#$ dan $#d#$ dengan $#x#$. Bagi $#c#$ dan $#b#$ dengan $#y#$."
         },
         {
           "do": "Kalikan yang tersisa",
-          "line": "\\frac{#a#\\times#c#}{#b#\\times#d#}=#Rational(a*c,b*d)#",
+          "line": "\\frac{#a/x#\\times#c/y#}{#b/y#\\times#d/x#}=#Rational(a*c,b*d)#",
           "skill": "a_fr_mul",
-          "why": "Coret sampai habis sebelum mengalikan, supaya angkanya tetap kecil.",
-          "ask": "Masih adakah faktor yang sama, termasuk secara menyilang?",
+          "why": "Tidak ada lagi faktor yang sama, jadi hasilnya sudah paling sederhana.",
+          "ask": "Setelah semua faktor yang sama dicoret, berapa hasil akhirnya?",
           "a": "Rational(a*c,b*d)",
-          "l": "\\frac{#a#\\times#c#}{#b#\\times#d#} ="
+          "l": "\\frac{#a*k#\\times#c*m#}{#b*k#\\times#d*m#} ="
         }
       ],
       "params": {
@@ -57,6 +60,80 @@
         "d": "2..7",
         "k": "3..9",
         "m": "3..8"
+      },
+      "let": {
+        "x": "a if d%a==0 else 2 if a%2==0 and d%2==0 else 1",
+        "y": "c if b%c==0 else b if c%b==0 else 2 if b%2==0 and c%2==0 else 1"
+      },
+      "first": {
+        "a": 4,
+        "b": 3,
+        "c": 3,
+        "d": 2,
+        "k": 6,
+        "m": 5
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\dfrac{#a*k# \\times #c*m#}{#d*m# \\times #b*k#}$",
+      "ans": "Rational(a*c,b*d)",
+      "bad": {
+        "Rational(b*d,a*c)": [
+          "a_fr_simp",
+          "Faktor yang dicoret sudah tepat. Cek lagi mana yang pembilang dan mana yang penyebut."
+        ],
+        "Rational(a*c*m,b*d)": [
+          "a_fr_cancel",
+          "Faktor $#m#$ sudah hilang dari penyebut. Di pembilang, $#c*m#$ juga harus dibagi $#m#$."
+        ],
+        "Rational(a*c,b*d*m)": [
+          "a_fr_cancel",
+          "Faktor $#m#$ sudah hilang dari pembilang. Di penyebut, $#d*m#$ juga harus dibagi $#m#$."
+        ]
+      },
+      "form": "lowest",
+      "where": "gcd(a,b)==1 and gcd(c,d)==1 and k!=m and gcd(a*c,b*d)==1 and gcd(a*k,d*m)<k and gcd(c*m,b*k)<m and max(a*k,b*k,c*m,d*m)<=40 and a*c>1 and a!=b and c!=d and a*k!=d*m and c*m!=b*k and b*b*d*d*m!=a*a*c*c and b*b*d*d!=a*a*c*c*m",
+      "steps": [
+        {
+          "do": "Coret pasangan menyilang",
+          "boxes": "\\frac{#a*k#}{#b*k#}=\\frac{[[a]]}{[[b]]}",
+          "skill": "a_fr_cancel",
+          "why": "$#k#$ adalah faktor terbesar yang sama dari $#a*k#$ dan $#b*k#$.",
+          "ask": "Bagi $#a*k#$ dan $#b*k#$ dengan $#k#$."
+        },
+        {
+          "do": "Coret pasangan satunya",
+          "boxes": "\\frac{#c*m#}{#d*m#}=\\frac{[[c]]}{[[d]]}",
+          "skill": "a_fr_cancel",
+          "why": "$#m#$ adalah faktor terbesar yang sama dari $#c*m#$ dan $#d*m#$.",
+          "ask": "Bagi $#c*m#$ dan $#d*m#$ dengan $#m#$."
+        },
+        {
+          "do": "Kalikan yang tersisa",
+          "line": "\\frac{#a#\\times#c#}{#d#\\times#b#}=#Rational(a*c,b*d)#",
+          "skill": "a_fr_mul",
+          "why": "Tidak ada lagi faktor yang sama di atas dan di bawah.",
+          "ask": "Setelah semua faktor yang sama dicoret, berapa hasil akhirnya?",
+          "a": "Rational(a*c,b*d)",
+          "l": "\\frac{#a*k#\\times#c*m#}{#d*m#\\times#b*k#} ="
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "1..5",
+        "c": "1..5",
+        "d": "1..7",
+        "k": "4..9",
+        "m": "4..9"
+      },
+      "first": {
+        "a": 2,
+        "b": 3,
+        "c": 5,
+        "d": 7,
+        "k": 9,
+        "m": 4
       }
     }
   ]

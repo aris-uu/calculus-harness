@@ -22,25 +22,123 @@
           "Setiap akar memberi satu faktor. Persamaan berderajat dua punya paling banyak dua."
         ]
       ],
-      "where": "(b*b>4*c)-(b*b<4*c)==r[0]",
+      "where": "(t[0]*t[0]>4*t[1])-(t[0]*t[0]<4*t[1])==r[0]",
       "steps": [
         {
           "do": "Hitung diskriminan",
           "line": "D=#b#^2-4\\cdot1\\cdot#c#=#b*b-4*c#",
           "skill": "b_eval",
           "why": "Akar real memerlukan isi akar yang tidak negatif.",
-          "ask": "Berapa $b^2-4ac$?"
+          "ask": "Berapa $b^2-4ac$?",
+          "a": "b*b-4*c",
+          "l": "D ="
         },
         {
-          "do": "Lihat tandanya",
-          "line": "#s:r[6]#",
+          "do": "Baca tandanya",
+          "line": "#s:r[6]#\\ \\Rightarrow\\ \\text{#s:r[8]#}",
           "why": "#s:r[7]#",
-          "ask": "Apa artinya untuk tanda $\\pm$ di rumus?"
+          "ask": "Positif, nol, atau negatifkah $D$, dan berapa akarnya?"
         }
       ],
       "params": {
-        "b": "2..8",
-        "c": "1..16",
+        "t": [
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            12,
+            36
+          ],
+          [
+            14,
+            49
+          ],
+          [
+            16,
+            64
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            7,
+            13
+          ]
+        ],
         "r": [
           [
             1,
@@ -50,7 +148,8 @@
             "Satu akar muncul kalau $D=0$.",
             "Tidak ada akar real kalau $D$ negatif.",
             "D>0",
-            "Akar dari $D$ bisa ditambahkan dan dikurangkan, dan hasilnya berbeda."
+            "Akar dari $D$ bisa ditambahkan dan dikurangkan, dan hasilnya berbeda.",
+            "dua akar real"
           ],
           [
             0,
@@ -60,7 +159,8 @@
             "Dua akar muncul kalau $D$ positif.",
             "Tidak ada akar real kalau $D$ negatif.",
             "D=0",
-            "Menambah atau mengurangi nol memberi hasil yang sama."
+            "Menambah atau mengurangi nol memberi hasil yang sama.",
+            "satu akar real"
           ],
           [
             -1,
@@ -70,9 +170,14 @@
             "Satu akar muncul kalau $D=0$.",
             "Dua akar muncul kalau $D$ positif.",
             "D<0",
-            "Tidak ada bilangan real yang kuadratnya negatif."
+            "Tidak ada bilangan real yang kuadratnya negatif.",
+            "tidak ada akar real"
           ]
         ]
+      },
+      "let": {
+        "b": "t[0]",
+        "c": "t[1]"
       }
     },
     {

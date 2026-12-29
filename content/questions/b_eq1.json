@@ -28,16 +28,17 @@
         {
           "do": "Hitung",
           "skill": "a_neg_sub",
-          "why": "$#a#$ lebih besar dari $#b#$, jadi hasilnya di bawah nol.",
+          "why": "Cek di ruas kiri: $#b-a#+#a#=#b#$.",
           "ask": "Berapa $#b#-#a#$?",
           "a": "b-a",
           "l": "x ="
         }
       ],
       "params": {
-        "a": "6..12",
-        "b": "1..5"
-      }
+        "a": "2..12",
+        "b": "1..12"
+      },
+      "where": "a!=b"
     },
     {
       "kind": "input",
@@ -56,7 +57,7 @@
       "labels": [
         "$x =$"
       ],
-      "where": "b%a!=0",
+      "where": "b!=a and b<=5*a",
       "steps": [
         {
           "do": "Bagi kedua ruas",
@@ -65,17 +66,108 @@
           "ask": "Operasi apa yang membatalkan dikali $#a#$?"
         },
         {
-          "do": "Sederhanakan",
+          "do": "Tulis nilai x",
           "skill": "a_fr_simp",
-          "why": "Jawaban pecahan tidak perlu diubah ke desimal.",
-          "ask": "Bisakah pecahannya disederhanakan?",
+          "why": "Sederhanakan pecahannya kalau bisa. Tidak perlu diubah ke desimal.",
+          "ask": "Berapa $x$ dalam bentuk paling sederhana?",
           "a": "Rational(b,a)",
           "l": "x ="
         }
       ],
       "params": {
         "a": "4..9",
-        "b": "2..13"
+        "b": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          18,
+          20,
+          24,
+          28,
+          32
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x - #a# = #b#$",
+      "ans": "a+b",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "b-a": [
+          "",
+          "Kamu mengurangi $#a#$ lagi. Operasi apa yang membatalkan $-#a#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tambah kedua ruas",
+          "line": "x-#a#+#a#=#b#+#a#",
+          "why": "Kebalikan dari mengurangi $#a#$ adalah menambah $#a#$.",
+          "ask": "Operasi apa yang membatalkan $-#a#$?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_add",
+          "why": "Cek: $#a+b#-#a#=#b#$.",
+          "ask": "Berapa $#b#+#a#$?",
+          "a": "a+b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..12",
+        "b": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{x}{#a#} = #b#$",
+      "ans": "a*b",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "Rational(b,a)": [
+          "",
+          "Kamu membagi dengan $#a#$ lagi. Di sini $x$ sudah dibagi $#a#$. Apa kebalikannya?"
+        ],
+        "a+b": [
+          "",
+          "Kamu menambah $#a#$. Kebalikan dari membagi adalah operasi lain."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan kedua ruas",
+          "line": "#a#\\cdot\\frac{x}{#a#}=#a#\\cdot#b#",
+          "why": "Dibagi $#a#$ lalu dikali $#a#$ kembali ke $x$.",
+          "ask": "Operasi apa yang membatalkan dibagi $#a#$?"
+        },
+        {
+          "do": "Hitung",
+          "skill": "a_mulfact",
+          "why": "Cek: $#a*b#\\div#a#=#b#$.",
+          "ask": "Berapa $#a#\\cdot#b#$?",
+          "a": "a*b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..9"
       }
     }
   ]

@@ -17,10 +17,10 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $10n+n$",
+          "do": "Tambahkan satu kelompok",
           "boxes": "[[10*n]]+[[n]]",
           "why": "$11$ kelompok itu $10$ kelompok ditambah satu.",
-          "ask": "$n$ di sini $#n#$."
+          "ask": "Berapa $10\\times#n#$? Lalu berapa isi satu kelompok lagi?"
         },
         {
           "do": "Jumlahkan",
@@ -81,10 +81,10 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $10n+2n$",
+          "do": "Tambahkan dua kelompok",
           "boxes": "[[10*n]]+[[2*n]]",
           "why": "$12$ kelompok itu $10$ kelompok ditambah dua.",
-          "ask": "$n$ di sini $#n#$."
+          "ask": "Berapa $10\\times#n#$? Lalu berapa isi dua kelompok lagi?"
         },
         {
           "do": "Jumlahkan",

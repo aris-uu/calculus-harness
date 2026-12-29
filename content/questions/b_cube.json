@@ -34,7 +34,14 @@
           "line": "(#expand((x+a)**2)#)(x#+a#)",
           "skill": "b_polymul",
           "why": "Tinggal kurung ketiga.",
-          "ask": "Apa yang masih harus dikalikan?"
+          "ask": "Kurung mana yang masih harus dikalikan?"
+        },
+        {
+          "do": "Buka kurungnya",
+          "line": "#expand(x*(x+a)**2)##+a*x**2##+2*a*a*x##+a**3#",
+          "skill": "b_polymul",
+          "why": "$x$ dikali seluruh kurung pertama, lalu $#a#$ dikali seluruh kurung pertama.",
+          "ask": "Apa saja enam hasil kalinya?"
         },
         {
           "do": "Kumpulkan",
@@ -68,20 +75,20 @@
     },
     {
       "kind": "input",
-      "prompt": "Jabarkan $(#v# + h)^3 - #v**3#$",
-      "ans": "expand((v+h)**3-v**3)",
+      "prompt": "Jabarkan $(#v##+k*h#)^3 - #v**3#$",
+      "ans": "expand((v+k*h)**3-v**3)",
       "bad": {
-        "h**3": [
+        "k**3*h**3": [
           "b_sq",
-          "Kamu menghitung $(#v#+h)^3$ sebagai $#v**3#+h^3$. Suku silangnya hilang."
+          "Kamu menghitung $(#v##+k*h#)^3$ sebagai $#v**3##+k**3*h**3#$. Suku silangnya hilang."
         ],
-        "3*v**2*h+3*v*h**2": [
+        "3*k*v**2*h+3*k*k*v*h**2": [
           "",
-          "Suku silangnya sudah benar. Setelah $#v**3#$ dikurangkan, $h^3$ masih ada."
+          "Suku silangnya sudah benar. Setelah $#v**3#$ dikurangkan, $#k**3*h**3#$ masih ada."
         ],
-        "v**2*h+v*h**2+h**3": [
+        "k*v**2*h+k*k*v*h**2+k**3*h**3": [
           "",
-          "Pangkatnya sudah benar. Berapa kali suku $#v**2#h$ muncul?"
+          "Pangkatnya sudah benar. Berapa kali suku $#k*v**2*h#$ muncul?"
         ]
       },
       "form": "expanded",
@@ -89,22 +96,22 @@
         {
           "do": "Jabarkan pangkat tiganya",
           "why": "Koefisiennya $1, 3, 3, 1$.",
-          "ask": "Berapa hasil penjabaran $(a+b)^3$ dengan $a=#v#$ dan $b=h$?",
-          "a": "expand((v+h)**3)",
-          "l": "(#v#+h)^3 ="
+          "ask": "Berapa hasil penjabaran $(a+b)^3$ dengan $a=#v#$ dan $b=#k*h#$?",
+          "a": "expand((v+k*h)**3)",
+          "l": "(#v##+k*h#)^3 ="
         },
         {
           "do": "Kurangkan",
           "skill": "b_poly_add",
           "why": "Semua yang tersisa memuat $h$. Ini yang membuat $h$ bisa dicoret saat menghitung turunan dari definisi.",
           "ask": "Suku mana yang habis?",
-          "a": "expand((v+h)**3-v**3)",
-          "l": "(#v#+h)^3-#v**3# ="
+          "a": "expand((v+k*h)**3-v**3)",
+          "l": "(#v##+k*h#)^3-#v**3# ="
         }
       ],
       "work": {
         "vals": {
-          "(#v#+h)^3": "expand((v+h)**3)"
+          "(#v##+k*h#)^3": "expand((v+k*h)**3)"
         }
       },
       "params": {
@@ -127,7 +134,18 @@
           {
             "$expr": "r"
           }
+        ],
+        "k": [
+          -1,
+          1,
+          2
         ]
+      },
+      "first": {
+        "v": {
+          "$expr": "x"
+        },
+        "k": 1
       }
     }
   ]

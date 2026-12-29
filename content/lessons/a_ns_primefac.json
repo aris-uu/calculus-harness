@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_primefac",
-  "idea": "Pecah jadi dua faktor yang langsung terlihat, lalu pecah lagi sampai semuanya prima. $84=4\\times21$, jadi $84=2^2\\times3\\times7$.",
-  "rule": "84=4\\times21=2^2\\times3\\times7",
+  "idea": "Bagi terus dengan prima terkecil yang bisa: $2$ dulu, lalu $3$, $5$, $7$. Berhenti kalau yang tersisa sudah prima.",
+  "rule": "84=2\\times42 \\qquad 42=2\\times21 \\qquad 21=3\\times7 \\qquad 84=2^2\\times3\\times7",
   "ex": 1,
-  "trap": "Berhenti hanya kalau semua faktornya prima. $4\\times21$ belum selesai."
+  "trap": "$84=4\\times21$ benar, tetapi belum selesai. $4$ dan $21$ masih bisa dipecah."
 }

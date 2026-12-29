@@ -9,19 +9,23 @@
         [
           "#s:'Negatif' if quad in fn[1] else 'Positif'#",
           "d_quad",
-          "Cek tanda $x$ dan $y$ pada kuadran #s:quad#."
+          "Di kuadran #s:quad#, cek tanda $x$ dan $y$ (ingat: Semua–Sinus–Tangen–Kosinus untuk yang positif)."
         ]
       ],
       "steps": [
         {
           "do": "Periksa kedua koordinat",
           "line": "x#s:'>' if quad in ('I','IV') else '<'#0,\\quad y#s:'>' if quad in ('I','II') else '<'#0",
-          "skill": "d_uc"
+          "skill": "d_uc",
+          "why": "Kuadran I: $(+,+)$, kuadran II: $(-,+)$, kuadran III: $(-,-)$, kuadran IV: $(+,-)$.",
+          "ask": "Di kuadran #s:quad#, apa tanda $x$ dan $y$?"
         },
         {
           "do": "Tentukan tanda dari koordinat",
           "line": "#s:fn[0]#\\theta=#s:fn[2]##s:'>' if quad in fn[1] else '<'#0",
-          "skill": "d_quad"
+          "skill": "d_quad",
+          "why": "$\\sin$ mengikuti $y$, $\\cos$ mengikuti $x$, dan $\\tan=\\frac{y}{x}$ positif jika $x$ dan $y$ bertanda sama.",
+          "ask": "Apakah $#s:fn[0]#\\theta$ positif atau negatif di kuadran #s:quad#?"
         }
       ],
       "params": {

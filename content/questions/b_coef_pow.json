@@ -20,7 +20,7 @@
           "do": "Kuadratkan x",
           "skill": "a_pow",
           "why": "Tidak ada kurung, jadi $#a#$ menunggu di luar.",
-          "ask": "Apa yang langsung ditempeli pangkat dua?",
+          "ask": "Berapa nilai $x^2$, sebelum dikali $#a#$?",
           "a": "v**2",
           "l": "x^2 ="
         },
@@ -69,14 +69,52 @@
         },
         {
           "do": "Kelompokkan",
-          "line": "(#a#\\cdot#a#)(x\\cdot x)=#a*a#x^2",
           "skill": "a_props",
           "why": "Urutan perkalian boleh ditukar, jadi angka bisa dikumpulkan dengan angka.",
-          "ask": "Berapa hasil kali angkanya, dan berapa hasil kali hurufnya?"
+          "ask": "Berapa hasil kali angkanya?",
+          "boxes": "(#a#\\cdot#a#)(x\\cdot x)=[[a*a]]x^2"
         }
       ],
       "params": {
         "a": "3..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $(#a#x)^2$ untuk $x = #v#$.",
+      "ans": "(a*v)**2",
+      "bad": {
+        "a*v**2": [
+          "",
+          "Itu nilai $#a#x^2$. Di soal ada kurung. Apa saja yang ikut dikuadratkan?"
+        ],
+        "Piecewise((2*a*v,Ne(v,2)),(nan,True))": [
+          "a_pow",
+          "$#a*v#^2$ kamu hitung sebagai $2\\times#a*v#$. Apa arti pangkat dua?"
+        ]
+      },
+      "where": "a*v<=12",
+      "steps": [
+        {
+          "do": "Hitung isi kurung",
+          "skill": "b_var",
+          "why": "Kurung dikerjakan sebelum pangkat.",
+          "ask": "Berapa $#a#x$ kalau $x=#v#$?",
+          "a": "a*v",
+          "l": "#a#x ="
+        },
+        {
+          "do": "Kuadratkan",
+          "skill": "a_pow",
+          "why": "Seluruh isi kurung dikuadratkan, termasuk $#a#$.",
+          "ask": "Berapa $#a*v#^2$?",
+          "a": "(a*v)**2",
+          "l": "(#a#x)^2 ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "v": "2..6"
       }
     }
   ]

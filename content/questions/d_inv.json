@@ -22,7 +22,7 @@
         {
           "do": "Cari sudutnya",
           "skill": "d_special_r",
-          "why": "Untuk nilai yang tidak negatif, jawabannya selalu ada di selang itu.",
+          "why": "Untuk masukan tak negatif, sudut terpilih ada di $\\left[0,\\frac\\pi2\\right]$.",
           "ask": "Sudut mana dari $0$ sampai $\\frac\\pi2$ yang cocok?",
           "a": "pi*r[1]",
           "l": "#s:r[0]# ="
@@ -220,9 +220,9 @@
           "Itu $(#s:r[0]# x)^{-1}$. Pada nama fungsi, tanda $-1$ berarti invers."
         ],
         [
-          "$#s:r[2]# x$",
-          "d_tan",
-          "$#s:r[2]# x$ adalah satu dibagi $#s:r[0]# x$. Apakah hasilnya sebuah sudut?"
+          "$#s:r[0]#\\left(\\dfrac{1}{x}\\right)$",
+          "c_inv",
+          "Di situ yang dibalik adalah masukannya menjadi $\\frac{1}{x}$, bukan proses fungsinya. Invers menukar masukan dan keluaran."
         ],
         [
           "$-#s:r[0]# x$",

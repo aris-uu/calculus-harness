@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_factor_common",
-  "idea": "Kalau dua hasil kali punya faktor yang sama, gabungkan dulu faktor lainnya. Sering kali jumlah atau selisihnya bulat.",
-  "rule": "ab+ac=a(b+c) \\qquad ab-ac=a(b-c)",
-  "trap": "$7\\times18+7\\times12=7\\times30$. Faktor $7$ ditulis sekali, jangan menjadi $14\\times30$.",
+  "idea": "Kalau dua hasil kali punya faktor yang sama, tulis faktor itu sekali dan gabungkan faktor lainnya dulu. Sering kali jumlah atau selisihnya kelipatan $10$.",
+  "rule": "7\\times18+7\\times12=7\\times30 \\qquad 13\\times47-13\\times37=13\\times10",
+  "trap": "Pada $7\\times18+7\\times12$, faktor $7$ ditulis sekali: $7\\times30$. Menulis $14\\times30$ membuat hasilnya dua kali lipat.",
   "ex": 1
 }

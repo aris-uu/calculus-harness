@@ -12,7 +12,7 @@
         ],
         "a*10**(-n-1)": [
           "",
-          "Periksa tanda pangkat. Nilai mana yang lebih besar, $10^{#n#}$ atau $1$?"
+          "Periksa tanda pangkat. Pangkat positif memperbesar bilangan, bukan memperkecil."
         ]
       },
       "steps": [
@@ -29,8 +29,8 @@
           "do": "Gunakan sisanya",
           "line": "#a#\\times10^{#n-1#}=#a*10**(n-1)#",
           "skill": "a_place",
-          "why": "Dari $#n#$ faktor sepuluh, satu sudah dipakai. Isi tempat kosong di kanan dengan nol.",
-          "ask": "Berapa tempat lagi koma harus bergeser?",
+          "why": "Dari $#n#$ faktor sepuluh, satu sudah dipakai sehingga tersisa $#n-1#$ nol di belakang $#a#$.",
+          "ask": "Berapa hasil akhir $#a#\\times10^{#n-1#}$?",
           "a": "a*10**(n-1)",
           "l": "#a#\\times10^{#n-1#} ="
         }
@@ -58,7 +58,7 @@
       "bad": {
         "n": [
           "",
-          "Besar pangkatnya sudah sesuai. Apakah $#a#$ harus diperbesar atau diperkecil?"
+          "Besar pangkatnya sudah sesuai. Karena $#d:a/10**n#<1$, pangkat sepuluhnya negatif."
         ],
         "-n+1": [
           "a_dec_place",
@@ -67,19 +67,25 @@
       },
       "steps": [
         {
-          "do": "Hitung perpindahan",
+          "do": "Hitung pergeseran koma",
           "line": "#a#\\div10^{#n#}=#d:a/10**n#",
           "skill": "a_dec_place",
-          "why": "Ada $#n-1#$ nol setelah koma sebelum angka $#a#$. Untuk melewati angka itu diperlukan satu perpindahan lagi.",
-          "ask": "Berapa tempat koma harus bergeser dari $#a#$ agar nilainya sesuai?",
+          "why": "Ada $#n-1#$ nol setelah koma sebelum angka $#a#$. Untuk melewati angka $#a#$ perlu satu pergeseran lagi.",
+          "ask": "Berapa tempat koma bergeser ke kiri dari $#a#$ ke $#d:a/10**n#$?",
           "a": "n",
           "l": "\\text{Banyak tempat} ="
         },
         {
-          "do": "Tentukan tanda",
-          "line": "10^{-#n#}=\\frac1{10^{#n#}}",
-          "why": "Pangkat negatif menyatakan kebalikan. Mengalikan dengan kebalikan berarti membagi.",
-          "ask": "Apa tanda pangkat jika koma bergeser ke kiri?",
+          "do": "Ubah ke pangkat negatif",
+          "line": "10^{-#n#}=\\frac{1}{10^{#n#}}",
+          "why": "Membagi dengan $10^{#n#}$ sama dengan mengalikan dengan $10^{-#n#}$.",
+          "ask": "Bagaimana penulisan pembagian oleh $10^{#n#}$ sebagai pangkat sepuluh?"
+        },
+        {
+          "do": "Tulis notasi ilmiah",
+          "line": "#d:a/10**n#=#a#\\times10^{-#n#}",
+          "why": "Karena koma bergeser $#n#$ tempat ke kiri, pangkat sepuluhnya adalah $-#n#$.",
+          "ask": "Berapa pangkat sepuluhnya, lengkap dengan tandanya?",
           "a": "-n",
           "l": "\\text{Pangkat} ="
         }
@@ -87,6 +93,130 @@
       "params": {
         "a": "2..9",
         "n": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Isi pangkatnya: $#d:a/10**(n+1)# = #d:a/10# \\times 10^{\\ldots}$",
+      "ans": "-n",
+      "bad": {
+        "n": [
+          "",
+          "Bilangan semula lebih kecil dari $1$, jadi pangkat sepuluhnya bertanda negatif."
+        ],
+        "-n-1": [
+          "a_dec_place",
+          "Hitung pergeseran koma dari $#d:a/10#$ ke $#d:a/10**(n+1)#$, bukan dari $#a#$."
+        ],
+        "-n+1": [
+          "a_dec_place",
+          "Cek lagi banyak tempat pergeseran koma dari $#d:a/10#$ ke kiri."
+        ]
+      },
+      "first": {
+        "a": 47,
+        "n": 3
+      },
+      "steps": [
+        {
+          "do": "Hitung pergeseran koma",
+          "line": "#d:a/10#\\div10^{#n#}=#d:a/10**(n+1)#",
+          "skill": "a_dec_place",
+          "why": "Dari $#d:a/10#$, koma harus digeser $#n#$ tempat ke kiri untuk mendapat $#d:a/10**(n+1)#$.",
+          "ask": "Berapa tempat koma bergeser ke kiri dari $#d:a/10#$?",
+          "a": "n",
+          "l": "\\text{Banyak tempat} ="
+        },
+        {
+          "do": "Ubah ke pangkat negatif",
+          "line": "10^{-#n#}=\\frac{1}{10^{#n#}}",
+          "why": "Membagi dengan $10^{#n#}$ sama dengan mengalikan dengan $10^{-#n#}$.",
+          "ask": "Bagaimana penulisan pembagian oleh $10^{#n#}$ sebagai pangkat sepuluh?"
+        },
+        {
+          "do": "Tulis notasi ilmiah",
+          "line": "#d:a/10**(n+1)#=#d:a/10#\\times10^{-#n#}",
+          "why": "Faktor $#d:a/10#$ sudah berada di antara $1$ dan $10$, dengan pangkat $-#n#$.",
+          "ask": "Berapa pangkat sepuluhnya, lengkap dengan tandanya?",
+          "a": "-n",
+          "l": "\\text{Pangkat} ="
+        }
+      ],
+      "params": {
+        "a": [
+          14,
+          23,
+          35,
+          47,
+          52,
+          68,
+          79,
+          86
+        ],
+        "n": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Manakah bentuk notasi ilmiah yang benar untuk $#d:a/10**(n+1)#$?",
+      "right": "$#d:a/10# \\times 10^{-#n#}$",
+      "wrongs": [
+        [
+          "$#a# \\times 10^{-#n+1#}$",
+          "",
+          "Nilainya memang sama, tetapi $#a#$ tidak berada di antara $1$ dan $10$. Dalam notasi ilmiah, harus ada tepat satu angka bukan nol di depan koma."
+        ],
+        [
+          "$#d:a/10# \\times 10^{-#n+1#}$",
+          "",
+          "Jika koma pada $#d:a/10#$ digeser $#n+1#$ tempat ke kiri, hasilnya lebih kecil dari $#d:a/10**(n+1)#$."
+        ],
+        [
+          "$#d:a/10# \\times 10^{#n#}$",
+          "",
+          "Pangkat positif menggeser koma ke kanan, menghasilkan bilangan yang besar."
+        ]
+      ],
+      "first": {
+        "a": 47,
+        "n": 3
+      },
+      "steps": [
+        {
+          "do": "Atur faktor pertama",
+          "line": "#d:a/10#",
+          "skill": "a_dec_place",
+          "why": "Letakkan koma tepat setelah angka bukan nol pertama agar nilainya antara $1$ dan $10$.",
+          "ask": "Faktor pertama apa yang berada di antara $1$ dan $10$?"
+        },
+        {
+          "do": "Hitung pergeseran koma",
+          "line": "#d:a/10#\\div10^{#n#}=#d:a/10**(n+1)#",
+          "skill": "a_dec_place",
+          "why": "Koma bergeser $#n#$ tempat ke kiri, sehingga pangkat sepuluhnya $-#n#$.",
+          "ask": "Berapa tempat koma bergeser ke kiri?",
+          "a": "n",
+          "l": "\\text{Banyak tempat} ="
+        },
+        {
+          "do": "Tulis bentuk baku",
+          "line": "#d:a/10**(n+1)#=#d:a/10#\\times10^{-#n#}",
+          "why": "Bentuk $#a#\\times10^{-#n+1#}$ belum baku karena $#a#\\ge10$.",
+          "ask": "Pilihan mana yang sudah berbentuk notasi ilmiah baku?"
+        }
+      ],
+      "params": {
+        "a": [
+          18,
+          26,
+          34,
+          47,
+          58,
+          63,
+          75,
+          82
+        ],
+        "n": "2..4"
       }
     }
   ]

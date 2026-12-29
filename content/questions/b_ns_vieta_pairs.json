@@ -5,8 +5,8 @@
       "kind": "input",
       "prompt": "$p + q = #s#$ dan $p \\times q = #m#$",
       "ans": [
-        "g*a",
-        "g*b"
+        "g*b",
+        "g*a"
       ],
       "bad": {
         "-g*a": [
@@ -31,27 +31,28 @@
       "steps": [
         {
           "do": "Cari pasangan faktornya",
-          "line": "#a#\\times#b#=#m#,\\quad#a#+#b#=#a+b#",
-          "boxes": "[[a]]\\times[[b]]=#m#",
+          "line": "#b#\\times#a#=#m#,\\quad#b#+#a#=#a+b#",
+          "boxes": "[[b]]\\times[[a]]=#m#",
           "skill": "a_factors",
-          "why": "Tanpa tanda dulu. Karena tandanya sama, besarnya tinggal dijumlahkan.",
-          "ask": "Abaikan tandanya dulu. Jumlahnya $#a+b#$."
+          "why": "Karena tandanya sama, besarnya tinggal dijumlahkan.",
+          "ask": "Hasil kalinya positif, jadi tandanya sama. Tanpa tanda, dua bilangan mana yang jumlahnya $#a+b#$?",
+          "mental": true
         },
         {
-          "do": "Tulis bilangan pertama",
-          "skill": "b_fac_tri",
-          "why": "$p$ dan $q$ boleh ditukar.",
-          "ask": "Hasil kali positif berarti tandanya sama. Jumlahnya $#s#$, jadi apa tandanya?",
-          "a": "g*a",
+          "do": "Tulis $p$ dengan tandanya",
+          "skill": "a_neg_mul",
+          "why": "Jumlahnya #s:'positif' if g==1 else 'negatif'#, jadi kedua bilangan #s:'positif' if g==1 else 'negatif'#. Di jawaban akhir, $p$ dan $q$ boleh ditukar.",
+          "ask": "Ambil $p$ yang lebih jauh dari nol. Tandanya sama dengan tanda jumlah, $#s#$. Berapa $p$?",
+          "a": "g*b",
           "l": "p ="
         },
         {
-          "do": "Tulis bilangan kedua",
-          "line": "q=#s#-(#g*a#)=#g*b#",
+          "do": "Tulis $q$",
+          "line": "q=#s#-(#g*b#)=#g*a#",
           "skill": "a_neg_sub",
-          "why": "Jumlah keduanya harus $#s#$.",
-          "ask": "Berapa $#s#-(#g*a#)$?",
-          "a": "g*b",
+          "why": "Cek hasil kalinya: $(#g*b#)\\times(#g*a#)=#m#$.",
+          "ask": "Jumlah keduanya $#s#$ dan $p=#g*b#$. Berapa $q$?",
+          "a": "g*a",
           "l": "q ="
         }
       ],
@@ -101,23 +102,24 @@
           "line": "#b#\\times#a#=#a*b#,\\quad#b#-#a#=#b-a#",
           "boxes": "[[b]]\\times[[a]]=#a*b#",
           "skill": "a_factors",
-          "why": "Tandanya berlawanan, jadi jumlahnya didapat dari selisih besar kedua bilangan.",
-          "ask": "Abaikan tandanya dulu. Selisihnya $#b-a#$."
+          "why": "Karena tandanya berlawanan, besar jumlahnya didapat dari selisih kedua bilangan.",
+          "ask": "Hasil kalinya negatif, jadi tandanya berlawanan. Tanpa tanda, dua bilangan mana yang selisihnya $#b-a#$?",
+          "mental": true
         },
         {
-          "do": "Beri tanda yang besar",
+          "do": "Tulis $p$ dengan tandanya",
           "skill": "a_neg_add_diff",
-          "why": "Jumlahnya #s:'positif' if g==1 else 'negatif'#, jadi $#b#$ juga #s:'positif' if g==1 else 'negatif'#.",
-          "ask": "Hasil kali negatif berarti tandanya berlawanan. Apa tanda $#b#$ supaya jumlahnya $#s#$?",
+          "why": "Jumlahnya #s:'positif' if g==1 else 'negatif'#, jadi bilangan yang lebih jauh dari nol juga #s:'positif' if g==1 else 'negatif'#. Di jawaban akhir, $p$ dan $q$ boleh ditukar.",
+          "ask": "Ambil $p$ yang lebih jauh dari nol. Tandanya sama dengan tanda jumlah, $#s#$. Berapa $p$?",
           "a": "g*b",
           "l": "p ="
         },
         {
-          "do": "Tulis pasangannya",
+          "do": "Tulis $q$",
           "line": "q=#s#-(#g*b#)=#-g*a#",
           "skill": "a_neg_sub",
-          "why": "Jumlah keduanya harus $#s#$.",
-          "ask": "Berapa $#s#-(#g*b#)$?",
+          "why": "Cek hasil kalinya: $(#g*b#)\\times(#-g*a#)=#m#$.",
+          "ask": "Jumlah keduanya $#s#$ dan $p=#g*b#$. Berapa $q$?",
           "a": "-g*a",
           "l": "q ="
         }

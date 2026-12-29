@@ -34,7 +34,7 @@
           "do": "Baca kedua sisi",
           "line": "x=\\frac{x}{1}=\\cos #t#,\\quad y=\\frac{y}{1}=\\sin #t#",
           "skill": "d_ratio",
-          "why": "Karena penyebutnya $1$, perbandingannya sama dengan panjang sisinya. Di kuadran lain, koordinat inilah yang menjadi definisi $\\cos$ dan $\\sin$.",
+          "why": "Di kuadran I, panjang kedua sisi sama dengan koordinatnya. Di kuadran lain, koordinat juga menunjukkan arah, jadi nilainya bisa negatif.",
           "ask": "Sisi samping dan sisi depan dibagi $1$ menjadi apa?"
         }
       ],
@@ -68,9 +68,9 @@
           "Nilai ini ada di antara $-1$ dan $1$. Adakah titik lingkaran dengan koordinat itu?"
         ],
         [
-          "$\\tan\\theta = #a#$",
+          "$#s:f[1]#\\theta = 0$",
           "",
-          "$\\tan\\theta$ adalah $\\sin\\theta$ dibagi $\\cos\\theta$. Seberapa besar hasilnya kalau $\\cos\\theta$ mendekati nol?"
+          "Titik di sumbu koordinat memiliki koordinat $0$. Adakah titik pada lingkaran satuan yang terletak di sumbu?"
         ]
       ],
       "msg": "$\\sin\\theta$ dan $\\cos\\theta$ adalah koordinat titik pada lingkaran berjari-jari $1$. Nilai $#a#$ berada di luar lingkaran.",

@@ -61,7 +61,7 @@
         ]
       },
       "form": "ratden",
-      "where": "a>b*b",
+      "where": "a-b*b>1",
       "steps": [
         {
           "do": "Pilih bentuk sekawan",
@@ -76,14 +76,16 @@
           "why": "$#a#-#b#^2$, tanpa suku akar.",
           "ask": "Berapa penyebutnya sekarang?",
           "a": "a-b*b",
-          "l": "(\\sqrt{#a#}-#b#)(\\sqrt{#a#}+#b#) ="
+          "l": "(\\sqrt{#a#}-#b#)(\\sqrt{#a#}+#b#) =",
+          "line": "(\\sqrt{#a#}-#b#)(\\sqrt{#a#}+#b#)=#a#-#b*b#=#a-b*b#"
         },
         {
           "do": "Tulis hasilnya",
           "why": "$1$ dikali bentuk sekawan adalah bentuk sekawan itu sendiri.",
-          "ask": "Apa pembilangnya?",
+          "ask": "Seperti apa pecahan lengkapnya sekarang?",
           "a": "(sqrt(a)+b)/(a-b**2)",
-          "l": "\\frac{1}{\\sqrt{#a#}-#b#} ="
+          "l": "\\frac{1}{\\sqrt{#a#}-#b#} =",
+          "line": "\\frac{1}{\\sqrt{#a#}-#b#}=\\frac{\\sqrt{#a#}+#b#}{#a-b*b#}"
         }
       ],
       "params": {
@@ -98,6 +100,66 @@
           13,
           14,
           15
+        ],
+        "b": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Rasionalkan penyebut $\\dfrac{1}{\\sqrt{#a#} + #b#}$",
+      "ans": "(sqrt(a)-b)/(a-b**2)",
+      "form": "ratden",
+      "bad": {
+        "(sqrt(a)+b)/(a-b**2)": [
+          "",
+          "Penyebutnya sudah benar. Pembilang dikali dengan bentuk sekawannya. Apa tandanya?"
+        ],
+        "(sqrt(a)-b)/(a+b**2)": [
+          "b_diffsq",
+          "Pembilangnya sudah benar. Di penyebut, $+#b#$ dikali $-#b#$. Apa tandanya?"
+        ]
+      },
+      "where": "abs(a-b*b)>1",
+      "steps": [
+        {
+          "do": "Pilih bentuk sekawan",
+          "line": "\\frac{1}{\\sqrt{#a#}+#b#}\\cdot\\frac{\\sqrt{#a#}-#b#}{\\sqrt{#a#}-#b#}",
+          "skill": "b_rat_den",
+          "why": "Sekawannya memakai tanda yang berlawanan, supaya suku akarnya saling menghapus.",
+          "ask": "Tanda apa yang dipakai bentuk sekawan dari $\\sqrt{#a#}+#b#$?"
+        },
+        {
+          "do": "Hitung penyebutnya",
+          "line": "(\\sqrt{#a#}+#b#)(\\sqrt{#a#}-#b#)=#a#-#b*b#=#a-b*b#",
+          "skill": "b_diffsq",
+          "why": "Hasilnya boleh negatif. Tanda minus itu tetap ikut dalam pecahan.",
+          "ask": "Berapa $(\\sqrt{#a#}+#b#)(\\sqrt{#a#}-#b#)$?",
+          "a": "a-b*b",
+          "l": "(\\sqrt{#a#}+#b#)(\\sqrt{#a#}-#b#) ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "\\frac{1}{\\sqrt{#a#}+#b#}=\\frac{\\sqrt{#a#}-#b#}{#a-b*b#}",
+          "why": "$1$ dikali bentuk sekawan adalah bentuk sekawan itu sendiri.",
+          "ask": "Seperti apa pecahan lengkapnya sekarang?",
+          "a": "(sqrt(a)-b)/(a-b**2)",
+          "l": "\\frac{1}{\\sqrt{#a#}+#b#} ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          10,
+          11,
+          13
         ],
         "b": [
           1,

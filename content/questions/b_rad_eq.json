@@ -25,8 +25,8 @@
       "steps": [
         {
           "do": "Kuadratkan kedua ruas",
-          "why": "Kedua ruas positif, jadi pengkuadratan tidak menambah jawaban.",
-          "ask": "Operasi apa yang membatalkan akar?",
+          "why": "Ruas kanan positif dan akar tidak pernah negatif, jadi pengkuadratan tidak menambah jawaban.",
+          "ask": "Setelah kedua ruas dikuadratkan, berapa $x+#a#$?",
           "a": "b*b",
           "l": "x+#a# ="
         },
@@ -72,23 +72,133 @@
           "ask": "Seperti apa persamaannya tanpa akar?"
         },
         {
-          "do": "Faktorkan",
-          "line": "x^2-x-#a#=(x-#s#)(x+#s-1#)=0",
+          "do": "Kumpulkan di satu ruas",
+          "line": "x^2-x-#a#=0",
           "skill": "b_q_fac",
-          "why": "Semua suku dikumpulkan di satu ruas dulu.",
+          "why": "Kurangi kedua ruas dengan $x+#a#$ supaya bisa difaktorkan.",
+          "ask": "Bagaimana supaya salah satu ruas menjadi nol?"
+        },
+        {
+          "do": "Faktorkan",
+          "boxes": "(x-[[s]])(x+[[s-1]])=0",
+          "skill": "b_q_fac",
+          "why": "$-#s#\\cdot#s-1#=-#a#$ dan $-#s#+#s-1#=-1$.",
           "ask": "Dua bilangan mana yang hasil kalinya $-#a#$ dan jumlahnya $-1$?"
         },
         {
+          "do": "Tulis kedua calon",
+          "line": "x=#s#\\quad\\text{atau}\\quad x=#1-s#",
+          "skill": "b_q_fac",
+          "why": "Hasil kali nol kalau salah satu faktornya nol. Keduanya masih harus diperiksa.",
+          "ask": "Nilai $x$ mana saja yang membuat hasil kalinya nol?"
+        },
+        {
           "do": "Periksa di persamaan awal",
+          "line": "\\sqrt{#s#+#a#}=#s#,\\quad\\sqrt{#1-s#+#a#}=#s-1#\\ne#1-s#",
           "skill": "b_eq_sol",
-          "why": "Untuk $x=#s#$: $\\sqrt{#s*s#}=#s#$. Untuk $x=#1-s#$, akar tidak mungkin negatif.",
-          "ask": "Akar mana yang membuat ruas kanan tidak negatif?",
+          "why": "Untuk $x=#1-s#$ ruas kanan negatif, padahal akar tidak pernah negatif.",
+          "ask": "Calon mana yang tidak memenuhi persamaan awal?"
+        },
+        {
+          "do": "Tulis jawabannya",
+          "skill": "b_eq_sol",
+          "why": "$x=#1-s#$ hanya muncul karena pengkuadratan.",
+          "ask": "Nilai $x$ mana yang tersisa?",
           "a": "s",
           "l": "x ="
         }
       ],
       "params": {
-        "s": "2..9"
+        "s": "2..13"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\sqrt{x + #a#} + #c# = #b#$",
+      "ans": "(b-c)**2-a",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "b*b-c*c-a": [
+          "b_sq",
+          "Kamu mengkuadratkan suku demi suku. Sendirikan akarnya dulu, baru kuadratkan seluruh ruas."
+        ],
+        "b-c-a": [
+          "",
+          "Akarnya sudah sendirian, tetapi ruas kanan belum dikuadratkan."
+        ],
+        "(b-c)**2": [
+          "b_eq1",
+          "Itu nilai $x+#a#$. Yang ditanya $x$."
+        ]
+      },
+      "where": "b-c>=2 and a!=2*c*(b-c)",
+      "work": {
+        "solve": [
+          "x",
+          [
+            "(b-c)**2-a"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Sendirikan akarnya",
+          "skill": "b_eq1",
+          "why": "Kalau langsung dikuadratkan, akarnya masih tersisa di suku tengah.",
+          "ask": "Setelah kedua ruas dikurangi $#c#$, berapa $\\sqrt{x+#a#}$?",
+          "a": "b-c",
+          "l": "\\sqrt{x+#a#} ="
+        },
+        {
+          "do": "Kuadratkan kedua ruas",
+          "why": "Ruas kanan positif, jadi pengkuadratan tidak menambah jawaban.",
+          "ask": "Setelah kedua ruas dikuadratkan, berapa $x+#a#$?",
+          "a": "(b-c)**2",
+          "l": "x+#a# ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Cek: $\\sqrt{#(b-c)**2#}+#c#=#b#$.",
+          "ask": "Berapa $x$?",
+          "a": "(b-c)**2-a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "c": "1..5",
+        "b": "4..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $\\sqrt{x + #a#} = -#b#$ adalah",
+      "right": "Tidak ada",
+      "wrongs": [
+        [
+          "$x = #b*b-a#$",
+          "b_eq_sol",
+          "Masukkan ke persamaan awal. Ruas kiri $\\sqrt{#b*b#}=#b#$, ruas kanan $-#b#$."
+        ],
+        [
+          "$x = #-b-a#$",
+          "",
+          "Akarnya kamu hapus tanpa mengkuadratkan. Bisakah akar bernilai $-#b#$?"
+        ],
+        [
+          "$x = #-b*b-a#$",
+          "",
+          "Isi akarnya menjadi $-#b*b#$. Apakah bilangan negatif punya akar real?"
+        ]
+      ],
+      "msg": "Akar tidak pernah negatif, sedangkan ruas kanan $-#b#$. Mengkuadratkan memberi $x=#b*b-a#$, tetapi itu jawaban palsu.",
+      "where": "a!=b*b",
+      "params": {
+        "a": "2..9",
+        "b": "2..6"
       }
     }
   ]

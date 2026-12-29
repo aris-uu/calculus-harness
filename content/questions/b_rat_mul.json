@@ -21,6 +21,13 @@
       },
       "steps": [
         {
+          "do": "Catat nilai yang dilarang",
+          "line": "x\\ne0,\\quad x\\ne-#a#",
+          "skill": "b_rat_undef",
+          "why": "Penyebut $x$ dan $x^2$ tidak boleh nol. Pembagi $\\frac{x+#a#}{x^2}$ juga tidak boleh nol.",
+          "ask": "Di $x$ berapa ada penyebut yang nol, atau pembaginya nol?"
+        },
+        {
           "do": "Balik pembaginya",
           "line": "\\frac{x^2-#a*a#}{x}\\cdot\\frac{x^2}{x+#a#}",
           "skill": "a_fr_div",
@@ -36,7 +43,7 @@
         },
         {
           "do": "Coret",
-          "line": "x(x-#a#)",
+          "line": "x(x-#a#),\\quad x\\ne0,\\ x\\ne-#a#",
           "skill": "b_rat_simp",
           "why": "$x+#a#$ habis, dan satu $x$ dari $x^2$ juga habis.",
           "ask": "Faktor apa saja yang habis?",
@@ -45,6 +52,98 @@
       ],
       "params": {
         "a": "2..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\dfrac{x^2 - #a*a#}{#b#x} \\cdot \\dfrac{x}{x + #a#}$",
+      "ans": "(x-a)/b",
+      "bad": {
+        "(x+a)/b": [
+          "b_fac_ds",
+          "Kurung $x+#a#$ sudah habis dicoret. Kurung mana yang tersisa?"
+        ],
+        "(x-a)/(b*x)": [
+          "",
+          "Kurung yang tersisa sudah benar. $x$ di atas dan $x$ di bawah juga bisa dicoret."
+        ],
+        "b*(x-a)": [
+          "",
+          "Kurung yang tersisa sudah benar. $#b#$ ada di pembilang atau di penyebut?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Faktorkan",
+          "line": "\\frac{(x-#a#)(x+#a#)}{#b#x}\\cdot\\frac{x}{x+#a#}",
+          "skill": "b_fac_ds",
+          "why": "Setelah semuanya berupa faktor, yang sama langsung terlihat.",
+          "ask": "Bagian mana yang masih bisa difaktorkan?"
+        },
+        {
+          "do": "Kalikan",
+          "line": "\\frac{x(x-#a#)(x+#a#)}{#b#x(x+#a#)}",
+          "skill": "a_fr_mul",
+          "why": "Pembilang dikali pembilang, penyebut dikali penyebut.",
+          "ask": "Apa pembilang dan penyebutnya setelah dikalikan?"
+        },
+        {
+          "do": "Coret",
+          "line": "\\frac{x-#a#}{#b#},\\quad x\\ne0,\\ x\\ne-#a#",
+          "skill": "b_rat_simp",
+          "why": "$x$ dan $x+#a#$ ada di atas dan di bawah.",
+          "ask": "Faktor apa saja yang habis?",
+          "a": "(x-a)/b"
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x$ berapa pembagi pada $\\dfrac{x}{x + #c#} \\div \\dfrac{x - #b#}{x + #a#}$ bernilai nol?",
+      "ans": "b",
+      "bad": {
+        "-a": [
+          "b_rat_undef",
+          "Di sana penyebut pembaginya nol, jadi pembaginya tidak punya nilai. Kapan nilainya $0$?"
+        ],
+        "-c": [
+          "b_rat_undef",
+          "Itu penyebut pecahan pertama. Pembaginya pecahan yang kedua."
+        ],
+        "-b": [
+          "b_eq1",
+          "Masukkan $x=-#b#$: pembilang pembaginya $-#2*b#$, bukan nol."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "len({a,b,c})==3",
+      "steps": [
+        {
+          "do": "Tunjuk pembaginya",
+          "line": "\\frac{x-#b#}{x+#a#}=0",
+          "skill": "a_fr_div",
+          "why": "Pembagi ditulis setelah tanda bagi.",
+          "ask": "Pecahan mana yang menjadi pembagi?"
+        },
+        {
+          "do": "Nolkan pembilangnya",
+          "skill": "b_eq1",
+          "why": "Nilai ini ikut dilarang, karena membagi dengan nol tidak boleh.",
+          "ask": "Berapa $x$ yang membuat pembilang pembaginya nol?",
+          "a": "b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "1..7",
+        "c": "1..6"
       }
     }
   ]

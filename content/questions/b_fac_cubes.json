@@ -31,10 +31,16 @@
           "ask": "Bilangan apa yang dipangkatkan tiga menjadi konstanta ini?"
         },
         {
-          "do": "Susun kurung kedua",
-          "line": "(x#+-a#)(x^2#+a*x#+#a*a#)",
-          "why": "Dari $x\\cdot(#a*x#)$ dan $#-a#\\cdot x^2$, suku $x^2$ berjumlah nol. Suku $x$ juga habis dengan cara yang sama.",
+          "do": "Pilih suku tengahnya",
+          "line": "x\\cdot(#a*x#)+(#-a#)\\cdot x^2=0",
+          "why": "Suku $x$ juga habis: $x\\cdot#a*a#+(#-a#)(#a*x#)=0$.",
           "ask": "Suku tengah apa yang membuat suku $x^2$ habis?"
+        },
+        {
+          "do": "Tulis kedua kurung",
+          "line": "(x#+-a#)(x^2#+a*x#+#a*a#)",
+          "why": "Suku terakhirnya $(#-a#)^2=#a*a#$, selalu positif.",
+          "ask": "Seperti apa kedua kurungnya?"
         }
       ],
       "params": {
@@ -50,6 +56,99 @@
           4,
           5,
           10
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$#v[0]#^3 #s:g[0]# #v[1]#^3$ sama dengan",
+      "right": "$(#v[0]# #s:g[0]# #v[1]#)(#v[0]#^2 #s:g[1]# #v[0]##v[1]# + #v[1]#^2)$",
+      "wrongs": [
+        [
+          "$(#v[0]# #s:g[0]# #v[1]#)(#v[0]#^2 #s:g[0]# #v[0]##v[1]# + #v[1]#^2)$",
+          "",
+          "Kurung pertama sudah benar. Supaya suku silangnya habis, tanda suku tengah harus sama atau berlawanan?"
+        ],
+        [
+          "$(#v[0]# #s:g[1]# #v[1]#)(#v[0]#^2 #s:g[0]# #v[0]##v[1]# + #v[1]#^2)$",
+          "",
+          "Kedua tandanya tertukar. Kalikan suku terakhir kedua kurung dan lihat tanda $#v[1]#^3$."
+        ],
+        [
+          "$(#v[0]# #s:g[0]# #v[1]#)(#v[0]#^2 #s:g[1]# 2#v[0]##v[1]# + #v[1]#^2)$",
+          "b_sq",
+          "Tandanya sudah benar. Suku tengahnya tidak dikali $2$. Itu pola kuadrat."
+        ]
+      ],
+      "msg": "Tandanya: sama, berlawanan, lalu selalu tambah.",
+      "params": {
+        "v": [
+          [
+            {
+              "$expr": "p"
+            },
+            {
+              "$expr": "q"
+            }
+          ],
+          [
+            {
+              "$expr": "m"
+            },
+            {
+              "$expr": "n"
+            }
+          ],
+          [
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "y"
+            }
+          ],
+          [
+            {
+              "$expr": "u"
+            },
+            {
+              "$expr": "v"
+            }
+          ],
+          [
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "h"
+            }
+          ],
+          [
+            {
+              "$expr": "r"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "k"
+            }
+          ]
+        ],
+        "g": [
+          [
+            "-",
+            "+"
+          ],
+          [
+            "+",
+            "-"
+          ]
         ]
       }
     }

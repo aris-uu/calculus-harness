@@ -23,7 +23,7 @@
           "Suku tengah sudah benar. Apa tanda $#a#$ kali $-#b#$?"
         ]
       },
-      "form": "expanded",
+      "form": "collected",
       "where": "a!=b",
       "steps": [
         {
@@ -37,7 +37,7 @@
           "do": "Gabungkan suku silang",
           "skill": "b_like",
           "why": "Kedua suku silang sama-sama memuat $x$.",
-          "ask": "Suku mana yang sejenis?",
+          "ask": "Berapa jumlah kedua suku silang?",
           "a": "(a-b)*x",
           "l": "-#b#x+#a#x ="
         },
@@ -77,7 +77,7 @@
           "Suku tengah sudah benar. Apa tanda $-#a#$ kali $-#b#$?"
         ]
       },
-      "form": "expanded",
+      "form": "collected",
       "steps": [
         {
           "do": "Kalikan semua pasangan",

@@ -8,7 +8,7 @@
       "labels": [
         "$p =$"
       ],
-      "where": "a*b>=24 and a!=10 and b!=10",
+      "where": "a*b>=12",
       "bad": {
         "b+1": [
           "a_divfact",
@@ -17,26 +17,30 @@
         "b-1": [
           "a_divfact",
           "$#a#\\times#b-1#=#a*(b-1)#$, masih kurang $#a#$."
+        ],
+        "a*b-a": [
+          "a_divfact",
+          "Itu $#a*b#-#a#$. Di antara $#a#$ dan $p$ ada tanda kali."
         ]
       },
       "steps": [
         {
-          "do": "Balik jadi pembagian",
-          "boxes": "p=[[a*b]]\\div[[a]]",
+          "do": "Ingat perkaliannya",
+          "line": "#a#\\times#b#=#a*b#",
           "skill": "a_divfact",
-          "why": "Pembagian membatalkan perkalian.",
-          "ask": "Operasi apa yang membatalkan kali $#a#$?"
-        },
-        {
-          "do": "Hitung",
+          "why": "Kalau lupa, bagi hasil kalinya: $#a*b#\\div#a#=#b#$.",
           "ask": "$#a#$ kali berapa sama dengan $#a*b#$?",
           "a": "b",
           "l": "p ="
         }
       ],
       "params": {
-        "a": "3..12",
-        "b": "3..15"
+        "a": "2..9",
+        "b": "2..9"
+      },
+      "first": {
+        "a": 8,
+        "b": 9
       }
     },
     {
@@ -46,7 +50,7 @@
       "labels": [
         "$p =$"
       ],
-      "where": "a*b>=24 and a!=10 and b!=10",
+      "where": "a*b>=12",
       "bad": {
         "b+1": [
           "a_divfact",
@@ -55,26 +59,30 @@
         "b-1": [
           "a_divfact",
           "$#a#\\times#b-1#=#a*(b-1)#$, masih kurang $#a#$."
+        ],
+        "a*b-a": [
+          "a_divfact",
+          "Itu $#a*b#-#a#$. Di antara $#a#$ dan $p$ ada tanda kali."
         ]
       },
       "steps": [
         {
-          "do": "Balik jadi pembagian",
-          "boxes": "p=[[a*b]]\\div[[a]]",
+          "do": "Ingat perkaliannya",
+          "line": "#a#\\times#b#=#a*b#",
           "skill": "a_divfact",
-          "why": "Pembagian membatalkan perkalian.",
-          "ask": "Operasi apa yang membatalkan kali $#a#$?"
-        },
-        {
-          "do": "Hitung",
+          "why": "Kalau lupa, bagi hasil kalinya: $#a*b#\\div#a#=#b#$.",
           "ask": "$#a#$ kali berapa sama dengan $#a*b#$?",
           "a": "b",
           "l": "p ="
         }
       ],
       "params": {
-        "a": "3..12",
-        "b": "3..15"
+        "a": "2..9",
+        "b": "2..9"
+      },
+      "first": {
+        "a": 7,
+        "b": 6
       }
     }
   ]

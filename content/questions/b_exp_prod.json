@@ -31,7 +31,8 @@
       "params": {
         "a": "3..6",
         "b": "2..5"
-      }
+      },
+      "form": "singlepow"
     },
     {
       "kind": "input",
@@ -59,7 +60,7 @@
         {
           "do": "Gabungkan pangkatnya",
           "why": "$x$ sendirian berarti $x^1$, jadi pangkatnya bertambah satu.",
-          "ask": "Ada berapa faktor $x$ semuanya?",
+          "ask": "Bagaimana menulis $x^{#a#}\\cdot x$ sebagai satu pangkat $x$?",
           "a": "x**(a+1)",
           "l": "x^{#a#}\\cdot x ="
         },
@@ -76,7 +77,8 @@
         "a": "2..5",
         "c": "2..5",
         "d": "3..6"
-      }
+      },
+      "form": "singlepow"
     }
   ]
 }

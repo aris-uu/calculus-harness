@@ -1,7 +1,7 @@
 {
   "skill": "b_fac_full",
-  "idea": "Keluarkan faktor bersama lebih dulu, karena setelah itu polanya biasanya terlihat. Lalu periksa setiap kurung: masih bisa difaktorkan lagi?",
+  "idea": "Keluarkan faktor bersama lebih dulu, karena setelah itu polanya biasanya terlihat. Lalu periksa setiap kurung: masih bisa difaktorkan lagi? Faktor yang dikeluarkan tetap ditulis di depan.",
   "rule": "2x^3-18x=2x(x^2-9)=2x(x-3)(x+3)",
-  "trap": "Faktor yang dikeluarkan tetap ditulis di depan sampai akhir.",
+  "trap": "$2x(x^2-9)$ belum tuntas, karena $x^2-9$ masih selisih kuadrat.",
   "ex": 1
 }

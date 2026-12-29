@@ -4,35 +4,43 @@
     {
       "kind": "input",
       "prompt": "Hitung $|#a# - #b#|$",
-      "ans": "b-a",
+      "ans": "Abs(a-b)",
       "bad": {
-        "a-b": [
+        "(a-b) if a<b else (-(a-b) if a>b else a)": [
           "",
-          "Selisih di dalam tanda mutlak sudah sesuai. Apakah jarak bisa bernilai negatif?"
+          "#s:'Selisih di dalam tanda mutlak sudah sesuai, tetapi jarak tidak pernah negatif.' if a<b else ('Nilai mutlak bukan membalik tanda. Jarak bilangan positif dari nol tetap positif.' if a>b else 'Jarak antara dua bilangan yang sama adalah 0.')#"
+        ],
+        "a+b": [
+          "",
+          "Operasi di dalam tanda mutlak adalah pengurangan, bukan penjumlahan."
         ]
+      },
+      "first": {
+        "a": 2,
+        "b": 6
       },
       "steps": [
         {
           "do": "Hitung selisih",
           "line": "#a#-#b#=#a-b#",
           "skill": "a_neg_sub",
-          "why": "Mengurangi bilangan yang lebih besar membawa titik ke kiri nol.",
+          "why": "Hitung lebih dulu operasi di dalam tanda mutlak.",
           "ask": "Berapa nilai di dalam tanda mutlak?",
           "a": "a-b",
           "l": "#a#-#b# ="
         },
         {
           "do": "Ambil jarak",
-          "line": "\\lvert#a-b#\\rvert=#b-a#",
-          "why": "Jarak menghitung banyaknya satuan tanpa memperhatikan arah.",
+          "line": "\\lvert#a-b#\\rvert=#Abs(a-b)#",
+          "why": "#s:'Jarak nol dari nol adalah nol.' if a==b else ('Bilangan positif sudah berada di kanan nol, sehingga nilai mutlaknya tetap.' if a>b else 'Jarak menghitung banyak satuan tanpa memperhatikan arah.')#",
           "ask": "Berapa jarak titik itu dari nol?",
-          "a": "b-a",
+          "a": "Abs(a-b)",
           "l": "\\lvert#a-b#\\rvert ="
         }
       ],
       "params": {
-        "a": "2..5",
-        "b": "8..14"
+        "a": "2..10",
+        "b": "2..10"
       }
     },
     {
@@ -42,7 +50,7 @@
       "bad": {
         "a": [
           "",
-          "Itu nilai bagian di dalam tanda mutlak. Masih ada operasi apa di luarnya?"
+          "Itu hasil nilai mutlaknya. Masih ada tanda minus di depan."
         ]
       },
       "steps": [
@@ -58,14 +66,46 @@
           "do": "Terapkan tanda luar",
           "line": "-\\lvert-#a#\\rvert=-#a#",
           "skill": "a_neg_order",
-          "why": "Tanda luar mengambil lawan dari jarak yang sudah dihitung.",
-          "ask": "Apa yang dilakukan tanda di depan nilai mutlak?",
+          "why": "Tanda minus di luar mengambil lawan dari hasil nilai mutlak yang sudah dihitung.",
+          "ask": "Berapa hasil akhirnya setelah diberi tanda minus?",
           "a": "-a",
           "l": "-\\lvert-#a#\\rvert ="
         }
       ],
       "params": {
         "a": "2..40"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $|#x#|$",
+      "ans": "Abs(x)",
+      "bad": {
+        "-Abs(x) if x!=0 else 1": [
+          "",
+          "#s:'Nilai mutlak bukan membalik tanda. Bilangan positif jaraknya dari nol tetap positif.' if x>0 else ('Jarak dari nol tidak pernah negatif.' if x<0 else 'Jarak 0 dari 0 adalah 0.')#"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tentukan jarak",
+          "line": "\\lvert#x#\\rvert=#Abs(x)#",
+          "why": "#s:'Bilangan nol berjarak 0 dari nol.' if x==0 else ('Bilangan positif sudah berada di kanan nol, sehingga nilai mutlaknya tetap.' if x>0 else 'Bilangan negatif berada di kiri nol, tetapi jaraknya dari nol bernilai positif.')#",
+          "ask": "Berapa jarak $#x#$ dari nol?",
+          "a": "Abs(x)",
+          "l": "\\lvert#x#\\rvert ="
+        }
+      ],
+      "params": {
+        "x": [
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          5,
+          8
+        ]
       }
     }
   ]

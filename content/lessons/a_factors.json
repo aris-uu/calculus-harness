@@ -1,7 +1,7 @@
 {
   "skill": "a_factors",
-  "idea": "Kalau dua bilangan bulat positif dikalikan, masing-masing adalah faktor dari hasilnya. Hasilnya adalah kelipatan keduanya.",
-  "rule": "4\\times6=24,\\qquad24\\div4=6",
-  "trap": "Kelipatan bisa lebih besar dari bilangan asal. Faktor positifnya paling besar sama dengan bilangan itu.",
+  "idea": "Dari $5\\times7=35$: $5$ dan $7$ adalah faktor dari $35$, dan $35$ adalah kelipatan dari $5$ dan $7$. Faktor selalu membagi bilangannya tanpa sisa.",
+  "rule": "35=5\\times7 \\qquad 35\\div5=7",
+  "trap": "$35$ adalah kelipatan $7$. Sebaliknya, $7$ adalah faktor dari $35$. Jangan sampai tertukar.",
   "ex": 1
 }

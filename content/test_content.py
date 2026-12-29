@@ -15,8 +15,8 @@ import schema
 from studio_cli import preview
 
 ROOT = dsl.ROOT
-GOLDEN_COUNTS = dict(strands=11, topics=74, concepts=420, skills=273, atomicSkills=158,
-                     lessons=485, templates=1555, combos=84, exams=51, quizzes=8)
+GOLDEN_COUNTS = dict(strands=11, topics=74, concepts=396, skills=297, atomicSkills=158,
+                     lessons=485, templates=1751, combos=84, exams=51, quizzes=8)
 
 
 def cli(*args, data=None):
@@ -167,6 +167,17 @@ class Validation(unittest.TestCase):
                 schema.validate_curriculum(bad)
         c["nodes"][index["a_sqrt"]]["auto"].update(qs=None, grid=[1, 1], probe=True)
         schema.validate_curriculum(c)
+        # auto.fact validation, mutual exclusivity with auto.trick, and "geo" trick set
+        bad_both = copy.deepcopy(c)
+        bad_both["nodes"][index["a_ns_pow2"]]["auto"]["trick"] = {"set": "pow", "ex": "2^5=32"}
+        with self.assertRaisesRegex(schema.Invalid, "both a trick and a fact"):
+            schema.validate_curriculum(bad_both)
+        bad_fact = copy.deepcopy(c)
+        bad_fact["nodes"][index["a_ns_pow2"]]["auto"]["fact"] = {"set": "bogus", "ex": "2^5=32"}
+        with self.assertRaises(schema.Invalid):
+            schema.validate_curriculum(bad_fact)
+        self.assertEqual(c["nodes"][index["d_ns_pyth_scaled"]]["auto"]["trick"]["set"], "geo")
+        self.assertEqual(c["nodes"][index["a_ns_pow2"]]["auto"]["fact"]["set"], "pow")
 
     def test_atomic_facts(self):
         c = schema.read(ROOT / "curriculum.json")
@@ -200,7 +211,7 @@ class Validation(unittest.TestCase):
         nodes = schema.read(build.PUBLIC / "graph.json")["nodes"]
         self.assertEqual({n["id"] for n in nodes}, set(sources))
         macros = {k for k, n in sources.items() if n["kind"] == "skill" and "group" not in n["auto"]}
-        self.assertEqual(len(macros), 115)
+        self.assertEqual(len(macros), 139)
         for n in nodes:
             with self.subTest(node=n["id"]):
                 source = sources[n["id"]]
@@ -210,12 +221,12 @@ class Validation(unittest.TestCase):
                 linked = set(n.get("drill", []))
                 if "auto" in n:
                     auto = n["auto"]
-                    self.assertLessEqual(auto.keys(), {"q", "s", "u", "group", "grid", "probe", "trick"})
+                    self.assertLessEqual(auto.keys(), {"q", "s", "u", "group", "grid", "probe", "trick", "fact"})
                     self.assertEqual(auto["s"], source["auto"]["secs"])
                     self.assertTrue(set(auto["q"]) <= {q[0] for q in n["qs"]} and auto["q"])
                     self.assertLessEqual(set(auto.get("u", {})), set(auto["q"]))
                     linked.update(*auto.get("u", {}).values())
-                    for key in ("group", "grid", "probe", "trick"):
+                    for key in ("group", "grid", "probe", "trick", "fact"):
                         self.assertEqual(auto.get(key), source["auto"].get(key))
                 self.assertLessEqual(linked, macros - {n["id"]})
                 self.assertEqual(n.get("les") == 1, (ROOT / f"lessons/{n['id']}.json").exists())

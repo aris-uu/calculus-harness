@@ -75,6 +75,68 @@
       "params": {
         "a": "2..25"
       }
+    },
+    {
+      "kind": "tap",
+      "prompt": "Ketuk suku konstanta.",
+      "expr": "<<a:#a#x^2>><<b:-#b#x>><<c:+#c#>>",
+      "right": "c",
+      "wrong": {
+        "a": [
+          "",
+          "Suku ini berubah kalau $x$ berubah. Konstanta tidak memuat $x$."
+        ],
+        "b": [
+          "",
+          "$-#b#$ mengalikan $x$, jadi ini suku $x$. Cari suku yang tidak memuat $x$."
+        ]
+      },
+      "msg": "$#c#$ tidak memuat $x$, jadi nilainya tetap berapa pun $x$.",
+      "params": {
+        "a": "2..9",
+        "b": "2..9",
+        "c": "2..9"
+      },
+      "where": "a!=b and b!=c and a!=c"
+    },
+    {
+      "kind": "input",
+      "prompt": "Tulis suku $x$ dari $#a#x^2 - #b#x + #c#$, lengkap dengan tandanya.",
+      "ans": "-b*x",
+      "bad": {
+        "b*x": [
+          "",
+          "Sukunya sudah benar. Tanda apa yang ada di depannya?"
+        ],
+        "-b": [
+          "",
+          "Itu koefisiennya. Suku memuat $x$-nya juga."
+        ],
+        "a*x**2": [
+          "",
+          "Itu suku $x^2$. Cari suku yang memuat $x$ tanpa pangkat."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan sukunya",
+          "line": "#a#x^2,\\quad -#b#x,\\quad #c#",
+          "why": "Mengurangi $#b#x$ sama dengan menambah $-#b#x$.",
+          "ask": "Apa saja suku-sukunya, lengkap dengan tandanya?"
+        },
+        {
+          "do": "Ambil suku x",
+          "why": "Tanda di depan suku ikut menjadi miliknya.",
+          "ask": "Suku mana yang memuat $x$ tanpa pangkat?",
+          "a": "-b*x"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..9",
+        "c": "2..9"
+      },
+      "where": "a!=b and b!=c"
     }
   ]
 }

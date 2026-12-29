@@ -36,7 +36,7 @@
         },
         {
           "do": "Lihat arahnya",
-          "line": "y\\left(\\tfrac\\pi2\\right)=1",
+          "line": "\\text{naik di kanan }0:\\ y\\left(\\tfrac\\pi2\\right)=1",
           "skill": "c_read",
           "why": "$\\sin\\frac\\pi2=1$, sedangkan $-\\sin\\frac\\pi2=-1$.",
           "ask": "Setelah $x=0$, grafiknya naik atau turun?"
@@ -113,7 +113,7 @@
         },
         {
           "do": "Lihat arahnya",
-          "line": "y\\left(\\tfrac\\pi2\\right)=-1",
+          "line": "\\text{turun di kanan }0:\\ y\\left(\\tfrac\\pi2\\right)=-1",
           "skill": "c_refl",
           "why": "Grafik ini cerminan $y=\\sin x$ terhadap sumbu-$x$.",
           "ask": "Setelah $x=0$, grafiknya naik atau turun?"

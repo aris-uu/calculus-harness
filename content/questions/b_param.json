@@ -85,6 +85,53 @@
         "a": "2..9",
         "b": "2..5"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada $y = kx + #b#$, nilai $k$ tetap. Saat $x = #v#$, nilai $y = #k*v+b#$. Berapa $y$ saat $x = #w#$?",
+      "ans": "k*w+b",
+      "labels": [
+        "$y =$"
+      ],
+      "bad": {
+        "k*w": [
+          "",
+          "Nilai $k$ sudah benar. $+#b#$ pada rumusnya belum dipakai."
+        ],
+        "k*v+b+w-v": [
+          "",
+          "$x$ naik $#w-v#$, tetapi $y$ naik $k$ kali itu. Cari dulu nilai $k$."
+        ],
+        "k*v+b": [
+          "",
+          "Itu nilai $y$ saat $x=#v#$. Yang tetap hanya $k$, sedangkan $x$ berubah."
+        ]
+      },
+      "where": "w>v and b!=w-v and k*(w-v)!=b and (k-1)*(w-v)!=b",
+      "steps": [
+        {
+          "do": "Cari k",
+          "skill": "b_eq2",
+          "why": "Pasangan $x$ dan $y$ yang diketahui dimasukkan dulu, supaya hanya $k$ yang tersisa.",
+          "ask": "Dari $#v#k+#b#=#k*v+b#$, berapa $k$?",
+          "a": "k",
+          "l": "k ="
+        },
+        {
+          "do": "Pakai k yang sama",
+          "skill": "b_eval",
+          "why": "$k$ parameter, jadi nilainya tidak berubah saat $x$ berganti.",
+          "ask": "Berapa $#k#\\cdot#w#+#b#$?",
+          "a": "k*w+b",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "k": "2..5",
+        "b": "1..6",
+        "v": "2..4",
+        "w": "3..7"
+      }
     }
   ]
 }

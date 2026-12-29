@@ -1,7 +1,8 @@
 {
   "skill": "d_special",
-  "idea": "Nilai ini berasal dari dua segitiga istimewa. Makin besar sudutnya, makin tinggi titiknya di lingkaran, jadi $\\sin$ naik dan $\\cos$ turun.",
-  "rule": "\\begin{array}{c|ccc}&30^\\circ&45^\\circ&60^\\circ\\\\\\hline\\sin&\\frac12&\\frac{\\sqrt2}2&\\frac{\\sqrt3}2\\\\\\cos&\\frac{\\sqrt3}2&\\frac{\\sqrt2}2&\\frac12\\end{array}",
+  "idea": "Nilai ini berasal dari dua segitiga istimewa. Makin besar sudutnya, $\\sin$ dan $\\tan$ naik, sedangkan $\\cos$ turun.",
+  "rule": "\\begin{array}{c|ccc}&30^\\circ&45^\\circ&60^\\circ\\\\\\hline\\sin&\\frac12&\\frac{\\sqrt2}2&\\frac{\\sqrt3}2\\\\\\cos&\\frac{\\sqrt3}2&\\frac{\\sqrt2}2&\\frac12\\\\\\tan&\\frac{\\sqrt3}3&1&\\sqrt3\\end{array}",
   "trap": "$\\frac{\\sqrt3}2\\approx0{,}87$ lebih besar dari $\\frac12$. Untuk $\\sin$, nilai besar itu milik $60^\\circ$.",
-  "ex": 1
+  "ex": 1,
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 280 144\" role=\"img\"><path class=\"ax d\" d=\"M14 116H104V26H14Z\"/><path class=\"fl\" fill-opacity=\".45\" d=\"M14 116H104V26Z\"/><text class=\"lb\" x=\"59\" y=\"132\" text-anchor=\"middle\">1</text><text class=\"lb\" x=\"110\" y=\"76\" text-anchor=\"start\">1</text><text class=\"lb\" x=\"52\" y=\"66\" text-anchor=\"end\">√2</text><text class=\"lb\" x=\"38\" y=\"111\" text-anchor=\"middle\">45°</text><path class=\"ax d\" d=\"M150 116L202 26L254 116Z\"/><path class=\"fl\" fill-opacity=\".45\" d=\"M202 116H254L202 26Z\"/><text class=\"lb\" x=\"228\" y=\"132\" text-anchor=\"middle\">1</text><text class=\"lb\" x=\"198\" y=\"82\" text-anchor=\"end\">√3</text><text class=\"lb\" x=\"236\" y=\"68\" text-anchor=\"start\">2</text><text class=\"lb\" x=\"237\" y=\"111\" text-anchor=\"middle\">60°</text></svg>"
 }

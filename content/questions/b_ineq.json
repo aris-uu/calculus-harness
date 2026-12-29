@@ -44,6 +44,74 @@
         "b": "1..7",
         "s": "2..7"
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $#a#x + #b# #s:r[0]# #a*s+b#$ adalah",
+      "right": "$x #s:r[0]# #s#$",
+      "wrongs": [
+        [
+          "$x #s:r[1]# #s#$",
+          "",
+          "Bilangannya sudah benar. Pembaginya $#a#$, bilangan positif. Apakah arah tandanya berubah?"
+        ],
+        [
+          "$x #s:r[2]# #s#$",
+          "b_ineq_not",
+          "Coba $x=#s#$. Kedua ruas sama-sama $#a*s+b#$. Apakah itu memenuhi?"
+        ],
+        [
+          "$x #s:r[0]# #a*s#$",
+          "b_eq1",
+          "Itu nilai $#a#x$. Masih perlu dibagi $#a#$."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Hilangkan konstantanya",
+          "line": "#a#x#s:r[0]# #a*s#",
+          "skill": "b_eq2",
+          "why": "Mengurangi kedua ruas tidak mengubah arah tanda.",
+          "ask": "Bagaimana menghilangkan $#b#$ dari ruas kiri?"
+        },
+        {
+          "do": "Bagi dengan koefisien",
+          "line": "x#s:r[0]# #s#",
+          "skill": "b_eq1",
+          "why": "$#a#$ positif, jadi arah tandanya tetap.",
+          "ask": "Bagaimana dari $#a#x$ menjadi $x$?"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..7",
+        "s": [
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          6
+        ],
+        "r": [
+          [
+            ">",
+            "<",
+            "\\geq"
+          ],
+          [
+            "\\geq",
+            "\\leq",
+            ">"
+          ],
+          [
+            "\\leq",
+            "\\geq",
+            "<"
+          ]
+        ]
+      }
     }
   ]
 }

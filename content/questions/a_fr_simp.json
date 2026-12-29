@@ -22,7 +22,7 @@
           "do": "Cari FPB",
           "line": "\\operatorname{FPB}(#a*g#,#b*g#)=#g#",
           "skill": "a_gcf",
-          "why": "Pasangan $#a#\\times#g#$ dan $#b#\\times#g#$ menunjukkan faktor yang sama. $#a#$ dan $#b#$ sudah relatif prima.",
+          "why": "Boleh membagi beberapa kali. Berhenti saat pembilang dan penyebut sudah tidak punya faktor bersama selain $1$.",
           "ask": "Berapa faktor terbesar yang membagi keduanya?",
           "a": "g",
           "l": "\\operatorname{FPB}(#a*g#,#b*g#) ="
@@ -32,15 +32,17 @@
           "line": "\\frac{#a*g#\\div#g#}{#b*g#\\div#g#}=\\frac{#a#}{#b#}",
           "skill": "a_fr_equiv",
           "why": "Setiap kelompok baru memuat $#g#$ potongan lama, jadi bagian dari keseluruhan tetap sama.",
-          "ask": "Berapa pembilang dan penyebut setelah dibagi FPB?",
+          "ask": "Berapa pecahan setelah keduanya dibagi $#g#$?",
           "a": "Rational(a,b)",
           "l": "\\frac{#a*g#\\div#g#}{#b*g#\\div#g#} ="
         }
       ],
       "params": {
-        "a": "2..5",
-        "b": "5..9",
+        "a": "1..5",
+        "b": "2..9",
         "g": [
+          2,
+          3,
           4,
           6,
           7,

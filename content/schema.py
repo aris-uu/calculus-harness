@@ -118,7 +118,7 @@ def validate_curriculum(c):
             require("auto" not in n, path + ".auto", "concepts cannot have automaticity settings")
         else:
             auto = n.get("auto")
-            fields(auto, path + ".auto", "secs", "qs group grid probe trick")
+            fields(auto, path + ".auto", "secs", "qs group grid probe trick fact")
             require(positive(auto["secs"]), path + ".auto.secs", "expected positive seconds")
             if auto.get("qs") is not None:
                 strings(auto["qs"], path + ".auto.qs", 1)
@@ -133,8 +133,13 @@ def validate_curriculum(c):
             require(type(auto.get("probe", True)) is bool, path + ".auto.probe", "expected boolean")
             if "trick" in auto:
                 fields(auto["trick"], path + ".auto.trick", "set ex")
-                require(auto["trick"]["set"] in ("add", "mul", "pow", "num", "frac", "alg") and string(auto["trick"]["ex"]),
+                require(auto["trick"]["set"] in ("add", "mul", "pow", "num", "frac", "alg", "geo") and string(auto["trick"]["ex"]),
                         path + ".auto.trick", "expected a set and an example")
+            if "fact" in auto:
+                fields(auto["fact"], path + ".auto.fact", "set ex")
+                require(auto["fact"]["set"] in ("num", "pow", "frac", "alg", "geo", "trig") and string(auto["fact"]["ex"]),
+                        path + ".auto.fact", "expected a set and an example")
+            require(not ("trick" in auto and "fact" in auto), path + ".auto", "cannot be both a trick and a fact")
         require(isinstance(n.get("description", ""), str), path + ".description", "expected text")
         require(positive(n["lv"]), path + ".lv", "invalid level")
         levels[n["id"]] = n["lv"]
@@ -419,7 +424,7 @@ class Sources:
             if not quick or (qs is not None and len(quick) != len(qs)):
                 self.issue("curriculum.json", k, f"nodes[{i}].auto.qs", "expected input or choice questions")
             self.auto[k] = dict(q=quick, s=auto["secs"],
-                                **{key: auto[key] for key in ("group", "grid", "probe", "trick") if key in auto})
+                                **{key: auto[key] for key in ("group", "grid", "probe", "trick", "fact") if key in auto})
 
     def issue(self, file, owner, path, exc):
         if isinstance(exc, Invalid):

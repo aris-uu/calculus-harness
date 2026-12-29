@@ -1,1 +1,1 @@
-{"idea":"Lengkapi kuadrat untuk $x$ dan $y$ secara terpisah. Setelah itu, ruas kiri menunjukkan kuadrat jarak dari pusat.","ex":"c_circle_csq.1","rule":"x^2+2ax+a^2=(x+a)^2","trap":"Setiap tambahan di kiri harus ditambahkan juga di kanan."}
+{"idea":"Lengkapi kuadrat untuk $x$ dan $y$ secara terpisah. Setelah itu, ruas kiri menunjukkan kuadrat jarak dari pusat.","ex":"c_circle_csq.1","rule":"x^2+2ax+a^2=(x+a)^2\\qquad y^2+2by+b^2=(y+b)^2","trap":"Setiap tambahan di kiri harus ditambahkan juga di kanan. Untuk $x^2-6x$, tambahkan $9$ di kedua ruas."}

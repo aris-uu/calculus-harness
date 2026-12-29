@@ -98,13 +98,121 @@
       "work": {
         "vals": {
           "(#p#x)^2": "p**2*x**2",
-          "2\\cdot#p#x\\cdot#a#": "2*a*p*x",
+          "-2\\cdot#p#x\\cdot#a#": "-2*a*p*x",
           "(#p#x-#a#)^2": "expand((p*x-a)**2)"
         }
       },
       "params": {
         "p": "2..6",
         "a": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Apa suku tengah dari $(#v[0]# #s:g[0]# #v[1]#)^2$? Tulis dengan tandanya.",
+      "ans": "2*g[1]*v[0]*v[1]",
+      "bad": {
+        "-2*g[1]*v[0]*v[1]": [
+          "",
+          "Besarnya sudah benar. Suku tengah bertanda sama dengan tanda di dalam kurung."
+        ],
+        "g[1]*v[0]*v[1]": [
+          "",
+          "Hasil kali silangnya muncul berapa kali?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis hasil kali silangnya",
+          "why": "Tanda di depan $#v[1]#$ ikut dikalikan.",
+          "ask": "Berapa hasil kali suku pertama dan suku kedua, dengan tandanya?",
+          "a": "g[1]*v[0]*v[1]",
+          "l": "#v[0]#\\cdot(#g[1]*v[1]#) ="
+        },
+        {
+          "do": "Kalikan dua",
+          "why": "Polanya: kuadrat pertama, dua kali hasil kali, kuadrat kedua.",
+          "ask": "Hasil kali itu muncul berapa kali?",
+          "a": "2*g[1]*v[0]*v[1]"
+        }
+      ],
+      "params": {
+        "v": [
+          [
+            {
+              "$expr": "p"
+            },
+            {
+              "$expr": "q"
+            }
+          ],
+          [
+            {
+              "$expr": "m"
+            },
+            {
+              "$expr": "n"
+            }
+          ],
+          [
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "y"
+            }
+          ],
+          [
+            {
+              "$expr": "u"
+            },
+            {
+              "$expr": "v"
+            }
+          ],
+          [
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "h"
+            }
+          ],
+          [
+            {
+              "$expr": "r"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "k"
+            }
+          ],
+          [
+            {
+              "$expr": "z"
+            },
+            {
+              "$expr": "w"
+            }
+          ]
+        ],
+        "g": [
+          [
+            "+",
+            1
+          ],
+          [
+            "-",
+            -1
+          ]
+        ]
       }
     }
   ]

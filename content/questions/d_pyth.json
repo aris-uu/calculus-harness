@@ -23,19 +23,25 @@
           "hyp": "?"
         }
       },
-      "where": "a>b",
       "steps": [
         {
+          "do": "Tulis teoremanya",
+          "line": "c^2=#a#^2+#b#^2",
+          "why": "Kedua sisi yang mengapit sudut siku-siku diketahui. Yang dicari sisi miring $c$.",
+          "ask": "Bagaimana Pythagoras ditulis dengan kedua sisi ini?"
+        },
+        {
           "do": "Jumlahkan kuadrat",
-          "line": "c^2=#a#^2+#b#^2=#a*a+b*b#",
+          "line": "c^2=#a*a#+#b*b#=#a*a+b*b#",
           "skill": "a_pow",
-          "why": "Kedua sisi yang mengapit sudut siku-siku diketahui, dan yang dicari sisi miringnya.",
+          "why": "Hitung kuadratnya dulu, baru jumlahkan.",
           "ask": "Berapa jumlah kuadrat kedua sisi siku-siku?",
           "a": "a*a+b*b",
           "l": "c^2 ="
         },
         {
           "do": "Ambil akar",
+          "line": "c=\\sqrt{#a*a+b*b#}#s:r[2]#",
           "skill": "a_sqrt",
           "why": "Panjang selalu positif, jadi hanya akar positif yang dipakai.",
           "ask": "Berapa panjang yang kuadratnya $#a*a+b*b#$?",
@@ -44,19 +50,78 @@
         }
       ],
       "params": {
-        "a": [
+        "r": [
+          [
+            4,
+            3,
+            "=5"
+          ],
+          [
+            12,
+            5,
+            "=13"
+          ],
+          [
+            8,
+            6,
+            "=10"
+          ],
+          [
+            15,
+            8,
+            "=17"
+          ],
+          [
+            12,
+            9,
+            "=15"
+          ],
+          [
+            16,
+            12,
+            "=20"
+          ],
+          [
+            24,
+            7,
+            "=25"
+          ],
+          [
+            2,
+            1,
+            ""
+          ],
+          [
+            3,
+            2,
+            ""
+          ],
+          [
+            4,
+            1,
+            ""
+          ],
+          [
+            5,
+            2,
+            ""
+          ],
+          [
+            6,
+            1,
+            ""
+          ]
+        ]
+      },
+      "let": {
+        "a": "r[0]",
+        "b": "r[1]"
+      },
+      "first": {
+        "r": [
           4,
-          8,
-          12,
-          2,
-          3
-        ],
-        "b": [
           3,
-          6,
-          5,
-          1,
-          2
+          "=5"
         ]
       }
     },
@@ -82,19 +147,25 @@
           "hyp": "#c#"
         }
       },
-      "where": "(c,b) in ((5,3),(5,4),(13,5),(13,12),(10,6),(10,8),(17,8),(17,15),(15,9),(15,12),(4,2),(3,2),(6,3),(7,3))",
       "steps": [
         {
+          "do": "Tulis teoremanya",
+          "line": "a^2+#b#^2=#c#^2",
+          "why": "$#c#$ ada di depan sudut siku-siku, jadi kuadratnya berdiri sendiri di satu ruas.",
+          "ask": "Sisi mana yang menjadi sisi miring?"
+        },
+        {
           "do": "Kurangkan kuadrat",
-          "line": "a^2=#c#^2-#b#^2=#c*c-b*b#",
+          "line": "a^2=#c*c#-#b*b#=#c*c-b*b#",
           "skill": "b_eq1",
-          "why": "Dari $a^2+#b#^2=#c#^2$, kurangi kedua ruas dengan $#b#^2$.",
+          "why": "Kurangi kedua ruas dengan $#b#^2$.",
           "ask": "Berapa kuadrat alasnya?",
           "a": "c*c-b*b",
           "l": "a^2 ="
         },
         {
           "do": "Ambil akar",
+          "line": "a=\\sqrt{#c*c-b*b#}#s:r[2]#",
           "skill": "a_sqrt",
           "why": "Hasilnya harus lebih pendek dari sisi miring.",
           "ask": "Berapa panjang yang kuadratnya $#c*c-b*b#$?",
@@ -103,8 +174,89 @@
         }
       ],
       "params": {
-        "b": "2..15",
-        "c": "3..17"
+        "r": [
+          [
+            5,
+            3,
+            "=4"
+          ],
+          [
+            5,
+            4,
+            "=3"
+          ],
+          [
+            13,
+            5,
+            "=12"
+          ],
+          [
+            13,
+            12,
+            "=5"
+          ],
+          [
+            10,
+            6,
+            "=8"
+          ],
+          [
+            10,
+            8,
+            "=6"
+          ],
+          [
+            17,
+            8,
+            "=15"
+          ],
+          [
+            17,
+            15,
+            "=8"
+          ],
+          [
+            15,
+            9,
+            "=12"
+          ],
+          [
+            15,
+            12,
+            "=9"
+          ],
+          [
+            3,
+            2,
+            ""
+          ],
+          [
+            4,
+            3,
+            ""
+          ],
+          [
+            6,
+            5,
+            ""
+          ],
+          [
+            7,
+            6,
+            ""
+          ]
+        ]
+      },
+      "let": {
+        "c": "r[0]",
+        "b": "r[1]"
+      },
+      "first": {
+        "r": [
+          5,
+          3,
+          "=4"
+        ]
       }
     }
   ]

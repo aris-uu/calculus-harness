@@ -73,6 +73,13 @@
           "ask": "Faktor apa yang belum ada di setiap penyebut?"
         },
         {
+          "do": "Buka kurungnya",
+          "line": "\\frac{#p*x#-#p*x#-#p*h#}{x(x+h)}",
+          "skill": "b_dist_sub",
+          "why": "Tanda minus mengenai $#p*x#$ dan juga $#p*h#$.",
+          "ask": "Apa hasil $-#p#$ dikali kedua suku di dalam kurung?"
+        },
+        {
           "do": "Kurangkan pembilangnya",
           "skill": "b_dist_sub",
           "why": "Suku $x$ habis. Tanda minus tetap menempel pada $h$.",
@@ -85,7 +92,8 @@
           "skill": "b_rat_add1",
           "why": "Hasilnya negatif untuk $x$ dan $h$ positif, karena penyebut yang lebih besar membuat pecahannya lebih kecil.",
           "ask": "Seperti apa pecahan akhirnya?",
-          "a": "-p*h/(x*(x+h))"
+          "a": "-p*h/(x*(x+h))",
+          "line": "\\frac{#-p*h#}{x(x+h)}"
         }
       ],
       "params": {

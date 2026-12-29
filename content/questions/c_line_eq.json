@@ -25,24 +25,27 @@
           "do": "Pisahkan suku y",
           "line": "#b#y=#c#-#a#x",
           "skill": "b_formula",
-          "why": "Mengurangi kedua ruas dengan besaran yang sama menjaga kesetaraan.",
-          "ask": "Bagaimana menghilangkan suku $x$ di kiri?"
+          "why": "Kurangi kedua ruas dengan $#a#x$.",
+          "ask": "Berapa $#b#y$ setelah suku $x$ dipindahkan?",
+          "a": "c-a*x",
+          "l": "#b#y ="
         },
         {
           "do": "Bagi kedua ruas",
           "line": "y=#(c-a*x)/b#",
           "skill": "b_formula",
           "why": "Semua suku di kanan ikut dibagi $#b#$.",
-          "ask": "Bagaimana membuat koefisien $y$ menjadi satu?",
+          "ask": "Setelah kedua ruas dibagi $#b#$, berapa $y$ dalam $x$?",
           "a": "(c-a*x)/b",
           "l": "y ="
         },
         {
           "do": "Baca gradien",
-          "why": "Saat $x$ bertambah satu, suku tetap tidak berubah.",
-          "ask": "Koefisien mana yang menentukan kemiringan?",
+          "why": "Sekarang $y$ sudah berdiri sendiri, jadi koefisien $x$ adalah kemiringannya.",
+          "ask": "Berapa koefisien $x$, termasuk tandanya?",
           "a": "Rational(-a,b)",
-          "l": "m ="
+          "l": "m =",
+          "line": "m=#Rational(-a,b)#"
         }
       ],
       "work": {
@@ -86,17 +89,29 @@
       "steps": [
         {
           "do": "Cari titik potong",
-          "line": "(0,#c#)",
-          "skill": "c_intercept",
-          "why": "Nilai di sumbu-$y$ menentukan suku tetap.",
-          "ask": "Di mana garis memotong sumbu-$y$?"
+          "line": "c=#c#",
+          "skill": "c_coord",
+          "why": "Saat $x=0$, suku $mx$ nol, jadi $y=c$.",
+          "ask": "Di $y$ berapa garis memotong sumbu-$y$?",
+          "a": "c",
+          "l": "c ="
         },
         {
           "do": "Baca kemiringan",
-          "line": "m=#m#,\\quad y=#m*x+c#",
-          "skill": "c_slope_g",
-          "why": "Hitung perubahan tinggi antara dua titik kisi, lalu gabungkan dengan nilai awal.",
-          "ask": "Berapa perubahan $y$ per satu langkah ke kanan?"
+          "line": "m=#m#",
+          "skill": "c_slope",
+          "why": "Dari titik potong itu, maju satu satuan ke kanan dan lihat perubahan $y$.",
+          "ask": "Berapa perubahan $y$ kalau maju satu satuan ke kanan?",
+          "a": "m",
+          "l": "m ="
+        },
+        {
+          "do": "Tulis persamaannya",
+          "line": "y=#m*x+c#",
+          "why": "Masukkan $m$ dan $c$ ke $y=mx+c$.",
+          "ask": "Bagaimana persamaannya?",
+          "a": "m*x+c",
+          "l": "y ="
         }
       ],
       "params": {
@@ -109,6 +124,67 @@
         "c": [
           -3,
           -1,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Garis $y = #m*x+c#$ punya kemiringan $m$ dan memotong sumbu-$y$ di $c$. Berapa $m$ dan $c$?",
+      "ans": [
+        "m",
+        "c"
+      ],
+      "bad": {
+        "-m if m!=-c else nan": [
+          "",
+          "Tandanya ikut dibaca. Apa tanda di depan suku $x$?"
+        ]
+      },
+      "labels": [
+        "$m =$",
+        "$c =$"
+      ],
+      "where": "m!=c",
+      "steps": [
+        {
+          "do": "Baca koefisien x",
+          "line": "m=#m#",
+          "why": "$y$ sudah berdiri sendiri, jadi kemiringannya koefisien $x$.",
+          "ask": "Berapa bilangan di depan $x$?",
+          "a": "m",
+          "l": "m ="
+        },
+        {
+          "do": "Baca suku tetap",
+          "line": "c=#c#",
+          "why": "Saat $x=0$, yang tersisa hanya suku tetap.",
+          "ask": "Berapa $y$ saat $x=0$?",
+          "a": "c",
+          "l": "c ="
+        }
+      ],
+      "params": {
+        "m": [
+          -4,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          5,
+          {
+            "$expr": "1/2"
+          },
+          {
+            "$expr": "-2/3"
+          }
+        ],
+        "c": [
+          -5,
+          -3,
+          0,
           1,
           4
         ]

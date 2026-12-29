@@ -1,7 +1,7 @@
 {
   "skill": "b_ns_rat_fast",
-  "idea": "Bagi angka di pembilang dengan isi akarnya, lalu kalikan dengan akarnya. Kalau pembilangnya kelipatan isi akar, pecahannya langsung hilang.",
-  "rule": "\\frac{k}{\\sqrt n}=\\frac kn\\sqrt n\\qquad\\frac{1}{\\sqrt3}=\\frac{\\sqrt3}{3}\\qquad\\frac{6}{\\sqrt3}=2\\sqrt3",
+  "idea": "Lihat apakah pembilangnya kelipatan isi akar. $6=2\\cdot3$ dan $3=\\sqrt3\\cdot\\sqrt3$, jadi satu $\\sqrt3$ habis dibagi dan tersisa $2\\sqrt3$. Setelah terbiasa, cukup bagi pembilang dengan isi akar, lalu tulis akarnya.",
+  "rule": "\\frac{n}{\\sqrt n}=\\sqrt n\\qquad\\frac{k}{\\sqrt n}=\\frac kn\\sqrt n\\quad(n>0)",
   "ex": 2,
   "trap": "$\\frac{6}{\\sqrt3}$ tidak sama dengan $2$. $6\\div3=2$, tetapi yang membagi adalah $\\sqrt3$, jadi hasilnya $2\\sqrt3$."
 }

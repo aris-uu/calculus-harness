@@ -29,14 +29,21 @@
           "do": "Hitung penyebutnya",
           "skill": "b_rad_mul",
           "why": "Akar yang dikuadratkan kembali ke isinya.",
-          "ask": "Berapa penyebutnya sekarang?",
+          "ask": "Berapa $\\sqrt{#b#}\\cdot\\sqrt{#b#}$?",
           "a": "b",
           "l": "\\sqrt{#b#}\\cdot\\sqrt{#b#} ="
         },
         {
+          "do": "Hitung pembilangnya",
+          "why": "Pembilang dikali akar yang sama supaya nilainya tetap.",
+          "ask": "Berapa $#a#$ dikali $\\sqrt{#b#}$?",
+          "a": "a*sqrt(b)",
+          "l": "#a#\\cdot\\sqrt{#b#} ="
+        },
+        {
           "do": "Tulis hasilnya",
           "why": "$#a#$ dan $#b#$ tidak punya faktor bersama, jadi ini sudah paling sederhana.",
-          "ask": "Berapa pembilangnya sekarang?",
+          "ask": "Seperti apa pecahan lengkapnya?",
           "a": "a*sqrt(b)/b",
           "l": "\\frac{#a#}{\\sqrt{#b#}} ="
         }
@@ -49,6 +56,74 @@
           5,
           6,
           7
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Rasionalkan penyebut $\\dfrac{#a#}{\\sqrt{#b#}}$",
+      "ans": "a*sqrt(b)/b",
+      "form": "ratden",
+      "bad": {
+        "a*sqrt(b)": [
+          "",
+          "Pembilangnya sudah benar. Penyebutnya sekarang $\\sqrt{#b#}\\cdot\\sqrt{#b#}$. Berapa itu?"
+        ],
+        "Rational(a,b)": [
+          "",
+          "Penyebutnya sudah benar. Pembilang juga harus dikali $\\sqrt{#b#}$ supaya nilainya tetap."
+        ]
+      },
+      "where": "gcd(a,b)>1",
+      "steps": [
+        {
+          "do": "Kalikan dengan satu",
+          "line": "\\frac{#a#}{\\sqrt{#b#}}\\cdot\\frac{\\sqrt{#b#}}{\\sqrt{#b#}}",
+          "skill": "a_fr_equiv",
+          "why": "$\\frac{\\sqrt{#b#}}{\\sqrt{#b#}}=1$, jadi nilai pecahannya tidak berubah.",
+          "ask": "Akar apa yang harus dikalikan supaya penyebutnya menjadi bilangan bulat?"
+        },
+        {
+          "do": "Hitung penyebutnya",
+          "skill": "b_rad_mul",
+          "why": "Akar yang dikuadratkan kembali ke isinya.",
+          "ask": "Berapa $\\sqrt{#b#}\\cdot\\sqrt{#b#}$?",
+          "a": "b",
+          "l": "\\sqrt{#b#}\\cdot\\sqrt{#b#} ="
+        },
+        {
+          "do": "Sederhanakan angkanya",
+          "skill": "a_fr_simp",
+          "why": "$#a#$ dan $#b#$ punya faktor bersama. $\\sqrt{#b#}$ tetap di pembilang.",
+          "ask": "Berapa $\\frac{#a#}{#b#}$ dalam bentuk paling sederhana?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#a#}{#b#} ="
+        },
+        {
+          "do": "Tulis hasilnya",
+          "why": "Angka yang sudah disederhanakan dikali $\\sqrt{#b#}$.",
+          "ask": "Seperti apa hasil lengkapnya?",
+          "a": "a*sqrt(b)/b",
+          "l": "\\frac{#a#}{\\sqrt{#b#}} ="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          12,
+          15
+        ],
+        "b": [
+          6,
+          10,
+          14,
+          15
         ]
       }
     }

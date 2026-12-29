@@ -6,13 +6,17 @@
       "prompt": "Dari $#b*k#$ siswa, $\\dfrac{#a#}{#b#}$ naik motor. Berapa siswa yang naik motor?",
       "ans": "a*k",
       "bad": {
-        "k": [
+        "k if b-a!=1 else nan": [
           "",
           "Itu jumlah siswa dalam satu bagian. Ada berapa bagian yang naik motor?"
         ],
-        "b*k-a*k": [
+        "b*k-a*k if b-a!=1 else nan": [
           "",
           "Itu jumlah siswa yang tidak naik motor. Bagian mana yang diminta?"
+        ],
+        "k if b-a==1 else nan": [
+          "",
+          "$#k#$ adalah nilai satu dari $#b#$ bagian (juga jumlah siswa yang tidak naik motor). Soal meminta $#a#$ bagian."
         ]
       },
       "where": "a<b and gcd(a,b)==1",
@@ -20,17 +24,17 @@
         {
           "do": "Cari satu bagian",
           "line": "#b*k#\\div#b#=#k#",
-          "skill": "a_divlong",
+          "skill": "a_divfact",
           "why": "Penyebut menentukan banyaknya kelompok yang sama besar.",
           "ask": "Berapa siswa dalam satu dari $#b#$ bagian sama besar?",
           "a": "k",
           "l": "#b*k#\\div#b# ="
         },
         {
-          "do": "Ambil bagian motor",
+          "do": "Hitung siswa naik motor",
           "line": "#a#\\times#k#=#a*k#",
           "skill": "a_mulfact",
-          "why": "Pembilang menghitung kelompok siswa yang naik motor.",
+          "why": "Pembilang menghitung banyaknya bagian siswa yang naik motor.",
           "ask": "Berapa siswa dalam $#a#$ bagian?",
           "a": "a*k",
           "l": "#a#\\times#k# ="
@@ -40,6 +44,51 @@
         "a": "2..5",
         "b": "3..8",
         "k": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\dfrac{#a#}{#b#}$ dari $#b*k#$?",
+      "ans": "a*k",
+      "bad": {
+        "k if b-a!=1 else nan": [
+          "",
+          "Itu nilai satu dari $#b#$ bagian. Kalikan dengan $#a#$ untuk mendapat $#a#$ bagian."
+        ],
+        "b*k-a*k if b-a!=1 else nan": [
+          "",
+          "Itu sisanya ($\\frac{#b-a#}{#b#}$). Soal meminta $\\frac{#a#}{#b#}$ dari $#b*k#$."
+        ],
+        "k if b-a==1 else nan": [
+          "",
+          "$#k#$ baru satu dari $#b#$ bagian. Untuk $\\frac{#a#}{#b#}$, kalikan dengan $#a#$."
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Cari satu bagian",
+          "line": "#b*k#\\div#b#=#k#",
+          "skill": "a_divfact",
+          "why": "Bagi $#b*k#$ dengan penyebut $#b#$ untuk mendapat nilai satu bagian.",
+          "ask": "Berapa hasil $#b*k#\\div#b#$?",
+          "a": "k",
+          "l": "#b*k#\\div#b# ="
+        },
+        {
+          "do": "Kalikan pembilang",
+          "line": "#a#\\times#k#=#a*k#",
+          "skill": "a_mulfact",
+          "why": "Ambil $#a#$ bagian yang masing-masing bernilai $#k#$.",
+          "ask": "Berapa hasil $#a#\\times#k#$?",
+          "a": "a*k",
+          "l": "#a#\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..8",
+        "k": "3..9"
       }
     }
   ]

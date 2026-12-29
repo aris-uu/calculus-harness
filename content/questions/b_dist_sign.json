@@ -19,14 +19,29 @@
       ],
       "steps": [
         {
-          "do": "Kalikan tiap suku dengan $-1$",
-          "line": "-(#a#x#+b#)=(-1)(#a#x)+(-1)(#b#)",
-          "skill": "b_dist_neg"
+          "do": "Kalikan suku pertama",
+          "skill": "b_dist_neg",
+          "why": "Tanda minus di depan kurung sama dengan pengali $-1$.",
+          "ask": "Berapa $-1$ kali $#a#x$?",
+          "a": "-a*x",
+          "l": "(-1)(#a#x) ="
         },
         {
-          "do": "Balik kedua tanda",
-          "line": "-(#a#x#+b#)=#-a*x-b#",
-          "skill": "a_neg_mul"
+          "do": "Kalikan suku kedua",
+          "skill": "a_neg_mul",
+          "why": "Pengali $-1$ juga mengenai suku kedua, jadi tandanya berbalik.",
+          "ask": "Berapa $-1$ kali $#b#$?",
+          "a": "-b",
+          "l": "(-1)(#b#) ="
+        },
+        {
+          "do": "Tulis tanpa kurung",
+          "line": "-(#a#x#+b#)=-#a#x#+-b#",
+          "skill": "b_dist_neg",
+          "why": "Cek dengan $x=0$: kedua bentuk bernilai $#-b#$.",
+          "ask": "Seperti apa hasilnya tanpa kurung?",
+          "a": "-a*x-b",
+          "l": "-(#a#x#+b#) ="
         }
       ],
       "params": {

@@ -1,7 +1,7 @@
 {
   "skill": "a_mulmulti",
-  "idea": "Pecah satu faktor menjadi puluhan dan satuan. Kalikan masing-masing dengan faktor yang lain, lalu jumlahkan hasilnya.",
-  "rule": "23\\times6=20\\times6+3\\times6",
-  "trap": "Angka $2$ pada $23$ menyumbang $20$ kali faktor kedua.",
+  "idea": "Pecah salah satu faktor menjadi puluhan dan satuan. Kalikan masing-masing dengan faktor lainnya, lalu jumlahkan hasilnya. Untuk dua bilangan dua angka, kalikan dengan satuan dulu, lalu dengan puluhan.",
+  "rule": "23\\times6=20\\times6+3\\times6,\\qquad 23\\times14=23\\times4+23\\times10",
+  "trap": "Angka $2$ pada $23$ bernilai $20$. Jadi bagian ini dihitung sebagai $20\\times6$.",
   "ex": 1
 }

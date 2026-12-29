@@ -5,33 +5,37 @@
       "kind": "input",
       "prompt": "Tentukan FPB dari $#k*m#$ dan $#k*n#$.",
       "ans": "k",
-      "where": "gcd(m,n)==1 and m<n and k*n<=72",
+      "where": "gcd(m,n)==1 and m<n and k*n<=72 and k*m>=4 and (m>1 or k>=7)",
       "bad": {
         "k*m*n": [
           "a_lcm",
           "Itu KPK-nya. Yang dicari bilangan terbesar yang membagi keduanya."
+        ],
+        "Piecewise((k*m,m>1),(nan,True))": [
+          "a_gcf",
+          "$#k*n#\\div#k*m#$ masih bersisa. FPB harus membagi keduanya."
         ]
       },
       "steps": [
         {
-          "do": "Pecah keduanya",
-          "boxes": "#k*m#=[[k]]\\times[[m]],\\quad#k*n#=[[k]]\\times[[n]]",
-          "skill": "a_factors",
-          "why": "$#m#$ dan $#n#$ tidak punya faktor bersama lagi selain $1$.",
-          "ask": "Pakai bilangan terbesar yang membagi keduanya."
-        },
-        {
-          "do": "Ambil faktor bersamanya",
+          "do": "Cari faktor bersama terbesar",
+          "line": "#k*m#=#k#\\times#m#,\\quad#k*n#=#k#\\times#n#",
           "skill": "a_gcf",
-          "ask": "Faktor mana yang sama di keduanya?",
+          "why": "$#m#$ dan $#n#$ tidak punya faktor bersama selain $1$, jadi $#k#$ sudah yang terbesar.",
+          "ask": "Bilangan terbesar mana yang membagi $#k*m#$ dan juga $#k*n#$?",
           "a": "k",
           "l": "\\text{FPB} ="
         }
       ],
       "params": {
-        "k": "2..12",
+        "k": "1..12",
         "m": "1..5",
         "n": "2..7"
+      },
+      "first": {
+        "k": 6,
+        "m": 2,
+        "n": 3
       }
     },
     {
@@ -53,16 +57,25 @@
         {
           "do": "Cari FPB-nya",
           "skill": "a_gcf",
-          "ask": "Bilangan terbesar mana yang membagi keduanya?",
+          "why": "$#k*m#=#k#\\times#m#$ dan $#k*n#=#k#\\times#n#$.",
+          "ask": "Bilangan terbesar mana yang membagi $#k*m#$ dan juga $#k*n#$?",
           "a": "k",
           "l": "\\text{FPB} ="
         },
         {
-          "do": "Kalikan dengan sisa faktornya",
-          "line": "#k*m#\\times#n#=#k*m*n#",
+          "do": "Bagi $#k*n#$ dengan FPB",
+          "skill": "a_divfact",
+          "why": "Faktor $#k#$ sudah ada di $#k*m#$, jadi tidak perlu dihitung dua kali.",
+          "ask": "Berapa $#k*n#\\div#k#$?",
+          "a": "n",
+          "l": "#k*n#\\div#k# ="
+        },
+        {
+          "do": "Kalikan dengan $#k*m#$",
+          "line": "\\text{KPK}=#k*m#\\times#n#=#k*m*n#",
           "skill": "a_lcm",
-          "why": "$#k*n#=#k#\\times#n#$, dan $#k#$ sudah ada di $#k*m#$.",
-          "ask": "Kalikan $#k*m#$ dengan sisa faktor dari $#k*n#$.",
+          "why": "$#k*m*n#$ kelipatan $#k*m#$, dan juga $#k*n#\\times#m#$.",
+          "ask": "Berapa $#k*m#\\times#n#$?",
           "a": "k*m*n",
           "l": "\\text{KPK} ="
         }
@@ -71,6 +84,11 @@
         "k": "2..12",
         "m": "2..5",
         "n": "3..7"
+      },
+      "first": {
+        "k": 7,
+        "m": 3,
+        "n": 4
       }
     }
   ]

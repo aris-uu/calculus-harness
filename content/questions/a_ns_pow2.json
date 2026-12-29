@@ -19,30 +19,29 @@
           "Itu $2^{#n+1#}$. Kamu menggandakan sekali terlalu banyak."
         ]
       },
-      "let": {
-        "k": "5 if n>5 else 3 if n>3 else n-1"
-      },
       "steps": [
         {
-          "do": "Ingat patokan",
+          "do": "Ingat pangkat sebelumnya",
           "skill": "a_pow",
-          "why": "Dengan hafal $2^3=8$ dan $2^5=32$, pangkat lainnya tinggal digandakan sedikit.",
-          "ask": "Berapa $2^{#k#}$?",
-          "a": "2**k",
-          "l": "2^{#k#} ="
+          "why": "Kalau $2^{#n#}$ lupa, pangkat di dekatnya bisa membantu.",
+          "ask": "Berapa $2^{#n-1#}$?",
+          "a": "2**(n-1)",
+          "l": "2^{#n-1#} ="
         },
         {
-          "do": "Gandakan sisanya",
-          "line": "2^{#n#}=#2**k#\\times#2**(n-k)#=#2**n#",
-          "skill": "b_exp_prod",
-          "why": "$2^{#n#}=2^{#k#}\\times2^{#n-k#}$, karena $#k#+#n-k#=#n#$.",
-          "ask": "Berapa hasilnya setelah dikalikan $2^{#n-k#}$?",
+          "do": "Gandakan",
+          "line": "2^{#n#}=2\\times#2**(n-1)#=#2**n#",
+          "why": "$2^{#n#}$ punya satu faktor $2$ lebih banyak daripada $2^{#n-1#}$.",
+          "ask": "Berapa dua kali $#2**(n-1)#$?",
           "a": "2**n",
           "l": "2^{#n#} ="
         }
       ],
       "params": {
-        "n": "1..10"
+        "n": "2..10"
+      },
+      "first": {
+        "n": 7
       }
     },
     {
@@ -66,39 +65,30 @@
       "labels": [
         "$n =$"
       ],
-      "let": {
-        "k": "5 if n>5 else 3 if n>3 else n-1"
-      },
       "steps": [
         {
-          "do": "Ingat patokan",
-          "skill": "a_pow",
-          "why": "$2^3=8$, $2^5=32$, dan $2^{10}=1024$ cukup untuk menemukan pangkat lainnya.",
-          "ask": "Berapa $2^{#k#}$?",
-          "a": "2**k",
-          "l": "2^{#k#} ="
-        },
-        {
-          "do": "Bandingkan dengan patokan",
-          "line": "#2**n#\\div#2**k#=#2**(n-k)#=2^{#n-k#}",
+          "do": "Bagi dua",
           "skill": "a_divfact",
-          "why": "Hasil baginya menunjukkan berapa kali lagi patokan digandakan.",
-          "ask": "Berapa kali lipat $#2**n#$ dari $#2**k#$?",
-          "a": "2**(n-k)",
-          "l": "#2**n#\\div#2**k# ="
+          "why": "Membagi dengan $2$ membuang satu faktor $2$. Lakukan sampai ketemu pangkat yang kamu ingat.",
+          "ask": "Berapa separuh dari $#2**n#$?",
+          "a": "2**(n-1)",
+          "l": "#2**n#\\div2 ="
         },
         {
-          "do": "Jumlahkan pangkatnya",
-          "line": "n=#k#+#n-k#=#n#",
-          "skill": "b_exp_prod",
-          "why": "$2^{#k#}\\times2^{#n-k#}=2^{#k#+#n-k#}$.",
-          "ask": "Jadi berapa pangkat seluruhnya?",
+          "do": "Hitung pangkatnya",
+          "line": "#2**n#=2\\times2^{#n-1#}=2^{#n#}",
+          "skill": "a_pow",
+          "why": "Dikali $2$ sekali lagi, jadi pangkatnya naik satu.",
+          "ask": "$#2**(n-1)#=2^{#n-1#}$. Jadi berapa $n$?",
           "a": "n",
           "l": "n ="
         }
       ],
       "params": {
-        "n": "1..10"
+        "n": "2..10"
+      },
+      "first": {
+        "n": 7
       }
     }
   ]

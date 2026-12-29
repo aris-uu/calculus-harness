@@ -17,19 +17,20 @@
       },
       "steps": [
         {
-          "do": "Pakai Pythagoras",
-          "line": "c^2=#a#^2+#a#^2=#2*a*a#",
+          "do": "Ingat perbandingannya",
+          "line": "45^\\circ:45^\\circ:90^\\circ\\ \\to\\ 1:1:\\sqrt2",
           "skill": "d_pyth",
-          "why": "Sama kaki berarti kedua sisi siku-sikunya sama panjang.",
-          "ask": "Berapa jumlah kuadrat kedua sisi yang sama?",
-          "a": "2*a*a",
-          "l": "c^2 ="
+          "why": "Segitiga ini separuh persegi. Untuk sisi $1$, diagonalnya $\\sqrt{1^2+1^2}=\\sqrt2$.",
+          "ask": "Kalau kedua sisi siku-sikunya $1$, berapa sisi miringnya?",
+          "a": "sqrt(2)",
+          "l": "\\sqrt{1^2+1^2} ="
         },
         {
-          "do": "Ambil akar",
+          "do": "Kalikan",
+          "line": "c=#a#\\times\\sqrt2=#a*sqrt(2)#",
           "skill": "b_rad_simp",
-          "why": "$#2*a*a#=#a#^2\\cdot2$, jadi $#a#$ bisa keluar dari akar.",
-          "ask": "Berapa akarnya dalam bentuk sederhana?",
+          "why": "Semua sisi segitiga ini $#a#$ kali segitiga bersisi $1$, $1$, $\\sqrt2$.",
+          "ask": "Berapa sisi miringnya kalau sisi siku-sikunya $#a#$?",
           "a": "a*sqrt(2)",
           "l": "c ="
         }
@@ -55,25 +56,18 @@
       "steps": [
         {
           "do": "Cari sisi terpendek",
-          "why": "Dua segitiga ini menyusun segitiga sama sisi bersisi $#2*a#$. Alasnya terbagi dua.",
+          "line": "p=\\frac{#2*a#}{2}=#a#",
+          "why": "Sisi di depan $30^\\circ$ selalu setengah sisi miring, karena segitiga ini separuh segitiga sama sisi.",
           "ask": "Berapa sisi di depan $30^\\circ$?",
           "a": "a",
           "l": "p ="
         },
         {
-          "do": "Pakai Pythagoras",
-          "line": "x^2=#2*a#^2-#a#^2=#3*a*a#",
-          "skill": "d_pyth",
-          "why": "Sisi miring dan satu sisi siku-siku sudah diketahui.",
-          "ask": "Berapa kuadrat sisi yang tersisa?",
-          "a": "3*a*a",
-          "l": "x^2 ="
-        },
-        {
-          "do": "Ambil akar",
+          "do": "Kalikan akar tiga",
+          "line": "x=#a#\\times\\sqrt3=#a*sqrt(3)#",
           "skill": "b_rad_simp",
-          "why": "$#3*a*a#=#a#^2\\cdot3$, jadi $#a#$ bisa keluar dari akar.",
-          "ask": "Berapa akarnya dalam bentuk sederhana?",
+          "why": "Perbandingannya $1:\\sqrt3:2$, dan $\\sqrt3$ ada di depan $60^\\circ$.",
+          "ask": "Berapa sisi di depan $60^\\circ$?",
           "a": "a*sqrt(3)",
           "l": "x ="
         }
@@ -81,12 +75,161 @@
       "work": {
         "vals": {
           "p": "a",
-          "x^2": "3*a*a",
           "x": "a*sqrt(3)"
         }
       },
       "params": {
         "a": "2..25"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada segitiga $#s:r[0]#$, sisi di depan $#r[1]#^\\circ$ panjangnya $#r[2]#$. Berapa sisi di depan $#r[3]#^\\circ$?",
+      "ans": "r[4]",
+      "bad": {
+        "r[5]": [
+          "",
+          "Urutkan sudutnya dari yang terkecil. Sisi di depan sudut yang lebih besar selalu lebih panjang."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ingat perbandingannya",
+          "line": "#s:r[6]#",
+          "why": "Angka-angka ini berurutan dari sudut terkecil ke sudut terbesar.",
+          "ask": "Berapa perbandingan ketiga sisinya?"
+        },
+        {
+          "do": "Ambil sisinya",
+          "why": "Pasangkan $#r[3]#^\\circ$ dengan angka di urutan yang sama.",
+          "ask": "Angka mana yang berpasangan dengan $#r[3]#^\\circ$?",
+          "a": "r[4]",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ",
+            30,
+            {
+              "$expr": "1"
+            },
+            60,
+            {
+              "$expr": "sqrt(3)"
+            },
+            {
+              "$expr": "2"
+            },
+            "1:\\sqrt3:2"
+          ],
+          [
+            "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ",
+            30,
+            {
+              "$expr": "1"
+            },
+            90,
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            "1:\\sqrt3:2"
+          ],
+          [
+            "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ",
+            60,
+            {
+              "$expr": "sqrt(3)"
+            },
+            30,
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "2"
+            },
+            "1:\\sqrt3:2"
+          ],
+          [
+            "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ",
+            60,
+            {
+              "$expr": "sqrt(3)"
+            },
+            90,
+            {
+              "$expr": "2"
+            },
+            {
+              "$expr": "1"
+            },
+            "1:\\sqrt3:2"
+          ],
+          [
+            "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ",
+            90,
+            {
+              "$expr": "2"
+            },
+            30,
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "sqrt(3)"
+            },
+            "1:\\sqrt3:2"
+          ],
+          [
+            "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ",
+            90,
+            {
+              "$expr": "2"
+            },
+            60,
+            {
+              "$expr": "sqrt(3)"
+            },
+            {
+              "$expr": "1"
+            },
+            "1:\\sqrt3:2"
+          ],
+          [
+            "45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ",
+            45,
+            {
+              "$expr": "1"
+            },
+            90,
+            {
+              "$expr": "sqrt(2)"
+            },
+            {
+              "$expr": "2"
+            },
+            "1:1:\\sqrt2"
+          ],
+          [
+            "45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ",
+            90,
+            {
+              "$expr": "sqrt(2)"
+            },
+            45,
+            {
+              "$expr": "1"
+            },
+            {
+              "$expr": "2"
+            },
+            "1:1:\\sqrt2"
+          ]
+        ]
       }
     }
   ]

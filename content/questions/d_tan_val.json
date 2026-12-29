@@ -25,10 +25,17 @@
           "l": "#s:r[3]# ="
         },
         {
-          "do": "Balik nilainya",
+          "do": "Balik pecahannya",
+          "line": "#s:r[0]#=#s:r[4]#",
+          "skill": "a_fr_div",
+          "why": "Kebalikan pecahan $\\frac{a}{b}$ adalah $\\frac{b}{a}$.",
+          "ask": "Apa hasil membalik pecahan $#s:r[3]#$?"
+        },
+        {
+          "do": "Sederhanakan nilainya",
           "skill": "b_rat_den",
-          "why": "Balik pecahannya. Kalau penyebutnya akar, rasionalkan.",
-          "ask": "Berapa satu dibagi nilai itu?",
+          "why": "Kalau penyebut memuat akar, rasionalkan dengan mengalikan pembilang dan penyebut oleh akar itu.",
+          "ask": "Berapa bentuk sederhananya?",
           "a": "r[1]",
           "l": "#s:r[0]# ="
         }
@@ -43,7 +50,8 @@
             {
               "$expr": "2*sqrt(3)/3"
             },
-            "\\cos \\dfrac{\\pi}{3}"
+            "\\cos \\dfrac{\\pi}{3}",
+            "\\frac{2}{1}"
           ],
           [
             "\\sec \\dfrac{\\pi}{4}",
@@ -53,7 +61,8 @@
             {
               "$expr": "2"
             },
-            "\\cos \\dfrac{\\pi}{4}"
+            "\\cos \\dfrac{\\pi}{4}",
+            "\\frac{2}{\\sqrt2}"
           ],
           [
             "\\sec \\dfrac{\\pi}{6}",
@@ -63,7 +72,8 @@
             {
               "$expr": "2"
             },
-            "\\cos \\dfrac{\\pi}{6}"
+            "\\cos \\dfrac{\\pi}{6}",
+            "\\frac{2}{\\sqrt3}"
           ],
           [
             "\\csc \\dfrac{\\pi}{3}",
@@ -73,7 +83,8 @@
             {
               "$expr": "2"
             },
-            "\\sin \\dfrac{\\pi}{3}"
+            "\\sin \\dfrac{\\pi}{3}",
+            "\\frac{2}{\\sqrt3}"
           ],
           [
             "\\csc \\dfrac{\\pi}{4}",
@@ -83,7 +94,8 @@
             {
               "$expr": "2"
             },
-            "\\sin \\dfrac{\\pi}{4}"
+            "\\sin \\dfrac{\\pi}{4}",
+            "\\frac{2}{\\sqrt2}"
           ],
           [
             "\\csc \\dfrac{\\pi}{6}",
@@ -93,7 +105,8 @@
             {
               "$expr": "2*sqrt(3)/3"
             },
-            "\\sin \\dfrac{\\pi}{6}"
+            "\\sin \\dfrac{\\pi}{6}",
+            "\\frac{2}{1}"
           ]
         ]
       }
@@ -101,22 +114,22 @@
     {
       "kind": "mc",
       "prompt": "$#s:r[0]#$ adalah",
-      "right": "tidak terdefinisi",
+      "right": "#s:r[3]#",
       "wrongs": [
         [
-          "$0$",
+          "#s:r[4]#",
           "a_zero",
-          "Pecahan bernilai nol kalau pembilangnya nol. Di sini mana yang nol?"
+          "#s:r[7]#"
         ],
         [
-          "$1$",
-          "a_zero",
-          "Tulis dengan $\\sin$ dan $\\cos$. Berapa penyebutnya di sudut ini?"
+          "#s:r[5]#",
+          "d_axis",
+          "#s:r[8]#"
         ],
         [
-          "$\\sqrt{3}$",
-          "d_special_r",
-          "$\\sqrt3$ adalah $\\tan\\frac\\pi3$. Sudut di soal terletak tepat pada sumbu koordinat."
+          "#s:r[6]#",
+          "d_axis",
+          "#s:r[9]#"
         ]
       ],
       "steps": [
@@ -125,64 +138,136 @@
           "line": "#s:r[0]#=#s:r[1]#",
           "skill": "d_tan",
           "why": "$\\tan$ dan $\\sec$ dibagi $\\cos$, sedangkan $\\cot$ dan $\\csc$ dibagi $\\sin$.",
-          "ask": "Fungsi mana yang ada di penyebut?"
+          "ask": "Bagaimana $#s:r[0]#$ ditulis dengan $\\sin$ dan $\\cos$?"
         },
         {
-          "do": "Hitung penyebutnya",
-          "line": "#s:r[2]#=0",
+          "do": "Hitung pembilang dan penyebut",
+          "line": "#s:r[2]#",
           "skill": "d_axis",
           "why": "Baca koordinat titiknya pada lingkaran satuan.",
-          "ask": "Berapa nilai penyebut di sudut ini?"
+          "ask": "Berapa nilai pembilang dan penyebutnya di sudut ini?"
         },
         {
-          "do": "Simpulkan",
-          "line": "\\text{tidak terdefinisi}",
+          "do": "Simpulkan nilainya",
+          "line": "#s:r[10]#",
           "skill": "a_zero",
-          "why": "Tidak ada bilangan yang dikali nol menghasilkan bilangan bukan nol.",
-          "ask": "Bisakah dibagi dengan nilai itu?"
+          "why": "#s:r[11]#",
+          "ask": "Berapa hasil akhirnya?"
         }
       ],
       "params": {
         "r": [
           [
             "\\tan \\dfrac{\\pi}{2}",
-            "\\frac{\\sin \\dfrac{\\pi}{2}}{\\cos \\dfrac{\\pi}{2}}",
-            "\\cos \\dfrac{\\pi}{2}"
-          ],
-          [
-            "\\tan \\dfrac{3\\pi}{2}",
-            "\\frac{\\sin \\dfrac{3\\pi}{2}}{\\cos \\dfrac{3\\pi}{2}}",
-            "\\cos \\dfrac{3\\pi}{2}"
-          ],
-          [
-            "\\sec \\dfrac{\\pi}{2}",
-            "\\frac{1}{\\cos \\dfrac{\\pi}{2}}",
-            "\\cos \\dfrac{\\pi}{2}"
+            "\\frac{\\sin \\frac{\\pi}{2}}{\\cos \\frac{\\pi}{2}}",
+            "\\sin\\frac\\pi2=1,\\quad\\cos\\frac\\pi2=0",
+            "tidak terdefinisi",
+            "$0$",
+            "$1$",
+            "$-1$",
+            "Pecahan bernilai nol kalau pembilangnya nol. Di sini penyebutnya yang nol.",
+            "Penyebutnya $\\cos\\frac\\pi2=0$, jadi tidak bisa dibagi.",
+            "Penyebutnya $\\cos\\frac\\pi2=0$, bukan $-1$.",
+            "\\text{tidak terdefinisi}",
+            "Pembagian dengan nol tidak terdefinisi."
           ],
           [
             "\\sec \\dfrac{3\\pi}{2}",
-            "\\frac{1}{\\cos \\dfrac{3\\pi}{2}}",
-            "\\cos \\dfrac{3\\pi}{2}"
+            "\\frac{1}{\\cos \\frac{3\\pi}{2}}",
+            "\\cos\\frac{3\\pi}2=0",
+            "tidak terdefinisi",
+            "$0$",
+            "$1$",
+            "$-1$",
+            "Pembilangnya $1$ dan penyebutnya $0$, jadi bukan $0$.",
+            "Di $\\frac{3\\pi}{2}$, $\\cos\\frac{3\\pi}{2}=0$ sehingga penyebutnya nol.",
+            "Itu nilai $\\sin\\frac{3\\pi}{2}$. Di penyebut $\\sec$ ada $\\cos\\frac{3\\pi}{2}=0$.",
+            "\\text{tidak terdefinisi}",
+            "Pembagian dengan nol tidak terdefinisi."
           ],
           [
             "\\csc \\pi",
             "\\frac{1}{\\sin \\pi}",
-            "\\sin \\pi"
-          ],
-          [
-            "\\cot \\pi",
-            "\\frac{\\cos \\pi}{\\sin \\pi}",
-            "\\sin \\pi"
-          ],
-          [
-            "\\csc 0",
-            "\\frac{1}{\\sin 0}",
-            "\\sin 0"
+            "\\sin\\pi=0",
+            "tidak terdefinisi",
+            "$0$",
+            "$1$",
+            "$-1$",
+            "Pembilangnya $1$ dan penyebutnya $\\sin\\pi=0$.",
+            "Penyebutnya $\\sin\\pi=0$, jadi tidak terdefinisi.",
+            "Itu nilai $\\cos\\pi$. Di penyebut $\\csc$ ada $\\sin\\pi=0$.",
+            "\\text{tidak terdefinisi}",
+            "Pembagian dengan nol tidak terdefinisi."
           ],
           [
             "\\cot 0",
             "\\frac{\\cos 0}{\\sin 0}",
-            "\\sin 0"
+            "\\cos 0=1,\\quad\\sin 0=0",
+            "tidak terdefinisi",
+            "$0$",
+            "$1$",
+            "$-1$",
+            "Di sudut $0$, pembilangnya $\\cos0=1$ dan penyebutnya $\\sin0=0$.",
+            "Penyebutnya $\\sin0=0$, jadi tidak bisa dibagi.",
+            "Penyebutnya $\\sin0=0$, jadi tidak terdefinisi.",
+            "\\text{tidak terdefinisi}",
+            "Pembagian dengan nol tidak terdefinisi."
+          ],
+          [
+            "\\tan 0",
+            "\\frac{\\sin 0}{\\cos 0}",
+            "\\sin 0=0,\\quad\\cos 0=1",
+            "$0$",
+            "tidak terdefinisi",
+            "$1$",
+            "$-1$",
+            "Penyebutnya $\\cos0=1\\ne0$, jadi nilainya terdefinisi.",
+            "Pembilangnya $\\sin0=0$, sehingga $\\frac{0}{1}=0$.",
+            "Pembilangnya $\\sin0=0$, bukan $-1$.",
+            "\\frac{0}{1}=0",
+            "Nol dibagi bilangan tak nol hasilnya $0$."
+          ],
+          [
+            "\\cot \\dfrac{\\pi}{2}",
+            "\\frac{\\cos \\frac{\\pi}{2}}{\\sin \\frac{\\pi}{2}}",
+            "\\cos\\frac\\pi2=0,\\quad\\sin\\frac\\pi2=1",
+            "$0$",
+            "tidak terdefinisi",
+            "$1$",
+            "$-1$",
+            "Yang nol adalah pembilangnya ($\\cos\\frac\\pi2=0$), sedangkan penyebutnya $\\sin\\frac\\pi2=1\\ne0$.",
+            "Pembilangnya $\\cos\\frac\\pi2=0$, jadi $\\frac01=0$.",
+            "Pembilangnya $\\cos\\frac\\pi2=0$, bukan $-1$.",
+            "\\frac{0}{1}=0",
+            "Nol dibagi $1$ hasilnya $0$."
+          ],
+          [
+            "\\sec \\pi",
+            "\\frac{1}{\\cos \\pi}",
+            "\\cos\\pi=-1",
+            "$-1$",
+            "tidak terdefinisi",
+            "$0$",
+            "$1$",
+            "Penyebutnya $\\cos\\pi=-1\\ne0$, jadi nilainya terdefinisi.",
+            "$\\frac{1}{-1}$ bukan $0$.",
+            "Periksa tanda $\\cos\\pi$: titiknya di $(-1,0)$, jadi $\\cos\\pi=-1$.",
+            "\\frac{1}{-1}=-1",
+            "Satu dibagi $-1$ hasilnya $-1$."
+          ],
+          [
+            "\\csc \\dfrac{\\pi}{2}",
+            "\\frac{1}{\\sin \\frac{\\pi}{2}}",
+            "\\sin\\frac\\pi2=1",
+            "$1$",
+            "tidak terdefinisi",
+            "$0$",
+            "$-1$",
+            "Penyebutnya $\\sin\\frac\\pi2=1\\ne0$, jadi nilainya terdefinisi.",
+            "$\\frac{1}{1}$ bukan $0$.",
+            "Di $\\frac\\pi2$, titiknya di puncak $(0,1)$, jadi $\\sin\\frac\\pi2=1$.",
+            "\\frac{1}{1}=1",
+            "Satu dibagi $1$ hasilnya $1$."
           ]
         ]
       }
@@ -226,7 +311,7 @@
         {
           "do": "Hitung besarnya",
           "skill": "d_special_r",
-          "why": "Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama.",
+          "why": "Titik asal dan titik acuan adalah cerminan, jadi $|x|$ dan $|y|$ sama sehingga $|\\tan t|=\\left|\\frac yx\\right|$ juga sama.",
           "ask": "Berapa $\\tan$ dari sudut acuannya?",
           "a": "tan(ref*pi)",
           "l": "\\tan #ref*pi# ="
@@ -282,10 +367,10 @@
       "steps": [
         {
           "do": "Tentukan kuadran",
-          "line": "#t*pi#\\ \\text{di kuadran #s:Q#}",
+          "line": "#a*pi/4##s:'-2\\\\pi=\\\\frac{\\\\pi}{4}' if a==9 else ('-2\\\\pi=\\\\frac{3\\\\pi}{4}' if a==11 else ('-2\\\\pi=\\\\frac{5\\\\pi}{4}' if a==13 else ''))#\\ \\text{di kuadran #s:Q#}",
           "skill": "d_rad",
-          "why": "Satu putaran penuh tidak mengubah posisi titik.",
-          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi satu putaran dulu."
+          "why": "Satu putaran penuh ($2\\pi$) tidak mengubah posisi titik.",
+          "ask": "Di kuadran mana titiknya? Kalau sudutnya melebihi $2\\pi$, kurangi $2\\pi$ dulu."
         },
         {
           "do": "Cari sudut acuan",
@@ -298,7 +383,7 @@
         {
           "do": "Hitung besarnya",
           "skill": "d_special_r",
-          "why": "Titik asal dan titik acuan adalah cerminan, jadi besar koordinatnya sama.",
+          "why": "Titik asal dan titik acuan adalah cerminan, jadi $|x|$ dan $|y|$ sama sehingga $|\\tan t|=\\left|\\frac yx\\right|$ juga sama.",
           "ask": "Berapa $\\tan$ dari sudut acuannya?",
           "a": "tan(ref*pi)",
           "l": "\\tan #ref*pi# ="

@@ -17,31 +17,31 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $(a+1)^2$",
+          "do": "Pakai kelipatan $10$ terdekat",
           "boxes": "([[t]]+[[1]])^2",
           "why": "$#t+1#$ hanya lebih $1$ dari $#t#$.",
-          "ask": "$a$ kelipatan $10$ terdekat.",
+          "ask": "$#t+1#$ itu kelipatan $10$ berapa, ditambah berapa?",
           "mental": true
         },
         {
-          "do": "Tulis sebagai $a^2+2a+1$",
-          "boxes": "[[t]]^2+2\\times[[t]]+1",
-          "why": "$(a+1)(a+1)$ menghasilkan $a^2$, dua kali $a$, dan $1$.",
-          "ask": "$a$ kelipatan $10$ terdekat."
+          "do": "Jabarkan kuadratnya",
+          "boxes": "#t#^2+2\\times[[t]]+1",
+          "why": "$(#t#+1)(#t#+1)=#t#^2+#t#+#t#+1$. Bagian $#t#$ muncul dua kali.",
+          "ask": "Suku tengahnya dua kali bilangan berapa?",
+          "mental": true
         },
         {
           "do": "Hitung tiap suku",
           "boxes": "[[t*t]]+[[2*t]]+1",
-          "skill": "a_sqrt",
-          "why": "$#t#$ berakhiran $0$, jadi keduanya mudah.",
-          "ask": "Kuadrat $#t#$, lalu dua kali $#t#$.",
-          "mental": true
+          "skill": "a_pow",
+          "why": "$#t#$ berakhiran $0$, jadi keduanya mudah dihitung.",
+          "ask": "Berapa $#t#^2$? Berapa dua kali $#t#$?"
         },
         {
           "do": "Gabungkan",
           "line": "#t*t#+#2*t#+1=#(t+1)**2#",
           "skill": "a_add",
-          "why": "Kedua suku $#t#$ ditambahkan, dan $1^2=1$ juga ditambahkan.",
+          "why": "Ketiga bagian ditambahkan.",
           "ask": "Berapa hasil akhirnya?",
           "a": "(t+1)**2",
           "l": "#t+1#^2 ="
@@ -87,31 +87,31 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $(a-1)^2$",
+          "do": "Pakai kelipatan $10$ terdekat",
           "boxes": "([[t]]-[[1]])^2",
           "why": "$#t-1#$ hanya kurang $1$ dari $#t#$.",
-          "ask": "$a$ kelipatan $10$ terdekat.",
+          "ask": "$#t-1#$ itu kelipatan $10$ berapa, dikurangi berapa?",
           "mental": true
         },
         {
-          "do": "Tulis sebagai $a^2-2a+1$",
-          "boxes": "[[t]]^2-2\\times[[t]]+1",
-          "why": "$(a-1)(a-1)$ menghasilkan $a^2$, dua kali $a$, dan $1$.",
-          "ask": "$a$ kelipatan $10$ terdekat."
+          "do": "Jabarkan kuadratnya",
+          "boxes": "#t#^2-2\\times[[t]]+1",
+          "why": "$(#t#-1)(#t#-1)=#t#^2-#t#-#t#+1$. Bagian $-#t#$ muncul dua kali, dan $(-1)\\times(-1)=1$.",
+          "ask": "Suku tengahnya dua kali bilangan berapa?",
+          "mental": true
         },
         {
           "do": "Hitung tiap suku",
           "boxes": "[[t*t]]-[[2*t]]+1",
-          "skill": "a_sqrt",
-          "why": "$#t#$ berakhiran $0$, jadi keduanya mudah.",
-          "ask": "Kuadrat $#t#$, lalu dua kali $#t#$.",
-          "mental": true
+          "skill": "a_pow",
+          "why": "$#t#$ berakhiran $0$, jadi keduanya mudah dihitung.",
+          "ask": "Berapa $#t#^2$? Berapa dua kali $#t#$?"
         },
         {
           "do": "Gabungkan",
           "line": "#t*t#-#2*t#+1=#(t-1)**2#",
           "skill": "a_sub",
-          "why": "Kedua suku $#t#$ dikurangkan. Suku terakhir $(-1)\\times(-1)=1$ ditambahkan.",
+          "why": "$#2*t#$ dikurangkan, lalu $1$ ditambahkan.",
           "ask": "Berapa hasil akhirnya?",
           "a": "(t-1)**2",
           "l": "#t-1#^2 ="

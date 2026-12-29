@@ -58,7 +58,7 @@
     },
     {
       "kind": "input",
-      "prompt": "Dua sudut berpelurus. Jika salah satunya $#a#^\\circ$, berapa derajat sudut yang lain?",
+      "prompt": "Dua sudut berpelurus, artinya bersama-sama membentuk garis lurus. Jika salah satunya $#a#^\\circ$, berapa derajat sudut yang lain?",
       "ans": "180-a",
       "bad": {
         "90-a": [
@@ -74,10 +74,11 @@
         {
           "do": "Lengkapi sudut lurus",
           "line": "\\theta=180^\\circ-#a#^\\circ=#180-a#^\\circ",
-          "why": "Dua sudut berpelurus berjumlah 180 derajat.",
-          "ask": "Berapa besar sudut lurus?",
+          "why": "Dua sudut berpelurus bersama-sama membentuk garis lurus, jadi jumlahnya $180^\\circ$.",
+          "ask": "Berapa derajat lagi sampai $180^\\circ$?",
           "a": "180-a",
-          "l": "\\theta="
+          "l": "\\theta=",
+          "skill": "a_sub"
         }
       ],
       "params": {

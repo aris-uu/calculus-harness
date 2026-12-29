@@ -40,9 +40,10 @@
           "do": "Coret",
           "skill": "b_rat_opp",
           "why": "Keduanya berlawanan, jadi menyisakan $-1$.",
-          "ask": "Apa hasil bagi $#a#-x$ dengan $x-#a#$?",
+          "ask": "$#a#-x$ dan $x-#a#$ dicoret menjadi $-1$. Pecahan apa yang tersisa?",
           "a": "-1/(a*x)",
-          "l": ""
+          "l": "",
+          "line": "-\\frac{1}{#a*x#},\\quad x\\ne0,\\ x\\ne#a#"
         }
       ],
       "params": {
@@ -87,10 +88,11 @@
         {
           "do": "Coret h",
           "skill": "b_rat_cancel",
-          "why": "$h$ sekarang mengalikan seluruh pembilang dan seluruh penyebut. Setelah ini $h$ boleh menuju nol.",
+          "why": "$h$ sekarang mengalikan seluruh pembilang dan seluruh penyebut. Pencoretan ini sah selama $h\\ne0$. Nilai $h$ boleh mendekati nol. Nilai $x$ dan $x+h$ juga tidak boleh nol.",
           "ask": "Faktor apa yang habis?",
           "a": "-p/(x*(x+h))",
-          "l": ""
+          "l": "",
+          "line": "-\\frac{#p#}{x(x+h)},\\quad h\\ne0"
         }
       ],
       "work": {

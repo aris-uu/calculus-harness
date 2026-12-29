@@ -105,7 +105,7 @@
           "Kedua bilangannya tertukar. Dari titik mana jaraknya diukur?"
         ]
       ],
-      "msg": "Selisih $x-#a#$ memberi jarak bertanda, dan nilai mutlak membuang tandanya. Kalimat seperti ini dipakai di definisi limit.",
+      "msg": "$x-#a#$ adalah selisihnya, bisa positif atau negatif. $|x-#a#|$ adalah jaraknya. Kalimat seperti ini dipakai di definisi limit.",
       "params": {
         "a": "2..6",
         "b": [
@@ -113,6 +113,47 @@
           2,
           5
         ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Penyelesaian $|x + #a#| \\leq #b#$ adalah",
+      "right": "$#-a-b# \\leq x \\leq #b-a#$",
+      "wrongs": [
+        [
+          "$#a-b# \\leq x \\leq #a+b#$",
+          "",
+          "Itu jarak ke $#a#$. $|x+#a#|=|x-(-#a#)|$. Jarak diukur dari bilangan berapa?"
+        ],
+        [
+          "$x \\leq #-a-b#$ atau $x \\geq #b-a#$",
+          "",
+          "Itu bilangan yang jaraknya paling sedikit $#b#$. Coba $x=-#a#$, yang jaraknya nol."
+        ],
+        [
+          "$#-a-b# < x < #b-a#$",
+          "b_ineq_not",
+          "Batasnya sudah benar. Di $x=#b-a#$ jaraknya tepat $#b#$. Apakah itu memenuhi?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Tulis sebagai pertidaksamaan ganda",
+          "line": "-#b#\\le x+#a#\\le#b#",
+          "why": "Jaraknya ke nol paling besar $#b#$ di kedua sisi.",
+          "ask": "Di antara nilai berapa saja isinya boleh berada?"
+        },
+        {
+          "do": "Kurangi ketiga bagian",
+          "line": "#-a-b#\\le x\\le#b-a#",
+          "skill": "b_ineq_comp",
+          "why": "$#a#$ dikurangkan di kiri, tengah, dan kanan.",
+          "ask": "Bagaimana supaya di tengah tersisa $x$?"
+        }
+      ],
+      "params": {
+        "a": "1..6",
+        "b": "2..7"
       }
     }
   ]

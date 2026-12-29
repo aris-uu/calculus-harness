@@ -12,11 +12,11 @@
         ],
         "(p**2*x-a)*(p**2*x+a)": [
           "b_coef_pow",
-          "Kalikan suku pertamanya: $#p*p#x\\cdot#p*p#x=#p**4#x^2$. Akar dari $#p*p#$ berapa?"
+          "Kalikan suku pertamanya: $#p*p#x\\cdot#p*p#x=#p**4#x^2$. $#p*p#$ adalah kuadrat dari bilangan berapa?"
         ],
         "Piecewise(((p*x-a**2)*(p*x+a**2),a>1),(nan,True))": [
           "a_sqrt",
-          "Suku pertamanya sudah benar. Konstantanya masih perlu diakarkan, dari $#a*a#$ menjadi berapa?"
+          "Suku pertamanya sudah benar. $#a*a#$ adalah kuadrat dari bilangan berapa?"
         ]
       },
       "form": "factored",
@@ -27,7 +27,7 @@
           "boxes": "([[p*x]])^2-[[a]]^2",
           "skill": "a_sqrt",
           "why": "Dua kuadrat yang dipisah tanda kurang selalu bisa difaktorkan dengan pola ini.",
-          "ask": "Akarkan kedua suku."
+          "ask": "Tulis masing-masing suku sebagai kuadrat."
         },
         {
           "do": "Tulis sebagai $(a-b)(a+b)$",

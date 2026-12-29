@@ -1,7 +1,7 @@
 {
   "skill": "b_fac_tri",
-  "idea": "Kalau $(x+p)(x+q)$ dijabarkan, suku tengahnya memuat jumlah $p+q$ dan konstantanya hasil kali $pq$. Jadi cari dua bilangan yang cocok untuk keduanya sekaligus.",
+  "idea": "Cari dua bilangan yang hasil kalinya konstanta dan jumlahnya koefisien $x$. Kalau konstantanya positif, tanda kedua bilangan sama. Kalau negatif, tandanya berlawanan.",
   "rule": "x^2+(p+q)x+pq=(x+p)(x+q)",
-  "trap": "Konstanta positif berarti kedua bilangan bertanda sama. Konstanta negatif berarti berlawanan tanda.",
+  "trap": "$x^2+3x-10$ bukan $(x-5)(x+2)$. Hasil kali kedua bilangannya memang $-10$, tetapi jumlahnya $-3$.",
   "ex": 1
 }

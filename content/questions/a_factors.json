@@ -7,40 +7,41 @@
       "right": "$#a#$",
       "wrongs": [
         [
-          "$#n*2#$",
+          "$#2*n#$",
           "",
-          "Ini dua kali $#n#$. Kamu mencari bilangan yang membagi $#n#$ tanpa sisa."
+          "$#2*n#$ adalah kelipatan $#n#$. Faktor harus membagi $#n#$, jadi tidak mungkin lebih besar dari $#n#$."
         ],
         [
-          "$#a+1#$",
+          "$#a+i#$",
           "",
-          "Coba bagi $#n#$ dengan $#a+1#$. Sisanya $#n%(a+1)#$."
+          "Coba bagi $#n#$ dengan $#a+i#$. Sisanya $#n%(a+i)#$."
         ],
         [
-          "$#n+a#$",
+          "$#a+j#$",
           "",
-          "Bilangan ini sudah lebih besar dari $#n#$. Mungkinkah ini faktor positifnya?"
+          "$#n#\\div#a+j#$ masih bersisa $#n%(a+j)#$. Faktor membagi tanpa sisa."
         ]
       ],
       "let": {
         "n": "a*m"
       },
-      "where": "(a*m)%(a+1)!=0",
+      "where": "i<j and (a*m)%(a+i)!=0 and (a*m)%(a+j)!=0 and a!=m",
       "steps": [
         {
-          "do": "Cari pasangan",
-          "line": "#a#\\times#m#=#n#",
-          "skill": "a_mulmulti",
-          "why": "Salah satu faktor bisa ditemukan dengan mencoba perkalian yang menghasilkan $#n#$.",
-          "ask": "Pasangan bilangan bulat mana yang hasil kalinya $#n#$?",
-          "a": "n",
-          "l": "#a#\\times#m# ="
+          "do": "Coba bagi",
+          "skill": "a_divfact",
+          "why": "Hasilnya bilangan bulat tanpa sisa, jadi $#a#$ membagi $#n#$.",
+          "ask": "Berapa hasil $#n#\\div#a#$?",
+          "a": "m",
+          "l": "#n#\\div#a# ="
         },
         {
-          "do": "Cek pembagian",
-          "line": "#n#\\div#a#=#m#",
-          "why": "Hasil baginya bilangan bulat, jadi $#a#$ merupakan faktor $#n#$.",
-          "ask": "Pilihan mana yang membagi $#n#$ tanpa sisa?"
+          "do": "Tulis sebagai perkalian",
+          "why": "$#a#$ dikali bilangan bulat menghasilkan $#n#$, jadi $#a#$ adalah faktor dari $#n#$.",
+          "ask": "Kalikan kembali. Berapa $#a#\\times#m#$?",
+          "line": "#a#\\times#m#=#n#",
+          "a": "n",
+          "l": "#a#\\times#m# ="
         }
       ],
       "params": {
@@ -52,7 +53,137 @@
           8,
           9,
           11
+        ],
+        "i": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "j": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
         ]
+      },
+      "first": {
+        "a": 5,
+        "m": 7,
+        "i": -1,
+        "j": 1
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang merupakan kelipatan dari $#a#$?",
+      "right": "$#n#$",
+      "wrongs": [
+        [
+          "$#f#$",
+          "",
+          "$#a#\\div#f#=#a/f#$, jadi $#f#$ adalah faktor dari $#a#$. Kelipatan $#a#$ didapat dengan mengalikan $#a#$."
+        ],
+        [
+          "$#n+i#$",
+          "",
+          "Coba bagi $#n+i#$ dengan $#a#$. Sisanya $#(n+i)%a#$."
+        ],
+        [
+          "$#n+j#$",
+          "",
+          "$#n+j#\\div#a#$ masih bersisa $#(n+j)%a#$. Kelipatan $#a#$ habis dibagi $#a#$."
+        ]
+      ],
+      "let": {
+        "a": "r[0]",
+        "f": "r[1]",
+        "n": "a*m"
+      },
+      "where": "i<j",
+      "steps": [
+        {
+          "do": "Coba bagi",
+          "skill": "a_divfact",
+          "why": "Hasilnya bilangan bulat tanpa sisa.",
+          "ask": "Berapa hasil $#n#\\div#a#$?",
+          "a": "m",
+          "l": "#n#\\div#a# ="
+        },
+        {
+          "do": "Tulis sebagai perkalian",
+          "why": "$#n#$ adalah $#a#$ dikali bilangan bulat, jadi $#n#$ kelipatan $#a#$.",
+          "ask": "Kalikan kembali. Berapa $#a#\\times#m#$?",
+          "line": "#n#=#a#\\times#m#",
+          "a": "n",
+          "l": "#a#\\times#m# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            6
+          ]
+        ],
+        "m": "4..9",
+        "i": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "j": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ]
+      },
+      "first": {
+        "r": [
+          6,
+          3
+        ],
+        "m": 7,
+        "i": -2,
+        "j": 2
       }
     }
   ]

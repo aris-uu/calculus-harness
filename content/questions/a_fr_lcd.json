@@ -3,78 +3,73 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Apa penyebut persekutuan terkecil untuk $\\frac1{#a#}$ dan $\\frac1{#b#}$?",
-      "ans": "Rational(a*b,g)",
+      "prompt": "Apa penyebut persekutuan terkecil untuk $\\dfrac{1}{#a#}$ dan $\\dfrac{1}{#b#}$?",
+      "ans": "L",
       "bad": {
-        "a*b": [
+        "a*b if L!=a*b else nan": [
           "a_lcm",
-          "Keduanya punya faktor yang sama. Coba cari kelipatan yang lebih kecil."
+          "Penyebut $#a#$ dan $#b#$ punya faktor bersama. Cari kelipatan bersama yang lebih kecil dari $#a*b#$."
         ],
-        "g": [
+        "a+b if a+b!=L else nan": [
           "a_lcm",
-          "Kamu menemukan FPB. Gunakan untuk menghitung KPK."
+          "Menjumlahkan kedua penyebut belum tentu memberi kelipatan keduanya. Cari kelipatan $#b#$ yang habis dibagi $#a#$."
+        ],
+        "b if b!=L else nan": [
+          "a_lcm",
+          "Apakah $#b#$ habis dibagi $#a#$? Lanjutkan ke kelipatan $#b#$ berikutnya."
         ]
       },
       "steps": [
         {
-          "do": "Cari faktor persekutuan terbesar",
-          "line": "\\operatorname{FPB}(#a#,#b#)=#g#",
-          "skill": "a_gcf"
+          "do": "Pilih penyebut terbesar",
+          "line": "\\text{Penyebut terbesar}=#b#",
+          "ask": "Mana penyebut yang lebih besar antara $#a#$ dan $#b#$?",
+          "a": "b",
+          "l": "\\text{Penyebut terbesar} =",
+          "why": "Mulai dari kelipatan penyebut terbesar agar lebih cepat menemukan kelipatan bersama."
         },
         {
-          "do": "Bagi hasil kali dengan FPB",
-          "line": "\\operatorname{KPK}(#a#,#b#)=\\frac{#a#\\times #b#}{#g#}=#Rational(a*b,g)#",
-          "skill": "a_lcm"
+          "do": "Cari kelipatan bersama",
+          "line": "\\operatorname{KPK}(#a#,#b#)=#L#",
+          "skill": "a_lcm",
+          "ask": "Berapa kelipatan $#b#$ terkecil yang habis dibagi $#a#$?",
+          "a": "L",
+          "l": "\\operatorname{KPK}(#a#,#b#) =",
+          "why": "Cek kelipatan $#b#$ satu per satu ($#b#, #2*b#, \\dots$); yang pertama habis dibagi $#a#$ adalah $#L#$."
         }
       ],
       "params": {
         "pair": [
-          [
-            4,
-            6,
-            2
-          ],
-          [
-            4,
-            10,
-            2
-          ],
-          [
-            6,
-            8,
-            2
-          ],
-          [
-            6,
-            9,
-            3
-          ],
-          [
-            6,
-            10,
-            2
-          ],
-          [
-            8,
-            12,
-            4
-          ],
-          [
-            9,
-            12,
-            3
-          ],
-          [
-            10,
-            15,
-            5
-          ]
+          [2, 4, 4],
+          [3, 6, 6],
+          [2, 6, 6],
+          [4, 8, 8],
+          [3, 9, 9],
+          [5, 10, 10],
+          [4, 12, 12],
+          [6, 12, 12],
+          [2, 3, 6],
+          [3, 4, 12],
+          [2, 5, 10],
+          [3, 5, 15],
+          [4, 5, 20],
+          [3, 7, 21],
+          [4, 9, 36],
+          [5, 6, 30],
+          [4, 6, 12],
+          [4, 10, 20],
+          [6, 8, 24],
+          [6, 9, 18],
+          [6, 10, 30],
+          [8, 12, 24],
+          [9, 12, 36],
+          [10, 15, 30]
         ]
       },
       "let": {
         "a": "pair[0]",
         "b": "pair[1]",
-        "g": "pair[2]"
+        "L": "pair[2]"
       }
     }
   ]

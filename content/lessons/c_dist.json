@@ -2,6 +2,7 @@
   "skill": "c_dist",
   "idea": "Hubungkan kedua titik dengan satu ruas mendatar dan satu ruas tegak. Jarak langsung adalah sisi miring segitiga yang terbentuk.",
   "rule": "d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}",
-  "trap": "Jumlah panjang kedua ruas adalah panjang lintasan memutar.",
-  "ex": 1
+  "trap": "Jangan jumlahkan kedua selisih. Untuk $\\Delta x=3$ dan $\\Delta y=4$, jaraknya $5$, bukan $7$.",
+  "ex": 1,
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 240 140\" role=\"img\"><path class=\"ax\" d=\"M20 118H224M32 130V14\"/><path class=\"c1\" d=\"M60 96H190\"/><path class=\"c2\" d=\"M190 96V34\"/><path class=\"sh\" d=\"M60 96L190 34\"/><path class=\"ax\" d=\"M180 96V86H190\"/><circle class=\"pt\" cx=\"60\" cy=\"96\" r=\"3.6\"/><circle class=\"pt\" cx=\"190\" cy=\"34\" r=\"3.6\"/><text class=\"lb\" x=\"125\" y=\"111\" text-anchor=\"middle\">Δx</text><text class=\"lb\" x=\"198\" y=\"70\" text-anchor=\"start\">Δy</text><text class=\"lb\" x=\"116\" y=\"58\" text-anchor=\"end\">d</text></svg>"
 }

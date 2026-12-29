@@ -15,12 +15,13 @@
           "Setelah kedua bilangan dikali sepuluh, hasil baginya tetap. Perlukah dikali sepuluh lagi?"
         ]
       },
+      "where": "(a*b)%10!=0",
       "steps": [
         {
           "do": "Hilangkan koma",
           "line": "#d:a*b/10#\\div#d:b/10#=#a*b#\\div#b#",
-          "why": "Keduanya sekarang diukur dalam persepuluhan, sehingga banyak kelompok tetap.",
-          "ask": "Dengan faktor berapa pembaginya menjadi bilangan bulat satu digit?",
+          "why": "Pembagi punya satu angka di belakang koma, jadi kalikan keduanya dengan $10$ agar pembagi bulat.",
+          "ask": "Kalikan keduanya dengan pangkat $10$ terkecil berapa agar pembagi menjadi bulat?",
           "a": "10",
           "l": "\\text{Faktor pengali} ="
         },
@@ -37,15 +38,18 @@
       "params": {
         "a": [
           6,
+          7,
           8,
+          9,
           12,
-          15
+          14
         ],
         "b": [
           2,
           3,
           4,
-          5
+          6,
+          7
         ]
       }
     },
@@ -72,8 +76,8 @@
         {
           "do": "Hitung semua",
           "line": "#n#\\times#k#=#n*k#",
-          "skill": "a_fr_div",
-          "why": "Setiap satuan memuat jumlah potongan yang sama.",
+          "skill": "a_mulfact",
+          "why": "Setiap satuan memuat $#k#$ potongan yang sama.",
           "ask": "Berapa potongan dalam $#n#$ satuan?",
           "a": "n*k",
           "l": "#n#\\times#k# ="
@@ -86,6 +90,113 @@
           4,
           5,
           10
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:a*b/100# \\div #d:b/100#$",
+      "ans": "a",
+      "bad": {
+        "Rational(a,10)": [
+          "",
+          "Pembagi punya dua tempat desimal, jadi kalikan keduanya dengan $100$, bukan hanya satu sisi."
+        ],
+        "a*10": [
+          "",
+          "Setelah kedua bilangan dikali $100$, pembagiannya langsung menjadi $#a*b#\\div#b#$."
+        ]
+      },
+      "where": "(a*b)%10!=0",
+      "steps": [
+        {
+          "do": "Hilangkan koma",
+          "line": "#d:a*b/100#\\div#d:b/100#=#a*b#\\div#b#",
+          "why": "Pembagi punya dua angka di belakang koma, jadi kalikan keduanya dengan $100$.",
+          "ask": "Kalikan keduanya dengan pangkat $10$ terkecil berapa agar pembagi menjadi bulat?",
+          "a": "100",
+          "l": "\\text{Faktor pengali} ="
+        },
+        {
+          "do": "Bagi",
+          "line": "#a*b#\\div#b#=#a#",
+          "skill": "a_divlong",
+          "why": "Membagi $#a*b#$ dengan $#b#$ memberi hasil yang sama dengan soal semula.",
+          "ask": "Berapa hasil $#a*b#\\div#b#$?",
+          "a": "a",
+          "l": "#a*b#\\div#b# ="
+        }
+      ],
+      "params": {
+        "a": [
+          4,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "b": [
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#d:p/10# \\div #d:b/10#$",
+      "ans": "Rational(p,b)",
+      "bad": {
+        "Rational(p,10*b)": [
+          "",
+          "Keduanya sudah dikali $10$ sehingga menjadi $#p#\\div#b#$. Jangan dibagi $10$ lagi."
+        ],
+        "Rational(10*p,b)": [
+          "",
+          "Coba kalikan jawabanmu dengan $#d:b/10#$. Apakah hasilnya $#d:p/10#$?"
+        ]
+      },
+      "form": "decimal",
+      "let": {
+        "p": "pair[0]",
+        "b": "pair[1]"
+      },
+      "steps": [
+        {
+          "do": "Hilangkan koma",
+          "line": "#d:p/10#\\div#d:b/10#=#p#\\div#b#",
+          "why": "Kalikan kedua bilangan dengan $10$ agar pembagi menjadi bilangan bulat.",
+          "ask": "Kalikan keduanya dengan pangkat $10$ terkecil berapa agar pembagi menjadi bulat?",
+          "a": "10",
+          "l": "\\text{Faktor pengali} ="
+        },
+        {
+          "do": "Bagi hingga desimal",
+          "line": "#p#\\div#b#=#d:p/b#",
+          "skill": "a_divlong",
+          "why": "Sisa pembagian dibagi lagi sehingga hasilnya berupa desimal.",
+          "ask": "Berapa hasil $#p#\\div#b#$ dalam bentuk desimal?",
+          "a": "Rational(p,b)",
+          "l": "#p#\\div#b# ="
+        }
+      ],
+      "params": {
+        "pair": [
+          [6, 4],
+          [9, 6],
+          [12, 8],
+          [14, 4],
+          [15, 6],
+          [18, 4],
+          [21, 6],
+          [22, 4],
+          [27, 6],
+          [3, 4],
+          [5, 4],
+          [7, 4]
         ]
       }
     }

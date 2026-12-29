@@ -8,7 +8,7 @@ import * as log from "../src/learn/log.ts";
 import { learner } from "../src/learn/model.ts";
 import { advance, startSession } from "../src/learn/plan.ts";
 import type { Activity, Attempt, Goal, Session } from "../src/learn/types.ts";
-import { nextTrick, SETS, tricks } from "../src/tricks.ts";
+import { FACT_SETS, nextFact, nextTrick, SETS, standaloneFacts, tricks } from "../src/tricks.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../public/${f}`, import.meta.url), "utf8")), g = prepare(read("graph.json"));
 globalThis.fetch = (async (path: string) => ({ ok: true, json: async () => read(path.replace(/^\/?/, "").replace(/\?.*/, "")) })) as unknown as typeof fetch;
@@ -22,8 +22,16 @@ const go = (s: Session) => {
 const walk = async (goal: Goal) => { const out: Activity[] = []; for (let s = await startSession(g, goal); s.now && out.length < 12; s = await go(s)) out.push(s.now); return out; };
 
 test("every trick has a group, and there are lessons for all", () => {
-  assert.equal(tricks(g).length, 35);
+  assert.equal(tricks(g).length, 26);
   for (const x of tricks(g)) { assert.ok(SETS.some(([k]) => k === x.auto!.trick!.set), x.id); assert.ok(x.les, x.id); }
+});
+test("standalone facts are distinct from tricks, grouped in FACT_SETS, and have lessons", async () => {
+  const f = standaloneFacts(g), ts = new Set(tricks(g).map(x => x.id));
+  assert.equal(f.length, 21);
+  for (const x of f) { assert.ok(FACT_SETS.some(([k]) => k === x.auto!.fact!.set), x.id); assert.ok(x.les, x.id); assert.ok(!ts.has(x.id), x.id); }
+  await log.start(`fact${++person}`);
+  const l = await learner(g), a = nextFact(g, l)!, b = nextFact(g, l, a.id)!;
+  assert.ok(a && b && a.id !== b.id && !l.known(a.id));
 });
 test("first all steps, then fewer, then three alone; learning again shows the lesson again", async () => {
   await log.start(`trick${++person}`);

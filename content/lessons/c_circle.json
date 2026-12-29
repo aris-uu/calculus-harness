@@ -2,6 +2,7 @@
   "skill": "c_circle",
   "idea": "Semua titik lingkaran berjarak $r$ dari pusat $(a,b)$. Kuadrat jarak memberi persamaan lingkaran.",
   "rule": "(x-a)^2+(y-b)^2=r^2",
-  "trap": "Pusat membuat kedua isi kurung nol. Ruas kanan menyatakan kuadrat jari-jari.",
-  "ex": 1
+  "trap": "Tandanya berlawanan. $(x-3)^2+(y+2)^2=16$ berpusat di $(3,-2)$, dan jari-jarinya $4$, bukan $16$.",
+  "ex": 1,
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 240 150\" role=\"img\"><path class=\"ax\" d=\"M16 132H228M30 144V12\"/><ellipse class=\"em\" cx=\"130\" cy=\"74\" rx=\"50\" ry=\"50\"/><path class=\"c1\" d=\"M130 74H170\"/><path class=\"c2\" d=\"M170 74V44\"/><path class=\"sh\" d=\"M130 74L170 44\"/><circle class=\"pt\" cx=\"130\" cy=\"74\" r=\"3.2\"/><circle class=\"pt\" cx=\"170\" cy=\"44\" r=\"3.2\"/><text class=\"lb\" x=\"124\" y=\"90\" text-anchor=\"end\">(a, b)</text><text class=\"lb\" x=\"178\" y=\"42\" text-anchor=\"start\">(x, y)</text><text class=\"lb\" x=\"146\" y=\"55\" text-anchor=\"end\">r</text><text class=\"lb\" x=\"150\" y=\"88\" text-anchor=\"middle\">x − a</text><text class=\"lb\" x=\"186\" y=\"66\" text-anchor=\"start\">y − b</text></svg>"
 }

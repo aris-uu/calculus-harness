@@ -1,1 +1,1 @@
-{"idea":"Kedua hasil kali silangnya sama besar tetapi berlawanan tanda, jadi saling menghapus. Yang tersisa hanya kuadrat pertama dikurangi kuadrat kedua.","ex":"b_diffsq.1","rule":"(a-b)(a+b)=a^2-b^2","trap":"Bedakan dengan $(a-b)^2$, yang masih punya suku tengah."}
+{"idea":"Hafalkan polanya: kuadrat pertama dikurangi kuadrat kedua. Kedua hasil kali silangnya berlawanan tanda, jadi saling menghapus.","ex":"b_diffsq.1","rule":"(a-b)(a+b)=a^2-b^2","trap":"$(x-3)(x+3)=x^2-9$, tetapi $(x-3)^2=x^2-6x+9$. Suku tengah hanya habis kalau tanda kedua kurung berbeda."}

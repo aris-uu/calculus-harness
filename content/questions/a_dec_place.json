@@ -33,10 +33,10 @@
           "l": "\\text{Satuan} ="
         },
         {
-          "do": "Periksa persepuluhan",
-          "line": "#u#{,}#a#00>#u#{,}#a-1#89",
-          "why": "Hanya $#d:u+a/10#$ yang punya $#a#$ persepuluhan setelah satuan. Pilihan lainnya punya paling banyak $#a-1#$.",
-          "ask": "Mana yang paling banyak persepuluhan penuhnya?"
+          "do": "Samakan banyak angka desimal",
+          "line": "#u#{,}#a#00>#u#{,}#a-1#89>#u#{,}#a-1##c#0",
+          "why": "Dengan tiga angka di belakang koma, terlihat $#d:u+a/10#=#u#{,}#a#00$ punya persepuluhan terbesar ($#a#$).",
+          "ask": "Setelah disejajarkan, mana yang paling banyak persepuluhan penuhnya?"
         }
       ],
       "params": {
@@ -46,6 +46,106 @@
           6,
           7
         ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang paling besar?",
+      "right": "$#d:u+a/10+b/100#$",
+      "wrongs": [
+        [
+          "$#d:u+a/10#$",
+          "",
+          "Tulis $#d:u+a/10#$ sebagai $#u#{,}#a#0$. Persepuluhannya sama, jadi bandingkan perseratusannya."
+        ],
+        [
+          "$#d:u+a/10+(b-1)/100+9/1000#$",
+          "",
+          "Persepuluhannya sama-sama $#a#$. Bandingkan angka kedua setelah koma (perseratusan) terlebih dulu."
+        ],
+        [
+          "$#d:u+(a-1)/10+9/100#$",
+          "",
+          "Periksa angka pertama setelah koma. $#a-1#$ persepuluhan lebih kecil dari $#a#$ persepuluhan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Bandingkan persepuluhan",
+          "line": "#u#{,}#a#0>#u#{,}#a-1#9",
+          "why": "Tiga pilihan punya $#a#$ persepuluhan, sedangkan $#d:u+(a-1)/10+9/100#$ hanya punya $#a-1#$ persepuluhan.",
+          "ask": "Berapa angka persepuluhan terbesar di antara pilihan?",
+          "a": "a",
+          "l": "\\text{Persepuluhan terbesar} ="
+        },
+        {
+          "do": "Bandingkan perseratusan",
+          "line": "#u#{,}#a##b#0>#u#{,}#a##b-1#9>#u#{,}#a#00",
+          "why": "Di antara yang berpersepuluhan $#a#$, $#d:u+a/10+b/100#$ punya perseratusan terbesar ($#b#$).",
+          "ask": "Mana yang perseratusannya paling besar?"
+        }
+      ],
+      "params": {
+        "u": "0..4",
+        "a": "3..8",
+        "b": "2..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang sama nilainya dengan $#d:u+a/10#$?",
+      "right": "$#u#{,}#a#0$",
+      "wrongs": [
+        [
+          "$#u#{,}0#a#$",
+          "",
+          "Nol sebelum angka $#a#$ menggeser $#a#$ dari persepuluhan ke perseratusan."
+        ],
+        [
+          "$#u#0{,}#a#$",
+          "",
+          "Nol di sebelum koma mengubah bagian bulat dari $#u#$ menjadi $#10*u#$."
+        ],
+        [
+          "$#u#{,}#a#1$",
+          "",
+          "Menambah angka bukan nol di belakang membuat nilainya bertambah $0{,}01$."
+        ]
+      ],
+      "msg": "Nol di ujung kanan bagian desimal tidak mengubah nilai tempat angka sebelumnya, sehingga $#u#{,}#a#=#u#{,}#a#0$.",
+      "params": {
+        "u": "1..7",
+        "a": "1..9"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada bilangan $#u#{,}#a##b##c#$, angka $#b#$ menempati nilai tempat apa?",
+      "right": "Perseratusan",
+      "wrongs": [
+        [
+          "Persepuluhan",
+          "",
+          "Persepuluhan adalah angka pertama tepat setelah koma, yaitu $#a#$."
+        ],
+        [
+          "Perseribuan",
+          "",
+          "Perseribuan adalah angka ketiga setelah koma, yaitu $#c#$."
+        ],
+        [
+          "Puluhan",
+          "",
+          "Puluhan berada di kiri koma, bukan di kanan koma."
+        ]
+      ],
+      "where": "a!=b and b!=c and a!=c",
+      "msg": "Urutan di kanan koma adalah persepuluhan ($#a#$), perseratusan ($#b#$), lalu perseribuan ($#c#$).",
+      "params": {
+        "u": "1..8",
+        "a": "1..9",
+        "b": "1..9",
+        "c": "1..9"
       }
     }
   ]

@@ -76,7 +76,7 @@
           "do": "Kalikan pembilang",
           "skill": "a_mulmulti",
           "why": "$\\frac{#a#\\pi}{#b#}$ berisi $#a#$ kali $\\frac{\\pi}{#b#}$.",
-          "ask": "Ada berapa sudut seperti itu?",
+          "ask": "Berapa $#a#\\times#180/b#^\\circ$?",
           "a": "Rational(a*180,b)",
           "l": "#a#\\times#180/b# ="
         }

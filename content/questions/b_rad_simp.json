@@ -20,10 +20,10 @@
       "steps": [
         {
           "do": "Cari faktor kuadrat",
-          "line": "#a*a*b#=#a*a#\\cdot#b#",
           "skill": "a_factors",
           "why": "Coba $4$, $9$, $16$, $25$, dan seterusnya. $#b#$ tidak punya faktor kuadrat lagi.",
-          "ask": "Kuadrat sempurna terbesar mana yang membagi $#a*a*b#$?"
+          "ask": "Kuadrat sempurna terbesar mana yang membagi $#a*a*b#$, dan berapa sisanya?",
+          "boxes": "#a*a*b#=[[a*a]]\\cdot[[b]]"
         },
         {
           "do": "Pecah akarnya",
@@ -35,7 +35,7 @@
           "do": "Hitung akarnya",
           "skill": "a_sqrt",
           "why": "Angka ditulis di depan akar, dan di antaranya ada tanda kali yang tersirat.",
-          "ask": "Berapa $\\sqrt{#a*a#}$?",
+          "ask": "Seperti apa hasilnya setelah $\\sqrt{#a*a#}$ dihitung?",
           "a": "a*sqrt(b)",
           "l": "\\sqrt{#a*a*b#} ="
         }

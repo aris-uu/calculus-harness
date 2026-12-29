@@ -38,18 +38,20 @@
         {
           "do": "Selesaikan yang pertama",
           "skill": "b_eq2",
-          "why": "$#p#x=#a+b#$, lalu dibagi $#p#$.",
+          "why": "$#a#$ ditambahkan ke kedua ruas, lalu dibagi $#p#$.",
           "ask": "Berapa $x$ dari persamaan pertama?",
           "a": "Rational(a+b,p)",
-          "l": "x_1 ="
+          "l": "x_1 =",
+          "line": "#p#x=#a+b#\\ \\Rightarrow\\ x_1=#Rational(a+b,p)#"
         },
         {
           "do": "Selesaikan yang kedua",
           "skill": "b_eq2",
-          "why": "$#p#x=#a-b#$, lalu dibagi $#p#$.",
+          "why": "Caranya sama, dengan ruas kanan $-#b#$.",
           "ask": "Berapa $x$ dari persamaan kedua?",
           "a": "Rational(a-b,p)",
-          "l": "x_2 ="
+          "l": "x_2 =",
+          "line": "#p#x=#a-b#\\ \\Rightarrow\\ x_2=#Rational(a-b,p)#"
         }
       ],
       "work": {
@@ -92,6 +94,55 @@
       "params": {
         "a": "1..5",
         "b": "6..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $|#p#x #+-p*a#| = 0$",
+      "ans": "a",
+      "bad": {
+        "-a": [
+          "b_eq1",
+          "Masukkan $x=#-a#$. Isinya $#-2*p*a#$, bukan nol."
+        ],
+        "p*a": [
+          "b_eq2",
+          "Itu nilai $#p#x$. Masih perlu dibagi $#p#$."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Nolkan isinya",
+          "line": "#p#x#+-p*a#=0",
+          "why": "$0$ dan $-0$ sama, jadi hanya ada satu persamaan.",
+          "ask": "Bilangan mana yang jaraknya ke nol adalah nol?"
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq2",
+          "why": "$#p#x=#p*a#$, lalu dibagi $#p#$.",
+          "ask": "Berapa $x$?",
+          "a": "a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "p": "2..5",
+        "a": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
       }
     }
   ]

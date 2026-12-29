@@ -3,73 +3,85 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Hitung $#a*b# \\div #b#$",
+      "prompt": "Hitung $#n# \\div #b#$",
       "ans": "a",
       "bad": {
         "10*a": [
           "",
           "Coba kalikan kembali dengan $#b#$. Apakah ada kelebihan satu nol?"
         ],
-        "floor(a/10)*10": [
+        "q1*10": [
           "",
-          "Puluhannya sudah sesuai. Setelah dikalikan kembali, berapa yang masih tersisa untuk dibagi?"
+          "Puluhannya sudah sesuai. Setelah dikurangi, berapa yang masih tersisa untuk dibagi?"
         ]
       },
-      "where": "a%10>0 and a*b<1000",
+      "let": {
+        "n": "a*b",
+        "top": "floor(n/10)",
+        "q1": "floor(a/10)",
+        "rem1": "top - q1*b",
+        "next_num": "rem1*10 + n%10",
+        "q0": "a%10"
+      },
+      "where": "a%10>0 and a*b>=100 and a*b<1000",
+      "first": {
+        "a": 68,
+        "b": 7
+      },
       "steps": [
         {
-          "do": "Ambil puluhan",
-          "line": "#floor(a/10)*10#\\times#b#=#floor(a/10)*10*b#",
-          "why": "Setiap sepuluh kelompok memakai $#10*b#$ satuan. Ada $#floor(a/10)#$ puluhan kelompok.",
-          "ask": "Berapa puluhan kelompok penuh yang muat dalam $#a*b#$?",
-          "a": "floor(a/10)*10",
-          "l": "\\text{Kelompok awal} ="
-        },
-        {
-          "do": "Cari sisa",
-          "line": "#a*b#-#floor(a/10)*10*b#=#(a%10)*b#",
-          "skill": "a_sub",
-          "why": "Kurangi jumlah awal dengan isi kelompok yang sudah diambil.",
-          "ask": "Berapa yang belum terbagi?",
-          "a": "(a%10)*b",
-          "l": "#a*b#-#floor(a/10)*10*b# ="
-        },
-        {
-          "do": "Bagi sisa",
-          "line": "#(a%10)*b#\\div#b#=#a%10#",
+          "do": "Bagi puluhan",
+          "line": "#top#\\div#b#=#q1#\\text{ sisa }#rem1#",
           "skill": "a_divfact",
-          "why": "Sisa sementara masih cukup untuk dibagi lagi.",
-          "ask": "Masih bisa dibuat berapa kelompok?",
-          "a": "a%10",
-          "l": "#(a%10)*b#\\div#b# ="
+          "why": "$#q1#\\times#b#=#q1*b#$ dan $#q1+1#\\times#b#=#(q1+1)*b#>#top#$, sehingga angka puluhan hasilnya $#q1#$ dengan sisa $#rem1#$.",
+          "ask": "Berapa kali $#b#$ paling besar yang tidak melebihi $#top#$?",
+          "a": "q1",
+          "l": "\\text{Puluhan hasil} ="
         },
         {
-          "do": "Gabungkan",
-          "line": "#floor(a/10)*10#+#a%10#=#a#",
-          "skill": "a_add",
-          "why": "Kelompok awal dan tambahan sama-sama berisi $#b#$ satuan.",
-          "ask": "Berapa kelompok seluruhnya?",
+          "do": "Turunkan satuan",
+          "line": "#rem1#\\times10+#n%10#=#next_num#",
+          "skill": "a_place",
+          "why": "Sisa $#rem1#$ berada di tempat puluhan, sehingga saat angka satuan $#n%10#$ diturunkan nilainya menjadi $#next_num#$.",
+          "ask": "Setelah angka satuan $#n%10#$ diturunkan, berapa bilangan yang dibagi berikutnya?",
+          "a": "next_num",
+          "l": "\\text{Bilangan berikutnya} ="
+        },
+        {
+          "do": "Bagi sisanya",
+          "line": "#next_num#\\div#b#=#q0#",
+          "skill": "a_divfact",
+          "why": "$#q0#\\times#b#=#next_num#$, habis tanpa sisa.",
+          "ask": "Berapa hasil $#next_num#\\div#b#$?",
+          "a": "q0",
+          "l": "#next_num#\\div#b# ="
+        },
+        {
+          "do": "Susun dan cek",
+          "line": "#n#\\div#b#=#a#\\quad(#a#\\times#b#=#n#)",
+          "skill": "a_mulmulti",
+          "why": "Gabungkan angka puluhan $#q1#$ dan satuan $#q0#$ menjadi $#a#$. Cek: $#a#\\times#b#=#n#$.",
+          "ask": "Berapa hasil akhir $#n#\\div#b#$?",
           "a": "a",
-          "l": "#floor(a/10)*10#+#a%10# ="
+          "l": "#n#\\div#b# ="
         }
       ],
       "work": {
         "vals": {
-          "\\text{Kelompok awal}": "floor(a/10)*10",
-          "#a*b#-#floor(a/10)*10*b#": "(a%10)*b",
-          "#(a%10)*b#\\div#b#": "a%10",
-          "#floor(a/10)*10#+#a%10#": "a"
+          "\\text{Puluhan hasil}": "q1",
+          "\\text{Bilangan berikutnya}": "next_num",
+          "#next_num#\\div#b#": "q0",
+          "#n#\\div#b#": "a"
         }
       },
       "params": {
-        "a": "13..125",
+        "a": "13..98",
         "b": [
           4,
           6,
           7,
           8,
-          9,
-          12
+          9
         ]
       }
     },
@@ -87,7 +99,7 @@
           "Itu isi semua kelompok utuh. Berapa yang tersisa dari $#n#$?"
         ]
       },
-      "where": "n%b!=0",
+      "where": "n%b!=0 and n//b!=n%b",
       "steps": [
         {
           "do": "Cari kelipatan",
@@ -116,6 +128,90 @@
           8,
           9
         ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#n# \\div #b#$",
+      "ans": "a",
+      "bad": {
+        "h*10+u": [
+          "a_place",
+          "Saat angka puluhan $#tens_dig#$ lebih kecil dari $#b#$, tulis $0$ di tempat puluhan hasil bagi sebelum menurunkan satuan."
+        ],
+        "a+10": [
+          "",
+          "Karena $#tens_dig#<#b#$, angka puluhan pada hasil bagi adalah $0$, bukan $1$."
+        ]
+      },
+      "let": {
+        "a": "h*100+u",
+        "n": "a*b",
+        "tens_dig": "floor((u*b)/10)"
+      },
+      "where": "u*b>=10 and u*b<100 and h*b<10 and (u*b)//10<b",
+      "first": {
+        "b": 6,
+        "h": 1,
+        "u": 2
+      },
+      "steps": [
+        {
+          "do": "Bagi ratusan",
+          "line": "#h*b#\\div#b#=#h#",
+          "skill": "a_divfact",
+          "why": "Ratusannya habis dibagi $#b#$ tanpa sisa.",
+          "ask": "Berapa hasil $#h*b#\\div#b#$?",
+          "a": "h",
+          "l": "\\text{Ratusan hasil} ="
+        },
+        {
+          "do": "Cek puluhan",
+          "line": "#tens_dig#<#b#\\implies\\text{angka puluhan hasil }=0",
+          "skill": "a_place",
+          "why": "Angka puluhan $#tens_dig#$ lebih kecil dari $#b#$, jadi tulis $0$ di tempat puluhan hasil bagi.",
+          "ask": "Berapa angka puluhan pada hasil baginya?",
+          "a": "0",
+          "l": "\\text{Puluhan hasil} ="
+        },
+        {
+          "do": "Turunkan dan bagi",
+          "line": "#u*b#\\div#b#=#u#",
+          "skill": "a_divfact",
+          "why": "Gabungkan $#tens_dig#$ puluhan dengan angka satuan $#(u*b)%10#$ menjadi $#u*b#$, lalu bagi dengan $#b#$.",
+          "ask": "Berapa hasil $#u*b#\\div#b#$?",
+          "a": "u",
+          "l": "#u*b#\\div#b# ="
+        },
+        {
+          "do": "Susun dan cek",
+          "line": "#n#\\div#b#=#a#\\quad(#a#\\times#b#=#n#)",
+          "skill": "a_mulmulti",
+          "why": "Gabungkan ratusan $#h#$, puluhan $0$, dan satuan $#u#$ menjadi $#a#$.",
+          "ask": "Berapa hasil akhir $#n#\\div#b#$?",
+          "a": "a",
+          "l": "#n#\\div#b# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Ratusan hasil}": "h",
+          "\\text{Puluhan hasil}": "0",
+          "#u*b#\\div#b#": "u",
+          "#n#\\div#b#": "a"
+        }
+      },
+      "params": {
+        "b": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "h": "1..2",
+        "u": "2..9"
       }
     }
   ]

@@ -1,7 +1,8 @@
 {
   "skill": "d_vol_cyl",
-  "idea": "Volume tabung adalah luas alas lingkaran dikali tinggi. Kerucut dengan alas dan tinggi yang sama mengisi sepertiganya. Bola memakai pangkat tiga jari-jari.",
-  "rule": "V_{\\text{tabung}}=\\pi r^2h,\\quad V_{\\text{kerucut}}=\\tfrac13\\pi r^2h,\\quad V_{\\text{bola}}=\\tfrac43\\pi r^3",
+  "idea": "Volume tabung adalah luas alas lingkaran dikali tinggi. Kerucut dengan alas dan tinggi yang sama isinya sepertiga tabung itu. Volume bola memakai pangkat tiga jari-jari.",
+  "rule": "V_{\\text{tabung}}=\\pi r^2h\\qquad V_{\\text{kerucut}}=\\tfrac13\\pi r^2h\\qquad V_{\\text{bola}}=\\tfrac43\\pi r^3",
   "ex": 2,
-  "trap": "Hanya jari-jari yang dipangkatkan, bukan tingginya."
+  "trap": "Pada tabung dan kerucut, hanya jari-jari yang dikuadratkan. Tabung dengan $r=3$ dan $h=5$ volumenya $\\pi\\cdot3^2\\cdot5=45\\pi$.",
+  "fig": "<svg class=\"fig solid\" viewBox=\"0 0 280 138\" role=\"img\"><ellipse class=\"em\" cx=\"48\" cy=\"30\" rx=\"34\" ry=\"9\"/><path class=\"sh\" d=\"M14 30V104A34 9 0 0 0 82 104V30\"/><path class=\"ax d\" d=\"M14 104A34 9 0 0 1 82 104\"/><path class=\"c1\" d=\"M48 104H82\"/><text class=\"lb\" x=\"64\" y=\"99\" text-anchor=\"middle\">r</text><text class=\"lb\" x=\"90\" y=\"72\" text-anchor=\"start\">h</text><path class=\"sh\" d=\"M108 104L142 30L176 104A34 9 0 0 1 108 104\"/><path class=\"ax d\" d=\"M108 104A34 9 0 0 1 176 104\"/><path class=\"ax d\" d=\"M142 30V104\"/><path class=\"c1\" d=\"M142 104H176\"/><text class=\"lb\" x=\"156\" y=\"99\" text-anchor=\"middle\">r</text><text class=\"lb\" x=\"138\" y=\"78\" text-anchor=\"end\">h</text><ellipse class=\"em\" cx=\"236\" cy=\"70\" rx=\"34\" ry=\"34\"/><ellipse class=\"em\" cx=\"236\" cy=\"70\" rx=\"34\" ry=\"8\"/><path class=\"c1\" d=\"M236 70H270\"/><text class=\"lb\" x=\"252\" y=\"65\" text-anchor=\"middle\">r</text></svg>"
 }

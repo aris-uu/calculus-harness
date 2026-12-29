@@ -1,7 +1,7 @@
 {
   "skill": "d_arc",
   "idea": "Dalam radian, besar sudut langsung menyatakan panjang busur dalam satuan jari-jari. Juring mengambil bagian yang sama dari luas lingkaran.",
-  "rule": "s=r\\theta,\\qquad L=\\frac12r^2\\theta",
+  "rule": "\\begin{aligned}s&=\\frac{\\theta}{2\\pi}\\cdot 2\\pi r=r\\theta\\\\L&=\\frac{\\theta}{2\\pi}\\cdot\\pi r^2=\\frac12r^2\\theta\\end{aligned}",
   "trap": "Kedua rumus hanya berlaku kalau $\\theta$ dalam radian.",
   "ex": 1
 }

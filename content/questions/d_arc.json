@@ -18,12 +18,12 @@
       "steps": [
         {
           "do": "Cari bagian putaran",
-          "line": "\\frac{\\pi}{#b#}\\div2\\pi=\\frac{1}{#2*b#}",
+          "line": "\\frac{\\pi}{#b#}\\div(2\\pi)=\\frac{1}{#2*b#}",
           "skill": "a_fr_div",
           "why": "Satu putaran penuh adalah $2\\pi$ radian.",
           "ask": "Sudut itu berapa bagian dari satu putaran?",
           "a": "Rational(1,2*b)",
-          "l": "\\frac{\\pi}{#b#}\\div2\\pi ="
+          "l": "\\frac{\\pi}{#b#}\\div(2\\pi) ="
         },
         {
           "do": "Ambil bagian keliling",
@@ -69,7 +69,7 @@
           "Cek dengan satu putaran, $\\theta=2\\pi$. Rumusmu memberi $2\\pi r^2$. Berapa luas lingkaran sebenarnya?"
         ]
       },
-      "where": "r*t!=8 or r!=2",
+      "where": "r!=2",
       "steps": [
         {
           "do": "Kuadratkan jari-jari",

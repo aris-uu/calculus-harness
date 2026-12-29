@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_frac_cancel_prod",
-  "idea": "Semua faktor di atas dan di bawah terhubung oleh perkalian, jadi boleh dicoret sebelum dikalikan. Pasangkan satu bilangan atas dengan satu bilangan bawah yang punya faktor sama, lalu ulangi.",
-  "rule": "\\frac{24\\times15}{18\\times10}=\\frac{4\\times3}{3\\times2}=2",
+  "idea": "Pembilang dan penyebutnya berupa perkalian, jadi faktor yang sama boleh dicoret sebelum dikalikan. Ambil satu bilangan di atas dan satu di bawah, bagi keduanya dengan faktor yang sama, lalu ulangi.",
+  "rule": "\\frac{24\\times15}{18\\times10}=\\frac{4\\times3}{3\\times2} \\qquad \\frac{4\\times3}{3\\times2}=\\frac{4}{2}=2",
   "ex": 1,
   "trap": "Mencoret hanya berlaku untuk perkalian. Pada $\\frac{24+15}{18+10}$, $24$ dan $18$ tidak boleh dicoret."
 }

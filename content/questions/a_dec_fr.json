@@ -17,7 +17,7 @@
       },
       "form": "lowest",
       "let": {
-        "D": "10 if b==5 else 1000 if b==8 else 100"
+        "D": "10 if b==5 else 1000 if b in (8,40) else 100"
       },
       "where": "gcd(a,b)==1 and a<b",
       "steps": [
@@ -58,21 +58,20 @@
       },
       "params": {
         "a": [
-          1,
-          2,
           3,
-          4,
           7,
           9,
           11,
-          13
+          13,
+          17,
+          19,
+          23
         ],
         "b": [
-          4,
-          5,
           8,
           20,
           25,
+          40,
           50
         ]
       }
@@ -82,9 +81,13 @@
       "prompt": "Ubah $\\dfrac{#a#}{#b#}$ menjadi desimal.",
       "ans": "Rational(a,b)",
       "bad": {
-        "Rational(a,10)+Rational(b,100)": [
+        "Rational(a,10)+Rational(b,100) if a<10 and b<10 else nan": [
           "",
-          "Garis pecahan menyatakan pembagian. Coba kalikan desimalmu dengan $#b#$. Apakah hasilnya $#a#$?"
+          "Garis pecahan berarti pembagian, bukan menempelkan kedua angka. Coba kalikan desimalmu dengan $#b#$."
+        ],
+        "Rational(a,10)+Rational(b,1000) if a<10 and b>=10 else nan": [
+          "",
+          "Garis pecahan berarti pembagian, bukan menempelkan angka pembilang dan penyebut. Ubah penyebutnya ke $#D#$."
         ],
         "Rational(b,a)": [
           "",
@@ -93,7 +96,7 @@
       },
       "form": "decimal",
       "let": {
-        "D": "10 if b==5 else 1000 if b==8 else 100"
+        "D": "10 if b==5 else 1000 if b in (8,40) else 100"
       },
       "where": "gcd(a,b)==1 and a<b",
       "steps": [
@@ -110,7 +113,7 @@
           "do": "Sesuaikan pembilang",
           "line": "\\frac{#a#}{#b#}=\\frac{#a*D/b#}{#D#}",
           "skill": "a_fr_equiv",
-          "why": "Mengalikan pembilang dan penyebut dengan $#D/b#$ menjaga perbandingan.",
+          "why": "Mengalikan pembilang dan penyebut dengan $#D/b#$ menjaga nilai pecahan.",
           "ask": "Berapa pembilang setelah dikalikan faktor yang sama?",
           "a": "a*D/b",
           "l": "\\text{Pembilang baru} ="
@@ -134,21 +137,20 @@
       },
       "params": {
         "a": [
-          1,
-          2,
           3,
-          4,
           7,
           9,
           11,
-          13
+          13,
+          17,
+          19,
+          23
         ],
         "b": [
-          4,
-          5,
           8,
           20,
           25,
+          40,
           50
         ]
       }

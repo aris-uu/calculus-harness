@@ -24,10 +24,17 @@
           "ask": "Apa arti tanda minus pada pangkat?"
         },
         {
-          "do": "Hitung pangkatnya",
+          "do": "Hitung penyebutnya",
           "skill": "a_pow",
           "why": "Penyebutnya pangkat biasa.",
-          "ask": "Berapa nilai penyebutnya?",
+          "ask": "Berapa $#a#^{#n#}$?",
+          "a": "a**n",
+          "l": "#a#^{#n#} ="
+        },
+        {
+          "do": "Tulis pecahannya",
+          "why": "$1$ tetap di pembilang. Hasilnya positif.",
+          "ask": "Jadi berapa $#a#^{-#n#}$?",
           "a": "Rational(1,a**n)",
           "l": "#a#^{-#n#} ="
         }
@@ -59,18 +66,25 @@
       "steps": [
         {
           "do": "Balik pecahannya",
-          "line": "\\left(\\frac{#a#}{#b#}\\right)^{-2}=\\left(\\frac{#b#}{#a#}\\right)^{2}",
-          "skill": "a_fr_div",
-          "why": "$1$ dibagi $\\frac{#a#}{#b#}$ sama dengan $\\frac{#b#}{#a#}$.",
-          "ask": "Apa kebalikan dari pecahan ini?"
+          "skill": "a_fr_recip",
+          "why": "$1$ dibagi $\\frac{#a#}{#b#}$ sama dengan $#Rational(b,a)#$.",
+          "ask": "Berapa kebalikan dari $\\frac{#a#}{#b#}$?",
+          "a": "Rational(b,a)",
+          "l": "\\left(\\frac{#a#}{#b#}\\right)^{-1} ="
+        },
+        {
+          "do": "Pakai pangkat positif",
+          "line": "\\left(\\frac{#a#}{#b#}\\right)^{-2}=\\left(#Rational(b,a)#\\right)^{2}",
+          "why": "Tanda minus pada pangkat sudah dipakai untuk membalik pecahannya.",
+          "ask": "Pangkat berapa yang tersisa setelah pecahannya dibalik?"
         },
         {
           "do": "Kuadratkan",
-          "line": "\\frac{#b#^2}{#a#^2}=#Rational(b*b,a*a)#",
           "skill": "a_pow_frac",
           "why": "Pembilang dan penyebut sama-sama dikuadratkan.",
           "ask": "Berapa kuadrat pecahan yang sudah dibalik?",
-          "a": "Rational(b**2,a**2)"
+          "a": "Rational(b**2,a**2)",
+          "l": "\\left(#Rational(b,a)#\\right)^{2} ="
         }
       ],
       "params": {

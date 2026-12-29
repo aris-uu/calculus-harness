@@ -1,1 +1,1 @@
-{"idea":"Kerjakan isi kurung lebih dulu, lalu pangkat. Kerjakan kali dan bagi dari kiri ke kanan, baru tambah dan kurang dari kiri ke kanan.","ex":"a_order.1","rule":"12\\div3\\times2=4\\times2=8","trap":"Kali dan bagi setara. Urutannya mengikuti letaknya."}
+{"idea":"Kerjakan isi kurung lebih dulu. Setelah itu kerjakan kali dan bagi dari kiri ke kanan, baru tambah dan kurang dari kiri ke kanan.","ex":"a_order.1","rule":"12\\div3\\times2=4\\times2=8,\\qquad 12-5+2=7+2=9","trap":"Kali dan bagi setara, begitu juga tambah dan kurang. Jika setara, kerjakan dari kiri ke kanan."}

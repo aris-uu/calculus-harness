@@ -21,10 +21,10 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $#P#n-n$",
+          "do": "Kurangi satu kelompok",
           "boxes": "[[P*n]]-[[n]]",
-          "why": "$#P-1#$ kelompok itu $#P#$ kelompok dikurangi satu.",
-          "ask": "$n$ di sini $#n#$."
+          "why": "$#P-1#$ kelompok sama dengan $#P#$ kelompok dikurangi satu kelompok.",
+          "ask": "Berapa $#P#\\times#n#$? Lalu berapa isi satu kelompok yang dikurangkan?"
         },
         {
           "do": "Kurangkan",
@@ -87,10 +87,10 @@
       },
       "steps": [
         {
-          "do": "Tulis sebagai $#P#n-n$",
+          "do": "Kurangi satu kelompok",
           "boxes": "[[P*n]]-[[n]]",
-          "why": "$#P-1#$ kelompok itu $#P#$ kelompok dikurangi satu.",
-          "ask": "$n$ di sini $#n#$."
+          "why": "$#P-1#$ kelompok sama dengan $#P#$ kelompok dikurangi satu kelompok.",
+          "ask": "Berapa $#P#\\times#n#$? Lalu berapa isi satu kelompok yang dikurangkan?"
         },
         {
           "do": "Kurangkan",

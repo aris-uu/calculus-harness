@@ -44,6 +44,9 @@
           "l": "\\cos\\left(#t#\\right) ="
         }
       ],
+      "first": {
+        "k": 2
+      },
       "params": {
         "k": "-4..6"
       }
@@ -91,6 +94,9 @@
           "l": "\\sin\\left(#t#\\right) ="
         }
       ],
+      "first": {
+        "k": 1
+      },
       "params": {
         "k": "-4..6"
       }

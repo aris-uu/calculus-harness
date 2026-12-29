@@ -17,10 +17,10 @@
       },
       "steps": [
         {
-          "do": "Gandakan satu, bagi dua yang lain",
+          "do": "Gandakan dan bagi dua",
           "boxes": "[[2*a]]\\times[[b/2]]",
-          "why": "Angka $2$ berpindah dari satu faktor ke faktor lain, jadi hasil kalinya tetap.",
-          "ask": "Faktor yang berakhiran $5$ dikali $2$."
+          "why": "Faktor $2$ dari $#b#$ berpindah ke $#a#$, jadi hasil kalinya tetap.",
+          "ask": "$#a#$ dikali $2$, dan $#b#$ dibagi $2$."
         },
         {
           "do": "Kalikan",
@@ -74,10 +74,10 @@
       },
       "steps": [
         {
-          "do": "Gandakan satu, bagi dua yang lain",
+          "do": "Gandakan dan bagi dua",
           "boxes": "[[10]]\\times[[n/2]]",
-          "why": "Angka $2$ berpindah dari $#n#$ ke $5$, jadi hasil kalinya tetap.",
-          "ask": "$5$ dikali $2$."
+          "why": "Faktor $2$ dari $#n#$ berpindah ke $5$, jadi hasil kalinya tetap.",
+          "ask": "$5$ dikali $2$, dan $#n#$ dibagi $2$."
         },
         {
           "do": "Kalikan sepuluh",

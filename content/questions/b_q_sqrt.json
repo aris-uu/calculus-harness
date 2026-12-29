@@ -128,6 +128,159 @@
         "a": "1..6",
         "b": "2..7"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $x^2 = #c#$",
+      "ans": [
+        "sqrt(c)",
+        "-sqrt(c)"
+      ],
+      "bad": {
+        "Rational(c,2)": [
+          "",
+          "Kamu membagi dua. $x^2$ berarti $x\\cdot x$, bukan $2x$."
+        ],
+        "c": [
+          "a_sqrt",
+          "Itu nilai $x^2$. Yang ditanya $x$."
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "steps": [
+        {
+          "do": "Ambil akar positif",
+          "skill": "b_rad_simp",
+          "why": "$#c#$ tidak punya faktor kuadrat selain $1$, jadi akarnya tidak bisa disederhanakan.",
+          "ask": "Bilangan positif apa yang kuadratnya $#c#$?",
+          "a": "sqrt(c)",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Ambil lawannya",
+          "skill": "a_pow_neg",
+          "why": "Kuadrat bilangan negatif juga positif.",
+          "ask": "Bilangan lain apa yang kuadratnya juga $#c#$?",
+          "a": "-sqrt(c)",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "sqrt(c)",
+            "-sqrt(c)"
+          ]
+        ]
+      },
+      "params": {
+        "c": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          10,
+          11,
+          13,
+          14,
+          15,
+          17,
+          19
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa banyak penyelesaian real dari $(x - #a#)^2 = #r[0]#$?",
+      "right": "#s:r[1]#",
+      "wrongs": [
+        [
+          "#s:r[2]#",
+          "",
+          "#s:r[4]#"
+        ],
+        [
+          "#s:r[3]#",
+          "",
+          "#s:r[5]#"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Lihat ruas kanannya",
+          "line": "(x-#a#)^2=#r[0]#",
+          "why": "Kuadrat bilangan real tidak pernah negatif.",
+          "ask": "Positif, nol, atau negatifkah ruas kanannya?"
+        },
+        {
+          "do": "Hitung penyelesaiannya",
+          "line": "#s:r[6]#",
+          "skill": "a_sqrt",
+          "why": "#s:r[7]#",
+          "ask": "Berapa bilangan yang kuadratnya $#r[0]#$?"
+        }
+      ],
+      "params": {
+        "a": "1..8",
+        "r": [
+          [
+            9,
+            "Dua",
+            "Satu",
+            "Tidak ada",
+            "Satu penyelesaian muncul kalau ruas kanannya nol.",
+            "Ruas kanannya positif. Adakah bilangan yang kuadratnya sebesar itu?",
+            "\\text{isi kurung positif atau negatif: dua}",
+            "Dua bilangan yang berlawanan punya kuadrat yang sama."
+          ],
+          [
+            16,
+            "Dua",
+            "Satu",
+            "Tidak ada",
+            "Satu penyelesaian muncul kalau ruas kanannya nol.",
+            "Ruas kanannya positif. Adakah bilangan yang kuadratnya sebesar itu?",
+            "\\text{isi kurung positif atau negatif: dua}",
+            "Dua bilangan yang berlawanan punya kuadrat yang sama."
+          ],
+          [
+            0,
+            "Satu",
+            "Dua",
+            "Tidak ada",
+            "Akar positif dan akar negatif dari nol sama. Jadi ada berapa bilangan?",
+            "Bisakah isi kurungnya nol?",
+            "\\text{isi kurung harus nol: satu}",
+            "Hanya nol yang kuadratnya nol."
+          ],
+          [
+            -4,
+            "Tidak ada",
+            "Dua",
+            "Satu",
+            "Dua penyelesaian muncul kalau ruas kanannya positif.",
+            "Satu penyelesaian muncul kalau ruas kanannya nol.",
+            "\\text{kuadrat tidak mungkin negatif: tidak ada}",
+            "Tidak ada bilangan real yang kuadratnya negatif."
+          ],
+          [
+            -9,
+            "Tidak ada",
+            "Dua",
+            "Satu",
+            "Dua penyelesaian muncul kalau ruas kanannya positif.",
+            "Satu penyelesaian muncul kalau ruas kanannya nol.",
+            "\\text{kuadrat tidak mungkin negatif: tidak ada}",
+            "Tidak ada bilangan real yang kuadratnya negatif."
+          ]
+        ]
+      }
     }
   ]
 }

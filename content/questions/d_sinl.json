@@ -3,35 +3,47 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Berapa luas segitiga dengan dua sisi $#a#$ dan $#b#$ yang mengapit sudut $30^\\circ$?",
-      "ans": "Rational(a*b,4)",
+      "prompt": "Berapa luas segitiga dengan dua sisi $#a#$ dan $#b#$ yang mengapit sudut $#t#^\\circ$?",
+      "ans": "a*b*sin(t*pi/180)/2",
       "bad": {
         "Rational(a*b,2)": [
           "",
-          "Itu luas kalau kedua sisi saling tegak lurus. Berapa tingginya kalau sudutnya $30^\\circ$?"
+          "Itu luas kalau kedua sisi saling tegak lurus. Berapa tingginya kalau sudutnya $#t#^\\circ$?"
         ],
-        "a*b*sqrt(3)/4": [
+        "a*b*abs(cos(t*pi/180))/2": [
           "d_special",
-          "Itu memakai $\\cos30^\\circ$. Tingginya ada di depan sudut $30^\\circ$."
+          "Itu memakai $\\cos#t#^\\circ$. Tingginya ada di depan sudut, jadi pakai sinus."
+        ],
+        "a*b*s if s!=1/2 else nan": [
+          "d_area",
+          "Itu alas kali tinggi. Segitiga mengisi separuhnya."
         ]
       },
       "steps": [
         {
+          "do": "Cari sinusnya",
+          "skill": "d_ref",
+          "why": "Sudut yang dipakai adalah sudut yang diapit kedua sisi.",
+          "ask": "Berapa $\\sin#t#^\\circ$?",
+          "a": "s",
+          "l": "\\sin#t#^\\circ ="
+        },
+        {
           "do": "Cari tingginya",
-          "line": "t=#b#\\sin30^\\circ=#b/2#",
+          "line": "t=#b#\\cdot#s#=#b*s#",
           "skill": "d_solve",
-          "why": "Sisi $#b#$ menjadi sisi miring, dan tingginya ada di depan sudut $30^\\circ$.",
+          "why": "Jadikan sisi $#a#$ alas. Garis tinggi dari ujung sisi $#b#$ membentuk segitiga siku-siku dengan sisi miring $#b#$. Pada sudut tumpul, garis itu jatuh di perpanjangan alas.",
           "ask": "Kalau sisi $#a#$ menjadi alas, berapa tingginya?",
-          "a": "Rational(b,2)",
+          "a": "b*s",
           "l": "t ="
         },
         {
           "do": "Hitung luas",
-          "line": "L=\\frac12\\cdot#a#\\cdot#b/2#=#a*b/4#",
+          "line": "L=\\frac12\\cdot#a#\\cdot#b*s#=#a*b*s/2#",
           "skill": "d_area",
           "why": "Secara umum, $L=\\frac12ab\\sin C$.",
           "ask": "Berapa setengah alas kali tinggi?",
-          "a": "Rational(a*b,4)",
+          "a": "a*b*s/2",
           "l": "L ="
         }
       ],
@@ -49,7 +61,16 @@
           7,
           9,
           10
+        ],
+        "t": [
+          30,
+          60,
+          120,
+          150
         ]
+      },
+      "let": {
+        "s": "sin(t*pi/180)"
       }
     },
     {
@@ -68,25 +89,41 @@
       },
       "steps": [
         {
-          "do": "Susun perbandingan",
+          "do": "Pasangkan sisi dan sudut",
           "line": "\\frac{b}{\\sin #r[1]#^\\circ}=\\frac{#a#}{\\sin #r[0]#^\\circ}",
           "skill": "a_proportion",
-          "why": "Setiap sisi dibagi sinus sudut di depannya.",
+          "why": "$#a#$ ada di depan sudut $#r[0]#^\\circ$, dan $b$ di depan sudut $#r[1]#^\\circ$.",
           "ask": "Sisi mana berpasangan dengan sudut mana?"
         },
         {
-          "do": "Cari kedua sinus",
-          "line": "\\sin #r[0]#^\\circ=#sin(r[0]*pi/180)#,\\quad\\sin #r[1]#^\\circ=#sin(r[1]*pi/180)#",
+          "do": "Cari sinus sudut A",
           "skill": "d_ref",
-          "why": "Keduanya sudut istimewa.",
-          "ask": "Berapa sinus kedua sudut itu?"
+          "why": "Ini sinus sudut di depan sisi $#a#$.",
+          "ask": "Berapa $\\sin #r[0]#^\\circ$?",
+          "a": "u",
+          "l": "\\sin #r[0]#^\\circ ="
+        },
+        {
+          "do": "Cari sinus sudut B",
+          "skill": "d_ref",
+          "why": "Ini sinus sudut di depan sisi $b$.",
+          "ask": "Berapa $\\sin #r[1]#^\\circ$?",
+          "a": "v",
+          "l": "\\sin #r[1]#^\\circ ="
         },
         {
           "do": "Bebaskan b",
-          "line": "b=#a#\\cdot\\frac{\\sin #r[1]#^\\circ}{\\sin #r[0]#^\\circ}=#a*r[2]#",
+          "line": "b=\\frac{#a#\\sin #r[1]#^\\circ}{\\sin #r[0]#^\\circ}",
           "skill": "b_formula",
-          "why": "Kalikan kedua ruas dengan $\\sin #r[1]#^\\circ$, lalu bagi kedua pecahannya.",
-          "ask": "Berapa $b$ setelah kedua ruas dikalikan?",
+          "why": "Kalikan kedua ruas dengan $\\sin #r[1]#^\\circ$.",
+          "ask": "Bagaimana $b$ dibuat berdiri sendiri?"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "line": "b=#a#\\cdot#v#\\div#u#=#a*r[2]#",
+          "skill": "a_fr_div",
+          "why": "Membagi dengan pecahan sama dengan mengalikan kebalikannya.",
+          "ask": "Berapa panjang $b$?",
           "a": "a*r[2]",
           "l": "b ="
         }
@@ -130,6 +167,10 @@
             }
           ]
         ]
+      },
+      "let": {
+        "u": "sin(r[0]*pi/180)",
+        "v": "sin(r[1]*pi/180)"
       }
     }
   ]

@@ -2,6 +2,6 @@
   "skill": "b_zero",
   "idea": "Hasil kali bernilai nol hanya kalau paling tidak satu faktornya nol. Jadi satu persamaan dengan dua faktor bisa dipecah menjadi dua persamaan kecil.",
   "rule": "AB=0\\ \\Longleftrightarrow\\ A=0\\ \\text{ atau }\\ B=0",
-  "trap": "Ini hanya berlaku untuk nol. Dari $AB=6$ kita belum tahu apa-apa tentang $A$.",
-  "ex": 1
+  "trap": "Ini hanya berlaku untuk nol. Dari $AB=6$, nilai $A$ dan $B$ masing-masing belum bisa ditentukan.",
+  "ex": 2
 }

@@ -25,15 +25,24 @@
           "do": "Baca dua titik",
           "line": "(0,1),\\quad (#d#,#1+n#)",
           "skill": "c_coord",
-          "why": "Titik kiri berada tepat pada sumbu-$y$.",
-          "ask": "Apa koordinat kedua titik penuh?"
+          "why": "Kedua titik itu tepat di perpotongan garis kisi.",
+          "ask": "Berapa koordinat dua titik yang ditandai?"
         },
         {
-          "do": "Bandingkan perubahan",
-          "line": "m=\\frac{#1+n#-1}{#d#-0}=#Rational(n,d)#",
+          "do": "Hitung naik atau turun",
+          "line": "\\Delta y=#1+n#-1=#n#",
           "skill": "c_slope",
-          "why": "Perubahan tingginya $#n#$ untuk $#d#$ langkah ke kanan.",
-          "ask": "Berapa perubahan tinggi per langkah ke kanan?",
+          "why": "Kalau garis turun ke kanan, hasilnya negatif.",
+          "ask": "Dari titik kiri ke titik kanan, berapa perubahan $y$?",
+          "a": "n",
+          "l": "\\Delta y ="
+        },
+        {
+          "do": "Bagi dengan langkah ke kanan",
+          "line": "m=\\frac{\\Delta y}{\\Delta x}=\\frac{#n#}{#d#}=#Rational(n,d)#",
+          "skill": "c_slope",
+          "why": "Dari titik kiri ke titik kanan ada $#d#$ satuan ke kanan.",
+          "ask": "Berapa perubahan $y$ dibagi perubahan $x$?",
           "a": "Rational(n,d)",
           "l": "m ="
         }

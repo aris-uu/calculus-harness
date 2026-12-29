@@ -4,69 +4,530 @@
     {
       "kind": "mc",
       "prompt": "Faktorisasi prima dari $#n#$ adalah",
-      "right": "$2^{#a#} \\times 3^{#b#} \\times #c#$",
+      "right": "$#s:r[4]#$",
       "wrongs": [
         [
-          "$2^{#b+2#} \\times 3^{#a#} \\times #c#$",
+          "$#s:r[5]#$",
           "",
-          "Hitung berapa kali $#n#$ bisa dibagi $2$ berturut-turut sebelum hasilnya ganjil."
+          "Hitung berapa kali $#n#$ bisa dibagi $2$ berturut-turut. Sebanyak itulah pangkat $2$."
         ],
         [
-          "$#2**a# \\times #3**b*c#$",
+          "$#2**a# \\times #p**b#$",
           "",
-          "Hasil kalinya sudah sesuai. Apakah $#2**a#$ sendiri prima?"
+          "Hasil kalinya sudah $#n#$, tetapi masih ada faktor yang bisa dipecah. Mana yang belum prima?"
         ],
         [
-          "$2 \\times 3 \\times #c#$",
+          "$2 \\times #p#$",
           "",
-          "Jenis faktor primanya sudah sesuai. Cek berapa kali setiap faktor muncul."
+          "Bilangan primanya sudah sesuai. Hasil kalinya baru $#2*p#$, jadi ada yang muncul lebih dari sekali."
         ]
       ],
       "let": {
-        "n": "2**a*3**b*c"
+        "n": "r[0]",
+        "a": "r[1]",
+        "p": "r[2]",
+        "b": "r[3]"
       },
-      "where": "a!=b and 2**a*3**b*c<1200",
       "steps": [
         {
-          "do": "Keluarkan faktor dua",
-          "line": "#n#\\div#2**a#=#3**b*c#",
+          "do": "Bagi dengan $2$ sampai ganjil",
+          "line": "#n#=#product_text(2,a,False)#\\times#p**b#",
           "skill": "a_divlong",
-          "why": "Pembagian dengan $#2**a#=2^{#a#}$ mewakili $#a#$ kali pembagian dengan $2$. Sisanya berupa bilangan ganjil.",
-          "ask": "Berapa kali bisa dibagi dua berturut-turut?",
-          "a": "3**b*c",
-          "l": "#n#\\div#2**a# ="
+          "why": "Setiap pembagian dengan $2$ mengeluarkan satu faktor $2$. Berhenti saat hasilnya ganjil, yaitu $#p**b#$.",
+          "ask": "Berapa kali $#n#$ bisa dibagi $2$ berturut-turut?",
+          "a": "a",
+          "l": "\\text{Banyak faktor }2 ="
         },
         {
-          "do": "Keluarkan faktor tiga",
-          "line": "#3**b*c#\\div#3**b#=#c#",
-          "skill": "a_divlong",
-          "why": "Membagi dengan $#3**b#=3^{#b#}$ menyisakan $#c#$, yang sudah prima.",
-          "ask": "Berapa kali hasil tadi bisa dibagi tiga?",
-          "a": "c",
-          "l": "#3**b*c#\\div#3**b# ="
+          "do": "Pecah $#p**b#$",
+          "line": "#n#=#product_text(2,a,False)#\\times#product_text(p,b,False)#",
+          "why": "$#p#$ sudah prima, jadi tidak perlu dipecah lagi.",
+          "ask": "Berapa banyak faktor $#p#$ di dalam $#p**b#$?",
+          "a": "b",
+          "l": "\\text{Banyak faktor }#p# ="
         },
         {
-          "do": "Catat pengulangan",
-          "line": "#n#=2^{#a#}\\times3^{#b#}\\times#c#",
-          "why": "Perkalian mengembalikan setiap faktor yang tadi dikeluarkan.",
-          "ask": "Bagaimana menulis semua faktor beserta banyaknya?"
+          "do": "Tulis dengan pangkat",
+          "line": "#n#=#s:r[4]#",
+          "why": "Pangkat $2$ dan pangkat $#p#$ adalah banyaknya faktor tadi. Hasil kalinya harus kembali ke $#n#$.",
+          "ask": "Kalikan kembali. Berapa hasil $#s:r[4]#$?",
+          "a": "n",
+          "l": "#s:r[4]# ="
         }
       ],
       "params": {
-        "a": [
-          2,
+        "r": [
+          [
+            18,
+            1,
+            3,
+            2,
+            "2 \\times 3^{2}",
+            "2^{2} \\times 3"
+          ],
+          [
+            54,
+            1,
+            3,
+            3,
+            "2 \\times 3^{3}",
+            "2^{3} \\times 3"
+          ],
+          [
+            12,
+            2,
+            3,
+            1,
+            "2^{2} \\times 3",
+            "2 \\times 3^{2}"
+          ],
+          [
+            108,
+            2,
+            3,
+            3,
+            "2^{2} \\times 3^{3}",
+            "2^{3} \\times 3^{2}"
+          ],
+          [
+            24,
+            3,
+            3,
+            1,
+            "2^{3} \\times 3",
+            "2 \\times 3^{3}"
+          ],
+          [
+            72,
+            3,
+            3,
+            2,
+            "2^{3} \\times 3^{2}",
+            "2^{2} \\times 3^{3}"
+          ],
+          [
+            48,
+            4,
+            3,
+            1,
+            "2^{4} \\times 3",
+            "2 \\times 3^{4}"
+          ],
+          [
+            144,
+            4,
+            3,
+            2,
+            "2^{4} \\times 3^{2}",
+            "2^{2} \\times 3^{4}"
+          ],
+          [
+            96,
+            5,
+            3,
+            1,
+            "2^{5} \\times 3",
+            "2 \\times 3^{5}"
+          ],
+          [
+            50,
+            1,
+            5,
+            2,
+            "2 \\times 5^{2}",
+            "2^{2} \\times 5"
+          ],
+          [
+            20,
+            2,
+            5,
+            1,
+            "2^{2} \\times 5",
+            "2 \\times 5^{2}"
+          ],
+          [
+            40,
+            3,
+            5,
+            1,
+            "2^{3} \\times 5",
+            "2 \\times 5^{3}"
+          ],
+          [
+            80,
+            4,
+            5,
+            1,
+            "2^{4} \\times 5",
+            "2 \\times 5^{4}"
+          ],
+          [
+            98,
+            1,
+            7,
+            2,
+            "2 \\times 7^{2}",
+            "2^{2} \\times 7"
+          ],
+          [
+            28,
+            2,
+            7,
+            1,
+            "2^{2} \\times 7",
+            "2 \\times 7^{2}"
+          ],
+          [
+            56,
+            3,
+            7,
+            1,
+            "2^{3} \\times 7",
+            "2 \\times 7^{3}"
+          ],
+          [
+            112,
+            4,
+            7,
+            1,
+            "2^{4} \\times 7",
+            "2 \\times 7^{4}"
+          ]
+        ]
+      },
+      "first": {
+        "r": [
+          72,
           3,
-          4
-        ],
-        "b": [
+          3,
           2,
-          3
+          "2^{3} \\times 3^{2}",
+          "2^{2} \\times 3^{3}"
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tulisan mana yang semua faktornya sudah prima?",
+      "right": "$#n#=#s:r[1]#$",
+      "wrongs": [
+        [
+          "$#n#=#r[2][0]#\\times#r[2][1]#$",
+          "",
+          "Hasil kalinya sudah sesuai, tetapi $#r[2][1]#$ masih bisa dibagi $#r[2][2]#$."
         ],
-        "c": [
-          5,
-          7,
-          11,
-          13
+        [
+          "$#n#=#r[3][0]#\\times#r[3][1]#$",
+          "",
+          "Coba bagi $#r[3][1]#$ dengan $#r[3][2]#$. Hasilnya $#Rational(r[3][1],r[3][2])#$, jadi $#r[3][1]#$ belum prima."
+        ],
+        [
+          "$#n#=#r[4][0]#\\times#r[4][1]#$",
+          "",
+          "$2$ sudah prima. Bagaimana dengan $#r[4][1]#$?"
+        ]
+      ],
+      "let": {
+        "n": "r[0]",
+        "h": "r[4][1]",
+        "k": "r[4][2]"
+      },
+      "steps": [
+        {
+          "do": "Keluarkan faktor $2$",
+          "skill": "a_divlong",
+          "why": "$#n#$ genap, jadi $2$ pasti salah satu faktor primanya.",
+          "ask": "Berapa $#n#\\div2$?",
+          "line": "#n#=2\\times#h#",
+          "a": "h",
+          "l": "#n#\\div2 ="
+        },
+        {
+          "do": "Pecah sisanya",
+          "skill": "a_divlong",
+          "why": "$#h#$ belum prima, jadi harus dipecah lagi.",
+          "ask": "Prima terkecil yang membagi $#h#$ adalah $#k#$. Berapa $#h#\\div#k#$?",
+          "line": "#h#=#k#\\times#h/k#",
+          "a": "h/k",
+          "l": "#h#\\div#k# ="
+        },
+        {
+          "do": "Lanjutkan sampai semuanya prima",
+          "line": "#n#=#s:r[1]#",
+          "why": "Sekarang setiap faktornya prima. Faktor yang sama ditulis dengan pangkat.",
+          "ask": "Apakah masih ada faktor yang bisa dipecah?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            60,
+            "2^{2} \\times 3 \\times 5",
+            [
+              4,
+              15,
+              3
+            ],
+            [
+              6,
+              10,
+              2
+            ],
+            [
+              2,
+              30,
+              2
+            ]
+          ],
+          [
+            84,
+            "2^{2} \\times 3 \\times 7",
+            [
+              4,
+              21,
+              3
+            ],
+            [
+              6,
+              14,
+              2
+            ],
+            [
+              2,
+              42,
+              2
+            ]
+          ],
+          [
+            90,
+            "2 \\times 3^{2} \\times 5",
+            [
+              9,
+              10,
+              2
+            ],
+            [
+              6,
+              15,
+              3
+            ],
+            [
+              2,
+              45,
+              3
+            ]
+          ],
+          [
+            126,
+            "2 \\times 3^{2} \\times 7",
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              6,
+              21,
+              3
+            ],
+            [
+              2,
+              63,
+              3
+            ]
+          ],
+          [
+            132,
+            "2^{2} \\times 3 \\times 11",
+            [
+              4,
+              33,
+              3
+            ],
+            [
+              6,
+              22,
+              2
+            ],
+            [
+              2,
+              66,
+              2
+            ]
+          ],
+          [
+            140,
+            "2^{2} \\times 5 \\times 7",
+            [
+              4,
+              35,
+              5
+            ],
+            [
+              10,
+              14,
+              2
+            ],
+            [
+              2,
+              70,
+              2
+            ]
+          ],
+          [
+            150,
+            "2 \\times 3 \\times 5^{2}",
+            [
+              6,
+              25,
+              5
+            ],
+            [
+              10,
+              15,
+              3
+            ],
+            [
+              2,
+              75,
+              3
+            ]
+          ],
+          [
+            40,
+            "2^{3} \\times 5",
+            [
+              4,
+              10,
+              2
+            ],
+            [
+              5,
+              8,
+              2
+            ],
+            [
+              2,
+              20,
+              2
+            ]
+          ],
+          [
+            36,
+            "2^{2} \\times 3^{2}",
+            [
+              4,
+              9,
+              3
+            ],
+            [
+              3,
+              12,
+              2
+            ],
+            [
+              2,
+              18,
+              2
+            ]
+          ],
+          [
+            72,
+            "2^{3} \\times 3^{2}",
+            [
+              8,
+              9,
+              3
+            ],
+            [
+              6,
+              12,
+              2
+            ],
+            [
+              2,
+              36,
+              2
+            ]
+          ],
+          [
+            48,
+            "2^{4} \\times 3",
+            [
+              6,
+              8,
+              2
+            ],
+            [
+              3,
+              16,
+              2
+            ],
+            [
+              2,
+              24,
+              2
+            ]
+          ],
+          [
+            120,
+            "2^{3} \\times 3 \\times 5",
+            [
+              8,
+              15,
+              3
+            ],
+            [
+              10,
+              12,
+              2
+            ],
+            [
+              2,
+              60,
+              2
+            ]
+          ],
+          [
+            100,
+            "2^{2} \\times 5^{2}",
+            [
+              4,
+              25,
+              5
+            ],
+            [
+              5,
+              20,
+              2
+            ],
+            [
+              2,
+              50,
+              2
+            ]
+          ]
+        ]
+      },
+      "first": {
+        "r": [
+          60,
+          "2^{2} \\times 3 \\times 5",
+          [
+            4,
+            15,
+            3
+          ],
+          [
+            6,
+            10,
+            2
+          ],
+          [
+            2,
+            30,
+            2
+          ]
         ]
       }
     }

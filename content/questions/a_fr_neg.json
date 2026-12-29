@@ -15,46 +15,62 @@
           "Tanda negatif sudah sesuai. Apakah ukuran potongannya sudah sama saat pembilang digabung?"
         ]
       },
-      "where": "a<b",
+      "let": {
+        "a": "pair[0]",
+        "b": "pair[1]",
+        "L": "pair[2]"
+      },
       "steps": [
         {
-          "do": "Samakan penyebut",
-          "line": "-\\frac1{#a#}-\\frac1{#b#}=\\frac{-#b#}{#a*b#}-\\frac{#a#}{#a*b#}",
-          "skill": "a_fr_add",
-          "why": "Kalikan pecahan pertama dengan $#b#/#b#$ dan kedua dengan $#a#/#a#$. Keduanya bernilai satu.",
-          "ask": "Apa penyebut yang bisa dipakai bersama?",
-          "a": "a*b",
-          "l": "\\text{Penyebut bersama} ="
+          "do": "Cari KPK penyebut",
+          "line": "\\operatorname{KPK}(#a#,#b#)=#L#",
+          "skill": "a_fr_lcd",
+          "why": "Samakan kedua penyebut ke kelipatan persekutuan terkecilnya.",
+          "ask": "Berapa KPK dari $#a#$ dan $#b#$?",
+          "a": "L",
+          "l": "\\operatorname{KPK}(#a#,#b#) ="
         },
         {
-          "do": "Kurangi pembilang",
-          "line": "-#b#-#a#=-#b+a#",
+          "do": "Samakan penyebut dan kurangi",
+          "line": "-\\frac{#L/a#}{#L#}-\\frac{#L/b#}{#L#}=\\frac{-#L/a#-#L/b#}{#L#}",
           "skill": "a_neg_sub",
-          "why": "Mulai di kiri nol lalu bergerak makin ke kiri.",
-          "ask": "Berapa hasil mengurangi $-#b#$ dengan $#a#$?",
-          "a": "-b-a",
-          "l": "-#b#-#a# ="
+          "why": "Mulai di $-#L/a#$ lalu berkurang $#L/b#$ lagi ke arah kiri.",
+          "ask": "Berapa pembilang barunya, yaitu $-#L/a#-#L/b#$?",
+          "a": "-L/a-L/b",
+          "l": "-#L/a#-#L/b# ="
         },
         {
-          "do": "Tulis hasil",
-          "line": "\\frac{-#b+a#}{#a*b#}=#-(b+a)/(a*b)#",
+          "do": "Tulis dan sederhanakan",
+          "line": "\\frac{-#L/a#-#L/b#}{#L#}=#-Rational(1,a)-Rational(1,b)#",
           "skill": "a_fr_sign",
-          "why": "Penyebut positif, jadi tanda negatif pembilang menjadi tanda pecahan.",
-          "ask": "Berapa nilai seluruh selisih?",
+          "why": "Penyebut positif, jadi tanda negatif pembilang menjadi tanda pecahan, lalu sederhanakan bila perlu.",
+          "ask": "Berapa hasil akhirnya dalam bentuk pecahan sederhana?",
           "a": "-Rational(1,a)-Rational(1,b)",
-          "l": "\\frac{-#b+a#}{#a*b#} ="
+          "l": "-\\frac{1}{#a#}-\\frac{1}{#b#} ="
         }
       ],
       "work": {
         "vals": {
-          "\\text{Penyebut bersama}": "a*b",
-          "-#b#-#a#": "-b-a",
-          "\\frac{-#b+a#}{#a*b#}": "-Rational(1,a)-Rational(1,b)"
+          "\\operatorname{KPK}(#a#,#b#)": "L",
+          "-#L/a#-#L/b#": "-L/a-L/b",
+          "-\\frac{1}{#a#}-\\frac{1}{#b#}": "-Rational(1,a)-Rational(1,b)"
         }
       },
       "params": {
-        "a": "2..6",
-        "b": "3..9"
+        "pair": [
+          [2, 3, 6],
+          [2, 4, 4],
+          [2, 5, 10],
+          [2, 6, 6],
+          [3, 4, 12],
+          [3, 5, 15],
+          [3, 6, 6],
+          [4, 6, 12],
+          [4, 8, 8],
+          [5, 6, 30],
+          [6, 8, 24],
+          [6, 9, 18]
+        ]
       }
     },
     {
@@ -73,8 +89,8 @@
           "do": "Bagi dengan penyebut",
           "line": "#b*k#\\div#b#=#k#",
           "skill": "a_divfact",
-          "why": "Faktor $#b#$ pada bilangan bulat bisa dibagi habis oleh penyebut.",
-          "ask": "Berapa nilai satu bagian dari $#b*k#$?",
+          "why": "Faktor $#b#$ pada bilangan bulat habis dibagi oleh penyebut $#b#$.",
+          "ask": "Berapa nilai satu dari $#b#$ bagian sama besar dari $#b*k#$?",
           "a": "k",
           "l": "#b*k#\\div#b# ="
         },
@@ -92,6 +108,157 @@
         "a": "2..5",
         "b": "3..7",
         "k": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\left(-\\dfrac{#a#}{#b#}\\right) \\times \\left(-\\dfrac{#c#}{#d#}\\right)$",
+      "ans": "Rational(a*c,b*d)",
+      "bad": {
+        "-Rational(a*c,b*d)": [
+          "a_neg_mul",
+          "Besar angkanya sudah sesuai. Ada dua faktor negatif, jadi apa tanda hasil kalinya?"
+        ],
+        "Rational(a*d,b*c)": [
+          "a_fr_mul",
+          "Operasinya perkalian, jadi tidak perlu membalik pecahan kedua."
+        ]
+      },
+      "where": "a!=b and c!=d and gcd(a,b)==1 and gcd(c,d)==1",
+      "steps": [
+        {
+          "do": "Kalikan pembilang dan penyebut",
+          "line": "\\frac{#a#\\times#c#}{#b#\\times#d#}=\\frac{#a*c#}{#b*d#}",
+          "skill": "a_fr_mul",
+          "why": "Dua faktor negatif menghasilkan bilangan positif, jadi cukup kalikan nilai positifnya.",
+          "ask": "Berapa hasil kali kedua pecahan dalam bentuk paling sederhana?",
+          "a": "Rational(a*c,b*d)",
+          "l": "\\left(-\\frac{#a#}{#b#}\\right)\\left(-\\frac{#c#}{#d#}\\right) ="
+        }
+      ],
+      "params": {
+        "a": "1..4",
+        "b": "2..7",
+        "c": "1..4",
+        "d": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-\\dfrac{1}{#a#} + \\dfrac{1}{#b#}$",
+      "ans": "-Rational(1,a)+Rational(1,b)",
+      "bad": {
+        "-Rational(1,a)-Rational(1,b)": [
+          "a_neg_add",
+          "Pecahan kedua bertanda positif, jadi bergerak ke kanan pada garis bilangan."
+        ],
+        "Rational(1,a)-Rational(1,b)": [
+          "a_neg_add",
+          "Besar selisihnya sudah sesuai. Cek mana yang lebih besar antara $\\frac1{#a#}$ dan $\\frac1{#b#}$ untuk menentukan tandanya."
+        ]
+      },
+      "let": {
+        "a": "pair[0]",
+        "b": "pair[1]",
+        "L": "pair[2]"
+      },
+      "steps": [
+        {
+          "do": "Cari KPK penyebut",
+          "line": "\\operatorname{KPK}(#a#,#b#)=#L#",
+          "skill": "a_fr_lcd",
+          "why": "Samakan kedua penyebut ke kelipatan persekutuan terkecilnya.",
+          "ask": "Berapa KPK dari $#a#$ dan $#b#$?",
+          "a": "L",
+          "l": "\\operatorname{KPK}(#a#,#b#) ="
+        },
+        {
+          "do": "Jumlahkan pembilang bertanda",
+          "line": "-#L/a#+#L/b#=#L/b-L/a#",
+          "skill": "a_neg_add",
+          "why": "Bawa tanda negatif pada pembilang pertama, lalu tambahkan pembilang kedua.",
+          "ask": "Berapa hasil $-#L/a#+#L/b#$?",
+          "a": "L/b-L/a",
+          "l": "-#L/a#+#L/b# ="
+        },
+        {
+          "do": "Tulis dan sederhanakan",
+          "line": "\\frac{-#L/a#+#L/b#}{#L#}=#-Rational(1,a)+Rational(1,b)#",
+          "skill": "a_fr_sign",
+          "why": "Tulis pembilang di atas penyebut $#L#$ dan sederhanakan bila perlu.",
+          "ask": "Berapa hasil akhirnya dalam bentuk sederhana?",
+          "a": "-Rational(1,a)+Rational(1,b)",
+          "l": "-\\frac{1}{#a#}+\\frac{1}{#b#} ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\operatorname{KPK}(#a#,#b#)": "L",
+          "-#L/a#+#L/b#": "L/b-L/a",
+          "-\\frac{1}{#a#}+\\frac{1}{#b#}": "-Rational(1,a)+Rational(1,b)"
+        }
+      },
+      "params": {
+        "pair": [
+          [6, 2, 6],
+          [4, 2, 4],
+          [6, 3, 6],
+          [6, 4, 12],
+          [5, 3, 15],
+          [8, 4, 8],
+          [2, 3, 6],
+          [2, 5, 10],
+          [3, 4, 12],
+          [3, 6, 6],
+          [4, 6, 12],
+          [4, 8, 8]
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $-\\dfrac{#p#}{#d#} - \\left(-\\dfrac{#q#}{#d#}\\right)$",
+      "ans": "Rational(q-p,d)",
+      "bad": {
+        "-Rational(p+q,d)": [
+          "a_neg_sub",
+          "Mengurangi bilangan negatif sama dengan menambahkan lawannya. Periksa tanda pada suku kedua."
+        ],
+        "Rational(p-q,d)": [
+          "a_neg_add",
+          "Besar selisihnya sudah sesuai, tetapi cek tandanya: $-#p#+#q#$ bertanda apa?"
+        ]
+      },
+      "where": "p!=q and p<d and q<d",
+      "steps": [
+        {
+          "do": "Ubah kurangi negatif",
+          "line": "-\\frac{#p#}{#d#}-\\left(-\\frac{#q#}{#d#}\\right)=-\\frac{#p#}{#d#}+\\frac{#q#}{#d#}",
+          "skill": "a_neg_sub",
+          "why": "Mengurangi bilangan negatif sama dengan menambah bilangan positifnya.",
+          "ask": "Setelah tanda disederhanakan, berapa hasil $-#p#+#q#$?",
+          "a": "q-p",
+          "l": "-#p#+#q# ="
+        },
+        {
+          "do": "Tulis dan sederhanakan",
+          "line": "\\frac{-#p#+#q#}{#d#}=#Rational(q-p,d)#",
+          "skill": "a_fr_sign",
+          "why": "Penyebut tetap $#d#$, lalu sederhanakan bila ada faktor bersama.",
+          "ask": "Berapa hasil akhirnya dalam bentuk sederhana?",
+          "a": "Rational(q-p,d)",
+          "l": "-\\frac{#p#}{#d#}+\\frac{#q#}{#d#} ="
+        }
+      ],
+      "params": {
+        "p": "1..7",
+        "q": "1..7",
+        "d": [
+          5,
+          6,
+          8,
+          9
+        ]
       }
     }
   ]

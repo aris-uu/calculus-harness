@@ -26,18 +26,19 @@
       "steps": [
         {
           "do": "Keluarkan m",
-          "line": "m(#a#y+#b#)=#c#x",
           "skill": "b_fac_gcf",
           "why": "Dengan difaktorkan, $m$ tinggal muncul satu kali.",
-          "ask": "Faktor apa yang ada di kedua suku kiri?"
+          "ask": "Setelah $m$ dikeluarkan dari kedua suku, apa isi kurungnya?",
+          "boxes": "m([[a*y+b]])=#c#x"
         },
         {
           "do": "Bagi dengan isi kurung",
           "skill": "b_formula",
-          "why": "Seluruh isi kurung adalah satu pengali, jadi dibagikan sekaligus.",
-          "ask": "Apa yang mengalikan $m$ sekarang?",
+          "why": "Seluruh isi kurung adalah satu pengali. Membagi hanya boleh kalau isinya bukan nol.",
+          "ask": "Berapa $m$ setelah kedua ruas dibagi $#a#y+#b#$?",
           "a": "c*x/(a*y+b)",
-          "l": "m ="
+          "l": "m =",
+          "line": "m=\\frac{#c#x}{#a#y+#b#}\\quad(#a#y+#b#\\ne0)"
         }
       ],
       "params": {
@@ -73,22 +74,29 @@
         },
         {
           "do": "Keluarkan m",
-          "line": "y=m(#a#-x)",
           "skill": "b_fac_gcf",
           "why": "$#a#m$ berarti $#a#$ buah $m$, dan $xm$ berarti $x$ buah $m$.",
-          "ask": "Faktor apa yang ada di kedua suku itu?"
+          "ask": "Setelah $m$ dikeluarkan dari kedua suku, apa isi kurungnya?",
+          "boxes": "y=m([[a-x]])"
         },
         {
           "do": "Bagi dengan isi kurung",
           "skill": "b_formula",
-          "why": "Ini berlaku kalau $x\\ne#a#$.",
-          "ask": "Apa yang mengalikan $m$ sekarang?",
+          "why": "Kalau $x=#a#$, isi kurungnya nol dan kedua ruas tidak bisa dibagi.",
+          "ask": "Berapa $m$ setelah kedua ruas dibagi $#a#-x$?",
           "a": "y/(a-x)",
-          "l": "m ="
+          "l": "m =",
+          "line": "m=\\frac{y}{#a#-x}\\quad(x\\ne#a#)"
         }
       ],
       "params": {
         "a": "2..25"
+      },
+      "work": {
+        "vals": {
+          "m(#a#-x)": "y",
+          "m": "y/(a-x)"
+        }
       }
     }
   ]

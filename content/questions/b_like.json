@@ -25,16 +25,18 @@
         {
           "do": "Hitung",
           "skill": "a_neg_sub",
-          "why": "Yang dikurangkan lebih banyak, jadi koefisiennya negatif.",
-          "ask": "Berapa $#a#-#b#$?",
+          "why": "Yang dihitung hanya banyaknya $x$. Huruf $x$ tetap ditulis.",
+          "ask": "Setelah digabung, berapa suku $x$-nya?",
           "a": "(a-b)*x",
           "l": "#a#x-#b#x ="
         }
       ],
       "params": {
-        "a": "2..5",
-        "b": "7..12"
-      }
+        "a": "2..9",
+        "b": "2..12"
+      },
+      "form": "collected",
+      "where": "a!=b"
     },
     {
       "kind": "input",
@@ -90,10 +92,12 @@
       ],
       "params": {
         "a": "6..9",
-        "b": "2..4",
+        "b": "2..9",
         "c": "2..4",
-        "d": "5..9"
-      }
+        "d": "2..9"
+      },
+      "form": "collected",
+      "where": "b!=d"
     }
   ]
 }

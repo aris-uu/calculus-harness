@@ -47,6 +47,15 @@ test("forms", () => {
   assert.equal(k(g, "-(3-x)(x+3)"), "right");
   assert.equal(k(v("s", "\\frac{2}{9}", { form: "lowest" }), "\\frac{4}{18}"), "wrong");
   assert.equal(k(v("s", "3\\sqrt{5}", { form: "surd" }), "\\sqrt{45}"), "finish");
+  assert.equal(k(v("s", "3\\sqrt{6}", { form: "surd" }), "\\sqrt{9\\times 6}"), "finish");
+  assert.equal(k(v("s x", "-7x", { form: "collected" }), "-12x+5x"), "finish");
+  assert.equal(k(v("s x", "4x^{-4}", { form: "nofrac" }), "4(1/x^4)"), "finish");
+  assert.equal(k(v("s x", "\\frac{2}{x^2}", { form: "nonegpow" }), "2(x^{-1})^2"), "finish");
+  assert.equal(k(v("s x", "\\frac{1}{2}x^{-2}", { form: "negpow" }), "\\frac{1}{2}x^{-2}"), "right");
+  assert.equal(k(v("s x", "\\frac{1}{2}x^{-2}", { form: "negpow" }), "1/(x^2\\cdot 2)"), "finish");
+  assert.equal(k(v("s x", "x^{\\frac{5}{3}}", { form: "singlepow" }), "(x^5)^{1/3}"), "finish");
+  assert.equal(k(v("s x", "x^{9}", { form: "singlepow" }), "x^{6+3}"), "finish");
+  assert.equal(k(v("s x", "x^{9}", { form: "singlepow" }), "x^3\\cdot x^6"), "finish");
   assert.equal(k(v("s", "\\frac{7\\sqrt{6}}{6}", { form: "ratden" }), "\\frac{7}{\\sqrt6}"), "ratden");
   assert.equal(k(v("s x", "x^2+14x+49", { form: "expanded" }), "(x+7)^2"), "finish");
   assert.equal(k(v("s", "\\frac{1}{4}", { form: "decimal" }), "\\frac14"), "decimal");

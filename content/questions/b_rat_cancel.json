@@ -35,7 +35,7 @@
         [
           "$\\dfrac{x + #a#}{x}$",
           "",
-          "Di pembilang, $x$ hanya mengalikan dirinya sendiri. Bisakah $#a#$ dibagi $x$ sampai habis?"
+          "Di pembilang, $x$ hanya salah satu suku. Apakah $x$ juga menjadi faktor dari $#a#$?"
         ],
         [
           "$\\dfrac{x}{x + #a#}$",
@@ -52,7 +52,8 @@
       "params": {
         "a": "2..8",
         "b": "6..13"
-      }
+      },
+      "where": "a!=b"
     }
   ]
 }

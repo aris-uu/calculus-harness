@@ -1,7 +1,7 @@
 {
   "skill": "b_poly",
-  "idea": "Derajat adalah pangkat tertinggi dari $x$. Suku yang memuat pangkat itu disebut suku utama. Untuk $x$ yang sangat besar, suku inilah yang menentukan nilai polinomnya.",
+  "idea": "Derajat adalah pangkat tertinggi dari $x$, dan derajat bilangan bukan nol adalah $0$. Suku yang memuat pangkat tertinggi itu disebut suku utama. Untuk $x$ yang sangat besar, suku inilah yang paling menentukan nilai polinomnya.",
   "rule": "5x^2-3x^4+1:\\quad\\text{derajat }4,\\quad\\text{suku utama }-3x^4",
-  "trap": "Suku utama belum tentu ditulis paling depan.",
+  "trap": "Sederhanakan dulu. Derajat $x^4+x^2-x^4$ adalah $2$, bukan $4$.",
   "ex": 1
 }

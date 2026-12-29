@@ -33,9 +33,10 @@
           "do": "Pangkatkan",
           "skill": "a_pow",
           "why": "Urutan boleh dibalik, tetapi memangkatkan $#b**n#$ dulu memberi bilangan besar.",
-          "ask": "Berapa hasil tadi dipangkatkan $#m#$?",
+          "ask": "Berapa $#b#^{#m#}$?",
           "a": "b**m",
-          "l": "#b**n#^{#m#/#n#} ="
+          "l": "#b**n#^{#m#/#n#} =",
+          "line": "#b**n#^{#m#/#n#}=(#b**n#^{1/#n#})^{#m#}=#b#^{#m#}=#b**m#"
         }
       ],
       "params": {
@@ -66,7 +67,7 @@
           "Akarnya sudah benar. Tanda minus pada pangkat belum dipakai."
         ]
       },
-      "where": "b**k<=144",
+      "where": "b**k<=144 and k!=b**(k-1)",
       "steps": [
         {
           "do": "Tarik akarnya",
@@ -80,7 +81,7 @@
           "do": "Ambil kebalikannya",
           "skill": "b_exp_neg",
           "why": "Pangkat negatif berarti $1$ dibagi pangkat positifnya.",
-          "ask": "Apa pengaruh tanda minus pada pangkat?",
+          "ask": "Berapa $1$ dibagi hasil tadi?",
           "a": "Rational(1,b)",
           "l": "#b**k#^{-1/#k#} ="
         }
@@ -90,6 +91,62 @@
         "k": [
           2,
           3
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#b**n#^{-#m#/#n#}$",
+      "ans": "Rational(1,b**m)",
+      "bad": {
+        "b**m": [
+          "b_exp_neg",
+          "Akar dan pangkatnya sudah benar. Tanda minus pada pangkat belum dipakai."
+        ],
+        "-b**m": [
+          "b_exp_neg",
+          "Tanda minus pada pangkat berarti kebalikan, bukan lawan."
+        ],
+        "Rational(1,b)": [
+          "",
+          "Akar dan kebalikannya sudah benar. Pembilang pangkatnya, $#m#$, belum dipakai."
+        ]
+      },
+      "where": "gcd(m,n)==1 and b**m<=125 and b**n<=125",
+      "steps": [
+        {
+          "do": "Tarik akarnya",
+          "skill": "b_exp_fr",
+          "why": "Penyebut pangkat menentukan jenis akarnya.",
+          "ask": "Bilangan apa yang dipangkatkan $#n#$ menjadi $#b**n#$?",
+          "a": "b",
+          "l": "#b**n#^{1/#n#} ="
+        },
+        {
+          "do": "Pangkatkan",
+          "line": "#b**n#^{#m#/#n#}=#b#^{#m#}=#b**m#",
+          "skill": "a_pow",
+          "why": "Pembilang pangkatnya $#m#$.",
+          "ask": "Berapa $#b#^{#m#}$?",
+          "a": "b**m",
+          "l": "#b**n#^{#m#/#n#} ="
+        },
+        {
+          "do": "Ambil kebalikannya",
+          "skill": "b_exp_neg",
+          "why": "Pangkat negatif berarti $1$ dibagi pangkat positifnya.",
+          "ask": "Berapa $1$ dibagi hasil tadi?",
+          "a": "Rational(1,b**m)",
+          "l": "#b**n#^{-#m#/#n#} ="
+        }
+      ],
+      "params": {
+        "b": "2..5",
+        "m": "2..5",
+        "n": [
+          2,
+          3,
+          4
         ]
       }
     }

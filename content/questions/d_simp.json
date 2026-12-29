@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Sederhanakan $\\tan #v# \\cos #v#$",
+      "prompt": "Sederhanakan $\\tan #v# \\cos #v#$ (untuk $\\cos #v#\\ne0$).",
       "ans": "sin(v)",
       "bad": {
         "1": [
@@ -26,8 +26,8 @@
         {
           "do": "Coret faktor",
           "skill": "b_rat_mul",
-          "why": "Ini berlaku untuk $\\cos #v#\\ne0$, yaitu di tempat $\\tan #v#$ terdefinisi.",
-          "ask": "Faktor apa yang saling menghapus?",
+          "why": "Karena $\\cos #v#\\ne0$, faktor $\\cos #v#$ boleh dicoret.",
+          "ask": "Setelah faktor $\\cos #v#$ dicoret, bentuk apa yang tersisa?",
           "a": "sin(v)",
           "l": "\\tan #v#\\cos #v# ="
         }
@@ -48,7 +48,7 @@
     },
     {
       "kind": "input",
-      "prompt": "Sederhanakan $\\dfrac{1 - \\cos^2 #v#}{\\sin #v#}$",
+      "prompt": "Sederhanakan $\\dfrac{1 - \\cos^2 #v#}{\\sin #v#}$ (untuk $\\sin #v#\\ne0$).",
       "ans": "sin(v)",
       "bad": {
         "1/sin(v)": [
@@ -71,10 +71,10 @@
         },
         {
           "do": "Coret faktor",
-          "line": "\\frac{\\sin^2 #v#}{\\sin #v#}=\\sin #v#",
+          "line": "\\frac{\\sin^2 #v#}{\\sin #v#}=\\sin #v#\\quad(\\sin #v#\\ne0)",
           "skill": "b_rat_cancel",
-          "why": "$\\sin^2 #v#=\\sin #v#\\cdot\\sin #v#$.",
-          "ask": "Berapa faktor $\\sin #v#$ yang tersisa?",
+          "why": "$\\sin^2 #v#=\\sin #v#\\cdot\\sin #v#$, dan karena $\\sin #v#\\ne0$ satu faktor boleh dicoret.",
+          "ask": "Setelah satu faktor $\\sin #v#$ dicoret, bentuk apa yang tersisa?",
           "a": "sin(v)",
           "l": "\\frac{\\sin^2 #v#}{\\sin #v#} ="
         }
@@ -95,7 +95,7 @@
     },
     {
       "kind": "input",
-      "prompt": "Sederhanakan $\\dfrac{1 - #s:f[0]#^2 x}{1 #s:s[0]# #s:f[0]# x}$",
+      "prompt": "Sederhanakan $\\dfrac{1 - #s:f[0]#^2 x}{1 #s:s[0]# #s:f[0]# x}$ (untuk $1 #s:s[0]# #s:f[0]# x\\ne0$).",
       "ans": "1+s[1]*f[1](x)",
       "bad": {
         "f[1](x)": [
@@ -118,10 +118,11 @@
           "l": "1-#s:f[0]#^2x ="
         },
         {
-          "do": "Coret faktor",
+          "do": "Tulis pecahannya lalu coret",
+          "line": "\\frac{(1-#s:f[0]# x)(1+#s:f[0]# x)}{1#s:s[0]##s:f[0]# x}=1#s:s[2]##s:f[0]# x\\quad(1#s:s[0]##s:f[0]# x\\ne0)",
           "skill": "b_rat_cancel",
-          "why": "Seluruh penyebut muncul sebagai satu faktor di pembilang.",
-          "ask": "Faktor mana yang sama dengan penyebut?",
+          "why": "Karena $1#s:s[0]##s:f[0]# x\\ne0$, faktor yang sama dengan penyebut boleh dicoret.",
+          "ask": "Setelah faktor yang sama dicoret, bentuk apa yang tersisa?",
           "a": "1+s[1]*f[1](x)",
           "l": "\\frac{1-#s:f[0]#^2x}{1#s:s[0]##s:f[0]# x} ="
         }
@@ -144,14 +145,39 @@
         "s": [
           [
             "-",
-            1
+            1,
+            "+"
           ],
           [
             "+",
-            -1
+            -1,
+            "-"
           ]
         ]
       }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk $\\dfrac{1-\\sin^2 x}{1-\\sin x}$ disederhanakan menjadi $1+\\sin x$. Apa yang terjadi di $x=\\dfrac{\\pi}{2}$?",
+      "right": "Bentuk awal tidak terdefinisi, sedangkan $1+\\sin\\frac\\pi2=2$",
+      "wrongs": [
+        [
+          "Keduanya sama-sama bernilai $2$",
+          "b_rat_cancel",
+          "Masukkan $x=\\frac\\pi2$ ke bentuk awal: penyebutnya $1-\\sin\\frac\\pi2=0$."
+        ],
+        [
+          "Keduanya sama-sama tidak terdefinisi",
+          "",
+          "Hitung $1+\\sin\\frac\\pi2$. Adakah pembagian dengan nol pada $1+\\sin x$?"
+        ],
+        [
+          "Bentuk awal bernilai $0$ karena pembilangnya nol",
+          "a_zero",
+          "Pembilang dan penyebut sama-sama nol, jadi muncul $\\frac00$ yang tidak terdefinisi."
+        ]
+      ],
+      "msg": "Mencoret $(1-\\sin x)$ hanya berlaku bila $1-\\sin x\\ne0$. Di $x=\\frac\\pi2$, penyebut nol sehingga bentuk awal tidak terdefinisi."
     }
   ]
 }

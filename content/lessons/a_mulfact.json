@@ -1,7 +1,7 @@
 {
   "skill": "a_mulfact",
-  "idea": "Perkalian menghitung isi beberapa kelompok yang sama besar. Kalau ingat hasil kali yang dekat, tambahkan atau kurangi satu kelompok.",
-  "rule": "7\\times6=5\\times6+2\\times6",
-  "trap": "Menambah satu kelompok berisi $6$ berarti menambah $6$, bukan $1$.",
-  "ex": 1
+  "idea": "Perkalian menghitung jumlah dari beberapa kelompok yang sama banyak. Jika belum hafal hasil kalinya, pecah dari kelompok yang mudah seperti $5$ atau $10$, lalu tambah atau kurangkan. Untuk hafalan cepat $2\\times2$ sampai $9\\times9$, latih tabel fakta perkalian.",
+  "rule": "3\\times6=6+6+6=18,\\qquad 7\\times6=5\\times6+2\\times6",
+  "trap": "Menambah satu kelompok berisi $6$ berarti menambah $6$, bukan $1$. Mengalikan dengan $1$ mempertahankan nilainya, dan mengalikan dengan $10$ menggeser satu tempat ke kiri.",
+  "ex": 2
 }

@@ -25,7 +25,7 @@
           "do": "Sederhanakan akar pertama",
           "skill": "b_rad_simp",
           "why": "$#a*a*c#=#a*a#\\cdot#c#$. Sekarang isi kedua akar sama.",
-          "ask": "Kuadrat sempurna mana yang bisa dikeluarkan?",
+          "ask": "Setelah disederhanakan, $\\sqrt{#a*a*c#}$ menjadi apa?",
           "a": "a*sqrt(c)",
           "l": "\\sqrt{#a*a*c#} ="
         },
@@ -45,6 +45,99 @@
           2,
           3,
           5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $\\sqrt{#a*a*c#} - \\sqrt{#d*d*c#}$",
+      "ans": "(a-d)*sqrt(c)",
+      "form": "surd",
+      "bad": {
+        "sqrt(a*a*c-d*d*c)": [
+          "b_rad_sum",
+          "Isi akarnya kamu kurangkan. Coba $\\sqrt{25}-\\sqrt9$ dan $\\sqrt{16}$. Apakah sama?"
+        ],
+        "(a*a-d*d)*sqrt(c)": [
+          "b_rad_simp",
+          "Pengurangannya sudah benar. Yang keluar dari $\\sqrt{#a*a*c#}$ adalah $\\sqrt{#a*a#}$, bukan $#a*a#$."
+        ],
+        "(a+d)*sqrt(c)": [
+          "b_like",
+          "Kedua akarnya sudah disederhanakan dengan benar. Operasi apa yang ada di antaranya?"
+        ]
+      },
+      "where": "a-d>1",
+      "steps": [
+        {
+          "do": "Sederhanakan akar pertama",
+          "skill": "b_rad_simp",
+          "why": "$#a*a*c#=#a*a#\\cdot#c#$.",
+          "ask": "Setelah disederhanakan, $\\sqrt{#a*a*c#}$ menjadi apa?",
+          "a": "a*sqrt(c)",
+          "l": "\\sqrt{#a*a*c#} ="
+        },
+        {
+          "do": "Sederhanakan akar kedua",
+          "skill": "b_rad_simp",
+          "why": "$#d*d*c#=#d*d#\\cdot#c#$. Sekarang isi kedua akar sama.",
+          "ask": "Setelah disederhanakan, $\\sqrt{#d*d*c#}$ menjadi apa?",
+          "a": "d*sqrt(c)",
+          "l": "\\sqrt{#d*d*c#} ="
+        },
+        {
+          "do": "Kurangkan banyaknya",
+          "skill": "b_like",
+          "why": "$\\sqrt{#c#}$ berperan seperti $x$ pada suku sejenis.",
+          "ask": "Ada berapa $\\sqrt{#c#}$ yang tersisa?",
+          "a": "(a-d)*sqrt(c)"
+        }
+      ],
+      "params": {
+        "a": "4..7",
+        "d": "2..5",
+        "c": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk paling sederhana dari $\\sqrt{#a*a*c#} + \\sqrt{#d#}$ adalah",
+      "right": "$#a#\\sqrt{#c#} + \\sqrt{#d#}$",
+      "wrongs": [
+        [
+          "$\\sqrt{#a*a*c+d#}$",
+          "b_rad_sum",
+          "Isi akarnya kamu jumlahkan. Coba $\\sqrt9+\\sqrt{16}$ dan $\\sqrt{25}$. Apakah sama?"
+        ],
+        [
+          "$#a+1#\\sqrt{#c+d#}$",
+          "",
+          "Akar yang isinya berbeda tidak sejenis, seperti $x$ dan $y$."
+        ],
+        [
+          "$#a*a#\\sqrt{#c#} + \\sqrt{#d#}$",
+          "b_rad_simp",
+          "Yang keluar dari $\\sqrt{#a*a*c#}$ adalah $\\sqrt{#a*a#}$. Berapa itu?"
+        ]
+      ],
+      "where": "c!=d",
+      "msg": "Setelah disederhanakan, isi akarnya $#c#$ dan $#d#$. Isinya berbeda, jadi keduanya tidak bisa digabung.",
+      "params": {
+        "a": "2..5",
+        "c": [
+          2,
+          3,
+          5
+        ],
+        "d": [
+          2,
+          3,
+          5,
+          7
         ]
       }
     }

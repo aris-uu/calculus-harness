@@ -3,40 +3,47 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "Mana faktor yang benar untuk $#expand((x+a)*(x+b))#$?",
+      "prompt": "Tanda mana yang tepat untuk $#expand((x+a)*(x+b))#=(x\\ \\square\\ #abs(a)#)(x\\ \\square\\ #abs(b)#)$?",
       "right": "$(x#+a#)(x#+b#)$",
       "wrongs": [
         [
           "$(x#+-a#)(x#+-b#)$",
           "a_neg_add",
-          "Cek jumlah kedua bilangan. Tandanya terbalik."
+          "Hasil kalinya sudah $#a*b#$. Jumlahnya $#-a-b#$, padahal di soal $#a+b#$."
         ],
         [
           "$(x#+a#)(x#+-b#)$",
           "a_neg_mul",
-          "Periksa tanda hasil kali kedua konstanta."
+          "Hasil kali kedua konstantanya $#-a*b#$, padahal di soal $#a*b#$."
         ],
         [
           "$(x#+-a#)(x#+b#)$",
           "a_neg_mul",
-          "Kalikan kedua konstanta untuk memeriksa tandanya."
+          "Hasil kali kedua konstantanya $#-a*b#$, padahal di soal $#a*b#$."
         ]
       ],
       "steps": [
         {
-          "do": "Cek konstanta",
-          "line": "(#a#)(#b#)=#a*b#",
-          "skill": "a_neg_mul"
+          "do": "Pilih kedua tandanya",
+          "boxes": "([[a]])+([[b]])=#a+b#",
+          "skill": "a_neg_add",
+          "why": "$#abs(b)#$ lebih jauh dari nol, jadi tandanya sama dengan tanda $#a+b#$.",
+          "ask": "Konstantanya $#a*b#$, jadi kedua tandanya #s:'sama' if a*b>0 else 'berlawanan'#. Beri tanda pada $#abs(a)#$ dan $#abs(b)#$ supaya jumlahnya $#a+b#$."
         },
         {
-          "do": "Cek koefisien suku tengah",
-          "line": "#a#+(#b#)=#a+b#",
-          "skill": "a_neg_add"
+          "do": "Cek hasil kalinya",
+          "skill": "a_neg_mul",
+          "why": "Harus sama dengan konstanta di soal.",
+          "ask": "Berapa hasil kali kedua bilangan itu?",
+          "a": "a*b",
+          "l": "(#a#)(#b#) ="
         },
         {
           "do": "Tulis faktornya",
-          "line": "#expand((x+a)*(x+b))#=(x#+a#)(x#+b#)",
-          "skill": "b_fac_tri"
+          "why": "Setiap bilangan masuk bersama tandanya.",
+          "ask": "Bagaimana kedua bilangan masuk ke dalam kurung?",
+          "a": "(x+a)*(x+b)",
+          "l": "#expand((x+a)*(x+b))# ="
         }
       ],
       "params": {

@@ -4,53 +4,70 @@
     {
       "kind": "input",
       "prompt": "Pada bilangan $#n#$, berapa nilai angka $#d#$?",
-      "ans": "d*100",
+      "ans": "d*p",
       "bad": {
-        "d": [
+        "d*10 if p==1 else d": [
           "",
-          "Itu angkanya. Berapa nilainya kalau ada dua angka di sebelah kanannya?"
+          "#s:'Angka ini berada di tempat paling kanan (satuan), bukan puluhan.' if p==1 else 'Itu angkanya saja. Perhatikan berapa angka yang ada di sebelah kanannya.'#"
         ],
-        "d*10": [
+        "d*100 if p in (1,10) else d*10": [
           "",
-          "Puluhan ada di posisi kedua dari kanan. Di posisi keberapa angka $#d#$?"
+          "#s:'Cek lagi posisinya dari kanan: satuan, puluhan, ratusan, lalu ribuan.' if p in (1,10) else 'Puluhan ada di posisi kedua dari kanan. Cek lagi tempat angka ini.'#"
         ],
-        "d*1000": [
+        "d*1000 if p!=1000 else d*100": [
           "",
-          "Angka ribuan ada di ujung kiri. Cek lagi posisi $#d#$."
+          "#s:'Ribuan ada di posisi paling kiri. Cek lagi tempat angka ini.' if p!=1000 else 'Ratusan ada di posisi ketiga dari kanan, sedangkan angka ini paling kiri.'#"
         ]
       },
       "let": {
-        "n": "r + d*100"
+        "orig": "floor(x/p)%10",
+        "n": "x + (d - orig)*p"
       },
-      "where": "str(d) not in str(r)",
+      "where": "str(d) not in str(x)",
+      "first": {
+        "d": 4,
+        "p": 100,
+        "x": 3579
+      },
       "steps": [
         {
           "do": "Tentukan tempat",
-          "line": "#n#=#1000*floor(n/1000)#+#d#\\times100+#n%100#",
-          "why": "Dua tempat di kanan $#d#$ sudah ditempati puluhan dan satuan.",
-          "ask": "Ada berapa angka di kanan $#d#$?"
+          "line": "#n#=#floor(n/1000)*1000#+#(floor(n/100)%10)*100#+#(floor(n/10)%10)*10#+#n%10#",
+          "why": "Dari kanan, tempatnya berturut-turut satuan, puluhan, ratusan, lalu ribuan.",
+          "ask": "Ada berapa angka di sebelah kanan $#d#$?",
+          "a": "0 if p==1 else (1 if p==10 else (2 if p==100 else 3))",
+          "l": "\\text{Angka di kanan} ="
         },
         {
           "do": "Hitung nilainya",
-          "line": "#d#\\times100=#100*d#",
-          "why": "Setiap ratusan bernilai sepuluh puluhan.",
-          "ask": "Berapa nilai $#d#$ ratusan?",
-          "a": "d*100",
-          "l": "#d#\\times100 ="
+          "line": "#d#\\times#p#=#d*p#",
+          "why": "Nilai angka adalah angka tersebut dikali nilai tempatnya.",
+          "ask": "Berapa nilai angka $#d#$ pada bilangan $#n#$?",
+          "a": "d*p",
+          "l": "#d#\\times#p# ="
         }
       ],
       "params": {
         "d": "2..9",
-        "r": [
-          1042,
-          2015,
-          5061,
-          8020,
-          1007,
-          3049,
-          6018,
-          4073,
-          9056
+        "p": [
+          1,
+          10,
+          100,
+          1000
+        ],
+        "x": [
+          1357,
+          2468,
+          3579,
+          4681,
+          5792,
+          6813,
+          7924,
+          8135,
+          9246,
+          1470,
+          2580,
+          3690
         ]
       }
     },
@@ -61,7 +78,7 @@
       "bad": {
         "a*10": [
           "",
-          "Itu hasil kali dengan $10$. Masih perlu dikali berapa lagi?"
+          "Itu hasil kali dengan $10$. Masih perlu dikali $10$ sekali lagi."
         ],
         "a*1000": [
           "",
@@ -81,13 +98,13 @@
           "do": "Ulangi sekali",
           "line": "#a*10#\\times10=#a*100#",
           "why": "Dua kali mengalikan dengan $10$ sama dengan mengalikan dengan $100$.",
-          "ask": "Masih perlu dikali berapa?",
+          "ask": "Berapa hasilnya setelah dikali sepuluh sekali lagi?",
           "a": "a*100",
           "l": "#a*10#\\times10 ="
         }
       ],
       "params": {
-        "a": "13..480"
+        "a": "12..89"
       }
     }
   ]

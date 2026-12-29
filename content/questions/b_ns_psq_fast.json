@@ -7,12 +7,16 @@
       "ans": "h*h",
       "bad": {
         "4*h*h": [
-          "b_q_csq",
+          "",
           "Itu kuadrat dari $#2*h#$. Koefisien $x$ dibagi dua dulu, baru dikuadratkan."
         ],
-        "abs(h)": [
-          "b_q_csq",
-          "$#abs(h)#$ sudah separuh dari $#abs(2*h)#$. Langkah berikutnya apa?"
+        "h": [
+          "",
+          "$#h#$ sudah separuh dari $#2*h#$. Sekarang kuadratkan."
+        ],
+        "Piecewise((-h,h<0),(nan,True))": [
+          "",
+          "Separuh dari $#2*h#$ adalah $#h#$. Nilai $c$ adalah kuadratnya."
         ],
         "Piecewise((-h*h,h<0),(nan,True))": [
           "a_pow_neg",
@@ -28,7 +32,7 @@
           "line": "#2*h#\\div2=#h#",
           "skill": "a_divfact",
           "why": "Pada $(x#+h#)^2$, suku tengahnya $2\\cdot(#h#)x=#2*h#x$.",
-          "ask": "Berapa separuh dari koefisien $x$?",
+          "ask": "Koefisien $x$ adalah $#2*h#$. Berapa separuhnya, dengan tandanya?",
           "a": "h",
           "l": "#2*h#\\div2 ="
         },
@@ -79,35 +83,34 @@
           "Bilangannya sudah tepat. Kalau dijabarkan, suku tengahnya $#-2*h#x$, sedangkan di soal $#2*h#x$."
         ],
         "(x-h)*(x+h)": [
-          "b_fac_ds",
+          "b_diffsq",
           "Itu $x^2-#h*h#$, tanpa suku tengah."
         ]
       },
       "form": "factored",
       "steps": [
         {
-          "do": "Akarkan konstantanya",
-          "line": "#h*h#=#abs(h)#^2",
-          "skill": "a_sqrt",
-          "why": "Suku pertamanya $x^2$, jadi kurungnya berawal dengan $x$.",
-          "ask": "Kuadrat dari bilangan berapa $#h*h#$?",
-          "a": "abs(h)",
-          "l": "\\sqrt{#h*h#} =",
+          "do": "Ambil separuhnya",
+          "skill": "a_divfact",
+          "why": "Pada $(x#+h#)^2$, suku tengahnya $2\\cdot(#h#)x=#2*h#x$.",
+          "ask": "Koefisien $x$ adalah $#2*h#$. Berapa separuhnya, dengan tandanya?",
+          "a": "h",
+          "l": "#2*h#\\div2 =",
           "mental": true
         },
         {
-          "do": "Cocokkan suku tengahnya",
-          "line": "2\\times(#h#)=#2*h#",
-          "boxes": "2\\times[[h]]=#2*h#",
-          "skill": "b_sq",
-          "why": "Tanda suku tengah menjadi tanda di dalam kurung.",
-          "ask": "Dua kali akar $#h*h#$ harus menjadi $#2*h#$. Apa tandanya?"
+          "do": "Cocokkan konstantanya",
+          "skill": "a_pow",
+          "why": "Sama dengan konstanta di soal, jadi ini kuadrat sempurna.",
+          "ask": "Separuh koefisien $x$ adalah $#h#$. Berapa kuadratnya?",
+          "a": "h*h",
+          "l": "(#h#)^2 ="
         },
         {
           "do": "Tulis sebagai $(x+a)^2$",
-          "skill": "b_fac_ps",
+          "skill": "b_sq",
           "why": "$(x#+h#)^2=x^2#+2*h#x+#h*h#$.",
-          "ask": "$a$ bilangan dari langkah tadi, dengan tandanya.",
+          "ask": "$a$ adalah separuh koefisien $x$, dengan tandanya.",
           "a": "(x+h)**2"
         }
       ],

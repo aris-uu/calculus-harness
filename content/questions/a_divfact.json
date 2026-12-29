@@ -12,24 +12,22 @@
         ],
         "a-1": [
           "",
-          "Kalikan lagi dengan $#b#$. Masih kurang berapa dari $#a*b#$?"
+          "Kalikan lagi dengan $#b#$. Masih kurang satu kelompok dari $#a*b#$."
         ]
       },
       "steps": [
         {
-          "do": "Cari pasangan",
-          "line": "#b#\\times#a#=#a*b#",
+          "do": "Ubah ke perkalian",
+          "line": "#a*b#\\div#b#=\\square\\iff#b#\\times\\square=#a*b#",
           "skill": "a_mulfact",
-          "why": "Setiap kelompok berisi $#b#$, jadi jumlah kelompok adalah faktor yang dicari.",
-          "ask": "Berapa kali $#b#$ menghasilkan $#a*b#$?",
-          "a": "a",
-          "l": "\\text{Banyak kelompok} ="
+          "why": "Setiap kelompok berisi $#b#$, jadi kita mencari berapa kelompok yang jumlahnya $#a*b#$.",
+          "ask": "Persamaan perkalian apa yang bersesuaian dengan $#a*b#\\div#b#$?"
         },
         {
-          "do": "Baca hasil bagi",
-          "line": "#a*b#\\div#b#=#a#",
-          "why": "Perkalian tadi memakai semua $#a*b#$ satuan tanpa sisa.",
-          "ask": "Berapa kelompok yang bisa dibentuk?",
+          "do": "Isi bilangan yang hilang",
+          "line": "#b#\\times#a#=#a*b#\\implies#a*b#\\div#b#=#a#",
+          "why": "Karena $#b#\\times#a#=#a*b#$, semua $#a*b#$ terbagi habis menjadi $#a#$ kelompok.",
+          "ask": "Berapa kali $#b#$ menghasilkan $#a*b#$?",
           "a": "a",
           "l": "#a*b#\\div#b# ="
         }
@@ -37,6 +35,42 @@
       "params": {
         "a": "4..9",
         "b": "6..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ada $#a*b#$ buku yang disusun sama rata ke dalam $#b#$ rak. Berapa buku di setiap rak?",
+      "ans": "a",
+      "bad": {
+        "a+1": [
+          "",
+          "Kalau tiap rak berisi $#a+1#$ buku, totalnya $#(a+1)*b#$, melebihi $#a*b#$."
+        ],
+        "a-1": [
+          "",
+          "Kalau tiap rak berisi $#a-1#$ buku, masih ada $#b#$ buku yang belum diletakkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis pembagian",
+          "line": "#a*b#\\div#b#=\\square\\iff#b#\\times\\square=#a*b#",
+          "skill": "a_mulfact",
+          "why": "Ada $#b#$ rak dengan isi sama banyak, dan totalnya $#a*b#$ buku.",
+          "ask": "Pembagian apa yang mencari isi tiap rak?"
+        },
+        {
+          "do": "Cari isi tiap rak",
+          "line": "#a*b#\\div#b#=#a#",
+          "why": "Cek: $#b#$ rak dikali $#a#$ buku memberi $#a*b#$ buku.",
+          "ask": "Berapa buku di setiap rak?",
+          "a": "a",
+          "l": "#a*b#\\div#b# ="
+        }
+      ],
+      "params": {
+        "a": "3..9",
+        "b": "4..9"
       }
     }
   ]

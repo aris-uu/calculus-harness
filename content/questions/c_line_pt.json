@@ -23,7 +23,7 @@
         {
           "do": "Hitung perubahan tinggi",
           "line": "y-(#b#)=#m#(x#+-a#)",
-          "skill": "c_slope_mean",
+          "skill": "c_slope",
           "why": "Gradien mengalikan selisih posisi mendatar.",
           "ask": "Berapa perubahan $y$ dari titik awal ke $(x,y)$?",
           "a": "m*(x-a)",
@@ -33,8 +33,8 @@
           "do": "Tambahkan tinggi awal",
           "line": "y=#b##+m#(x#+-a#)=#m*(x-a)+b#",
           "skill": "b_eq1",
-          "why": "Tambahkan $#b#$ ke kedua ruas untuk mengembalikan tinggi awal.",
-          "ask": "Bagaimana mendapatkan $y$ dari perubahannya?",
+          "why": "Pindahkan $#b#$ ke kanan, lalu jabarkan kurungnya.",
+          "ask": "Berapa $y$ dalam $x$ setelah $#b#$ ditambahkan ke kedua ruas?",
           "a": "m*(x-a)+b",
           "l": "y ="
         }
@@ -56,6 +56,72 @@
         "b": [
           -1,
           2,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Garis dengan kemiringan $#m#$ melalui $(#a#, #b#)$. Tulis persamaannya.",
+      "ans": "m*(x-a)+b",
+      "bad": {
+        "m*x+b": [
+          "",
+          "Coba $x=#a#$. Apakah garis ini melalui titik yang diberikan?"
+        ],
+        "m*(x+a)+b": [
+          "a_neg_sub",
+          "Selisih mendatar harus nol di $x=#a#$. Periksa tanda di dalam kurung."
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Pakai titiknya",
+          "line": "y#+-b#=#m#\\left(x#+-a#\\right)",
+          "skill": "c_slope",
+          "why": "Perubahan $y$ adalah kemiringan kali perubahan $x$.",
+          "ask": "Berapa kemiringan kali selisih $x$?",
+          "a": "m*(x-a)",
+          "l": "y#+-b# ="
+        },
+        {
+          "do": "Pisahkan y",
+          "line": "y=#expand(m*(x-a)+b)#",
+          "skill": "b_eq1",
+          "why": "Jabarkan kurungnya, lalu pindahkan $#b#$ ke kanan.",
+          "ask": "Berapa $y$ dalam $x$?",
+          "a": "expand(m*(x-a)+b)",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "m": [
+          {
+            "$expr": "1/2"
+          },
+          {
+            "$expr": "-1/2"
+          },
+          {
+            "$expr": "3/2"
+          },
+          {
+            "$expr": "-3/2"
+          }
+        ],
+        "a": [
+          -4,
+          -2,
+          2,
+          4
+        ],
+        "b": [
+          -1,
+          1,
+          3,
           5
         ]
       }

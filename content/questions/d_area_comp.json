@@ -96,23 +96,43 @@
       },
       "steps": [
         {
-          "do": "Hitung kedua luas",
-          "line": "L_1=#a*a#,\\quad L_2=#b*b#",
+          "do": "Hitung persegi utuh",
           "skill": "d_area",
-          "why": "Luas persegi sama dengan kuadrat sisi.",
-          "ask": "Berapa luas setiap persegi?"
+          "why": "Luas persegi adalah sisi kali sisi.",
+          "ask": "Berapa luas karton semula?",
+          "a": "a*a",
+          "l": "#a#^2 ="
         },
         {
-          "do": "Buang potongan",
-          "why": "Kurangkan luas potongan satu kali.",
+          "do": "Hitung potongannya",
+          "skill": "d_area",
+          "why": "Potongannya juga persegi.",
+          "ask": "Berapa luas persegi yang dipotong?",
+          "a": "b*b",
+          "l": "#b#^2 ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "L=#a*a#-#b*b#=#a*a-b*b#",
+          "skill": "a_sub",
+          "why": "Sisa karton adalah luas semula dikurangi potongan.",
           "ask": "Berapa luas yang tersisa?",
           "a": "a*a-b*b",
-          "l": "L="
+          "l": "L ="
         }
       ],
       "params": {
         "a": "6..11",
         "b": "2..5"
+      },
+      "fig": {
+        "$gen": "lshape",
+        "args": {
+          "a": "#a#",
+          "b": "#a#",
+          "c": "#b#",
+          "d": "#b#"
+        }
       }
     }
   ]

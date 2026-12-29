@@ -10,7 +10,7 @@
         "n": "r[1]"
       },
       "bad": {
-        "b*n": [
+        "Piecewise((b*n,Ne(b*n,b**(n-1))),(nan,True))": [
           "a_pow",
           "Itu $#b#\\times#n#$. Pangkat $#n#$ berarti ada $#n#$ faktor $#b#$ yang dikalikan."
         ],
@@ -25,7 +25,8 @@
           "skill": "a_pow",
           "ask": "Berapa $#b#^{#n-1#}$?",
           "a": "b**(n-1)",
-          "l": "#b#^{#n-1#} ="
+          "l": "#b#^{#n-1#} =",
+          "why": "Kalau $#b#^{#n#}$ lupa, mulai dari pangkat yang lebih kecil."
         },
         {
           "do": "Kalikan sekali lagi",
@@ -33,7 +34,8 @@
           "skill": "a_mulmulti",
           "ask": "Berapa $#b**(n-1)#\\times#b#$?",
           "a": "b**n",
-          "l": "#b#^{#n#} ="
+          "l": "#b#^{#n#} =",
+          "why": "$#b#^{#n#}$ punya satu faktor $#b#$ lebih banyak daripada $#b#^{#n-1#}$."
         }
       ],
       "params": {
@@ -79,6 +81,12 @@
             3
           ]
         ]
+      },
+      "first": {
+        "r": [
+          3,
+          4
+        ]
       }
     },
     {
@@ -105,15 +113,19 @@
       "steps": [
         {
           "do": "Bagi dengan $#b#$",
-          "line": "#b**k#\\div#b#=#b**(k-1)#=#b#^{#k-1#}",
-          "why": "Membagi dengan $#b#$ menurunkan pangkatnya satu.",
-          "ask": "Hasilnya $#b#$ pangkat berapa?",
+          "line": "#b**k#\\div#b#=#b**(k-1)#",
+          "skill": "a_divlong",
+          "why": "Membagi dengan $#b#$ membuang satu faktor $#b#$.",
+          "ask": "Berapa hasil $#b**k#\\div#b#$?",
           "a": "b**(k-1)",
           "l": "#b**k#\\div#b# ="
         },
         {
-          "do": "Baca pangkatnya",
-          "ask": "Tambah satu pangkat lagi. Jadi berapa $n$?",
+          "do": "Hitung pangkatnya",
+          "line": "#b**k#=#b#\\times#b#^{#k-1#}=#b#^{#k#}",
+          "skill": "a_pow",
+          "why": "Dikali $#b#$ sekali lagi, jadi pangkatnya naik satu.",
+          "ask": "$#b**(k-1)#=#b#^{#k-1#}$. Jadi berapa $n$?",
           "a": "k",
           "l": "n ="
         }
@@ -160,6 +172,12 @@
             6,
             3
           ]
+        ]
+      },
+      "first": {
+        "r": [
+          5,
+          4
         ]
       }
     }

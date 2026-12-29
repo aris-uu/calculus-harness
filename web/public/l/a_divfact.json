@@ -1,1 +1,1 @@
-{"idea":"Membagi berarti mencari faktor yang belum diketahui. Cek hasilnya dengan mengalikan kembali.","ex":"a_divfact.1","rule":"42\\div7=6\\iff6\\times7=42","trap":"Mengurangi $7$ sekali baru mengambil satu kelompok."}
+{"idea":"Membagi berarti mencari bilangan yang jika dikalikan dengan pembagi menghasilkan bilangan semula. Cek hasilnya dengan mengalikan kembali.","ex":"a_divfact.1","rule":"42\\div7=6\\iff6\\times7=42","trap":"Mengurangi $7$ sekali baru mengambil satu kelompok."}

@@ -21,18 +21,58 @@
         {
           "do": "Ubah bagian utuh",
           "line": "#w#=\\frac{#w*b#}{#b#}",
+          "skill": "a_fr_int",
           "why": "Setiap satuan utuh terdiri dari $#b#$ potongan.",
           "ask": "Berapa potong ukuran $1/#b#$ dalam $#w#$ satuan?",
           "a": "w*b",
           "l": "\\text{Potongan utuh} ="
         },
         {
-          "do": "Gabungkan",
+          "do": "Gabungkan semua potongan",
           "line": "#w#\\tfrac{#a#}{#b#}=\\frac{#w*b#+#a#}{#b#}=\\frac{#w*b+a#}{#b#}",
-          "why": "Semua potongan sudah berukuran sama, jadi cukup jumlahkan banyaknya.",
-          "ask": "Berapa banyak potongan setelah bagian pecahannya ikut dihitung?",
+          "skill": "a_fr_add1",
+          "why": "Semua potongan sudah berukuran sama, jadi jumlahkan $#w*b#$ dan $#a#$ dengan penyebut tetap $#b#$.",
+          "ask": "Berapa nilai seluruhnya sebagai pecahan biasa?",
           "a": "w+Rational(a,b)",
           "l": "#w#\\tfrac{#a#}{#b#} ="
+        }
+      ],
+      "params": {
+        "w": "2..5",
+        "a": "1..5",
+        "b": "3..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $\\dfrac{#w*b+a#}{#b#}$ menjadi pecahan campuran $q\\tfrac{r}{#b#}$.",
+      "ans": [
+        "w",
+        "a"
+      ],
+      "labels": [
+        "$q =$",
+        "$r =$"
+      ],
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Bagi dengan penyebut",
+          "line": "#w*b+a#=#w#\\times#b#+#a#",
+          "skill": "a_divlong",
+          "why": "Setiap $#b#$ potongan membentuk satu utuh. Ada $#w#$ kelompok penuh berukuran $#b#$.",
+          "ask": "Berapa banyak satuan utuh ($q$) yang didapat dari $#w*b+a#\\div#b#$?",
+          "a": "w",
+          "l": "q ="
+        },
+        {
+          "do": "Cari sisanya",
+          "line": "#w*b+a#-#w*b#=#a#",
+          "skill": "a_sub",
+          "why": "Sisa pembagian menjadi pembilang bagian pecahan, sehingga hasilnya $#w#\\tfrac{#a#}{#b#}$.",
+          "ask": "Berapa potongan sisa ($r$) yang belum membentuk satu utuh?",
+          "a": "a",
+          "l": "r ="
         }
       ],
       "params": {

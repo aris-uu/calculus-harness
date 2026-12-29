@@ -11,7 +11,11 @@
       "bad": {
         "Rational(c-a,2)": [
           "",
-          "Itu setengah perubahan $x$. Mulai dari koordinat $x$ yang mana?"
+          "Itu setengah selisih $x$. Rata-ratakan kedua nilai $x$: jumlahkan dulu, lalu bagi dua."
+        ],
+        "a+c": [
+          "",
+          "Itu jumlah kedua nilai $x$. Masih harus dibagi dua."
         ]
       },
       "labels": [
@@ -21,17 +25,17 @@
       "steps": [
         {
           "do": "Rata-ratakan x",
-          "line": "x=\\frac{#a#+#c#}{2}=#Rational(a+c,2)#",
+          "line": "x=\\frac{#a##+c#}{2}=#Rational(a+c,2)#",
           "why": "Menambah setengah selisih ke posisi awal memberi rata-rata kedua posisi.",
-          "ask": "Berapa posisi mendatar di tengah?",
+          "ask": "Berapa rata-rata kedua nilai $x$?",
           "a": "Rational(a+c,2)",
           "l": "x ="
         },
         {
           "do": "Rata-ratakan y",
-          "line": "y=\\frac{#b#+#d#}{2}=#Rational(b+d,2)#",
+          "line": "y=\\frac{#b##+d#}{2}=#Rational(b+d,2)#",
           "why": "Kedua ujung harus sama jauhnya dari titik tengah dalam arah tegak juga.",
-          "ask": "Berapa posisi tegak di tengah?",
+          "ask": "Berapa rata-rata kedua nilai $y$?",
           "a": "Rational(b+d,2)",
           "l": "y ="
         }
@@ -56,7 +60,8 @@
           2,
           7
         ]
-      }
+      },
+      "where": "c-a!=b+d and 2*(a+c)!=b+d and c!=-3*a"
     }
   ]
 }

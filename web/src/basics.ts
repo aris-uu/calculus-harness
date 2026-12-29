@@ -4,7 +4,7 @@ import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
-import { isAtomic, isSkill, isTrick, loadGraph, type Graph } from "./data.ts";
+import { isAtomic, isProcSkill, isSkill, loadGraph, type Graph } from "./data.ts";
 import { drillable, pool } from "./learn/drill.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
@@ -15,7 +15,7 @@ import { quickMinutes } from "./length.ts";
 import { MOST } from "./speed.ts";
 import { load } from "./store.ts";
 import { tex } from "./tex.ts";
-import { LESSON, nextTrick, SETS, tricks } from "./tricks.ts";
+import { FACT_SETS, LESSON, nextTrick, SETS, standaloneFacts, tricks } from "./tricks.ts";
 import "./basics.css";
 
 const ORDER: Fluency["state"][] = ["fluent", "can", "no"];
@@ -25,12 +25,13 @@ export const speeds = (st: Fluency["state"][]) => html`<div class="track" aria-h
 /** Thinking time of the last day, after the day before it. */
 export const pace = (f: Fluency) => { const [was, now] = f.days.length > 1 ? f.days.slice(-2) : [undefined, f.days[0]]; return now ? seconds(now.ms, was?.ms) : undefined; };
 const slower = (f: Fluency) => f.slow && f.days.some((d) => d.quick);
-const TRICKS = L("Trik berhitung", "Mental math tricks"), FACTS = L("Hitungan dasar", "Number facts"), REST = L("Keterampilan lain", "Other skills");
+const TRICKS = L("Trik berhitung", "Math tricks"), FACTS = L("Fakta hafalan", "Facts to remember"), REST = L("Keterampilan hitung", "Procedural skills");
 
 export async function show(root: HTMLElement, view = "") {
-  const g = await loadGraph(), open = new Set<string>(), groups = g.nodes.filter((n) => g.children.get(n.id)?.length), all = tricks(g);
+  const g = await loadGraph(), open = new Set<string>(), groups = g.nodes.filter((n) => g.children.get(n.id)?.length), all = tricks(g), factList = standaloneFacts(g);
   let group = groups[0], selected: string | undefined, learner = await learn.learner(g), alive = true;
   let filter: "new" | "known" | "all" = all.some((n) => !learner.known(n.id)) ? "new" : "all";
+  let factFilter: "new" | "known" | "all" = factList.some((n) => !learner.known(n.id)) ? "new" : "all";
 
   const home = () => {
     const test = load(), xs = basics(g, learner), n = (s: Fluency["state"]) => xs.filter((x) => x.f.state === s).length;
@@ -45,9 +46,9 @@ export async function show(root: HTMLElement, view = "") {
         ${known ? html`<ul class="group">${row({ href: "#/latih/campur", start: icon("play"), head: L("Latihan cepat", "Speed drill"), sub: L(`Dari ${known} yang sudah kamu bisa · 1 menit`, `From the ${known} you know · 1 min`) })}</ul>` : nothing}
         ${test?.done && !test.paced ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("timer"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (test.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (test.quick?.length ?? 0))} min`) })}</ul>` : nothing}
         <ul class="group">
-          ${row({ href: "#/keterampilan/trik", start: icon("bulb"), head: TRICKS, sub: L(`${all.filter((x) => learner.known(x.id)).length} dari ${all.length} sudah dipelajari`, `${all.filter((x) => learner.known(x.id)).length} of ${all.length} learned`), end: icon("right") })}
-          ${row({ href: "#/keterampilan/fakta", start: icon("calculate"), head: FACTS, sub: L("Tambah, kurang, kali, bagi, akar", "Add, subtract, multiply, divide, roots"), end: icon("right") })}
-          ${row({ href: "#/keterampilan/bidang", start: icon("category"), head: REST, sub: L("Per bidang", "By area"), end: icon("right") })}</ul>
+          ${row({ href: "#/keterampilan/trik", start: icon("route"), head: TRICKS, sub: L(`${all.filter((x) => learner.known(x.id)).length} dari ${all.length} sudah dipelajari`, `${all.filter((x) => learner.known(x.id)).length} of ${all.length} learned`), end: icon("right") })}
+          ${row({ href: "#/keterampilan/fakta", start: icon("bookmark"), head: FACTS, sub: L(`${factList.filter((x) => learner.known(x.id)).length} dari ${factList.length} fakta · 5 tabel hitungan`, `${factList.filter((x) => learner.known(x.id)).length} of ${factList.length} facts · 5 number grids`), end: icon("right") })}
+          ${row({ href: "#/keterampilan/bidang", start: icon("bolt"), head: REST, sub: L("Per bidang", "By area"), end: icon("right") })}</ul>
       </div></div>`;
   };
 
@@ -56,6 +57,7 @@ export async function show(root: HTMLElement, view = "") {
     const chip = (k: typeof filter, name: string) => html`<button type="button" class="chip label-l" aria-pressed=${filter === k} @click=${() => { filter = k; draw(); }}><md-ripple></md-ripple>${filter === k ? icon("check") : nothing}<span>${name}</span></button>`;
     return html`${top({ back: "#/keterampilan" })}
       <div class="pg"><h1 class="wide">${TRICKS}</h1>
+        ${known.length ? html`<div class="drill-all"><md-filled-button class="mid" href="#/latih/campur/trik">${icon("bolt", "icon")}${L(`Latih semua yang dipelajari (${known.length}) · 1 menit`, `Drill all learned (${known.length}) · 1 min`)}</md-filled-button></div>` : nothing}
         <div class="chips" role="group" aria-label=${L("Saring", "Filter")}>${chip("new", L(`Belum dipelajari ${all.length - known.length}`, `Not learned ${all.length - known.length}`))}${chip("known", L(`Sudah ${known.length}`, `Learned ${known.length}`))}${chip("all", L("Semua", "All"))}</div>
         ${SETS.map(([s, name]) => { const xs = shown.filter((n) => n.auto!.trick!.set === s); return xs.length ? html`<section><h2 class="sec">${name}</h2><ul class="group tricks">${xs.map((n) => html`<li>
           <a class="row" href="#/materi/${n.id}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring><span class="lead">${fluencyMark(learner.fluency(n.id)!.state)}</span><span class="txt"><span class="head">${title(n)}</span><span class="sub">${tex(n.auto!.trick!.ex)}</span></span></a>
@@ -65,19 +67,34 @@ export async function show(root: HTMLElement, view = "") {
       </div>`;
   };
 
-  const facts = () => html`${top({ back: "#/keterampilan" })}
-    <div class="pg"><h1 class="wide">${FACTS}</h1>${group ? html`<section class="grids">
-      <div class="chips" role="group" aria-label=${L("Kelompok fakta", "Fact families")}>${groups.map((n) => html`
-        <button type="button" class="chip label-l" aria-pressed=${group === n} @click=${() => { group = n; selected = undefined; draw(); }}>
-          <md-ripple></md-ripple>${group === n ? icon("check") : nothing}<span>${title(n)}</span>
-        </button>`)}</div>
-      <ul class="group">${row({ href: `#/materi/${group.id}`, head: title(group), sub: gridSummary(g, learner, group.id), end: icon("right") })}</ul>
-      ${fluencyGrid(g, learner, group.id, selected, (id) => { selected = id; draw(); })}
-      <md-filled-tonal-button href="#/latih/${group.id}">${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
-    </section>` : nothing}</div>`;
+  const facts = () => {
+    const knownFacts = factList.filter((n) => learner.known(n.id)), shownFacts = factFilter === "all" ? factList : factList.filter((n) => learner.known(n.id) === (factFilter === "known"));
+    const chip = (k: typeof factFilter, name: string) => html`<button type="button" class="chip label-l" aria-pressed=${factFilter === k} @click=${() => { factFilter = k; draw(); }}><md-ripple></md-ripple>${factFilter === k ? icon("check") : nothing}<span>${name}</span></button>`;
+    return html`${top({ back: "#/keterampilan" })}
+      <div class="pg"><h1 class="wide">${FACTS}</h1>
+        ${group ? html`<section class="grids"><h2 class="sec">${L("Tabel hitungan dasar", "Number grids")}</h2>
+          <div class="chips" role="group" aria-label=${L("Kelompok fakta", "Fact families")}>${groups.map((n) => html`
+            <button type="button" class="chip label-l" aria-pressed=${group === n} @click=${() => { group = n; selected = undefined; draw(); }}>
+              <md-ripple></md-ripple>${group === n ? icon("check") : nothing}<span>${title(n)}</span>
+            </button>`)}</div>
+          <ul class="group">${row({ href: `#/materi/${group.id}`, head: title(group), sub: gridSummary(g, learner, group.id), end: icon("right") })}</ul>
+          ${fluencyGrid(g, learner, group.id, selected, (id) => { selected = id; draw(); })}
+          <md-filled-tonal-button href="#/latih/${group.id}">${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
+        </section>` : nothing}
+        ${factList.length ? html`<section class="grids"><h2 class="sec">${L("Fakta yang perlu dihafal", "Facts to memorize")}</h2>
+          ${knownFacts.length ? html`<div class="drill-all"><md-filled-button class="mid" href="#/latih/campur/fakta">${icon("bolt", "icon")}${L(`Latih semua fakta (${knownFacts.length}) · 1 menit`, `Drill all facts (${knownFacts.length}) · 1 min`)}</md-filled-button></div>` : nothing}
+          <div class="chips" role="group" aria-label=${L("Saring fakta", "Filter facts")}>${chip("new", L(`Belum dihafal ${factList.length - knownFacts.length}`, `Not learned ${factList.length - knownFacts.length}`))}${chip("known", L(`Sudah ${knownFacts.length}`, `Learned ${knownFacts.length}`))}${chip("all", L("Semua", "All"))}</div>
+          ${FACT_SETS.map(([s, name]) => { const xs = shownFacts.filter((n) => n.auto!.fact!.set === s); return xs.length ? html`<section><h3 class="sec">${name}</h3><ul class="group tricks">${xs.map((n) => html`<li>
+            <a class="row" href="#/materi/${n.id}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring><span class="lead">${fluencyMark(learner.fluency(n.id)!.state)}</span><span class="txt"><span class="head">${title(n)}</span><span class="sub">${tex(n.auto!.fact!.ex)}</span></span></a>
+            ${learner.known(n.id) ? html`<md-filled-tonal-button href="#/latih/${n.id}" aria-label=${L(`Latih: ${title(n)}`, `Drill: ${title(n)}`)}>${L("Latih", "Drill")}</md-filled-tonal-button>`
+              : html`<md-filled-tonal-button aria-label=${L(`Pelajari: ${title(n)}`, `Learn: ${title(n)}`)} @click=${() => go({ t: "skill", id: n.id })}>${L("Pelajari", "Learn")}</md-filled-tonal-button>`}</li>`)}</ul></section>` : nothing; })}
+          ${shownFacts.length ? nothing : html`<p class="body-l muted">${factFilter === "known" ? L("Belum ada yang dihafal.", "None learned yet.") : L("Semua sudah dihafal.", "All of them are learned.")}</p>`}
+        </section>` : nothing}
+      </div>`;
+  };
 
   const others = () => {
-    const xs = basics(g, learner).filter((x) => !isTrick(x.n) && !g.children.get(x.n.id)?.length);
+    const xs = basics(g, learner).filter((x) => isProcSkill(x.n) && !g.children.get(x.n.id)?.length);
     const next = xs.filter((x) => x.f.state === "can").sort((a, b) => +b.f.slow - +a.f.slow || (b.f.days.at(-1)?.t ?? 0) - (a.f.days.at(-1)?.t ?? 0)).slice(0, 4);
     const areas = g.strands.map((s) => ({ s, xs: xs.filter((x) => x.n.strand === s.id).sort((a, b) => ORDER.indexOf(a.f.state) - ORDER.indexOf(b.f.state) || a.n.lv - b.n.lv) })).filter((x) => x.xs.length);
     return html`${top({ back: "#/keterampilan" })}

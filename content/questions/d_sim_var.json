@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Kerucut terbalik bertinggi $#H#$ dan berjari-jari $#R#$ berisi air setinggi $h$. Nyatakan jari-jari permukaan air $r$ dalam $h$.",
+      "prompt": "Sebuah wadah berbentuk kerucut dengan ujung lancip di bawah. Tingginya $#H#$ dan jari-jarinya $#R#$. Wadah itu berisi air setinggi $h$. Nyatakan jari-jari permukaan air $r$ dalam $h$.",
       "ans": "Rational(R,H)*h",
       "bad": {
         "Rational(H,R)*h": [
@@ -32,10 +32,11 @@
         {
           "do": "Bebaskan r",
           "skill": "b_formula",
-          "why": "Mengalikan dengan $h$ menyisakan $r$ di kiri. Cek: saat $h=#H#$ hasilnya $#R#$.",
-          "ask": "Dengan apa kedua ruas dikalikan?",
+          "why": "Kalikan kedua ruas dengan $h$. Cek: saat $h=#H#$ hasilnya $#R#$.",
+          "ask": "Berapa $r$ dalam $h$?",
           "a": "Rational(R,H)*h",
-          "l": "r ="
+          "l": "r =",
+          "line": "r=#Rational(R,H)*h#"
         }
       ],
       "params": {
@@ -51,7 +52,8 @@
           4,
           5
         ]
-      }
+      },
+      "fig": "<svg class=\"fig solid\" viewBox=\"0 0 240 152\" role=\"img\"><path class=\"sh\" d=\"M60 28L120 146L180 28\"/><ellipse class=\"em\" cx=\"120\" cy=\"28\" rx=\"60\" ry=\"10\"/><path class=\"fl\" fill-opacity=\".45\" d=\"M90 87L120 146L150 87A30 5 0 0 1 90 87Z\"/><ellipse class=\"fl\" fill-opacity=\".8\" cx=\"120\" cy=\"87\" rx=\"30\" ry=\"5\"/><path class=\"c1\" d=\"M120 87H150\"/><path class=\"ax\" d=\"M50 87V146M46 87H54M46 146H54\"/><text class=\"lb\" x=\"41\" y=\"121\" text-anchor=\"end\">h</text><text class=\"lb\" x=\"158\" y=\"91\" text-anchor=\"start\">r</text></svg>"
     },
     {
       "kind": "input",
@@ -70,27 +72,31 @@
       "labels": [
         "$h=$"
       ],
-      "where": "a!=b",
+      "where": "a!=b and b!=a*a",
       "steps": [
         {
-          "do": "Samakan rasio",
+          "do": "Bandingkan tinggi dan bayangan",
           "line": "\\frac{h}{x}=\\frac{#a#}{#b#}",
           "skill": "d_sim",
-          "why": "Sinar matahari membentuk sudut yang sama dengan tanah.",
-          "ask": "Sisi mana yang bersesuaian?"
+          "why": "Sinar matahari datang dengan sudut yang sama, jadi kedua segitiga sebangun. Tinggi berpasangan dengan tinggi, bayangan dengan bayangan.",
+          "ask": "Berapa tinggi tiang dibagi panjang bayangannya?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{h}{x} ="
         },
         {
-          "do": "Isolasi tinggi",
-          "why": "Kalikan kedua ruas dengan panjang bayangan pohon.",
-          "ask": "Apa yang menghilangkan penyebut di kiri?",
+          "do": "Bebaskan h",
+          "skill": "b_formula",
+          "why": "Kalikan kedua ruas dengan $x$. Cek: saat $x=#b#$ hasilnya $#a#$.",
+          "ask": "Berapa $h$ dalam $x$?",
           "a": "a*x/b",
-          "l": "h="
+          "l": "h ="
         }
       ],
       "params": {
         "a": "2..7",
         "b": "2..6"
-      }
+      },
+      "fig": "<svg class=\"fig solid\" viewBox=\"0 0 270 128\" role=\"img\"><path class=\"ax\" d=\"M16 100H254\"/><path class=\"c1\" d=\"M58 100V64\"/><path class=\"ax d\" d=\"M58 64L22 100\"/><path class=\"c1\" d=\"M206 100V26\"/><path class=\"ax d\" d=\"M206 26L132 100\"/><text class=\"lb\" x=\"66\" y=\"86\" text-anchor=\"start\">tiang</text><text class=\"lb\" x=\"214\" y=\"66\" text-anchor=\"start\">h</text><text class=\"lb\" x=\"40\" y=\"117\" text-anchor=\"middle\">bayangan</text><text class=\"lb\" x=\"169\" y=\"117\" text-anchor=\"middle\">x</text></svg>"
     }
   ]
 }

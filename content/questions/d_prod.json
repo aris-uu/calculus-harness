@@ -25,16 +25,16 @@
       "steps": [
         {
           "do": "Tulis kedua rumus",
-          "line": "\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B",
+          "line": "\\begin{aligned}\\sin(A+B)&=\\sin A\\cos B+\\cos A\\sin B\\\\\\sin(A-B)&=\\sin A\\cos B-\\cos A\\sin B\\end{aligned}",
           "skill": "d_sum",
           "why": "Kedua rumus memuat suku $\\sin A\\cos B$ dengan tanda yang sama.",
-          "ask": "Rumus mana yang memuat $\\sin A\\cos B$?"
+          "ask": "Rumus jumlah dan selisih mana yang memuat $\\sin A\\cos B$?"
         },
         {
           "do": "Jumlahkan",
           "line": "\\sin(A+B)+\\sin(A-B)=2\\sin A\\cos B",
           "skill": "b_like",
-          "why": "Suku $\\cos A\\sin B$ muncul sekali positif dan sekali negatif.",
+          "why": "Suku $+\\cos A\\sin B$ dan $-\\cos A\\sin B$ saling menghapus.",
           "ask": "Suku mana yang habis kalau keduanya dijumlahkan?"
         }
       ]
@@ -58,17 +58,61 @@
       "where": "a>b+1",
       "steps": [
         {
-          "do": "Kurangkan rumus",
-          "line": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+          "do": "Tulis kedua rumus cos",
+          "line": "\\begin{aligned}\\cos(A-B)&=\\cos A\\cos B+\\sin A\\sin B\\\\\\cos(A+B)&=\\cos A\\cos B-\\sin A\\sin B\\end{aligned}",
           "skill": "d_sum",
-          "why": "Kedua rumus memuat hasil kali cosinus dengan tanda yang sama.",
+          "why": "Dengan mengurangkan keduanya, suku $\\cos A\\cos B$ habis.",
           "ask": "Bagaimana menghilangkan hasil kali cosinus?"
         },
         {
-          "do": "Bagi dua",
-          "line": "\\tfrac12[\\cos(#a-b#x)-\\cos(#a+b#x)]",
-          "why": "Gunakan $A=#a#x$ dan $B=#b#x$. Faktor dua di ruas kanan harus dibagi.",
+          "do": "Kurangkan lalu bagi dua",
+          "line": "\\sin A\\sin B=\\tfrac12[\\cos(A-B)-\\cos(A+B)]",
+          "skill": "b_formula",
+          "why": "Selisih kedua persamaan menghasilkan $2\\sin A\\sin B$, jadi dibagi $2$.",
+          "ask": "Apa bentuk $\\sin A\\sin B$ setelah dibagi $2$?"
+        },
+        {
+          "do": "Masukkan A dan B",
+          "line": "A=#a#x,\\ B=#b#x\\implies\\tfrac12[\\cos(#a-b#x)-\\cos(#a+b#x)]",
+          "why": "$A-B=#a-b#x$ dan $A+B=#a+b#x$.",
           "ask": "Berapa selisih dan jumlah kedua sudut?"
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Ubah $\\cos(#a#x)\\cos(#b#x)$ menjadi jumlah dua cosinus.",
+      "right": "$\\tfrac12[\\cos(#a-b#x)+\\cos(#a+b#x)]$",
+      "wrongs": [
+        [
+          "$\\cos(#a-b#x)+\\cos(#a+b#x)$",
+          "",
+          "Jumlah kedua cosinus itu sama dengan $2\\cos(#a#x)\\cos(#b#x)$, masih perlu dibagi $2$."
+        ],
+        [
+          "$\\tfrac12[\\cos(#a-b#x)-\\cos(#a+b#x)]$",
+          "d_sum",
+          "Tanda kurang menghasilkan $\\sin(#a#x)\\sin(#b#x)$, bukan $\\cos(#a#x)\\cos(#b#x)$."
+        ]
+      ],
+      "where": "a>b+1",
+      "steps": [
+        {
+          "do": "Jumlahkan kedua rumus cos",
+          "line": "\\cos(A-B)+\\cos(A+B)=2\\cos A\\cos B",
+          "skill": "d_sum",
+          "why": "Suku $+\\sin A\\sin B$ dan $-\\sin A\\sin B$ saling menghapus.",
+          "ask": "Operasi apa yang menyisakan suku $\\cos A\\cos B$?"
+        },
+        {
+          "do": "Bagi dua dan masukkan sudut",
+          "line": "A=#a#x,\\ B=#b#x\\implies\\tfrac12[\\cos(#a-b#x)+\\cos(#a+b#x)]",
+          "why": "$A-B=#a-b#x$ dan $A+B=#a+b#x$, lalu dibagi $2$.",
+          "ask": "Apa hasilnya setelah $A=#a#x$ dan $B=#b#x$ dimasukkan?"
         }
       ],
       "params": {

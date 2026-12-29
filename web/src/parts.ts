@@ -3,7 +3,7 @@ import "@material/web/focus/md-focus-ring.js";
 import "@material/web/iconbutton/icon-button.js";
 import "@material/web/ripple/ripple.js";
 import { html, nothing, svg } from "lit";
-import type { Graph, NodeKind, Skill } from "./data.ts";
+import { nodeRole, type Graph, type NodeRole, type Skill } from "./data.ts";
 import { lang, L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Fluency, Goal, Learner, Status } from "./learn/types.ts";
@@ -35,11 +35,15 @@ export const markOf = (learner: Learner, id: string, cls = "") => mark(learner.s
 /** Fluent: the shape of lasting skills with a bolt. */
 export const fluencyMark = (s: Fluency["state"], cls = "") => { const n = fluencyName(s); return s === "fluent" ? html`<svg class="mark held ${cls}" viewBox="0 0 24 24" role="img" aria-label=${n}><title>${n}</title><path class="fill" d=${COOKIE}/><path class="tick" d="M13.2 6.2L8 13h3.6l-.8 4.8L16 11h-3.6z"/></svg>` : mark(s === "can" ? "can" : "new", undefined, cls); };
 export const fluencyName = (s: Fluency["state"]) => ({ no: L("Belum", "Not yet"), can: L("Bisa", "Can do"), fluent: L("Lancar", "Fluent") })[s];
-export const kindName = (kind: NodeKind) => kind === "skill" ? L("Otomatisasi", "Skill") : L("Konsep", "Concept");
-export const nodeKindBadge = (kind: NodeKind) => html`<span class="node-kind label-l">${icon(kind === "skill" ? "bolt" : "bulb")}${kindName(kind)}</span>`;
-export const kindFilters = (active: NodeKind | undefined, select: (kind?: NodeKind) => void) => html`
+export const kindName = (kind: NodeRole) => ({ concept: L("Konsep", "Concept"), fact: L("Hafalan", "Fact"), trick: L("Trik", "Trick"), skill: L("Keterampilan", "Skill") })[kind];
+export const nodeKindBadge = (nodeOrRole: Skill | NodeRole) => {
+  const role: NodeRole = typeof nodeOrRole === "string" ? nodeOrRole : nodeRole(nodeOrRole);
+  const ic = role === "concept" ? "bulb" : role === "fact" ? "bookmark" : role === "trick" ? "route" : "bolt";
+  return html`<span class="node-kind label-l">${icon(ic)}${kindName(role)}</span>`;
+};
+export const kindFilters = (active: NodeRole | undefined, select: (kind?: NodeRole) => void) => html`
   <div class="chips" role="group" aria-label=${L("Jenis materi", "Material type")}>
-    ${([undefined, "concept", "skill"] as const).map(k => html`<button type="button" class="chip label-l" aria-pressed=${active === k} @click=${() => select(k)}>
+    ${([undefined, "concept", "fact", "trick", "skill"] as const).map(k => html`<button type="button" class="chip label-l" aria-pressed=${active === k} @click=${() => select(k)}>
       <md-ripple></md-ripple>${active === k ? icon("check") : nothing}${k ? kindName(k) : L("Semua", "All")}</button>`)}
   </div>`;
 
@@ -73,16 +77,22 @@ export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selecte
   const rows = new Map<number, Map<number, Skill>>(), columns = new Map<number, string>(), labels = new Map<number, string>();
   const strip: Skill[] = [];
   let operation = "";
+  const isDiv = groupId === "a_divfact" || ids.some((id) => title(g.byId.get(id)!).includes("÷"));
   for (const id of ids) {
     const n = g.byId.get(id)!, grid = n.auto?.grid;
     if (!grid) { strip.push(n); continue; }
-    const [r, c] = grid, operands = title(n).match(/(\d+)\s*([×+−–-])\s*(\d+)/);
+    const operands = title(n).match(/(\d+)\s*([×+−–-])\s*(\d+)/);
+    const isSub = !isDiv && !!operands && /[−–-]/.test(operands[2]);
+    // Subtraction stores [diff, subtrahend] in auto.grid; key rows by the actual minuend so cells match row/column headers.
+    const r = isSub ? Number(operands![1]) : grid[0];
+    const c = isSub ? Number(operands![3]) : grid[1];
     if (!rows.has(r)) rows.set(r, new Map());
     rows.get(r)!.set(c, n);
-    labels.set(r, operands?.[1] ?? String(r));
-    columns.set(c, operands?.[3] ?? String(c));
-    operation ||= operands?.[2] ?? (title(n).includes("÷") ? "÷" : "");
+    labels.set(r, isDiv ? String(grid[0]) : (operands?.[1] ?? String(r)));
+    columns.set(c, isDiv ? String(grid[1]) : (operands?.[3] ?? String(c)));
+    operation ||= isDiv ? "×↔÷" : (operands?.[2] ?? "");
   }
+  const rowKeys = [...rows.keys()].sort((a, b) => a - b);
   const cols = [...columns.keys()].sort((a, b) => a - b);
   const cell = (n: Skill, showTitle = false) => {
     const f = learner.fluency(n.id)!, label = `${title(n)}: ${factStatus(f)}`;
@@ -101,9 +111,9 @@ export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selecte
       <span>${fluencyMark("no")}${fluencyName("no")}</span>
       <span>${icon("warn")}${slowLabel()}</span></div>
     ${rows.size > 1 ? html`<div class="matrix"><table class="label-l" aria-label=${title(g.byId.get(groupId)!)}>
-      <thead><tr><th>${operation}</th>${cols.map(c => html`<th scope="col">${columns.get(c)}</th>`)}</tr></thead>
-      <tbody>${[...rows].map(([r, row]) => html`<tr><th scope="row">${labels.get(r)}</th>
-        ${cols.map(c => html`<td>${row.has(c) ? cell(row.get(c)!) : nothing}</td>`)}</tr>`)}</tbody>
+      <thead><tr><th aria-label=${isDiv ? L("Faktor perkalian dan pembagian", "Multiplication and division factors") : nothing}>${operation}</th>${cols.map(c => html`<th scope="col">${columns.get(c)}</th>`)}</tr></thead>
+      <tbody>${rowKeys.map(r => { const row = rows.get(r)!; return html`<tr><th scope="row">${labels.get(r)}</th>
+        ${cols.map(c => html`<td>${row.has(c) ? cell(row.get(c)!) : nothing}</td>`)}</tr>`; })}</tbody>
     </table></div>` : nothing}
     ${facts.length ? html`<div class="facts">${facts.map(n => cell(n, true))}</div>` : nothing}
     ${chosen ? html`<div class="fact-actions">

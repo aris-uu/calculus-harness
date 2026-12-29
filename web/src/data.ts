@@ -6,14 +6,19 @@ import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
 export type NodeKind = "concept" | "skill";
-/** Short questions, target seconds and other skills used in each question. Grouped facts can opt out of the probe. trick: a mental-math trick, the set it is listed in and its example (LaTeX). */
-export interface AutoSpec { trick?: { set: TrickSet; ex: string }; q: string[]; s: number; u?: Record<string, string[]>; group?: string; grid?: [number, number]; probe?: boolean }
+export type NodeRole = "concept" | "fact" | "trick" | "skill";
+/** Short questions, target seconds and other skills used in each question. Grouped facts can opt out of the probe. trick: a mental-math/pattern trick. fact: a memorized fact. */
+export interface AutoSpec { trick?: { set: TrickSet; ex: string }; fact?: { set: FactSet; ex: string }; q: string[]; s: number; u?: Record<string, string[]>; group?: string; grid?: [number, number]; probe?: boolean }
 /** drill: the skills used in this node's steps, most frequent first. */
 export interface Skill extends Omit<NodeMeta, "core"> { strand: string; title: string; en: string; description?: string; conf: string[]; topic: string; les?: 1; kind: NodeKind; auto?: AutoSpec; drill?: string[] }
-export type TrickSet = "add" | "mul" | "pow" | "num" | "frac" | "alg";
+export type TrickSet = "add" | "mul" | "pow" | "num" | "frac" | "alg" | "geo";
+export type FactSet = "num" | "pow" | "frac" | "alg" | "geo" | "trig";
 export const isTrick = (n: Skill | undefined) => !!n?.auto?.trick;
+export const isFact = (n: Skill | undefined) => !!n?.auto?.fact || !!n?.auto?.group;
 export const isSkill = (n: Skill) => n.kind === "skill";
 export const isConcept = (n: Skill) => n.kind === "concept";
+export const isProcSkill = (n: Skill | undefined) => !!n && isSkill(n) && !isTrick(n) && !isFact(n);
+export const nodeRole = (n: Skill): NodeRole => isConcept(n) ? "concept" : isTrick(n) ? "trick" : isFact(n) ? "fact" : "skill";
 export const isAtomic = (n: Skill) => Boolean(n.auto?.group);
 /** A topic: a group of skills. skills and strand (the area it is listed under) follow from the skills themselves. */
 export interface Gate { id: string; title: string; en: string; strand: string; skills: string[] }

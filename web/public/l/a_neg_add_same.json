@@ -1,1 +1,1 @@
-{"idea":"Dua bilangan negatif sama-sama menggeser kamu ke kiri pada garis bilangan. Jumlahkan jaraknya lalu beri tanda minus.","ex":"a_neg_add_same.1","rule":"(-a)+(-b)=-(a+b)","trap":"Dua tanda minus pada penjumlahan tetap menghasilkan bilangan negatif."}
+{"idea":"Dua bilangan negatif sama-sama menggeser kamu ke kiri pada garis bilangan. Jumlahkan jaraknya dari nol, lalu beri tanda minus.","ex":"a_neg_add_same.1","rule":"(-a)+(-b)=-(a+b)","trap":"Pada $-3+(-5)$, kedua bilangan negatif. Jaraknya dijumlahkan dan hasilnya tetap negatif."}

@@ -3,30 +3,80 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Sederhanakan $\\frac{#a*k#}{#b*k#}$.",
-      "ans": "a/b",
+      "prompt": "Sederhanakan $\\dfrac{#k# \\cdot #a#}{#k# \\cdot #b#}$.",
+      "ans": "Rational(a,b)",
       "bad": {
-        "a/(b*k)": [
+        "Rational(a,b*k)": [
           "a_fr_simp",
-          "Bagi penyebut juga dengan $#k#$."
+          "Faktor $#k#$ baru dicoret di pembilang. Coba cek nilai pecahanmu: apakah masih sama dengan pecahan semula?"
         ],
-        "b/a": [
+        "Rational(b,a)": [
           "a_fr_simp",
-          "Jaga urutan pembilang dan penyebut."
+          "Pembilang dan penyebut tertukar. Angka mana yang tetap berada di atas garis pecahan?"
         ]
       },
+      "where": "gcd(a,b)==1 and a!=b",
       "steps": [
         {
-          "do": "Tulis faktor yang sama",
-          "line": "\\frac{#a*k#}{#b*k#}=\\frac{#k#\\cdot #a#}{#k#\\cdot #b#}",
-          "skill": "a_gcf"
+          "do": "Temukan faktor sama",
+          "line": "\\text{Faktor sama}=#k#",
+          "ask": "Faktor pengali mana yang muncul di pembilang dan penyebut?",
+          "a": "k",
+          "l": "\\text{Faktor sama} =",
+          "why": "Baik pembilang maupun penyebut dikalikan oleh $#k#$, jadi $#k#$ bisa dicoret."
         },
         {
-          "do": "Bagi keduanya dengan $#k#$",
-          "line": "\\frac{#a*k#\\div #k#}{#b*k#\\div #k#}=#a/b#",
-          "skill": "a_fr_simp"
+          "do": "Coret faktor sama",
+          "line": "\\frac{#k#\\cdot #a#}{#k#\\cdot #b#}=\\frac{#a#}{#b#}",
+          "ask": "Berapa pecahan yang tersisa setelah faktor $#k#$ dicoret?",
+          "a": "Rational(a,b)",
+          "l": "\\frac{#k#\\cdot #a#}{#k#\\cdot #b#} =",
+          "why": "Membagi pembilang dan penyebut dengan $#k#$ menghasilkan $\\frac{#k#}{#k#}=1$, sehingga nilai pecahan tetap."
         }
       ],
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          5,
+          7,
+          8,
+          9
+        ],
+        "k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "form": "lowest"
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bolehkah angka $#k#$ langsung dicoret pada $\\dfrac{#k# + #a#}{#k# + #b#}$?",
+      "right": "Tidak boleh, karena $#k#$ dijumlahkan, bukan faktor pengali.",
+      "wrongs": [
+        [
+          "Boleh, hasilnya $\\dfrac{#a#}{#b#}$.",
+          "a_fr_cancel",
+          "Coba hitung nilainya: $\\frac{#k+a#}{#k+b#}$ tidak sama dengan $\\frac{#a#}{#b#}$."
+        ],
+        [
+          "Boleh, selama $#k#$ muncul di atas dan di bawah.",
+          "a_fr_cancel",
+          "Angka yang sama hanya boleh dicoret jika mengalikan seluruh pembilang dan penyebut."
+        ]
+      ],
+      "where": "gcd(a,b)==1 and a!=b",
+      "msg": "Hitung langsung: $\\frac{#k#+#a#}{#k#+#b#}=\\frac{#k+a#}{#k+b#}$, berbeda dari $\\frac{#a#}{#b#}$. Hanya faktor pengali yang boleh dicoret.",
       "params": {
         "a": [
           2,
@@ -35,16 +85,16 @@
         ],
         "b": [
           5,
-          7
+          7,
+          9
         ],
         "k": [
-          2,
           3,
-          4,
-          5
+          5,
+          6,
+          7
         ]
-      },
-      "form": "lowest"
+      }
     }
   ]
 }

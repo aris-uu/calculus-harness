@@ -8,7 +8,7 @@
       "bad": {
         "N/p": [
           "",
-          "Itu $#N#\\div#p#$. $#m#=#p#\\times#q#$, jadi masih perlu dibagi $#q#$."
+          "Itu $#N#\\div#p#$. $#m#=#p#\\times#q#$, jadi masih perlu dibagi dengan $#q#$."
         ],
         "N/p*q": [
           "",
@@ -24,16 +24,17 @@
       "steps": [
         {
           "do": "Pecah pembaginya",
-          "boxes": "#N#\\div#p#\\div[[q]]",
-          "why": "$#m#=#p#\\times#q#$, jadi membagi $#m#$ sama dengan membagi $#p#$ lalu membagi $#q#$.",
-          "ask": "$#m#$ itu $#p#$ kali berapa?"
+          "boxes": "#m#=#p#\\times[[q]]",
+          "why": "Membagi dengan $#m#$ sama dengan membagi dengan $#p#$, lalu dengan $#q#$.",
+          "ask": "$#m#$ itu $#p#$ kali berapa?",
+          "line": "#m#=#p#\\times#q#"
         },
         {
           "do": "Bagi faktor pertama",
           "line": "#N#\\div#p#=#N/p#",
-          "skill": "a_divfact",
-          "why": "Membagi $#m#$ sama dengan membagi $#p#$, lalu membagi $#q#$.",
-          "ask": "Berapa hasilnya kalau dibagi $#p#$ dulu?",
+          "skill": "a_divlong",
+          "why": "Kalau mulai dari $#q#$, hasil akhirnya sama. Pilih yang lebih mudah buatmu.",
+          "ask": "Berapa $#N#\\div#p#$?",
           "a": "N/p",
           "l": "#N#\\div#p# =",
           "mental": true
@@ -43,7 +44,7 @@
           "line": "#N/p#\\div#q#=#k#",
           "skill": "a_divfact",
           "why": "Cek dengan mengalikan kembali: $#k#\\times#m#=#N#$.",
-          "ask": "Berapa hasilnya setelah dibagi faktor yang tersisa?",
+          "ask": "Berapa hasilnya setelah dibagi $#q#$ juga?",
           "a": "k",
           "l": "#N#\\div#m# ="
         }
@@ -111,7 +112,7 @@
       "bad": {
         "N/p": [
           "",
-          "Itu $#N#\\div#p#$. $#m#=#p#\\times#q#$, jadi masih perlu dibagi $#q#$."
+          "Itu $#N#\\div#p#$. $#m#=#p#\\times#q#$, jadi masih perlu dibagi dengan $#q#$."
         ],
         "N/p*q": [
           "",
@@ -127,16 +128,17 @@
       "steps": [
         {
           "do": "Pecah pembaginya",
-          "boxes": "#N#\\div#p#\\div[[q]]",
-          "why": "$#m#=#p#\\times#q#$, jadi membagi $#m#$ sama dengan membagi $#p#$ lalu membagi $#q#$.",
-          "ask": "$#m#$ itu $#p#$ kali berapa?"
+          "boxes": "#m#=#p#\\times[[q]]",
+          "why": "Membagi dengan $#m#$ sama dengan membagi dengan $#p#$, lalu dengan $#q#$.",
+          "ask": "$#m#$ itu $#p#$ kali berapa?",
+          "line": "#m#=#p#\\times#q#"
         },
         {
           "do": "Bagi faktor pertama",
           "line": "#N#\\div#p#=#N/p#",
-          "skill": "a_divfact",
-          "why": "Membagi $#m#$ sama dengan membagi $#p#$, lalu membagi $#q#$.",
-          "ask": "Berapa hasilnya kalau dibagi $#p#$ dulu?",
+          "skill": "a_divlong",
+          "why": "Kalau mulai dari $#q#$, hasil akhirnya sama. Pilih yang lebih mudah buatmu.",
+          "ask": "Berapa $#N#\\div#p#$?",
           "a": "N/p",
           "l": "#N#\\div#p# =",
           "mental": true
@@ -146,7 +148,7 @@
           "line": "#N/p#\\div#q#=#k#",
           "skill": "a_divfact",
           "why": "Cek dengan mengalikan kembali: $#k#\\times#m#=#N#$.",
-          "ask": "Berapa hasilnya setelah dibagi faktor yang tersisa?",
+          "ask": "Berapa hasilnya setelah dibagi $#q#$ juga?",
           "a": "k",
           "l": "#N#\\div#m# ="
         }
@@ -190,8 +192,7 @@
           7,
           8,
           9,
-          11,
-          12
+          11
         ]
       },
       "first": {

@@ -8,22 +8,31 @@
       "form": "primes",
       "let": {
         "n": "r[0]",
-        "p": "r[1]"
+        "p": "r[1]",
+        "s": "r[3]",
+        "m": "n/p"
       },
       "steps": [
         {
-          "do": "Keluarkan satu faktor prima",
-          "boxes": "#n#=[[p]]\\times[[n/p]]",
+          "do": "Bagi dengan prima terkecil",
+          "boxes": "#n#=[[p]]\\times[[m]]",
           "skill": "a_divis",
-          "why": "Mulai dari prima kecil yang jelas membagi $#n#$.",
-          "ask": "Mulai dari prima terkecil yang membagi $#n#$."
+          "why": "$#p#$ prima terkecil yang membagi $#n#$.",
+          "ask": "Prima terkecil mana yang membagi $#n#$? Hasil baginya berapa?"
+        },
+        {
+          "do": "Pecah hasil baginya",
+          "boxes": "#m#=[[s]]\\times[[m/s]]",
+          "skill": "a_divis",
+          "why": "$#m#$ belum prima, karena masih habis dibagi $#s#$.",
+          "ask": "Prima terkecil mana yang membagi $#m#$? Hasil baginya berapa?"
         },
         {
           "do": "Lanjutkan sampai semuanya prima",
           "line": "#n#=#s:r[2]#",
           "skill": "a_primefac",
-          "why": "Setiap faktor yang belum prima masih bisa dipecah.",
-          "ask": "Faktor mana yang belum prima?",
+          "why": "Ulangi sampai yang tersisa prima. Faktor yang sama ditulis dengan pangkat.",
+          "ask": "Tulis semua faktor prima dari $#n#$.",
           "a": "n",
           "l": "#n# ="
         }
@@ -33,178 +42,267 @@
           [
             12,
             2,
-            "2^{2} \\times 3"
+            "2^{2} \\times 3",
+            2,
+            6
           ],
           [
             18,
             2,
-            "2 \\times 3^{2}"
+            "2 \\times 3^{2}",
+            3,
+            6
           ],
           [
             20,
             2,
-            "2^{2} \\times 5"
+            "2^{2} \\times 5",
+            2,
+            10
           ],
           [
             24,
             2,
-            "2^{3} \\times 3"
+            "2^{3} \\times 3",
+            2,
+            6
           ],
           [
             28,
             2,
-            "2^{2} \\times 7"
+            "2^{2} \\times 7",
+            2,
+            14
           ],
           [
             30,
             2,
-            "2 \\times 3 \\times 5"
+            "2 \\times 3 \\times 5",
+            3,
+            30
           ],
           [
             36,
             2,
-            "2^{2} \\times 3^{2}"
+            "2^{2} \\times 3^{2}",
+            2,
+            6
           ],
           [
             40,
             2,
-            "2^{3} \\times 5"
+            "2^{3} \\times 5",
+            2,
+            10
           ],
           [
             42,
             2,
-            "2 \\times 3 \\times 7"
+            "2 \\times 3 \\times 7",
+            3,
+            42
           ],
           [
             45,
             3,
-            "3^{2} \\times 5"
+            "3^{2} \\times 5",
+            3,
+            15
           ],
           [
             48,
             2,
-            "2^{4} \\times 3"
+            "2^{4} \\times 3",
+            2,
+            6
           ],
           [
             50,
             2,
-            "2 \\times 5^{2}"
+            "2 \\times 5^{2}",
+            5,
+            10
           ],
           [
             54,
             2,
-            "2 \\times 3^{3}"
+            "2 \\times 3^{3}",
+            3,
+            6
           ],
           [
             56,
             2,
-            "2^{3} \\times 7"
+            "2^{3} \\times 7",
+            2,
+            14
           ],
           [
             60,
             2,
-            "2^{2} \\times 3 \\times 5"
+            "2^{2} \\times 3 \\times 5",
+            2,
+            30
           ],
           [
             63,
             3,
-            "3^{2} \\times 7"
+            "3^{2} \\times 7",
+            3,
+            21
           ],
           [
             66,
             2,
-            "2 \\times 3 \\times 11"
+            "2 \\times 3 \\times 11",
+            3,
+            66
           ],
           [
             70,
             2,
-            "2 \\times 5 \\times 7"
+            "2 \\times 5 \\times 7",
+            5,
+            70
           ],
           [
             72,
             2,
-            "2^{3} \\times 3^{2}"
+            "2^{3} \\times 3^{2}",
+            2,
+            6
           ],
           [
             75,
             3,
-            "3 \\times 5^{2}"
+            "3 \\times 5^{2}",
+            5,
+            15
           ],
           [
             80,
             2,
-            "2^{4} \\times 5"
+            "2^{4} \\times 5",
+            2,
+            10
           ],
           [
             84,
             2,
-            "2^{2} \\times 3 \\times 7"
+            "2^{2} \\times 3 \\times 7",
+            2,
+            42
           ],
           [
             90,
             2,
-            "2 \\times 3^{2} \\times 5"
+            "2 \\times 3^{2} \\times 5",
+            3,
+            30
           ],
           [
             96,
             2,
-            "2^{5} \\times 3"
+            "2^{5} \\times 3",
+            2,
+            6
           ],
           [
             98,
             2,
-            "2 \\times 7^{2}"
+            "2 \\times 7^{2}",
+            7,
+            14
           ],
           [
             100,
             2,
-            "2^{2} \\times 5^{2}"
+            "2^{2} \\times 5^{2}",
+            2,
+            10
           ],
           [
             105,
             3,
-            "3 \\times 5 \\times 7"
+            "3 \\times 5 \\times 7",
+            5,
+            105
           ],
           [
             108,
             2,
-            "2^{2} \\times 3^{3}"
+            "2^{2} \\times 3^{3}",
+            2,
+            6
           ],
           [
             120,
             2,
-            "2^{3} \\times 3 \\times 5"
+            "2^{3} \\times 3 \\times 5",
+            2,
+            30
           ],
           [
             126,
             2,
-            "2 \\times 3^{2} \\times 7"
+            "2 \\times 3^{2} \\times 7",
+            3,
+            42
           ],
           [
             132,
             2,
-            "2^{2} \\times 3 \\times 11"
+            "2^{2} \\times 3 \\times 11",
+            2,
+            66
           ],
           [
             140,
             2,
-            "2^{2} \\times 5 \\times 7"
+            "2^{2} \\times 5 \\times 7",
+            2,
+            70
           ],
           [
             144,
             2,
-            "2^{4} \\times 3^{2}"
+            "2^{4} \\times 3^{2}",
+            2,
+            6
           ],
           [
             150,
             2,
-            "2 \\times 3 \\times 5^{2}"
+            "2 \\times 3 \\times 5^{2}",
+            3,
+            30
           ],
           [
             180,
             2,
-            "2^{2} \\times 3^{2} \\times 5"
+            "2^{2} \\times 3^{2} \\times 5",
+            2,
+            30
           ]
+        ]
+      },
+      "first": {
+        "r": [
+          84,
+          2,
+          "2^{2} \\times 3 \\times 7",
+          2,
+          42
+        ]
+      },
+      "bad": {
+        "Piecewise((r[4],Ne(r[4],n)),(nan,True))": [
+          "a_primefac",
+          "Hasil kalinya baru $#r[4]#$. Ada prima yang muncul lebih dari sekali."
+        ],
+        "Piecewise((m,Ne(m,r[4])),(nan,True))": [
+          "a_primefac",
+          "Hasil kalinya $#m#$, jadi faktor $#p#$ masih kurang satu."
         ]
       }
     }

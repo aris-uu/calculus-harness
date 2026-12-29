@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Selesaikan $#a#(x - #b#) = #c#x + #a*(s-b)-c*s#$",
+      "prompt": "Selesaikan $#a#(x - #b#) = #c#x #+a*(s-b)-c*s#$",
       "ans": "s",
       "bad": {
         "Rational((a-c)*s-a*b+b,a-c)": [
@@ -18,7 +18,7 @@
       "labels": [
         "$x =$"
       ],
-      "where": "a*(s-b)-c*s>0",
+      "where": "a*(s-b)-c*s!=0 and a-c>1",
       "steps": [
         {
           "do": "Buka kurung",
@@ -26,7 +26,14 @@
           "why": "Setelah itu suku $x$ di kiri dan kanan bisa dibandingkan.",
           "ask": "Berapa $#a#$ kali setiap suku di dalam kurung?",
           "a": "a*x-a*b",
-          "l": "#a#(x-#b#) ="
+          "l": "#a#(x-#b#) =",
+          "line": "#a#(x-#b#)=#a#x-#a*b#"
+        },
+        {
+          "do": "Tulis persamaannya",
+          "line": "#a#x-#a*b#=#c#x#+a*(s-b)-c*s#",
+          "why": "Hanya ruas kiri yang berubah. Ruas kanan disalin.",
+          "ask": "Seperti apa persamaannya tanpa kurung?"
         },
         {
           "do": "Kumpulkan suku x",
@@ -39,7 +46,7 @@
           "do": "Hilangkan konstantanya",
           "skill": "b_eq1",
           "why": "Tambahkan $#a*b#$ ke kedua ruas.",
-          "ask": "Apa yang membatalkan $-#a*b#$?",
+          "ask": "Setelah kedua ruas ditambah $#a*b#$, berapa $#a-c#x$?",
           "a": "(a-c)*s",
           "l": "#a-c#x ="
         },
@@ -72,6 +79,87 @@
           6,
           7,
           8
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#c#x - #a#(x - #b#) = #(c-a)*s+a*b#$",
+      "ans": "s",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "s+Rational(2*a*b,c-a)": [
+          "b_dist_neg",
+          "Suku kedua di dalam kurung kamu tulis $-#a*b#$. Berapa $-#a#$ kali $-#b#$?"
+        ],
+        "s+Rational(a*b-b,c-a)": [
+          "b_dist",
+          "Tandanya sudah benar, tetapi $#b#$ belum dikali $#a#$."
+        ]
+      },
+      "where": "c-a>1",
+      "work": {
+        "solve": [
+          "x",
+          [
+            "s"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Buka kurung",
+          "line": "-#a#(x-#b#)=-#a#x+#a*b#",
+          "skill": "b_dist_neg",
+          "why": "Tanda minus ikut dengan pengali $#a#$, jadi suku keduanya menjadi positif.",
+          "ask": "Berapa $-#a#$ kali setiap suku di dalam kurung?",
+          "a": "-a*x+a*b",
+          "l": "-#a#(x-#b#) ="
+        },
+        {
+          "do": "Tulis persamaannya",
+          "line": "#c#x-#a#x+#a*b#=#(c-a)*s+a*b#",
+          "why": "Kurungnya sudah hilang, jadi suku $x$ bisa digabung.",
+          "ask": "Seperti apa persamaannya tanpa kurung?"
+        },
+        {
+          "do": "Gabungkan suku x",
+          "line": "#c-a#x+#a*b#=#(c-a)*s+a*b#",
+          "skill": "b_like",
+          "why": "$#c#x-#a#x=#c-a#x$.",
+          "ask": "Berapa suku $x$ setelah digabung?"
+        },
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Yang membatalkan $+#a*b#$ adalah mengurangi $#a*b#$.",
+          "ask": "Setelah kedua ruas dikurangi $#a*b#$, berapa $#c-a#x$?",
+          "a": "(c-a)*s",
+          "l": "#c-a#x ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Bagi kedua ruas dengan $#c-a#$.",
+          "ask": "Berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..5",
+        "c": "5..8",
+        "s": [
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
         ]
       }
     }

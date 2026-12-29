@@ -30,7 +30,7 @@
           "do": "Kalikan dengan akarnya",
           "skill": "b_rad_mul",
           "why": "$\\sqrt{#n#}\\cdot\\sqrt{#n#}=#n#$. Akarnya pindah ke atas dan isinya tinggal di bawah.",
-          "ask": "Kalikan hasil bagi tadi dengan $\\sqrt{#n#}$.",
+          "ask": "Seperti apa hasilnya setelah $\\frac{#k#}{#n#}$ dikali $\\sqrt{#n#}$?",
           "a": "k*sqrt(n)/n",
           "l": "\\frac{#k#}{\\sqrt{#n#}} ="
         }
@@ -71,19 +71,25 @@
       "form": "ratden",
       "steps": [
         {
-          "do": "Bagi angkanya dengan isi akar",
-          "line": "\\frac{#m*n#}{\\sqrt{#n#}}=\\frac{#m*n#}{#n#}\\cdot\\sqrt{#n#}",
-          "why": "Kalikan atas dan bawah dengan $\\sqrt{#n#}$. Penyebutnya menjadi $#n#$.",
-          "ask": "Berapa $#m*n#\\div#n#$?",
-          "a": "m*n/n",
-          "l": "#m*n#\\div#n# ="
+          "do": "Cari isi akar di pembilang",
+          "boxes": "#m*n#=[[m]]\\cdot#n#",
+          "skill": "a_mulfact",
+          "why": "Isi akarnya $#n#$, dan $#m*n#$ kelipatan $#n#$.",
+          "ask": "Berapa kali $#n#$ ada di dalam $#m*n#$?"
         },
         {
-          "do": "Kalikan dengan akarnya",
-          "line": "\\frac{#m#\\cdot\\sqrt{#n#}\\cdot\\sqrt{#n#}}{\\sqrt{#n#}}=#m*sqrt(n)#",
+          "do": "Pecah menjadi akar",
+          "boxes": "\\frac{#m*n#}{\\sqrt{#n#}}=\\frac{#m#\\cdot\\sqrt{[[n]]}\\cdot\\sqrt{[[n]]}}{\\sqrt{#n#}}",
+          "skill": "b_rad_mul",
+          "why": "Dengan begitu ada $\\sqrt{#n#}$ di pembilang yang sama dengan penyebutnya.",
+          "ask": "Akar berapa yang dikali dirinya sendiri menjadi $#n#$?",
+          "mental": true
+        },
+        {
+          "do": "Hapus satu akar",
           "skill": "a_fr_cancel",
-          "why": "Satu $\\sqrt{#n#}$ di atas habis dengan $\\sqrt{#n#}$ di bawah.",
-          "ask": "Kalikan hasil bagi tadi dengan $\\sqrt{#n#}$.",
+          "why": "Jalan singkatnya: $#m*n#\\div#n#=#m#$, lalu tulis $\\sqrt{#n#}$.",
+          "ask": "Apa yang tersisa setelah satu $\\sqrt{#n#}$ di atas habis dibagi $\\sqrt{#n#}$ di bawah?",
           "a": "m*sqrt(n)",
           "l": "\\frac{#m*n#}{\\sqrt{#n#}} ="
         }

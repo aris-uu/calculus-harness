@@ -1,7 +1,7 @@
 {
   "skill": "a_pct",
-  "idea": "Persen berarti per seratus. Hilangkan tanda persen dengan membagi bilangannya dengan seratus.",
-  "rule": "8\\%=\\frac8{100}=0{,}08",
+  "idea": "Persen berarti per seratus. Untuk mengubah persen ke desimal atau pecahan, bagi dengan seratus. Untuk mengubah desimal ke persen, kalikan dengan seratus.",
+  "rule": "8\\%=\\frac{8}{100}=\\frac{2}{25}=0{,}08",
   "trap": "Persentase di atas $100\\%$ bernilai lebih dari satu.",
   "ex": 1
 }

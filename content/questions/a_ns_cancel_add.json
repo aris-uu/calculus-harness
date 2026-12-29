@@ -82,18 +82,18 @@
       },
       "steps": [
         {
-          "do": "Gabungkan yang berdekatan",
-          "line": "-#b#+#c#=#e#",
-          "why": "$#b#$ dan $#c#$ hampir sama, jadi hanya selisihnya yang tersisa.",
-          "ask": "Kurangi $#b#$, lalu tambah $#c#$. Berapa perubahan totalnya?",
-          "a": "e",
-          "l": "-#b#+#c# ="
+          "do": "Bandingkan $#b#$ dan $#c#$",
+          "line": "#max(b,c)#-#min(b,c)#=#abs(e)#",
+          "why": "$#b#$ dikurangkan dan $#c#$ ditambahkan. Keduanya hampir sama, jadi yang tersisa hanya selisihnya.",
+          "ask": "Berapa selisih $#b#$ dan $#c#$?",
+          "a": "abs(e)",
+          "l": "#max(b,c)#-#min(b,c)# ="
         },
         {
-          "do": "Terapkan pada bilangan pertama",
+          "do": "#s:'Tambahkan' if e>0 else 'Kurangkan'# selisihnya",
           "line": "#a##+e#=#a+e#",
-          "why": "Pasangan $-#b#+#c#$ sudah diganti dengan $#+e#$.",
-          "ask": "Berapa hasilnya setelah perubahan itu?",
+          "why": "$-#b#+#c#$ sama dengan $#+e#$.",
+          "ask": "Yang ditambahkan #s:'lebih besar' if e>0 else 'lebih kecil'# daripada yang dikurangkan. Jadi berapa hasil akhirnya, mulai dari $#a#$?",
           "a": "a+e",
           "l": "#a##+e# ="
         }
@@ -147,16 +147,16 @@
           "Tambahkan $#b#$ kembali ke hasilmu. Apakah kamu dapat $#p#$?"
         ]
       },
-      "where": "(a-b)%10!=0",
+      "where": "(a-b)%10!=0 and abs(p-a-b)>=5",
       "let": {
         "c": "p-a"
       },
       "steps": [
         {
-          "do": "Pasangkan jadi bulat",
+          "do": "Gabungkan suku yang ditambahkan",
           "line": "#a#+#c#=#p#",
-          "why": "Suku $+#c#$ boleh dipindah ke dekat $#a#$ bersama tandanya.",
-          "ask": "Dua suku bertanda plus mana yang berjumlah bulat?",
+          "why": "$+#c#$ boleh dipindah ke dekat $#a#$ bersama tandanya. Jumlahnya kelipatan $10$.",
+          "ask": "Berapa $#a#$ ditambah $#c#$?",
           "a": "p",
           "l": "#a#+#c# ="
         },

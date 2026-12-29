@@ -1,7 +1,7 @@
 {
   "skill": "d_g_tan",
-  "idea": "$\\tan$ dan $\\sec$ sama-sama punya $\\cos$ di penyebut. Setiap kali $\\cos$ bernilai nol, muncul asimtot tegak. Geser $b$ dan lihat asimtot $\\tan(bx)$ merapat.",
-  "rule": "\\cos(bx)=0\\iff bx=\\frac\\pi2+k\\pi",
+  "idea": "$\\tan$ dan $\\sec$ (putus-putus) sama-sama punya $\\cos$ di penyebut, jadi asimtot tegaknya sama. Di $x=0$, $\\tan0=0$ sedangkan $\\sec0=1$. Geser $b$ untuk melihat sepasang asimtot terdekat merapat.",
+  "rule": "\\cos(bx)=0\\iff bx=\\frac\\pi2+k\\pi\\quad(k\\in\\mathbb{Z})",
   "viz": {
     "x": [
       "-pi",
@@ -13,7 +13,11 @@
     ],
     "pi": true,
     "fns": [
-      "tan(b*x)"
+      "tan(b*x)",
+      {
+        "e": "1/cos(b*x)",
+        "dash": 1
+      }
     ],
     "vlines": [
       "pi/(2*b)",
@@ -29,6 +33,6 @@
       ]
     ]
   },
-  "trap": "$\\tan x=0$ saat $\\sin x=0$. Itu titik potong, bukan asimtot.",
+  "trap": "$\\tan x=0$ saat $\\sin x=0$. Itu titik potong sumbu-$x$, bukan asimtot.",
   "ex": 1
 }

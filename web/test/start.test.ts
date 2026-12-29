@@ -43,7 +43,8 @@ test("someone who knows the foundations does not start with them", async () => {
 test("a known skill is checked without the lesson, and a miss brings it back", async () => {
   await person("strong 2", strong);
   log.setProfile({ target: { topics: [g.gates.find((t) => t.skills.includes(first))!.id] } });
-  const s = await startSession(g, { t: "today" });
+  const lesson = (await today(g)).tasks.find((t) => t.kind === "lesson")!;
+  const s = await startSession(g, { t: "task", id: lesson.id });
   assert.ok(s.now?.t === "problem" && s.now.mode === "test");
   const item = file(`q/${first}.json`)[0];
   log.record({ id: "m1", t: Date.now(), q: item.id, v: 0, item: item.v[0], skills: [first], out: "wrong", first: "wrong", help: 0, tries: 1, ms: 9000, mode: "practice", labelled: true } as Attempt);

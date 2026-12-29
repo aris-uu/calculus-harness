@@ -1,7 +1,7 @@
 {
   "skill": "d_eq_m",
   "idea": "Saat $x$ menempuh satu putaran, $nx$ menempuh $n$ putaran. Cari semua nilai $nx$ dulu, baru bagi dengan $n$. Geser $n$ dan hitung berapa kali grafik menyentuh garis $y=1$.",
-  "rule": "0\\le x<2\\pi\\iff0\\le nx<2n\\pi",
+  "rule": "0\\le x<2\\pi\\iff0\\le nx<2n\\pi\\quad(n\\in\\mathbb{Z}^+)",
   "viz": {
     "x": [
       0,
@@ -29,5 +29,5 @@
     ]
   },
   "trap": "Kalau $nx$ hanya dicari dalam satu putaran, sebagian penyelesaian hilang.",
-  "ex": 1
+  "ex": 3
 }

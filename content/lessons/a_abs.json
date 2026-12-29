@@ -1,7 +1,7 @@
 {
   "skill": "a_abs",
-  "idea": "Nilai mutlak menyatakan jarak dari nol. Selisih di dalam tanda mutlak memberi jarak antara dua bilangan.",
-  "rule": "\\lvert-4\\rvert=4,\\qquad\\lvert2-6\\rvert=4",
+  "idea": "Nilai mutlak menyatakan jarak suatu bilangan dari nol, sehingga nilainya tidak pernah negatif. Selisih di dalam tanda mutlak memberi jarak antara dua bilangan.",
+  "rule": "\\lvert-4\\rvert=4,\\quad\\lvert3\\rvert=3,\\quad\\lvert0\\rvert=0,\\quad\\lvert2-6\\rvert=4",
   "fig": {
     "$gen": "numline",
     "args": {
@@ -17,6 +17,6 @@
       "hi": 2
     }
   },
-  "trap": "Tanda minus di luar nilai mutlak tetap berlaku sesudah jarak dihitung.",
+  "trap": "Nilai mutlak bukan sekadar membalik tanda: $\\lvert3\\rvert=3$. Tanda minus di luar nilai mutlak tetap berlaku sesudah jarak dihitung.",
   "ex": 1
 }

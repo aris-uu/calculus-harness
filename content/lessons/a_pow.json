@@ -1,7 +1,7 @@
 {
   "skill": "a_pow",
-  "idea": "Pangkat bulat positif menghitung berapa kali bilangan pokok muncul sebagai faktor. Mulai dengan satu salinan, lalu kalikan dengan bilangan yang sama sampai jumlah faktornya sesuai.",
-  "rule": "3^4=3\\times3\\times3\\times3=81",
-  "trap": "Empat faktor hanya membutuhkan tiga tanda kali.",
-  "ex": 1
+  "idea": "Pangkat bulat positif menunjukkan berapa kali bilangan pokok dikalikan dengan dirinya sendiri. Pangkat satu berarti hanya ada satu salinan bilangan pokok, sehingga nilainya tetap.",
+  "rule": "3^4=3\\times3\\times3\\times3=81,\\qquad a^1=a",
+  "trap": "$3^4$ berarti empat faktor $3$ yang dikalikan, bukan $3\\times4$.",
+  "ex": 3
 }

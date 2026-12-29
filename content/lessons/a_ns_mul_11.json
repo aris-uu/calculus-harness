@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_mul_11",
   "idea": "Kalikan bilangannya dengan $10$, lalu tambahkan kelompok yang belum dihitung. Untuk $11$ tambah satu kelompok, untuk $12$ tambah dua.",
-  "rule": "11n=10n+n \\qquad 12n=10n+2n",
-  "trap": "Pada $11\\times47$, $4+7=11$ membuat ratusannya naik satu: hasilnya $517$. Menulis $4$, $11$, $7$ berjajar menjadi $4117$ salah.",
+  "rule": "11\\times47=470+47 \\qquad 12\\times23=230+46",
+  "trap": "Pada $11\\times47$, tambahkan $47$ ke $470$. Kalau hanya menambah $1$, hasilnya $471$, padahal kelompok kesebelas berisi $47$.",
   "ex": 1
 }

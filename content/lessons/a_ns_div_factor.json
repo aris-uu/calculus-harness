@@ -1,7 +1,7 @@
 {
   "skill": "a_ns_div_factor",
-  "idea": "Uraikan pembaginya menjadi dua faktor kecil, lalu bagi satu per satu. Mulai dari faktor yang paling mudah.",
-  "rule": "n\\div(pq)=(n\\div p)\\div q \\qquad 144\\div12=(144\\div2)\\div6",
-  "trap": "$12=10+2$ tidak bisa dipakai di sini. Membagi $10$ lalu membagi $2$ sama dengan membagi $20$.",
+  "idea": "Tulis pembaginya sebagai perkalian dua bilangan kecil, lalu bagi satu per satu. Urutannya bebas, jadi mulai dari yang menurutmu paling mudah.",
+  "rule": "12=2\\times6 \\qquad 144\\div12=144\\div2\\div6 \\qquad 72\\div6=12",
+  "trap": "$12=10+2$ tidak bisa dipakai di sini. Membagi dengan $10$ lalu dengan $2$ sama dengan membagi dengan $20$.",
   "ex": 1
 }

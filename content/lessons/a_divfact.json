@@ -1,6 +1,6 @@
 {
   "skill": "a_divfact",
-  "idea": "Membagi berarti mencari faktor yang belum diketahui. Cek hasilnya dengan mengalikan kembali.",
+  "idea": "Membagi berarti mencari bilangan yang jika dikalikan dengan pembagi menghasilkan bilangan semula. Cek hasilnya dengan mengalikan kembali.",
   "rule": "42\\div7=6\\iff6\\times7=42",
   "trap": "Mengurangi $7$ sekali baru mengambil satu kelompok.",
   "ex": 1

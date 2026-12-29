@@ -39,7 +39,8 @@ How steps and texts should read, with examples: [STYLE.md](STYLE.md).
 - Give `a=` wherever the result is an expression, so that the step can be asked and checked; `l=` is its left side. Steps with the same `l` must have equal values (the build checks this) and the last `a` must be the answer. When two states are not equal (before and after differentiating), use different left sides: that is the point.
 - `boxes` instead of `a` when the student writes a whole line: `"boxes": "([[c]]-[[d]])([[c]]+[[d]])"` gives one box per `[[…]]`, and the line follows from it. `ask` may then be a hint for finding the numbers, since `do` already says what to write.
 - `"mental": true` on a step of a mental-math trick: something to do in the head once the trick is known. It is not asked in the second guided question. At least two steps must be left, the last one with `a`.
-- A trick is a skill with `auto.trick` in `curriculum.json`: `set` (`add`, `mul`, `pow`, `num`, `frac`, `alg`) and `ex`, the formula shown in lists.
+- A trick is a skill with `auto.trick` in `curriculum.json`: `set` (`add`, `mul`, `pow`, `num`, `frac`, `alg`, `geo`) and `ex`, the formula shown in lists.
+- A standalone memorized fact is a skill with `auto.fact` in `curriculum.json`: `set` (`num`, `pow`, `frac`, `alg`, `geo`, `trig`) and `ex`. `auto.trick` and `auto.fact` are mutually exclusive. Atomic grid facts continue to use `auto.group` and `auto.grid`.
 - Go down to the arithmetic when that is where students at this level slip. Don't skip lines a first-year student would need.
 - Another common route: mention it in `why`, or write a second question type.
 

@@ -41,6 +41,119 @@
         "p": "2..5",
         "a": "3..7"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $(#v[0]# #s:g[0]# #v[1]#)(#v[0]# #s:g[1]# #v[1]#) = \\ldots$",
+      "ans": "v[0]**2-v[1]**2",
+      "bad": {
+        "v[0]**2+v[1]**2": [
+          "a_neg_mul",
+          "Kuadratnya sudah benar. Apa tanda $#v[1]#$ kali $-#v[1]#$?"
+        ],
+        "v[0]**2-2*v[0]*v[1]+v[1]**2": [
+          "b_sq",
+          "Itu $(#v[0]#-#v[1]#)^2$. Di sini tanda kedua kurung berbeda."
+        ],
+        "v[1]**2-v[0]**2": [
+          "",
+          "Urutannya terbalik. Suku yang tandanya sama di kedua kurung ditulis pertama."
+        ]
+      },
+      "form": "expanded",
+      "steps": [
+        {
+          "do": "Hapus suku silang",
+          "why": "Kedua hasil kali silangnya sama besar dan berlawanan tanda.",
+          "ask": "Berapa jumlah kedua hasil kali silang?",
+          "a": "0",
+          "l": "#v[0]*v[1]#-#v[0]*v[1]# ="
+        },
+        {
+          "do": "Tulis selisih kuadratnya",
+          "why": "$#v[1]#\\cdot(-#v[1]#)=-#v[1]**2#$.",
+          "ask": "Kuadrat mana yang dikurangi kuadrat mana?",
+          "a": "v[0]**2-v[1]**2"
+        }
+      ],
+      "params": {
+        "v": [
+          [
+            {
+              "$expr": "p"
+            },
+            {
+              "$expr": "q"
+            }
+          ],
+          [
+            {
+              "$expr": "m"
+            },
+            {
+              "$expr": "n"
+            }
+          ],
+          [
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "y"
+            }
+          ],
+          [
+            {
+              "$expr": "u"
+            },
+            {
+              "$expr": "v"
+            }
+          ],
+          [
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "h"
+            }
+          ],
+          [
+            {
+              "$expr": "r"
+            },
+            {
+              "$expr": "s"
+            }
+          ],
+          [
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "k"
+            }
+          ],
+          [
+            {
+              "$expr": "z"
+            },
+            {
+              "$expr": "w"
+            }
+          ]
+        ],
+        "g": [
+          [
+            "-",
+            "+"
+          ],
+          [
+            "+",
+            "-"
+          ]
+        ]
+      }
     }
   ]
 }

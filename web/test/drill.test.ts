@@ -2,11 +2,13 @@
 import { test } from "node:test";
 import "fake-indexeddb/auto";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { prepare } from "../src/data.ts";
 import { deck, facts, order, pool, quickToday } from "../src/learn/drill.ts";
 import * as log from "../src/learn/log.ts";
 import { learner } from "../src/learn/model.ts";
 import type { Attempt } from "../src/learn/types.ts";
+import { typed } from "../src/typed.ts";
 
 const DAY = 864e5, ids = ["a", "b", "c", "d", "e", "f", "g", "h"];
 let n = 0;
@@ -73,4 +75,29 @@ test("an untried strategy is not taken for known, and stays out of the mix of kn
   const l = await learner(g);
   assert.ok(l.known("base") && !l.known("trick"));
   assert.ok(!pool(g, l).includes("trick") && pool(g, l, "S").includes("trick"));
+});
+
+test("pool scopes trik and fakta include only learned items of that role", async () => {
+  await log.start("drill4");
+  const g = prepare({ strands: [], gates: [{ id: "s" }], combos: [], nodes: [
+    { id: "tr1", strand: "S", title: "", en: "", lv: 1, req: [], conf: [], topic: "s", qs: [["tr1.1", "input", 4, 0, 1]], kind: "skill", auto: { s: 5, q: ["tr1.1"], probe: false, trick: { set: "add", ex: "1+1" } } },
+    { id: "tr2", strand: "S", title: "", en: "", lv: 1, req: [], conf: [], topic: "s", qs: [["tr2.1", "input", 4, 0, 1]], kind: "skill", auto: { s: 5, q: ["tr2.1"], probe: false, trick: { set: "add", ex: "2+2" } } },
+    { id: "fa1", strand: "S", title: "", en: "", lv: 1, req: [], conf: [], topic: "s", qs: [["fa1.1", "input", 4, 0, 1]], kind: "skill", auto: { s: 3, q: ["fa1.1"], probe: false, fact: { set: "num", ex: "2^3=8" } } },
+    { id: "fa2", strand: "S", title: "", en: "", lv: 1, req: [], conf: [], topic: "s", qs: [["fa2.1", "input", 4, 0, 1]], kind: "skill", auto: { s: 3, q: ["fa2.1"], probe: false, fact: { set: "num", ex: "3^3=27" } } },
+    { id: "sk1", strand: "S", title: "", en: "", lv: 1, req: [], conf: [], topic: "s", qs: [["sk1.1", "input", 4, 0, 1]], kind: "skill", auto: { s: 4, q: ["sk1.1"], probe: false } },
+  ] });
+  for (let v = 0; v < 3; v++) { answer("tr1", 1, 1000, 0, { v }); answer("fa1", 1, 1000, 0, { v }); answer("sk1", 1, 1000, 0, { v }); }
+  const l = await learner(g);
+  assert.deepEqual(pool(g, l, "trik"), ["tr1"]);
+  assert.deepEqual(pool(g, l, "fakta"), ["fa1"]);
+});
+
+test("sign recall facts keep tap choices in typed()", () => {
+  for (const id of ["a_neg_mul_sign", "d_quad_sign"]) {
+    const qs = JSON.parse(readFileSync(new URL(`../public/q/${id}.json`, import.meta.url), "utf8"));
+    const mc = qs.find((q: any) => q.kind === "mc");
+    assert.ok(mc, id);
+    const r = typed(mc, mc.v[0]);
+    assert.ok(r && "o" in r, `${id} should retain mc choices`);
+  }
 });

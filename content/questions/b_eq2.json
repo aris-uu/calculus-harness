@@ -27,7 +27,7 @@
           "do": "Hilangkan konstantanya",
           "skill": "b_eq1",
           "why": "Kurangi kedua ruas dengan $#b#$. Kalau dibagi dulu, $#b#$ juga harus ikut dibagi.",
-          "ask": "Operasi mana yang terakhir dikenakan pada $x$?",
+          "ask": "Setelah kedua ruas dikurangi $#b#$, berapa $#a#x$?",
           "a": "a*s",
           "l": "#a#x ="
         },
@@ -35,7 +35,7 @@
           "do": "Bagi dengan koefisien",
           "skill": "a_neg_div",
           "why": "Cek: $#a#\\cdot(#s#)+#b#=#a*s+b#$.",
-          "ask": "Bagaimana dari $#a#x$ menjadi $x$?",
+          "ask": "Kalau $#a#x=#a*s#$, berapa $x$?",
           "a": "s",
           "l": "x ="
         }
@@ -59,7 +59,8 @@
           3,
           4
         ]
-      }
+      },
+      "where": "2*b!=a*s*(a-1) and 2*b!=a*(a*s-a-s)"
     },
     {
       "kind": "input",
@@ -83,7 +84,7 @@
           "do": "Hilangkan konstantanya",
           "skill": "b_eq1",
           "why": "Kurangi kedua ruas dengan $#b#$. Tanda minus tetap menempel pada $x$.",
-          "ask": "Bagaimana menghilangkan $#b#$ dari ruas kiri?",
+          "ask": "Setelah kedua ruas dikurangi $#b#$, berapa $-x$?",
           "a": "c-b",
           "l": "-x ="
         },
@@ -99,6 +100,77 @@
       "params": {
         "b": "2..6",
         "c": "8..14"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#a#x - #b# = #a*s-b#$",
+      "ans": "s",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "Rational(a*s-2*b,a)": [
+          "",
+          "Pembagiannya sudah benar. Sebelumnya kamu mengurangi ruas kanan dengan $#b#$. Apa yang membatalkan $-#b#$?"
+        ],
+        "a*s": [
+          "b_eq1",
+          "Itu nilai $#a#x$. Masih ada satu langkah untuk mendapat $x$."
+        ],
+        "Piecewise((-s,a<0),(nan,True))": [
+          "a_neg_div",
+          "Besarnya sudah benar. Periksa tanda $#a*s#\\div(#a#)$."
+        ]
+      },
+      "where": "2*b!=-a*s*(a-1) and a*s-2*b!=-a*s",
+      "work": {
+        "solve": [
+          "x",
+          [
+            "s"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Kebalikan dari mengurangi $#b#$ adalah menambah $#b#$.",
+          "ask": "Setelah kedua ruas ditambah $#b#$, berapa $#a#x$?",
+          "a": "a*s",
+          "l": "#a#x ="
+        },
+        {
+          "do": "Bagi dengan koefisien",
+          "skill": "a_neg_div",
+          "why": "Cek: $#a#\\cdot(#s#)-#b#=#a*s-b#$.",
+          "ask": "Kalau $#a#x=#a*s#$, berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": [
+          -5,
+          -4,
+          -3,
+          -2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "b": "2..9",
+        "s": [
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
       }
     }
   ]

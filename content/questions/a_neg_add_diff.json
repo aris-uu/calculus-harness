@@ -6,11 +6,58 @@
       "prompt": "$-#a# + #b#$",
       "ans": "b-a",
       "bad": {
-        "a-b": [
+        "(a-b) if a!=b else (-a)": [
           "a_neg_add",
-          "Gunakan tanda bilangan yang nilai mutlaknya lebih besar."
+          "#s:'Gunakan tanda bilangan yang lebih jauh dari nol.' if a!=b else 'Kedua jarak sama besar, sehingga saling menghapus di nol.'#"
         ],
         "a+b": [
+          "a_neg_add",
+          "Kedua bilangan bertanda berbeda. Cari selisih jaraknya, bukan jumlahnya."
+        ],
+        "-(a+b)": [
+          "a_neg_add",
+          "Kedua langkah berlawanan arah, jadi cari selisih jaraknya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari selisih jarak",
+          "line": "#max(a,b)#-#min(a,b)#=#abs(a-b)#",
+          "skill": "a_sub",
+          "why": "Langkah ke kiri dan ke kanan saling menghapus.",
+          "ask": "Berapa selisih jarak kedua bilangan dari nol?",
+          "a": "abs(a-b)",
+          "l": "#max(a,b)#-#min(a,b)# ="
+        },
+        {
+          "do": "Tentukan tanda hasil",
+          "line": "-#a#+#b#=#b-a#",
+          "skill": "a_neg_add",
+          "why": "#s:'Kedua jarak sama besar, sehingga hasilnya nol.' if a==b else ('Yang lebih jauh dari nol adalah bilangan negatif, sehingga hasilnya negatif.' if a>b else 'Yang lebih jauh dari nol adalah bilangan positif, sehingga hasilnya positif.')#",
+          "ask": "Berapa hasil akhir $-#a#+#b#$?",
+          "a": "b-a",
+          "l": "-#a#+#b# ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "b": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#a# + (-#b#)$",
+      "ans": "a-b",
+      "bad": {
+        "(b-a) if a!=b else a": [
+          "a_neg_add",
+          "#s:'Gunakan tanda bilangan yang lebih jauh dari nol.' if a!=b else 'Kedua jarak sama besar, sehingga saling menghapus di nol.'#"
+        ],
+        "a+b": [
+          "a_neg_add",
+          "Menambah bilangan negatif bergerak ke kiri, bukan ke kanan."
+        ],
+        "-(a+b)": [
           "a_neg_add",
           "Kedua bilangan bertanda berbeda. Cari selisih jaraknya."
         ]
@@ -19,20 +66,26 @@
         {
           "do": "Cari selisih jarak",
           "line": "#max(a,b)#-#min(a,b)#=#abs(a-b)#",
-          "skill": "a_sub"
+          "skill": "a_sub",
+          "why": "Langkah ke kanan dan ke kiri saling menghapus.",
+          "ask": "Berapa selisih jarak kedua bilangan dari nol?",
+          "a": "abs(a-b)",
+          "l": "#max(a,b)#-#min(a,b)# ="
         },
         {
-          "do": "Pilih tanda dari jarak yang lebih besar",
-          "line": "-#a#+#b#=#b-a#",
+          "do": "Tentukan tanda hasil",
+          "line": "#a#+(-#b#)=#a-b#",
           "skill": "a_neg_add",
-          "why": "Jarak yang lebih besar berasal dari $#-a if a>b else b#$."
+          "why": "#s:'Kedua jarak sama besar, sehingga hasilnya nol.' if a==b else ('Yang lebih jauh dari nol adalah bilangan positif, sehingga hasilnya positif.' if a>b else 'Yang lebih jauh dari nol adalah bilangan negatif, sehingga hasilnya negatif.')#",
+          "ask": "Berapa hasil akhir $#a#+(-#b#)$?",
+          "a": "a-b",
+          "l": "#a#+(-#b#) ="
         }
       ],
       "params": {
         "a": "2..9",
         "b": "2..9"
-      },
-      "where": "a!=b"
+      }
     }
   ]
 }

@@ -2,6 +2,6 @@
   "skill": "b_set",
   "idea": "Irisan $\\cap$ berisi bilangan yang ada di kedua selang, jadi ambil bagian yang tumpang tindih. Gabungan $\\cup$ berisi bilangan yang ada di paling tidak satu selang, jadi ambil semuanya.",
   "rule": "x\\in A\\cap B:\\ A\\textbf{ dan }B,\\qquad x\\in A\\cup B:\\ A\\textbf{ atau }B",
-  "trap": "Gambar kedua selang di satu garis bilangan sebelum menjawab.",
+  "trap": "Tidak ada bilangan yang kurang dari $1$ dan sekaligus lebih dari $4$, jadi $(-\\infty,1)\\cap(4,\\infty)=\\varnothing$. Gabungannya tetap berisi kedua selang.",
   "ex": 1
 }

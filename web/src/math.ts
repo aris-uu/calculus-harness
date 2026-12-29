@@ -484,6 +484,9 @@ const squarefree = (n: number) => { if (n > 1e10) return false; for (let i = 2; 
 
 const isPrime = (n: number) => { if (!Number.isInteger(n) || n < 2 || n > 1e10) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
 
+const hasNegExp = (b: Ast): boolean => b.t === "neg" || (b.t === "num" && b.v < 0) || (b.t === "div" && (b.a.t === "neg" || (b.a.t === "num" && b.a.v < 0)));
+const countVars = (a: Ast): number => (a.t === "var" && a.n !== "pi" && a.n !== "e" ? 1 : 0) + kids(a).reduce((s, k) => s + countVars(k), 0);
+
 /** null: fine. "wrong": right value, but the form is what was being tested. Otherwise the code of a nudge; not an attempt. */
 export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string | null {
   const lit = isLit(ans);
@@ -498,6 +501,17 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
     }
     case "expanded":
       return some(inp, (a) => (a.t === "mul" && a.s.some((s) => s.t === "add")) || (a.t === "pow" && a.a.t === "add") || (a.t === "neg" && a.a.t === "add")) || size(inp) > 1.5 * size(ans) + 4 ? "finish" : null;
+    case "collected":
+      if (some(inp, (a) => (a.t === "mul" && a.s.some((s) => s.t === "add")) || (a.t === "pow" && a.a.t === "add") || (a.t === "neg" && a.a.t === "add"))) return "finish";
+      return (ans.t !== "add" ? inp.t === "add" : inp.t === "add" && inp.s.length > ans.s.length) ? "finish" : null;
+    case "nofrac":
+      return some(inp, (a) => (a.t === "div" && vars(a.b).size > 0) || (a.t === "pow" && a.a.t === "div")) ? "finish" : null;
+    case "nonegpow":
+      return some(inp, (a) => a.t === "pow" && vars(a.a).size > 0 && hasNegExp(a.b)) ? "finish" : null;
+    case "negpow":
+      return some(inp, (a) => a.t === "pow" && vars(a.a).size > 0 && hasNegExp(a.b)) && !some(inp, (a) => a.t === "div" && vars(a.b).size > 0) ? null : "finish";
+    case "singlepow":
+      return countVars(inp) > countVars(ans) || some(inp, (a) => a.t === "root" || (a.t === "div" && vars(a.b).size > 0) || (a.t === "pow" && (a.b.t === "add" || a.b.t === "mul" || a.a.t === "pow"))) ? "finish" : null;
     case "factored": {
       if (inp.t === "add" || (inp.t === "neg" && inp.a.t === "add")) return "factor";
       const f = factors(inp);
@@ -510,7 +524,7 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
       return all(inp) ? null : "primes";
     }
     case "surd":
-      return inp.t === "add" || some(inp, (a) => a.t === "root" && a.a.t === "num" && !squarefree(a.a.v)) ? "finish" : null;
+      return inp.t === "add" || some(inp, (a) => a.t === "root" && !vars(a.a).size && (a.a.t !== "num" || !Number.isInteger(a.a.v) || !squarefree(a.a.v))) ? "finish" : null;
     case "ratden":
       return some(inp, (a) => a.t === "div" && some(a.b, (b) => b.t === "root")) ? "ratden" : null;
   }

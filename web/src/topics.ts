@@ -3,7 +3,7 @@ import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
-import { isAtomic, loadGraph, type Gate, type Graph, type NodeKind } from "./data.ts";
+import { isAtomic, loadGraph, nodeRole, type Gate, type Graph, type NodeRole } from "./data.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import type { Learner } from "./learn/types.ts";
@@ -18,8 +18,8 @@ export async function show(root: HTMLElement, id: string) {
 }
 
 function all(root: HTMLElement, g: Graph, learner: Learner) {
-  let kind: NodeKind | undefined;
-  const topics = () => !kind ? g.gates : g.gates.map(t => ({ ...t, skills: t.skills.filter(id => g.byId.get(id)!.kind === kind) })).filter(t => t.skills.length);
+  let kind: NodeRole | undefined;
+  const topics = () => !kind ? g.gates : g.gates.map(t => ({ ...t, skills: t.skills.filter(id => nodeRole(g.byId.get(id)!) === kind) })).filter(t => t.skills.length);
   const now = current(g), aim = new Set(target(g)?.topics);
   const norm = (s: string) => s.toLowerCase(), hit = (x: { title: string; en: string }) => norm(query).split(/\s+/).every((w) => norm(`${x.title} ${x.en}`).includes(w));
   const topic = (t: Gate) => {
@@ -33,10 +33,10 @@ function all(root: HTMLElement, g: Graph, learner: Learner) {
     return html`<section class="area"><h2 class="sec">${title(x)}${n ? html`<span class="aside" aria-label=${ofTotal(n, ids.length)}>${n}/${ids.length}</span>` : nothing}</h2><ul class="group">${ts.map(topic)}</ul></section>`;
   }); };
   const found = () => {
-    const ts = topics().filter(hit), ns = g.nodes.filter(n => !isAtomic(n) && (!kind || kind === n.kind) && hit(n)).sort((a, b) => +!norm(title(a)).startsWith(norm(query)) - +!norm(title(b)).startsWith(norm(query))).slice(0, 40);
+    const ts = topics().filter(hit), ns = g.nodes.filter(n => !isAtomic(n) && (!kind || kind === nodeRole(n)) && hit(n)).sort((a, b) => +!norm(title(a)).startsWith(norm(query)) - +!norm(title(b)).startsWith(norm(query))).slice(0, 40);
     if (!ts.length && !ns.length) return html`<p class="none body-l muted">${L("Tidak ditemukan", "Nothing found")}</p>`;
     return html`<div class="found">${ts.length ? html`<section><h2 class="sec">${L("Topik", "Topics")}</h2><ul class="group">${ts.map(topic)}</ul></section>` : nothing}
-      ${ns.length ? html`<section><h2 class="sec">${L("Materi", "Skills")}</h2><ul class="group">${ns.map((n) => skillRow(g, learner, n.id, nodeKindBadge(n.kind)))}</ul></section>` : nothing}</div>`;
+      ${ns.length ? html`<section><h2 class="sec">${L("Materi", "Skills")}</h2><ul class="group">${ns.map((n) => skillRow(g, learner, n.id, nodeKindBadge(n)))}</ul></section>` : nothing}</div>`;
   };
   const draw = () => render(html`<div class="topics">
     <h1 class="vh">${L("Topik", "Topics")}</h1>
@@ -63,7 +63,7 @@ function one(root: HTMLElement, g: Graph, learner: Learner, t: Gate) {
     const st = learner.state(s), n = g.byId.get(s)!, summary = gridSummary(g, learner, s);
     return html`<li class="${foot ? "foot" : ""} ${learner.known(s) ? "ok" : ""} ${s === next ? "next" : ""}"><a href="#/materi/${s}" aria-current=${s === next ? "step" : "false"}><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>
       <span class="dot">${markOf(learner, s)}</span><span class="txt"><span class="head">${title(n)}</span>
-        <span class="sub kind">${nodeKindBadge(n.kind)}${summary ? html`<span>${summary}</span>` : nothing}</span>${st === "refresh" ? html`<span class="sub">${L("Perlu diulang", "Due for review")}</span>` : nothing}</span></a></li>`;
+        <span class="sub kind">${nodeKindBadge(n)}${summary ? html`<span>${summary}</span>` : nothing}</span>${st === "refresh" ? html`<span class="sub">${L("Perlu diulang", "Due for review")}</span>` : nothing}</span></a></li>`;
   };
   const MANY = 3;
   const draw = () => render(html`${top({ cls: "w2", back: "#/topik" })}

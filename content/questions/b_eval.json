@@ -31,7 +31,7 @@
           "do": "Kalikan dulu",
           "skill": "a_order",
           "why": "$#b#$ hanya ditambahkan sekali. Ia bukan bagian dari yang dikali $#a#$.",
-          "ask": "Bagian mana yang dihitung lebih dulu?",
+          "ask": "Berapa hasil $#a#\\times#v#$?",
           "a": "a*v",
           "l": "#a#\\cdot#v# ="
         },
@@ -48,7 +48,8 @@
         "a": "2..6",
         "b": "3..9",
         "v": "3..8"
-      }
+      },
+      "where": "a*(v+b)!=10*a+v+b"
     },
     {
       "kind": "input",
@@ -66,18 +67,25 @@
       },
       "steps": [
         {
+          "do": "Ganti setiap x",
+          "line": "#v#^2+#a#\\cdot#v#",
+          "skill": "b_var",
+          "why": "Kedua $x$ mewakili bilangan yang sama, jadi keduanya diganti $#v#$.",
+          "ask": "Seperti apa ekspresinya setelah kedua $x$ diganti?"
+        },
+        {
           "do": "Hitung kuadratnya",
           "skill": "a_pow",
           "why": "$#v#^2$ berarti $#v#\\times#v#$.",
-          "ask": "Berapa $x^2$ untuk nilai $x$ ini?",
+          "ask": "Berapa $#v#^2$?",
           "a": "v**2",
           "l": "#v#^2 ="
         },
         {
           "do": "Hitung suku kedua",
           "skill": "b_var",
-          "why": "Kedua $x$ mewakili bilangan yang sama, jadi keduanya diganti $#v#$.",
-          "ask": "Berapa $#a#x$ untuk nilai $x$ yang sama?",
+          "why": "$#a#x$ berarti $#a#$ kali $x$.",
+          "ask": "Berapa $#a#\\cdot#v#$?",
           "a": "a*v",
           "l": "#a#\\cdot#v# ="
         },
@@ -91,9 +99,10 @@
         }
       ],
       "params": {
-        "a": "2..5",
+        "a": "2..7",
         "v": "3..6"
-      }
+      },
+      "where": "a!=v"
     }
   ]
 }

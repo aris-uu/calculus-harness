@@ -3,39 +3,48 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Hitung $-#a#^2$",
-      "ans": "-a**2",
+      "prompt": "Hitung $-#a#^{#n#}$",
+      "ans": "-a**n",
       "bad": {
-        "a**2": [
+        "a**n": [
           "",
-          "Hasil itu sesuai untuk $(-#a#)^2$. Apakah ada kurung yang memasukkan tanda negatif ke dalam pangkat?"
+          "#s:'Hasil itu sesuai untuk bentuk berkurung. Tanpa kurung, tanda minus tidak ikut dipangkatkan.' if n==2 else 'Tanpa kurung, tanda minus di depan tetap berlaku pada hasil pangkat.'#"
         ],
-        "-2*a": [
+        "-a*n": [
           "a_pow",
-          "Pangkat dua meminta dua faktor yang sama. Apa bedanya $#a#^2$ dengan $2\\times#a#$?"
+          "Pangkat $#n#$ meminta $#n#$ faktor yang sama, bukan $#a#\\times#n#$."
         ]
+      },
+      "where": "(n==2 and a>=3) or (n==3 and a<=5)",
+      "first": {
+        "a": 3,
+        "n": 2
       },
       "steps": [
         {
-          "do": "Tentukan bilangan pokok",
-          "line": "#a#^2=#a#\\times#a#=#a*a#",
+          "do": "Hitung pangkatnya",
+          "line": "#a#^{#n#}=#a**n#",
           "skill": "a_pow",
           "why": "Tanpa kurung, pangkat hanya berlaku pada $#a#$.",
-          "ask": "Bagian mana yang terkena pangkat dua?",
-          "a": "a*a",
-          "l": "#a#^2 ="
+          "ask": "Tanpa tanda minus di depan, berapa hasil $#a#^{#n#}$?",
+          "a": "a**n",
+          "l": "#a#^{#n#} ="
         },
         {
-          "do": "Terapkan tanda",
-          "line": "-#a#^2=-(#a*a#)=-#a*a#",
-          "why": "Tanda di luar pangkat mengambil lawan dari hasil kuadrat.",
-          "ask": "Apa pengaruh tanda di depan kuadrat?",
-          "a": "-a**2",
-          "l": "-#a#^2 ="
+          "do": "Terapkan tanda minus",
+          "line": "-#a#^{#n#}=-(#a**n#)=-#a**n#",
+          "why": "Tanda minus di luar mengambil lawan dari hasil pangkat.",
+          "ask": "Berapa hasil akhirnya setelah diberi tanda minus di depan?",
+          "a": "-a**n",
+          "l": "-#a#^{#n#} ="
         }
       ],
       "params": {
-        "a": "2..12"
+        "a": "2..10",
+        "n": [
+          2,
+          3
+        ]
       }
     },
     {
@@ -44,16 +53,21 @@
       "ans": "(-a)**n",
       "bad": {
         "-(-a)**n": [
-          "a_neg_mul",
-          "Besar hasilnya sudah sesuai. Setelah tanda negatif dipasangkan, berapa yang tersisa?"
+          "",
+          "#s:'Tulis $(-2)^2=(-2)(-2)$. Berapa tanda hasil kali dua faktor negatif?' if (a==2 and n==2) else 'Besar hasilnya sudah sesuai. Cek apakah banyak faktor negatifnya genap atau ganjil.'#"
         ],
-        "-a*n": [
+        "(-a*n) if not (a==2 and n==2) else 2": [
           "a_pow",
-          "Tulis $-#a#$ sebagai faktor sebanyak $#n#$ kali. Apakah itu sama dengan mengalikannya dengan $#n#$?"
+          "#s:'Pangkat dua berarti $(-2)(-2)$, bukan sekadar menghilangkan tanda minus.' if (a==2 and n==2) else 'Tulis bilangan di dalam kurung sebagai faktor sebanyak pangkatnya, bukan dikali pangkatnya.'#"
         ]
       },
       "let": {
         "product_text": "product_text(a, n, True)"
+      },
+      "where": "(n==2 and a<=9) or (n==3 and a<=5) or (n==4 and a<=3)",
+      "first": {
+        "a": 3,
+        "n": 2
       },
       "steps": [
         {
@@ -61,38 +75,39 @@
           "line": "(-#a#)^{#n#}=#s:product_text#",
           "skill": "a_pow",
           "why": "Kurung memasukkan tanda negatif ke dalam bilangan pokok.",
-          "ask": "Apakah tanda negatif muncul pada setiap faktor?",
+          "ask": "Berapa banyak faktor negatif dalam perkalian ini?",
           "a": "n",
-          "l": "\\text{Faktor negatif} ="
+          "l": "\\text{Banyak faktor negatif} ="
         },
         {
-          "do": "Pasangkan tanda",
-          "line": "#n#=2\\times#floor(n/2)#+#n%2#",
-          "skill": "a_neg_mul",
-          "why": "Setiap pasangan membalik tanda dua kali. Hanya tanda yang tidak berpasangan yang menentukan tanda akhir.",
-          "ask": "Berapa tanda negatif tersisa setelah dipasangkan?",
-          "a": "n%2",
-          "l": "\\text{Sisa tanda negatif} ="
+          "do": "Tentukan tanda hasil",
+          "line": "#n#\\text{ faktor negatif (#s:'genap' if n%2==0 else 'ganjil'#)}\\implies\\text{hasil #s:'positif' if n%2==0 else 'negatif'#}",
+          "skill": "a_neg_mul_sign",
+          "why": "Setiap pasang dua faktor negatif menghasilkan positif. Pangkat genap habis berpasangan; pangkat ganjil menyisakan satu faktor negatif.",
+          "ask": "Apakah hasil akhirnya positif atau negatif?"
         },
         {
-          "do": "Hitung hasil",
+          "do": "Hitung hasil akhir",
           "line": "(-#a#)^{#n#}=#(-a)**n#",
-          "why": "Besarnya $#a#^{#n#}=#a**n#$. Sisanya nol untuk hasil positif dan satu untuk hasil negatif.",
-          "ask": "Apa hasil setelah tanda dan besarnya digabung?",
+          "why": "Besarnya $#a#^{#n#}=#a**n#$, lalu gabungkan dengan tanda dari langkah sebelumnya.",
+          "ask": "Berapa hasil akhir $(-#a#)^{#n#}$?",
           "a": "(-a)**n",
           "l": "(-#a#)^{#n#} ="
         }
       ],
       "work": {
         "vals": {
-          "\\text{Faktor negatif}": "n",
-          "\\text{Sisa tanda negatif}": "n%2",
+          "\\text{Banyak faktor negatif}": "n",
           "(-#a#)^{#n#}": "(-a)**n"
         }
       },
       "params": {
-        "a": "2..6",
-        "n": "2..4"
+        "a": "2..9",
+        "n": [
+          2,
+          3,
+          4
+        ]
       }
     }
   ]

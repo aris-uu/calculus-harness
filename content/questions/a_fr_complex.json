@@ -64,7 +64,7 @@
           "skill": "a_fr_addint",
           "why": "Ganti satu utuh dengan $#a#/#a#$ agar bagian-bagiannya seukuran.",
           "ask": "Berapa nilai bagian atas dengan penyebut $#a#$?",
-          "a": "(a+c)/a",
+          "a": "Rational(a+c,a)",
           "l": "1+\\frac{#c#}{#a#} ="
         },
         {
@@ -73,23 +73,33 @@
           "skill": "a_fr_addint",
           "why": "Di sini bagian sebesar $#c#/#a#$ diambil dari satu utuh.",
           "ask": "Berapa nilai bagian bawah dengan penyebut $#a#$?",
-          "a": "(a-c)/a",
+          "a": "Rational(a-c,a)",
           "l": "1-\\frac{#c#}{#a#} ="
         },
         {
-          "do": "Bagi keduanya",
-          "line": "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#}=#(a+c)/(a-c)#",
-          "skill": "a_fr_div",
-          "why": "Membagi dua jumlah dalam satuan yang sama cukup dengan membandingkan banyaknya bagian. Faktor $#a#$ saling meniadakan.",
-          "ask": "Pecahan mana yang dibalik saat membagi?",
+          "do": "Balik pecahan bawah",
+          "line": "\\text{Kebalikan }\\frac{#a-c#}{#a#}=\\frac{#a#}{#a-c#}",
+          "skill": "a_fr_recip",
+          "why": "Garis utama berarti pembagian oleh $\\frac{#a-c#}{#a#}$, jadi kalikan dengan kebalikannya.",
+          "ask": "Berapa kebalikan pecahan di bawah garis utama?",
+          "a": "Rational(a,a-c)",
+          "l": "\\text{Kebalikan penyebut} ="
+        },
+        {
+          "do": "Kalikan keduanya",
+          "line": "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#}=#Rational(a+c,a-c)#",
+          "skill": "a_fr_mul",
+          "why": "Faktor $#a#$ di pembilang dan penyebut saling menghapus, lalu sederhanakan bila perlu.",
+          "ask": "Berapa hasil perkalian $\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#}$?",
           "a": "Rational(a+c,a-c)",
           "l": "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#} ="
         }
       ],
       "work": {
         "vals": {
-          "1+\\frac{#c#}{#a#}": "(a+c)/a",
-          "1-\\frac{#c#}{#a#}": "(a-c)/a",
+          "1+\\frac{#c#}{#a#}": "Rational(a+c,a)",
+          "1-\\frac{#c#}{#a#}": "Rational(a-c,a)",
+          "\\text{Kebalikan penyebut}": "Rational(a,a-c)",
           "\\frac{#a+c#}{#a#}\\times\\frac{#a#}{#a-c#}": "Rational(a+c,a-c)"
         }
       },

@@ -41,7 +41,7 @@
     },
     {
       "kind": "input",
-      "prompt": "Prisma tegak setinggi $#h#$ cm memiliki alas segitiga dengan panjang alas $#a#$ cm dan tinggi $#2*b#$ cm. Berapa volumenya dalam cm³?",
+      "prompt": "Alas sebuah prisma tegak berbentuk segitiga. Alas segitiga itu $#a#$ cm dan tingginya $#2*b#$ cm. Tinggi prismanya $#h#$ cm. Berapa volumenya dalam cm³?",
       "ans": "a*b*h",
       "bad": {
         "2*a*b*h": [
@@ -57,25 +57,80 @@
       "steps": [
         {
           "do": "Hitung luas alas",
-          "line": "A=\\tfrac12\\cdot #a#\\cdot #2*b#=#a*b#",
+          "line": "L_{\\text{alas}}=\\tfrac12\\cdot #a#\\cdot #2*b#=#a*b#",
           "skill": "d_area",
-          "why": "Panjang alas dan tinggi segitiga menentukan luas penampang.",
-          "ask": "Tinggi mana yang diukur dalam bidang alas?",
+          "why": "Alasnya segitiga. Tinggi $#2*b#$ cm adalah tinggi segitiga itu, bukan tinggi prismanya.",
+          "ask": "Berapa luas segitiga alasnya?",
           "a": "a*b",
-          "l": "A="
+          "l": "L_{\\text{alas}} ="
         },
         {
           "do": "Kalikan tinggi prisma",
-          "why": "Penampang yang sejajar alas sama luasnya di setiap ketinggian.",
-          "ask": "Seberapa jauh alas diperpanjang?",
+          "line": "V=#a*b#\\times#h#=#a*b*h#",
+          "skill": "a_mulmulti",
+          "why": "Setiap lapisan sama dengan alasnya, dan tinggi prismanya $#h#$ cm.",
+          "ask": "Berapa volumenya?",
           "a": "a*b*h",
-          "l": "V="
+          "l": "V ="
         }
       ],
       "params": {
         "a": "3..8",
         "b": "2..5",
         "h": "3..8"
+      },
+      "fig": "<svg class=\"fig solid\" viewBox=\"0 0 250 150\" role=\"img\"><path class=\"fl\" fill-opacity=\".45\" d=\"M30 120L110 120L78 60Z\"/><path class=\"sh\" d=\"M110 120L200 84L168 24L78 60\"/><path class=\"ax d\" d=\"M30 120L120 84L200 84M120 84L168 24\"/><path class=\"c1\" d=\"M78 60V120\"/><path class=\"c2\" d=\"M110 120L200 84\"/><text class=\"lb\" x=\"84\" y=\"102\" text-anchor=\"start\">t</text><text class=\"lb\" x=\"70\" y=\"138\" text-anchor=\"middle\">a</text><text class=\"lb\" x=\"163\" y=\"118\" text-anchor=\"start\">h</text></svg>"
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa volume balok dengan panjang $#a#$, lebar $#b#$, dan tinggi $#h#$?",
+      "ans": "a*b*h",
+      "bad": {
+        "2*(a*b+a*h+b*h)": [
+          "d_surf",
+          "Itu luas permukaannya. Volume dimulai dari luas alas."
+        ],
+        "a*b": [
+          "",
+          "Itu luas alasnya, yaitu isi satu lapisan. Ada berapa lapisan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung luas alas",
+          "skill": "d_area",
+          "why": "Alasnya persegi panjang.",
+          "ask": "Berapa luas alasnya?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        },
+        {
+          "do": "Kalikan tinggi",
+          "line": "V=#a*b#\\times#h#=#a*b*h#",
+          "skill": "a_mulmulti",
+          "why": "Ada $#h#$ lapisan yang sama.",
+          "ask": "Berapa volumenya?",
+          "a": "a*b*h",
+          "l": "V ="
+        }
+      ],
+      "params": {
+        "a": [
+          5,
+          6,
+          8,
+          10
+        ],
+        "b": [
+          2,
+          3,
+          4
+        ],
+        "h": [
+          3,
+          5,
+          7
+        ]
       }
     }
   ]

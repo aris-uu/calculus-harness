@@ -23,7 +23,7 @@
           "line": "(x+#b#)^2",
           "skill": "b_fac_gcf",
           "why": "Suku pertama punya dua, suku kedua punya tiga.",
-          "ask": "Berapa faktor $(x+#b#)$ yang dimiliki kedua suku?"
+          "ask": "Berapa pangkat terbesar dari $(x+#b#)$ yang bisa dikeluarkan dari kedua suku?"
         },
         {
           "do": "Tulis sisanya",
@@ -48,7 +48,7 @@
     },
     {
       "kind": "input",
-      "prompt": "Faktorkan: $x(x - #a#)^2 - #b#(x - #a#)$",
+      "prompt": "Faktorkan dengan koefisien bulat: $x(x - #a#)^2 - #b#(x - #a#)$",
       "ans": "(x-a)*(x**2-a*x-b)",
       "bad": {
         "(x-a)*(x-b)": [
@@ -67,8 +67,8 @@
           "do": "Keluarkan kurungnya",
           "line": "(x-#a#)\\left[x(x-#a#)-#b#\\right]",
           "skill": "b_fac_gcf",
-          "why": "Suku kedua hanya punya satu, jadi hanya satu yang keluar.",
-          "ask": "Berapa faktor $(x-#a#)$ yang dimiliki kedua suku?"
+          "why": "Suku kedua hanya punya satu faktor $(x-#a#)$, jadi hanya satu yang keluar.",
+          "ask": "Berapa pangkat terbesar dari $(x-#a#)$ yang bisa dikeluarkan dari kedua suku?"
         },
         {
           "do": "Sederhanakan",

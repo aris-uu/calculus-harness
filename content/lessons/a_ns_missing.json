@@ -1,6 +1,7 @@
 {
   "skill": "a_ns_missing",
-  "idea": "Untuk $8\\times p=72$, tanyakan: $8$ kali berapa sama dengan $72$? Itu sama dengan $72\\div8$.",
-  "rule": "a\\times p=c\\ \\Rightarrow\\ p=c\\div a",
-  "ex": 1
+  "idea": "Untuk $8\\times p=72$, ingat perkaliannya: $8$ kali berapa sama dengan $72$? Kalau lupa, hitung $72\\div8$.",
+  "rule": "8\\times p=72 \\qquad p=72\\div8=9",
+  "ex": 1,
+  "trap": "Pada $8\\times p=72$, $72$ adalah hasil kalinya. Kalau kamu menghitung $72-8=64$, cek lagi: $8\\times64$ jauh lebih besar dari $72$."
 }

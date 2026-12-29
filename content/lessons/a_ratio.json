@@ -1,7 +1,7 @@
 {
   "skill": "a_ratio",
-  "idea": "Rasio menyatakan banyaknya bagian untuk masing-masing pihak. Jumlahkan kedua angka rasio untuk mengetahui banyak bagian dalam keseluruhan.",
+  "idea": "Rasio menunjukkan banyaknya bagian untuk masing-masing pihak. Jika jumlah total diketahui, jumlahkan kedua angka rasio untuk mencari nilai satu bagian. Jika jatah satu pihak diketahui, bagi langsung dengan angka rasionya.",
   "rule": "A:B=2:3\\implies\\frac{A}{A+B}=\\frac25",
-  "trap": "Angka kedua menyatakan bagian pihak kedua, bukan jumlah semua bagian.",
+  "trap": "Angka kedua pada rasio adalah bagian pihak kedua, bukan jumlah semua bagian.",
   "ex": 1
 }

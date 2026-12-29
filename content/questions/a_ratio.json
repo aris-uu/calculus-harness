@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Uang $#(a+b)*k#$ ribu rupiah dibagi untuk Ani dan Budi dengan perbandingan $#a#:#b#$. Berapa bagian Ani (dalam ribu rupiah)?",
+      "prompt": "Uang $#(a+b)*k#$ ribu rupiah dibagi untuk Ani dan Budi dengan perbandingan $#a#:#b#$. Berapa ribu rupiah yang diterima Ani?",
       "ans": "a*k",
       "bad": {
         "Rational((a+b)*k,a)": [
@@ -12,7 +12,7 @@
         ],
         "b*k": [
           "",
-          "Itu bagian Budi. Angka mana dalam rasio yang menyatakan bagian Ani?"
+          "Itu bagian Budi. Angka mana dalam rasio yang menunjukkan bagian Ani?"
         ]
       },
       "where": "gcd(a,b)==1",
@@ -56,6 +56,79 @@
         "a": "2..5",
         "b": "3..7",
         "k": "5..12"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Perbandingan uang Ani dan Budi adalah $#a#:#b#$. Jika Ani menerima $#a*k#$ ribu rupiah, berapa ribu rupiah yang diterima Budi?",
+      "ans": "b*k",
+      "bad": {
+        "(a+b)*k": [
+          "",
+          "Itu jumlah uang keduanya bersama. Soal hanya menanyakan bagian Budi."
+        ],
+        "Rational(a*k,a+b)*b": [
+          "",
+          "$#a*k#$ ribu adalah bagian Ani saja ($#a#$ bagian), bukan jumlah total keduanya."
+        ],
+        "k": [
+          "",
+          "Itu nilai satu bagian. Budi mendapat berapa bagian?"
+        ]
+      },
+      "where": "gcd(a,b)==1 and a!=b",
+      "steps": [
+        {
+          "do": "Cari satu bagian",
+          "line": "#a*k#\\div#a#=#k#",
+          "skill": "a_divfact",
+          "why": "Uang Ani mewakili $#a#$ bagian sama besar.",
+          "ask": "Berapa ribu rupiah nilai satu bagian?",
+          "a": "k",
+          "l": "#a*k#\\div#a# ="
+        },
+        {
+          "do": "Hitung bagian Budi",
+          "line": "#b#\\times#k#=#b*k#",
+          "skill": "a_mulfact",
+          "why": "Budi mendapat $#b#$ bagian dengan nilai tiap bagian $#k#$ ribu rupiah.",
+          "ask": "Berapa ribu rupiah yang diterima Budi?",
+          "a": "b*k",
+          "l": "#b#\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "k": "4..10"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Perbandingan banyak siswa perempuan dan laki-laki adalah $#a#:#b#$. Berapa bagian siswa perempuan dari seluruh siswa?",
+      "right": "$\\dfrac{#a#}{#a+b#}$",
+      "wrongs": [
+        [
+          "$\\dfrac{#a#}{#b#}$",
+          "a_ratio",
+          "Angka $#b#$ hanya menghitung siswa laki-laki, belum mencakup semua siswa."
+        ],
+        [
+          "$\\dfrac{#b#}{#a+b#}$",
+          "a_ratio",
+          "Itu bagian siswa laki-laki. Angka mana yang menunjukkan siswa perempuan?"
+        ],
+        [
+          "$\\dfrac{#b#}{#a#}$",
+          "a_ratio",
+          "Penyebut pecahan dari keseluruhan adalah jumlah semua bagian ($#a#+#b#$)."
+        ]
+      ],
+      "where": "gcd(a,b)==1 and a!=b",
+      "msg": "Seluruh siswa terdiri dari $#a#+#b#=#a+b#$ bagian, dan siswa perempuan ada $#a#$ bagian, jadi pecahannya $\\frac{#a#}{#a+b#}$.",
+      "params": {
+        "a": "2..5",
+        "b": "3..7"
       }
     }
   ]

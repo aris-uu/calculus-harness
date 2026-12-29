@@ -512,7 +512,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 4
+        "secs": 4,
+        "fact": {
+          "set": "num",
+          "ex": "7\\times8=56"
+        }
       }
     },
     {
@@ -566,7 +570,8 @@
       "title": "Arti tanda sama dengan",
       "en": "What the equals sign means",
       "req": [
-        "a_add"
+        "a_add",
+        "a_sub"
       ],
       "lv": 0.8,
       "conf": [],
@@ -604,7 +609,10 @@
       "conf": [],
       "topic": "whole",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_zero",
@@ -780,7 +788,8 @@
       "en": "Multiplying negatives",
       "req": [
         "a_mulfact",
-        "a_neg_order"
+        "a_neg_order",
+        "a_neg_mul_sign"
       ],
       "lv": 1.6,
       "conf": [],
@@ -869,7 +878,10 @@
       "conf": [],
       "topic": "fractions",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "a_fr_simp",
@@ -902,7 +914,10 @@
       "conf": [],
       "topic": "fractions",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_fr_comp",
@@ -931,7 +946,10 @@
       "conf": [],
       "topic": "fractions",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_fr_add1",
@@ -946,7 +964,10 @@
       "conf": [],
       "topic": "fractions",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "a_fr_add",
@@ -956,7 +977,9 @@
       "req": [
         "a_fr_add1",
         "a_fr_equiv",
-        "a_lcm"
+        "a_lcm",
+        "a_fr_lcd",
+        "a_fr_simp"
       ],
       "lv": 2.0,
       "conf": [],
@@ -975,13 +998,17 @@
       "req": [
         "a_fr_int",
         "a_fr_add1",
-        "a_neg_add"
+        "a_neg_add",
+        "a_neg_sub"
       ],
       "lv": 2.0,
       "conf": [],
       "topic": "fractions",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_fr_mul",
@@ -990,7 +1017,8 @@
       "en": "Multiplying fractions",
       "req": [
         "a_fr_simp",
-        "a_mulfact"
+        "a_mulfact",
+        "a_fr_int"
       ],
       "lv": 1.8,
       "conf": [],
@@ -1021,7 +1049,8 @@
       "title": "Membagi pecahan",
       "en": "Dividing fractions",
       "req": [
-        "a_fr_mul"
+        "a_fr_mul",
+        "a_fr_recip"
       ],
       "lv": 2.0,
       "conf": [
@@ -1114,7 +1143,10 @@
       "conf": [],
       "topic": "decimals",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_dec_mul",
@@ -1129,7 +1161,10 @@
       "conf": [],
       "topic": "decimals",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "a_dec_div",
@@ -1174,7 +1209,10 @@
       "conf": [],
       "topic": "decimals",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 4
+      }
     },
     {
       "id": "a_pct_of",
@@ -1330,7 +1368,7 @@
     {
       "id": "a_pow_frac",
       "strand": "A",
-      "title": "Pangkat pecahan sebagai bilangan pokok",
+      "title": "Memangkatkan pecahan",
       "en": "Powers of fractions",
       "req": [
         "a_pow",
@@ -1356,7 +1394,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 4
+        "secs": 4,
+        "fact": {
+          "set": "pow",
+          "ex": "\\sqrt{144}=12"
+        }
       }
     },
     {
@@ -1868,7 +1910,10 @@
       "conf": [],
       "topic": "exponents",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_exp_zero",
@@ -2023,7 +2068,10 @@
       "conf": [],
       "topic": "radicals",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "b_rad_add",
@@ -2083,7 +2131,10 @@
       "conf": [],
       "topic": "radicals",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 8
+      }
     },
     {
       "id": "b_conj",
@@ -2154,7 +2205,8 @@
       "title": "Kuadrat jumlah dan selisih",
       "en": "Squares of binomials",
       "req": [
-        "b_foil"
+        "b_foil",
+        "b_coef_pow"
       ],
       "lv": 3.1,
       "conf": [],
@@ -2162,7 +2214,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 9
+        "secs": 9,
+        "fact": {
+          "set": "alg",
+          "ex": "(a\\pm b)^2=a^2\\pm 2ab+b^2"
+        }
       }
     },
     {
@@ -2171,7 +2227,8 @@
       "title": "Hasil kali jumlah dan selisih",
       "en": "Product of sum and difference",
       "req": [
-        "b_foil"
+        "b_foil",
+        "b_coef_pow"
       ],
       "lv": 3.1,
       "conf": [],
@@ -2179,7 +2236,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 7
+        "secs": 7,
+        "fact": {
+          "set": "alg",
+          "ex": "(a-b)(a+b)=a^2-b^2"
+        }
       }
     },
     {
@@ -2271,7 +2332,8 @@
       "req": [
         "b_diffsq",
         "b_fac_gcf",
-        "a_sqrt"
+        "a_sqrt",
+        "b_coef_pow"
       ],
       "lv": 3.2,
       "conf": [],
@@ -2289,13 +2351,17 @@
       "en": "Factoring perfect squares",
       "req": [
         "b_sq",
-        "b_fac_tri"
+        "b_fac_tri",
+        "a_sqrt"
       ],
       "lv": 3.3,
       "conf": [],
       "topic": "factoring",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_fac_group",
@@ -2326,7 +2392,14 @@
       "conf": [],
       "topic": "factoring",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "fact": {
+          "set": "alg",
+          "ex": "a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)"
+        }
+      }
     },
     {
       "id": "b_fac_full",
@@ -2388,7 +2461,10 @@
       "conf": [],
       "topic": "quadratic",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 7
+      }
     },
     {
       "id": "b_q_fac",
@@ -2412,7 +2488,8 @@
       "en": "Quadratics by square roots",
       "req": [
         "b_eq2",
-        "b_rad_simp"
+        "b_rad_simp",
+        "a_pow_neg"
       ],
       "lv": 3.2,
       "conf": [],
@@ -2428,7 +2505,8 @@
       "req": [
         "b_fac_ps",
         "b_q_sqrt",
-        "a_fr_add"
+        "a_fr_add",
+        "a_pow_frac"
       ],
       "lv": 3.9,
       "conf": [],
@@ -2511,7 +2589,10 @@
       "conf": [],
       "topic": "rational",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
     },
     {
       "id": "b_rat_simp",
@@ -2522,7 +2603,8 @@
         "b_fac_tri",
         "b_fac_ds",
         "a_fr_simp",
-        "b_rat_undef"
+        "b_rat_undef",
+        "b_rat_cancel"
       ],
       "lv": 3.6,
       "conf": [],
@@ -2559,7 +2641,13 @@
       "conf": [],
       "topic": "rational",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "qs": [
+          "b_rat_opp.1"
+        ]
+      }
     },
     {
       "id": "b_rat_mul",
@@ -2646,7 +2734,8 @@
       "req": [
         "b_rat_add",
         "b_eq_frac",
-        "b_q_fac"
+        "b_q_fac",
+        "b_rat_undef"
       ],
       "lv": 4.1,
       "conf": [],
@@ -2798,7 +2887,8 @@
       "req": [
         "b_zero",
         "a_neg_mul",
-        "b_ineq_not"
+        "b_ineq_not",
+        "a_pow_neg"
       ],
       "lv": 3.5,
       "conf": [],
@@ -2860,7 +2950,8 @@
       "req": [
         "a_abs",
         "b_dist_neg",
-        "b_ineq_not"
+        "b_ineq_not",
+        "b_ineq"
       ],
       "lv": 3.2,
       "conf": [],
@@ -2979,7 +3070,8 @@
       "req": [
         "c_coord",
         "a_neg_div",
-        "a_fr_simp"
+        "a_fr_simp",
+        "a_neg_sub"
       ],
       "lv": 2.8,
       "conf": [],
@@ -3073,7 +3165,14 @@
       "conf": [],
       "topic": "coords",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "fact": {
+          "set": "geo",
+          "ex": "y=a\\ (m=0),\\ x=a\\ (m\\text{ tdk terdef.})"
+        }
+      }
     },
     {
       "id": "c_par",
@@ -3082,13 +3181,17 @@
       "en": "Parallel and perpendicular lines",
       "req": [
         "c_line_eq",
-        "a_fr_div"
+        "a_fr_div",
+        "c_hv"
       ],
       "lv": 3.5,
       "conf": [],
       "topic": "coords",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6
+      }
     },
     {
       "id": "c_intercept",
@@ -3941,7 +4044,8 @@
       "title": "Luas gabungan",
       "en": "Composite area",
       "req": [
-        "d_area"
+        "d_area",
+        "a_sub"
       ],
       "lv": 2.1,
       "conf": [],
@@ -3978,7 +4082,10 @@
       "conf": [],
       "topic": "geometry",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 10
+      }
     },
     {
       "id": "d_sim",
@@ -4129,13 +4236,20 @@
       "en": "Special right triangles",
       "req": [
         "d_pyth",
-        "b_rat_den"
+        "b_rad_simp"
       ],
       "lv": 3.2,
       "conf": [],
       "topic": "triangles",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "fact": {
+          "set": "geo",
+          "ex": "45\\text{-}45\\text{-}90:\\ 1:1:\\sqrt2"
+        }
+      }
     },
     {
       "id": "d_uc",
@@ -4183,11 +4297,15 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 5,
+        "secs": 4,
         "qs": [
           "d_axis.1",
           "d_axis.2"
-        ]
+        ],
+        "fact": {
+          "set": "trig",
+          "ex": "\\sin\\frac{\\pi}{2}=1,\\ \\cos\\pi=-1"
+        }
       }
     },
     {
@@ -4203,7 +4321,14 @@
       "conf": [],
       "topic": "triangles",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "fact": {
+          "set": "trig",
+          "ex": "\\sin 30^\\circ=\\frac12,\\ \\tan 45^\\circ=1"
+        }
+      }
     },
     {
       "id": "d_special_r",
@@ -4220,7 +4345,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 5
+        "secs": 5,
+        "fact": {
+          "set": "trig",
+          "ex": "\\sin\\frac{\\pi}{6}=\\frac12,\\ \\cos\\frac{\\pi}{3}=\\frac12"
+        }
       }
     },
     {
@@ -4334,7 +4463,14 @@
       "conf": [],
       "topic": "trigfn",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "fact": {
+          "set": "trig",
+          "ex": "\\cos(-x)=\\cos x,\\ \\sin(-x)=-\\sin x"
+        }
+      }
     },
     {
       "id": "d_g_sin",
@@ -4407,7 +4543,8 @@
       "req": [
         "d_trig_pow",
         "d_pyth",
-        "b_formula"
+        "b_formula",
+        "d_quad"
       ],
       "lv": 3.9,
       "conf": [],
@@ -4460,7 +4597,14 @@
       "conf": [],
       "topic": "identities",
       "description": "",
-      "kind": "concept"
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "fact": {
+          "set": "trig",
+          "ex": "\\sin(\\frac{\\pi}{2}-x)=\\cos x"
+        }
+      }
     },
     {
       "id": "d_sum",
@@ -4530,7 +4674,8 @@
       "en": "Verifying identities",
       "req": [
         "d_simp",
-        "b_eq_types"
+        "b_eq_types",
+        "d_double"
       ],
       "lv": 4.6,
       "conf": [],
@@ -4624,7 +4769,8 @@
       "req": [
         "d_inv",
         "d_pyid",
-        "d_ratio"
+        "d_ratio",
+        "d_inv_r"
       ],
       "lv": 4.7,
       "conf": [],
@@ -10664,15 +10810,19 @@
       "title": "Tanda hasil kali bilangan bulat",
       "en": "Sign of an integer product",
       "req": [
-        "a_neg_mul"
+        "a_neg_order"
       ],
-      "lv": 1.6,
+      "lv": 1.5,
       "conf": [],
       "topic": "negative",
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 3
+        "secs": 3,
+        "fact": {
+          "set": "num",
+          "ex": "(-)(-)=(+)"
+        }
       }
     },
     {
@@ -10698,9 +10848,10 @@
       "title": "Kebalikan pecahan",
       "en": "Reciprocal of a fraction",
       "req": [
-        "a_fr_div"
+        "a_fr_mul",
+        "a_fr_int"
       ],
-      "lv": 2.0,
+      "lv": 1.9,
       "conf": [],
       "topic": "fractions",
       "description": "",
@@ -10715,10 +10866,10 @@
       "title": "Penyebut persekutuan terkecil",
       "en": "Least common denominator",
       "req": [
-        "a_fr_add",
-        "a_gcf"
+        "a_lcm",
+        "a_fr_equiv"
       ],
-      "lv": 2.0,
+      "lv": 1.8,
       "conf": [],
       "topic": "fractions",
       "description": "",
@@ -10741,7 +10892,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 3
+        "secs": 3,
+        "fact": {
+          "set": "alg",
+          "ex": "a^0=1,\\ a^1=a"
+        }
       }
     },
     {
@@ -10827,7 +10982,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 4
+        "secs": 4,
+        "fact": {
+          "set": "trig",
+          "ex": "\\sin\\frac{\\pi}{4}=\\frac{\\sqrt2}{2}"
+        }
       }
     },
     {
@@ -10844,7 +11003,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 4
+        "secs": 4,
+        "fact": {
+          "set": "trig",
+          "ex": "\\cos\\frac{\\pi}{6}=\\frac{\\sqrt3}{2}"
+        }
       }
     },
     {
@@ -10861,7 +11024,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 3.5
+        "secs": 3,
+        "fact": {
+          "set": "trig",
+          "ex": "\\text{Kuadran III: }\\sin<0,\\ \\tan>0"
+        }
       }
     },
     {
@@ -11005,7 +11172,7 @@
     {
       "id": "a_ns_pair10",
       "strand": "A",
-      "title": "Memasangkan jadi 10 atau 100",
+      "title": "Memasangkan jadi puluhan atau 100",
       "en": "Making tens and hundreds",
       "req": [
         "a_add"
@@ -11050,7 +11217,7 @@
     {
       "id": "a_ns_comp_add",
       "strand": "A",
-      "title": "Menjumlah lewat bilangan bulat terdekat",
+      "title": "Menjumlah dengan membulatkan",
       "en": "Adding by rounding and adjusting",
       "req": [
         "a_add",
@@ -11073,7 +11240,7 @@
     {
       "id": "a_ns_comp_sub",
       "strand": "A",
-      "title": "Mengurang lewat bilangan bulat terdekat",
+      "title": "Mengurangi dengan menggeser kedua bilangan",
       "en": "Subtracting by rounding and adjusting",
       "req": [
         "a_sub"
@@ -11120,7 +11287,8 @@
       "title": "Gandakan dan belah dua",
       "en": "Doubling and halving",
       "req": [
-        "a_mulfact"
+        "a_mulfact",
+        "a_divfact"
       ],
       "lv": 1.2,
       "conf": [],
@@ -11139,8 +11307,8 @@
     {
       "id": "a_ns_mul_5_25",
       "strand": "A",
-      "title": "Kali 5, 25, dan 50",
-      "en": "Multiplying by 5, 25 and 50",
+      "title": "Kali 5, 25, dan 125",
+      "en": "Multiplying by 5, 25 and 125",
       "req": [
         "a_mulfact",
         "a_divfact"
@@ -11185,8 +11353,8 @@
     {
       "id": "a_ns_mul_9_99",
       "strand": "A",
-      "title": "Kali 9 dan 99",
-      "en": "Multiplying by 9 and 99",
+      "title": "Kali 9, 19, dan 99",
+      "en": "Multiplying by 9, 19 and 99",
       "req": [
         "a_mulfact",
         "a_sub"
@@ -11321,10 +11489,11 @@
     {
       "id": "a_ns_sq_near",
       "strand": "A",
-      "title": "Kuadrat dekat bilangan bulat puluhan",
+      "title": "Kuadrat dekat kelipatan 10",
       "en": "Squares near a multiple of ten",
       "req": [
-        "a_pow"
+        "a_pow",
+        "a_sub"
       ],
       "lv": 1.7,
       "conf": [],
@@ -11347,7 +11516,8 @@
       "en": "Products like 19 × 21",
       "req": [
         "a_pow",
-        "a_mulfact"
+        "a_mulfact",
+        "a_sub"
       ],
       "lv": 1.7,
       "conf": [],
@@ -11379,9 +11549,9 @@
       "auto": {
         "secs": 4,
         "probe": false,
-        "trick": {
+        "fact": {
           "set": "pow",
-          "ex": "2^7=32\\times4"
+          "ex": "2^{10}=1024"
         }
       }
     },
@@ -11401,17 +11571,17 @@
       "auto": {
         "secs": 4,
         "probe": false,
-        "trick": {
+        "fact": {
           "set": "pow",
-          "ex": "6^3=36\\times6"
+          "ex": "6^3=216,\\ \\sqrt[3]{216}=6"
         }
       }
     },
     {
       "id": "a_ns_divis_fast",
       "strand": "A",
-      "title": "Mengenali kelipatan 3, 6, dan 9",
-      "en": "Spotting multiples of 3, 6 and 9",
+      "title": "Mengenali kelipatan 3, 4, 6, 8, dan 9",
+      "en": "Spotting multiples of 3, 4, 6, 8 and 9",
       "req": [
         "a_divis"
       ],
@@ -11422,11 +11592,7 @@
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false,
-        "trick": {
-          "set": "num",
-          "ex": "174:\\ 1+7+4=12"
-        }
+        "probe": false
       }
     },
     {
@@ -11444,11 +11610,7 @@
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false,
-        "trick": {
-          "set": "num",
-          "ex": "24=4\\times6"
-        }
+        "probe": false
       }
     },
     {
@@ -11467,7 +11629,7 @@
       "auto": {
         "secs": 4,
         "probe": false,
-        "trick": {
+        "fact": {
           "set": "frac",
           "ex": "\\frac38=0{,}375"
         }
@@ -11498,10 +11660,11 @@
     {
       "id": "a_ns_frac_comp",
       "strand": "A",
-      "title": "Selisih pecahan dengan 1",
+      "title": "Mengurangkan pecahan dan 1",
       "en": "Fractions and their distance from 1",
       "req": [
-        "a_fr_add1"
+        "a_fr_add1",
+        "a_fr_int"
       ],
       "lv": 1.8,
       "conf": [],
@@ -11510,11 +11673,7 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false,
-        "trick": {
-          "set": "frac",
-          "ex": "1-\\frac58=\\frac38"
-        }
+        "probe": false
       }
     },
     {
@@ -11643,8 +11802,12 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 6,
-        "probe": false
+        "secs": 5,
+        "probe": false,
+        "fact": {
+          "set": "geo",
+          "ex": "3\\text{-}4\\text{-}5,\\ 5\\text{-}12\\text{-}13"
+        }
       }
     },
     {
@@ -11653,7 +11816,8 @@
       "title": "Kelipatan tripel Pythagoras",
       "en": "Scaled Pythagorean triples",
       "req": [
-        "d_ns_pyth_prim"
+        "d_ns_pyth_prim",
+        "d_sim"
       ],
       "lv": 2.8,
       "conf": [],
@@ -11662,7 +11826,11 @@
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "geo",
+          "ex": "15,20 \\to 5(3,4,5)"
+        }
       }
     },
     {
@@ -11671,16 +11839,21 @@
       "title": "Sisi segitiga istimewa",
       "en": "Sides of special triangles",
       "req": [
-        "d_special_r"
+        "d_special_tri",
+        "b_rad_simp"
       ],
-      "lv": 3.6,
+      "lv": 3.3,
       "conf": [],
       "topic": "triangles",
       "description": "",
       "kind": "skill",
       "auto": {
         "secs": 8,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "geo",
+          "ex": "30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ:\\ 1:\\sqrt3:2"
+        }
       }
     },
     {
@@ -11698,7 +11871,11 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false
+        "probe": false,
+        "trick": {
+          "set": "geo",
+          "ex": "2\\pi-\\frac{\\pi}{4}=\\frac{7\\pi}{4}"
+        }
       }
     },
     {
@@ -12544,11 +12721,7 @@
       "kind": "skill",
       "auto": {
         "secs": 9,
-        "probe": false,
-        "trick": {
-          "set": "num",
-          "ex": "84=2^2\\times3\\times7"
-        }
+        "probe": false
       }
     },
     {
@@ -12567,11 +12740,7 @@
       "kind": "skill",
       "auto": {
         "secs": 5,
-        "probe": false,
-        "trick": {
-          "set": "num",
-          "ex": "91=7\\times13"
-        }
+        "probe": false
       }
     },
     {
@@ -12590,8 +12759,8 @@
       "auto": {
         "secs": 4,
         "probe": false,
-        "trick": {
-          "set": "mul",
+        "fact": {
+          "set": "num",
           "ex": "8\\times p=72"
         }
       }
@@ -12612,11 +12781,7 @@
       "kind": "skill",
       "auto": {
         "secs": 7,
-        "probe": false,
-        "trick": {
-          "set": "num",
-          "ex": "12=6\\times2,\\ 18=6\\times3"
-        }
+        "probe": false
       }
     },
     {
@@ -12635,11 +12800,7 @@
       "kind": "skill",
       "auto": {
         "secs": 6,
-        "probe": false,
-        "trick": {
-          "set": "num",
-          "ex": "72=36\\times2"
-        }
+        "probe": false
       }
     },
     {
@@ -12656,11 +12817,11 @@
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 5,
+        "secs": 4,
         "probe": false,
-        "trick": {
+        "fact": {
           "set": "pow",
-          "ex": "3^5=81\\times3"
+          "ex": "3^4=81,\\ 5^3=125"
         }
       }
     },
@@ -12671,7 +12832,8 @@
       "en": "Same base",
       "req": [
         "b_exp_pow",
-        "b_exp_fr_eval"
+        "b_exp_fr_eval",
+        "b_eq1"
       ],
       "lv": 3.5,
       "conf": [],
@@ -12683,7 +12845,7 @@
         "probe": false,
         "trick": {
           "set": "alg",
-          "ex": "27^{2/3}=3^2"
+          "ex": "125^4=5^{12}"
         }
       }
     },

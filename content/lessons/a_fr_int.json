@@ -1,7 +1,7 @@
 {
   "skill": "a_fr_int",
-  "idea": "Satu utuh bisa ditulis sebagai pecahan dengan pembilang dan penyebut yang sama. Untuk beberapa satuan utuh, hitung semua potongannya.",
-  "rule": "3=3\\times\\frac55=\\frac{15}{5}",
+  "idea": "Setiap bilangan bulat bisa ditulis sebagai pecahan berpenyebut satu atau penyebut lain. Untuk penyebut lain, kalikan bilangan bulat dengan penyebutnya.",
+  "rule": "3=\\frac31=\\frac{3\\times5}{5}=\\frac{15}{5}",
   "trap": "Mengganti penyebut $1$ dengan $5$ tanpa mengubah pembilang membuat nilainya tinggal seperlima.",
   "ex": 1
 }

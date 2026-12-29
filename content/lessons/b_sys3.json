@@ -1,7 +1,7 @@
 {
   "skill": "b_sys3",
-  "idea": "Kurangkan atau jumlahkan persamaan sampai hurufnya tinggal sedikit. Begitu satu nilai ketemu, masukkan ke persamaan lain, satu per satu. Lihat dulu apakah ada kelompok huruf yang muncul di dua persamaan.",
+  "idea": "Kurangkan atau jumlahkan persamaan sampai hurufnya tinggal sedikit. Kalau tidak ada kelompok huruf yang sama, hilangkan satu huruf dari dua pasangan persamaan. Setelah satu nilai ketemu, masukkan ke persamaan lain, satu per satu.",
   "rule": "x+(y+z)=9,\\ \\ y+z=5\\ \\Rightarrow\\ x=4",
-  "trap": "Periksa hasilnya di ketiga persamaan.",
+  "trap": "Hilangkan huruf yang sama di kedua pasangan. Kalau yang satu menghilangkan $z$ dan yang lain $y$, masih ada tiga huruf.",
   "ex": 1
 }

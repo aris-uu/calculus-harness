@@ -21,28 +21,44 @@
           "line": "\\text{lebar}=x,\\quad\\text{panjang}=x+#d#",
           "skill": "b_words",
           "why": "Yang ditanya diberi nama $x$.",
-          "ask": "Kalau lebarnya $x$, berapa panjangnya?"
+          "ask": "Kalau lebarnya $x$, berapa panjangnya?",
+          "a": "x+d",
+          "l": "\\text{panjang} ="
         },
         {
           "do": "Susun persamaan",
-          "line": "x(x+#d#)=#w*(w+d)#",
+          "boxes": "x(x+[[d]])=[[w*(w+d)]]",
           "skill": "b_words_eq",
-          "why": "Luas adalah lebar kali panjang.",
-          "ask": "Bagaimana luasnya ditulis dengan $x$?"
+          "why": "Kalimat tentang luas menjadi satu persamaan.",
+          "ask": "Luas adalah lebar kali panjang. Bilangan mana yang ditambahkan ke $x$, dan berapa luasnya?"
         },
         {
-          "do": "Nolkan dan faktorkan",
-          "line": "x^2+#d*x#-#w*(w+d)#=(x-#w#)(x+#w+d#)=0",
-          "skill": "b_q_fac",
-          "why": "Kurung dibuka dulu, lalu semua suku dikumpulkan di satu ruas.",
-          "ask": "Dua bilangan mana yang hasil kalinya $-#w*(w+d)#$ dan selisihnya $#d#$?"
+          "do": "Nolkan ruas kanan",
+          "line": "x^2+#d*x#-#w*(w+d)#=0",
+          "skill": "b_eq_both",
+          "why": "Pemfaktoran baru berguna kalau ruas kanannya nol.",
+          "ask": "Seperti apa persamaannya setelah kurung dibuka dan semua suku di kiri?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(x-#w#)(x+#w+d#)=0",
+          "skill": "b_fac_tri",
+          "why": "Bilangannya $-#w#$ dan $#w+d#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#w*(w+d)#$ dan jumlahnya $#d#$?"
+        },
+        {
+          "do": "Baca kedua akarnya",
+          "line": "x=#w#\\quad\\text{atau}\\quad x=-#w+d#",
+          "skill": "b_zero",
+          "why": "Kedua bilangan memenuhi persamaannya, tetapi belum tentu cocok untuk soal.",
+          "ask": "Kapan setiap kurung nol?"
         },
         {
           "do": "Pilih akar yang mungkin",
-          "line": "x=#w#",
-          "why": "Cek: $#w#\\cdot#w+d#=#w*(w+d)#$.",
+          "why": "Lebar tidak bisa negatif. Cek: $#w#\\cdot#w+d#=#w*(w+d)#$.",
           "ask": "Akar mana yang bisa menjadi lebar?",
-          "a": "w"
+          "a": "w",
+          "l": "x ="
         }
       ],
       "work": {

@@ -3,14 +3,14 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Hilangkan kurung: $-(#a#x - #b#)$",
-      "ans": "-a*x+b",
+      "prompt": "Hilangkan kurung: $-(#a#x #+c#)$",
+      "ans": "-a*x-c",
       "bad": {
-        "-a*x-b": [
+        "-a*x+c": [
           "",
-          "Suku pertama sudah berbalik. Coba $x=0$. Bentuk awal bernilai $#b#$. Berapa nilai jawabanmu?"
+          "Suku pertama sudah berbalik. Coba $x=0$. Bentuk awal bernilai $#-c#$. Berapa nilai jawabanmu?"
         ],
-        "a*x-b": [
+        "a*x+c": [
           "",
           "Kurungnya hilang, tetapi tandanya belum berubah. Ke mana tanda minus di depan kurung?"
         ]
@@ -20,48 +20,70 @@
         {
           "do": "Balik suku pertama",
           "why": "Tanda minus di depan kurung sama dengan pengali $-1$.",
-          "ask": "Apa tanda $#a#x$ setelah dikali $-1$?",
+          "ask": "Berapa $-1$ kali $#a#x$?",
           "a": "-a*x",
           "l": "-1\\cdot#a#x ="
         },
         {
           "do": "Balik suku kedua",
           "skill": "a_neg_mul",
-          "why": "Dua tanda negatif menghasilkan positif.",
-          "ask": "Apa tanda $-#b#$ setelah dikali $-1$?",
-          "a": "b",
-          "l": "-1\\cdot(-#b#) ="
+          "why": "Pengali $-1$ juga mengenai suku kedua, jadi tandanya berbalik.",
+          "ask": "Berapa $-1$ kali $#c#$?",
+          "a": "-c",
+          "l": "-1\\cdot(#c#) ="
         },
         {
           "do": "Gabungkan",
+          "line": "-(#a#x#+c#)=-#a#x#+-c#",
           "skill": "b_dist",
           "why": "Setiap suku di dalam sudah kena pengali itu satu kali.",
           "ask": "Seperti apa bentuk tanpa kurungnya?",
-          "a": "-a*x+b",
-          "l": "-(#a#x-#b#) ="
+          "a": "-a*x-c",
+          "l": "-(#a#x#+c#) ="
         }
       ],
       "params": {
         "a": "2..9",
-        "b": "2..9"
+        "c": [
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "first": {
+        "a": 3,
+        "c": -4
       }
     },
     {
       "kind": "input",
-      "prompt": "Jabarkan $-#k#(x - #b#)$",
-      "ans": "-k*x+k*b",
+      "prompt": "Jabarkan $-#k#(x #+c#)$",
+      "ans": "-k*x-k*c",
       "bad": {
-        "-k*x-k*b": [
+        "-k*x+k*c": [
           "",
-          "Angkanya sudah benar. Pada suku kedua, $-#k#$ bertemu $-#b#$. Apa tandanya?"
+          "Angkanya sudah benar. Pada suku kedua, $-#k#$ dikali $#c#$. Apa tandanya?"
         ],
-        "-k*x-b": [
+        "-k*x+c": [
           "b_dist",
-          "Pengali $-#k#$ baru mengenai $x$. Suku $-#b#$ juga harus dikali."
+          "Pengali $-#k#$ baru mengenai $x$. Suku $#c#$ juga harus dikali."
         ],
-        "-k*x+b": [
+        "-k*x-c": [
           "b_dist",
-          "Tandanya sudah berbalik, tetapi $#b#$ belum dikali $#k#$."
+          "Tandanya sudah berbalik, tetapi suku kedua belum dikali $#k#$."
         ]
       },
       "form": "expanded",
@@ -77,22 +99,38 @@
         {
           "do": "Kalikan suku kedua",
           "skill": "a_neg_mul",
-          "why": "Kedua faktor negatif, jadi hasilnya positif.",
-          "ask": "Berapa $-#k#$ kali $-#b#$?",
-          "a": "k*b",
-          "l": "-#k#\\cdot(-#b#) ="
+          "why": "Pengali negatif membalik tanda suku ini.",
+          "ask": "Berapa $-#k#$ kali $#c#$?",
+          "a": "-k*c",
+          "l": "-#k#\\cdot(#c#) ="
         },
         {
           "do": "Gabungkan",
-          "why": "Cek dengan $x=#b#$. Bentuk awal bernilai nol, dan hasil ini juga.",
+          "line": "-#k#(x#+c#)=-#k#x#+-k*c#",
+          "why": "Cek dengan $x=#-c#$. Bentuk awal bernilai nol, dan hasil ini juga.",
           "ask": "Seperti apa hasil akhirnya?",
-          "a": "-k*x+k*b",
-          "l": "-#k#(x-#b#) ="
+          "a": "-k*x-k*c",
+          "l": "-#k#(x#+c#) ="
         }
       ],
       "params": {
         "k": "2..5",
-        "b": "2..7"
+        "c": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "first": {
+        "k": 5,
+        "c": -7
       }
     }
   ]

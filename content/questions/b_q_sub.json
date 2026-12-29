@@ -12,7 +12,7 @@
         ],
         "Piecewise((4,n<4),(nan,True))": [
           "",
-          "Kamu menghitung dua $x$ untuk setiap $u$. Salah satu $u$ negatif. Adakah $x$ real yang kuadratnya negatif?"
+          "Kamu menghitung dua $x$ untuk setiap $u$. #s:'Salah satu' if n==2 else 'Kedua'# $u$ negatif. Adakah $x$ real yang kuadratnya negatif?"
         ],
         "Piecewise((2,Eq(n,0)),(nan,True))": [
           "",
@@ -24,10 +24,11 @@
         ]
       },
       "let": {
-        "n": "2+sign(a)+sign(b)",
-        "w": "Piecewise((2,n>3),(4,True))"
+        "a": "A[0]",
+        "b": "B[0]",
+        "n": "2+sign(a)+sign(b)"
       },
-      "where": "a<b",
+      "where": "A[0]<B[0]",
       "steps": [
         {
           "do": "Misalkan u",
@@ -44,37 +45,117 @@
           "ask": "Berapa saja nilai $u$?"
         },
         {
-          "do": "Hitung x untuk setiap u",
-          "line": "\\text{banyaknya }x=#n#",
+          "do": "Kembali ke x dari u pertama",
+          "line": "x^2=#a#\\ \\Rightarrow\\ #s:A[1]#",
           "skill": "b_q_sqrt",
           "why": "$u$ positif memberi dua $x$, dan $u$ negatif tidak memberi satu pun.",
-          "ask": "Setiap nilai $u$ memberi berapa $x$ real?",
+          "ask": "Berapa $x$ kalau $x^2=#a#$?"
+        },
+        {
+          "do": "Kembali ke x dari u kedua",
+          "line": "x^2=#b#\\ \\Rightarrow\\ #s:B[1]#",
+          "skill": "b_q_sqrt",
+          "why": "Aturannya sama untuk setiap $u$.",
+          "ask": "Berapa $x$ kalau $x^2=#b#$?"
+        },
+        {
+          "do": "Hitung semuanya",
+          "line": "\\text{banyaknya }x=#n#",
+          "why": "Jumlahkan banyaknya $x$ dari kedua $u$.",
+          "ask": "Berapa banyak $x$ real seluruhnya?",
           "a": "n"
         }
       ],
       "params": {
-        "a": [
-          -9,
-          -4,
-          -2,
-          -1,
-          1,
-          2,
-          3,
-          4,
-          9
+        "A": [
+          [
+            -9,
+            "\\text{tidak ada }x\\text{ real}"
+          ],
+          [
+            -4,
+            "\\text{tidak ada }x\\text{ real}"
+          ],
+          [
+            -2,
+            "\\text{tidak ada }x\\text{ real}"
+          ],
+          [
+            -1,
+            "\\text{tidak ada }x\\text{ real}"
+          ],
+          [
+            1,
+            "x=\\pm1"
+          ],
+          [
+            2,
+            "x=\\pm\\sqrt{2}"
+          ],
+          [
+            3,
+            "x=\\pm\\sqrt{3}"
+          ],
+          [
+            4,
+            "x=\\pm2"
+          ],
+          [
+            9,
+            "x=\\pm3"
+          ]
         ],
-        "b": [
-          -5,
-          -3,
-          1,
-          2,
-          4,
-          5,
-          7,
+        "B": [
+          [
+            -5,
+            "\\text{tidak ada }x\\text{ real}"
+          ],
+          [
+            -3,
+            "\\text{tidak ada }x\\text{ real}"
+          ],
+          [
+            1,
+            "x=\\pm1"
+          ],
+          [
+            2,
+            "x=\\pm\\sqrt{2}"
+          ],
+          [
+            4,
+            "x=\\pm2"
+          ],
+          [
+            5,
+            "x=\\pm\\sqrt{5}"
+          ],
+          [
+            7,
+            "x=\\pm\\sqrt{7}"
+          ],
+          [
+            9,
+            "x=\\pm3"
+          ],
+          [
+            16,
+            "x=\\pm4"
+          ],
+          [
+            25,
+            "x=\\pm5"
+          ]
+        ]
+      },
+      "first": {
+        "A": [
+          -2,
+          "\\text{tidak ada }x\\text{ real}"
+        ],
+        "B": [
           9,
-          16,
-          25
+          "x=\\pm3"
         ]
       }
     },
@@ -128,10 +209,10 @@
           9,
           16,
           25,
-          36,
-          49
+          36
         ]
-      }
+      },
+      "where": "a*b<=80"
     }
   ]
 }

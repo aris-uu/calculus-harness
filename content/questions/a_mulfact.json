@@ -12,11 +12,11 @@
         ],
         "a*b-b": [
           "",
-          "Itu hasil $#a-1#\\times#b#$. Berapa isi satu kelompok lagi?"
+          "Itu hasil $#a-1#\\times#b#$. Masih kurang satu kelompok berisi $#b#$."
         ],
         "a+b": [
           "",
-          "Jumlah dua bilangan berbeda dari jumlah $#a#$ kelompok yang masing-masing berisi $#b#$."
+          "Menjumlahkan dua bilangan berbeda dari menghitung $#a#$ kelompok yang masing-masing berisi $#b#$."
         ]
       },
       "where": "a!=b",
@@ -24,16 +24,16 @@
         {
           "do": "Mulai dari lima",
           "line": "5\\times#b#=#5*b#",
-          "why": "Lima kelompok berisi separuh dari isi sepuluh kelompok.",
-          "ask": "Berapa isi lima kelompok?",
+          "why": "Jika belum langsung hafal, pecah dari $5$ kelompok (separuh dari $10\\times#b#$) atau dari $10\\times#b#$ dikurangi sisanya.",
+          "ask": "Berapa isi lima kelompok yang masing-masing berisi $#b#$?",
           "a": "5*b",
           "l": "5\\times#b# ="
         },
         {
           "do": "Hitung sisanya",
           "line": "#a-5#\\times#b#=#(a-5)*b#",
-          "why": "Dari $#a#$ kelompok, lima sudah dihitung.",
-          "ask": "Berapa isi kelompok yang belum dihitung?",
+          "why": "Dari $#a#$ kelompok, lima sudah dihitung sehingga tersisa $#a-5#$ kelompok.",
+          "ask": "Berapa isi $#a-5#$ kelompok sisanya?",
           "a": "(a-5)*b",
           "l": "#a-5#\\times#b# ="
         },
@@ -41,7 +41,7 @@
           "do": "Jumlahkan",
           "line": "#5*b#+#(a-5)*b#=#a*b#",
           "skill": "a_add",
-          "why": "Kedua bagian tadi mencakup tepat $#a#$ kelompok.",
+          "why": "Kedua bagian mencakup tepat $#a#$ kelompok.",
           "ask": "Berapa isi semua kelompok?",
           "a": "a*b",
           "l": "#5*b#+#(a-5)*b# ="
@@ -57,6 +57,82 @@
       "params": {
         "a": "6..9",
         "b": "4..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ada $#a#$ kotak, masing-masing berisi $#b#$ pensil. Berapa pensil seluruhnya?",
+      "ans": "a*b",
+      "bad": {
+        "a+b": [
+          "",
+          "Setiap kotak berisi $#b#$ pensil, jadi jumlahnya bukan $#a#+#b#$."
+        ],
+        "a*b-b": [
+          "",
+          "Itu baru isi $#a-1#$ kotak. Tambahkan satu kotak lagi berisi $#b#$ pensil."
+        ],
+        "a*b+b": [
+          "",
+          "Itu isi $#a+1#$ kotak. Banyak kotaknya hanya $#a#$."
+        ]
+      },
+      "where": "a!=b",
+      "steps": [
+        {
+          "do": "Tulis perkalian",
+          "line": "#a#\\times#b#",
+          "why": "Ada $#a#$ kelompok sama banyak yang masing-masing berisi $#b#$.",
+          "ask": "Perkalian apa yang menyatakan jumlah seluruh pensil?"
+        },
+        {
+          "do": "Hitung hasilnya",
+          "line": "#a#\\times#b#=#a*b#",
+          "why": "Menjumlahkan $#b#$ sebanyak $#a#$ kali memberi $#a*b#$.",
+          "ask": "Berapa pensil seluruhnya?",
+          "a": "a*b",
+          "l": "#a#\\times#b# ="
+        }
+      ],
+      "params": {
+        "a": "3..8",
+        "b": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a# \\times #k#$",
+      "ans": "a*k",
+      "bad": {
+        "a+k": [
+          "",
+          "Operasinya perkalian, bukan penjumlahan."
+        ],
+        "1 if k==1 else a": [
+          "",
+          "#s:'Satu kelompok berisi bilangan ini jumlahnya tetap bilangan itu sendiri, bukan 1.' if k==1 else 'Ada sepuluh kelompok, bukan satu.'#"
+        ],
+        "a*10 if k==1 else a*100": [
+          "",
+          "#s:'Pengalinya 1, bukan 10.' if k==1 else 'Mengalikan dengan 10 cukup menggeser satu tempat ke kiri (satu nol).'#"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gunakan aturan kali",
+          "line": "#a#\\times#k#=#a*k#",
+          "why": "#s:'Mengalikan dengan 1 berarti hanya ada satu kelompok, sehingga nilainya tetap.' if k==1 else 'Mengalikan dengan 10 membuat setiap angka bergeser satu tempat ke kiri.'#",
+          "ask": "Berapa hasil $#a#\\times#k#$?",
+          "a": "a*k",
+          "l": "#a#\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..9",
+        "k": [
+          1,
+          10
+        ]
       }
     }
   ]

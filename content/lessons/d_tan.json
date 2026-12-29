@@ -1,7 +1,7 @@
 {
   "skill": "d_tan",
-  "idea": "Empat fungsi lainnya dibangun dari $\\sin$ dan $\\cos$. Kalau ragu, tulis kembali semuanya dengan kedua fungsi itu.",
-  "rule": "\\tan x=\\frac{\\sin x}{\\cos x},\\quad\\cot x=\\frac{\\cos x}{\\sin x},\\quad\\sec x=\\frac1{\\cos x},\\quad\\csc x=\\frac1{\\sin x}",
+  "idea": "Empat fungsi lainnya dibangun dari $\\sin$ dan $\\cos$ (selama penyebutnya tidak nol); pada lingkaran satuan, $\\tan\\theta=\\frac yx$. Kalau ragu, tulis kembali semuanya dengan $\\sin$ dan $\\cos$.",
+  "rule": "\\begin{aligned}\\tan x&=\\frac{\\sin x}{\\cos x},&\\qquad\\cot x&=\\frac{\\cos x}{\\sin x}\\\\\\sec x&=\\frac1{\\cos x},&\\qquad\\csc x&=\\frac1{\\sin x}\\end{aligned}",
   "ex": 2,
-  "trap": "Huruf awalnya bersilang: $\\sec$ berpasangan dengan $\\cos$, dan $\\csc$ dengan $\\sin$."
+  "trap": "$\\sec x=\\frac1{\\cos x}$ dan $\\csc x=\\frac1{\\sin x}$ (bukan fungsi invers seperti $\\cos^{-1}x$, yang mengembalikan sudut)."
 }

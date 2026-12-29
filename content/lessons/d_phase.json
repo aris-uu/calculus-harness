@@ -35,6 +35,6 @@
       ]
     ]
   },
-  "trap": "$d$ belum menunjukkan besar pergeseran. Cari $x$ yang membuat isi kurung nol.",
+  "trap": "$d$ belum menunjukkan besar pergeseran: pada $\\sin(3x-\\pi)=\\sin\\left(3\\left(x-\\frac\\pi3\\right)\\right)$, nilai $c$ adalah $\\frac\\pi3$, bukan $\\pi$.",
   "ex": 1
 }

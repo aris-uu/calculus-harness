@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "$x^{1/2} #+c#x^{-1/2}$ sama dengan",
+      "prompt": "$x^{1/2} #+c#x^{-1/2}$ untuk $x > 0$ sama dengan",
       "right": "$x^{-1/2}(x #+c#)$",
       "wrongs": [
         [
@@ -117,6 +117,117 @@
           7
         ],
         "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$x^{#s:r[0]#} #+c#x^{#s:r[1]#}$ untuk $x > 0$ sama dengan",
+      "right": "$x^{#s:r[1]#}(x^{#s:r[2]#} #+c#)$",
+      "wrongs": [
+        [
+          "$x^{#s:r[1]#}(x #+c#)$",
+          "b_exp_fr_ops",
+          "Faktor depannya sudah benar. Kalikan kembali: pangkat suku pertama menjadi $#s:r[4]#+1$, padahal di soal $#s:r[5]#$."
+        ],
+        [
+          "$x^{#s:r[1]#}(x^{#s:r[3]#} #+c#)$",
+          "b_exp_fr_ops",
+          "Kamu menjumlahkan pangkatnya. Mengeluarkan faktor berarti membagi, jadi pangkatnya dikurangkan."
+        ],
+        [
+          "$x^{#s:r[0]#}(1 #+c#x^{#s:r[2]#})$",
+          "a_fr_comp",
+          "Kalikan kembali suku kedua: pangkatnya lebih dari $#s:r[5]#$. Pangkat mana yang lebih kecil, $#s:r[5]#$ atau $#s:r[4]#$?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari pangkat terkecil",
+          "line": "#s:r[4]#<#s:r[5]#",
+          "skill": "a_fr_comp",
+          "why": "Yang keluar adalah pangkat yang dimiliki kedua suku.",
+          "ask": "Pangkat mana yang lebih kecil?"
+        },
+        {
+          "do": "Kurangkan pangkatnya",
+          "line": "#s:r[5]#-#s:r[4]#=#s:r[6]#",
+          "skill": "b_exp_fr_ops",
+          "why": "Samakan penyebutnya dulu. Hasilnya masih pecahan, dan itu tidak apa-apa.",
+          "ask": "Berapa sisa pangkat di suku pertama?"
+        },
+        {
+          "do": "Tulis hasilnya",
+          "line": "x^{#s:r[1]#}(x^{#s:r[2]#}#+c#)",
+          "skill": "b_fac_common",
+          "why": "Suku kedua hanya menyisakan koefisiennya.",
+          "ask": "Apa isi kurungnya?"
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "1/2",
+            "1/3",
+            "1/6",
+            "5/6",
+            "\\frac{1}{3}",
+            "\\frac{1}{2}",
+            "\\frac{1}{6}"
+          ],
+          [
+            "3/4",
+            "1/2",
+            "1/4",
+            "5/4",
+            "\\frac{1}{2}",
+            "\\frac{3}{4}",
+            "\\frac{1}{4}"
+          ],
+          [
+            "2/3",
+            "1/2",
+            "1/6",
+            "7/6",
+            "\\frac{1}{2}",
+            "\\frac{2}{3}",
+            "\\frac{1}{6}"
+          ],
+          [
+            "1/2",
+            "1/4",
+            "1/4",
+            "3/4",
+            "\\frac{1}{4}",
+            "\\frac{1}{2}",
+            "\\frac{1}{4}"
+          ],
+          [
+            "1/3",
+            "1/4",
+            "1/12",
+            "7/12",
+            "\\frac{1}{4}",
+            "\\frac{1}{3}",
+            "\\frac{1}{12}"
+          ],
+          [
+            "3/2",
+            "2/3",
+            "5/6",
+            "13/6",
+            "\\frac{2}{3}",
+            "\\frac{3}{2}",
+            "\\frac{5}{6}"
+          ]
+        ],
+        "c": [
+          -5,
+          -3,
+          -2,
+          2,
+          3,
+          4
+        ]
       }
     }
   ]

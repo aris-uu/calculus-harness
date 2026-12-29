@@ -3,40 +3,224 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Tentukan FPB dari $#a*g#$ dan $#b*g#$.",
+      "prompt": "Tentukan FPB dari $#m#$ dan $#n#$.",
       "ans": "g",
       "bad": {
-        "a*b*g": [
+        "Piecewise((m*n/g,Ne(m*n/g,g)),(nan,True))": [
           "a_lcm",
-          "Itu kelipatan bersama terkecil. Apakah bilangan itu bisa membagi $#a*g#$ tanpa sisa?"
+          "Itu kelipatan bersama terkecil. Apakah bilangan itu bisa membagi $#m#$ tanpa sisa?"
         ],
-        "a*g": [
+        "Piecewise((m,Ne(m,g)),(nan,True))": [
           "",
-          "Bilangan yang lebih kecil hanya bisa menjadi FPB kalau membagi bilangan yang lebih besar tanpa sisa."
+          "$#m#$ membagi dirinya sendiri, tetapi $#n#\\div#m#$ masih bersisa."
+        ],
+        "Piecewise((r[4],r[4]>0),(nan,True))": [
+          "",
+          "$#r[4]#$ memang membagi keduanya. Masih ada yang lebih besar."
         ]
       },
-      "where": "a<b and gcd(a,b)==1 and b*g<=70",
+      "let": {
+        "m": "r[0]",
+        "n": "r[1]",
+        "g": "r[2]"
+      },
       "steps": [
         {
-          "do": "Cari faktor bersama",
-          "line": "#a*g#=#a#\\times#g#,\\quad#b*g#=#b#\\times#g#",
+          "do": "Daftar faktor $#m#$",
+          "line": "#m#:\\ #s:r[3]#",
           "skill": "a_factors",
-          "why": "Cari pasangan faktor dari bilangan yang lebih kecil, lalu uji mana yang juga membagi bilangan kedua.",
-          "ask": "Faktor apa yang muncul di kedua perkalian?"
+          "why": "FPB harus membagi $#m#$, jadi pasti ada di daftar ini.",
+          "ask": "Bilangan apa saja yang membagi $#m#$ tanpa sisa?"
         },
         {
-          "do": "Cek hasil bagi",
-          "line": "\\operatorname{FPB}(#a*g#,#b*g#)=#g#",
-          "why": "Sesudah faktor $#g#$ dikeluarkan, tak ada lagi faktor bersama selain satu.",
-          "ask": "Apakah $#a#$ dan $#b#$ masih punya faktor bersama selain satu?",
+          "do": "Cari yang terbesar yang juga membagi $#n#$",
+          "line": "#n#\\div#g#=#n/g#,\\quad\\operatorname{FPB}(#m#,#n#)=#g#",
+          "why": "Coba dari faktor $#m#$ yang terbesar. $#g#$ yang pertama kali membagi $#n#$ tanpa sisa.",
+          "ask": "Faktor terbesar mana dari $#m#$ yang juga membagi $#n#$ tanpa sisa?",
           "a": "g",
-          "l": "\\operatorname{FPB}(#a*g#,#b*g#) ="
+          "l": "\\operatorname{FPB}(#m#,#n#) ="
         }
       ],
       "params": {
-        "a": "2..5",
-        "b": "3..7",
-        "g": "4..12"
+        "r": [
+          [
+            18,
+            24,
+            6,
+            "1,\\ 2,\\ 3,\\ 6,\\ 9,\\ 18",
+            3
+          ],
+          [
+            12,
+            20,
+            4,
+            "1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 12",
+            2
+          ],
+          [
+            16,
+            24,
+            8,
+            "1,\\ 2,\\ 4,\\ 8,\\ 16",
+            4
+          ],
+          [
+            20,
+            30,
+            10,
+            "1,\\ 2,\\ 4,\\ 5,\\ 10,\\ 20",
+            5
+          ],
+          [
+            24,
+            36,
+            12,
+            "1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 8,\\ 12,\\ 24",
+            6
+          ],
+          [
+            14,
+            35,
+            7,
+            "1,\\ 2,\\ 7,\\ 14",
+            1
+          ],
+          [
+            18,
+            45,
+            9,
+            "1,\\ 2,\\ 3,\\ 6,\\ 9,\\ 18",
+            3
+          ],
+          [
+            27,
+            36,
+            9,
+            "1,\\ 3,\\ 9,\\ 27",
+            3
+          ],
+          [
+            30,
+            42,
+            6,
+            "1,\\ 2,\\ 3,\\ 5,\\ 6,\\ 10,\\ 15,\\ 30",
+            3
+          ],
+          [
+            28,
+            42,
+            14,
+            "1,\\ 2,\\ 4,\\ 7,\\ 14,\\ 28",
+            7
+          ],
+          [
+            15,
+            40,
+            5,
+            "1,\\ 3,\\ 5,\\ 15",
+            1
+          ],
+          [
+            40,
+            70,
+            10,
+            "1,\\ 2,\\ 4,\\ 5,\\ 8,\\ 10,\\ 20,\\ 40",
+            5
+          ],
+          [
+            32,
+            48,
+            16,
+            "1,\\ 2,\\ 4,\\ 8,\\ 16,\\ 32",
+            8
+          ],
+          [
+            12,
+            42,
+            6,
+            "1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 12",
+            3
+          ],
+          [
+            20,
+            50,
+            10,
+            "1,\\ 2,\\ 4,\\ 5,\\ 10,\\ 20",
+            5
+          ],
+          [
+            18,
+            63,
+            9,
+            "1,\\ 2,\\ 3,\\ 6,\\ 9,\\ 18",
+            3
+          ],
+          [
+            8,
+            15,
+            1,
+            "1,\\ 2,\\ 4,\\ 8",
+            0
+          ],
+          [
+            9,
+            14,
+            1,
+            "1,\\ 3,\\ 9",
+            0
+          ],
+          [
+            10,
+            21,
+            1,
+            "1,\\ 2,\\ 5,\\ 10",
+            0
+          ],
+          [
+            12,
+            25,
+            1,
+            "1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 12",
+            0
+          ],
+          [
+            6,
+            18,
+            6,
+            "1,\\ 2,\\ 3,\\ 6",
+            3
+          ],
+          [
+            8,
+            24,
+            8,
+            "1,\\ 2,\\ 4,\\ 8",
+            4
+          ],
+          [
+            12,
+            36,
+            12,
+            "1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 12",
+            6
+          ],
+          [
+            7,
+            28,
+            7,
+            "1,\\ 7",
+            1
+          ]
+        ]
+      },
+      "first": {
+        "r": [
+          18,
+          24,
+          6,
+          "1,\\ 2,\\ 3,\\ 6,\\ 9,\\ 18",
+          3
+        ]
       }
     }
   ]

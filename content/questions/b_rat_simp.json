@@ -20,17 +20,17 @@
           "do": "Faktorkan pembilang",
           "skill": "b_fac_ds",
           "why": "$#a*a#$ adalah kuadrat $#a#$.",
-          "ask": "Pola apa yang cocok untuk pembilangnya?",
-          "a": "(x-a)*(x+a)",
-          "l": "x^2-#a*a# ="
+          "ask": "Bilangan apa yang kuadratnya $#a*a#$?",
+          "boxes": "x^2-#a*a#=(x-[[a]])(x+[[a]])"
         },
         {
           "do": "Coret faktor bersama",
           "skill": "a_fr_simp",
-          "why": "$x-#a#$ dibagi dirinya sendiri adalah $1$, asalkan $x\\ne#a#$.",
+          "why": "$x-#a#$ dibagi dirinya sendiri adalah $1$. Di soal, $x=#a#$ membuat penyebutnya nol, jadi syaratnya tetap ditulis.",
           "ask": "Faktor mana yang ada di atas dan di bawah?",
           "a": "x+a",
-          "l": "\\frac{x^2-#a*a#}{x-#a#} ="
+          "l": "\\frac{x^2-#a*a#}{x-#a#} =",
+          "line": "\\frac{(x-#a#)(x+#a#)}{x-#a#}=x+#a#,\\quad x\\ne#a#"
         }
       ],
       "params": {
@@ -51,31 +51,29 @@
           "Faktornya sudah benar, tetapi pembilang dan penyebutnya tertukar."
         ]
       },
-      "form": "single",
       "where": "b!=c",
       "steps": [
         {
           "do": "Faktorkan pembilang",
           "skill": "b_fac_tri",
-          "why": "Hasil kali kedua bilangannya $-#a*b#$, jumlahnya $#b-a#$.",
-          "ask": "Apa faktor pembilangnya?",
-          "a": "(x-a)*(x+b)",
-          "l": "#expand((x-a)*(x+b))# ="
+          "why": "Bilangannya $-#a#$ dan $#b#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#a*b#$ dan jumlahnya $#b-a#$?",
+          "boxes": "#expand((x-a)*(x+b))#=(x-[[a]])(x+[[b]])"
         },
         {
           "do": "Faktorkan penyebut",
           "skill": "b_fac_tri",
-          "why": "Hasil kali kedua bilangannya $-#a*c#$, jumlahnya $#c-a#$.",
-          "ask": "Apa faktor penyebutnya?",
-          "a": "(x-a)*(x+c)",
-          "l": "#expand((x-a)*(x+c))# ="
+          "why": "Bilangannya $-#a#$ dan $#c#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#a*c#$ dan jumlahnya $#c-a#$?",
+          "boxes": "#expand((x-a)*(x+c))#=(x-[[a]])(x+[[c]])"
         },
         {
           "do": "Coret faktor bersama",
           "skill": "a_fr_simp",
-          "why": "Setelah $x-#a#$ dicoret, tidak ada faktor bersama lagi. Syarat $x\\ne#a#$ tetap berlaku.",
+          "why": "Setelah $x-#a#$ dicoret, tidak ada faktor bersama lagi. Di soal, $x=#a#$ membuat penyebutnya nol, jadi syaratnya tetap ditulis.",
           "ask": "Faktor mana yang ada di atas dan di bawah?",
-          "a": "(x+b)/(x+c)"
+          "a": "(x+b)/(x+c)",
+          "line": "\\frac{x+#b#}{x+#c#},\\quad x\\ne#a#"
         }
       ],
       "params": {

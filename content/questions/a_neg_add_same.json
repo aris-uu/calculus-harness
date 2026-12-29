@@ -8,23 +8,31 @@
       "bad": {
         "a+b": [
           "a_neg_add",
-          "Kedua bilangan mengarah ke kiri. Periksa tanda hasilmu."
+          "Kedua bilangan mengarah ke kiri dari nol, jadi hasilnya tetap negatif."
         ],
         "b-a": [
           "a_neg_add",
-          "Jumlahkan kedua jaraknya."
+          "Kedua bilangan bertanda sama. Jumlahkan kedua jaraknya, bukan dikurangkan."
         ]
       },
       "steps": [
         {
-          "do": "Jumlahkan jarak dari nol",
+          "do": "Jumlahkan jarak",
           "line": "#a#+#b#=#a+b#",
-          "skill": "a_add"
+          "skill": "a_add",
+          "why": "Kedua gerakan mengarah ke kiri, sehingga jarak dari nol bertambah.",
+          "ask": "Berapa jumlah kedua jaraknya dari nol?",
+          "a": "a+b",
+          "l": "#a#+#b# ="
         },
         {
           "do": "Beri tanda minus",
-          "line": "-(#a#+#b#)=#-a-b#",
-          "skill": "a_neg_add"
+          "line": "-#a#+(-#b#)=#-a-b#",
+          "skill": "a_neg_add",
+          "why": "Kedua bilangan negatif, jadi posisi akhir berada di kiri nol.",
+          "ask": "Berapa hasil akhir $-#a#+(-#b#)$?",
+          "a": "-a-b",
+          "l": "-#a#+(-#b#) ="
         }
       ],
       "params": {

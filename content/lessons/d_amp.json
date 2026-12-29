@@ -1,7 +1,7 @@
 {
   "skill": "d_amp",
   "idea": "Faktor di luar mengalikan tinggi, faktor di dalam mempercepat sudut. Satu gelombang selesai saat $bx$ mencapai $2\\pi$, di garis bantu. Geser $a$ dan $b$ satu per satu.",
-  "rule": "y=a\\sin(bx):\\quad\\text{amplitudo}=\\lvert a\\rvert,\\quad\\text{periode}=\\frac{2\\pi}b\\ (b>0)",
+  "rule": "\\begin{aligned}y&=a\\sin(bx)\\text{ atau }a\\cos(bx)\\quad(a\\ne0,\\ b>0)\\\\\\text{amplitudo}&=\\lvert a\\rvert,\\qquad\\text{periode}=\\frac{2\\pi}b\\end{aligned}",
   "ex": 2,
   "viz": {
     "x": [

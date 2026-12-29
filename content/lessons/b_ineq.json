@@ -1,6 +1,6 @@
 {
   "skill": "b_ineq",
-  "idea": "Selesaikan seperti persamaan. Menambah, mengurangi, atau membagi kedua ruas dengan bilangan positif tidak mengubah mana yang lebih besar. Bedanya, jawabannya bukan satu bilangan, tetapi sebuah selang.",
+  "idea": "Selesaikan seperti persamaan. Menambah atau mengurangi bilangan apa pun tidak mengubah arah tandanya. Membagi dengan bilangan positif juga tidak. Jawabannya sebuah selang.",
   "rule": "2x-3<7\\ \\Rightarrow\\ 2x<10\\ \\Rightarrow\\ x<5",
   "trap": "Uji satu bilangan dari jawabanmu di pertidaksamaan awal, misalnya $x=0$.",
   "ex": 1

@@ -3,44 +3,195 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Hitung $#a#^{#n#}$",
-      "ans": "a**n",
+      "prompt": "Hitung $#a#^3$",
+      "ans": "a**3",
       "bad": {
-        "a*n": [
+        "a*3": [
           "",
-          "Itu hasil mengalikan bilangan pokok dengan pangkatnya. Coba tulis $#n#$ faktor yang semuanya $#a#$."
+          "#s:'Tulis semua faktor 3. Ada berapa faktor 3 yang sudah kamu kalikan?' if a==3 else 'Itu hasil mengalikan bilangan pokok dengan pangkatnya. Coba tulis tiga faktor yang semuanya sama.'#"
         ],
-        "a**(n-1)": [
+        "a**2 if a!=3 else a**4": [
           "",
-          "Cek banyak faktor $#a#$. Masih perlu satu faktor lagi."
+          "#s:'Cek banyak faktornya. Masih kurang satu faktor lagi.' if a!=3 else 'Kelebihan satu faktor 3. Pangkat tiga memakai tepat tiga faktor.'#"
         ]
       },
       "let": {
-        "product_text": "product_text(a, n, False)"
+        "product_text": "product_text(a, 3, False)"
       },
-      "where": "a**n!=a*n and (a**n<=130 or a==10 and n<5)",
+      "first": {
+        "a": 3
+      },
       "steps": [
         {
           "do": "Tulis faktor",
-          "line": "#a#^{#n#}=#s:product_text#",
-          "why": "Pangkat menghitung salinan bilangan pokok, termasuk salinan pertama.",
+          "line": "#a#^3=#s:product_text#",
+          "why": "Pangkat tiga berarti ada tiga faktor $#a#$ yang dikalikan.",
           "ask": "Ada berapa faktor $#a#$ dalam perkalian ini?",
-          "a": "n",
+          "a": "3",
           "l": "\\text{Banyak faktor} ="
         },
         {
-          "do": "Kalikan bertahap",
-          "line": "#a**(n-1)#\\times#a#=#a**n#",
+          "do": "Kalikan dua faktor",
+          "line": "#a#\\times#a#=#a**2#",
           "skill": "a_mulmulti",
-          "why": "Hasil dari $#n-1#$ faktor pertama adalah $#a**(n-1)#$. Kalikan sekali lagi dengan $#a#$.",
-          "ask": "Berapa hasil setelah faktor terakhir ikut dikalikan?",
-          "a": "a**n",
-          "l": "#a**(n-1)#\\times#a# ="
+          "why": "Kalikan dua faktor pertama lebih dulu.",
+          "ask": "Berapa hasil $#a#\\times#a#$?",
+          "a": "a**2",
+          "l": "#a#\\times#a# ="
+        },
+        {
+          "do": "Kalikan faktor ketiga",
+          "line": "#a**2#\\times#a#=#a**3#",
+          "skill": "a_mulmulti",
+          "why": "Kalikan hasil sebelumnya dengan faktor $#a#$ yang ketiga.",
+          "ask": "Berapa hasil $#a**2#\\times#a#$?",
+          "a": "a**3",
+          "l": "#a**2#\\times#a# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Banyak faktor}": "3",
+          "#a#\\times#a#": "a**2",
+          "#a**2#\\times#a#": "a**3"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bentuk mana yang sama dengan $#a#^{#n#}$?",
+      "right": "$#s:product_text#$",
+      "wrongs": [
+        [
+          "$#a#\\times#n if n>1 else a#$",
+          "",
+          "#s:'Pangkat 1 berarti hanya ada satu faktor, bukan dua.' if n==1 else 'Pangkat bukan berarti mengalikan bilangan pokok dengan pangkatnya.'#"
+        ],
+        [
+          "$#n#^{#a#}$",
+          "",
+          "Bilangan pokoknya $#a#$ dan banyak faktornya $#n#$. Keduanya tidak boleh ditukar."
+        ],
+        [
+          "$#a#+#n#$",
+          "",
+          "Pangkat adalah perkalian berulang, bukan penjumlahan."
+        ]
+      ],
+      "let": {
+        "product_text": "product_text(a, n, False)"
+      },
+      "where": "a!=n and not (a==4 and n==2) and not (a==2 and n==4)",
+      "steps": [
+        {
+          "do": "Kenali bilangan pokok",
+          "line": "\\text{Bilangan pokok }=#a#,\\quad\\text{banyak faktor }=#n#",
+          "why": "Bilangan di bawah adalah faktor yang diulang; bilangan di atas menghitung berapa kali faktor itu muncul.",
+          "ask": "Bilangan mana yang menjadi faktor dan berapa kali ia muncul?"
+        },
+        {
+          "do": "Tulis bentuk perkalian",
+          "line": "#a#^{#n#}=#s:product_text#",
+          "why": "#s:'Jika pangkatnya 1, hanya ada satu salinan bilangan pokok.' if n==1 else 'Tulis bilangan pokok sebanyak pangkatnya, dihubungkan dengan tanda kali.'#",
+          "ask": "Pilihan mana yang sesuai dengan penulisan itu?"
         }
       ],
       "params": {
-        "a": "2..10",
-        "n": "2..5"
+        "a": "2..9",
+        "n": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $#a#^4$",
+      "ans": "a**4",
+      "bad": {
+        "a*4": [
+          "",
+          "#s:'Tulis semua faktor 2. Ada berapa faktor 2 yang sudah kamu kalikan?' if a==2 else 'Itu hasil mengalikan bilangan pokok dengan pangkatnya. Pangkat empat berarti empat faktor yang sama.'#"
+        ],
+        "a**3 if a!=2 else a**5": [
+          "",
+          "#s:'Cek banyak faktornya. Masih perlu satu faktor lagi.' if a!=2 else 'Kelebihan satu faktor 2. Pangkat empat memakai tepat empat faktor.'#"
+        ]
+      },
+      "let": {
+        "product_text": "product_text(a, 4, False)"
+      },
+      "first": {
+        "a": 3
+      },
+      "steps": [
+        {
+          "do": "Tulis faktor",
+          "line": "#a#^4=#s:product_text#",
+          "why": "Pangkat empat berarti ada empat faktor $#a#$ yang dikalikan.",
+          "ask": "Ada berapa faktor $#a#$ dalam perkalian ini?",
+          "a": "4",
+          "l": "\\text{Banyak faktor} ="
+        },
+        {
+          "do": "Kalikan dua faktor",
+          "line": "#a#\\times#a#=#a**2#",
+          "skill": "a_mulmulti",
+          "why": "Mulai dengan mengalikan dua faktor pertama.",
+          "ask": "Berapa hasil $#a#\\times#a#$?",
+          "a": "a**2",
+          "l": "#a#\\times#a# ="
+        },
+        {
+          "do": "Kalikan faktor ketiga",
+          "line": "#a**2#\\times#a#=#a**3#",
+          "skill": "a_mulmulti",
+          "why": "Kalikan hasil tadi dengan faktor $#a#$ ketiga.",
+          "ask": "Berapa hasil $#a**2#\\times#a#$?",
+          "a": "a**3",
+          "l": "#a**2#\\times#a# ="
+        },
+        {
+          "do": "Kalikan faktor keempat",
+          "line": "#a**3#\\times#a#=#a**4#",
+          "skill": "a_mulmulti",
+          "why": "Kalikan sekali lagi dengan faktor $#a#$ keempat.",
+          "ask": "Berapa hasil akhir $#a**3#\\times#a#$?",
+          "a": "a**4",
+          "l": "#a**3#\\times#a# ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\text{Banyak faktor}": "4",
+          "#a#\\times#a#": "a**2",
+          "#a**2#\\times#a#": "a**3",
+          "#a**3#\\times#a#": "a**4"
+        }
+      },
+      "params": {
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
       }
     }
   ]

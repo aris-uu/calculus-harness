@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "$\\sqrt[#n#]{x^{#m#}}$ sama dengan",
+      "prompt": "$\\sqrt[#n#]{x^{#m#}}$ untuk $x > 0$ sama dengan",
       "right": "$x^{#m#/#n#}$",
       "wrongs": [
         [
@@ -26,16 +26,16 @@
       "steps": [
         {
           "do": "Tulis akarnya sebagai pangkat",
-          "line": "\\sqrt[#n#]{x^{#m#}}=(x^{#m#})^{1/#n#}",
           "why": "$(\\ldots)^{1/#n#}$ yang dipangkatkan $#n#$ kembali ke isinya, sama seperti akar pangkat $#n#$.",
-          "ask": "Pangkat berapa yang membatalkan pangkat $#n#$?"
+          "ask": "Akar pangkat $#n#$ sama dengan pangkat satu per berapa?",
+          "boxes": "\\sqrt[#n#]{x^{#m#}}=(x^{#m#})^{1/[[n]]}"
         },
         {
           "do": "Kalikan pangkatnya",
-          "line": "x^{#m#\\cdot\\frac{1}{#n#}}=x^{#m#/#n#}",
           "skill": "b_exp_pow",
           "why": "Aturan pangkat dari pangkat tetap berlaku untuk pecahan.",
-          "ask": "Bagaimana menggabungkan pangkat dari pangkat?"
+          "ask": "Berapa $#m#$ dikali $\\frac{1}{#n#}$?",
+          "boxes": "(x^{#m#})^{1/#n#}=x^{[[Rational(m,n)]]}"
         }
       ],
       "params": {
@@ -49,7 +49,7 @@
     },
     {
       "kind": "mc",
-      "prompt": "$#s:r[0]#$ sama dengan",
+      "prompt": "$#s:r[0]#$ untuk $#v# > 0$ sama dengan",
       "right": "$#v#^{1/#r[1]#}$",
       "wrongs": [
         [
@@ -124,6 +124,41 @@
             "$expr": "u"
           }
         ]
+      },
+      "steps": [
+        {
+          "do": "Baca jenis akarnya",
+          "boxes": "#s:r[0]#=#v#^{1/[[(r[1])]]}",
+          "why": "Akar tanpa angka adalah akar pangkat dua. Jenis akar menjadi penyebut pangkat.",
+          "ask": "Akar pangkat berapa ini?"
+        }
+      ]
+    },
+    {
+      "kind": "match",
+      "prompt": "Untuk $x > 0$, pasangkan setiap pangkat dengan bentuk akarnya.",
+      "pairs": [
+        [
+          "$x^{#m#/#n#}$",
+          "$\\sqrt[#n#]{x^{#m#}}$"
+        ],
+        [
+          "$x^{#n#/#m#}$",
+          "$\\sqrt[#m#]{x^{#n#}}$"
+        ],
+        [
+          "$x^{1/#n#}$",
+          "$\\sqrt[#n#]{x}$"
+        ]
+      ],
+      "extra": [
+        "$\\sqrt[#m#]{x}$"
+      ],
+      "where": "m!=n and gcd(m,n)==1",
+      "msg": "Penyebut pangkat menjadi jenis akar. Pembilangnya tetap menjadi pangkat $x$ di dalam akar.",
+      "params": {
+        "m": "3..7",
+        "n": "3..5"
       }
     }
   ]

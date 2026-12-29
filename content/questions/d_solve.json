@@ -45,7 +45,7 @@
           "line": "t=#c#\\cdot\\frac12=#c/2#",
           "skill": "b_formula",
           "why": "Mengalikan dengan $#c#$ membatalkan penyebutnya.",
-          "ask": "Dengan apa kedua ruas dikalikan?",
+          "ask": "Berapa tingginya setelah kedua ruas dikalikan $#c#$?",
           "a": "Rational(c,2)",
           "l": "t ="
         }
@@ -114,7 +114,7 @@
           "do": "Pilih perbandingan",
           "line": "\\tan\\theta=\\frac{h}{#a#}",
           "skill": "d_ratio",
-          "why": "Hanya tangen dan kotangen yang tidak melibatkan sisi miring.",
+          "why": "Hanya tangen yang memakai kedua sisi siku-siku tanpa sisi miring.",
           "ask": "Perbandingan mana yang memakai kedua sisi itu?"
         },
         {
@@ -135,6 +135,130 @@
           12,
           15,
           20
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang alas segitiga ini?",
+      "ans": "c*cos(t*pi/180)",
+      "bad": {
+        "c*sin(t*pi/180) if t!=45 else c/2": [
+          "d_ratio",
+          "Alas menyentuh sudut $#t#^\\circ$, jadi alas adalah sisi samping. Perbandingan mana yang memakai sisi samping dan sisi miring?"
+        ],
+        "c/cos(t*pi/180)": [
+          "",
+          "Sisi miringnya $#c#$. Bisakah alas melebihi sisi terpanjang?"
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "?",
+          "height": "",
+          "hyp": "#c#",
+          "angle": "#t#°"
+        }
+      },
+      "steps": [
+        {
+          "do": "Pilih perbandingan",
+          "line": "\\cos#t#^\\circ=\\frac{x}{#c#}",
+          "skill": "d_ratio",
+          "why": "Alas $x$ adalah sisi samping, dan sisi miringnya diketahui.",
+          "ask": "Perbandingan mana yang memuat sisi samping dan sisi miring?"
+        },
+        {
+          "do": "Masukkan nilai cosinus",
+          "skill": "d_special",
+          "why": "$#t#^\\circ$ sudut istimewa.",
+          "ask": "Berapa $\\cos#t#^\\circ$?",
+          "a": "cos(t*pi/180)",
+          "l": "\\cos#t#^\\circ ="
+        },
+        {
+          "do": "Bebaskan alas",
+          "line": "x=#c#\\cdot#cos(t*pi/180)#=#c*cos(t*pi/180)#",
+          "skill": "b_formula",
+          "why": "Kalikan kedua ruas dengan $#c#$.",
+          "ask": "Berapa panjang alasnya?",
+          "a": "c*cos(t*pi/180)",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "c": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          20
+        ],
+        "t": [
+          30,
+          45,
+          60
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa panjang sisi miring segitiga ini?",
+      "ans": "h/sin(t*pi/180)",
+      "bad": {
+        "h*sin(t*pi/180)": [
+          "b_formula",
+          "Hasil itu lebih pendek dari $#h#$. Sisi miring harus yang terpanjang."
+        ]
+      },
+      "fig": {
+        "$gen": "rtri",
+        "args": {
+          "base": "",
+          "height": "#h#",
+          "hyp": "?",
+          "angle": "#t#°"
+        }
+      },
+      "steps": [
+        {
+          "do": "Pilih perbandingan",
+          "line": "\\sin#t#^\\circ=\\frac{#h#}{c}",
+          "skill": "d_ratio",
+          "why": "$#h#$ ada di depan sudut, dan yang dicari sisi miring $c$.",
+          "ask": "Perbandingan mana yang memuat sisi depan dan sisi miring?"
+        },
+        {
+          "do": "Bebaskan sisi miring",
+          "line": "c=\\frac{#h#}{\\sin#t#^\\circ}",
+          "skill": "b_formula",
+          "why": "Kalikan kedua ruas dengan $c$, lalu bagi dengan $\\sin#t#^\\circ$.",
+          "ask": "Bagaimana mengeluarkan $c$ dari penyebut?"
+        },
+        {
+          "do": "Masukkan nilai sinus",
+          "line": "c=#h#\\div#sin(t*pi/180)#=#h/sin(t*pi/180)#",
+          "skill": "d_special",
+          "why": "Membagi dengan pecahan sama dengan mengalikan kebalikannya.",
+          "ask": "Berapa panjang sisi miringnya?",
+          "a": "h/sin(t*pi/180)",
+          "l": "c ="
+        }
+      ],
+      "params": {
+        "h": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "t": [
+          30,
+          45,
+          60
         ]
       }
     }

@@ -2,6 +2,6 @@
   "skill": "b_eq_sol",
   "idea": "Penyelesaian adalah bilangan yang membuat kedua ruas bernilai sama. Kamu bisa mengujinya langsung: masukkan ke $x$, hitung, lalu bandingkan.",
   "rule": "2x-3=7,\\ x=5:\\quad 2\\cdot5-3=7",
-  "trap": "Bilangan di ruas kanan bukan jawabannya. Itu nilai yang harus dicapai ruas kiri.",
+  "trap": "Nilai di ruas kanan belum tentu nilai $x$. Itu nilai yang harus dicapai ruas kiri.",
   "ex": 1
 }

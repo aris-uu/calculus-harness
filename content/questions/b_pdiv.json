@@ -25,24 +25,46 @@
           "l": "x^3\\div x ="
         },
         {
-          "do": "Kalikan dan kurangkan",
+          "do": "Kalikan kembali",
+          "skill": "b_dist",
+          "why": "$x^2$ mengalikan $x$ dan juga $-#a#$.",
+          "ask": "Berapa $x^2$ kali seluruh pembagi?",
+          "a": "x**3-a*x**2",
+          "l": "x^2(x-#a#) ="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "\\begin{aligned}&(#expand((x-a)*(x**2+b*x+c))#)\\\\&-(#x**3-a*x**2#)\\\\&=#b*x**2+(c-a*b)*x-a*c#\\end{aligned}",
           "skill": "b_poly_add",
-          "why": "$x^2(x-#a#)=#x**3-a*x**2#$. Suku $x^3$ habis.",
-          "ask": "Apa yang tersisa setelah $x^2(x-#a#)$ dikurangkan?",
+          "why": "Suku $x^3$ habis. Suku $x^2$: $#(b-a)*x**2#-(#-a*x**2#)=#b*x**2#$.",
+          "ask": "Apa yang tersisa setelah $#x**3-a*x**2#$ dikurangkan?",
           "a": "b*x**2+(c-a*b)*x-a*c",
           "l": "\\text{sisa}_1 ="
         },
         {
-          "do": "Ulangi",
-          "line": "#b#x^2\\div x=#b#x,\\quad\\text{sisa}_2=#c*x-a*c#",
-          "why": "Kurangkan $#b#x(x-#a#)=#b#x^2-#a*b#x$.",
-          "ask": "Berapa suku berikutnya, dan apa sisanya?"
+          "do": "Bagi lagi suku tertinggi",
+          "skill": "b_exp_quot",
+          "why": "Sekarang yang dibagi suku tertinggi dari sisa tadi.",
+          "ask": "Berapa suku hasil bagi berikutnya?",
+          "a": "b*x",
+          "l": "#b*x**2#\\div x ="
+        },
+        {
+          "do": "Kalikan dan kurangkan lagi",
+          "line": "\\begin{aligned}&(#b*x**2+(c-a*b)*x-a*c#)\\\\&-(#b*x**2-a*b*x#)\\\\&=#c*x-a*c#\\end{aligned}",
+          "skill": "b_poly_add",
+          "why": "$#b*x#(x-#a#)=#b*x**2-a*b*x#$.",
+          "ask": "Apa yang tersisa setelah $#b*x#(x-#a#)$ dikurangkan?",
+          "a": "c*x-a*c",
+          "l": "\\text{sisa}_2 ="
         },
         {
           "do": "Ulangi sekali lagi",
-          "line": "#c*x#\\div x=#c#,\\quad\\text{sisa}_3=0",
-          "why": "$#c#(x-#a#)$ tepat menghabiskan sisanya.",
-          "ask": "Berapa suku terakhirnya?"
+          "skill": "b_exp_quot",
+          "why": "$#c#(x-#a#)=#c*x-a*c#$, jadi sisa akhirnya nol.",
+          "ask": "Berapa suku terakhirnya?",
+          "a": "c",
+          "l": "#c*x#\\div x ="
         },
         {
           "do": "Kumpulkan hasil baginya",
@@ -61,6 +83,77 @@
         "a": "1..3",
         "b": "2..4",
         "c": "1..5"
+      },
+      "where": "a!=b and c!=a*b"
+    },
+    {
+      "kind": "input",
+      "prompt": "Bagilah $#expand((x-a)*(x**2+a*x+c)+r)#$ dengan $x - #a#$. Berapa hasil bagi dan sisanya?",
+      "ans": [
+        "x**2+a*x+c",
+        "r"
+      ],
+      "bad": {
+        "x**2+c": [
+          "",
+          "Suku tengahnya hilang. Soal tidak punya suku $x^2$, jadi tulis dulu $0x^2$. Berapa $0x^2-(#-a*x**2#)$?"
+        ],
+        "x**2-a*x+c-2*a*a": [
+          "b_poly_add",
+          "Suku pertama sudah benar. Pada pengurangan pertama, berapa $0x^2-(#-a*x**2#)$?"
+        ]
+      },
+      "labels": [
+        "hasil bagi $=$",
+        "sisa $=$"
+      ],
+      "where": "c!=a*a and r!=a*c",
+      "steps": [
+        {
+          "do": "Tulis suku yang tidak ada",
+          "line": "x^3+0x^2#+(c-a*a)*x##+r-a*c#",
+          "skill": "b_terms",
+          "why": "Dengan $0x^2$, suku sejenis tetap sebaris.",
+          "ask": "Pangkat mana yang tidak muncul di soal?"
+        },
+        {
+          "do": "Kurangkan yang pertama",
+          "line": "\\begin{aligned}&(x^3+0x^2#+(c-a*a)*x##+r-a*c#)\\\\&-(#x**3-a*x**2#)\\\\&=#a*x**2+(c-a*a)*x+r-a*c#\\end{aligned}",
+          "skill": "b_poly_add",
+          "why": "$x^3\\div x=x^2$, dan $0x^2-(#-a*x**2#)=#a*x**2#$.",
+          "ask": "Apa yang tersisa setelah $x^2(x-#a#)$ dikurangkan?",
+          "a": "a*x**2+(c-a*a)*x+r-a*c",
+          "l": "\\text{sisa}_1 ="
+        },
+        {
+          "do": "Kurangkan yang kedua",
+          "line": "\\begin{aligned}&(#a*x**2+(c-a*a)*x+r-a*c#)\\\\&-(#a*x**2-a*a*x#)\\\\&=#c*x+r-a*c#\\end{aligned}",
+          "skill": "b_poly_add",
+          "why": "$#a*x**2#\\div x=#a*x#$.",
+          "ask": "Apa yang tersisa setelah $#a*x#(x-#a#)$ dikurangkan?",
+          "a": "c*x+r-a*c",
+          "l": "\\text{sisa}_2 ="
+        },
+        {
+          "do": "Kumpulkan hasil baginya",
+          "why": "Suku terakhirnya $#c*x#\\div x=#c#$.",
+          "ask": "Suku apa saja yang sudah dipakai mengalikan pembagi?",
+          "a": "x**2+a*x+c",
+          "l": "\\text{hasil bagi} ="
+        },
+        {
+          "do": "Hitung sisanya",
+          "line": "\\text{sisa}=(#c*x+r-a*c#)-(#c*x-a*c#)=#r#",
+          "why": "Sisanya tidak lagi memuat $x$, jadi pembagian berhenti.",
+          "ask": "Apa yang tersisa setelah $#c#(x-#a#)$ dikurangkan?",
+          "a": "r",
+          "l": "\\text{sisa} ="
+        }
+      ],
+      "params": {
+        "a": "1..3",
+        "c": "1..5",
+        "r": "1..6"
       }
     }
   ]

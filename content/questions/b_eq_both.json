@@ -22,7 +22,7 @@
       "labels": [
         "$x =$"
       ],
-      "where": "b+(a-c)*s!=0",
+      "where": "b+(a-c)*s!=0 and a-c>1 and (a-c)*s*(a-c-1)!=2*b and 2*b*(a+c)!=-2*c*s*(a-c)",
       "steps": [
         {
           "do": "Kumpulkan suku x",
@@ -35,7 +35,7 @@
           "do": "Hilangkan konstantanya",
           "skill": "b_eq1",
           "why": "Kurangi kedua ruas dengan $#b#$.",
-          "ask": "Bilangan apa yang masih menemani suku $x$?",
+          "ask": "Setelah kedua ruas dikurangi $#b#$, berapa $#a-c#x$?",
           "a": "(a-c)*s",
           "l": "#a-c#x ="
         },
@@ -62,6 +62,76 @@
         "c": "2..4",
         "s": [
           -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#c#x + #b# = #a#x #+b-(a-c)*s#$",
+      "ans": "s",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "-s": [
+          "a_neg_sub",
+          "Besarnya sudah benar, tandanya terbalik. Periksa urutan pengurangan di kedua ruas."
+        ],
+        "(a-c)*s": [
+          "b_eq1",
+          "Itu nilai $#a-c#x$. Masih perlu dibagi."
+        ],
+        "Rational(2*b,a-c)-s": [
+          "b_eq2",
+          "Suku $x$ sudah benar. Bilangan di ruas kanan harus dihilangkan dengan operasi kebalikannya."
+        ]
+      },
+      "where": "a-c>1 and b-(a-c)*s!=0 and b!=0 and 2*b!=(a-c)*s*(a-c+1)",
+      "work": {
+        "solve": [
+          "x",
+          [
+            "s"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kumpulkan suku x",
+          "line": "#b#=#a-c#x#+b-(a-c)*s#",
+          "skill": "b_like",
+          "why": "Koefisien $#c#$ lebih kecil dari $#a#$, jadi $#c#x$ yang dikurangkan. Suku $x$ tersisa di kanan.",
+          "ask": "Suku $x$ mana yang koefisiennya lebih kecil?"
+        },
+        {
+          "do": "Hilangkan konstantanya",
+          "skill": "b_eq1",
+          "why": "Lakukan operasi kebalikannya di kedua ruas: $#b#-(#b-(a-c)*s#)=#(a-c)*s#$.",
+          "ask": "Setelah bilangan di ruas kanan dihilangkan, berapa $#a-c#x$?",
+          "a": "(a-c)*s",
+          "l": "#a-c#x ="
+        },
+        {
+          "do": "Selesaikan",
+          "skill": "b_eq1",
+          "why": "Masukkan ke kedua ruas untuk memeriksa. Keduanya bernilai $#c*s+b#$.",
+          "ask": "Kalau $#a-c#x=#(a-c)*s#$, berapa $x$?",
+          "a": "s",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "5..9",
+        "b": "1..9",
+        "c": "2..4",
+        "s": [
           -4,
           -3,
           -2,

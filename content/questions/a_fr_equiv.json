@@ -40,6 +40,88 @@
         "b": "3..7",
         "k": "3..6"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $\\dfrac{#a#}{#b#} = \\dfrac{#a*k#}{\\ldots}$",
+      "ans": "b*k",
+      "bad": {
+        "b+a*k-a": [
+          "",
+          "Pembilang bertambah $#a*k-a#$, tetapi pecahan senilai didapat dengan mengalikan, bukan menambah."
+        ],
+        "b": [
+          "",
+          "Pembilang sudah dikali $#k#$. Agar nilai pecahan tetap, penyebut juga harus dikali $#k#$."
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Cari faktor",
+          "line": "#a*k#\\div#a#=#k#",
+          "skill": "a_divfact",
+          "why": "Pembilang berubah dari $#a#$ menjadi $#a*k#$, yaitu dikali $#k#$.",
+          "ask": "Pembilang dikali berapa?",
+          "a": "k",
+          "l": "#a*k#\\div#a# ="
+        },
+        {
+          "do": "Sesuaikan penyebut",
+          "line": "#b#\\times#k#=#b*k#",
+          "skill": "a_mulfact",
+          "why": "Kalikan penyebut dengan faktor yang sama agar nilai pecahan tetap.",
+          "ask": "Berapa penyebut yang baru?",
+          "a": "b*k",
+          "l": "#b#\\times#k# ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7",
+        "k": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Isi titik-titik: $\\dfrac{#a*k#}{#b*k#} = \\dfrac{\\ldots}{#b#}$",
+      "ans": "a",
+      "bad": {
+        "a*k": [
+          "",
+          "Penyebut sudah dibagi $#k#$. Bagi pembilang dengan bilangan yang sama agar nilainya tetap."
+        ],
+        "a*k-(b*k-b) if a*k-(b*k-b)>0 else nan": [
+          "",
+          "Mengurangi pembilang dan penyebut dengan bilangan yang sama mengubah nilai pecahan. Gunakan pembagian."
+        ]
+      },
+      "where": "a<b and gcd(a,b)==1",
+      "steps": [
+        {
+          "do": "Cari faktor pembagi",
+          "line": "#b*k#\\div#b#=#k#",
+          "skill": "a_divfact",
+          "why": "Penyebut mengecil dari $#b*k#$ menjadi $#b#$, yaitu dibagi $#k#$.",
+          "ask": "Penyebut dibagi berapa?",
+          "a": "k",
+          "l": "#b*k#\\div#b# ="
+        },
+        {
+          "do": "Bagi pembilang",
+          "line": "#a*k#\\div#k#=#a#",
+          "skill": "a_divfact",
+          "why": "Membagi pembilang dan penyebut dengan $#k#$ menjaga nilai pecahan tetap sama.",
+          "ask": "Berapa pembilang setelah dibagi $#k#$?",
+          "a": "a",
+          "l": "#a*k#\\div#k# ="
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "3..7",
+        "k": "2..6"
+      }
     }
   ]
 }

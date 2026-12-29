@@ -3,24 +3,75 @@
   "questions": [
     {
       "kind": "input",
+      "prompt": "Jika $\\dfrac{x}{#d*k#} = \\dfrac{#c#}{#d#}$, berapa $x$?",
+      "ans": "c*k",
+      "bad": {
+        "c+d*k-d": [
+          "a_fr_equiv",
+          "Penyebut bertambah $#d*k-d#$, tetapi perbandingan senilai memakai faktor pengali, bukan penjumlahan."
+        ],
+        "Rational(d*k*d,c) if (d*k*d)%c==0 else nan": [
+          "",
+          "Periksa urutan rasio. Penyebut $#d#$ menjadi $#d*k#$ dengan dikali $#k#$."
+        ]
+      },
+      "where": "gcd(c,d)==1",
+      "steps": [
+        {
+          "do": "Cari faktor skala",
+          "line": "#d*k#\\div#d#=#k#",
+          "skill": "a_divfact",
+          "why": "Penyebut berubah dari $#d#$ menjadi $#d*k#$, yaitu dikali $#k#$.",
+          "ask": "Penyebut $#d#$ dikali berapa agar menjadi $#d*k#$?",
+          "a": "k",
+          "l": "#d*k#\\div#d# ="
+        },
+        {
+          "do": "Kalikan pembilang",
+          "line": "x=#c#\\times#k#=#c*k#",
+          "skill": "a_fr_equiv",
+          "why": "Agar kedua rasio tetap sama, pembilang juga dikali dengan faktor $#k#$.",
+          "ask": "Berapa nilai $x$ setelah $#c#$ dikali $#k#$?",
+          "a": "c*k",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "c": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "d": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "k": "2..5"
+      }
+    },
+    {
+      "kind": "input",
       "prompt": "Jika $\\dfrac{x}{#a#} = \\dfrac{#c#}{#d#}$, berapa $x$?",
       "ans": "Rational(a*c,d)",
       "bad": {
         "Rational(a*d,c)": [
           "",
-          "Periksa urutan rasio. Nilai per satuannya $#c#/#d#$ atau $#d#/#c#$?"
+          "Periksa urutan rasio. Apakah $x$ sebanding dengan $#c#/#d#$ atau $#d#/#c#$?"
         ],
         "a*c*d": [
           "",
-          "Di ruas kanan, $#d#$ adalah pembagi. Apakah harus ikut dikalikan?"
+          "Di ruas kanan, $#d#$ adalah pembagi, jadi tidak ikut mengalikan."
         ]
       },
-      "where": "(a*c)%d==0",
+      "where": "(a*c)%d==0 and a%d!=0",
       "steps": [
         {
-          "do": "Bebaskan pembilang",
+          "do": "Sederhanakan pecahan kanan",
           "line": "x=#a#\\times\\frac{#c#}{#d#}",
-          "why": "Mengalikan kedua ruas dengan $#a#$ membatalkan pembagian di kiri dan menjaga kesamaan.",
+          "why": "Mengalikan kedua ruas dengan $#a#$ membatalkan pembagian oleh $#a#$ di ruas kiri.",
           "ask": "Dengan apa kedua ruas dikalikan agar ruas kiri menjadi $x$?",
           "a": "a",
           "l": "\\text{Pengali} ="
@@ -29,17 +80,17 @@
           "do": "Kalikan pembilang",
           "line": "#a#\\times#c#=#a*c#",
           "skill": "a_fr_mul",
-          "why": "Bilangan bulat mengalikan pembilang, sedangkan penyebut tetap.",
-          "ask": "Berapa pembilang baru di ruas kanan?",
+          "why": "Kalikan $#a#$ dengan pembilang $#c#$, sedangkan penyebut tetap $#d#$.",
+          "ask": "Berapa hasil $#a#\\times#c#$?",
           "a": "a*c",
           "l": "#a#\\times#c# ="
         },
         {
-          "do": "Bagi",
-          "line": "x=\\frac{#a*c#}{#d#}=#a*c/d#",
+          "do": "Bagi penyebut",
+          "line": "x=\\frac{#a*c#}{#d#}=#Rational(a*c,d)#",
           "skill": "a_divlong",
-          "why": "Cek dengan membagi hasilnya dengan $#a#$. Nilainya harus $#c#/#d#$.",
-          "ask": "Berapa hasil pembagian dengan penyebut tadi?",
+          "why": "Cek kembali: $\\frac{#Rational(a*c,d)#}{#a#}=\\frac{#c#}{#d#}$.",
+          "ask": "Berapa hasil pembagian dengan $#d#$?",
           "a": "Rational(a*c,d)",
           "l": "x ="
         }
@@ -54,18 +105,53 @@
       "params": {
         "a": [
           6,
-          8,
           9,
-          12
+          10,
+          14,
+          15
         ],
         "c": [
-          5,
-          7,
-          2
+          2,
+          4,
+          6
         ],
         "d": [
-          3,
-          4
+          4,
+          6,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Situasi manakah yang mengikuti perbandingan senilai?",
+      "right": "Harga $#n#$ kg apel jika $1$ kg berharga Rp$#p#$ ribu tanpa diskon.",
+      "wrongs": [
+        [
+          "Umur Budi saat umur Ani $#n#$ tahun, jika Budi selalu lebih tua $3$ tahun.",
+          "a_proportion",
+          "Selisih umur selalu ditambah $3$, bukan dikali faktor yang sama."
+        ],
+        [
+          "Total bayar $#n#$ buku jika selalu ada ongkos kirim tetap Rp$10$ ribu.",
+          "a_proportion",
+          "Karena ada biaya tetap Rp$10$ ribu, menggandakan jumlah buku tidak menggandakan total bayar."
+        ],
+        [
+          "Waktu tempuh untuk jarak tetap saat kecepatan kendaraan berubah.",
+          "a_proportion",
+          "Saat kecepatan makin besar, waktu tempuhnya justru makin kecil."
+        ]
+      ],
+      "msg": "Jika berat apel menjadi $#n#$ kali lipat, harganya juga menjadi $#n#$ kali lipat tanpa biaya tambahan tetap.",
+      "params": {
+        "n": "3..7",
+        "p": [
+          20,
+          25,
+          30,
+          35
         ]
       }
     }

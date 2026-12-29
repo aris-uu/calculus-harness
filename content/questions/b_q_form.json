@@ -114,7 +114,7 @@
         "$x_2 =$"
       ],
       "un": true,
-      "where": "(b*b+4*p*c)**0.5%1!=0",
+      "where": "all([(b*b+4*p*c)%4,(b*b+4*p*c)%9,(b*b+4*p*c)%25,(b*b+4*p*c)%49])",
       "steps": [
         {
           "do": "Baca koefisiennya",
@@ -122,6 +122,13 @@
           "skill": "b_terms",
           "why": "Tanda kurang di depan $#c#$ menjadi milik $c$.",
           "ask": "Berapa $a$, $b$, dan $c$ dengan tandanya?"
+        },
+        {
+          "do": "Masukkan ke rumus",
+          "line": "x=\\frac{-#b#\\pm\\sqrt{#b#^2-4\\cdot#p#\\cdot(-#c#)}}{2\\cdot#p#}",
+          "skill": "b_eval_neg",
+          "why": "Pakai kurung untuk bilangan negatif.",
+          "ask": "Bagaimana rumusnya setelah $a$, $b$, dan $c$ diisi?"
         },
         {
           "do": "Hitung isi akar",
@@ -134,7 +141,7 @@
         {
           "do": "Ambil tanda tambah",
           "line": "x_1=\\frac{-#b#+\\sqrt{#b*b+4*p*c#}}{#2*p#}",
-          "why": "$#b*b+4*p*c#$ bukan kuadrat sempurna, jadi akarnya dibiarkan.",
+          "why": "$#b*b+4*p*c#$ tidak punya faktor kuadrat selain $1$, jadi akarnya tidak bisa disederhanakan.",
           "ask": "Bagaimana rumusnya setelah diisi, dengan tanda tambah?",
           "a": "(-b+sqrt(b*b+4*p*c))/(2*p)",
           "l": "x_1 ="
@@ -167,8 +174,103 @@
         "c": [
           1,
           2,
-          3
+          3,
+          4,
+          5
         ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $#p#x^2 #+2*m*x# - #c# = 0$",
+      "ans": [
+        "(-m+sqrt(m*m+p*c))/p",
+        "(-m-sqrt(m*m+p*c))/p"
+      ],
+      "bad": {
+        "(-m+2*sqrt(m*m+p*c))/p": [
+          "a_fr_simp",
+          "Pembilangnya $#-2*m#\\pm2\\sqrt{#m*m+p*c#}$. Kedua suku harus dibagi $2$."
+        ],
+        "(m+sqrt(m*m+p*c))/p": [
+          "b_eval_neg",
+          "Akar dan penyebutnya sudah benar. Di sini $b=#2*m#$. Berapa $-b$?"
+        ]
+      },
+      "labels": [
+        "$x_1 =$",
+        "$x_2 =$"
+      ],
+      "un": true,
+      "where": "all([(m*m+p*c)%4,(m*m+p*c)%9,(m*m+p*c)%25,(m*m+p*c)%49]) and m%p!=0 and gcd(gcd(p,2*m),c)==1",
+      "steps": [
+        {
+          "do": "Baca koefisiennya",
+          "line": "a=#p#,\\quad b=#2*m#,\\quad c=-#c#",
+          "skill": "b_terms",
+          "why": "Tanda kurang di depan $#c#$ menjadi milik $c$.",
+          "ask": "Berapa $a$, $b$, dan $c$ dengan tandanya?"
+        },
+        {
+          "do": "Hitung isi akar",
+          "skill": "b_eval_neg",
+          "why": "$(#2*m#)^2=#4*m*m#$, lalu $-4\\cdot#p#\\cdot(-#c#)=+#4*p*c#$.",
+          "ask": "Berapa $b^2-4ac$?",
+          "a": "4*(m*m+p*c)",
+          "l": "b^2-4ac ="
+        },
+        {
+          "do": "Sederhanakan akarnya",
+          "skill": "b_rad_simp",
+          "why": "$#4*(m*m+p*c)#=4\\cdot#m*m+p*c#$, dan $\\sqrt4=2$.",
+          "ask": "Kuadrat sempurna mana yang bisa keluar dari akar?",
+          "a": "2*sqrt(m*m+p*c)",
+          "l": "\\sqrt{#4*(m*m+p*c)#} ="
+        },
+        {
+          "do": "Ambil tanda tambah",
+          "line": "x_1=\\frac{#-2*m#+2\\sqrt{#m*m+p*c#}}{#2*p#}=\\frac{#-m#+\\sqrt{#m*m+p*c#}}{#p#}",
+          "skill": "a_fr_simp",
+          "why": "Kedua suku di pembilang ikut dibagi $2$.",
+          "ask": "Berapa hasilnya setelah pembilang dan penyebut dibagi $2$?",
+          "a": "(-m+sqrt(m*m+p*c))/p",
+          "l": "x_1 ="
+        },
+        {
+          "do": "Ambil tanda kurang",
+          "line": "x_2=\\frac{#-m#-\\sqrt{#m*m+p*c#}}{#p#}",
+          "why": "Hanya tanda di depan akar yang berbeda.",
+          "ask": "Berapa penyelesaian yang satunya?",
+          "a": "(-m-sqrt(m*m+p*c))/p",
+          "l": "x_2 ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "(-m+sqrt(m*m+p*c))/p",
+            "(-m-sqrt(m*m+p*c))/p"
+          ]
+        ]
+      },
+      "params": {
+        "p": [
+          2,
+          3,
+          5
+        ],
+        "m": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "c": "1..5"
       }
     }
   ]

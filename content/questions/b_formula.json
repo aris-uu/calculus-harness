@@ -26,12 +26,13 @@
           "ask": "Operasi apa saja yang dikenakan pada $#r[1]#$?"
         },
         {
-          "do": "Lepaskan",
+          "do": "Bagi kedua ruas",
           "skill": "b_eq1",
           "why": "#s:r[9]#",
-          "ask": "Operasi apa yang membatalkannya di kedua ruas?",
+          "ask": "Setelah kedua ruas dibagi pengalinya, berapa $#r[1]#$?",
           "a": "r[2]",
-          "l": "#r[1]# ="
+          "l": "#r[1]# =",
+          "line": "#r[1]#=#r[2]#\\quad(#s:r[10]#)"
         }
       ],
       "params": {
@@ -54,7 +55,8 @@
             "Pembagiannya terbalik. Kedua ruas dibagi $x^2$, jadi $x^2$ ada di bawah.",
             "V=x^2\\cdot h",
             "$h$ hanya dikali $x^2$, yang dianggap satu bilangan.",
-            "Membagi kedua ruas dengan $x^2$ meninggalkan $h$ sendirian."
+            "Membagi kedua ruas dengan $x^2$ meninggalkan $h$ sendirian.",
+            "x\\ne0"
           ],
           [
             "V = \\pi r^2 h",
@@ -74,7 +76,8 @@
             "Pembagiannya terbalik. Kedua ruas dibagi $\\pi r^2$, jadi $\\pi r^2$ ada di bawah.",
             "V=(\\pi r^2)\\cdot h",
             "$h$ hanya dikali. Seluruh $\\pi r^2$ bisa dianggap satu bilangan, yaitu luas alas tabung.",
-            "Membagi kedua ruas dengan $\\pi r^2$ meninggalkan $h$ sendirian."
+            "Membagi kedua ruas dengan $\\pi r^2$ meninggalkan $h$ sendirian.",
+            "r\\ne0"
           ],
           [
             "s = vt",
@@ -94,47 +97,8 @@
             "Pembagiannya terbalik. Coba $60$ km dengan $30$ km per jam. Berapa jam?",
             "s=v\\cdot t",
             "$t$ hanya dikali $v$.",
-            "Waktu adalah jarak dibagi kecepatan."
-          ],
-          [
-            "P = 2x + 2y",
-            {
-              "$expr": "y"
-            },
-            {
-              "$expr": "P/2 - x"
-            },
-            {
-              "$expr": "P - 2*x"
-            },
-            {
-              "$expr": "P/2 + x"
-            },
-            "Itu baru $2y$. Masih ada pengali $2$ yang harus dihilangkan.",
-            "Pembagian dengan $2$ sudah benar. Apa yang membatalkan $+2x$?",
-            "P=2x+(2\\cdot y)",
-            "$y$ dikali $2$ dulu, baru ditambah $2x$. Yang terakhir dilepas dulu.",
-            "Kurangi $2x$ dulu, lalu bagi seluruh ruas dengan $2$."
-          ],
-          [
-            "A = \\dfrac{xt}{2}",
-            {
-              "$expr": "t"
-            },
-            {
-              "$expr": "2*A/x"
-            },
-            {
-              "$expr": "A/(2*x)"
-            },
-            {
-              "$expr": "2*A - x"
-            },
-            "Pembagian dengan $x$ sudah benar. Di rumusnya $xt$ dibagi $2$. Apa yang membatalkan pembagian itu?",
-            "$2A=xt$ sudah benar. Setelah itu $x$ dikurangkan, padahal $x$ mengalikan $t$.",
-            "A=\\frac{x\\cdot t}{2}",
-            "$t$ dikali $x$, lalu dibagi $2$.",
-            "Kalikan kedua ruas dengan $2$, lalu bagi dengan $x$."
+            "Waktu adalah jarak dibagi kecepatan.",
+            "v\\ne0"
           ],
           [
             "L = \\pi r s",
@@ -154,27 +118,50 @@
             "Pembagiannya terbalik. Kedua ruas dibagi $\\pi r$, jadi $\\pi r$ ada di bawah.",
             "L=(\\pi r)\\cdot s",
             "$s$ hanya dikali. $\\pi r$ bisa dianggap satu bilangan.",
-            "Membagi kedua ruas dengan $\\pi r$ meninggalkan $s$ sendirian."
+            "Membagi kedua ruas dengan $\\pi r$ meninggalkan $s$ sendirian.",
+            "r\\ne0"
           ],
           [
-            "P = 2x + y",
+            "F = ma",
             {
-              "$expr": "x"
+              "$expr": "a"
             },
             {
-              "$expr": "P/2 - y/2"
+              "$expr": "F/m"
             },
             {
-              "$expr": "P - y/2"
+              "$expr": "F - m"
             },
             {
-              "$expr": "P/2 + y/2"
+              "$expr": "m/F"
             },
-            "Hanya $y$ yang kamu bagi $2$. Saat kedua ruas dibagi, $P$ juga ikut dibagi.",
-            "Pembagian dengan $2$ sudah benar. Apa yang membatalkan $+y$?",
-            "P=(2\\cdot x)+y",
-            "$x$ dikali $2$ dulu, baru ditambah $y$. Yang terakhir dilepas dulu.",
-            "Kurangi $y$ dulu, lalu bagi seluruh ruas dengan $2$."
+            "Kamu mengurangi $m$. Di rumusnya $m$ mengalikan $a$. Apa kebalikan dari mengalikan?",
+            "Pembagiannya terbalik. Kedua ruas dibagi $m$, jadi $m$ ada di bawah.",
+            "F=m\\cdot a",
+            "$a$ hanya dikali $m$.",
+            "Membagi kedua ruas dengan $m$ meninggalkan $a$ sendirian.",
+            "m\\ne0"
+          ],
+          [
+            "K = 2\\pi r",
+            {
+              "$expr": "r"
+            },
+            {
+              "$expr": "K/(2*pi)"
+            },
+            {
+              "$expr": "K - 2*pi"
+            },
+            {
+              "$expr": "2*pi/K"
+            },
+            "Kamu mengurangi $2\\pi$. Di rumusnya $2\\pi$ mengalikan $r$. Apa kebalikan dari mengalikan?",
+            "Pembagiannya terbalik. Kedua ruas dibagi $2\\pi$, jadi $2\\pi$ ada di bawah.",
+            "K=(2\\pi)\\cdot r",
+            "$r$ hanya dikali. $2\\pi$ adalah satu bilangan.",
+            "Membagi kedua ruas dengan $2\\pi$ meninggalkan $r$ sendirian.",
+            "2\\pi\\ne0"
           ]
         ]
       }
@@ -205,17 +192,19 @@
           "do": "Pisahkan suku y",
           "skill": "b_eq1",
           "why": "Kurangi kedua ruas dengan $#a#x$, sama seperti kalau itu sebuah bilangan.",
-          "ask": "Bagaimana menghilangkan $#a#x$ dari ruas kiri?",
+          "ask": "Setelah $#a#x$ dikurangkan dari kedua ruas, berapa $#b#y$?",
           "a": "c-a*x",
-          "l": "#b#y ="
+          "l": "#b#y =",
+          "line": "#b#y=#c#-#a#x"
         },
         {
           "do": "Bagi seluruh ruas",
           "skill": "b_eq1",
           "why": "Kedua suku di ruas kanan berada di atas garis pecahan yang sama.",
-          "ask": "Bagaimana dari $#b#y$ menjadi $y$?",
+          "ask": "Berapa $y$ setelah seluruh ruas kanan dibagi $#b#$?",
           "a": "(c-a*x)/b",
-          "l": "y ="
+          "l": "y =",
+          "line": "y=\\frac{#c#-#a#x}{#b#}"
         }
       ],
       "work": {
@@ -228,6 +217,197 @@
         "a": "2..5",
         "b": "2..7",
         "c": "3..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Nyatakan $#r[1]#$ dari $#s:r[0]#$.",
+      "ans": "r[2]",
+      "bad": {
+        "r[3]": [
+          "",
+          "#s:r[4]#"
+        ],
+        "r[5]": [
+          "",
+          "#s:r[6]#"
+        ]
+      },
+      "labels": [
+        "$#r[1]# =$"
+      ],
+      "work": {
+        "vals": {
+          "#s:r[7]#": "r[8]",
+          "#r[1]#": "r[2]"
+        }
+      },
+      "steps": [
+        {
+          "do": "Lepaskan operasi terakhir",
+          "skill": "b_eq1",
+          "why": "#s:r[9]#",
+          "ask": "Setelah satu operasi dilepas dari kedua ruas, berapa $#s:r[7]#$?",
+          "a": "r[8]",
+          "l": "#s:r[7]# ="
+        },
+        {
+          "do": "Lepaskan pengalinya",
+          "line": "#s:r[11]#",
+          "skill": "b_eq1",
+          "why": "#s:r[10]#",
+          "ask": "Kalau $#s:r[7]#$ sudah diketahui, berapa $#r[1]#$?",
+          "a": "r[2]",
+          "l": "#r[1]# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            "P = 2x + 2y",
+            {
+              "$expr": "y"
+            },
+            {
+              "$expr": "P/2 - x"
+            },
+            {
+              "$expr": "P - 2*x"
+            },
+            "Itu baru $2y$. Masih ada pengali $2$ yang harus dihilangkan.",
+            {
+              "$expr": "P/2 + x"
+            },
+            "Pembagian dengan $2$ sudah benar. Apa yang membatalkan $+2x$?",
+            "2y",
+            {
+              "$expr": "P - 2*x"
+            },
+            "Kurangi kedua ruas dengan $2x$. Yang ditambahkan terakhir dilepas dulu.",
+            "Bagi seluruh ruas dengan $2$.",
+            "y=\\frac{P-2x}{2}=\\frac P2-x"
+          ],
+          [
+            "A = \\dfrac{xt}{2}",
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "2*A/x"
+            },
+            {
+              "$expr": "A/(2*x)"
+            },
+            "Pembagian dengan $x$ sudah benar. Di rumusnya $xt$ dibagi $2$. Apa yang membatalkan pembagian itu?",
+            {
+              "$expr": "2*A - x"
+            },
+            "$2A=xt$ sudah benar. Setelah itu $x$ dikurangkan, padahal $x$ mengalikan $t$.",
+            "xt",
+            {
+              "$expr": "2*A"
+            },
+            "Kalikan kedua ruas dengan $2$ supaya pecahannya hilang.",
+            "Bagi kedua ruas dengan $x$.",
+            "t=\\frac{2A}{x}\\quad(x\\ne0)"
+          ],
+          [
+            "P = 2x + y",
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "(P - y)/2"
+            },
+            {
+              "$expr": "P - y/2"
+            },
+            "Hanya $y$ yang kamu bagi $2$. Saat kedua ruas dibagi, $P$ juga ikut dibagi.",
+            {
+              "$expr": "(P + y)/2"
+            },
+            "Pembagian dengan $2$ sudah benar. Apa yang membatalkan $+y$?",
+            "2x",
+            {
+              "$expr": "P - y"
+            },
+            "Kurangi kedua ruas dengan $y$. Yang ditambahkan terakhir dilepas dulu.",
+            "Bagi seluruh ruas dengan $2$.",
+            "x=\\frac{P-y}{2}"
+          ],
+          [
+            "y = mx + n",
+            {
+              "$expr": "x"
+            },
+            {
+              "$expr": "(y - n)/m"
+            },
+            {
+              "$expr": "y/m - n"
+            },
+            "Hanya $y$ yang kamu bagi $m$. $n$ juga ikut dibagi.",
+            {
+              "$expr": "(y + n)/m"
+            },
+            "Pembagian dengan $m$ sudah benar. Apa yang membatalkan $+n$?",
+            "mx",
+            {
+              "$expr": "y - n"
+            },
+            "Kurangi kedua ruas dengan $n$. Yang ditambahkan terakhir dilepas dulu.",
+            "Bagi seluruh ruas dengan $m$.",
+            "x=\\frac{y-n}{m}\\quad(m\\ne0)"
+          ],
+          [
+            "v = u + at",
+            {
+              "$expr": "t"
+            },
+            {
+              "$expr": "(v - u)/a"
+            },
+            {
+              "$expr": "v/a - u"
+            },
+            "Hanya $v$ yang kamu bagi $a$. $u$ juga ikut dibagi.",
+            {
+              "$expr": "(v + u)/a"
+            },
+            "Pembagian dengan $a$ sudah benar. Apa yang membatalkan $u$ yang ditambahkan?",
+            "at",
+            {
+              "$expr": "v - u"
+            },
+            "Kurangi kedua ruas dengan $u$.",
+            "Bagi seluruh ruas dengan $a$.",
+            "t=\\frac{v-u}{a}\\quad(a\\ne0)"
+          ],
+          [
+            "V = \\dfrac{Ah}{3}",
+            {
+              "$expr": "h"
+            },
+            {
+              "$expr": "3*V/A"
+            },
+            {
+              "$expr": "V/(3*A)"
+            },
+            "Pembagian dengan $A$ sudah benar. Di rumusnya $Ah$ dibagi $3$. Apa yang membatalkan pembagian itu?",
+            {
+              "$expr": "3*V - A"
+            },
+            "$3V=Ah$ sudah benar. Setelah itu $A$ dikurangkan, padahal $A$ mengalikan $h$.",
+            "Ah",
+            {
+              "$expr": "3*V"
+            },
+            "Kalikan kedua ruas dengan $3$ supaya pecahannya hilang.",
+            "Bagi kedua ruas dengan $A$.",
+            "h=\\frac{3V}{A}\\quad(A\\ne0)"
+          ]
+        ]
       }
     }
   ]

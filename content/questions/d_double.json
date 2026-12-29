@@ -41,7 +41,7 @@
           "line": "2\\sin #v#\\cos #v#",
           "skill": "b_like",
           "why": "Urutan perkalian tidak mengubah hasil, jadi kedua sukunya sama.",
-          "ask": "Apakah kedua suku itu sejenis?"
+          "ask": "Berapa hasil penjumlahan kedua suku yang sejenis itu?"
         }
       ],
       "params": {
@@ -69,7 +69,7 @@
         ],
         "Rational(a,b)**2": [
           "",
-          "Itu $\\cos^2x$. Menggandakan sudut berbeda dari mengkuadratkan nilainya."
+          "Itu $\\cos^2x$. Menggandakan sudut berbeda dari menguadratkan nilainya."
         ]
       },
       "where": "gcd(a,b)==1 and a<b",
@@ -103,6 +103,58 @@
           "\\cos^2x": "Rational(a,b)**2",
           "2\\cos^2x": "2*Rational(a,b)**2",
           "\\cos2x": "2*Rational(a,b)**2-1"
+        }
+      },
+      "params": {
+        "a": "1..6",
+        "b": "2..7"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $\\sin x = \\dfrac{#a#}{#b#}$, berapa $\\cos 2x$?",
+      "ans": "1-2*Rational(a,b)**2",
+      "bad": {
+        "2*Rational(a,b)**2-1": [
+          "",
+          "Itu rumus untuk $\\cos x$ yang diketahui. Kalau $\\sin x$ yang diketahui, gunakan $1-2\\sin^2x$."
+        ],
+        "2*Rational(a,b)": [
+          "d_trig_fn",
+          "Itu $2\\sin x$. Sudutnya yang digandakan, bukan nilainya."
+        ]
+      },
+      "where": "gcd(a,b)==1 and a<b",
+      "steps": [
+        {
+          "do": "Pilih rumus",
+          "line": "\\cos2x=1-2\\sin^2x",
+          "why": "$\\cos x$ tidak diketahui, jadi pakai bentuk yang hanya memuat $\\sin x$.",
+          "ask": "Bentuk $\\cos2x$ mana yang hanya memerlukan $\\sin x$?"
+        },
+        {
+          "do": "Kuadratkan",
+          "skill": "a_pow_frac",
+          "why": "Pembilang dan penyebut sama-sama dikuadratkan.",
+          "ask": "Berapa kuadrat $\\sin x$?",
+          "a": "Rational(a,b)**2",
+          "l": "\\sin^2x ="
+        },
+        {
+          "do": "Selesaikan",
+          "line": "\\cos2x=1-2\\cdot#Rational(a,b)**2#=#1-2*Rational(a,b)**2#",
+          "skill": "a_fr_addint",
+          "why": "Hasilnya boleh negatif, tetapi tetap di antara $-1$ dan $1$.",
+          "ask": "Berapa $1-2\\sin^2x$?",
+          "a": "1-2*Rational(a,b)**2",
+          "l": "\\cos2x ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\sin^2x": "Rational(a,b)**2",
+          "2\\sin^2x": "2*Rational(a,b)**2",
+          "\\cos2x": "1-2*Rational(a,b)**2"
         }
       },
       "params": {

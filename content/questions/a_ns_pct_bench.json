@@ -30,20 +30,35 @@
           "l": "10\\%\\text{ dari }#n# ="
         },
         {
-          "do": "Ubah ke persen yang diminta",
-          "line": "#p#\\%\\text{ dari }#n#=#d:p/10#\\times#n/10#=#p*n/100#",
-          "skill": "a_dec_mul",
-          "why": "$5\\%$ setengah dari $10\\%$, $15\\%$ adalah $10\\%$ ditambah setengahnya, dan $20\\%$ dua kali $10\\%$.",
-          "ask": "$#p#\\%$ itu berapa kali $10\\%$?",
+          "do": "Dari $10\\%$ ke $#p#\\%$",
+          "line": "#p#\\%\\text{ dari }#n#=#T##s:r[1]##k#=#p*n/100#",
+          "skill": "a_pct_of",
+          "why": "#s:r[3]#",
+          "ask": "$10\\%$ dari $#n#$ adalah $#T#$. #s:r[2]#",
           "a": "Rational(p*n,100)",
           "l": "#p#\\%\\text{ dari }#n# ="
         }
       ],
       "params": {
-        "p": [
-          5,
-          15,
-          20
+        "r": [
+          [
+            5,
+            "\\div",
+            "Berapa setengahnya?",
+            "$5\\%$ adalah setengah dari $10\\%$."
+          ],
+          [
+            15,
+            "+",
+            "Berapa hasilnya kalau ditambah setengahnya?",
+            "$15\\%=10\\%+5\\%$, dan $5\\%$ adalah setengah dari $10\\%$."
+          ],
+          [
+            20,
+            "\\times",
+            "Berapa dua kalinya?",
+            "$20\\%$ adalah dua kali $10\\%$."
+          ]
         ],
         "n": [
           40,
@@ -58,6 +73,20 @@
           300,
           360
         ]
+      },
+      "let": {
+        "p": "r[0]",
+        "T": "n/10",
+        "k": "T/2 if p==15 else 2"
+      },
+      "first": {
+        "r": [
+          15,
+          "+",
+          "Berapa hasilnya kalau ditambah setengahnya?",
+          "$15\\%=10\\%+5\\%$, dan $5\\%$ adalah setengah dari $10\\%$."
+        ],
+        "n": 120
       }
     },
     {
@@ -96,7 +125,7 @@
           "line": "#p/100#\\times#n#=#p*n/100#",
           "skill": "a_fr_of",
           "why": "Bagi dengan penyebut dulu: $#n#\\div#b#=#n/b#$. Lalu kalikan dengan pembilangnya, $#p*b/100#$.",
-          "ask": "Berapa $#p/100#$ dari $#n#$?",
+          "ask": "Bagi $#n#$ dengan penyebutnya, lalu kalikan dengan pembilangnya. Berapa hasilnya?",
           "a": "Rational(p*n,100)",
           "l": "#p#\\%\\text{ dari }#n# ="
         }

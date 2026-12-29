@@ -1,7 +1,7 @@
 {
   "skill": "a_fr_cancel",
-  "idea": "Bagi pembilang dan penyebut dengan faktor yang sama. Nilai pecahannya tetap.",
+  "idea": "Jika pembilang dan penyebut sama-sama dikalikan faktor yang sama, coret faktor itu. Nilai pecahannya tetap karena kamu membagi atas dan bawah dengan bilangan yang sama.",
   "rule": "\\frac{ka}{kb}=\\frac{a}{b}\\quad(k,b\\ne0)",
-  "trap": "Kamu hanya bisa mencoret faktor yang mengalikan seluruh pembilang dan penyebut.",
+  "trap": "Hanya faktor pengali yang boleh dicoret. Suku yang dijumlahkan tidak boleh dicoret.",
   "ex": 1
 }

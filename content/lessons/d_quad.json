@@ -1,6 +1,6 @@
 {
   "skill": "d_quad",
-  "idea": "Tanda $\\cos$ mengikuti koordinat $x$, dan tanda $\\sin$ mengikuti koordinat $y$. Tanda $\\tan$ adalah tanda hasil bagi keduanya.",
+  "idea": "Tanda $\\cos$ mengikuti koordinat $x$, tanda $\\sin$ mengikuti koordinat $y$, dan $\\tan$ mengikuti hasil bagi keduanya. Pengingat cepat fungsi yang positif tiap kuadran: Semua Sindikat Tangan Kosong (Semua, Sinus, Tangen, Kosinus).",
   "rule": "\\begin{array}{c|cccc}&\\text{I}&\\text{II}&\\text{III}&\\text{IV}\\\\\\hline\\sin&+&+&-&-\\\\\\cos&+&-&-&+\\\\\\tan&+&-&+&-\\end{array}",
   "trap": "Di kuadran III, $\\sin$ dan $\\cos$ sama-sama negatif, sehingga $\\tan$ positif.",
   "ex": 1

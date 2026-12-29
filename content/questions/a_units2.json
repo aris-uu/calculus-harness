@@ -14,7 +14,7 @@
       "steps": [
         {
           "do": "Ubah kedua sisi",
-          "line": "100\\times100=10\\,000",
+          "line": "(1\\,\\text{m})^2=(100\\,\\text{cm})^2=10\\,000\\,\\text{cm}^2",
           "skill": "a_pow",
           "why": "Satu meter persegi memuat seratus baris dengan seratus persegi satuan per baris.",
           "ask": "Berapa sentimeter persegi luas persegi dengan sisi satu meter?",
@@ -25,7 +25,7 @@
           "do": "Kalikan luas",
           "line": "#n#\\times10\\,000=#n*10000#",
           "skill": "a_place",
-          "why": "Setiap meter persegi memuat banyak persegi satuan yang sama.",
+          "why": "Setiap meter persegi memuat $10\\,000\\,\\text{cm}^2$.",
           "ask": "Berapa sentimeter persegi yang mengisi $#n#$ meter persegi?",
           "a": "n*10000",
           "l": "#n#\\times10\\,000 ="
@@ -52,19 +52,19 @@
       "steps": [
         {
           "do": "Ubah rusuk",
-          "line": "1\\,\\text{dm}=10\\,\\text{cm}",
+          "line": "1\\,\\text{L}=1\\,\\text{dm}^3,\\quad 1\\,\\text{dm}=10\\,\\text{cm}",
           "skill": "a_units",
-          "why": "Satu liter sama dengan satu desimeter kubik, yaitu volume kubus dengan rusuk satu desimeter.",
-          "ask": "Berapa sentimeter panjang rusuk kubus bervolume satu liter?",
+          "why": "Satu liter sama dengan satu desimeter kubik ($1\\,\\text{dm}^3$), yaitu kubus berusuk $1\\,\\text{dm}=10\\,\\text{cm}$.",
+          "ask": "Karena $1\\,\\text{L}=1\\,\\text{dm}^3$, berapa cm panjang rusuk kubus bervolume $1\\,\\text{L}$?",
           "a": "10",
           "l": "\\text{Rusuk dalam cm} ="
         },
         {
           "do": "Hitung satu liter",
-          "line": "10\\times10\\times10=1\\,000",
+          "line": "1\\,\\text{L}=(10\\,\\text{cm})^3=10\\times10\\times10=1\\,000\\,\\text{cm}^3",
           "skill": "a_pow",
-          "why": "Setiap lapisan berisi seratus kubus satuan, dan ada sepuluh lapisan.",
-          "ask": "Berapa sentimeter kubik dalam kubus itu?",
+          "why": "Setiap lapisan berisi $10\\times10=100$ kubus satuan, dan ada $10$ lapisan.",
+          "ask": "Berapa sentimeter kubik dalam $1\\,\\text{L}$?",
           "a": "1000",
           "l": "10\\times10\\times10 ="
         },
@@ -72,7 +72,7 @@
           "do": "Kalikan volume",
           "line": "#n#\\times1\\,000=#n*1000#",
           "skill": "a_place",
-          "why": "Setiap liter menambah seribu sentimeter kubik.",
+          "why": "Setiap liter sama dengan $1\\,000\\,\\text{cm}^3$.",
           "ask": "Berapa sentimeter kubik dalam $#n#$ liter?",
           "a": "n*1000",
           "l": "#n#\\times1\\,000 ="
@@ -88,6 +88,77 @@
       "params": {
         "n": "2..30"
       }
+    },
+    {
+      "kind": "input",
+      "prompt": "$#n*1000#\\ \\text{cm}^2$ sama dengan berapa $\\text{m}^2$?",
+      "ans": "Rational(n,10)",
+      "bad": {
+        "n*10": [
+          "",
+          "Itu baru membagi dengan $100$ (satu sisi saja). Karena luas memakai dua sisi, bagi dengan $100^2=10\\,000$."
+        ],
+        "n*10000000": [
+          "",
+          "Meter persegi lebih besar dari sentimeter persegi, jadi bagi dengan $10\\,000$, bukan dikali."
+        ]
+      },
+      "form": "decimal",
+      "steps": [
+        {
+          "do": "Cari faktor konversi luas",
+          "line": "1\\,\\text{m}^2=(100\\,\\text{cm})^2=10\\,000\\,\\text{cm}^2",
+          "skill": "a_pow",
+          "why": "Setiap satu meter persegi memuat $100\\times100=10\\,000$ sentimeter persegi.",
+          "ask": "Ada berapa $\\text{cm}^2$ dalam $1\\,\\text{m}^2$?",
+          "a": "10000",
+          "l": "100^2 ="
+        },
+        {
+          "do": "Bagi dengan faktor luas",
+          "line": "#n*1000#\\div10\\,000=#d:n/10#",
+          "skill": "a_dec_fr",
+          "why": "Membagi dengan $10\\,000$ menggeser koma empat tempat ke kiri.",
+          "ask": "Berapa $\\text{m}^2$ yang setara dengan $#n*1000#\\,\\text{cm}^2$?",
+          "a": "Rational(n,10)",
+          "l": "#n*1000#\\div10\\,000 ="
+        }
+      ],
+      "params": {
+        "n": [
+          5,
+          12,
+          15,
+          25,
+          30,
+          45,
+          50,
+          75
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Karena $1\\,\\text{m} = 100\\,\\text{cm}$, manakah yang benar untuk $1\\,\\text{m}^3$?",
+      "right": "$1\\,\\text{m}^3 = 100^3\\,\\text{cm}^3 = 1\\,000\\,000\\,\\text{cm}^3$",
+      "wrongs": [
+        [
+          "$1\\,\\text{m}^3 = 100\\,\\text{cm}^3$",
+          "a_units2",
+          "Faktor $100$ baru mengubah satu rusuk. Volume kubus memiliki tiga rusuk."
+        ],
+        [
+          "$1\\,\\text{m}^3 = 10\\,000\\,\\text{cm}^3$",
+          "a_units2",
+          "$100^2 = 10\\,000$ adalah faktor untuk luas ($\\text{m}^2$), bukan volume ($\\text{m}^3$)."
+        ],
+        [
+          "$1\\,\\text{m}^3 = 300\\,\\text{cm}^3$",
+          "a_units2",
+          "Tiga rusuk masing-masing dikali $100$ menghasilkan $100\\times100\\times100$, bukan $3\\times100$."
+        ]
+      ],
+      "msg": "Volume memakai tiga ukuran panjang, jadi $1\\,\\text{m}^3 = (100\\,\\text{cm})^3 = 100\\times100\\times100\\,\\text{cm}^3 = 1\\,000\\,000\\,\\text{cm}^3$."
     }
   ]
 }

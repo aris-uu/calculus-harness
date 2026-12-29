@@ -20,30 +20,36 @@
         "b": "r[1]",
         "c": "r[2]"
       },
-      "where": "r[2]*k<=100",
+      "where": "r[2]*k<=100 and (r[2]>5 or k<=7)",
       "steps": [
         {
-          "do": "Keluarkan faktornya",
-          "line": "\\operatorname{FPB}(#k*a#,#k*b#)=#k#",
-          "skill": "a_gcf",
-          "why": "$#k*a#=#k#\\times#a#$ dan $#k*b#=#k#\\times#b#$.",
-          "ask": "Berapa faktor bersama terbesar $#k*a#$ dan $#k*b#$?",
+          "do": "Cari pengalinya",
+          "why": "$#k*a#=#k#\\times#a#$ dan $#k*b#=#k#\\times#b#$. Kalau pengalinya tidak langsung terlihat, cari FPB-nya.",
+          "ask": "Berapa bilangan terbesar yang membagi $#k*a#$ dan $#k*b#$?",
           "a": "k",
           "l": "\\operatorname{FPB}(#k*a#,#k*b#) ="
         },
         {
-          "do": "Kenali tripelnya",
-          "line": "(#Min(a,b)#,\\ #Max(a,b)#,\\ #c#)",
-          "skill": "d_pyth",
-          "why": "$#a#^2+#b#^2=#c*c#=#c#^2$.",
-          "ask": "Tripel mana yang memuat $#a#$ dan $#b#$ sebagai sisi siku-siku?"
+          "do": "Kecilkan segitiganya",
+          "skill": "d_sim",
+          "why": "Kalau kedua sisi dibagi $#k#$, bentuk segitiganya tetap sama.",
+          "ask": "Berapa kedua sisi setelah dibagi $#k#$?",
+          "boxes": "#k*a#=#k#\\times[[a]],\\quad #k*b#=#k#\\times[[b]]",
+          "mental": true
         },
         {
-          "do": "Kembalikan skalanya",
+          "do": "Lengkapi tripelnya",
+          "skill": "d_ns_pyth_prim",
+          "why": "$#a#$ dan $#b#$ adalah sisi siku-siku pada tripel $(#Min(a,b)#,#Max(a,b)#,#c#)$.",
+          "ask": "Tripel mana yang dua bilangan kecilnya $#Min(a,b)#$ dan $#Max(a,b)#$?",
+          "boxes": "#a#^2+#b#^2=[[c]]^2"
+        },
+        {
+          "do": "Kembalikan ukurannya",
           "line": "c=#k#\\times#c#=#k*c#",
           "skill": "d_sim",
-          "why": "Kalau dua sisi menjadi $#k#$ kali, sisi ketiga juga menjadi $#k#$ kali.",
-          "ask": "Berapa sisi miringnya setelah dikalikan $#k#$ lagi?",
+          "why": "Segitiga di soal $#k#$ kali lebih besar, jadi sisi miringnya juga $#k#$ kali.",
+          "ask": "Berapa sisi miring segitiga semula?",
           "a": "k*c",
           "l": "c ="
         }
@@ -113,30 +119,36 @@
         "b": "r[1]",
         "c": "r[2]"
       },
-      "where": "r[2]*k<=100",
+      "where": "r[2]*k<=100 and (r[2]>5 or k<=7)",
       "steps": [
         {
-          "do": "Keluarkan faktornya",
-          "line": "\\operatorname{FPB}(#k*c#,#k*b#)=#k#",
-          "skill": "a_gcf",
-          "why": "$#k*c#=#k#\\times#c#$ dan $#k*b#=#k#\\times#b#$.",
-          "ask": "Berapa faktor bersama terbesar $#k*c#$ dan $#k*b#$?",
+          "do": "Cari pengalinya",
+          "why": "$#k*c#=#k#\\times#c#$ dan $#k*b#=#k#\\times#b#$. Kalau pengalinya tidak langsung terlihat, cari FPB-nya.",
+          "ask": "Berapa bilangan terbesar yang membagi $#k*c#$ dan $#k*b#$?",
           "a": "k",
           "l": "\\operatorname{FPB}(#k*c#,#k*b#) ="
         },
         {
-          "do": "Kenali tripelnya",
-          "line": "(#Min(a,b)#,\\ #Max(a,b)#,\\ #c#)",
-          "skill": "d_pyth",
-          "why": "$#c#^2-#b#^2=#a*a#=#a#^2$.",
-          "ask": "Tripel mana yang sisi miringnya $#c#$ dan memuat $#b#$?"
+          "do": "Kecilkan segitiganya",
+          "skill": "d_sim",
+          "why": "Kalau kedua sisi dibagi $#k#$, bentuk segitiganya tetap sama. $#c#$ tetap sisi miring.",
+          "ask": "Berapa kedua sisi setelah dibagi $#k#$?",
+          "boxes": "#k*c#=#k#\\times[[c]],\\quad #k*b#=#k#\\times[[b]]",
+          "mental": true
         },
         {
-          "do": "Kembalikan skalanya",
+          "do": "Lengkapi tripelnya",
+          "skill": "d_ns_pyth_prim",
+          "why": "$#c#$ sisi miring pada tripel $(#Min(a,b)#,#Max(a,b)#,#c#)$.",
+          "ask": "Tripel mana yang bilangan terbesarnya $#c#$ dan memuat $#b#$?",
+          "boxes": "[[a]]^2+#b#^2=#c#^2"
+        },
+        {
+          "do": "Kembalikan ukurannya",
           "line": "a=#k#\\times#a#=#k*a#",
           "skill": "d_sim",
-          "why": "Ketiga sisi diperbesar dengan faktor yang sama, yaitu $#k#$.",
-          "ask": "Berapa sisi yang dicari setelah dikalikan $#k#$ lagi?",
+          "why": "Segitiga di soal $#k#$ kali lebih besar, jadi sisi ini juga $#k#$ kali.",
+          "ask": "Berapa panjang sisi itu di segitiga semula?",
           "a": "k*a",
           "l": "a ="
         }

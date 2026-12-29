@@ -32,9 +32,9 @@
         },
         {
           "do": "Simpulkan",
-          "line": "#s:f[0]#(#n#x)\\ne#n##s:f[0]# x",
-          "why": "Satu sudut yang berbeda sudah cukup.",
-          "ask": "Berapa contoh yang diperlukan untuk membantah kesamaan?"
+          "line": "#s:f[0]#(#n#x)\\text{ dan }#n##s:f[0]# x\\text{ tidak selalu sama}",
+          "why": "Satu contoh penyangkal sudah cukup untuk membantah kesamaan.",
+          "ask": "Apakah kedua bentuk selalu sama?"
         }
       ],
       "params": {

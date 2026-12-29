@@ -19,11 +19,19 @@
       "where": "gcd(a,p)==1 and p*b!=a",
       "steps": [
         {
+          "do": "Kalikan koefisien ujungnya",
+          "skill": "a_neg_mul",
+          "why": "Konstantanya ikut dengan tandanya.",
+          "ask": "Berapa koefisien $x^2$ kali konstantanya?",
+          "a": "-p*a*b",
+          "l": "#p#\\cdot(-#a*b#) ="
+        },
+        {
           "do": "Cari dua bilangan",
           "line": "#p*b#\\cdot(-#a#)=-#p*a*b#,\\quad #p*b#+(-#a#)=#p*b-a#",
           "skill": "b_fac_tri",
           "why": "Kedua bilangan ini adalah koefisien dua hasil kali silang.",
-          "ask": "Dua bilangan mana yang hasil kalinya $-#p*a*b#$ dan jumlahnya koefisien $x$?"
+          "ask": "Dua bilangan mana yang hasil kalinya $-#p*a*b#$ dan jumlahnya $#p*b-a#$?"
         },
         {
           "do": "Pecah suku tengahnya",
@@ -44,6 +52,65 @@
           "why": "$x+#b#$ muncul di kedua bagian, jadi ia menjadi faktor.",
           "ask": "Apa yang mengalikan kurung yang sama?",
           "a": "(p*x-a)*(x+b)"
+        }
+      ],
+      "params": {
+        "p": "2..3",
+        "a": "1..5",
+        "b": "1..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Faktorkan $#expand((p*x-a)*(x-b))#$",
+      "ans": "(p*x-a)*(x-b)",
+      "bad": {
+        "(p*x+a)*(x+b)": [
+          "a_neg_mul",
+          "Suku pertama dan terakhir sudah benar. Suku tengahmu $#a+p*b#x$, padahal di soal negatif."
+        ],
+        "Piecewise(((p*x-b)*(x-a), Ne(a,b)),(nan,True))": [
+          "",
+          "Suku pertama dan terakhir sudah benar. Suku tengahmu $-#p*a+b#x$. Coba tukar letak $#a#$ dan $#b#$."
+        ]
+      },
+      "form": "factored",
+      "where": "gcd(a,p)==1",
+      "steps": [
+        {
+          "do": "Kalikan koefisien ujungnya",
+          "skill": "a_mulfact",
+          "why": "Hasilnya positif, jadi kedua bilangan yang dicari bertanda sama.",
+          "ask": "Berapa koefisien $x^2$ kali konstantanya?",
+          "a": "p*a*b",
+          "l": "#p#\\cdot#a*b# ="
+        },
+        {
+          "do": "Cari dua bilangan",
+          "line": "(-#p*b#)(-#a#)=#p*a*b#,\\quad-#p*b#+(-#a#)=-#p*b+a#",
+          "skill": "b_fac_tri",
+          "why": "Jumlahnya negatif, jadi keduanya negatif.",
+          "ask": "Dua bilangan mana yang hasil kalinya $#p*a*b#$ dan jumlahnya $-#p*b+a#$?"
+        },
+        {
+          "do": "Pecah suku tengahnya",
+          "line": "#p#x^2-#p*b#x-#a*x#+#a*b#",
+          "skill": "b_like",
+          "why": "Nilainya tidak berubah.",
+          "ask": "Bagaimana suku tengah ditulis sebagai dua suku?"
+        },
+        {
+          "do": "Keluarkan faktor",
+          "line": "#p#x(x-#b#)-#a#(x-#b#)",
+          "skill": "b_fac_gcf",
+          "why": "Dari $-#a*x#+#a*b#$ keluarkan $-#a#$, supaya kedua kurungnya sama.",
+          "ask": "Faktor apa yang keluar dari dua suku pertama, dan dari dua suku terakhir?"
+        },
+        {
+          "do": "Gabungkan",
+          "why": "$x-#b#$ muncul di kedua bagian, jadi ia menjadi faktor.",
+          "ask": "Apa yang mengalikan kurung yang sama?",
+          "a": "(p*x-a)*(x-b)"
         }
       ],
       "params": {

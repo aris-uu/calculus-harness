@@ -23,25 +23,44 @@
         ]
       ],
       "let": {
-        "F": "3 if b%3==0 else 7"
+        "F": "3 if b%3==0 else 5 if b%5==0 else 7"
       },
       "steps": [
         {
-          "do": "Cari faktor lain",
-          "line": "#a#=3\\times#a/3#,\\quad#b#=#F#\\times#b/F#",
+          "do": "Coba bagi $#a#$ dengan $3$",
           "skill": "a_factors",
-          "why": "Setiap pasangan ini menunjukkan faktor tambahan, jadi kedua bilangan itu bukan prima.",
-          "ask": "Mana yang bisa ditulis sebagai hasil kali dua bilangan bulat lebih dari satu?"
+          "why": "$#a#=3\\times#a/3#$, jadi $#a#$ punya faktor lain dan bukan prima.",
+          "ask": "Berapa $#a#\\div3$?",
+          "a": "a/3",
+          "l": "#a#\\div3 ="
         },
         {
-          "do": "Periksa kandidat",
+          "do": "Coba bagi $#b#$ dengan $#F#$",
+          "skill": "a_factors",
+          "why": "$#b#=#F#\\times#b/F#$, jadi $#b#$ juga bukan prima.",
+          "ask": "Berapa $#b#\\div#F#$?",
+          "a": "b/F",
+          "l": "#b#\\div#F# ="
+        },
+        {
+          "do": "Coba bagi $#p#$ dengan $3$",
+          "why": "$#p#$ ganjil dan tidak berakhiran $5$, jadi $2$ dan $5$ juga tidak membaginya. Cukup sampai di sini, karena $7\\times7=49$ sudah lebih besar dari $#p#$.",
+          "ask": "Berapa sisa $#p#\\div3$?",
+          "a": "p%3",
+          "l": "\\text{Sisa }#p#\\div3 ="
+        },
+        {
+          "do": "Hitung faktornya",
           "line": "#p#=1\\times#p#",
-          "why": "Tak satu pun dari $2,3,5,7$ membagi $#p#$. Dua faktor yang keduanya minimal $9$ akan menghasilkan setidaknya $81$.",
-          "ask": "Selain $1$ dan $#p#$, adakah faktor positif lain?"
+          "why": "Tidak ada pembagi lain, jadi faktornya hanya $1$ dan $#p#$.",
+          "ask": "Berapa banyak faktor positif dari $#p#$?",
+          "a": "2",
+          "l": "\\text{Banyak faktor }#p# ="
         }
       ],
       "params": {
         "p": [
+          11,
           13,
           17,
           19,
@@ -51,15 +70,11 @@
           37,
           41,
           43,
-          47,
-          53,
-          59,
-          61,
-          67,
-          71,
-          73
+          47
         ],
         "a": [
+          9,
+          15,
           21,
           27,
           33,
@@ -68,6 +83,8 @@
           69
         ],
         "b": [
+          25,
+          35,
           49,
           51,
           57,
@@ -75,6 +92,143 @@
           87,
           91
         ]
+      },
+      "first": {
+        "p": 31,
+        "a": 21,
+        "b": 49
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang bukan bilangan prima?",
+      "right": "$#c#$",
+      "wrongs": [
+        [
+          "$2$",
+          "",
+          "$2$ genap, tetapi faktor positifnya hanya $1$ dan $2$. Jumlah faktornya tepat dua."
+        ],
+        [
+          "$#p#$",
+          "",
+          "Faktor positif $#p#$ hanya $1$ dan $#p#$."
+        ],
+        [
+          "$#s#$",
+          "",
+          "Coba cari pembagi $#s#$ selain $1$ dan $#s#$. Tidak ada."
+        ]
+      ],
+      "let": {
+        "c": "r[0]",
+        "k": "r[2]"
+      },
+      "where": "p<s",
+      "steps": [
+        {
+          "do": "Daftar faktornya",
+          "line": "\\text{Faktor }#c#:\\ #s:r[1]#",
+          "skill": "a_factors",
+          "why": "Bilangan prima harus punya tepat dua faktor positif.",
+          "ask": "Berapa banyak faktor positif dari $#c#$?",
+          "a": "k",
+          "l": "\\text{Banyak faktor }#c# ="
+        }
+      ],
+      "params": {
+        "r": [
+          [
+            1,
+            "1",
+            1
+          ],
+          [
+            4,
+            "1,\\ 2,\\ 4",
+            3
+          ],
+          [
+            9,
+            "1,\\ 3,\\ 9",
+            3
+          ],
+          [
+            15,
+            "1,\\ 3,\\ 5,\\ 15",
+            4
+          ],
+          [
+            21,
+            "1,\\ 3,\\ 7,\\ 21",
+            4
+          ],
+          [
+            25,
+            "1,\\ 5,\\ 25",
+            3
+          ],
+          [
+            27,
+            "1,\\ 3,\\ 9,\\ 27",
+            4
+          ],
+          [
+            33,
+            "1,\\ 3,\\ 11,\\ 33",
+            4
+          ],
+          [
+            35,
+            "1,\\ 5,\\ 7,\\ 35",
+            4
+          ],
+          [
+            39,
+            "1,\\ 3,\\ 13,\\ 39",
+            4
+          ],
+          [
+            49,
+            "1,\\ 7,\\ 49",
+            3
+          ],
+          [
+            51,
+            "1,\\ 3,\\ 17,\\ 51",
+            4
+          ],
+          [
+            57,
+            "1,\\ 3,\\ 19,\\ 57",
+            4
+          ]
+        ],
+        "p": [
+          3,
+          5,
+          7,
+          13,
+          17,
+          23,
+          31
+        ],
+        "s": [
+          11,
+          19,
+          29,
+          37,
+          41
+        ]
+      },
+      "first": {
+        "r": [
+          1,
+          "1",
+          1
+        ],
+        "p": 13,
+        "s": 19
       }
     }
   ]

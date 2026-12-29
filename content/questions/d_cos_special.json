@@ -8,19 +8,24 @@
       "bad": {
         "sin(angle) if deg!=45 else 1": [
           "d_uc",
-          "Gunakan koordinat $x$ pada lingkaran satuan."
+          "#s:'Di $\\\\frac{\\\\pi}{4}$, $x=y$ dan $x^2+y^2=1$, jadi $\\\\cos\\\\frac{\\\\pi}{4}=\\\\frac{\\\\sqrt2}{2}$.' if deg==45 else ('Itu nilai $\\\\sin$ (atau tertukar $\\\\frac{\\\\pi}{6}$ dan $\\\\frac{\\\\pi}{3}$). Kosinus turun di kuadran I.' if deg in (30, 60) else 'Itu koordinat $y$ ($\\\\sin$). Kosinus membaca koordinat $x$ pada lingkaran satuan.')#"
         ]
       },
       "steps": [
         {
-          "do": "Ubah ke derajat",
-          "line": "#angle#\\text{ rad}=#deg#^\\circ",
-          "skill": "d_rad"
+          "do": "Kenali posisi titiknya",
+          "line": "P\\left(#angle#\\right)=\\left(#cos(angle)#,\\,#sin(angle)#\\right)",
+          "skill": "d_uc",
+          "why": "Jika lupa dalam radian, $#angle#\\text{ rad}=#deg#^\\circ$. Di kuadran I, koordinat $x$ turun dari $1$ ke $0$.",
+          "ask": "Di mana titik untuk sudut $#angle#$ pada lingkaran satuan?"
         },
         {
-          "do": "Baca koordinat $x$",
-          "line": "\\cos #deg#^\\circ=#cos(angle)#",
-          "skill": "d_special_r"
+          "do": "Baca koordinat x",
+          "skill": "d_special_r",
+          "why": "#s:'Di $\\\\frac{\\\\pi}{4}$, kedua koordinat sama besar dan $x^2+y^2=1$, jadi $x=\\\\frac{\\\\sqrt2}{2}$.' if deg==45 else 'Kosinus membaca koordinat $x$ titik tersebut pada lingkaran satuan.'#",
+          "ask": "Berapa nilai $\\cos #angle#$?",
+          "a": "cos(angle)",
+          "l": "\\cos #angle# ="
         }
       ],
       "params": {

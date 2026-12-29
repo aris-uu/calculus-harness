@@ -33,11 +33,18 @@
           "ask": "Apa yang sama di titik potong?"
         },
         {
-          "do": "Nolkan dan faktorkan",
-          "line": "x^2-#a-b#x-#a*b#=(x-#a#)(x+#b#)=0",
+          "do": "Nolkan ruas kanan",
+          "line": "x^2-#a-b#x-#a*b#=0",
+          "skill": "b_eq_both",
+          "why": "Pemfaktoran baru berguna kalau ruas kanannya nol.",
+          "ask": "Seperti apa persamaannya kalau semua suku di kiri?"
+        },
+        {
+          "do": "Faktorkan",
+          "line": "(x-#a#)(x+#b#)=0",
           "skill": "b_q_fac",
-          "why": "Hasil kali kedua bilangannya $-#a*b#$, jumlahnya $-#a-b#$.",
-          "ask": "Seperti apa faktornya setelah semua dikumpulkan di kiri?"
+          "why": "Bilangannya $-#a#$ dan $#b#$.",
+          "ask": "Dua bilangan mana yang hasil kalinya $-#a*b#$ dan jumlahnya $-#a-b#$?"
         },
         {
           "do": "Baca akar pertama",
@@ -68,6 +75,98 @@
       "params": {
         "a": "2..7",
         "b": "1..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Berapa banyak titik potong kurva $y = x^2$ dan garis $y = #2*a#x #+r[0]-a*a#$?",
+      "right": "#s:r[1]#",
+      "wrongs": [
+        [
+          "#s:r[2]#",
+          "",
+          "#s:r[4]#"
+        ],
+        [
+          "#s:r[3]#",
+          "",
+          "#s:r[5]#"
+        ]
+      ],
+      "where": "r[0]!=a*a",
+      "steps": [
+        {
+          "do": "Samakan kedua y",
+          "line": "x^2=#2*a#x#+r[0]-a*a#",
+          "skill": "b_sys",
+          "why": "Kedua rumus memberi $y$ yang sama.",
+          "ask": "Apa yang sama di titik potong?"
+        },
+        {
+          "do": "Kumpulkan suku x di kiri",
+          "line": "x^2#+-2*a#x+#a*a#=#r[0]#",
+          "skill": "b_eq_both",
+          "why": "Dengan menambah $#a*a#$, ruas kirinya menjadi kuadrat.",
+          "ask": "Seperti apa persamaannya kalau suku $x$ dipindahkan dan ditambah $#a*a#$?"
+        },
+        {
+          "do": "Tulis sebagai kuadrat",
+          "line": "(x#+-a#)^2=#r[0]#",
+          "skill": "b_fac_ps",
+          "why": "$(x#+-a#)^2=x^2#+-2*a#x+#a*a#$.",
+          "ask": "Kuadrat dari apa ruas kirinya?"
+        },
+        {
+          "do": "Hitung penyelesaiannya",
+          "line": "#s:r[6]#",
+          "skill": "b_q_sqrt",
+          "why": "#s:r[7]#",
+          "ask": "Berapa $x$ yang memenuhi?"
+        }
+      ],
+      "params": {
+        "a": [
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "r": [
+          [
+            4,
+            "Dua",
+            "Satu",
+            "Tidak ada",
+            "Satu titik muncul kalau kuadratnya sama dengan nol.",
+            "Kuadratnya sama dengan bilangan positif. Adakah $x$ yang memenuhi?",
+            "\\text{dua nilai }x",
+            "Kuadrat bernilai $4$ kalau isinya $2$ atau $-2$."
+          ],
+          [
+            0,
+            "Satu",
+            "Dua",
+            "Tidak ada",
+            "Kuadratnya sama dengan nol. Berapa bilangan yang kuadratnya nol?",
+            "Kuadratnya sama dengan nol. Bisakah isinya nol?",
+            "\\text{satu nilai }x",
+            "Garisnya hanya menyentuh parabola."
+          ],
+          [
+            -3,
+            "Tidak ada",
+            "Dua",
+            "Satu",
+            "Kuadratnya harus sama dengan $-3$. Adakah bilangan real seperti itu?",
+            "Satu titik muncul kalau kuadratnya sama dengan nol.",
+            "\\text{tidak ada }x\\text{ real}",
+            "Kuadrat tidak pernah negatif, jadi garis dan parabola tidak bertemu."
+          ]
+        ]
       }
     }
   ]

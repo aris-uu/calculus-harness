@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "Grafik $y = \\sin(#b#x - #a*pi#)$ adalah grafik $y = \\sin #b#x$ yang digeser ke kanan sejauh $c$. Kalau rumusnya ditulis sebagai $\\sin(#b#(x - c))$, nilai $c$ adalah",
+      "prompt": "Tulis $#b#x - #a*pi# = #b#(x - c)$ agar $\\sin(#b#x - #a*pi#)$ berbentuk $\\sin(#b#(x - c))$. Nilai $c$ yang membuat kedua argumen sama adalah",
       "right": "$#a*pi/b#$",
       "wrongs": [
         [
@@ -26,16 +26,16 @@
       "steps": [
         {
           "do": "Keluarkan faktor",
-          "line": "\\sin(#b#x-#a*pi#)=\\sin\\left(#b#\\left(x-#a*pi/b#\\right)\\right)",
+          "line": "#b#x-#a*pi#=#b#\\left(x-#a*pi/b#\\right)",
           "skill": "b_fac_gcf",
           "why": "Kedua suku dibagi $#b#$.",
           "ask": "Bagaimana $#b#x-#a*pi#$ ditulis dengan $#b#$ di depan kurung?"
         },
         {
-          "do": "Baca pergeserannya",
+          "do": "Baca nilai c",
           "line": "c=#a*pi/b#",
           "skill": "c_sh_h",
-          "why": "Karena gelombang berulang, menambah satu periode, $#2*pi/b#$, memberi gambar yang sama. Rumus di soal menunjuk pergeseran yang ini.",
+          "why": "Bentuk $#b#(x-c)$ menyamakan argumennya saat $c=#a*pi/b#$. (Menambah kelipatan periode $#2*pi/b#$ memberi grafik yang sama, tetapi argumennya berbeda.)",
           "ask": "Berapa $x$ yang membuat isi kurung nol?"
         }
       ],

@@ -46,10 +46,17 @@
           "l": "-#b#x+#e#x ="
         },
         {
+          "do": "Gabungkan konstanta",
+          "skill": "b_like",
+          "why": "Konstanta kedua juga sudah berganti tanda.",
+          "ask": "Berapa jumlah kedua konstanta?",
+          "a": "c+f",
+          "l": "#c#+#f# ="
+        },
+        {
           "do": "Tulis semuanya",
-          "line": "#(a-d)*x**2+(e-b)*x+c+f#",
-          "why": "Konstantanya $#c#+#f#=#c+f#$.",
-          "ask": "Berapa konstantanya, dan seperti apa hasil lengkapnya?",
+          "why": "Mulai dari pangkat tertinggi.",
+          "ask": "Seperti apa hasil lengkapnya?",
           "a": "(a-d)*x**2+(e-b)*x+c+f"
         }
       ],
@@ -65,6 +72,92 @@
         "d": "1..3",
         "e": "2..5",
         "f": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(#a#x - #b#) - (#c#x - #d#)$",
+      "ans": "(a-c)*x+d-b",
+      "bad": {
+        "(a-c)*x-b-d": [
+          "b_dist_neg",
+          "Suku $x$ sudah benar. Tanda minus di depan kurung juga mengenai $-#d#$."
+        ],
+        "(a+c)*x-b-d": [
+          "",
+          "Itu hasil menjumlahkan. Operasi di antara kedua kurung adalah pengurangan."
+        ]
+      },
+      "where": "a>c and b!=d",
+      "steps": [
+        {
+          "do": "Buka kurung kedua",
+          "skill": "b_dist_neg",
+          "why": "Kedua suku dikali $-1$.",
+          "ask": "Menjadi apa setiap suku setelah dikurangkan?",
+          "a": "-c*x+d",
+          "l": "-(#c#x-#d#) ="
+        },
+        {
+          "do": "Gabungkan suku sejenis",
+          "skill": "b_like",
+          "why": "Suku $x$: $#a#x-#c#x$. Konstanta: $-#b#+#d#$.",
+          "ask": "Berapa jumlah suku $x$, dan berapa jumlah konstantanya?",
+          "a": "(a-c)*x+d-b"
+        }
+      ],
+      "params": {
+        "a": "4..9",
+        "b": "2..8",
+        "c": "2..6",
+        "d": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sederhanakan $(#a#x^2 + #b#x - #c#) + (#d#x^2 - #b#x + #e#)$",
+      "ans": "(a+d)*x**2+e-c",
+      "bad": {
+        "(a+d)*x**2+2*b*x+e-c": [
+          "a_neg_add",
+          "Suku $x^2$ dan konstantanya sudah benar. Berapa $#b#x+(-#b#x)$?"
+        ],
+        "(a+d)*x**2-c-e": [
+          "a_neg_add",
+          "Suku $x^2$ sudah benar. Konstantanya $-#c#+#e#$."
+        ]
+      },
+      "where": "c!=e",
+      "steps": [
+        {
+          "do": "Gabungkan suku x²",
+          "skill": "b_like",
+          "why": "Di depan kurung kedua ada tanda tambah, jadi tidak ada tanda yang berubah.",
+          "ask": "Berapa jumlah kedua suku $x^2$?",
+          "a": "(a+d)*x**2",
+          "l": "#a#x^2+#d#x^2 ="
+        },
+        {
+          "do": "Gabungkan suku x",
+          "skill": "b_like",
+          "why": "Kedua suku berlawanan, jadi saling menghapus.",
+          "ask": "Berapa jumlah kedua suku $x$?",
+          "a": "0",
+          "l": "#b#x-#b#x ="
+        },
+        {
+          "do": "Tulis yang tersisa",
+          "why": "Konstantanya $-#c#+#e#$.",
+          "ask": "Seperti apa hasilnya setelah konstantanya dijumlahkan?",
+          "a": "(a+d)*x**2+e-c"
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..7",
+        "c": "1..6",
+        "d": "2..5",
+        "e": "1..9"
       }
     }
   ]

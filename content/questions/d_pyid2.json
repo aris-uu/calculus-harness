@@ -3,23 +3,23 @@
   "questions": [
     {
       "kind": "mc",
-      "prompt": "$1 + \\tan^2 #a*v#$ sama dengan",
-      "right": "$\\sec^2 #a*v#$",
+      "prompt": "$1 + #s:p[0]#^2 #a*v#$ sama dengan",
+      "right": "$#s:p[1]#^2 #a*v#$",
       "wrongs": [
         [
-          "$\\csc^2 #a*v#$",
+          "$#s:p[2]#^2 #a*v#$",
           "d_tan",
-          "$\\tan$ punya penyebut $\\cos$. Fungsi mana yang juga satu dibagi $\\cos$?"
+          "$#s:p[0]#$ punya penyebut $#s:p[3]#$. Fungsi mana yang juga satu dibagi $#s:p[3]#$?"
         ],
         [
-          "$\\cos^2 #a*v#$",
+          "$#s:p[3]#^2 #a*v#$",
           "",
-          "$1+\\tan^2 #a*v#$ tidak pernah kurang dari $1$. Bagaimana dengan $\\cos^2 #a*v#$?"
+          "$1+#s:p[0]#^2 #a*v#$ tidak pernah kurang dari $1$. Bagaimana dengan $#s:p[3]#^2 #a*v#$?"
         ],
         [
           "$1$",
           "d_pyid",
-          "Coba sudut $45^\\circ$. Berapa $1+\\tan^245^\\circ$?"
+          "Coba sudut $45^\\circ$. Berapa $1+#s:p[0]#^245^\\circ$?"
         ]
       ],
       "steps": [
@@ -31,21 +31,37 @@
           "ask": "Identitas mana yang menghubungkan $\\sin$ dan $\\cos$?"
         },
         {
-          "do": "Bagi dengan kuadrat cos",
-          "line": "\\frac{\\sin^2 #a*v#}{\\cos^2 #a*v#}+1=\\frac{1}{\\cos^2 #a*v#}",
+          "do": "Bagi dengan kuadrat penyebut",
+          "line": "\\frac{#s:p[4]#^2 #a*v#}{#s:p[3]#^2 #a*v#}+1=\\frac{1}{#s:p[3]#^2 #a*v#}\\quad(#s:p[3]# #a*v#\\ne0)",
           "skill": "b_rat_split",
-          "why": "$\\tan$ dan $\\sec$ sama-sama punya penyebut $\\cos$.",
-          "ask": "Apa yang terjadi kalau setiap suku dibagi $\\cos^2 #a*v#$?"
+          "why": "Untuk $#s:p[3]# #a*v#\\ne0$, setiap suku dibagi $#s:p[3]#^2 #a*v#$ karena $#s:p[0]#$ dan $#s:p[1]#$ berpenyebut $#s:p[3]#$.",
+          "ask": "Apa yang terjadi kalau setiap suku dibagi $#s:p[3]#^2 #a*v#$?"
         },
         {
           "do": "Ganti namanya",
-          "line": "\\tan^2 #a*v#+1=\\sec^2 #a*v#",
+          "line": "#s:p[0]#^2 #a*v#+1=#s:p[1]#^2 #a*v#",
           "skill": "d_tan",
-          "why": "$\\frac{\\sin}{\\cos}$ adalah $\\tan$, dan $\\frac1{\\cos}$ adalah $\\sec$.",
+          "why": "$\\frac{#s:p[4]#}{#s:p[3]#}=#s:p[0]#$ dan $\\frac{1}{#s:p[3]#}=#s:p[1]#$.",
           "ask": "Fungsi apa kedua pecahan itu?"
         }
       ],
       "params": {
+        "p": [
+          [
+            "\\tan",
+            "\\sec",
+            "\\csc",
+            "\\cos",
+            "\\sin"
+          ],
+          [
+            "\\cot",
+            "\\csc",
+            "\\sec",
+            "\\sin",
+            "\\cos"
+          ]
+        ],
         "a": "1..3",
         "v": [
           {
@@ -62,23 +78,23 @@
     },
     {
       "kind": "mc",
-      "prompt": "$\\sec^2 #a*v# - 1$ sama dengan",
-      "right": "$\\tan^2 #a*v#$",
+      "prompt": "$#s:p[1]#^2 #a*v# - 1$ sama dengan",
+      "right": "$#s:p[0]#^2 #a*v#$",
       "wrongs": [
         [
-          "$\\cot^2 #a*v#$",
+          "$#s:p[5]#^2 #a*v#$",
           "d_tan",
-          "Coba sudut $0$. $\\sec^20-1=0$, sedangkan $\\cot0$ tidak terdefinisi."
+          "Coba sudut $#s:p[6]#$. $#s:p[1]#^2#s:p[6]#-1=0$, sedangkan $#s:p[5]##s:p[6]#$ tidak terdefinisi."
         ],
         [
           "$\\sin^2 #a*v#$",
           "d_pyid",
-          "Coba sudut $45^\\circ$. $\\sec^245^\\circ-1=1$. Berapa $\\sin^245^\\circ$?"
+          "Coba sudut $45^\\circ$. $#s:p[1]#^245^\\circ-1=1$. Berapa $\\sin^245^\\circ$?"
         ],
         [
           "$\\cos^2 #a*v#$",
           "d_pyid",
-          "Coba sudut $0$. $\\sec^20-1=0$. Berapa $\\cos^20$?"
+          "Coba sudut $45^\\circ$. $#s:p[1]#^245^\\circ-1=1$. Berapa $\\cos^245^\\circ$?"
         ]
       ],
       "steps": [
@@ -90,21 +106,48 @@
           "ask": "Identitas mana yang menghubungkan $\\sin$ dan $\\cos$?"
         },
         {
-          "do": "Bagi dengan kuadrat cos",
-          "line": "\\frac{\\sin^2 #a*v#}{\\cos^2 #a*v#}+1=\\frac{1}{\\cos^2 #a*v#}",
+          "do": "Bagi dengan kuadrat penyebut",
+          "line": "\\frac{#s:p[4]#^2 #a*v#}{#s:p[3]#^2 #a*v#}+1=\\frac{1}{#s:p[3]#^2 #a*v#}\\quad(#s:p[3]# #a*v#\\ne0)",
           "skill": "b_rat_split",
-          "why": "$\\tan$ dan $\\sec$ sama-sama punya penyebut $\\cos$.",
-          "ask": "Apa yang terjadi kalau setiap suku dibagi $\\cos^2 #a*v#$?"
+          "why": "Untuk $#s:p[3]# #a*v#\\ne0$, setiap suku dibagi $#s:p[3]#^2 #a*v#$.",
+          "ask": "Apa yang terjadi kalau setiap suku dibagi $#s:p[3]#^2 #a*v#$?"
+        },
+        {
+          "do": "Ganti ke bentuk identitas",
+          "line": "#s:p[0]#^2 #a*v#+1=#s:p[1]#^2 #a*v#",
+          "skill": "d_tan",
+          "why": "Ganti masing-masing pecahan dengan $#s:p[0]#$ dan $#s:p[1]#$.",
+          "ask": "Identitas apa yang muncul setelah diganti?"
         },
         {
           "do": "Pindahkan satu",
-          "line": "\\tan^2 #a*v#=\\sec^2 #a*v#-1",
+          "line": "#s:p[0]#^2 #a*v#=#s:p[1]#^2 #a*v#-1",
           "skill": "b_eq1",
           "why": "Kurangi kedua ruas dengan $1$.",
-          "ask": "Bagaimana membuat $\\sec^2-1$ di satu ruas?"
+          "ask": "Bagaimana membuat $#s:p[1]#^2-1$ di satu ruas?"
         }
       ],
       "params": {
+        "p": [
+          [
+            "\\tan",
+            "\\sec",
+            "\\csc",
+            "\\cos",
+            "\\sin",
+            "\\cot",
+            "0"
+          ],
+          [
+            "\\cot",
+            "\\csc",
+            "\\sec",
+            "\\sin",
+            "\\cos",
+            "\\tan",
+            "90^\\circ"
+          ]
+        ],
         "a": "1..3",
         "v": [
           {

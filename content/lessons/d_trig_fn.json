@@ -1,7 +1,7 @@
 {
   "skill": "d_trig_fn",
   "idea": "$\\sin$ menerima satu sudut dan mengeluarkan satu bilangan antara $-1$ dan $1$. Angka di dalam mengubah sudutnya, angka di luar mengalikan hasilnya. Geser $a$: $\\sin(ax)$ makin rapat, sedangkan $a\\sin x$ makin tinggi.",
-  "rule": "\\sin(2x)\\ne2\\sin x",
+  "rule": "x=90^\\circ:\\quad\\sin(2x)=0\\ne2=2\\sin x",
   "viz": {
     "x": [
       0,
