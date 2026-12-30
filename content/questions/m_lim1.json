@@ -1,0 +1,97 @@
+{
+  "owner": "m_lim1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{x\\to #a#}\\dfrac{#x**2+(b-a)*x-a*b#}{x^2-#a#x}$?",
+      "ans": "(a+b)/a",
+      "bad": {
+        "a+b": [
+          "b_rat_simp",
+          "Pembilangnya sudah pas. Setelah dicoret, penyebut masih punya faktor $x$.",
+          [
+            "b_fac_tri",
+            "l_subst"
+          ]
+        ],
+        "(a-b)/a": [
+          "b_fac_tri",
+          "Cek tanda suku tengah saat kamu mengalikan $(x-#a#)(x-#b#)$.",
+          [
+            "l_factor",
+            "l_subst"
+          ]
+        ],
+        "b/a": [
+          "l_subst",
+          "Setelah dicoret, pembilangnya $x+#b#$. Masukkan $#a#$ ke kedua bagian.",
+          [
+            "l_factor",
+            "b_rat_simp"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Coba substitusi",
+          "skill": "l_form",
+          "ask": "Apa bentuknya saat $x=#a#$?",
+          "why": "Pembilang dan penyebut sama-sama nol, jadi limitnya belum bisa dibaca.",
+          "line": "\\frac{#a**2#+#(b-a)*a#-#a*b#}{#a**2#-#a**2#}\\ \\to\\ \\frac00"
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_tri",
+          "ask": "Dua bilangan mana yang cocok?",
+          "why": "Hasil kalinya $-#a*b#$ dan jumlahnya $#b-a#$.",
+          "line": "(x-#a#)(x+#b#)",
+          "a": "(x-a)*(x+b)"
+        },
+        {
+          "do": "Faktorkan penyebut",
+          "skill": "l_factor",
+          "ask": "Apa faktor bersama kedua suku?",
+          "why": "Kedua suku memuat $x$, jadi kamu bisa mengeluarkannya.",
+          "line": "x^2-#a#x=x(x-#a#)",
+          "a": "x*(x-a)"
+        },
+        {
+          "do": "Coret faktor yang sama",
+          "skill": "b_rat_simp",
+          "ask": "Apa yang tersisa?",
+          "why": "Saat mendekati $#a#$, nilai $x$ masih berbeda dari $#a#$.",
+          "line": "\\frac{(x-#a#)(x+#b#)}{x(x-#a#)}=\\frac{x+#b#}{x}",
+          "a": "(x+b)/x"
+        },
+        {
+          "do": "Masukkan nilainya",
+          "skill": "l_subst",
+          "ask": "Berapa limitnya?",
+          "why": "Bentuk yang tersisa bisa langsung dihitung.",
+          "line": "\\frac{#a#+#b#}{#a#}=#(a+b)/a#",
+          "a": "(a+b)/a",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "4..9"
+      },
+      "first": {
+        "a": 2,
+        "b": 4
+      },
+      "where": "b>a",
+      "work": {
+        "vals": {
+          "L": "(a+b)/a"
+        },
+        "limit": [
+          "(x**2+(b-a)*x-a*b)/(x**2-a*x)",
+          "x",
+          "a"
+        ]
+      }
+    }
+  ]
+}

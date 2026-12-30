@@ -1,0 +1,81 @@
+{
+  "owner": "m_f2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa koefisien $x^2$ dalam $(1+#a#x)^{#n#}$?",
+      "ans": "n*(n-1)*a**2/2",
+      "bad": {
+        "n*(n-1)/2": [
+          "f_binom",
+          "Itu banyak cara memilih dua faktor. Masing-masing memberi $(#a#x)^2$.",
+          [
+            "f_comb"
+          ]
+        ],
+        "n*(n-1)*a**2": [
+          "f_comb",
+          "Kamu sudah menghitung dua urutan untuk pasangan yang sama. Bagi dengan dua.",
+          [
+            "f_binom"
+          ]
+        ],
+        "n*(n-1)*a/2": [
+          "f_binom",
+          "Kedua faktor masing-masing memuat $#a#$. Coba hitung $#a#^2$.",
+          [
+            "f_comb",
+            "f_fact",
+            "a_fr_cancel"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih dua faktor",
+          "skill": "f_binom",
+          "ask": "Dari mana suku kuadratnya?",
+          "why": "Ambil $#a#x$ dari dua kurung dan $1$ dari sisanya.",
+          "line": "\\binom{#n#}{2}(#a#x)^2"
+        },
+        {
+          "do": "Hitung banyak pasangan",
+          "skill": "f_comb",
+          "ask": "Bagaimana rumus kombinasinya?",
+          "why": "Urutan kedua faktor tidak penting. Tulis faktorial sebagai perkalian menurun.",
+          "line": "\\binom{#n#}2=\\frac{#n#\\cdot #n-1#\\cdot(#n-2#\\cdots 1)}{2\\cdot(#n-2#\\cdots 1)}"
+        },
+        {
+          "do": "Coret faktor yang sama",
+          "skill": "a_fr_cancel",
+          "ask": "Berapa pasangan yang tersisa?",
+          "why": "Perkalian dari $#n-2#$ sampai $1$ ada di atas dan di bawah.",
+          "line": "\\frac{#n#\\cdot #n-1#}{2}=#n*(n-1)/2#",
+          "a": "n*(n-1)/2"
+        },
+        {
+          "do": "Kalikan koefisiennya",
+          "skill": "a_mulmulti",
+          "ask": "Berapa koefisien akhirnya?",
+          "why": "Setiap pasangan memberi faktor $#a#^2$.",
+          "line": "#n*(n-1)/2#\\cdot #a**2#=#n*(n-1)*a**2/2#",
+          "a": "n*(n-1)*a**2/2"
+        }
+      ],
+      "params": {
+        "n": "5..10",
+        "a": "2..4"
+      },
+      "first": {
+        "n": 5,
+        "a": 2
+      },
+      "work": {
+        "vals": {
+          "N": "n*(n-1)/2",
+          "k": "n*(n-1)*a**2/2"
+        }
+      }
+    }
+  ]
+}

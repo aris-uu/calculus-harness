@@ -1,0 +1,101 @@
+{
+  "owner": "m_der3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan persamaan garis yang menyinggung kurva $y=x^2+#b#$ saat $x=-#a#$.",
+      "ans": "-2*a*x+b-a**2",
+      "bad": {
+        "-2*a*x+b+3*a**2": [
+          "c_line_pt",
+          "Kemiringannya sudah pas. Selisih $x-(-#a#)$ sama dengan $x+#a#$.",
+          [
+            "t_at",
+            "t_pow",
+            "b_eval_neg"
+          ]
+        ],
+        "-2*a*x+b-3*a**2": [
+          "b_eval_neg",
+          "Kemiringannya sudah pas. Saat mencari tinggi titik, kuadratkan seluruh $(-#a#)$.",
+          [
+            "t_at",
+            "t_pow",
+            "c_line_pt"
+          ]
+        ],
+        "-2*a": [
+          "t_tangent",
+          "Itu kemiringan garis. Gunakan juga titik pada kurva untuk menulis persamaannya.",
+          [
+            "t_at",
+            "t_pow"
+          ]
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari tinggi titik",
+          "skill": "b_eval_neg",
+          "ask": "Berapa nilai fungsi di titik itu?",
+          "why": "Kuadrat bilangan negatif bernilai positif.",
+          "line": "y_0=(-#a#)^2+#b#=#a**2+b#",
+          "a": "a**2+b",
+          "l": "y_0 ="
+        },
+        {
+          "do": "Turunkan fungsi",
+          "skill": "t_pow",
+          "ask": "Apa turunan fungsi ini?",
+          "why": "Suku tetap tidak mengubah kemiringan.",
+          "a": "2*x",
+          "l": "y' ="
+        },
+        {
+          "do": "Cari kemiringan",
+          "skill": "t_at",
+          "ask": "Berapa nilai turunan di titik itu?",
+          "why": "Kemiringan garis singgung sama dengan turunan di titik singgung.",
+          "line": "m=2(-#a#)=#-2*a#",
+          "a": "-2*a",
+          "l": "m ="
+        },
+        {
+          "do": "Pakai bentuk titik-kemiringan",
+          "skill": "c_line_pt",
+          "ask": "Bagaimana persamaan garisnya?",
+          "why": "Rumusnya $y-y_0=m(x-x_0)$.",
+          "line": "y-#a**2+b#=-#2*a#(x+#a#)"
+        },
+        {
+          "do": "Pisahkan tinggi garis",
+          "skill": "t_tangent",
+          "ask": "Apa hasilnya setelah dirapikan?",
+          "why": "Buka kurung lalu tambah kedua ruas dengan $#a**2+b#$.",
+          "a": "-2*a*x+b-a**2",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      },
+      "where": "a**2>b",
+      "work": {
+        "vals": {
+          "f(x)": "x**2+b",
+          "f'(x)": "2*x",
+          "m": "-2*a",
+          "y": "-2*a*x+b-a**2"
+        }
+      }
+    }
+  ]
+}

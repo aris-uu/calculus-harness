@@ -2,91 +2,156 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { prepare } from "../src/data.ts";
-import { CALIB_BANDS, CalibController, CompassController, XRayController, snapshot } from "../src/proto-engines.ts";
+import { area, bands, OnboardingController, presetFromDemo, type Ratings } from "../src/proto-engines.ts";
+import type { Outcome } from "../src/engine.ts";
 
-const loadRealGraph = () => prepare(JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
+const graph = prepare(JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
+const school = presetFromDemo({ activity: "school", stage: "smp" });
+const calculus = presetFromDemo({ activity: "college", stage: "calculus" });
+const returning = presetFromDemo({ activity: "graduate", stage: "post", frequency: "long" });
 
-test("CompassController scopes basics below calculus, finishes within 9 Qs, and checks unchecked topics", () => {
-  const g = loadRealGraph();
-  const basics = new CompassController(g, "basics", 42);
-  const calc = new CompassController(g, "calculus", 42);
-  assert.ok(basics.scopeCount < 160, `basics too big: ${basics.scopeCount}`);
-  assert.ok(calc.scopeCount > 400, `calculus too small: ${calc.scopeCount}`);
-
-  const q1 = basics.next();
-  assert.ok(q1);
-  assert.ok((g.byId.get(q1.uses[0])?.lv ?? 9) <= 1.6, `first compass question too hard: ${q1.q.id}`);
-
-  let steps = 0;
-  while (basics.next() && steps < 12) {
-    basics.answer(steps % 2 === 0 ? "right" : "wrong", { ms: 2500 });
-    steps++;
-  }
-  assert.ok(steps <= 9, `compass exceeded targetMax: ${steps}`);
-  assert.equal(basics.isDone, true);
-
-  const snap = snapshot(g, basics.events, 42);
-  const unchecked = basics.uncheckedTopics(snap);
-  assert.ok(unchecked.length > 0);
-  const before = basics.events.length;
-  const tp = basics.startTopicCheck(unchecked[0].id);
-  assert.ok(tp);
-  basics.answer("right", { ms: 1500 });
-  assert.equal(basics.events.length, before + 1);
+test("Survey presets reflect school, current calculus and a long break", () => {
+  assert.deepEqual(school, { frac: "can", alg: "unsure", fn: "new", trig: "new", diff: "new", int: "new" });
+  assert.deepEqual(calculus, { frac: "can", alg: "can", fn: "unsure", trig: "unsure", diff: "unsure", int: "new" });
+  assert.deepEqual(returning, { frac: "unsure", alg: "new", fn: "new", trig: "new", diff: "new", int: "new" });
+  assert.notDeepEqual(returning, presetFromDemo({ activity: "graduate", stage: "post", frequency: "often" }));
 });
 
-test("XRayController climbs on right, zooms into single checks on ambiguous miss, and isolates signed tag", () => {
-  const g = loadRealGraph();
+test("Reviewed ratings change routing without recording evidence", () => {
+  const advanced = Object.fromEntries(bands.map(id => [id, "can"])) as Ratings;
+  const c = new OnboardingController(graph, advanced);
+  const beginner = new OnboardingController(graph, returning);
+  const first = c.next()!;
+  assert.equal(c.next(), first);
+  assert.equal(c.events.length, 0);
+  assert.equal(c.engine.proved().size, 0);
+  assert.equal(c.snapshot().proved, 0);
+  assert.deepEqual(c.roughMap().ready, ["frac"]);
+  assert.ok(first.uses.some(id => graph.byId.get(id)!.lv >= 5));
+  assert.ok(beginner.next()!.uses.every(id => graph.byId.get(id)!.lv <= 2.4));
+});
 
-  // All-right climbs rungs upward.
-  const strong = new XRayController(g, 2, 77);
-  const startRung = strong.rung;
-  const p1 = strong.next();
-  assert.ok(p1);
-  strong.answer("right", { ms: 4000 });
-  assert.ok(strong.rung > startRung, `expected climb from ${startRung}, got ${strong.rung}`);
-
-  // Ambiguous skip on a compound question switches to isolate mode with single-skill checks.
-  const iso = new XRayController(g, 3, 77);
-  const cp = iso.next();
-  assert.ok(cp);
-  iso.answer("skip", { ms: 1000 });
-  if (cp.uses.length > 1) {
-    assert.equal(iso.mode, "isolate");
-    const single = iso.next();
-    assert.ok(single);
-    assert.equal(single.uses.length, 1);
-    iso.answer("wrong", { ms: 2000 });
-    assert.equal(iso.mode, "xray");
+test("Unchecked areas wait for strong prerequisites, including both branches before calculus", () => {
+  const c = new OnboardingController(graph, school);
+  function record(band: typeof bands[number], out: Outcome = "right") {
+    const id = graph.nodes.find(n => area(n) === band)!.id;
+    c.events.push({ q: id, uses: [id], out, guess: 0 });
   }
+  record("frac");
+  record("alg");
+  assert.deepEqual(c.roughMap(), {
+    strong: ["frac", "alg"], strengthen: [], ready: ["fn", "trig"], later: ["diff", "int"],
+  });
+  record("fn");
+  assert.deepEqual(c.roughMap().later, ["diff", "int"]);
+  record("trig");
+  assert.deepEqual(c.roughMap().ready, ["diff"]);
+  assert.deepEqual(c.roughMap().later, ["int"]);
+  record("diff");
+  assert.deepEqual(c.roughMap().ready, ["int"]);
+  record("diff", "wrong");
+  assert.deepEqual(c.roughMap().later, ["int"]);
+});
 
-  // Signed miss records blamed tag and credited passed skills in trace.
-  const signed = new XRayController(g, 3, 77);
-  const sp = signed.next();
-  assert.ok(sp);
-  if (sp.uses.length >= 2) {
-    signed.answer("wrong", { tag: sp.uses[0], passed: sp.uses.slice(1), ms: 5000 });
-    assert.equal(signed.trace[0].tag, sp.uses[0]);
-    assert.deepEqual(signed.trace[0].passed, sp.uses.slice(1));
+test("A gap in functions blocks derivatives and integrals even with strong trigonometry", () => {
+  const c = new OnboardingController(graph, calculus);
+  const skills = bands.map(band => graph.nodes.find(n => area(n) === band)!.id);
+  const [frac, alg, fn, trig] = skills;
+  c.events.push({ q: "combo", uses: [frac, alg, fn, trig], out: "wrong", tag: fn, passed: [frac, alg, trig], guess: 0 });
+  assert.deepEqual(c.roughMap(), {
+    strong: ["frac", "alg", "trig"], strengthen: ["fn"], ready: [], later: ["diff", "int"],
+  });
+});
+
+test("A fractions gap blocks unchecked areas even after a clean algebra result", () => {
+  const c = new OnboardingController(graph, school);
+  const frac = graph.nodes.find(n => area(n) === "frac")!.id;
+  const alg = graph.nodes.find(n => area(n) === "alg")!.id;
+  c.events.push({ q: frac, uses: [frac], out: "skip", guess: 0 }, { q: alg, uses: [alg], out: "right", guess: 0 });
+  assert.deepEqual(c.roughMap(), {
+    strong: ["alg"], strengthen: ["frac"], ready: [], later: ["fn", "trig", "diff", "int"],
+  });
+});
+
+test("Ambiguous misses and skips isolate a member of the real compound question", () => {
+  for (const out of ["wrong", "skip"] as const) {
+    const c = new OnboardingController(graph, school);
+    const p = c.next()!;
+    assert.ok(graph.combos.some(x => x.id === p.id));
+    c.answer(out, { ms: 4100 });
+    assert.equal(c.events[0].ms, 4100);
+    assert.equal(c.events[0].out, out);
+    const follow = c.next()!;
+    assert.equal(follow.uses.length, 1);
+    assert.ok(p.uses.includes(follow.uses[0]));
+    assert.equal(follow.combo, false);
   }
 });
 
-test("CalibController never proves skills from self-ratings alone, plans 4..6 boundary Qs, and drops on upper miss", () => {
-  const g = loadRealGraph();
-  const c = new CalibController(g, { frac: "can", alg: "can", fn: "unsure", trig: "unsure", diff: "new", int: "new" }, 101);
-  const before = snapshot(g, c.events, 101);
-  assert.equal(before.provedCount, 0, "self-rating alone must not mark anything proved");
-  assert.ok(c.queue.length >= 4 && c.queue.length <= 6, `unexpected boundary plan size: ${c.queue.length}`);
+function finish(c: OnboardingController, outcomes: Outcome[]) {
+  const before = c.events.length;
+  while (c.next()) {
+    const p = c.next()!;
+    assert.ok(["input", "mc"].includes(p.q.kind));
+    assert.ok(p.q.n > 0);
+    assert.ok(!c.events.some(e => e.q === p.q.id));
+    c.answer(outcomes[c.count % outcomes.length]);
+    assert.ok(c.events.length - before <= 12);
+  }
+  assert.ok(c.isDone);
+  assert.deepEqual(c.events, c.engine.events);
+  const map = c.roughMap();
+  assert.deepEqual(Object.values(map).flat().sort(), [...bands].sort());
+  if (map.ready.includes("int")) assert.ok(map.strong.includes("diff"));
+  return c.events.length - before;
+}
 
-  const first = c.next();
-  assert.ok(first);
-  const initialTotal = c.totalPlanned;
-  c.answer("wrong", { ms: 3000 });
-  assert.ok(c.totalPlanned >= initialTotal && c.totalPlanned <= c.max);
+test("Short checks cover exactly six areas without inventing successes or gaps", () => {
+  for (const out of ["right", "wrong", "skip"] as const) {
+    const c = new OnboardingController(graph, calculus);
+    const count = finish(c, [out]);
+    assert.ok(count >= 6 && count <= 7);
+    const map = c.roughMap();
+    if (out === "right") {
+      assert.deepEqual(map.strengthen, []);
+      for (const id of c.events.flatMap(e => e.uses)) assert.ok(map.strong.includes(area(graph.byId.get(id)!)));
+    } else {
+      assert.deepEqual(map.strong, []);
+      assert.ok(map.strengthen.length > 0);
+      for (const e of c.events.filter(e => e.uses.length === 1)) {
+        assert.ok(map.strengthen.includes(area(graph.byId.get(e.uses[0])!)));
+      }
+    }
+  }
+});
 
-  while (c.next()) c.answer("right", { ms: 2000 });
-  assert.equal(c.isDone, true);
-  assert.equal(c.comparison().length, CALIB_BANDS.length);
-  const after = snapshot(g, c.events, 101);
-  assert.ok(after.provedCount > 0 || after.missedCount > 0);
+test("A tagged error credits passed members and keeps the gap out of strong areas", () => {
+  const c = new OnboardingController(graph, calculus);
+  const [tag, ...passed] = c.next()!.uses;
+  c.answer("wrong", { tag, passed });
+  assert.deepEqual(c.events[0].passed, passed);
+  assert.equal(c.events[0].tag, tag);
+  const map = c.roughMap();
+  const gap = area(graph.byId.get(tag)!);
+  assert.ok(map.strengthen.includes(gap));
+  for (const id of passed) {
+    const other = area(graph.byId.get(id)!);
+    if (other !== gap) assert.ok(map.strong.includes(other));
+  }
+});
+
+test("Daily and full checks retain earlier evidence, avoid repeats and span topics", () => {
+  const c = new OnboardingController(graph, school);
+  finish(c, ["right", "skip", "wrong"]);
+  const initial = [...c.events];
+  c.startDailyBatch();
+  assert.equal(c.count, 0);
+  assert.equal(finish(c, ["right", "wrong"]), 3);
+  c.startFullProfile();
+  assert.equal(c.count, 0);
+  assert.equal(finish(c, ["right", "wrong", "right"]), 12);
+  assert.deepEqual(c.events.slice(0, initial.length), initial);
+  const deeper = c.events.slice(-12).flatMap(e => e.uses.map(id => area(graph.byId.get(id)!)));
+  assert.ok(new Set(deeper).size >= 4);
+  assert.ok(c.snapshot().proved > 0);
 });

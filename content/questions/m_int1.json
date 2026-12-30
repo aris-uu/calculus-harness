@@ -1,0 +1,88 @@
+{
+  "owner": "m_int1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\int_{#a#}^{#b#}x^2\\,dx$?",
+      "ans": "(b**3-a**3)/3",
+      "bad": {
+        "b**3/3": [
+          "i_ftc2",
+          "Batas atas sudah masuk. Kurangi juga dengan nilai di batas bawah.",
+          [
+            "p_anti_gen",
+            "a_pow"
+          ]
+        ],
+        "(b**3+a**3)/3": [
+          "i_ftc2",
+          "Kedua nilai batas sudah ada. Nilai di batas bawah perlu dikurangkan.",
+          [
+            "p_anti_gen",
+            "a_pow"
+          ]
+        ],
+        "b**3-a**3": [
+          "p_anti_gen",
+          "Pangkatnya sudah naik. Bagi dengan pangkat yang baru.",
+          [
+            "i_ftc2",
+            "a_pow"
+          ]
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Cari antiturunan",
+          "skill": "p_anti_gen",
+          "ask": "Apa antiturunan $x^2$ tanpa konstanta?",
+          "why": "Naikkan pangkat menjadi tiga lalu bagi tiga.",
+          "a": "x**3/3",
+          "l": "F(x) ="
+        },
+        {
+          "do": "Masukkan kedua batas",
+          "skill": "i_ftc2",
+          "ask": "Nilai mana yang dikurangkan?",
+          "why": "Nilai di batas atas dikurangi nilai di batas bawah.",
+          "line": "F(#b#)-F(#a#)=\\frac{#b#^3}{3}-\\frac{#a#^3}{3}"
+        },
+        {
+          "do": "Hitung kedua kubik",
+          "skill": "a_pow",
+          "ask": "Berapa hasil tiap pangkat?",
+          "why": "Pangkat tiga berarti tiga faktor yang sama.",
+          "line": "\\frac{#b**3#}{3}-\\frac{#a**3#}{3}"
+        },
+        {
+          "do": "Kurangi pecahan",
+          "skill": "a_fr_add",
+          "ask": "Berapa nilai integralnya?",
+          "why": "Penyebut sama, jadi cukup kurangi pembilangnya.",
+          "line": "\\frac{#b**3#-#a**3#}{3}=#(b**3-a**3)/3#",
+          "a": "(b**3-a**3)/3"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 5
+      },
+      "work": {
+        "vals": {
+          "F(x)": "x**3/3"
+        },
+        "integral": [
+          "x**2",
+          "x",
+          "a",
+          "b"
+        ]
+      }
+    }
+  ]
+}

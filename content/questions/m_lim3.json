@@ -1,0 +1,90 @@
+{
+  "owner": "m_lim3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(#2*a#x)}{-#2*b#x}$?",
+      "ans": "-a/b",
+      "bad": {
+        "a/b": [
+          "a_neg_div",
+          "Besar pecahannya sudah pas. Penyebut punya tanda minus.",
+          [
+            "l_sinx",
+            "l_laws",
+            "a_fr_simp"
+          ]
+        ],
+        "-1/(2*b)": [
+          "l_sinx",
+          "Agar limit sinusnya satu, penyebut di bawah sinus perlu sama dengan sudutnya.",
+          [
+            "a_neg_div"
+          ]
+        ],
+        "-b/a": [
+          "l_laws",
+          "Coba kalikan lagi pecahan di luar dengan $\\frac{\\sin(#2*a#x)}{#2*a#x}$. Apakah penyebutnya cocok?",
+          [
+            "l_sinx",
+            "a_neg_div",
+            "a_fr_simp"
+          ]
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Samakan sudut dan penyebut",
+          "skill": "l_laws",
+          "ask": "Faktor apa yang perlu di luar?",
+          "why": "Penyebut baru di bawah sinus harus sama dengan sudutnya.",
+          "line": "\\frac{#2*a#}{-#2*b#}\\cdot\\frac{\\sin(#2*a#x)}{#2*a#x}",
+          "a": "-a/b"
+        },
+        {
+          "do": "Ambil limit sinus",
+          "skill": "l_sinx",
+          "ask": "Berapa limit faktor kedua?",
+          "why": "Saat $u$ menuju nol, $\\sin u/u$ menuju satu.",
+          "line": "\\lim_{x\\to0}\\frac{\\sin(#2*a#x)}{#2*a#x}=1",
+          "a": "1"
+        },
+        {
+          "do": "Tentukan tandanya",
+          "skill": "a_neg_div",
+          "ask": "Apa tanda hasil baginya?",
+          "why": "Bilangan positif dibagi bilangan negatif hasilnya negatif.",
+          "line": "-\\frac{#2*a#}{#2*b#}\\cdot1"
+        },
+        {
+          "do": "Sederhanakan pecahan",
+          "skill": "a_fr_simp",
+          "ask": "Berapa limit akhirnya?",
+          "why": "Bagi atas dan bawah dengan faktor persekutuan terbesarnya.",
+          "a": "-a/b",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "where": "a<b",
+      "work": {
+        "vals": {
+          "L": "-a/b"
+        },
+        "limit": [
+          "sin(2*a*x)/(-2*b*x)",
+          "x",
+          "0"
+        ]
+      }
+    }
+  ]
+}

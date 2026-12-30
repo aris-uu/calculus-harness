@@ -1,0 +1,101 @@
+{
+  "owner": "m_der2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y=(#a#-x)(x^2+#b#)$. Gabungkan suku sejenis.",
+      "ans": "-3*x**2+2*a*x-b",
+      "bad": {
+        "-3*x**2+2*a*x+b": [
+          "b_dist_neg",
+          "Suku kuadratnya sudah pas. Minus di depan kurung juga berlaku untuk $#b#$.",
+          [
+            "t_lin",
+            "t_prod"
+          ]
+        ],
+        "-(x**2+b)": [
+          "t_prod",
+          "Itu bagian saat faktor pertama diturunkan. Tambahkan bagian saat faktor kedua diturunkan.",
+          [
+            "t_lin",
+            "b_dist_neg"
+          ]
+        ],
+        "2*x*(a-x)": [
+          "t_prod",
+          "Kamu baru menurunkan faktor kedua. Faktor pertama juga berubah terhadap $x$.",
+          [
+            "t_lin"
+          ]
+        ],
+        "-2*x**2+2*a*x-b": [
+          "b_like",
+          "Konstantanya sudah pas. Gabungkan $-x^2$ dan $-2x^2$.",
+          [
+            "t_prod",
+            "t_lin",
+            "b_dist_neg"
+          ]
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan faktor pertama",
+          "skill": "t_lin",
+          "ask": "Berapa turunan selisihnya?",
+          "why": "Konstanta punya turunan nol.",
+          "line": "(#a#-x)'=-1",
+          "a": "-1"
+        },
+        {
+          "do": "Turunkan faktor kedua",
+          "skill": "t_lin",
+          "ask": "Berapa turunan jumlahnya?",
+          "why": "Suku kuadrat memberi $2x$ dan suku tetap hilang.",
+          "line": "(x^2+#b#)'=2x",
+          "a": "2*x"
+        },
+        {
+          "do": "Pakai aturan hasil kali",
+          "skill": "t_prod",
+          "ask": "Bagaimana kedua bagian digabung?",
+          "why": "Turunkan satu faktor setiap kali, lalu jumlahkan.",
+          "line": "y'=-(x^2+#b#)+(#a#-x)2x"
+        },
+        {
+          "do": "Buka kedua kurung",
+          "skill": "b_dist_neg",
+          "ask": "Bagaimana tanda setiap suku?",
+          "why": "Minus di depan kurung mengubah kedua tanda.",
+          "line": "y'=-x^2-#b#+#2*a#x-2x^2"
+        },
+        {
+          "do": "Gabungkan suku kuadrat",
+          "skill": "b_like",
+          "ask": "Berapa hasil akhirnya?",
+          "why": "Koefisien suku kuadratnya $-1$ dan $-2$.",
+          "a": "-3*x**2+2*a*x-b",
+          "l": "y' ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "y": "(a-x)*(x**2+b)",
+          "y'": "-3*x**2+2*a*x-b"
+        }
+      }
+    }
+  ]
+}

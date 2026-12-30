@@ -1,0 +1,114 @@
+{
+  "owner": "m_app3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kebun persegi panjang menempel pada tembok di satu sisi. Pagar sepanjang $#4*a#$ m menutup tiga sisi lainnya. Berapa luas terbesar dalam meter persegi?",
+      "ans": "2*a**2",
+      "bad": {
+        "a": [
+          "d_area",
+          "Itu lebar kebun. Kalikan dengan panjang sisi yang sejajar tembok.",
+          [
+            "p_opt",
+            "p_crit",
+            "t_lin",
+            "b_eq1"
+          ]
+        ],
+        "a**2": [
+          "p_opt_constraint",
+          "Itu luas persegi jika empat sisi dipagari. Sisi di tembok tidak perlu pagar.",
+          [
+            "d_area"
+          ]
+        ],
+        "3*a**2": [
+          "p_opt_constraint",
+          "Lebarnya sudah pas. Ada dua sisi selebar itu yang memakai pagar.",
+          [
+            "d_area",
+            "p_crit",
+            "t_lin",
+            "b_eq1"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tentukan panjang",
+          "skill": "p_opt_constraint",
+          "ask": "Jika lebarnya $x$, berapa panjang kebun?",
+          "why": "Dua sisi tegak lurus tembok masing-masing memakai pagar sepanjang $x$.",
+          "line": "p=#4*a#-2x",
+          "a": "4*a-2*x",
+          "l": "p ="
+        },
+        {
+          "do": "Tulis luas kebun",
+          "skill": "d_area",
+          "ask": "Berapa luas sebagai fungsi lebar?",
+          "why": "Luas persegi panjang sama dengan lebar kali panjang.",
+          "line": "A(x)=x(#4*a#-2x)=#4*a#x-2x^2",
+          "a": "4*a*x-2*x**2",
+          "l": "A(x) ="
+        },
+        {
+          "do": "Turunkan luas",
+          "skill": "t_lin",
+          "ask": "Berapa turunan luasnya?",
+          "why": "Turunan $-2x^2$ adalah $-4x$.",
+          "a": "4*a-4*x",
+          "l": "A'(x) ="
+        },
+        {
+          "do": "Cari titik kritis",
+          "skill": "p_crit",
+          "ask": "Kapan turunan luas nol?",
+          "why": "Di puncak parabola, garis singgung mendatar.",
+          "line": "#4*a#-4x=0"
+        },
+        {
+          "do": "Cari lebarnya",
+          "skill": "b_eq1",
+          "ask": "Berapa lebar di puncak?",
+          "why": "Bagi kedua ruas dengan empat setelah memisahkan suku yang memuat $x$.",
+          "line": "4x=#4*a#\\quad\\Rightarrow\\quad x=#a#",
+          "a": "a",
+          "l": "x ="
+        },
+        {
+          "do": "Pastikan luas terbesar",
+          "skill": "p_opt",
+          "ask": "Mengapa titik ini maksimum?",
+          "why": "Parabolanya terbuka ke bawah dan lebarnya ada di dalam rentang yang mungkin.",
+          "line": "A''(x)=-4<0,\\quad 0<#a#<#2*a#"
+        },
+        {
+          "do": "Hitung luasnya",
+          "skill": "d_area",
+          "ask": "Berapa luas kebun itu?",
+          "why": "Masukkan lebar tadi ke rumus luas.",
+          "line": "A(#a#)=#a#(#4*a#-#2*a#)=#2*a**2#",
+          "a": "2*a**2",
+          "l": "A(#a#) ="
+        }
+      ],
+      "params": {
+        "a": "3..14"
+      },
+      "first": {
+        "a": 3
+      },
+      "work": {
+        "vals": {
+          "p": "4*a-2*x",
+          "A(x)": "4*a*x-2*x**2",
+          "A'(x)": "4*a-4*x",
+          "x": "a",
+          "A(#a#)": "2*a**2"
+        }
+      }
+    }
+  ]
+}

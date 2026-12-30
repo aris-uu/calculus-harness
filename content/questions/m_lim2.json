@@ -1,0 +1,97 @@
+{
+  "owner": "m_lim2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{x\\to #b**2#}\\dfrac{\\sqrt{x}-#b#}{#a#(x-#b**2#)}$?",
+      "ans": "1/(2*a*b)",
+      "bad": {
+        "1/(2*b)": [
+          "b_rat_simp",
+          "Akar dan konstanta sudah dijumlahkan. Faktor $#a#$ di penyebut tetap ikut.",
+          [
+            "l_conj",
+            "l_subst"
+          ]
+        ],
+        "1/(a*(b**2+b))": [
+          "l_subst",
+          "Penyebutnya masih memuat akar. Berapa nilai $\\sqrt{#b**2#}$?",
+          [
+            "l_conj",
+            "b_rat_simp"
+          ]
+        ],
+        "2*b/a": [
+          "b_rat_simp",
+          "Setelah dicoret, bentuk sekawan tetap di penyebut.",
+          [
+            "b_conj",
+            "l_subst"
+          ]
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Coba substitusi",
+          "skill": "l_conj",
+          "ask": "Apa bentuk awalnya?",
+          "why": "Akar di atas bernilai $#b#$, jadi kedua bagian nol.",
+          "line": "\\frac{#b#-#b#}{#a#(#b**2#-#b**2#)}\\ \\to\\ \\frac00"
+        },
+        {
+          "do": "Pilih sekawannya",
+          "skill": "b_conj",
+          "ask": "Apa pasangan pembilangnya?",
+          "why": "Ganti tanda di antara kedua suku.",
+          "line": "\\sqrt{x}+#b#",
+          "a": "sqrt(x)+b"
+        },
+        {
+          "do": "Kalikan dengan sekawan",
+          "skill": "b_diffsq",
+          "ask": "Apa bentuk pecahannya sekarang?",
+          "why": "Kalikan atas dan bawah dengan bentuk yang sama agar pembilang jadi selisih kuadrat.",
+          "line": "\\frac{x-#b**2#}{#a#(x-#b**2#)(\\sqrt{x}+#b#)}"
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "ask": "Apa yang tersisa?",
+          "why": "Di sekitar $#b**2#$, faktor $x-#b**2#$ boleh dicoret selama tidak nol.",
+          "line": "\\frac{1}{#a#(\\sqrt{x}+#b#)}",
+          "a": "1/(a*(sqrt(x)+b))"
+        },
+        {
+          "do": "Masukkan batasnya",
+          "skill": "l_subst",
+          "ask": "Berapa limitnya?",
+          "why": "Penyebut yang baru tidak nol.",
+          "line": "\\frac1{#a#(#b#+#b#)}=#1/(2*a*b)#",
+          "a": "1/(2*a*b)",
+          "l": "L ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "where": "a<b",
+      "work": {
+        "vals": {
+          "L": "1/(2*a*b)"
+        },
+        "limit": [
+          "(sqrt(x)-b)/(a*(x-b**2))",
+          "x",
+          "b**2"
+        ]
+      }
+    }
+  ]
+}

@@ -27,7 +27,7 @@ export function recommend(g: Graph, l: PlanningLearner): Recommendation[] {
   const e = l.planning, events = e?.events ?? [];
   const sparse = events.length > 0 && events.length < 5;
   const right = events.some(x => x.out === "right");
-  const cap = Math.max(0, ...events.flatMap(x => x.uses.map(k => g.byId.get(k)?.lv ?? 0))) + 0.6;
+  const maxTestedLv = Math.max(0, ...events.flatMap(x => x.uses.map(k => g.byId.get(k)?.lv ?? 0)));
   const eligible = g.nodes.filter(n => !isAtomic(n) && n.auto?.probe !== false && !e?.hidden.has(n.topic)
     && n.qs.some(q => q.n > 0) && !planReady(g, l, n.id) && (!e?.directRight.has(n.id) || e.gaps.has(n.id)));
   const candidates = new Map(eligible.map(n => [n.id, n]));
@@ -38,7 +38,7 @@ export function recommend(g: Graph, l: PlanningLearner): Recommendation[] {
   function add(id: string, tier: Recommendation["tier"], why: Why) {
     const n = candidates.get(id), old = ranked.get(id);
     if (!n || (old && old.tier <= tier)) return;
-    if (sparse && !confirmed(id) && (right ? n.lv > cap : !foundations.has(n.topic))) return;
+    if (sparse && !confirmed(id) && (right ? n.lv > maxTestedLv + 0.6 : !foundations.has(n.topic))) return;
     const opens = max ? Math.log1p(g.opens.get(id) ?? 0) / max : 0;
     const score = 4 * +direct(id) + 2 * +confirmed(id) + (1 - l.p(id)) + 0.5 * opens - 0.2 * n.lv;
     ranked.set(id, { id, tier, why, score });
@@ -51,7 +51,10 @@ export function recommend(g: Graph, l: PlanningLearner): Recommendation[] {
       if (gaps.length) for (const skill of gaps) add(skill, tier, { t: "blocked", skill, by: id });
       else add(id, tier, { t: "gap" });
     } else if (hard(n).every(k => planReady(g, l, k))) {
-      add(id, l.p(id) < 0.5 ? 3 : 4, { t: "next", topic });
+      // A distant skill can have a low prior solely because of its level.
+      const nearTest = events.length > 0 && n.lv <= maxTestedLv + 1.5;
+      const priority = l.p(id) < 0.5 && (e?.missed.has(id) || direct(id) || nearTest);
+      add(id, priority ? 3 : 4, { t: "next", topic });
     }
   }
   return [...ranked.values()].sort((a, b) => a.tier - b.tier || b.score - a.score).map(({ id, tier, why }) => ({ id, tier, why }));

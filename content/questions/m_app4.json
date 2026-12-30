@@ -1,0 +1,94 @@
+{
+  "owner": "m_app4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f'(x)=#2*a#x-#2*a+b#$ dan $f(1)=#a#$. Tentukan $f(x)$.",
+      "ans": "a*x**2-(2*a+b)*x+2*a+b",
+      "bad": {
+        "a*x**2-(2*a+b)*x+a": [
+          "p_ivp",
+          "Turunannya cocok. Coba masukkan $x=1$ untuk memeriksa syarat awal.",
+          [
+            "p_anti_gen"
+          ]
+        ],
+        "a*x**2-(2*a+b)*x-b": [
+          "a_neg_sub",
+          "Bagian yang memuat $x$ sudah pas. Mengurangi $-#a+b#$ sama dengan menambah $#a+b#$.",
+          [
+            "p_anti_gen",
+            "b_eval"
+          ]
+        ],
+        "2*a*x**2-(2*a+b)*x+a+b": [
+          "p_anti_gen",
+          "Syarat awalnya cocok. Saat pangkat naik jadi dua, koefisiennya perlu dibagi dua.",
+          [
+            "p_ivp",
+            "b_eval"
+          ]
+        ]
+      },
+      "labels": [
+        "$f(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari antiturunan",
+          "skill": "p_anti_gen",
+          "ask": "Fungsi apa yang punya turunan itu?",
+          "why": "Naikkan pangkat satu lalu bagi dengan pangkat baru. Sertakan konstanta.",
+          "line": "f(x)=#a#x^2-#2*a+b#x+C",
+          "a": "a*x**2-(2*a+b)*x+C"
+        },
+        {
+          "do": "Masukkan nilai awal",
+          "skill": "b_eval",
+          "ask": "Apa persamaannya saat $x=1$?",
+          "why": "Syarat awal memberi nilai fungsi di titik itu.",
+          "line": "#a#=#a#(1)^2-#2*a+b#(1)+C"
+        },
+        {
+          "do": "Gabungkan bilangan",
+          "skill": "b_eval",
+          "ask": "Berapa bagian tetap di kanan?",
+          "why": "Kurangi $#a#$ dengan $#2*a+b#$.",
+          "line": "#a#=-#a+b#+C"
+        },
+        {
+          "do": "Cari konstanta",
+          "skill": "a_neg_sub",
+          "ask": "Berapa nilai konstanta?",
+          "why": "Kurangi kedua ruas dengan bilangan negatif yang sama.",
+          "line": "C=#a#-(-#a+b#)=#2*a+b#",
+          "a": "2*a+b",
+          "l": "C ="
+        },
+        {
+          "do": "Tulis fungsi lengkap",
+          "skill": "p_ivp",
+          "ask": "Apa fungsi yang memenuhi syarat awal?",
+          "why": "Ganti konstanta dengan nilai yang baru kamu dapat.",
+          "a": "a*x**2-(2*a+b)*x+2*a+b",
+          "l": "f(x) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "f'(x)": "2*a*x-(2*a+b)",
+          "C": "2*a+b",
+          "f(x)": "a*x**2-(2*a+b)*x+2*a+b"
+        }
+      }
+    }
+  ]
+}

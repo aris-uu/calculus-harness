@@ -85,6 +85,22 @@ test("no screen works the first test out for itself", () => {
   for (const f of ["results", "graph", "progress", "topics", "skill", "papers", "home", "parts", "learning"]) assert.doesNotMatch(readFileSync(new URL(`../src/${f}.ts`, import.meta.url), "utf8"), /new Engine|engine\.ts/, f);
 });
 
+test("five correct arithmetic answers keep distant calculus behind the next basics", async () => {
+  const ids = ["a_add", "a_mulfact", "a_divfact", "a_neg_order", "a_fr_mean"];
+  await person("arithmetic", ids.map(id => ({ q: id + ".1", uses: [id], out: "right", guess: 0.03, ms: 20000 })));
+  const l = await learner(g), first = recommend(g, l)[0].id;
+  assert.equal(l.start()[0], first);
+  assert.notEqual(first, "i_mass1");
+  assert.ok(g.byId.get(first)!.lv < 5, first);
+
+  // Reproduce the old frontier even when the curriculum adds new prerequisites.
+  const mass = g.byId.get("i_mass1")!;
+  const known = new Set(mass.req);
+  const ranked = recommend(g, { ...l, known: id => known.has(id) || l.known(id),
+    p: id => id === mass.id ? 0.1 : l.p(id) });
+  assert.equal(ranked.find(r => r.id === mass.id)?.tier, 4);
+});
+
 test("confirmed fraction gaps come before algebra on both screens", async () => {
   const ids = ["a_divfact", "a_mulmulti", "a_neg_order", "a_fr_mean", "a_fr_mean", "b_like", "b_like"];
   await person("fractions", ids.map((id, i) => ({ q: id + ".1", uses: [id], out: i < 3 ? "right" : "wrong", guess: 0.03 })));
@@ -99,7 +115,8 @@ test("confirmed fraction gaps come before algebra on both screens", async () => 
 test("Pelajari opens the selected speed trick even with a gap under it", async () => {
   await person("trick", [{ q: "a_add.1", uses: ["a_add"], out: "wrong", guess: 0.03 }]);
   const id = "a_ns_pair10", l = await learner(g);
-  assert.ok(l.gaps(id).includes("a_place"));
+  const add = g.byId.get("a_add")!;
+  assert.deepEqual(l.gaps(id), [add.soft?.includes("a_place") ? "a_add" : "a_place"]);
   assert.ok(!l.start().includes(id));
   const s = await startSession(g, { t: "skill", id });
   assert.ok(s.now?.t === "learn" && s.now.skill === id);

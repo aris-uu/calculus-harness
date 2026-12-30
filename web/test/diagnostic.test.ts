@@ -105,6 +105,29 @@ test("I1b: a single 2-option MC coin flip (guess = 0.4) places zero skills", () 
   assert.equal(l.status("b_eq_paren"), "unsure");
 });
 
+test("a single foundational miss cannot mark hundreds of descendants missing", () => {
+  for (const id of ["a_place", "a_equals", "a_compare"]) {
+    const { l } = checkCoreInvariants(id, [mk(id, "wrong")]);
+    const missing = nonAtomic.filter(n => n.id !== id && l.status(n.id) === "missing");
+    assert.equal(missing.length, 0, id);
+  }
+});
+
+test("foundational slips have limited reach through hard prerequisites in the authored graph", () => {
+  const { nodes } = JSON.parse(readFileSync(new URL("../../content/curriculum.json", import.meta.url), "utf8"));
+  const children = new Map<string, string[]>();
+  for (const n of nodes) for (const parent of n.req) {
+    if (n.soft?.includes(parent)) continue;
+    if (!children.has(parent)) children.set(parent, []);
+    children.get(parent)!.push(n.id);
+  }
+  for (const id of ["a_place", "a_equals", "a_compare", "a_neg_mul_sign", "b_eq_sol"]) {
+    const reached = new Set([id]);
+    for (const parent of reached) for (const child of children.get(parent) ?? []) reached.add(child);
+    assert.ok(reached.size - 1 < 300, `${id}: ${reached.size - 1} hard descendants`);
+  }
+});
+
 test("I2: zero right answers place nothing; an unsure single miss never cascades missing across the graph", () => {
   for (const [label, events] of [
     ["1wrong_a_add", [mk("a_add", "wrong")]],

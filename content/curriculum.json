@@ -454,7 +454,10 @@
       "conf": [],
       "topic": "whole",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_place"
+      ]
     },
     {
       "id": "a_round",
@@ -482,7 +485,10 @@
       "conf": [],
       "topic": "whole",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_place"
+      ]
     },
     {
       "id": "a_sub",
@@ -744,7 +750,10 @@
       "conf": [],
       "topic": "negative",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_compare"
+      ]
     },
     {
       "id": "a_neg_add",
@@ -798,7 +807,10 @@
       "kind": "skill",
       "auto": {
         "secs": 4
-      }
+      },
+      "soft": [
+        "a_neg_mul_sign"
+      ]
     },
     {
       "id": "a_neg_div",
@@ -1761,7 +1773,10 @@
       "conf": [],
       "topic": "linear",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_equals"
+      ]
     },
     {
       "id": "b_eq1",
@@ -1780,7 +1795,10 @@
       "kind": "skill",
       "auto": {
         "secs": 5
-      }
+      },
+      "soft": [
+        "b_eq_sol"
+      ]
     },
     {
       "id": "b_eq2",
@@ -2689,13 +2707,17 @@
         "b_fac_ds",
         "a_fr_simp",
         "b_rat_undef",
-        "b_rat_cancel"
+        "b_rat_cancel",
+        "a_fr_cancel"
       ],
       "lv": 3.6,
       "conf": [],
       "topic": "rational",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_fr_cancel"
+      ]
     },
     {
       "id": "b_rat_cancel",
@@ -4094,7 +4116,10 @@
       "conf": [],
       "topic": "geometry",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_sub"
+      ]
     },
     {
       "id": "d_perim",
@@ -5434,7 +5459,10 @@
       "conf": [],
       "topic": "logic",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_divis"
+      ]
     },
     {
       "id": "f_counter",
@@ -5743,13 +5771,19 @@
       "en": "0/0 limits by factoring",
       "req": [
         "l_form",
-        "b_rat_simp"
+        "b_rat_simp",
+        "b_fac_tri2",
+        "b_fac_cubes"
       ],
       "lv": 5.4,
       "conf": [],
       "topic": "limit",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "b_fac_tri2",
+        "b_fac_cubes"
+      ]
     },
     {
       "id": "l_conj",
@@ -5882,13 +5916,17 @@
       "req": [
         "l_form",
         "d_trig_fn",
-        "d_axis"
+        "d_axis",
+        "d_arc"
       ],
       "lv": 5.7,
       "conf": [],
       "topic": "limit_trig",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "d_arc"
+      ]
     },
     {
       "id": "l_trig2",
@@ -6316,13 +6354,17 @@
       "en": "Equation of the tangent line",
       "req": [
         "t_at",
-        "c_line_pt"
+        "c_line_pt",
+        "c_par"
       ],
       "lv": 5.4,
       "conf": [],
       "topic": "deriv_rules",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "c_par"
+      ]
     },
     {
       "id": "t_slopeat",
@@ -6797,13 +6839,17 @@
       "req": [
         "t_tangent",
         "t_powfr",
-        "a_sqrt_est"
+        "a_sqrt_est",
+        "a_estimate"
       ],
       "lv": 5.7,
       "conf": [],
       "topic": "linapprox",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_estimate"
+      ]
     },
     {
       "id": "t_diff",
@@ -6844,13 +6890,17 @@
       "req": [
         "t_diffable",
         "t_lin",
-        "b_poly_roots"
+        "b_poly_roots",
+        "b_fac_exp"
       ],
       "lv": 5.9,
       "conf": [],
       "topic": "extrema",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "b_fac_exp"
+      ]
     },
     {
       "id": "p_absmax",
@@ -6876,13 +6926,17 @@
       "req": [
         "p_crit",
         "b_ineq_poly",
-        "c_read_inc"
+        "c_read_inc",
+        "b_ineq_rat"
       ],
       "lv": 6.0,
       "conf": [],
       "topic": "extrema",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "b_ineq_rat"
+      ]
     },
     {
       "id": "p_concave",
@@ -6891,7 +6945,8 @@
       "en": "Concavity",
       "req": [
         "p_mono",
-        "t_high"
+        "t_high",
+        "b_ineq_rat"
       ],
       "lv": 6.2,
       "conf": [
@@ -6899,7 +6954,10 @@
       ],
       "topic": "extrema",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "b_ineq_rat"
+      ]
     },
     {
       "id": "p_inflect",
@@ -7229,13 +7287,17 @@
       "req": [
         "f_sigma_f",
         "d_area",
-        "c_fn_eval"
+        "c_fn_eval",
+        "l_atinf"
       ],
       "lv": 6.3,
       "conf": [],
       "topic": "riemann",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "l_atinf"
+      ]
     },
     {
       "id": "i_def",
@@ -7375,13 +7437,17 @@
       "en": "Symmetry of definite integrals",
       "req": [
         "i_ftc2",
-        "c_even"
+        "c_even",
+        "d_parity"
       ],
       "lv": 7.0,
       "conf": [],
       "topic": "mvtint",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "d_parity"
+      ]
     },
     {
       "id": "i_mvt",
@@ -7623,13 +7689,18 @@
       "en": "Point masses on a line",
       "req": [
         "a_fr_complex",
-        "c_coord"
+        "c_coord",
+        "f_sigma",
+        "i_def"
       ],
       "lv": 6.9,
       "conf": [],
       "topic": "mass",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "f_sigma"
+      ]
     },
     {
       "id": "i_rod",
@@ -7713,13 +7784,17 @@
       "en": "Logarithmic differentiation",
       "req": [
         "x_ln_d",
-        "t_implicit"
+        "t_implicit",
+        "e_log_split"
       ],
       "lv": 7.0,
       "conf": [],
       "topic": "lnexp",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "e_log_split"
+      ]
     },
     {
       "id": "x_inv",
@@ -7998,13 +8073,17 @@
       "req": [
         "e_inv",
         "b_exp_neg",
-        "b_sq"
+        "b_sq",
+        "x_exp_d"
       ],
       "lv": 6.6,
       "conf": [],
       "topic": "hyper",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "x_exp_d"
+      ]
     },
     {
       "id": "x_hyp_d",
@@ -13678,6 +13757,237 @@
         "e_log_pow",
         "b_exp_neg",
         "b_exp_fr"
+      ]
+    },
+    {
+      "id": "m_f1",
+      "uses": [
+        "f_sigma_f",
+        "f_seq",
+        "b_eval",
+        "a_fr_simp",
+        "f_sigma_p"
+      ]
+    },
+    {
+      "id": "m_f2",
+      "uses": [
+        "f_comb",
+        "f_fact",
+        "a_fr_cancel",
+        "a_mulmulti",
+        "f_binom"
+      ]
+    },
+    {
+      "id": "m_f3",
+      "uses": [
+        "f_det",
+        "b_foil",
+        "a_neg_sub",
+        "a_pow"
+      ]
+    },
+    {
+      "id": "m_lim1",
+      "uses": [
+        "l_form",
+        "l_factor",
+        "b_fac_tri",
+        "b_rat_simp",
+        "l_subst"
+      ]
+    },
+    {
+      "id": "m_lim2",
+      "uses": [
+        "l_conj",
+        "b_conj",
+        "b_diffsq",
+        "b_rat_simp",
+        "l_subst",
+        "a_fr_simp"
+      ]
+    },
+    {
+      "id": "m_lim3",
+      "uses": [
+        "l_sinx",
+        "l_laws",
+        "a_fr_simp",
+        "a_neg_div"
+      ]
+    },
+    {
+      "id": "m_lim4",
+      "uses": [
+        "l_atinf",
+        "l_asym",
+        "b_exp_quot",
+        "a_fr_simp",
+        "a_neg_div"
+      ]
+    },
+    {
+      "id": "m_der1",
+      "uses": [
+        "t_chain",
+        "t_sincos",
+        "t_pow",
+        "t_layers",
+        "a_neg_mul"
+      ]
+    },
+    {
+      "id": "m_der2",
+      "uses": [
+        "t_prod",
+        "t_lin",
+        "b_like",
+        "b_dist_neg"
+      ]
+    },
+    {
+      "id": "m_der3",
+      "uses": [
+        "t_tangent",
+        "t_at",
+        "t_pow",
+        "b_eval_neg",
+        "c_line_pt"
+      ]
+    },
+    {
+      "id": "m_der4",
+      "uses": [
+        "t_chain3",
+        "t_chain",
+        "t_pow",
+        "t_sincos"
+      ]
+    },
+    {
+      "id": "m_der5",
+      "uses": [
+        "t_linapprox",
+        "t_powfr",
+        "t_tangent",
+        "a_fr_add"
+      ]
+    },
+    {
+      "id": "m_app1",
+      "uses": [
+        "p_crit",
+        "t_lin",
+        "b_fac_tri",
+        "b_zero",
+        "b_eq1"
+      ]
+    },
+    {
+      "id": "m_app2",
+      "uses": [
+        "p_inflect",
+        "p_concave",
+        "t_high",
+        "t_lin",
+        "b_eq2"
+      ]
+    },
+    {
+      "id": "m_app3",
+      "uses": [
+        "p_opt",
+        "p_crit",
+        "t_lin",
+        "d_area",
+        "b_eq1",
+        "p_opt_constraint"
+      ]
+    },
+    {
+      "id": "m_app4",
+      "uses": [
+        "p_ivp",
+        "p_anti_gen",
+        "b_eval",
+        "a_neg_sub"
+      ]
+    },
+    {
+      "id": "m_int1",
+      "uses": [
+        "i_ftc2",
+        "p_anti_gen",
+        "a_fr_add",
+        "a_pow"
+      ]
+    },
+    {
+      "id": "m_int2",
+      "uses": [
+        "i_ftc1_chain",
+        "i_ftc1",
+        "t_chain",
+        "t_pow",
+        "b_exp_dist",
+        "b_exp_prod"
+      ]
+    },
+    {
+      "id": "m_int3",
+      "uses": [
+        "i_sub",
+        "t_diff",
+        "p_anti_gen",
+        "a_fr_mul"
+      ]
+    },
+    {
+      "id": "m_int4",
+      "uses": [
+        "i_area",
+        "i_ftc2",
+        "p_anti_gen",
+        "b_sq",
+        "a_fr_add"
+      ]
+    },
+    {
+      "id": "m_trc1",
+      "uses": [
+        "x_ln_d",
+        "t_chain",
+        "t_pow",
+        "b_rat_simp"
+      ]
+    },
+    {
+      "id": "m_trc2",
+      "uses": [
+        "x_exp_int",
+        "i_sub",
+        "t_diff",
+        "a_fr_mul"
+      ]
+    },
+    {
+      "id": "m_trc3",
+      "uses": [
+        "x_invtrig_d",
+        "t_chain",
+        "b_exp_dist",
+        "a_fr_simp"
+      ]
+    },
+    {
+      "id": "m_trc4",
+      "uses": [
+        "x_growth",
+        "e_log_val",
+        "a_fr_simp",
+        "b_eq1"
       ]
     }
   ],

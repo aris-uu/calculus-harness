@@ -1,0 +1,108 @@
+{
+  "owner": "m_app1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $f(x)=#2*x**3-3*(a+b)*x**2+6*a*b*x#$, berapa nilai $x$ terbesar di antara titik kritisnya?",
+      "ans": "b",
+      "bad": {
+        "a": [
+          "p_crit",
+          "Itu titik kritis yang lebih kecil. Cek faktor satunya.",
+          [
+            "t_lin",
+            "b_fac_tri",
+            "b_zero"
+          ]
+        ],
+        "-b": [
+          "b_eq1",
+          "Coba masukkan nilai itu ke $x-#b#$. Apakah hasilnya nol?",
+          [
+            "t_lin",
+            "b_fac_tri",
+            "b_zero"
+          ]
+        ],
+        "a+b": [
+          "b_zero",
+          "Itu jumlah kedua akar. Cari nilai yang membuat masing-masing faktor nol.",
+          [
+            "t_lin"
+          ]
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan tiap suku",
+          "skill": "t_lin",
+          "ask": "Berapa turunan fungsi ini?",
+          "why": "Pangkat jadi pengali lalu berkurang satu.",
+          "a": "6*x**2-6*(a+b)*x+6*a*b",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Cari nol turunan",
+          "skill": "p_crit",
+          "ask": "Persamaan apa yang perlu diselesaikan?",
+          "why": "Polinom punya turunan di semua titik. Bagi persamaan $f'(x)=0$ dengan enam.",
+          "line": "x^2-#a+b#x+#a*b#=0"
+        },
+        {
+          "do": "Faktorkan bentuk kuadrat",
+          "skill": "b_fac_tri",
+          "ask": "Dua faktor apa yang cocok?",
+          "why": "Cari dua bilangan yang jumlahnya $-#a+b#$ dan hasil kalinya $#a*b#$.",
+          "line": "(x-#a#)(x-#b#)=0"
+        },
+        {
+          "do": "Pisahkan kedua faktor",
+          "skill": "b_zero",
+          "ask": "Kapan hasil kalinya nol?",
+          "why": "Cukup salah satu faktor bernilai nol.",
+          "line": "x-#a#=0\\quad\\text{atau}\\quad x-#b#=0"
+        },
+        {
+          "do": "Cari kedua akar",
+          "skill": "b_eq1",
+          "ask": "Apa dua nilai yang mungkin?",
+          "why": "Tambah kedua ruas dengan bilangan yang dikurangkan.",
+          "line": "x=#a#\\quad\\text{atau}\\quad x=#b#"
+        },
+        {
+          "do": "Pilih yang terbesar",
+          "skill": "p_crit",
+          "ask": "Nilai mana yang lebih besar?",
+          "why": "Kedua akar memberi titik kritis dan $#b#>#a#$.",
+          "a": "b",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "where": "a<b",
+      "work": {
+        "vals": {
+          "f(x)": "2*x**3-3*(a+b)*x**2+6*a*b*x",
+          "f'(x)": "6*x**2-6*(a+b)*x+6*a*b"
+        },
+        "solve": [
+          "x",
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    }
+  ]
+}

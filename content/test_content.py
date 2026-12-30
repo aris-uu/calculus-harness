@@ -16,7 +16,7 @@ from studio_cli import preview
 
 ROOT = dsl.ROOT
 GOLDEN_COUNTS = dict(strands=11, topics=74, concepts=396, skills=297, atomicSkills=158,
-                     lessons=485, templates=1756, combos=84, exams=51, quizzes=8)
+                     lessons=485, templates=1780, combos=108, exams=51, quizzes=8)
 
 
 def cli(*args, data=None):

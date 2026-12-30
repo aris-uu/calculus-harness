@@ -1,0 +1,86 @@
+{
+  "owner": "m_f3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa determinan $\\begin{pmatrix}x+#a#&-#b#\\\\#b#&x-#a#\\end{pmatrix}$? Tulis dalam bentuk yang sudah dijabarkan.",
+      "ans": "x**2-a**2+b**2",
+      "bad": {
+        "x**2-a**2-b**2": [
+          "a_neg_sub",
+          "Hasil kali diagonal kedua negatif. Apa yang terjadi saat kamu menguranginya?",
+          [
+            "b_foil",
+            "a_pow"
+          ]
+        ],
+        "x**2+a**2+b**2": [
+          "b_foil",
+          "Tanda pada diagonal kedua sudah pas. Cek lagi $#a#\\cdot(-#a#)$.",
+          [
+            "f_det",
+            "a_neg_sub",
+            "a_pow"
+          ]
+        ],
+        "x**2-a**2+2*b": [
+          "a_pow",
+          "Coba hitung $#b#\\cdot #b#$ dengan perkalian.",
+          [
+            "f_det",
+            "a_neg_sub",
+            "b_foil"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kurangi hasil kali",
+          "skill": "f_det",
+          "ask": "Dua hasil kali mana yang dipakai?",
+          "why": "Determinan memakai diagonal utama dikurangi diagonal lainnya.",
+          "line": "(x+#a#)(x-#a#)-(-#b#)(#b#)"
+        },
+        {
+          "do": "Jabarkan kurung",
+          "skill": "b_foil",
+          "ask": "Apa hasil kali diagonal utama?",
+          "why": "Dua suku yang memuat $x$ saling menghapus.",
+          "line": "x^2-#a#x+#a#x-#a**2#=#x**2-a**2#",
+          "a": "x**2-a**2"
+        },
+        {
+          "do": "Kalikan diagonal kedua",
+          "skill": "a_pow",
+          "ask": "Berapa hasil kali dua entri lainnya?",
+          "why": "Satu faktor negatif dan satu positif.",
+          "line": "(-#b#)(#b#)=#-b**2#",
+          "a": "-b**2"
+        },
+        {
+          "do": "Kurangi bilangan negatif",
+          "skill": "a_neg_sub",
+          "ask": "Berapa determinannya?",
+          "why": "Mengurangi bilangan negatif sama dengan menambah lawannya.",
+          "line": "x^2-#a**2#-(-#b**2#)=#x**2-a**2+b**2#",
+          "a": "x**2-a**2+b**2",
+          "l": "D ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..7"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "where": "a<b",
+      "work": {
+        "vals": {
+          "D": "x**2-a**2+b**2"
+        }
+      }
+    }
+  ]
+}

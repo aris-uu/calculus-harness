@@ -1,0 +1,98 @@
+{
+  "owner": "m_trc3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x)=#2*b#\\arctan(#a#x)$, berapa $f'(1)$?",
+      "ans": "2*b*a/(1+a**2)",
+      "bad": {
+        "2*b/(1+a**2)": [
+          "t_chain",
+          "Penyebutnya sudah pas. Kalikan dengan turunan $#a#x$.",
+          [
+            "x_invtrig_d",
+            "b_exp_dist"
+          ]
+        ],
+        "2*b*a/(1+a)": [
+          "b_exp_dist",
+          "Pembilangnya sudah pas. Kuadrat pada $(#a#x)^2$ juga mengenai $#a#$.",
+          [
+            "x_invtrig_d",
+            "t_chain"
+          ]
+        ],
+        "2*b*a/(1-a**2)": [
+          "x_invtrig_d",
+          "Faktor dari dalam sudah ikut. Untuk arctan, penyebutnya $1+u^2$.",
+          [
+            "t_chain",
+            "b_exp_dist"
+          ]
+        ]
+      },
+      "labels": [
+        "$f'(1) =$"
+      ],
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Turunkan fungsi luar",
+          "skill": "x_invtrig_d",
+          "ask": "Jika $u=#a#x$, apa turunan arctan terhadap $u$?",
+          "why": "Rumus arctan memakai satu ditambah kuadrat masukan.",
+          "line": "\\frac{d}{du}\\arctan u=\\frac1{1+u^2}",
+          "a": "1/(1+u**2)"
+        },
+        {
+          "do": "Kalikan dengan turunan dalam",
+          "skill": "t_chain",
+          "ask": "Berapa turunan terhadap $x$?",
+          "why": "Turunan $#a#x$ adalah $#a#$. Pengali di depan tetap ikut.",
+          "line": "f'(x)=\\frac{#2*b#\\cdot #a#}{1+(#a#x)^2}"
+        },
+        {
+          "do": "Kuadratkan kedua faktor",
+          "skill": "b_exp_dist",
+          "ask": "Bagaimana bentuk penyebutnya?",
+          "why": "Kuadrat berlaku untuk koefisien dan variabel.",
+          "line": "1+(#a#x)^2=1+#a**2#x^2",
+          "a": "1+a**2*x**2"
+        },
+        {
+          "do": "Masukkan nilai satu",
+          "skill": "t_chain",
+          "ask": "Berapa pecahan sebelum disederhanakan?",
+          "why": "Nilai $x^2$ di titik ini adalah satu.",
+          "line": "f'(1)=\\frac{#2*b*a#}{1+#a**2#}"
+        },
+        {
+          "do": "Sederhanakan pecahan",
+          "skill": "a_fr_simp",
+          "ask": "Berapa nilai turunannya?",
+          "why": "Bagi pembilang dan penyebut dengan faktor yang sama.",
+          "a": "2*b*a/(1+a**2)",
+          "l": "f'(1) ="
+        }
+      ],
+      "params": {
+        "a": [
+          3,
+          5,
+          7
+        ],
+        "b": "2..5"
+      },
+      "first": {
+        "a": 3,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "f'(x)": "2*b*a/(1+a**2*x**2)",
+          "f'(1)": "2*b*a/(1+a**2)"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "owner": "m_trc1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x>0$, turunkan $y=\\ln(#a#x^#n#)$.",
+      "ans": "n/x",
+      "bad": {
+        "1/(a*x**n)": [
+          "t_chain",
+          "Itu turunan logaritma terhadap isinya. Kalikan dengan turunan isi.",
+          [
+            "x_ln_d"
+          ]
+        ],
+        "1/x": [
+          "t_pow",
+          "Faktor yang sama sudah dicoret. Pangkat awal $#n#$ juga jadi pengali.",
+          [
+            "x_ln_d",
+            "t_chain",
+            "b_rat_simp"
+          ]
+        ],
+        "a*n/x": [
+          "b_rat_simp",
+          "Pangkat $x$ sudah pas. Faktor $#a#$ ada di atas dan di bawah.",
+          [
+            "x_ln_d",
+            "t_chain",
+            "t_pow"
+          ]
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan isi logaritma",
+          "skill": "t_pow",
+          "ask": "Jika $u=#a#x^#n#$, berapa turunannya?",
+          "why": "Pangkat jadi pengali lalu turun satu.",
+          "line": "u=#a#x^#n#,\\quad u'=#a*n*x**(n-1)#",
+          "a": "a*n*x**(n-1)",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunkan logaritma",
+          "skill": "x_ln_d",
+          "ask": "Apa turunan logaritma terhadap $u$?",
+          "why": "Turunan logaritma natural adalah kebalikan masukannya.",
+          "line": "\\frac{dy}{du}=\\frac1u",
+          "a": "1/u"
+        },
+        {
+          "do": "Kalikan dengan turunan dalam",
+          "skill": "t_chain",
+          "ask": "Bagaimana bentuk turunannya dalam $x$?",
+          "why": "Aturan rantai memberi $u'/u$.",
+          "line": "y'=\\frac{#a*n*x**(n-1)#}{#a#x^#n#}"
+        },
+        {
+          "do": "Coret faktor bersama",
+          "skill": "b_rat_simp",
+          "ask": "Apa yang tersisa?",
+          "why": "Coret $#a*x**(n-1)#$ dari pembilang dan penyebut.",
+          "a": "n/x",
+          "l": "y' ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "n": "2..5"
+      },
+      "first": {
+        "a": 2,
+        "n": 2
+      },
+      "work": {
+        "vals": {
+          "y": "log(a*x**n)",
+          "y'": "n/x"
+        }
+      }
+    }
+  ]
+}

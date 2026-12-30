@@ -79,12 +79,6 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
   display: grid; gap: 6px; background: var(--md-sys-color-surface-container); border-radius: 28px 28px 0 0;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none;
 }
-.mi-toggle { display: none; }
-@media (min-width: 840px) and (pointer: fine) {
-  .mi-toggle { display: block; justify-self: center; border: 0; background: none; color: var(--md-sys-color-primary); font: inherit; min-height: 32px; cursor: pointer; }
-  .mi-board.collapsed :is(.mi-main, .mi-context, .mi-grip) { display: none; }
-  html .mi-board.collapsed { padding-top: 6px; }
-}
 .mi-board.enter { animation: mi-enter .4s var(--ease-in); }
 @keyframes mi-enter { from { translate: 0 100%; } }
 .mi-main { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
@@ -121,6 +115,14 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .mi-board { padding-top: 22px; }
 .mi-grip { position: absolute; inset: 0 0 auto; height: 22px; cursor: ew-resize; display:grid; place-items:center; }
 .mi-grip::before { content:""; width:32px; height:4px; border-radius:2px; background: var(--md-sys-color-on-surface-variant); opacity:.4; }
+@media (min-width: 840px) and (pointer: fine) {
+  html:has(.play) .mi-board, .mi-board { padding-top: 24px; }
+  html:has(.play) .mi-grip, .mi-grip { height: 24px; cursor: pointer; }
+  .mi-grip:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: -2px; border-radius: 12px; }
+  .mi-board.collapsed :is(.mi-main, .mi-context) { display: none; }
+  html:has(.play) .mi-board.collapsed, .mi-board.collapsed { padding-top: 28px; padding-bottom: env(safe-area-inset-bottom); }
+  html:has(.play) .mi-board.collapsed .mi-grip, .mi-board.collapsed .mi-grip { height: 28px; }
+}
 .mi-key.current { background: var(--md-sys-color-tertiary-container); color:var(--md-sys-color-on-tertiary-container); box-shadow: inset 0 -3px var(--md-sys-color-tertiary); }
 .mi-more .mi-key, .mi-context .mi-key { font-size: 16px; line-height: 24px; }
 .mi-more .mi-face .katex, .mi-context .mi-face .katex { font-size: 20px; }

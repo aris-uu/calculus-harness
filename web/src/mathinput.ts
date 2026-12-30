@@ -390,19 +390,32 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
       mf.focus();
       const hit = field ? mf.getOffsetFromPoint(e.clientX,e.clientY) : mf.position;
       const origin = Math.max(0,hit);
-      let dragged = false;
+      let axis: "x" | "y" | undefined;
+      if (!field) gripDragged = false;
       el.setPointerCapture(e.pointerId);
       const move = (ev: PointerEvent) => {
-        const dx = ev.clientX-e.clientX;
-        if (Math.abs(dx) < 6 && !dragged) return;
-        dragged = true;
+        const dx = ev.clientX-e.clientX, dy = ev.clientY-e.clientY;
+        if (!axis) {
+          if (!field && desktop.matches && Math.abs(dy) >= 6 && Math.abs(dy) > Math.abs(dx)) axis = "y";
+          else if (Math.abs(dx) >= 6) axis = "x";
+          else return;
+        }
+        if (axis === "y") return;
         mf.position = Math.max(0,Math.min(mf.lastOffset,origin+Math.round(dx/13)));
       };
       const finish = (ev: PointerEvent) => {
         el.removeEventListener("pointermove",move);
         el.removeEventListener("pointerup",finish);
         el.removeEventListener("pointercancel",finish);
-        if (dragged || ev.type === "pointercancel" || !field) return;
+        if (ev.type === "pointercancel") return;
+        if (!field) {
+          move(ev);
+          gripDragged = !!axis;
+          const dy = ev.clientY - e.clientY;
+          if (axis === "y" && (collapsed ? dy <= -24 : dy >= 24)) togglePad();
+          return;
+        }
+        if (axis) return;
         const double = performance.now()-last < 400 && Math.abs(lastX-e.clientX)<24;
         last = performance.now(); lastX = e.clientX;
         mf.position = origin;
@@ -476,21 +489,43 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   const tabs = ["functions","calculus","letters"];
   let keys: HTMLButtonElement[] = [], page = -1;
   const grip = document.createElement("div");
+  const desktop = matchMedia("(min-width: 840px) and (pointer: fine)");
+  let gripDragged = false;
   grip.className = "mi-grip";
   track(grip);
+  grip.addEventListener("click", e => {
+    if (!gripDragged || !e.detail) togglePad();
+  });
+  grip.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) togglePad();
+  });
   function togglePad() {
+    if (!desktop.matches) return;
     collapsed = !collapsed;
-    show(page);
+    syncGrip();
     fit();
   }
+  function syncGrip() {
+    board.classList.toggle("collapsed", desktop.matches && collapsed);
+    if (!desktop.matches) {
+      for (const attr of ["role", "tabindex", "aria-expanded", "aria-label", "title"]) grip.removeAttribute(attr);
+      return;
+    }
+    grip.setAttribute("role", "button");
+    grip.tabIndex = 0;
+    grip.setAttribute("aria-expanded", String(!collapsed));
+    grip.title = collapsed ? L("Tampilkan papan tik", "Show keypad") : L("Sembunyikan papan tik", "Hide keypad");
+    grip.setAttribute("aria-label", grip.title);
+  }
+  desktop.addEventListener("change", syncGrip);
+  syncGrip();
   function show(index: number) {
     page = index;
     const row = page < 0 ? pad.context : ["back",...tabs,"left","right"];
-    board.classList.toggle("collapsed", collapsed);
     render(html`${grip}
-      <button type="button" class="mi-toggle" aria-expanded=${!collapsed} @click=${togglePad}>
-        ${collapsed ? L("Tampilkan papan tik", "Show keyboard") : L("Sembunyikan papan tik", "Hide keyboard")}
-      </button>
       ${row.length ? html`<div class="mi-context">${row.map(key)}</div>` : nothing}
       <div class="mi-main">${(MORE[page] ?? pad.main).map(key)}</div>`,board);
     board.classList.toggle("mi-more",page>=0);
@@ -594,6 +629,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     destroy() {
       release();
       size.disconnect();
+      desktop.removeEventListener("change", syncGrip);
       removeEventListener("pointerup", onUp);
       removeEventListener("pointercancel", onUp);
       removeEventListener("blur", release);

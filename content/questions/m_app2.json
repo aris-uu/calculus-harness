@@ -1,0 +1,117 @@
+{
+  "owner": "m_app2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Grafik $f(x)=#a*x**3-3*b*x**2#$ berubah dari cekung ke bawah ke cekung ke atas. Pada nilai $x$ berapa itu terjadi?",
+      "ans": "b/a",
+      "bad": {
+        "2*b/a": [
+          "p_inflect",
+          "Itu nol turunan pertama selain nol. Perubahan kecekungan dilihat dari turunan kedua.",
+          [
+            "t_lin"
+          ]
+        ],
+        "-b/a": [
+          "b_eq2",
+          "Turunan kedua memuat $-#6*b#$. Tambahkan $#6*b#$ ke kedua ruas.",
+          [
+            "t_high",
+            "t_lin"
+          ]
+        ],
+        "a/b": [
+          "b_eq2",
+          "Cek pembagian saat menyelesaikan $#6*a#x=#6*b#$.",
+          [
+            "t_high",
+            "t_lin"
+          ]
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Turunkan tiap suku",
+          "skill": "t_lin",
+          "ask": "Berapa turunan pertamanya?",
+          "why": "Gunakan aturan pangkat untuk kedua suku.",
+          "a": "3*a*x**2-6*b*x",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "skill": "t_high",
+          "ask": "Berapa turunan keduanya?",
+          "why": "Turunan kedua menunjukkan arah kecekungan.",
+          "a": "6*a*x-6*b",
+          "l": "f''(x) ="
+        },
+        {
+          "do": "Cari calon titik belok",
+          "skill": "p_inflect",
+          "ask": "Persamaan mana yang perlu diselesaikan?",
+          "why": "Turunan kedua ini kontinu, jadi tandanya hanya bisa berubah saat nilainya nol.",
+          "line": "#6*a#x-#6*b#=0"
+        },
+        {
+          "do": "Pisahkan suku linear",
+          "skill": "b_eq2",
+          "ask": "Apa hasilnya setelah konstanta dipindah?",
+          "why": "Tambah kedua ruas dengan $#6*b#$.",
+          "line": "#6*a#x=#6*b#"
+        },
+        {
+          "do": "Bagi kedua ruas",
+          "skill": "b_eq2",
+          "ask": "Di mana turunan kedua nol?",
+          "why": "Koefisien $x$ positif.",
+          "line": "x=\\frac{#6*b#}{#6*a#}=#b/a#",
+          "a": "b/a",
+          "l": "x ="
+        },
+        {
+          "do": "Periksa perubahan tanda",
+          "skill": "p_concave",
+          "ask": "Bagaimana kecekungan di kedua sisi?",
+          "why": "Turunan kedua naik melewati nol. Grafik berubah dari cekung ke bawah ke cekung ke atas.",
+          "line": "f''(x):\\quad -\\ \\to\\ 0\\ \\to\\ +"
+        },
+        {
+          "do": "Tentukan titik belok",
+          "skill": "p_inflect",
+          "ask": "Berapa nilai $x$ di titik belok?",
+          "why": "Perubahan tanda tadi memastikan kecekungan berubah.",
+          "a": "b/a",
+          "l": "x ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "where": "a<b",
+      "work": {
+        "vals": {
+          "f(x)": "a*x**3-3*b*x**2",
+          "f'(x)": "3*a*x**2-6*b*x",
+          "f''(x)": "6*a*x-6*b"
+        },
+        "solve": [
+          "x",
+          [
+            "b/a"
+          ]
+        ]
+      }
+    }
+  ]
+}

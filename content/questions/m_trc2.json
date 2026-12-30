@@ -1,0 +1,102 @@
+{
+  "owner": "m_trc2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int \\frac{x}{#b#}e^{#a#x^2}\\,dx$.",
+      "ans": "exp(a*x**2)/(2*a*b)+C",
+      "bad": {
+        "exp(a*x**2)/b+C": [
+          "t_diff",
+          "Bentuk eksponensialnya sudah pas. Dari $du=#2*a#x\\,dx$, faktor $\\frac1{#2*a#}$ masih perlu ikut.",
+          [
+            "x_exp_int",
+            "i_sub"
+          ]
+        ],
+        "exp(a*x**2)/(2*a+b)+C": [
+          "a_fr_mul",
+          "Kedua faktor sudah ada. Untuk perkalian pecahan, kalikan penyebutnya.",
+          [
+            "x_exp_int",
+            "i_sub",
+            "t_diff"
+          ]
+        ],
+        "exp(a*x**2)/(a*b)+C": [
+          "t_diff",
+          "Faktor dari koefisien sudah ada. Turunan $x^2$ juga membawa faktor dua.",
+          [
+            "x_exp_int",
+            "i_sub"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih pangkat",
+          "skill": "i_sub",
+          "ask": "Apa yang cocok jadi $u$?",
+          "why": "Turunan pangkat memuat $x$ di depan eksponensial.",
+          "a": "a*x**2",
+          "l": "u ="
+        },
+        {
+          "do": "Cari diferensial",
+          "skill": "t_diff",
+          "ask": "Berapa $du$?",
+          "why": "Kalikan turunan pangkat dengan $dx$.",
+          "line": "du=#2*a#x\\,dx"
+        },
+        {
+          "do": "Ganti variabel",
+          "skill": "i_sub",
+          "ask": "Bagaimana bentuk integralnya sekarang?",
+          "why": "Ganti $x\\,dx$ dengan $du/#2*a#$.",
+          "line": "\\frac1{#b#}\\cdot\\frac1{#2*a#}\\int e^u\\,du"
+        },
+        {
+          "do": "Kalikan pecahan",
+          "skill": "a_fr_mul",
+          "ask": "Berapa pengali integralnya?",
+          "why": "Kalikan pembilang dengan pembilang dan penyebut dengan penyebut.",
+          "line": "\\frac1{#2*a*b#}\\int e^u\\,du",
+          "a": "1/(2*a*b)"
+        },
+        {
+          "do": "Integralkan eksponensial",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunannya dalam $u$?",
+          "why": "Turunan $e^u$ terhadap $u$ tetap $e^u$.",
+          "line": "\\frac{e^u}{#2*a*b#}+C",
+          "a": "exp(u)/(2*a*b)+C"
+        },
+        {
+          "do": "Tulis dalam variabel awal",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Masukkan lagi pangkat semula.",
+          "line": "\\frac{e^{#a#x^2}}{#2*a*b#}+C",
+          "a": "exp(a*x**2)/(2*a*b)+C"
+        }
+      ],
+      "params": {
+        "a": "4..7",
+        "b": "2..4"
+      },
+      "first": {
+        "a": 4,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "u": "a*x**2"
+        },
+        "integral": [
+          "x*exp(a*x**2)/b",
+          "x"
+        ]
+      }
+    }
+  ]
+}

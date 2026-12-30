@@ -1,0 +1,103 @@
+{
+  "owner": "m_trc4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jumlah bakteri setelah $t$ jam mengikuti $N(t)=#10*a#\\cdot 2^{#2*a#t}$. Berapa jam sampai jumlahnya mencapai $#10*a*2**n#$?",
+      "ans": "n/(2*a)",
+      "bad": {
+        "n": [
+          "b_eq1",
+          "Itu nilai pangkatnya. Bagi dengan koefisien waktu untuk mencari $t$.",
+          [
+            "x_growth",
+            "e_log_val"
+          ]
+        ],
+        "2**n/(2*a)": [
+          "e_log_val",
+          "Kamu sudah membagi dengan jumlah awal. Cari pangkat dua yang menghasilkan rasio itu.",
+          [
+            "x_growth",
+            "b_eq1"
+          ]
+        ],
+        "2*a/n": [
+          "b_eq1",
+          "Nilai pangkat sudah pas. Untuk mencari waktu, bagi pangkat dengan $#2*a#$.",
+          [
+            "x_growth",
+            "e_log_val"
+          ]
+        ]
+      },
+      "labels": [
+        "$t =$"
+      ],
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Masukkan jumlah akhir",
+          "skill": "x_growth",
+          "ask": "Persamaan apa yang perlu diselesaikan?",
+          "why": "Nilai fungsi pada waktu yang dicari sama dengan jumlah akhir.",
+          "line": "#10*a#\\cdot2^{#2*a#t}=#10*a*2**n#"
+        },
+        {
+          "do": "Bagi dengan jumlah awal",
+          "skill": "a_fr_simp",
+          "ask": "Berapa kali lipat pertumbuhannya?",
+          "why": "Membagi kedua ruas dengan $#10*a#$ menyisakan faktor pertumbuhan.",
+          "line": "2^{#2*a#t}=\\frac{#10*a*2**n#}{#10*a#}=#2**n#",
+          "a": "2**n"
+        },
+        {
+          "do": "Cari pangkat dua",
+          "skill": "e_log_val",
+          "ask": "Dua pangkat berapa yang cocok?",
+          "why": "Logaritma basis dua memberi pangkat yang dicari.",
+          "line": "#2*a#t=\\log_2 #2**n#=#n#",
+          "a": "n"
+        },
+        {
+          "do": "Cari waktunya",
+          "skill": "b_eq1",
+          "ask": "Berapa jam yang diperlukan?",
+          "why": "Bagi kedua ruas dengan koefisien waktu.",
+          "line": "t=\\frac{#n#}{#2*a#}=#n/(2*a)#",
+          "a": "n/(2*a)",
+          "l": "t ="
+        }
+      ],
+      "params": {
+        "a": [
+          5,
+          6,
+          7,
+          9,
+          10,
+          12
+        ],
+        "n": [
+          2,
+          4
+        ]
+      },
+      "first": {
+        "a": 5,
+        "n": 2
+      },
+      "work": {
+        "vals": {
+          "N(t)": "10*a*2**(2*a*t)"
+        },
+        "solve": [
+          "t",
+          [
+            "n/(2*a)"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "owner": "m_der4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y=\\sin((x^#n#+#a#)^2)$ terhadap $x$.",
+      "ans": "2*n*x**(n-1)*(x**n+a)*cos((x**n+a)**2)",
+      "bad": {
+        "2*(x**n+a)*cos((x**n+a)**2)": [
+          "t_chain3",
+          "Dua lapis luar sudah ikut. Kalikan lagi dengan turunan $x^#n#+#a#$.",
+          [
+            "t_sincos",
+            "t_pow"
+          ]
+        ],
+        "n*x**(n-1)*cos((x**n+a)**2)": [
+          "t_chain",
+          "Turunan paling dalam sudah ikut. Bagaimana dengan kuadrat di tengah?",
+          [
+            "t_pow",
+            "t_sincos"
+          ]
+        ],
+        "2*n*x**(n-1)*(x**n+a)*sin((x**n+a)**2)": [
+          "t_sincos",
+          "Faktor dari kedua pangkat sudah pas. Turunan sinus adalah kosinus.",
+          [
+            "t_chain",
+            "t_pow"
+          ]
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan bagian terdalam",
+          "skill": "t_pow",
+          "ask": "Jika $u=x^#n#+#a#$, berapa turunannya?",
+          "why": "Konstantanya hilang saat diturunkan.",
+          "line": "u=x^#n#+#a#,\\quad u'=#n*x**(n-1)#",
+          "a": "n*x**(n-1)",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunkan kuadrat",
+          "skill": "t_chain",
+          "ask": "Jika $v=u^2$, berapa turunannya terhadap $x$?",
+          "why": "Karena $u$ bergantung pada $x$, kalikan dengan $u'$.",
+          "line": "v=u^2,\\quad v'=2u\\cdot #n*x**(n-1)#",
+          "a": "2*u*n*x**(n-1)",
+          "l": "v' ="
+        },
+        {
+          "do": "Turunkan sinus",
+          "skill": "t_sincos",
+          "ask": "Berapa turunan sinus terhadap $v$?",
+          "why": "Masukan kosinus tetap $v$.",
+          "line": "\\frac{dy}{dv}=\\cos v",
+          "a": "cos(v)"
+        },
+        {
+          "do": "Gabungkan tiga lapis",
+          "skill": "t_chain3",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Kalikan $\\cos v$ dengan $v'$ lalu tulis lagi semua bagian dalam $x$.",
+          "a": "2*n*x**(n-1)*(x**n+a)*cos((x**n+a)**2)",
+          "l": "y' ="
+        }
+      ],
+      "params": {
+        "n": [
+          2,
+          3
+        ],
+        "a": "1..6"
+      },
+      "first": {
+        "n": 2,
+        "a": 2
+      },
+      "work": {
+        "vals": {
+          "y": "sin((x**n+a)**2)",
+          "y'": "2*n*x**(n-1)*(x**n+a)*cos((x**n+a)**2)"
+        }
+      }
+    }
+  ]
+}

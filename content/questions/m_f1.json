@@ -1,0 +1,97 @@
+{
+  "owner": "m_f1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Suku ke-$k$ suatu barisan adalah $u_k=k^2+#b#$. Berapa $\\dfrac{1}{2}\\sum_{k=1}^{#n#}u_k$?",
+      "ans": "(n*(n+1)*(2*n+1)/6+n*b)/2",
+      "bad": {
+        "(n*(n+1)/2+n*b)/2": [
+          "f_sigma_f",
+          "Bagian tetapnya sudah pas. Untuk $k^2$, pakai rumus jumlah kuadrat.",
+          [
+            "f_seq",
+            "f_sigma_p"
+          ]
+        ],
+        "(n*(n+1)*(2*n+1)/6+b)/2": [
+          "f_sigma_p",
+          "Jumlah kuadratnya sudah pas. Ada berapa suku yang memuat $#b#$?",
+          [
+            "f_sigma_f"
+          ]
+        ],
+        "n*(n+1)*(2*n+1)/6+n*b": [
+          "f_sigma_p",
+          "Itu jumlah semua suku. Kamu masih perlu membaginya dengan dua.",
+          [
+            "f_sigma_f",
+            "f_seq"
+          ]
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Tulis suku terakhir",
+          "skill": "f_seq",
+          "ask": "Berapa suku terakhirnya?",
+          "why": "Indeks terakhir ada di atas tanda jumlah.",
+          "line": "u_{#n#}=#n#^2+#b#=#n**2+b#",
+          "a": "n**2+b",
+          "l": "u_{#n#} ="
+        },
+        {
+          "do": "Pisahkan jumlahnya",
+          "skill": "f_sigma_p",
+          "ask": "Berapa kali konstanta ikut dijumlahkan?",
+          "why": "Setiap suku punya bagian tetap yang sama.",
+          "line": "\\sum_{k=1}^{#n#}k^2+#n#\\cdot #b#"
+        },
+        {
+          "do": "Jumlahkan kuadrat",
+          "skill": "f_sigma_f",
+          "ask": "Berapa jumlah kuadratnya?",
+          "why": "Rumusnya $\\frac{n(n+1)(2n+1)}6$.",
+          "line": "\\frac{#n#\\cdot #n+1#\\cdot #2*n+1#}{6}=#n*(n+1)*(2*n+1)/6#",
+          "a": "n*(n+1)*(2*n+1)/6"
+        },
+        {
+          "do": "Tambah bagian tetap",
+          "skill": "b_eval",
+          "ask": "Berapa jumlah semua suku?",
+          "why": "Bagian tetapnya berjumlah $#n*b#$.",
+          "line": "#n*(n+1)*(2*n+1)/6#+#n*b#=#n*(n+1)*(2*n+1)/6+n*b#",
+          "a": "n*(n+1)*(2*n+1)/6+n*b"
+        },
+        {
+          "do": "Ambil separuhnya",
+          "skill": "a_fr_simp",
+          "ask": "Berapa setengah dari jumlah tadi?",
+          "why": "Faktor di depan sigma berlaku untuk seluruh jumlah.",
+          "line": "\\frac{#n*(n+1)*(2*n+1)/6+n*b#}{2}=#(n*(n+1)*(2*n+1)/6+n*b)/2#",
+          "a": "(n*(n+1)*(2*n+1)/6+n*b)/2"
+        }
+      ],
+      "params": {
+        "n": "4..9",
+        "b": [
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "first": {
+        "n": 4,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "u_{#n#}": "n**2+b",
+          "S": "n*(n+1)*(2*n+1)/6+n*b"
+        }
+      }
+    }
+  ]
+}

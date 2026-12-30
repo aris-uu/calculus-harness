@@ -1,0 +1,101 @@
+{
+  "owner": "m_int3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\displaystyle\\int x(#a#x^2+1)^#n#\\,dx$.",
+      "ans": "(a*x**2+1)**(n+1)/(2*a*(n+1))+C",
+      "bad": {
+        "(a*x**2+1)**(n+1)/(n+1)+C": [
+          "t_diff",
+          "Pangkatnya sudah pas. Ganti $x\\,dx$ dengan $\\frac{du}{#2*a#}$.",
+          [
+            "i_sub",
+            "p_anti_gen"
+          ]
+        ],
+        "(a*x**2+1)**(n+1)/(2*a)+C": [
+          "p_anti_gen",
+          "Faktor dari substitusi sudah ada. Bagi juga dengan pangkat yang baru.",
+          [
+            "i_sub",
+            "t_diff"
+          ]
+        ],
+        "(a*x**2+1)**(n+1)/(2*a+n+1)+C": [
+          "a_fr_mul",
+          "Kedua penyebut sudah ada. Saat pecahan dikalikan, penyebutnya ikut dikalikan.",
+          [
+            "t_diff",
+            "i_sub",
+            "p_anti_gen"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih bagian dalam",
+          "skill": "i_sub",
+          "ask": "Apa yang cocok jadi $u$?",
+          "why": "Turunan isi kurung memuat faktor $x$ di depan.",
+          "a": "a*x**2+1",
+          "l": "u ="
+        },
+        {
+          "do": "Cari diferensial",
+          "skill": "t_diff",
+          "ask": "Bagaimana hubungan $du$ dan $dx$?",
+          "why": "Turunan konstanta nol.",
+          "line": "du=#2*a#x\\,dx"
+        },
+        {
+          "do": "Ganti variabel",
+          "skill": "i_sub",
+          "ask": "Bagaimana bentuk integral dalam $u$?",
+          "why": "Dari diferensial tadi, $x\\,dx=du/#2*a#$.",
+          "line": "\\frac1{#2*a#}\\int u^#n#\\,du"
+        },
+        {
+          "do": "Naikkan pangkat",
+          "skill": "p_anti_gen",
+          "ask": "Apa antiturunannya dalam $u$?",
+          "why": "Bagi dengan pangkat baru dan tambahkan konstanta.",
+          "line": "\\frac1{#2*a#}\\cdot\\frac{u^{#n+1#}}{#n+1#}+C",
+          "a": "u**(n+1)/(2*a*(n+1))+C"
+        },
+        {
+          "do": "Kalikan kedua pecahan",
+          "skill": "a_fr_mul",
+          "ask": "Berapa penyebut gabungannya?",
+          "why": "Kalikan kedua penyebut.",
+          "line": "\\frac{u^{#n+1#}}{#2*a*(n+1)#}+C"
+        },
+        {
+          "do": "Tulis dalam variabel awal",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Ganti $u$ dengan isi kurung semula.",
+          "line": "\\frac{(#a#x^2+1)^{#n+1#}}{#2*a*(n+1)#}+C",
+          "a": "(a*x**2+1)**(n+1)/(2*a*(n+1))+C"
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "n": "2..4"
+      },
+      "first": {
+        "a": 3,
+        "n": 2
+      },
+      "work": {
+        "vals": {
+          "u": "a*x**2+1"
+        },
+        "integral": [
+          "x*(a*x**2+1)**n",
+          "x"
+        ]
+      }
+    }
+  ]
+}

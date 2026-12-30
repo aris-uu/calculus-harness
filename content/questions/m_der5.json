@@ -1,0 +1,95 @@
+{
+  "owner": "m_der5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diberikan $f(x)=\\sqrt{x}$. Pakai garis singgung di $x=#a**2#$. Berapa taksiran $f(#a**2#+\\frac1{#b#})$?",
+      "ans": "a+1/(2*a*b)",
+      "bad": {
+        "1/(2*a*b)": [
+          "t_linapprox",
+          "Itu perubahan tinggi. Tambahkan tinggi awal garis singgung.",
+          [
+            "t_tangent",
+            "t_powfr"
+          ]
+        ],
+        "a+1/(a*b)": [
+          "t_powfr",
+          "Kamu sudah memakai perubahan $x$. Cek faktor setengah pada turunan akar.",
+          [
+            "t_linapprox",
+            "t_tangent"
+          ]
+        ],
+        "a+1/(2*a)": [
+          "t_linapprox",
+          "Itu taksiran untuk langkah satu satuan. Di sini langkahnya hanya $\\frac1{#b#}$.",
+          [
+            "t_tangent",
+            "t_powfr"
+          ]
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Turunkan akar",
+          "skill": "t_powfr",
+          "ask": "Apa turunan fungsi ini?",
+          "why": "Akar sama dengan pangkat setengah.",
+          "a": "1/(2*sqrt(x))",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Cari kemiringan",
+          "skill": "t_tangent",
+          "ask": "Berapa kemiringan garis singgung?",
+          "why": "Masukkan titik awal ke turunan.",
+          "line": "f'(#a**2#)=\\frac1{2\\sqrt{#a**2#}}=#1/(2*a)#",
+          "a": "1/(2*a)",
+          "l": "f'(#a**2#) ="
+        },
+        {
+          "do": "Tulis garis singgung",
+          "skill": "t_tangent",
+          "ask": "Garis apa yang melalui titik singgung?",
+          "why": "Tinggi awalnya $\\sqrt{#a**2#}=#a#$.",
+          "line": "L(x)=#a#+\\frac{x-#a**2#}{#2*a#}",
+          "a": "a+(x-a**2)/(2*a)",
+          "l": "L(x) ="
+        },
+        {
+          "do": "Masukkan perubahan",
+          "skill": "t_linapprox",
+          "ask": "Berapa nilai garis di titik baru?",
+          "why": "Selisih nilai $x$ dari titik awal adalah $\\frac1{#b#}$.",
+          "line": "#a#+\\frac1{#2*a#}\\cdot\\frac1{#b#}"
+        },
+        {
+          "do": "Jumlahkan pecahan",
+          "skill": "a_fr_add",
+          "ask": "Berapa taksirannya?",
+          "why": "Tulis bilangan bulat dengan penyebut $#2*a*b#$.",
+          "line": "\\frac{#2*a**2*b#+1}{#2*a*b#}=#a+1/(2*a*b)#",
+          "a": "a+1/(2*a*b)"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..6"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "work": {
+        "vals": {
+          "f'(x)": "1/(2*sqrt(x))",
+          "f'(#a**2#)": "1/(2*a)",
+          "L(x)": "a+(x-a**2)/(2*a)"
+        }
+      }
+    }
+  ]
+}

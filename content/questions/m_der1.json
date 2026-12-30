@@ -1,0 +1,105 @@
+{
+  "owner": "m_der1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y=-#a#\\cos(x^{#n#})$ terhadap $x$.",
+      "ans": "a*n*x**(n-1)*sin(x**n)",
+      "bad": {
+        "a*sin(x**n)": [
+          "t_chain",
+          "Turunan kosinusnya sudah pas. Kalikan juga dengan turunan $x^{#n#}$.",
+          [
+            "t_sincos",
+            "t_layers"
+          ]
+        ],
+        "-a*n*x**(n-1)*cos(x**n)": [
+          "t_sincos",
+          "Faktor dari dalam sudah ada. Turunan kosinus adalah negatif sinus.",
+          [
+            "t_chain",
+            "t_pow",
+            "t_layers"
+          ]
+        ],
+        "a*x**(n-1)*sin(x**n)": [
+          "t_pow",
+          "Pangkatnya sudah turun satu. Pangkat awal juga ikut sebagai pengali.",
+          [
+            "t_chain",
+            "t_sincos",
+            "t_layers"
+          ]
+        ],
+        "-a*n*x**(n-1)*sin(x**n)": [
+          "a_neg_mul",
+          "Cek dua tanda minus, satu dari depan kosinus dan satu dari turunannya.",
+          [
+            "t_chain",
+            "t_pow",
+            "t_layers"
+          ]
+        ]
+      },
+      "labels": [
+        "$y' =$"
+      ],
+      "steps": [
+        {
+          "do": "Tandai bagian dalam",
+          "skill": "t_layers",
+          "ask": "Apa masukan kosinus?",
+          "why": "Pangkat dihitung sebelum kosinus.",
+          "a": "x**n",
+          "l": "u ="
+        },
+        {
+          "do": "Turunkan bagian dalam",
+          "skill": "t_pow",
+          "ask": "Berapa turunan masukan itu?",
+          "why": "Pangkat jadi pengali lalu berkurang satu.",
+          "a": "n*x**(n-1)",
+          "l": "u' ="
+        },
+        {
+          "do": "Turunkan bagian luar",
+          "skill": "t_sincos",
+          "ask": "Berapa turunan kosinus terhadap $u$?",
+          "why": "Turunan kosinus punya tanda minus.",
+          "line": "\\frac{d}{du}\\cos u=-\\sin u",
+          "a": "-sin(u)"
+        },
+        {
+          "do": "Kalikan kedua turunan",
+          "skill": "t_chain",
+          "ask": "Bagaimana turunan dalam ikut dihitung?",
+          "why": "Aturan rantai mengalikan kedua turunan dengan masukan semula.",
+          "line": "y'=-#a#(-\\sin(x^{#n#}))\\cdot #n*x**(n-1)#"
+        },
+        {
+          "do": "Rapikan tandanya",
+          "skill": "a_neg_mul",
+          "ask": "Apa hasil akhirnya?",
+          "why": "Dua faktor negatif memberi hasil positif.",
+          "a": "a*n*x**(n-1)*sin(x**n)",
+          "l": "y' ="
+        }
+      ],
+      "params": {
+        "a": "2..6",
+        "n": "2..4"
+      },
+      "first": {
+        "a": 2,
+        "n": 2
+      },
+      "work": {
+        "vals": {
+          "y": "-a*cos(x**n)",
+          "y'": "a*n*x**(n-1)*sin(x**n)"
+        }
+      }
+    }
+  ]
+}

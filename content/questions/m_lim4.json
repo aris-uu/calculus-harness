@@ -1,0 +1,90 @@
+{
+  "owner": "m_lim4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diberikan $f(x)=\\dfrac{-#2*a#x^2+3x}{#2*b#x^2+5}$. Apa persamaan asimtot datarnya?",
+      "ans": "-a/b",
+      "bad": {
+        "a/b": [
+          "a_neg_div",
+          "Kamu sudah membandingkan koefisien suku tertinggi. Cek tanda koefisien di atas.",
+          [
+            "l_atinf",
+            "b_exp_quot",
+            "a_fr_simp"
+          ]
+        ],
+        "-b/a": [
+          "l_asym",
+          "Untuk tinggi asimtot, bagi koefisien pembilang dengan koefisien penyebut.",
+          [
+            "a_neg_div",
+            "a_fr_simp"
+          ]
+        ],
+        "(-2*a+3)/(2*b)": [
+          "l_atinf",
+          "Cek lagi limit $3/x$ saat $x$ makin besar.",
+          [
+            "l_asym"
+          ]
+        ]
+      },
+      "labels": [
+        "$y =$"
+      ],
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Cari tinggi asimtot",
+          "skill": "l_asym",
+          "ask": "Limit mana yang perlu dihitung?",
+          "why": "Asimtot datar menunjukkan nilai yang didekati fungsi di ujung grafik.",
+          "line": "y=\\lim_{x\\to\\infty}f(x)"
+        },
+        {
+          "do": "Bagi dengan kuadrat",
+          "skill": "b_exp_quot",
+          "ask": "Apa hasil pembagian tiap suku?",
+          "why": "Pangkat tertinggi di kedua bagian adalah dua.",
+          "line": "f(x)=\\frac{-#2*a#+3/x}{#2*b#+5/x^2}"
+        },
+        {
+          "do": "Ambil limit",
+          "skill": "l_atinf",
+          "ask": "Suku mana yang menuju nol?",
+          "why": "Penyebut pada $3/x$ dan $5/x^2$ makin besar.",
+          "line": "y=\\frac{-#2*a#+0}{#2*b#+0}"
+        },
+        {
+          "do": "Sederhanakan pecahan",
+          "skill": "a_fr_simp",
+          "ask": "Berapa tinggi asimtotnya?",
+          "why": "Pembilang negatif dan penyebut positif, jadi tingginya negatif.",
+          "a": "-a/b",
+          "l": "y ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "where": "a<b",
+      "work": {
+        "vals": {
+          "y": "-a/b"
+        },
+        "limit": [
+          "(-2*a*x**2+3*x)/(2*b*x**2+5)",
+          "x",
+          "oo"
+        ]
+      }
+    }
+  ]
+}

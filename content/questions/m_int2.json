@@ -1,0 +1,101 @@
+{
+  "owner": "m_int2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Jika $F(x)=\\displaystyle\\int_0^{#a#x^#n#}t^2\\,dt$, berapa $F'(x)$?",
+      "ans": "a**3*n*x**(3*n-1)",
+      "bad": {
+        "a**2*x**(2*n)": [
+          "i_ftc1_chain",
+          "Itu nilai fungsi di batas atas. Kalikan dengan turunan batas atasnya.",
+          [
+            "i_ftc1",
+            "b_exp_dist"
+          ]
+        ],
+        "a**2*n*x**(3*n-1)": [
+          "b_exp_dist",
+          "Pangkat pada $x$ sudah pas. Kuadrat di batas atas juga mengenai $#a#$.",
+          [
+            "i_ftc1",
+            "t_pow",
+            "t_chain"
+          ]
+        ],
+        "a**3*x**(3*n-1)": [
+          "t_pow",
+          "Saat menurunkan batas atas, pangkat $#n#$ juga jadi pengali.",
+          [
+            "i_ftc1",
+            "b_exp_dist",
+            "t_chain"
+          ]
+        ]
+      },
+      "labels": [
+        "$F'(x) =$"
+      ],
+      "steps": [
+        {
+          "do": "Masukkan batas atas",
+          "skill": "i_ftc1",
+          "ask": "Berapa nilai $t^2$ di batas atas?",
+          "why": "Teorema dasar kalkulus memakai nilai fungsi di ujung yang bergerak.",
+          "line": "(#a#x^#n#)^2"
+        },
+        {
+          "do": "Kuadratkan kedua faktor",
+          "skill": "b_exp_dist",
+          "ask": "Apa hasil kuadratnya?",
+          "why": "Koefisien dan pangkat $x$ sama-sama terkena kuadrat.",
+          "line": "#a#^2(x^#n#)^2=#a**2*x**(2*n)#",
+          "a": "a**2*x**(2*n)"
+        },
+        {
+          "do": "Turunkan batas atas",
+          "skill": "t_pow",
+          "ask": "Berapa turunan batas atasnya?",
+          "why": "Pangkat jadi pengali lalu turun satu.",
+          "line": "(#a#x^#n#)'=#a*n*x**(n-1)#",
+          "a": "a*n*x**(n-1)"
+        },
+        {
+          "do": "Pakai aturan rantai",
+          "skill": "t_chain",
+          "ask": "Bagaimana kedua hasil digabung?",
+          "why": "Batas atas bergantung pada $x$, jadi turunannya ikut dikalikan.",
+          "line": "F'(x)=#a**2*x**(2*n)#\\cdot #a*n*x**(n-1)#"
+        },
+        {
+          "do": "Gabungkan pangkat",
+          "skill": "b_exp_prod",
+          "ask": "Apa hasil akhirnya?",
+          "why": "Saat basisnya sama, jumlahkan pangkatnya.",
+          "a": "a**3*n*x**(3*n-1)",
+          "l": "F'(x) ="
+        }
+      ],
+      "params": {
+        "a": "3..7",
+        "n": "2..4"
+      },
+      "first": {
+        "a": 3,
+        "n": 2
+      },
+      "work": {
+        "vals": {
+          "F'(x)": "a**3*n*x**(3*n-1)"
+        },
+        "integral": [
+          "t**2",
+          "t",
+          "0",
+          "a*x**n"
+        ]
+      },
+      "where": "a>n"
+    }
+  ]
+}

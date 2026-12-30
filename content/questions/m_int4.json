@@ -1,0 +1,110 @@
+{
+  "owner": "m_int4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Dari $x=0$ sampai $x=#b#$, garis $y=#(a+b)**2#$ ada di atas kurva $y=(x+#a#)^2$. Berapa luas di antara keduanya?",
+      "ans": "(a+b)**2*b-b**3/3-a*b**2-a**2*b",
+      "bad": {
+        "(a+b)**2*b-b**3/3-a**2*b": [
+          "b_sq",
+          "Batasnya sudah pas. Saat menjabarkan kuadrat, sertakan suku tengah $#2*a#x$.",
+          [
+            "i_ftc2",
+            "p_anti_gen",
+            "i_area"
+          ]
+        ],
+        "b**3/3+a*b**2+a**2*b": [
+          "i_area",
+          "Itu luas di bawah kurva. Kurangi luas di bawah garis dengan hasil tadi.",
+          [
+            "i_ftc2",
+            "p_anti_gen",
+            "b_sq"
+          ]
+        ],
+        "(a+b)**2*b-b**3/3-2*a*b**2-a**2*b": [
+          "p_anti_gen",
+          "Saat mengintegralkan $#2*a#x$, bagi koefisiennya dengan dua.",
+          [
+            "i_area",
+            "i_ftc2",
+            "b_sq"
+          ]
+        ]
+      },
+      "form": "lowest",
+      "steps": [
+        {
+          "do": "Tulis integral luas",
+          "skill": "i_area",
+          "ask": "Apa tinggi tiap irisan?",
+          "why": "Tinggi irisan adalah nilai garis dikurangi nilai kurva.",
+          "line": "A=\\int_0^{#b#}[#(a+b)**2#-(x+#a#)^2]\\,dx"
+        },
+        {
+          "do": "Jabarkan kuadrat",
+          "skill": "b_sq",
+          "ask": "Apa hasil kuadratnya?",
+          "why": "Perkalian silang muncul dua kali.",
+          "line": "(x+#a#)^2=x^2+#2*a#x+#a**2#",
+          "a": "x**2+2*a*x+a**2"
+        },
+        {
+          "do": "Kurangi tinggi kurva",
+          "skill": "i_area",
+          "ask": "Apa tinggi irisan setelah dirapikan?",
+          "why": "Tanda minus berlaku untuk semua suku kurva.",
+          "line": "#(a+b)**2-a**2#-#2*a#x-x^2",
+          "a": "(a+b)**2-a**2-2*a*x-x**2"
+        },
+        {
+          "do": "Cari antiturunan",
+          "skill": "p_anti_gen",
+          "ask": "Apa antiturunan tinggi irisan?",
+          "why": "Naikkan tiap pangkat lalu bagi dengan pangkat baru.",
+          "line": "F(x)=#(a+b)**2-a**2#x-#a#x^2-\\frac{x^3}3",
+          "a": "((a+b)**2-a**2)*x-a*x**2-x**3/3",
+          "l": "F(x) ="
+        },
+        {
+          "do": "Masukkan kedua batas",
+          "skill": "i_ftc2",
+          "ask": "Berapa selisih nilai antiturunan?",
+          "why": "Nilai di batas bawah nol.",
+          "line": "A=#(a+b)**2-a**2#\\cdot #b#-#a#\\cdot #b#^2-\\frac{#b#^3}3-0"
+        },
+        {
+          "do": "Kurangi pecahan",
+          "skill": "a_fr_add",
+          "ask": "Berapa luasnya?",
+          "why": "Samakan penyebut sebelum mengurangi pecahan.",
+          "line": "A=#((a+b)**2-a**2)*b-a*b**2#-\\frac{#b**3#}3=#(a+b)**2*b-b**3/3-a*b**2-a**2*b#",
+          "a": "(a+b)**2*b-b**3/3-a*b**2-a**2*b",
+          "l": "A ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "F(x)": "((a+b)**2-a**2)*x-a*x**2-x**3/3",
+          "A": "(a+b)**2*b-b**3/3-a*b**2-a**2*b"
+        },
+        "integral": [
+          "(a+b)**2-(x+a)**2",
+          "x",
+          "0",
+          "b"
+        ]
+      }
+    }
+  ]
+}
