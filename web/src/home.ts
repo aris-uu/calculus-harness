@@ -17,6 +17,7 @@ import { able, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills,
 import { minutes, most, questions, quickMinutes } from "./length.ts";
 import { MOST } from "./speed.ts";
 import { cookieShape, day, go, left, mark, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
+import { whyText } from "./playerui.ts";
 import { mocks, written } from "./learn/plan.ts";
 import { load, login, names, needsTest, providers, signIn, user } from "./store.ts";
 import { svg, text } from "./tex.ts";
@@ -107,7 +108,7 @@ const label = (g: Graph, t: Task) => {
   if (t.kind === "fix") return L("Perbaiki soal kuis", "Fix quiz problems");
   return html`${a}${rest.length ? html` <span class="more">+${rest.length}</span>` : nothing}`;
 };
-const under = (g: Graph, { why }: Task) => (why?.t === "warm" ? L(`Untuk ${lower(name(g, why.by))}`, `For ${lower(name(g, why.by))}`) : undefined);
+const under = (g: Graph, x: Task) => x.why?.t === "warm" || (x.kind === "repair" && x.why?.t === "blocked") ? whyText(g, x.why) : undefined;
 const SEEN = "calc-trainer.home"; // what was on the dashboard last time, so that only what is new moves
 interface Seen { day: string; done: string[]; ready: Record<string, number> }
 

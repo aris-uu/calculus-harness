@@ -72,14 +72,14 @@
           "line": "\\dfrac{dy}{du} = \\cos u = \\cos(#a*x**n#)",
           "skill": "t_sincos",
           "why": "Isinya tidak berubah saat luarnya diturunkan.",
-          "ask": "Berapa turunan $\\sin u$ terhadap $u$?",
-          "a": "cos(a*x**n)",
+          "ask": "Berapa turunan $\\sin u$ terhadap $u$? Tulis dalam $u$.",
+          "a": "cos(u)",
           "l": "\\dfrac{dy}{du} ="
         },
         {
           "do": "Kalikan",
           "why": "Laju luar dikali laju dalam.",
-          "ask": "Bagaimana kedua turunan itu digabung?",
+          "ask": "Berapa hasil kali kedua turunan itu dalam $x$?",
           "a": "a*n*x**(n-1)*cos(a*x**n)",
           "l": "y' ="
         }
@@ -163,15 +163,15 @@
           "line": "\\dfrac{dy}{du} = #n#u^{#n-1#} = #n#(#a*x**2+b#)^{#n-1#}",
           "skill": "t_pow",
           "why": "Isinya dibiarkan utuh.",
-          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$?",
-          "a": "n*(a*x**2+b)**(n-1)",
+          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$? Tulis dalam $u$.",
+          "a": "n*u**(n-1)",
           "l": "\\dfrac{dy}{du} ="
         },
         {
           "do": "Kalikan",
           "line": "y' = #n#(#a*x**2+b#)^{#n-1#} \\cdot #2*a*x# = #2*a*n*x#(#a*x**2+b#)^{#n-1#}",
           "why": "Laju luar dikali laju dalam. Bilangannya dikumpulkan di depan.",
-          "ask": "Bagaimana kedua turunan itu digabung?",
+          "ask": "Berapa hasil kali kedua turunan itu dalam $x$?",
           "a": "2*a*n*x*(a*x**2+b)**(n-1)",
           "l": "y' ="
         }
@@ -274,15 +274,15 @@
           "line": "\\dfrac{dy}{du} = -\\sin u = -\\sin(#a*x**2+b*x#)",
           "skill": "t_sincos",
           "why": "Isinya dibiarkan utuh.",
-          "ask": "Berapa turunan $\\cos u$ terhadap $u$?",
-          "a": "-sin(a*x**2+b*x)",
+          "ask": "Berapa turunan $\\cos u$ terhadap $u$? Tulis dalam $u$.",
+          "a": "-sin(u)",
           "l": "\\dfrac{dy}{du} ="
         },
         {
           "do": "Kalikan",
           "line": "y' = -(#2*a*x+b#)\\sin(#a*x**2+b*x#)",
           "why": "Beri kurung pada turunan dalam karena ia punya dua suku.",
-          "ask": "Bagaimana kedua turunan itu digabung?",
+          "ask": "Berapa hasil kali kedua turunan itu dalam $x$?",
           "a": "-(2*a*x+b)*sin(a*x**2+b*x)",
           "l": "y' ="
         }
@@ -476,7 +476,7 @@
           "line": "y'(0) = #a#\\cos 0 = #a#",
           "skill": "d_axis",
           "why": "$\\cos 0 = 1$. $\\sin(#a#x)$ bergerak $#a#$ kali secepat $\\sin x$, jadi $#a#$ kali lebih curam.",
-          "ask": "Berapa $\\cos 0$?",
+          "ask": "Berapa nilai $y'(0)$?",
           "a": "a",
           "l": "y'(0) ="
         }
@@ -555,15 +555,15 @@
           "line": "\\dfrac{dy}{du} = #n#u^{#n-1#} = #n#(#a#x+#b#)^{#n-1#}",
           "skill": "t_pow",
           "why": "Isinya dibiarkan utuh.",
-          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$?",
-          "a": "n*(a*x+b)**(n-1)",
+          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$? Tulis dalam $u$.",
+          "a": "n*u**(n-1)",
           "l": "\\dfrac{dy}{du} ="
         },
         {
           "do": "Kalikan",
           "line": "y' = #n#(#a#x+#b#)^{#n-1#} \\cdot #a# = #a*n#(#a#x+#b#)^{#n-1#}",
           "why": "Laju luar dikali laju dalam. Bilangannya dikalikan di depan.",
-          "ask": "Bagaimana kedua turunan itu digabung?",
+          "ask": "Berapa hasil kali kedua turunan itu dalam $x$?",
           "a": "a*n*(a*x+b)**(n-1)",
           "l": "y' ="
         }

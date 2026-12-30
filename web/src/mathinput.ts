@@ -163,6 +163,7 @@ export function parseShape(shape: string): ShapeNode[] {
 
 let lastDestroyed = -Infinity;
 let ids = 0;
+let collapsed = false; // shared across questions in this tab
 
 /** instant: the caller takes a right answer by itself, so there is no key to confirm. shape: a line of LaTeX with a \square for each field, which then stand in it as boxes. */
 export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean; instant?: boolean; shape?: string }): MathInput {
@@ -346,7 +347,15 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (e.key === "Tab") { e.stopImmediatePropagation(); return; } // the browser moves to the next field
     if (disabled) { if (e.key === "Enter" || e.key.length === 1) stop(); return; }
-    if (e.key === "Enter") { stop(); if (!e.repeat) submit(); return; }
+    if (e.key === "Enter") {
+      if (mf.mode === "latex") return; // MathLive completes the command
+      stop();
+      const atom = atomAt(mf);
+      if (e.repeat || atom?.type === "placeholder" || /\\placeholder\b|\\sqrt(?:\[[^\]]*\])?\{\s*\}/.test(mf.getValue("latex"))) return;
+      if (atom?.type === "first" && atom.parent?.type !== "root" && atom.isLastSibling) return;
+      submit();
+      return;
+    }
     if (e.ctrlKey && !e.altKey || e.metaKey) return;
     const mod = e.shiftKey || e.altKey;
     const k = CHAR[e.key] ?? (e.key === "Dead" && e.code === "Digit6" ? "pow" : !mod && ({ ArrowLeft: "left", ArrowRight: "right", Backspace: "backspace" } as Record<string, KeyId>)[e.key]);
@@ -469,10 +478,19 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   const grip = document.createElement("div");
   grip.className = "mi-grip";
   track(grip);
+  function togglePad() {
+    collapsed = !collapsed;
+    show(page);
+    fit();
+  }
   function show(index: number) {
     page = index;
     const row = page < 0 ? pad.context : ["back",...tabs,"left","right"];
+    board.classList.toggle("collapsed", collapsed);
     render(html`${grip}
+      <button type="button" class="mi-toggle" aria-expanded=${!collapsed} @click=${togglePad}>
+        ${collapsed ? L("Tampilkan papan tik", "Show keyboard") : L("Sembunyikan papan tik", "Hide keyboard")}
+      </button>
       ${row.length ? html`<div class="mi-context">${row.map(key)}</div>` : nothing}
       <div class="mi-main">${(MORE[page] ?? pad.main).map(key)}</div>`,board);
     board.classList.toggle("mi-more",page>=0);

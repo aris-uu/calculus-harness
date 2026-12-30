@@ -43,3 +43,16 @@ test("the server accepts every question the first test may ask", () => {
     assert.equal(s.calc, 1, q.id);
   }
 });
+
+test("a gentle first question, a step down after a miss, and no compound before two rights", () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    const e = new Engine(probeNodes(g, { calc: 1 }), g.combos, { seed });
+    const first = e.next()!, n = g.byId.get(first.id)!;
+    assert.ok(!first.combo && n.strand === "A" && n.lv >= 0.8 && n.lv <= 1.5, String(seed));
+    e.answer(first, seed % 2 ? "wrong" : "skip");
+    const second = e.next()!;
+    assert.ok(!second.combo && g.byId.get(second.id)!.lv <= n.lv - 0.3 + 1e-9, String(seed));
+    e.answer(second, "right");
+    assert.equal(e.next()!.combo, false);
+  }
+});

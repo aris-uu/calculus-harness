@@ -46,7 +46,7 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .boxes .mi-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; }
 .boxes .mi-num, .boxes .mi-den, .boxes .mi-rad-body { display: inline-flex; align-items: center; gap: 2px; }
 .boxes .mi-bar { width: 100%; min-width: 44px; height: 2px; background: currentColor; margin: 4px 0; border-radius: 1px; }
-.boxes .mi-sup { display: inline-flex; align-items: center; align-self: flex-start; margin-top: -6px; }
+.boxes .mi-sup { display: inline-flex; align-items: center; align-self: flex-start; margin-top: -16px; margin-bottom: 14px; }
 .boxes .mi-rad { display: inline-flex; align-items: stretch; margin: 0 2px; }
 .boxes .mi-rad-sign { position: relative; width: 24px; }
 .boxes .mi-rad-sign svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -57,6 +57,13 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 .boxes :is(.mi-frac, .mi-sup, .mi-rad) math-field { min-height: 0; }
 @media (max-width: 420px) {
   .boxes :is(.mi-frac, .mi-sup, .mi-rad) .mi-field { min-width: 38px; min-height: 38px; padding: 0 5px; }
+}
+.boxes .mi-sup .mi-field { min-width: 38px; min-height: 38px; padding: 0 4px; }
+.boxes .mi-sup math-field { font-size: 18px; }
+@media (max-width: 480px) {
+  .mi:not(.boxes) .mi-field { flex-wrap: wrap; row-gap: 0; }
+  .mi:not(.boxes) math-field { min-width: min(100px, 100%); }
+  .mi-label { max-width: 100%; overflow-x: auto; }
 }
 .boxes .mi-break { flex-basis: 100%; height: 0; }
 .boxes .mi-item > .mi-nudge { display: none; }
@@ -71,6 +78,12 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
   padding: 12px max(8px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   display: grid; gap: 6px; background: var(--md-sys-color-surface-container); border-radius: 28px 28px 0 0;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none;
+}
+.mi-toggle { display: none; }
+@media (min-width: 840px) and (pointer: fine) {
+  .mi-toggle { display: block; justify-self: center; border: 0; background: none; color: var(--md-sys-color-primary); font: inherit; min-height: 32px; cursor: pointer; }
+  .mi-board.collapsed :is(.mi-main, .mi-context, .mi-grip) { display: none; }
+  html .mi-board.collapsed { padding-top: 6px; }
 }
 .mi-board.enter { animation: mi-enter .4s var(--ease-in); }
 @keyframes mi-enter { from { translate: 0 100%; } }

@@ -59,7 +59,7 @@ export function padFor(v: InputVariant, topic = "", worksheet = false): Pad {
     ...(trig ? ["sin", "cos", "tan"] : []),
     ...(log ? ["e", "ln"] : []),
   ];
-  const lengths = /jarak|\bsisi|panjang|segitiga|Cartesius/i.test(v.p); // may need a root
+  const lengths = /\b(?:jarak|sisi|panjang|diagonal|hipotenusa)\b|segitiga siku|(?:\$r\$|jari-jari).*Cartesius/i.test(v.p); // may need a root
   const simple = !context.length && !lengths && !/\\sqrt|\|/.test(all) && !/[a-zA-Z)]\^/.test(all.replace(/\\[a-zA-Z]+/g, " ")) && !["surd", "ratden", "factored", "primes"].includes(v.form ?? "");
   const mixed = /mixed|mock|campur/i.test(topic);
   const row = mixed ? ["x","y","=","sin","ln"]

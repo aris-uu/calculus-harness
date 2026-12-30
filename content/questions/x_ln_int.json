@@ -52,8 +52,9 @@
           "do": "Integralkan",
           "line": "#c/a#\\ln|u| + C = #c/a#\\ln|#a#x + #b#| + C",
           "why": "Aturan pangkat tidak bisa dipakai untuk $u^{-1}$, karena akan membagi dengan $0$.",
-          "ask": "Fungsi apa yang turunannya $\\frac{1}{u}$?",
-          "a": "c*log(Abs(a*x+b))/a+C"
+          "ask": "Berapa hasil $#c/a#\\int \\frac{1}{u}\\,du$ dalam $x$? Sertakan $C$.",
+          "a": "c*log(Abs(a*x+b))/a+C",
+          "l": "F(x) ="
         }
       ],
       "work": {
@@ -200,8 +201,9 @@
           "do": "Integralkan",
           "line": "-#c/a#\\int \\frac{1}{u}\\,du = -#c/a#\\ln|\\cos(#a#x)| + C",
           "why": "$\\sin(#a#x)\\,dx = -\\frac{1}{#a#}\\,du$.",
-          "ask": "Berapa $\\int \\frac{1}{u}\\,du$?",
-          "a": "-c*log(Abs(cos(a*x)))/a+C"
+          "ask": "Berapa hasil $-#c/a#\\int \\frac{1}{u}\\,du$ dalam $x$? Sertakan $C$.",
+          "a": "-c*log(Abs(cos(a*x)))/a+C",
+          "l": "F(x) ="
         }
       ],
       "work": {

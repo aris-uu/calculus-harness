@@ -8,6 +8,14 @@ import { keysNeeded, MORE, padFor } from "../src/keys.ts";
 import { checkLine } from "../src/lines.ts";
 import { check, evaluate, parse } from "../src/math.ts";
 
+test("integer area and coordinate reads keep the number pad, distances keep roots", () => {
+  const simple = (p: string) => padFor({ p, a: ["1"] }).simple;
+  assert.ok(simple("Berapa luas segitiga dengan alas $10$ dan tinggi $7$?"));
+  assert.ok(simple("Berapa koordinat titik $P$ pada bidang Cartesius?"));
+  assert.ok(!simple("Berapa jarak kedua titik?"));
+  assert.ok(!simple("Berapa $r$ positif untuk titik Cartesius $(3, -3)$?"));
+});
+
 const dir = new URL("../public/q/", import.meta.url);
 const all = readdirSync(dir).flatMap((f) => full(JSON.parse(readFileSync(new URL(f, dir), "utf8")))).flatMap((q) => q.v.flatMap((v) => (isInput(v) && v.w && v.a.length === 1 ? [{ id: q.id, v: v as InputVariant & typeof v }] : [])));
 const typed = (v: InputVariant) => (v.form === "decimal" ? String(evaluate(parse(v.a[0]), {})).replace(".", ",") : v.a[0]);

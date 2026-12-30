@@ -116,6 +116,8 @@ test("a day has two to four tasks and is kept until something it rests on change
 });
 test("a known gap comes first, with what it is for", async () => {
   const g = await student();
+  wins("a", [[0, false], [1, false], [2, false]]);
+  log.setProfile({ target: { topics: ["t"] } });
   log.record(attempt({ q: "b.0", v: 0, skills: ["b"], ...wrong }));
   const [t] = (await today(g)).tasks;
   assert.deepEqual([t.kind, t.skills, t.why], ["repair", ["b"], { t: "blocked", skill: "b", by: "c" }]);
@@ -545,4 +547,44 @@ test("replay checkpoints use version 4 for the unified graph", async () => {
   db.close();
   assert.equal(JSON.parse(saved.stamp)[0], 4);
   for (const field of ["proved", "directMissed", "directRight"]) assert.ok(saved[field] instanceof Set);
+});
+
+test("a confirmed gap leads back to an unproved hard prerequisite, but Pelajari opens the chosen skill", async () => {
+  const g = await student();
+  log.record(attempt({ q: "b.0", v: 0, skills: ["b"], ...wrong }));
+  const l = await learner(g);
+  assert.deepEqual(l.gaps("c"), ["a"]);
+  assert.equal(l.start()[0], "a");
+  assert.equal((await today(g)).tasks[0].skills[0], l.start()[0]);
+  wins("a", [[0, false], [1, false], [2, false]]);
+  assert.deepEqual((await learner(g)).gaps("c"), ["b"]);
+  const s = await startSession(g, { t: "skill", id: "c" });
+  assert.deepEqual(s.queue?.map(t => t.kind), ["lesson"]);
+  assert.ok(s.now?.t === "learn" && s.now.skill === "c");
+  g.byId.get("c")!.soft = ["b"];
+  assert.deepEqual((await learner(g)).gaps("c"), []);
+});
+
+test("untimed successes do not trigger a warm-up", async () => {
+  const g = await basics();
+  wins("a", [[0, false], [1, false], [2, false]]);
+  assert.equal((await learner(g)).fluency("a")?.state, "can");
+  assert.ok(!(await today(g)).tasks.some(t => t.kind === "warm"));
+});
+
+test("the plan follows an incomplete probe, completion and speed measurement", async () => {
+  const g = await student();
+  const probe: NonNullable<ReturnType<typeof log.probe>> = { started: 1, seed: 1, calc: 1, done: false, events: [] };
+  log.identity(() => null, () => probe);
+  try {
+    const day = await today(g), keys = [day.from];
+    log.setDay({ ...day, tasks: day.tasks.map(t => ({ ...t, done: true })) });
+    probe.events.push({ q: "a.0", v: 0, uses: ["a"], out: "right", guess: 0.03, ms: 5000 });
+    keys.push((await today(g)).from);
+    probe.done = true;
+    keys.push((await today(g)).from);
+    probe.paced = 1;
+    keys.push((await today(g)).from);
+    assert.equal(new Set(keys).size, 4);
+  } finally { log.identity(() => null, () => null); }
 });

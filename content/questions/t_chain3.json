@@ -49,8 +49,8 @@
           "line": "\\dfrac{dy}{dv} = #n#v^{#n-1#} = #n*cos(a*x**2-b*x)**(n-1)#",
           "skill": "t_pow",
           "why": "$v = \\cos u$ dibiarkan utuh di dalamnya.",
-          "ask": "Berapa turunan $v^{#n#}$ terhadap $v$?",
-          "a": "n*cos(a*x**2-b*x)**(n-1)",
+          "ask": "Berapa turunan $v^{#n#}$ terhadap $v$? Tulis dalam $v$.",
+          "a": "n*v**(n-1)",
           "l": "\\dfrac{dy}{dv} ="
         },
         {
@@ -58,8 +58,8 @@
           "line": "\\dfrac{dv}{du} = -\\sin u = -\\sin(#a*x**2-b*x#)",
           "skill": "t_sincos",
           "why": "$u$ dibiarkan utuh. Jangan lupa tanda minusnya.",
-          "ask": "Berapa turunan $\\cos u$ terhadap $u$?",
-          "a": "-sin(a*x**2-b*x)",
+          "ask": "Berapa turunan $\\cos u$ terhadap $u$? Tulis dalam $u$.",
+          "a": "-sin(u)",
           "l": "\\dfrac{dv}{du} ="
         },
         {
@@ -75,7 +75,7 @@
           "line": "y' = -#n#(#2*a*x-b#)\\cos^{#n-1#}(#a*x**2-b*x#)\\sin(#a*x**2-b*x#)",
           "skill": "t_chain",
           "why": "Tiga lapis, tiga faktor.",
-          "ask": "Berapa hasil kali ketiga faktornya?",
+          "ask": "Berapa hasil kali ketiga faktor itu dalam $x$?",
           "a": "-n*(2*a*x-b)*cos(a*x**2-b*x)**(n-1)*sin(a*x**2-b*x)",
           "l": "y' ="
         }

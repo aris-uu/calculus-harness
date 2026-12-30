@@ -81,7 +81,7 @@ export async function show(root: HTMLElement) {
         <h2 class="wide">${L("Mulai dari sini", "Start here")}</h2>
         ${start.length
           ? html`<ul class="group start">${start.map((id) => line({ href: `#/materi/${id}`, head: title(g.byId.get(id)!), end: icon("right") }))}</ul>`
-          : html`<p class="done title-m">${icon("check")}${s.calc ? L("Kamu sudah bisa semua materi", "You know everything here") : L("Kamu sudah bisa semua materi dasar", "You know all the basics")}</p>`}
+          : html`<p class="done title-m">${icon("check")}${nodes.some(n => !learner.known(n.id)) ? L("Hasil tes awalmu sudah kuat", "Your first test results are strong") : s.calc ? L("Kamu sudah bisa semua materi", "You know everything here") : L("Kamu sudah bisa semua materi dasar", "You know all the basics")}</p>`}
         <md-filled-button class="mid full" href="#/">${L("Lihat rencana hari ini", "See today's plan")}</md-filled-button>
       </section>
       <section>

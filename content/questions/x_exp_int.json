@@ -52,8 +52,9 @@
           "do": "Integralkan",
           "line": "-#c/(2*a)#\\int e^{u}\\,du = -#c/(2*a)#e^{-#a#x^2} + C",
           "why": "$e^u$ tidak berubah saat diintegralkan. Kembalikan $u$ di akhir.",
-          "ask": "Apa antiturunan $e^u$?",
-          "a": "-c*exp(-a*x**2)/(2*a)+C"
+          "ask": "Berapa hasil $-#c/(2*a)#\\int e^u\\,du$ dalam $x$? Sertakan $C$.",
+          "a": "-c*exp(-a*x**2)/(2*a)+C",
+          "l": "F(x) ="
         }
       ],
       "work": {
@@ -117,7 +118,7 @@
           "line": "\\frac{#m**a# - 1}{#a#}",
           "skill": "b_exp_zero",
           "why": "Bilangan apa pun yang bukan nol, dipangkatkan nol, menjadi satu.",
-          "ask": "Berapa $e^0$?",
+          "ask": "Berapa hasilnya setelah dikurangi nilai di batas bawah?",
           "a": "Rational(m**a-1,a)"
         }
       ],
@@ -178,8 +179,9 @@
           "line": "#c#\\ln(e^x + #a#) + C",
           "skill": "x_ln_int",
           "why": "$e^x + #a#$ selalu positif, jadi nilai mutlak tidak diperlukan.",
-          "ask": "Berapa $\\int \\frac{1}{u}\\,du$?",
-          "a": "c*log(exp(x)+a)+C"
+          "ask": "Berapa hasil $#c#\\int \\frac{1}{u}\\,du$ dalam $x$? Sertakan $C$.",
+          "a": "c*log(exp(x)+a)+C",
+          "l": "F(x) ="
         }
       ],
       "work": {

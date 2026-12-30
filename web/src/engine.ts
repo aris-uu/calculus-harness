@@ -294,11 +294,8 @@ export class Engine {
     const { N, S, P } = this;
     const asked = new Map<string, number>(), nodeN = new Map<string, number>();
     for (const e of this.events) { asked.set(e.q, (asked.get(e.q) ?? 0) + 1); if (e.uses.length === 1) nodeN.set(e.uses[0], (nodeN.get(e.uses[0]) ?? 0) + 1); }
-    let streak = 0;
-    for (let k = this.events.length - 1; k >= 0 && this.events[k].out !== "right"; k--) streak++;
-    const last = this.events.at(-1)?.uses ?? [];
-    // start with something doable, and after two misses in a row give an easier one
-    const floor = streak >= 2 ? 0.55 : this.events.length === 0 ? 0.6 : 0;
+    const prev = this.events.at(-1), last = prev?.uses ?? [];
+    const drop = prev && prev.out !== "right", entry = this.events.filter(e => e.out === "right").length < 2;
 
     // one bit per particle, so a question is scored against every skill with a few ANDs
     const W = (P + 31) >> 5, bits = new Int32Array(N * W), tot = new Int32Array(N);
@@ -315,19 +312,50 @@ export class Engine {
 
     const cand: { id: string; uses: number[]; qs: QMeta[]; combo: boolean }[] = [];
     this.nodes.forEach((n, i) => { if ((nodeN.get(n.id) ?? 0) < 2 && !last.includes(n.id)) cand.push({ id: n.id, uses: [i], qs: n.qs, combo: false }); });
-    for (const c of this.combos) if (!c.qs.some((q) => asked.has(q.id))) cand.push({ id: c.id, uses: c.uses.map((u) => this.ix.get(u)!), qs: c.qs, combo: true });
+    if (!entry && !drop) for (const c of this.combos) if (!c.qs.some((q) => asked.has(q.id))) cand.push({ id: c.id, uses: c.uses.map((u) => this.ix.get(u)!), qs: c.qs, combo: true });
 
-    const res: (Pick & { score: number; pi: number; full: () => number })[] = [];
-    for (const c of cand) {
+    let choices = cand.flatMap(c => {
+      const available = c.qs.filter(q => !asked.has(q.id) || q.n > 1);
+      if (!available.length) return [];
+      const least = Math.min(...available.map(q => asked.get(q.id) ?? 0));
+      const qs = available.filter(q => (asked.get(q.id) ?? 0) === least);
+      const q = qs.reduce((a, b) => guessRate(b) < guessRate(a) ? b : a);
+      return [{ ...c, q }];
+    });
+    if ((entry || drop) && choices.length) {
+      const previous = last.flatMap(id => this.ix.get(id) ?? []);
+      const parents = new Set(previous.flatMap(i => this.parHard[i]));
+      for (const i of parents) this.parHard[i].forEach(j => parents.add(j));
+      const cap = drop ? Math.max(...previous.map(i => this.nodes[i].lv)) - 0.3 : !prev ? 1.5 : 2.5;
+      const level = (c: typeof choices[number]) => this.nodes[c.uses[0]].lv;
+      // At the bottom use the lowest available level. Relax probabilities within that band.
+      const limit = Math.max(cap, Math.min(...choices.map(level)));
+      choices = choices.filter(c => level(c) <= limit + 1e-9);
+      const prefer = (ok: (c: typeof choices[number]) => boolean) => {
+        const subset = choices.filter(ok);
+        if (subset.length) choices = subset;
+      };
+      if (!prev) {
+        prefer(c => (this.nodes[c.uses[0]] as NodeMeta & { strand?: string }).strand === "A");
+        prefer(c => level(c) >= 0.8);
+      }
+      prefer(c => {
+        const pi = tot[c.uses[0]] / P;
+        return pi > 0.08 && pi <= (drop ? 0.97 : 0.98);
+      });
+      prefer(c => {
+        const pi = tot[c.uses[0]] / P;
+        return drop ? parents.has(c.uses[0]) || pi * (1 - SLIP) + (1 - pi) * guessRate(c.q) >= 0.65 : pi >= 0.6;
+      });
+    }
+    const res: (Pick & { score: number; full: () => number })[] = [];
+    for (const c of choices) {
       const m = new Int32Array(W).fill(-1); if (P & 31) m[W - 1] = (1 << (P & 31)) - 1;
       for (const i of c.uses) for (let x = 0; x < W; x++) m[x] &= bits[i * W + x];
       let n1 = 0; for (let x = 0; x < W; x++) n1 += pop(m[x]);
       const pi = n1 / P;
-      if (pi <= 0.08 || pi >= 0.92) continue;
-      const least = Math.min(...c.qs.map((q) => asked.get(q.id) ?? 0));
-      const qs = c.qs.filter((q) => (asked.get(q.id) ?? 0) === least && (least === 0 || q.n > 1));
-      if (!qs.length) continue;
-      const q = qs.reduce((a, b) => (guessRate(b) < guessRate(a) ? b : a));
+      if (!entry && !drop && (pi <= 0.08 || pi >= 0.92)) continue;
+      const { q } = c;
       const ch = Object.values(outcomes(guessRate(q, c.combo), c.combo, c.uses.length)).map(([a, b]) => { const po = pi * a + (1 - pi) * b; return [po, (pi * a) / po]; });
       // a compound question may also show which step went wrong: split part of "wrong" by the skill it points to
       const tags = c.combo ? c.uses.map((i) => {
@@ -337,7 +365,9 @@ export class Engine {
         return { has, nh, nl, po: (a * wt) / P, e };
       }) : [];
       for (const t of tags) ch[2][0] -= t.po;
-      const left = (from: number, to: number) => { let h = 0; for (const j of live) {
+      const left = (from: number, to: number) => {
+        if (!n1 || n1 === P) return from ? F0 : H0;
+        let h = 0; for (const j of live) {
         if (j < from || j >= to) continue;
         let on = 0, e = 0; const y = j * W; for (let x = 0; x < W; x++) on += pop(m[x] & row[y + x]);
         const a = on / n1, b = (cnt[j] - on) / (P - n1);
@@ -349,17 +379,16 @@ export class Engine {
         h += e;
       } return h; };
       const gain = H0 - left(0, N), per = (nodeN.has(c.id) ? 0.7 : 1) / (c.combo ? COST.multi : (q.kind === "mc" ? COST.mc : COST.input));
-      res.push({ id: c.id, uses: c.uses.map((i) => this.nodes[i].id), q, combo: c.combo, gain, pi, score: gain * per, full: () => (gain + START * (F0 - left(N, 2 * N))) * per });
+      res.push({ id: c.id, uses: c.uses.map((i) => this.nodes[i].id), q, combo: c.combo, gain, score: gain * per, full: () => (gain + START * (F0 - left(N, 2 * N))) * per });
     }
     if (!res.length) return null;
-    const easy = res.filter((r) => r.pi >= floor);
     // the second half is slow to score: only for the most promising
-    const pool = (easy.length ? easy : res).sort((a, b) => b.score - a.score).slice(0, 50);
+    const pool = res.sort((a, b) => b.score - a.score).slice(0, 50);
     for (const r of pool) r.score = r.full();
     pool.sort((a, b) => b.score - a.score);
     // near-ties are broken at random, so neighbours in class get different questions
-    const top = pool.filter((r) => r.score >= 0.9 * pool[0].score).slice(0, 4);
-    const { score: _, pi: __, full: ___, ...pick } = top[Math.floor(this.rand() * top.length)];
+    const top = pool.filter((r, i) => !i || r.score >= 0.9 * pool[0].score).slice(0, 4);
+    const { score: _, full: __, ...pick } = top[Math.floor(this.rand() * top.length)];
     return pick;
   }
 

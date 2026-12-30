@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { isAtomic, prepare, probeNodes } from "../src/data.ts";
 import { Engine, type Event } from "../src/engine.ts";
 import * as log from "../src/learn/log.ts";
+import { planReady, recommend } from "../src/learn/recommend.ts";
 import { learner, ready } from "../src/learn/model.ts";
 import { startSession, today } from "../src/learn/plan.ts";
 import type { Attempt } from "../src/learn/types.ts";
@@ -37,6 +38,10 @@ const first = "c_fn";
 test("someone who knows the foundations does not start with them", async () => {
   await person("strong", strong);
   const l = await learner(g), t = (await today(g)).tasks.find((t) => t.kind === "lesson")!;
+  assert.equal(l.start()[0], t.skills[0]);
+  assert.ok(!(await today(g)).tasks.some(x => x.kind === "warm" || x.kind === "repair"));
+  assert.ok(g.nodes.some(n => l.status(n.id) === "unsure" && planReady(g, l, n.id)));
+  assert.ok(!planReady(g, l, "t_idea"), "a direct miss stays open");
   assert.ok(!l.known(t.skills[0]) && "LTPIX".includes(g.topic.get(t.topic!)!.strand), t.skills[0]);
   assert.ok(l.status(first) === "placed" && l.state(first) === "new", "known, but not mastered yet");
 });
@@ -59,6 +64,8 @@ test("without a first test the plan starts with what most other skills build on"
   await person("nobody", []);
   const k = (await today(g)).tasks.find((t) => t.kind === "lesson")!.skills[0];
   const l = await learner(g);
+  assert.equal(l.start()[0], k);
+  assert.ok(l.p("a_place") > 0.7 && !planReady(g, l, "a_place"));
   assert.ok(g.byId.get(k)!.req.every((r) => ready(l, r)) && g.opens.get(k)! > 300, k);
 });
 test("one model: test and practice give one status, and topics, gaps and starting points follow from it", async () => {
@@ -76,4 +83,24 @@ test("one model: test and practice give one status, and topics, gaps and startin
 });
 test("no screen works the first test out for itself", () => {
   for (const f of ["results", "graph", "progress", "topics", "skill", "papers", "home", "parts", "learning"]) assert.doesNotMatch(readFileSync(new URL(`../src/${f}.ts`, import.meta.url), "utf8"), /new Engine|engine\.ts/, f);
+});
+
+test("confirmed fraction gaps come before algebra on both screens", async () => {
+  const ids = ["a_divfact", "a_mulmulti", "a_neg_order", "a_fr_mean", "a_fr_mean", "b_like", "b_like"];
+  await person("fractions", ids.map((id, i) => ({ q: id + ".1", uses: [id], out: i < 3 ? "right" : "wrong", guess: 0.03 })));
+  const l = await learner(g), [first] = recommend(g, l);
+  assert.equal(l.status("b_like"), "missing");
+  assert.deepEqual([first.tier, first.id], [1, "a_fr_mean"]);
+  assert.equal(l.start()[0], (await today(g)).tasks[0].skills[0]);
+  log.setProfile({ hide: ["fractions"] });
+  assert.ok((await learner(g)).start().every(id => g.byId.get(id)!.topic !== "fractions"));
+});
+
+test("Pelajari opens the selected speed trick even with a gap under it", async () => {
+  await person("trick", [{ q: "a_add.1", uses: ["a_add"], out: "wrong", guess: 0.03 }]);
+  const id = "a_ns_pair10", l = await learner(g);
+  assert.ok(l.gaps(id).includes("a_place"));
+  assert.ok(!l.start().includes(id));
+  const s = await startSession(g, { t: "skill", id });
+  assert.ok(s.now?.t === "learn" && s.now.skill === id);
 });

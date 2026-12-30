@@ -205,3 +205,23 @@ test("I9: partial adaptive probes terminate cleanly and respect all diagnostic i
     checkCoreInvariants(`probe:${label}`, E.events, 1, 1);
   }
 });
+
+test("a miss suspends compounds even after a run of successes", () => {
+  for (const out of ["wrong", "skip"] as const) {
+    const { E } = evalRun([mk("a_add", "right"), mk("a_mulfact", "right"), mk("m_alg2", out)]);
+    const c = E.next()!;
+    const previous = Math.max(...E.events.at(-1)!.uses.map(id => g.byId.get(id)!.lv));
+    assert.ok(!c.combo && g.byId.get(c.id)!.lv <= previous - 0.3 + 1e-9);
+  }
+});
+
+test("one answer keeps unconfirmed starts close to the level tested", () => {
+  for (const out of ["right", "skip"] as const) {
+    const { l } = evalRun([mk("a_add", out)]);
+    assert.ok(l.start().length);
+    for (const id of l.start()) {
+      const n = g.byId.get(id)!;
+      assert.ok(out === "right" ? n.lv <= g.byId.get("a_add")!.lv + 0.6 : ["whole", "factors", "negative", "fractions"].includes(n.topic));
+    }
+  }
+});

@@ -45,8 +45,9 @@
           "do": "Integralkan",
           "line": "#c/(2*a)#\\int \\sinh u\\,du = #c/(2*a)#\\cosh(#a#x^2) + C",
           "why": "$(\\cosh u)' = \\sinh u$.",
-          "ask": "Apa antiturunan $\\sinh u$?",
-          "a": "c*cosh(a*x**2)/(2*a)+C"
+          "ask": "Berapa hasil $#c/(2*a)#\\int \\sinh u\\,du$ dalam $x$? Sertakan $C$.",
+          "a": "c*cosh(a*x**2)/(2*a)+C",
+          "l": "F(x) ="
         }
       ],
       "work": {
@@ -166,8 +167,9 @@
           "line": "#c#\\ln(#a# + \\cosh x) + C",
           "skill": "x_ln_int",
           "why": "$#a# + \\cosh x$ selalu positif, jadi nilai mutlak tidak diperlukan.",
-          "ask": "Berapa $\\int \\frac{1}{u}\\,du$?",
-          "a": "c*log(a+cosh(x))+C"
+          "ask": "Berapa hasil $#c#\\int \\frac{1}{u}\\,du$ dalam $x$? Sertakan $C$.",
+          "a": "c*log(a+cosh(x))+C",
+          "l": "F(x) ="
         }
       ],
       "work": {

@@ -1,6 +1,7 @@
 import { before, isAtomic, isSkill, probeNodes, type Graph } from "../data.ts";
-import { Engine } from "../engine.ts";
-import { history, probe, saveCheckpoint, takeCheckpoint } from "./log.ts";
+import { Engine, type Event } from "../engine.ts";
+import { hard, planReady, recommend, type PlanningLearner } from "./recommend.ts";
+import { history, profile, probe, saveCheckpoint, takeCheckpoint } from "./log.ts";
 import { allowed, LOST, measured, type Timed } from "../speed.ts";
 import { interval, rating, retrievability, review, type Memory, type Rating } from "./fsrs.ts";
 import type { Attempt, Fluency, Learner, SkillState, Status, Verdict } from "./types.ts";
@@ -125,6 +126,11 @@ export function fast(g: Graph, a: Attempt) {
 
 // ---- quickness ----
 
+/** Count a number grid once, even when its individual facts can all be drilled. */
+export function basicSkills(g: Graph, l: Learner) {
+  return g.nodes.filter(n => isSkill(n) && !isAtomic(n)).map(n => ({ n, f: l.fluency(n.id)! }));
+}
+
 /** How long the next answer to a basic skill may take to think of and still be quick, in ms. As of the last replay. */
 export const allowance = (g: Graph, id: string) => allowed(cache.get(g)?.pace ?? [], g.byId.get(id)?.auto?.s ?? 5);
 
@@ -242,16 +248,16 @@ export async function learner(g: Graph, now = Date.now()): Promise<Learner> {
   const previous = r.count;
   while (r.count < log.length) apply(g, r, log[r.count++]);
   if (Math.floor(previous / intervalSize) !== Math.floor(r.count / intervalSize)) saveCheckpoint(pack(g, r));
-  return view(g, r, now);
+  return view(g, r, now, seed.s?.events ?? [], profile().hide);
 }
 /** Someone else, for the admin page: worked out from their first test and answers (oldest first), without touching what is kept for the student on this device. */
 export function learnerOf(g: Graph, from: { probe: ReturnType<typeof probe>; log: readonly Attempt[] }, now = Date.now()): Learner {
   const { key, s, speed } = prior(from.probe);
   const r = begin(g, key, s, speed, key && s ? new Engine(probeNodes(g, s), g.combos, { seed: s.seed, events: s.events }) : null, from.log);
   while (r.count < from.log.length) apply(g, r, from.log[r.count++]);
-  return view(g, r, now);
+  return view(g, r, now, s?.events ?? []);
 }
-function view(g: Graph, r: Replay, now: number): Learner {
+function view(g: Graph, r: Replay, now: number, events: readonly Event[], hide: string[] = []): Learner {
   const { log } = r, count = r.count;
   // Keep views at a point in time, even if another screen appends an answer.
   const skills = new Map<string, { state: SkillState; recall: number; p: number; wins: number; passed?: number; due?: number; n: number; seen: Attempt[]; gap?: boolean }>();
@@ -297,7 +303,11 @@ function view(g: Graph, r: Replay, now: number): Learner {
     const s = status(id);
     return known(id) ? "yes" : s === "missing" ? "no" : s === "new" ? undefined : "unsure";
   };
-  const l: Learner = {
+  const evidence = g.nodes.filter(n => !isAtomic(n) && (proved.has(n.id) || known(n.id)));
+  const broad = evidence.length >= 5 && new Set(evidence.map(n => n.topic)).size >= 2;
+  const l: PlanningLearner = {
+    planning: { broad, events: events.slice(), hidden: new Set(hide), missed, directMissed, directRight,
+      gaps: new Set([...skills].filter(([, s]) => s.gap).map(([id]) => id)) },
     state, p, recall: id => skills.get(id)?.recall ?? 1,
     status, known, verdict,
     mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: needOf(g, id) }),
@@ -317,23 +327,16 @@ function view(g: Graph, r: Replay, now: number): Learner {
       const vs = before(g, t).map(verdict);
       return vs.includes("no") ? "no" : vs.includes("unsure") ? "unsure" : vs.includes(undefined) ? undefined : "yes";
     },
-    start() {
-      const open = g.nodes.filter(n => !isAtomic(n) && !known(n.id) && verdict(n.id)
-        && !(directRight.has(n.id) && p(n.id) >= 0.35 && !missed.has(n.id)));
-      const hard = (n: Graph["nodes"][number]) => n.req.filter(k => !n.soft?.includes(k));
-      const there = (k: string) => known(k) || p(k) >= 0.5;
-      const first = open.filter(n => p(n.id) < 0.5 && hard(n).every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + g.opens.get(n.id)!) })).sort((a, b) => b.w - a.w);
-      return first.length ? first.map(x => x.id) : open.filter(n => hard(n).every(known)).map(n => n.id).sort((a, b) => p(a) - p(b));
-    },
+    start: () => recommend(g, l).map(x => x.id),
     gaps(id) {
       const t = g.topic.get(id);
-      const roots = t ? before(g, t) : g.byId.get(id)?.req ?? [];
+      const parents = (k: string) => g.byId.has(k) ? hard(g.byId.get(k)!) : [];
+      const roots = t ? t.skills.flatMap(parents).filter(k => g.byId.get(k)?.topic !== t.id) : parents(id);
       const lowest = new Set<string>(), visited = new Set<string>();
       function walk(k: string) {
-        if (visited.has(k) || !g.byId.has(k) || ready(l, k)) return;
+        if (visited.has(k) || !g.byId.has(k) || planReady(g, l, k)) return;
         visited.add(k);
-        // further down only on evidence: one hard step does not put everything below it in doubt
-        const below = g.byId.get(k)!.req.filter(x => g.byId.has(x) && !ready(l, x) && (r.key || skills.get(x)!.n));
+        const below = parents(k).filter(x => g.byId.has(x) && !planReady(g, l, x));
         if (below.length) below.forEach(walk);
         else lowest.add(k);
       }

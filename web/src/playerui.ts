@@ -127,14 +127,26 @@ export function fit(root: ParentNode, again = true) {
 export const rule = (s: string) => html`<div class="pv-rule">${ruleParts(s).map((x) => mline(x))}</div>`;
 export const mline = (s: string) => html`<div class="mline" tabindex="-1">${tex(`\\displaystyle ${s}`)}</div>`;
 
+let whyId = 0;
+function placeWhy(e: Event) {
+  const pop = e.currentTarget as HTMLElement;
+  if (!pop.isConnected || !pop.matches(":popover-open")) return;
+  const bar = pop.closest<HTMLElement>(".pv-bar")!;
+  const r = pop.previousElementSibling!.getBoundingClientRect();
+  const top = bar.getBoundingClientRect().bottom + 4;
+  pop.style.top = `${top}px`;
+  pop.style.left = `clamp(8px, ${r.left}px, 100vw - min(320px, 100vw - 16px) - 8px)`;
+  bar.style.setProperty("--why-space", `${pop.offsetHeight + 8}px`);
+}
+
 export function bar(c: Ctx, o: { title?: string; why?: Why; menu?: Item[]; extra?: unknown; count?: number | null }) {
   const text = o.why ? whyText(c.g, o.why) : "";
-  const pop = (e: Event) => { const b = e.currentTarget as HTMLElement, x = b.parentElement!.querySelector<HTMLElement>("[popover]")!; if (!x.togglePopover()) return; const r = b.getBoundingClientRect(); x.style.left = `${Math.max(8, Math.min(innerWidth - x.offsetWidth - 8, r.left + r.width / 2 - x.offsetWidth / 2))}px`; x.style.top = `${r.bottom + 4}px`; };
+  const id = `pv-why-${whyId++}`;
   const menu = (e: Event) => { const m = (e.currentTarget as HTMLElement).nextElementSibling as MdMenu; m.anchorElement = e.currentTarget as HTMLElement; m.open = !m.open; };
   return html`<header class="pv-bar">
       <md-icon-button aria-label=${c.back ? L("Kembali ke soal", "Back to the problem") : L("Simpan dan tutup", "Save and close")} title=${c.back ? L("Kembali ke soal", "Back to the problem") : L("Simpan dan tutup", "Save and close")} @click=${() => (c.back ?? c.leave)()}>${icon("close")}</md-icon-button>
       <h1 class="title-m">${o.title ?? ""}</h1>
-      ${text ? html`<span class="pv-why"><md-icon-button aria-label=${L("Kenapa ini?", "Why this?")} title=${L("Kenapa ini?", "Why this?")} @click=${pop}>${icon("info")}</md-icon-button><div popover class="pv-pop body-m">${text}</div></span>` : nothing}
+      ${text ? html`<span class="pv-why"><button type="button" popovertarget=${id} aria-label=${L("Kenapa ini?", "Why this?")} title=${L("Kenapa ini?", "Why this?")}>${icon("info")}</button><div id=${id} popover="auto" @toggle=${placeWhy} class="pv-pop body-m">${text}</div></span>` : nothing}
       <span class="sp"></span>${o.extra ?? nothing}
       ${o.menu?.length ? html`<span class="pv-menu"><md-icon-button aria-label=${L("Lainnya", "More")} title=${L("Lainnya", "More")} @click=${menu}>${icon("dots")}</md-icon-button>
         <md-menu positioning="popover" anchor-corner="end-end" menu-corner="start-end">${o.menu.map((m) => html`<md-menu-item @click=${m.run}>${icon(m.icon, "start")}<div slot="headline">${m.label}</div></md-menu-item>`)}</md-menu></span>` : nothing}

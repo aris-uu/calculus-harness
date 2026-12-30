@@ -4,11 +4,12 @@ import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
 import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
-import { isAtomic, isProcSkill, isSkill, loadGraph, type Graph } from "./data.ts";
+import { isProcSkill, loadGraph } from "./data.ts";
 import { drillable, pool } from "./learn/drill.ts";
 import { L, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
-import type { Fluency, Learner } from "./learn/types.ts";
+import { basicSkills as basics } from "./learn/model.ts";
+import type { Fluency } from "./learn/types.ts";
 import { learn } from "./learning.ts";
 import { fluencyGrid, fluencyMark, fluencyName, go, gridSummary, ofTotal, row, seconds, top } from "./parts.ts";
 import { quickMinutes } from "./length.ts";
@@ -19,7 +20,7 @@ import { FACT_SETS, LESSON, nextTrick, SETS, standaloneFacts, tricks } from "./t
 import "./basics.css";
 
 const ORDER: Fluency["state"][] = ["fluent", "can", "no"];
-export const basics = (g: Graph, l: Learner) => g.nodes.filter((n) => isSkill(n) && !isAtomic(n)).map((n) => ({ n, f: l.fluency(n.id)! }));
+export { basics };
 /** Shares of the three states; the numbers stand next to it in words. */
 export const speeds = (st: Fluency["state"][]) => html`<div class="track" aria-hidden="true">${ORDER.map((k) => { const n = st.filter((x) => x === k).length; return n ? html`<i class=${k === "fluent" ? "able" : k === "can" ? "placed" : "new"} style="flex-grow:${n}"></i>` : nothing; })}</div>`;
 /** Thinking time of the last day, after the day before it. */
@@ -35,7 +36,7 @@ export async function show(root: HTMLElement, view = "") {
 
   const home = () => {
     const test = load(), xs = basics(g, learner), n = (s: Fluency["state"]) => xs.filter((x) => x.f.state === s).length;
-    const next = nextTrick(g, learner), known = pool(g, learner).length;
+    const next = nextTrick(g, learner), known = xs.length - n("no");
     return html`${top({ cls: "w2", back: "#/kemajuan" })}
       <div class="pg w2"><div class="col"><h1 class="wide">${L("Otomatisasi", "Automaticity")}</h1>
         <section class="total"><p><b class="wide">${n("fluent")}</b><span class="title-l">${L(`dari ${xs.length} lancar`, `of ${xs.length} fluent`)}</span></p>${speeds(xs.map((x) => x.f.state))}</section>
@@ -43,7 +44,7 @@ export async function show(root: HTMLElement, view = "") {
           <a href="#/materi/${next.id}"><md-ripple></md-ripple><md-focus-ring inward></md-focus-ring><span class="ex">${tex(next.auto!.trick!.ex)}</span><span class="headline-s">${title(next)}</span></a>
           <div class="do"><md-text-button href="#/keterampilan/trik">${L("Pilih yang lain", "Pick another")}</md-text-button><md-filled-button @click=${() => go({ t: "skill", id: next.id })}>${L("Pelajari", "Learn")}</md-filled-button></div></section>` : nothing}
       </div><div class="col">
-        ${known ? html`<ul class="group">${row({ href: "#/latih/campur", start: icon("play"), head: L("Latihan cepat", "Speed drill"), sub: L(`Dari ${known} yang sudah kamu bisa · 1 menit`, `From the ${known} you know · 1 min`) })}</ul>` : nothing}
+        ${pool(g, learner).length ? html`<ul class="group">${row({ href: "#/latih/campur", start: icon("play"), head: L("Latihan cepat", "Speed drill"), sub: known ? L(`${known} keterampilan sudah kamu bisa · 1 menit`, `You know ${known} skills · 1 min`) : L("Latihan fakta · 1 menit", "Fact practice · 1 min") })}</ul>` : nothing}
         ${test?.done && !test.paced ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("timer"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (test.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (test.quick?.length ?? 0))} min`) })}</ul>` : nothing}
         <ul class="group">
           ${row({ href: "#/keterampilan/trik", start: icon("route"), head: TRICKS, sub: L(`${all.filter((x) => learner.known(x.id)).length} dari ${all.length} sudah dipelajari`, `${all.filter((x) => learner.known(x.id)).length} of ${all.length} learned`), end: icon("right") })}

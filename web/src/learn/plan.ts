@@ -1,6 +1,7 @@
 import { assessLoad, C_WM } from "./load.ts";
 import { pickGridSkills } from "../speed.ts";
-import { isAtomic, loadLesson, loadQuestion, type Exam, type Graph, type Skill } from "../data.ts";
+import { planReady, recommend as route } from "./recommend.ts";
+import { loadLesson, loadQuestion, type Exam, type Graph, type Skill } from "../data.ts";
 import type { QMeta } from "../engine.ts";
 import * as log from "./log.ts";
 import { demonstrated, fast, independent, learner, ready } from "./model.ts";
@@ -18,14 +19,6 @@ function task(kind: Task["kind"], skills: string[], minutes: number, why: Why): 
 }
 function sum(tasks: Task[]) { return tasks.reduce((s, t) => s + t.minutes, 0); }
 const hidden = (g: Graph, k: string) => !!log.profile().hide?.includes(g.byId.get(k)?.topic ?? "");
-/** A speed strategy the first test never asks about: nothing says it is missing, so it does not come before the rest. */
-const extra = (n: Skill) => n.auto?.probe === false;
-/** Every skill, in the order to learn them. The graph alone decides: the more builds on a skill, the earlier it comes, so that what it needs is always before it. But a topic that was begun is finished first, as far as its foundations allow. */
-function route(g: Graph, l: Learner, begun?: string) {
-  const all = g.nodes.filter(n => !isAtomic(n) && usable(g, n.id) && !hidden(g, n.id));
-  const here = all.filter(n => n.topic === begun && !l.gaps(n.id).some(k => doubted(l, k)));
-  return unique([...here, ...all.slice().sort((a, b) => Number(extra(a)) - Number(extra(b)) || g.opens.get(b.id)! - g.opens.get(a.id)! || a.lv - b.lv)].map(n => n.id));
-}
 function scope(g: Graph, target: string[]) {
   const papers = g.quizzes.filter(p => target.includes(p.id));
   const topics = unique([...target, ...papers.flatMap(p => p.topics)]);
@@ -48,15 +41,9 @@ function open(l: Learner, k: string, now = Date.now()): "resting" | "again" | un
   return xs.length < 2 ? undefined : xs.filter(a => a.t >= morning).length >= 2 ? "resting" : "again";
 }
 
-// Without the first test or an answer nothing is known about a foundation, and nothing is held against it.
-const doubted = (l: Learner, k: string) => !ready(l, k) && (!!log.probe()?.events.length || l.attempts(k).length > 0);
-// Prefer the lowest accessible gap that unlocks the most upcoming material.
-function blockers(g: Graph, l: Learner, ids: string[]) {
-  const score = new Map<string, number>();
-  for (const [i, k] of ids.slice(0, 8).entries()) {
-    for (const gap of l.gaps(k)) if (usable(g, gap) && doubted(l, gap)) score.set(gap, (score.get(gap) ?? 0) + (i ? 1 / i : 8));
-  }
-  return [...score.keys()].sort((a, b) => score.get(b)! - score.get(a)!);
+const doubted = (g: Graph, l: Learner, k: string) => !planReady(g, l, k) && (!!log.probe()?.events.length || l.attempts(k).length > 0);
+function blockers(g: Graph, l: Learner, [lesson]: string[]) {
+  return lesson ? l.gaps(lesson).filter(k => usable(g, k) && !hidden(g, k) && doubted(g, l, k)) : [];
 }
 
 export async function today(g: Graph): Promise<Day> {
@@ -64,9 +51,12 @@ export async function today(g: Graph): Promise<Day> {
   const probe = log.probe();
   // answers from earlier days can still arrive, on a new device: then reviews are due that the plan does not know
   const morning = new Date().setHours(0, 0, 0, 0), earlier = log.history().filter(a => a.t < morning).length;
-  const from = JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, earlier, probe?.done ? [probe.started, probe.events.length, probe.paced ?? 0] : false]);
-  if (saved?.date === date && (saved.from === from || saved.tasks.some(t => t.done))) return saved;
+  const policy = JSON.stringify([2, probe?.started, probe?.events.length ?? 0, probe?.done, probe?.paced, log.profile().hide]);
+  const from = policy + "/" + JSON.stringify([log.profile().target ?? null, log.profile().minutes ?? 0, earlier]);
+  const sameDay = saved?.date === date;
+  if (sameDay && (saved.from === from || (saved.from?.startsWith(policy) && saved.tasks.some(t => t.done)))) return saved;
   const day = { ...compose(g, await learner(g)), from };
+  if (sameDay) for (const t of day.tasks) t.done = saved.tasks.some(old => old.done && old.id === t.id);
   log.setDay(day);
   return day;
 }
@@ -83,13 +73,11 @@ function slowly(g: Graph, l: Learner, lesson: string, now: number) {
   const today = localDay(now), late = l.attempts().filter(a => a.pace).slice(-6).flatMap(a => a.pace!.map(([k]) => k));
   const ids = unique([...late.filter(k => l.fluency(k)?.slow), ...(n.drill ?? []), ...near]).filter(k => {
     const f = l.fluency(k);
-    return k !== lesson && f?.state === "can" && !hidden(g, k) && !log.deferred().includes(k) && !l.attempts(k).some(a => a.mode === "warm" && localDay(a.t) === today);
+    return k !== lesson && f?.state === "can" && f.slow && !hidden(g, k) && !log.deferred().includes(k) && !l.attempts(k).some(a => a.mode === "warm" && localDay(a.t) === today);
   });
   const load = assessLoad(g, l, lesson);
   if (load.overloaded) return load.heavy.filter(x => g.byId.get(x.id)?.auto && ids.includes(x.id)).slice(0, 2).map(x => x.id);
-  // slow ones first; what was never timed comes along to be timed
-  const rank = (k: string) => { const f = l.fluency(k)!; return f.slow ? 0 : 1; };
-  return ids.sort((a, b) => rank(a) - rank(b)).slice(0, WARM.skills);
+  return ids.slice(0, WARM.skills);
 }
 
 function compose(g: Graph, l: Learner, now = Date.now()): Day {
@@ -97,28 +85,27 @@ function compose(g: Graph, l: Learner, now = Date.now()): Day {
   const { minutes = 25, target } = log.profile();
   const wanted = target && (!target.date || target.date >= date)
     ? scope(g, [...target.topics, ...(target.paper ? [target.paper] : [])]).ids : [];
-  // what is probably there already, by the first test or because nearly everyone has it, comes after what is still to be learnt
-  const later = (ids: string[]) => [...ids.filter(k => !ready(l, k)), ...ids.filter(k => ready(l, k))];
-  const order = unique([...later(wanted), ...later(route(g, l, log.day()?.tasks.find(t => t.kind === "lesson")?.topic))]);
-  const upcoming = order.filter(k => !demonstrated(l.state(k)));
+  const ranked = route(g, l);
+  const upcoming = unique([...wanted.filter(k => !planReady(g, l, k)), ...wanted, ...ranked.map(x => x.id)])
+    .filter(k => !demonstrated(l.state(k)));
   // an unfinished skill comes back next to something new, never instead of it; the one that has waited longest first
   const rests = (k: string) => open(l, k, now) === "resting", tried = new Map(upcoming.filter(k => open(l, k, now) === "again").map(k => [k, alone(l, k).at(-1)!.t]));
-  const again = [...tried.keys()].sort((a, b) => tried.get(a)! - tried.get(b)!)[0] as string | undefined;
-  const lesson = upcoming.find(k => !rests(k) && !tried.has(k)) ?? again ?? upcoming[0] ?? order[0];
+  const again = [...tried.keys()].filter(k => wanted.length ? wanted.includes(k) : k === ranked[0]?.id).sort((a, b) => tried.get(a)! - tried.get(b)!)[0] as string | undefined;
+  const lesson = upcoming.find(k => !rests(k) && k !== again) ?? again ?? upcoming[0] ?? wanted[0]
+    ?? recent(g, l).find(k => demonstrated(l.state(k)) && !hidden(g, k) && g.byId.get(k)?.auto?.probe !== false);
   const tasks: Task[] = [];
   if (lesson) {
     const { topic } = g.byId.get(lesson)!;
-    const under = again ? blockers(g, l, [again]) : [];
-    const gaps = unique([...log.deferred().filter(k => usable(g, k) && !demonstrated(l.state(k))), ...under, ...(again ? [again] : []), ...blockers(g, l, upcoming),
-      ...l.gaps(topic).filter(k => usable(g, k) && doubted(l, k))]).filter(k => k !== lesson && !rests(k));
-    const repair = gaps[0], due = l.due().filter(k => usable(g, k) && k !== repair);
+    const gaps = blockers(g, l, [lesson]);
+    const repair = [...gaps, ...(again ? [again] : [])].find(k => k !== lesson && !rests(k));
+    const due = l.due().filter(k => usable(g, k) && k !== repair);
     const recentIds = recent(g, l);
     // what is due comes as a review already
     const mix = unique([lesson, ...recentIds.filter(k => !due.includes(k)), ...(repair ? [repair] : [])]).slice(0, 4);
     const slow = minutes >= 10 ? slowly(g, l, lesson, now) : [];
     const limit = (slow.length ? 1 : 0) + (minutes >= 10 ? 4 : minutes >= 5 ? 3 : 2);
-    if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), repair === again ? { t: "again" } : { t: "blocked", skill: repair, by: under.includes(repair) ? again! : [lesson, ...upcoming].find(k => l.gaps(k).includes(repair)) ?? lesson }));
-    const next = task("lesson", [lesson], 0, wanted.includes(lesson) ? { t: "goal" } : { t: "next", topic });
+    if (repair) tasks.push(task("repair", [repair], Math.max(1, Math.round(minutes * 0.3)), repair === again ? { t: "again" } : { t: "blocked", skill: repair, by: lesson }));
+    const next = task("lesson", [lesson], 0, wanted.includes(lesson) ? { t: "goal" } : ranked.find(x => x.id === lesson)?.why ?? { t: "next", topic });
     next.topic = topic;
     if (slow.length) tasks.push(task("warm", slow, slow.length, { t: "warm", by: lesson })); // right before the lesson that uses it
     tasks.push(next);
@@ -210,7 +197,7 @@ async function tasksFor(g: Graph, goal: Goal, l: Learner, minutes: number): Prom
     }
     case "topic":
     case "paper": return lessons(g, l, scope(g, [goal.id]).ids, minutes);
-    case "skill": return lessons(g, l, usable(g, goal.id) ? [goal.id] : [], minutes);
+    case "skill": return usable(g, goal.id) ? [task("lesson", [goal.id], minutes, { t: "goal" })] : [];
     case "test": {
       const ids = scope(g, [goal.id]).ids.filter(k => goal.id === k || !demonstrated(l.state(k)));
       return ids.map(k => task("lesson", [k], minutes / ids.length, { t: "goal" }));
@@ -268,7 +255,7 @@ function pick(s: Session, qs: QMeta[], load?: Map<string, number>, prefer?: stri
 }
 
 const isRepair = (t: Task) => t.kind === "repair";
-const missing = (g: Graph, l: Learner, skills: string[]) => unique(skills.flatMap(k => g.byId.get(k)?.req ?? [])).filter(k => doubted(l, k));
+const missing = (g: Graph, l: Learner, skills: string[]) => unique(skills.flatMap(k => g.byId.get(k)?.req ?? [])).filter(k => doubted(g, l, k));
 function supply(g: Graph, l: Learner, skills: string[], guided?: string) {
   const supplied = missing(g, l, skills);
   if (guided) {

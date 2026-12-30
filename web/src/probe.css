@@ -13,8 +13,16 @@
 .probe .opt[aria-checked="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: 28px; }
 .probe .opt:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 .probe .opts.figs .opt { padding: 8px; justify-content: center; }
-.probe .acts-row { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.probe .acts-row { display: flex; flex: none; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; min-height: 48px; }
 .probe .answer { display: contents; }
+@media (max-width: 600px), (max-height: 800px) {
+  html:has(.mi-board) .probe .q { gap: 10px; padding-block: 4px 12px; }
+  html:has(.mi-board) .probe .q > * { flex-shrink: 0; }
+  html:has(.mi-board) .probe .figure > svg { max-width: 100%; max-height: min(210px, 28dvh); }
+  html:has(.mi-board) .probe .figure.plot { padding: 0; max-height: min(210px, 28dvh); overflow: auto; }
+  html:has(.mi-board) .probe .plot-box { width: min(100%, 210px, 28dvh); }
+  .probe .acts-row { scroll-margin-bottom: 8px; }
+}
 @media (min-width: 840px) { .probe .q .prompt { font-size: 24px; line-height: 38px; } }
 .probe .go .pg { display: grid; gap: 24px; padding-top: 24px; }
 .probe .go h1 { font-size: 32px; line-height: 40px; }
