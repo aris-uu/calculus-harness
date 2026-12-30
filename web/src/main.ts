@@ -37,6 +37,7 @@ const screens: Record<string, { load: () => Promise<{ show: Screen }>; name?: st
   kelola: { load: () => import("./admin.ts"), name: L("Kelola", "Admin"), frame: "none", free: 1 },
   hasil: { load: () => import("./results.ts"), name: L("Hasil tes awal", "First test result") },
   graf: { load: () => import("./graph.ts"), name: L("Peta materi", "Skill map"), frame: "wide", open: 1 },
+  proto: { load: () => import("./proto.ts"), name: L("Prototipe tes awal", "Diagnostic prototypes"), frame: "none", open: 1, free: 1 },
   ...(import.meta.env.DEV ? { studio: { load: () => import("./studio/index.ts"), name: L("Studio konten", "Content studio"), frame: "none" as const, open: 1 as const, free: 1 as const } } : {}),
 };
 const app = document.getElementById("app")!;
