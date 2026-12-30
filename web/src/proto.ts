@@ -210,10 +210,7 @@ export async function show(root: HTMLElement) {
   function results(c: OnboardingController) {
     const map = c.roughMap();
     const { passed, gaps } = c.evidence();
-    const start = bands.find(id => !map.strong.includes(id)) ?? "int";
-    const lessons = g.nodes.filter(n => n.les && area(n) === start);
-    const proved = c.engine.proved();
-    const lesson = lessons.find(n => gaps.has(n.id)) ?? lessons.find(n => !proved.has(n.id)) ?? lessons[0];
+    const lesson = c.dayOne(), start = area(lesson);
     const learn = primary(L("Mulai belajar", "Start learning"), () => go("day"), "play");
     const complete = c.batch === "full" && c.isDone;
     const hero = html`<section class="target pt-lesson">${icon("book")}
@@ -226,19 +223,24 @@ export async function show(root: HTMLElement) {
         start: html`<span class="disc">${icon("bolt")}</span>`,
         head: L("Cek harian · 3 soal", "Daily check · 3 questions"), end: icon("right"),
       })}</ul>` : nothing}</div>`;
-    if (page === "profile") return html`${bar()}<div class="pg">
+    if (page === "profile") {
+      const proved = c.engine.proved();
+      return html`${bar()}<div class="pg">
       <h1 class="wide">${L("Profil keterampilan", "Skill profile")}</h1>${hero}
       ${bands.map(id => {
         const topics = g.gates.filter(t => t.skills.length && area(g.byId.get(t.skills[0])!) === id);
         return topics.length ? html`<section><h2 class="sec">${names[id]}</h2><ul class="group">
           ${topics.map(t => {
-            const gap = t.skills.find(k => gaps.has(k));
-            const status = gap ? "strengthen" : t.skills.some(k => passed.has(k)) ? "strong" : map.ready.includes(id) ? "ready" : "later";
-            const first = gap ?? t.skills.find(k => !passed.has(k) && g.byId.get(k)?.les);
+            const gap = t.skills.find(k => gaps.has(k) && !proved.has(k));
+            const status = gap ? "strengthen"
+              : t.skills.some(k => passed.has(k) || proved.has(k)) ? "strong"
+              : map.strong.includes(id) || map.ready.includes(id) ? "ready" : "later";
+            const first = gap ?? t.skills.find(k => !passed.has(k) && !proved.has(k) && g.byId.get(k)?.les);
             return row({ start: statusDisc(status), head: text(title(t)),
               sub: first && status !== "strong" ? text(title(g.byId.get(first)!)) : undefined, end: labels[status] });
           })}</ul></section>` : nothing;
       })}</div><div class="dock">${learn}</div>`;
+    }
     return html`${bar()}<div class="pg"><h1 class="wide">${L("Peta awalmu", "Your first map")}</h1>
       ${(Object.keys(map) as Bucket[]).map(key => map[key].length ? html`
         <section><h2 class="sec">${labels[key]}</h2><ul class="group">
@@ -266,7 +268,18 @@ export async function show(root: HTMLElement) {
   }
 
   function drawer() {
-    const v = variant, stats = ctrl?.snapshot();
+    const v = variant, stats = ctrl?.snapshot(), log = ctrl?.diagnostics();
+    async function copyLog(event: Event) {
+      const button = event.currentTarget as HTMLElement;
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(JSON.stringify(log, null, 2));
+        button.textContent = L("Tersalin", "Copied");
+      } catch {
+        button.textContent = L("Gagal menyalin", "Copy failed");
+      }
+      setTimeout(() => button.textContent = L("Salin log", "Copy log"), 1600);
+    }
     function trap() {
       if (!v) return;
       const bad = isInput(v) ? v.bad?.[0] : undefined;
@@ -284,7 +297,13 @@ export async function show(root: HTMLElement) {
       ${v ? html`<md-text-button @click=${() => { reveal = !reveal; draw(); }}>${L("Lihat kunci", "Show key")}</md-text-button>
         ${reveal ? isChoice(v) ? rich(v.o[0]) : v.a.join(", ") : nothing}` : nothing}
       <strong>${L("Intip model", "Model")}</strong>
-      <code>${JSON.stringify({ events: ctrl?.events.length ?? 0, ...stats, last: ctrl?.events.at(-1) }, null, 1)}</code>
+      <code>${JSON.stringify(stats, null, 1)}</code>
+      ${log ? html`<code>${["band bucket p right/miss/tag", ...bands.map(b => {
+        const s = log.bands[b];
+        return `${b} ${s.bucket} ${s.meanP.toFixed(2)} ${s.directRight}/${s.directMiss}/${s.tagMiss}`;
+      })].join("\n")}</code>
+      <md-text-button @click=${copyLog} .textContent=${L("Salin log", "Copy log")}></md-text-button>
+      <code>${log.trace.map(e => JSON.stringify(e)).join("\n")}</code>` : nothing}
       <div class="pt-row"><md-text-button @click=${reset}>${L("Ulang", "Reset")}</md-text-button>
         <md-text-button @click=${previewTheme}>${dark ? L("Terang", "Light") : L("Gelap", "Dark")}</md-text-button>
         <md-text-button href="#/">${L("Keluar", "Exit")}</md-text-button></div>

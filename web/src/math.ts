@@ -423,7 +423,7 @@ export function compare(key: Ast, input: Ast, pos = false, upToConstant = false)
       }
       if (Math.abs(y) > 1e12) continue;
       const shift = upToConstant ? offsets[j] ??= y - x : 0;
-      if (!close(x + shift, y)) {
+      if (!close(x + shift, y, 1e-6)) {
         if (++mismatches >= 2) return "different";
       } else if (!j) both++;
     }

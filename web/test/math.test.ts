@@ -90,3 +90,10 @@ test("known mistakes can identify skills demonstrated by a wrong answer", () => 
   assert.deepEqual(check({ p: "", a: ["2"], bad: [["-2", "sign", "Check the sign", ["divide"]]] }, ["-2"]),
     { kind: "wrong", tag: "sign", msg: "Check the sign", passed: ["divide"] });
 });
+
+test("expanded polynomial inside trig remains equivalent despite large sample points", () => {
+  assert.equal(
+    k(v("Turunkan $y=\\sin((x^2+4)^2)$", "4x(x^2+4)\\cos((x^2+4)^2)"), "4x(x^2+4)\\cos(x^4+8x^2+16)"),
+    "right",
+  );
+});

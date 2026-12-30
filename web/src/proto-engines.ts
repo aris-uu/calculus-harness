@@ -35,8 +35,13 @@ const byStrand: Record<string, BandId> = {
   A: "frac", B: "alg", C: "fn", D: "trig", E: "fn", F: "alg",
   L: "diff", T: "diff", P: "diff", I: "int", X: "diff",
 };
-export const area = (node: Skill) => byStrand[node.strand];
-const levels = [1.7, 2.9, 3.6, 3.9, 5, 6.2];
+export const area = (node: Skill) => node.strand === "X" && (node.id.endsWith("_int") || /^(int|integral|integration)$/.test(node.topic))
+  ? "int" : byStrand[node.strand];
+const center: Record<BandId, number> = { frac: 1.7, alg: 3.2, fn: 3.5, trig: 3.6, diff: 5.6, int: 6.9 };
+const uncertainty = (p: number) => 1 - 2 * Math.abs(p - 0.5);
+function upstream(parent: BandId, child: BandId): boolean {
+  return prerequisites[child].some(b => b === parent || upstream(parent, b));
+}
 export type Bucket = "strong" | "strengthen" | "ready" | "later";
 const prerequisites: Record<BandId, BandId[]> = {
   frac: [], alg: ["frac"], fn: ["alg"], trig: ["alg"], diff: ["fn", "trig"], int: ["diff"],
@@ -49,7 +54,7 @@ export class OnboardingController {
   readonly seed: number;
   private pool: Candidate[] = [];
   private current: Candidate | null = null;
-  private target: number;
+  private opening: BandId;
   private ratings: Ratings;
   private offset = 0;
   batch: "short" | "daily" | "full" = "short";
@@ -61,9 +66,7 @@ export class OnboardingController {
     this.ratings = { ...ratings };
     const nodes = probeNodes(g, { calc: 1 });
     this.engine = new Engine(nodes, g.combos, { seed, particles: 400 });
-    const lastCan = bands.findLastIndex(id => ratings[id] === "can");
-    const edge = bands.findIndex((id, i) => i > lastCan && ratings[id] === "unsure");
-    this.target = edge >= 0 ? levels[edge] : lastCan >= 0 ? levels[lastCan] : 0.9;
+    this.opening = bands.find(b => ratings[b] === "unsure") ?? bands.findLast(b => ratings[b] === "can") ?? "frac";
 
     for (const item of [...nodes.filter(n => !isAtomic(n)), ...g.combos]) {
       for (const q of item.qs) {
@@ -94,31 +97,95 @@ export class OnboardingController {
     this.current = null;
   }
 
+  private probability(id: string) { return this.engine.p[this.engine.ix.get(id)!]; }
+
+  private bandStats() {
+    const proved = this.engine.proved(), missed = this.engine.missed();
+    const stats = {} as Record<BandId, {
+      meanP: number; uncertainty: number; provedFrac: number; missedFrac: number;
+      directRight: number; directMiss: number; tagMiss: number; directVisits: number; wrong: number;
+    }>;
+    for (const b of bands) {
+      const skills = this.engine.nodes.filter(n => {
+        const skill = this.g.byId.get(n.id)!;
+        return !isAtomic(skill) && area(skill) === b;
+      });
+      const mean = (value: (id: string) => number) =>
+        skills.reduce((sum, n) => sum + value(n.id), 0) / (skills.length || 1);
+      stats[b] = {
+        meanP: mean(id => this.probability(id)), uncertainty: mean(id => uncertainty(this.probability(id))),
+        provedFrac: mean(id => Number(proved.has(id))), missedFrac: mean(id => Number(missed.has(id))),
+        directRight: 0, directMiss: 0, tagMiss: 0, directVisits: 0, wrong: 0,
+      };
+    }
+    for (const e of this.events) {
+      const b = area(this.hardest(e.uses)), s = stats[b];
+      s.directVisits++;
+      if (e.out === "right") s.directRight++;
+      else s.directMiss++;
+      if (e.out === "wrong") {
+        s.wrong++;
+        const tag = e.tag && this.g.byId.get(e.tag);
+        if (tag && upstream(area(tag), b)) stats[area(tag)].tagMiss++;
+      }
+    }
+    return stats;
+  }
+
   next(): Pick | null {
     if (this.current || this.isDone) return this.current;
+    const short = this.batch === "short", daily = this.batch === "daily", opening = short && !this.events.length;
+    const stats = this.bandStats(), proved = this.engine.proved();
     const asked = new Set(this.events.map(e => e.q));
-    const proved = this.engine.proved();
     const prior = this.events.map(e => this.hardest(e.uses));
     const last = this.events.at(-1);
     const isolate = last && last.out !== "right" && !last.tag && last.uses.length > 1
       ? last.uses.filter(id => !proved.has(id)) : [];
+    const failed = bands.filter(b => stats[b].directMiss > stats[b].directRight);
+    const blocked = (b: BandId) => failed.some(parent => upstream(parent, b));
+    const pending = bands.some(b => this.ratings[b] !== "new" && !stats[b].directVisits);
+    const eligible = bands.filter(b => !blocked(b) && (this.ratings[b] !== "new" ||
+      (!pending && prerequisites[b].every(parent => stats[parent].meanP >= 0.65 && !stats[parent].directMiss))));
+    const map = daily ? this.roughMap() : null;
+    const dailyBands = map ? [...map.strengthen, ...map.ready] : [];
     let best = -Infinity;
     for (const p of this.pool) {
       if (asked.has(p.q.id)) continue;
-      const n = p.main;
-      const uncertainty = 1 - 2 * Math.abs(this.engine.p[this.engine.ix.get(n.id)!] - 0.5);
-      const distance = Math.abs(n.lv - this.target);
-      const visits = prior.filter(x => area(x) === p.band).length;
-      const repeat = prior.some(x => x.topic === n.topic);
-      const single = p.uses.length === 1 && isolate.includes(n.id);
-      // Short checks stay near the boundary. Later batches spread across untested topics.
-      const short = this.batch === "short";
-      const score = (single ? 30 : 0) + uncertainty + (p.combo && distance < 0.65 ? 1.15 : 0)
-        + (this.ratings[p.band] === "unsure" ? 0.35 : 0)
-        - distance * (short ? 1.8 : 0.3) - visits * (short ? 0.45 : 1.6)
-        - (proved.has(n.id) ? 2 : 0) - (repeat ? 0.75 : 0)
+      const b = p.band, n = p.main, s = stats[b];
+      if (short && !eligible.includes(b) && !(b === "frac" && !eligible.length)) continue;
+      if (daily && dailyBands.length && !dailyBands.includes(b)) continue;
+      const gain = p.uses.reduce((sum, id) => sum + uncertainty(this.probability(id)), 0);
+      const struggling = s.directMiss > s.directRight;
+      const targetLv = Math.max(0.5, Math.min(7, center[b] + 0.45 * (s.directRight - s.directMiss)));
+      const distance = Math.abs(n.lv - targetLv);
+      const verify = s.tagMiss > 0 && !s.directVisits;
+      const exact = verify && this.events.some(e => e.out === "wrong" && e.tag && p.uses.includes(e.tag));
+      const single = !p.combo && isolate.includes(n.id);
+      const branch = (b === "fn" || b === "trig") && this.ratings.diff !== "new"
+        && (stats.alg.meanP >= 0.62 || stats.alg.directRight > 0);
+      // Cover each accessible band before revisiting one. Reserve repeats for
+      // unresolved passes, especially when the prior was very low.
+      const resolved = s.meanP >= 0.72 && s.provedFrac >= 0.30 && !s.tagMiss;
+      const revisit = short && s.directRight > s.directMiss && s.meanP < 0.52;
+      let coverage = 0;
+      if (!s.directVisits && (!short || !resolved || branch)) {
+        coverage = 10 + (branch ? 3 : 0) + (s.meanP >= 0.25 && s.meanP <= 0.75 ? 2 : 0);
+      } else if (revisit) {
+        const depth = p.uses.filter(id => area(this.g.byId.get(id)!) === b).length;
+        coverage = 13 - 4 * s.meanP + n.lv - center[b] + depth * 0.5;
+      }
+      const repeat = short && s.directVisits >= 2 ? 8 : 0;
+      const score = gain + s.uncertainty + coverage + (p.combo ? (struggling ? -1 : 1) : 0)
+        - (short ? 0 : s.missedFrac)
+        + (opening && b === this.opening ? 100 : 0)
+        + (verify ? 50 + (exact ? 10 : 0) : 0)
+        + (single && s.directVisits < 2 ? 17 : 0)
+        - (short && this.ratings[b] === "new" ? 15 : 0)
+        - s.directVisits * (short ? 1 : 2) - repeat
+        - distance * (opening ? 6 : struggling ? 2.5 : short && !s.directVisits ? 2 : 0.4)
+        - (proved.has(n.id) ? 2 : 0) - (prior.some(x => x.topic === n.topic) ? 1 : 0)
         - (prior.some(x => x.id === n.id) ? 2 : 0);
-      if (score > best) { best = score; this.current = p; }
+      if (score > best) { best = score; this.current = { ...p, gain }; }
     }
     return this.current;
   }
@@ -127,7 +194,6 @@ export class OnboardingController {
     const p = this.current;
     if (!p) return;
     this.engine.answer(p, out, opts.tag, opts.ms, opts.passed);
-    this.target = Math.max(0.5, Math.min(7, p.main.lv + (out === "right" ? 0.65 : -0.65)));
     this.current = null;
   }
 
@@ -141,25 +207,53 @@ export class OnboardingController {
     return { passed, gaps };
   }
 
-  roughMap() {
-    const { passed, gaps } = this.evidence();
-    const areas = (ids: Set<string>) => new Set([...ids].map(id => area(this.g.byId.get(id)!)));
-    const yes = areas(passed), no = areas(gaps);
-    const map: Record<Bucket, BandId[]> = { strong: [], strengthen: [], ready: [], later: [] };
-    // A clean result higher up cannot bypass a gap earlier in the chain.
-    const unlocked = (id: BandId): boolean =>
-      prerequisites[id].every(p => yes.has(p) && !no.has(p) && unlocked(p));
-    for (const id of bands) {
-      const bucket = no.has(id) ? "strengthen" : yes.has(id) ? "strong" : unlocked(id) ? "ready" : "later";
-      map[bucket].push(id);
+  diagnostics() {
+    const stats = this.bandStats();
+    const result = {} as Record<BandId, Omit<typeof stats.frac, "wrong" | "directVisits"> & { bucket: Bucket }>;
+    for (const b of bands) {
+      const { wrong, directVisits, ...s } = stats[b];
+      const { directRight, directMiss, tagMiss, meanP, provedFrac } = s;
+      const clean = !directMiss || (directRight > directMiss && meanP >= 0.65);
+      const direct = directRight > directMiss && meanP >= 0.52;
+      const inferred = meanP >= 0.72 && provedFrac >= 0.30 && !directMiss && !tagMiss;
+      const skippedNew = this.ratings[b] === "new" && !wrong;
+      let bucket: Bucket = "ready";
+      if (!prerequisites[b].every(parent => result[parent].bucket === "strong")) bucket = "later";
+      else if (clean && (direct || inferred)) bucket = "strong";
+      else if ((!skippedNew && directMiss > 0 && directMiss >= directRight)
+        || (tagMiss > 0 && !directRight && meanP < 0.58)) bucket = "strengthen";
+      result[b] = { ...s, bucket };
     }
+    const trace = this.events.map(({ q, uses, out, tag, passed, ms }) =>
+      ({ q, band: area(this.hardest(uses)), uses, out, tag, passed, ms }));
+    return { bands: result, trace };
+  }
+
+  roughMap() {
+    const result = this.diagnostics().bands;
+    const map: Record<Bucket, BandId[]> = { strong: [], strengthen: [], ready: [], later: [] };
+    for (const b of bands) map[result[b].bucket].push(b);
     return map;
   }
 
-  snapshot() {
+  dayOne() {
+    const map = this.roughMap(), start = map.strengthen[0] ?? map.ready[0] ?? "int";
+    const lessons = this.g.nodes.filter(n => n.les && area(n) === start);
+    const next = recommend(this.g, this.learner()).find(r => lessons.some(n => n.id === r.id));
+    if (next) return lessons.find(n => n.id === next.id)!;
+    const { gaps } = this.evidence(), proved = this.engine.proved();
+    const gap = lessons.filter(n => gaps.has(n.id) && !proved.has(n.id)).sort((a, b) => a.lv - b.lv)[0];
+    return gap ?? lessons.find(n => !proved.has(n.id)) ?? lessons[0];
+  }
+
+  private learner() {
     const probe = { seed: this.seed, started: 1, calc: 1 as const, done: this.events.length > 0,
       events: this.events.map(e => ({ ...e, v: 0, ms: e.ms ?? 0 })) };
-    const learner = learnerOf(this.g, { probe, log: [] });
+    return learnerOf(this.g, { probe, log: [] });
+  }
+
+  snapshot() {
+    const learner = this.learner();
     const counts = { proved: 0, missed: 0, unsure: 0 };
     for (const n of this.g.nodes.filter(n => !isAtomic(n))) {
       const v = learner.verdict(n.id);

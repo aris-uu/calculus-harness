@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { prepare } from "../src/data.ts";
-import { area, bands, OnboardingController, presetFromDemo, type Ratings } from "../src/proto-engines.ts";
-import type { Outcome } from "../src/engine.ts";
+import { area, bands, OnboardingController, presetFromDemo, type BandId, type Ratings } from "../src/proto-engines.ts";
+import { rng, type Outcome, type Pick } from "../src/engine.ts";
 
 const graph = prepare(JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
 const school = presetFromDemo({ activity: "school", stage: "smp" });
@@ -31,48 +31,6 @@ test("Reviewed ratings change routing without recording evidence", () => {
   assert.ok(beginner.next()!.uses.every(id => graph.byId.get(id)!.lv <= 2.4));
 });
 
-test("Unchecked areas wait for strong prerequisites, including both branches before calculus", () => {
-  const c = new OnboardingController(graph, school);
-  function record(band: typeof bands[number], out: Outcome = "right") {
-    const id = graph.nodes.find(n => area(n) === band)!.id;
-    c.events.push({ q: id, uses: [id], out, guess: 0 });
-  }
-  record("frac");
-  record("alg");
-  assert.deepEqual(c.roughMap(), {
-    strong: ["frac", "alg"], strengthen: [], ready: ["fn", "trig"], later: ["diff", "int"],
-  });
-  record("fn");
-  assert.deepEqual(c.roughMap().later, ["diff", "int"]);
-  record("trig");
-  assert.deepEqual(c.roughMap().ready, ["diff"]);
-  assert.deepEqual(c.roughMap().later, ["int"]);
-  record("diff");
-  assert.deepEqual(c.roughMap().ready, ["int"]);
-  record("diff", "wrong");
-  assert.deepEqual(c.roughMap().later, ["int"]);
-});
-
-test("A gap in functions blocks derivatives and integrals even with strong trigonometry", () => {
-  const c = new OnboardingController(graph, calculus);
-  const skills = bands.map(band => graph.nodes.find(n => area(n) === band)!.id);
-  const [frac, alg, fn, trig] = skills;
-  c.events.push({ q: "combo", uses: [frac, alg, fn, trig], out: "wrong", tag: fn, passed: [frac, alg, trig], guess: 0 });
-  assert.deepEqual(c.roughMap(), {
-    strong: ["frac", "alg", "trig"], strengthen: ["fn"], ready: [], later: ["diff", "int"],
-  });
-});
-
-test("A fractions gap blocks unchecked areas even after a clean algebra result", () => {
-  const c = new OnboardingController(graph, school);
-  const frac = graph.nodes.find(n => area(n) === "frac")!.id;
-  const alg = graph.nodes.find(n => area(n) === "alg")!.id;
-  c.events.push({ q: frac, uses: [frac], out: "skip", guess: 0 }, { q: alg, uses: [alg], out: "right", guess: 0 });
-  assert.deepEqual(c.roughMap(), {
-    strong: ["alg"], strengthen: ["frac"], ready: [], later: ["fn", "trig", "diff", "int"],
-  });
-});
-
 test("Ambiguous misses and skips isolate a member of the real compound question", () => {
   for (const out of ["wrong", "skip"] as const) {
     const c = new OnboardingController(graph, school);
@@ -88,70 +46,181 @@ test("Ambiguous misses and skips isolate a member of the real compound question"
   }
 });
 
-function finish(c: OnboardingController, outcomes: Outcome[]) {
-  const before = c.events.length;
-  while (c.next()) {
-    const p = c.next()!;
-    assert.ok(["input", "mc"].includes(p.q.kind));
-    assert.ok(p.q.n > 0);
-    assert.ok(!c.events.some(e => e.q === p.q.id));
-    c.answer(outcomes[c.count % outcomes.length]);
-    assert.ok(c.events.length - before <= 12);
-  }
-  assert.ok(c.isDone);
-  assert.deepEqual(c.events, c.engine.events);
+const prep = presetFromDemo({ activity: "school", stage: "prep" });
+const honors = Object.fromEntries(bands.map(b => [b, "can"])) as Ratings;
+const main = (p: Pick) => p.uses.map(id => graph.byId.get(id)!).reduce((a, b) => a.lv >= b.lv ? a : b);
+const parents: Record<BandId, BandId[]> = {
+  frac: [], alg: ["frac"], fn: ["alg"], trig: ["alg"], diff: ["fn", "trig"], int: ["diff"],
+};
+
+function coherent(c: OnboardingController) {
   const map = c.roughMap();
   assert.deepEqual(Object.values(map).flat().sort(), [...bands].sort());
-  if (map.ready.includes("int")) assert.ok(map.strong.includes("diff"));
-  return c.events.length - before;
+  for (const b of bands) {
+    if (parents[b].some(parent => !map.strong.includes(parent))) assert.ok(map.later.includes(b), b);
+  }
 }
 
-test("Short checks cover exactly six areas without inventing successes or gaps", () => {
-  for (const out of ["right", "wrong", "skip"] as const) {
-    const c = new OnboardingController(graph, calculus);
-    const count = finish(c, [out]);
-    assert.ok(count >= 6 && count <= 7);
-    const map = c.roughMap();
-    if (out === "right") {
-      assert.deepEqual(map.strengthen, []);
-      for (const id of c.events.flatMap(e => e.uses)) assert.ok(map.strong.includes(area(graph.byId.get(id)!)));
-    } else {
-      assert.deepEqual(map.strong, []);
-      assert.ok(map.strengthen.length > 0);
-      for (const e of c.events.filter(e => e.uses.length === 1)) {
-        assert.ok(map.strengthen.includes(area(graph.byId.get(e.uses[0])!)));
+type Respond = (b: BandId, p: Pick) => { out: Outcome; tag?: string; passed?: string[] };
+
+function finish(c: OnboardingController, respond: Respond) {
+  const before = structuredClone(c.events);
+  assert.equal(c.count, 0);
+  while (!c.isDone) {
+    const p = c.next()!;
+    assert.ok(p && p.q.n && ["input", "mc"].includes(p.q.kind));
+    assert.ok(!c.events.some(e => e.q === p.q.id));
+    const band = area(main(p));
+    const gain = p.uses.reduce((sum, id) => sum + (1 - 2 * Math.abs(c.engine.p[c.engine.ix.get(id)!] - 0.5)), 0);
+    assert.equal(p.gain, gain);
+    const { out, tag, passed } = respond(band, p);
+    c.answer(out, { tag, passed, ms: 14000 });
+    assert.deepEqual(c.diagnostics().trace.at(-1), { q: p.q.id, band, uses: p.uses, out, tag, passed, ms: 14000 });
+    coherent(c);
+  }
+  assert.equal(c.next(), null);
+  assert.equal(c.count, { short: 7, daily: 3, full: 12 }[c.batch]);
+  assert.deepEqual(c.events.slice(0, before.length), before);
+}
+
+function extend(c: OnboardingController, respond: Respond) {
+  c.startDailyBatch();
+  finish(c, respond);
+  c.startFullProfile();
+  finish(c, respond);
+  assert.equal(c.events.length, 22);
+  assert.equal(new Set(c.diagnostics().trace.map(e => e.band)).size, 6);
+}
+
+const personas: [string, Ratings, BandId[], BandId[], BandId[]][] = [
+  ["Adult returning to arithmetic", returning, [], ["frac"], []],
+  ["SMP with shaky algebra", school, ["frac"], ["alg"], []],
+  ["UTBK with two parallel gaps", prep, ["frac", "alg"], ["fn", "trig"], []],
+  ["Functions without trigonometry", prep, ["frac", "alg", "fn"], ["trig"], []],
+  ["Calc 1 with a careless sign slip", calculus, ["frac", "alg", "fn", "trig"], ["diff"], []],
+  ["Calc 1 ready for integrals", calculus, ["frac", "alg", "fn", "trig", "diff"], [], ["int"]],
+  ["Honors calculus", honors, [...bands], [], []],
+  ["Honors unsure about integrals", { ...honors, int: "unsure" }, [...bands], [], []],
+];
+
+for (const [name, ratings, strong, strengthen, ready] of personas) {
+  test(name, () => {
+    const slip = strengthen.includes("diff");
+    const c = new OnboardingController(graph, ratings, slip ? 2 : 42);
+    let tagged = false;
+    const respond: Respond = (b, p) => {
+      if (slip && !tagged && b === "diff") {
+        assert.ok(p.combo && p.uses.includes("a_neg_mul"));
+        tagged = true;
+        return { out: "wrong", tag: "a_neg_mul", passed: ["t_pow"] };
       }
+      return { out: strong.includes(b) ? "right" : ratings[b] === "new" ? "skip" : "wrong" };
+    };
+    if (ratings === calculus) {
+      const first = main(c.next()!);
+      assert.equal(area(first), "fn");
+      assert.ok(first.lv >= 3 && first.lv <= 3.6);
+    }
+    finish(c, respond);
+    const later = bands.filter(b => ![...strong, ...strengthen, ...ready].includes(b));
+    assert.deepEqual(c.roughMap(), { strong, strengthen, ready, later });
+    assert.equal(area(c.dayOne()), strengthen[0] ?? ready[0] ?? "int");
+    const { trace, bands: stats } = c.diagnostics();
+    if (slip) {
+      const follow = trace[trace.findIndex(e => e.tag === "a_neg_mul") + 1];
+      assert.ok(tagged && follow.band === "frac" && follow.uses.includes("a_neg_mul"));
+      assert.equal(follow.out, "right");
+      assert.equal(stats.frac.tagMiss, 1);
+      assert.equal(stats.frac.directMiss, 0);
+      assert.ok(stats.frac.directRight > 0);
+    }
+    if (ratings === calculus) assert.ok(["fn", "trig"].every(b => trace.some(e => e.band === b)));
+    if (!strong.length) assert.ok(trace.every(e => e.band === "frac"));
+    extend(c, respond);
+  });
+}
+
+test("Integration skills in mixed X topics belong to integrals", () => {
+  for (const id of ["x_exp_int", "x_ln_int", "x_hyp_int", "x_invtrig_int"]) {
+    assert.equal(area(graph.byId.get(id)!), "int");
+  }
+  assert.equal(area(graph.byId.get("x_logdiff")!), "diff");
+  assert.equal(area({ ...graph.byId.get("x_logdiff")!, topic: "integration" }), "int");
+});
+
+test("A skipped new band stays ready, an attempted error needs work", () => {
+  for (const out of ["skip", "wrong"] as const) {
+    const c = new OnboardingController(graph, calculus, 2);
+    finish(c, b => {
+      if (b !== "int") return { out: "right" };
+      const { bands: stats, trace } = c.diagnostics();
+      assert.ok(stats.diff.meanP >= 0.65 && !stats.diff.directMiss);
+      assert.ok(bands.slice(0, 5).every(id => trace.some(e => e.band === id)));
+      return { out };
+    });
+    const stats = c.diagnostics().bands;
+    assert.equal(stats.int.directMiss, 1);
+    assert.equal(stats.int.bucket, out === "skip" ? "ready" : "strengthen");
+  }
+});
+
+test("A passed ingredient in a failed calculus problem cannot certify algebra", () => {
+  const c = new OnboardingController(graph, honors);
+  const p = c.next()!;
+  const ingredient = p.uses.find(id => area(graph.byId.get(id)!) === "alg")!;
+  assert.ok(ingredient);
+  c.answer("wrong", { passed: [ingredient] });
+  assert.equal(c.diagnostics().bands.alg.directRight, 0);
+  assert.deepEqual(c.roughMap().strong, []);
+});
+
+test("Adversarial sequences preserve prerequisite order after every answer", () => {
+  for (let seed = 1; seed <= 8; seed++) {
+    const c = new OnboardingController(graph, honors, seed);
+    const random = rng(seed);
+    const respond: Respond = (b, p) => {
+      if (seed <= 2) return { out: b === (seed === 1 ? "diff" : "frac") ? "wrong" : "right" };
+      const out = (["right", "wrong", "skip"] as const)[Math.floor(random() * 3)];
+      if (out !== "wrong" || !p.combo || random() < 0.5) return { out };
+      const [tag, ...passed] = p.uses;
+      return { out, tag, passed };
+    };
+    finish(c, respond);
+    extend(c, respond);
+    if (seed <= 2) {
+      const stats = c.diagnostics().bands;
+      assert.ok(stats.int.directRight && stats[seed === 1 ? "diff" : "frac"].directMiss);
+      assert.equal(stats.int.bucket, "later");
     }
   }
 });
 
-test("A tagged error credits passed members and keeps the gap out of strong areas", () => {
-  const c = new OnboardingController(graph, calculus);
-  const [tag, ...passed] = c.next()!.uses;
-  c.answer("wrong", { tag, passed });
-  assert.deepEqual(c.events[0].passed, passed);
-  assert.equal(c.events[0].tag, tag);
+test("Daily micro-diagnostic stays on active strengthen/ready bands instead of locked later bands", () => {
+  const c = new OnboardingController(graph, presetFromDemo({ activity: "school", stage: "smp" }), 42);
+  finish(c, b => ({ out: b === "frac" ? "right" : "skip" }));
   const map = c.roughMap();
-  const gap = area(graph.byId.get(tag)!);
-  assert.ok(map.strengthen.includes(gap));
-  for (const id of passed) {
-    const other = area(graph.byId.get(id)!);
-    if (other !== gap) assert.ok(map.strong.includes(other));
+  assert.deepEqual(map.strong, ["frac"]);
+  assert.deepEqual(map.strengthen, ["alg"]);
+  assert.ok(map.later.includes("fn") && map.later.includes("trig"));
+  c.startDailyBatch();
+  const dailyBands: BandId[] = [];
+  for (let i = 0; i < 3; i++) {
+    const p = c.next()!;
+    const band = area(p.uses.map(id => graph.byId.get(id)!).reduce((a, b) => a.lv >= b.lv ? a : b));
+    dailyBands.push(band);
+    c.answer("skip");
   }
+  assert.ok(dailyBands.every(b => b === "alg"), `expected daily check on active alg band, got ${dailyBands.join(",")}`);
 });
 
-test("Daily and full checks retain earlier evidence, avoid repeats and span topics", () => {
-  const c = new OnboardingController(graph, school);
-  finish(c, ["right", "skip", "wrong"]);
-  const initial = [...c.events];
-  c.startDailyBatch();
-  assert.equal(c.count, 0);
-  assert.equal(finish(c, ["right", "wrong"]), 3);
-  c.startFullProfile();
-  assert.equal(c.count, 0);
-  assert.equal(finish(c, ["right", "wrong", "right"]), 12);
-  assert.deepEqual(c.events.slice(0, initial.length), initial);
-  const deeper = c.events.slice(-12).flatMap(e => e.uses.map(id => area(graph.byId.get(id)!)));
-  assert.ok(new Set(deeper).size >= 4);
-  assert.ok(c.snapshot().proved > 0);
+test("Struggling learners step down in difficulty and get foundational Day-1 recommendations", () => {
+  const c = new OnboardingController(graph, presetFromDemo({ activity: "graduate", stage: "sma", frequency: "long" }), 42);
+  const levels: number[] = [];
+  finish(c, (_b, p) => {
+    const lv = Math.max(...p.uses.map(id => graph.byId.get(id)!.lv));
+    levels.push(lv);
+    return { out: "skip" };
+  });
+  assert.ok(Math.min(...levels.slice(2)) <= 1.2, `expected step-down to foundational arithmetic <= 1.2, got ${levels.join(",")}`);
+  assert.ok(c.dayOne().lv <= 1.5, `expected foundational Day-1 lesson, got ${c.dayOne().id} (lv ${c.dayOne().lv})`);
 });

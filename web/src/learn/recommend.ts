@@ -52,7 +52,7 @@ export function recommend(g: Graph, l: PlanningLearner): Recommendation[] {
       else add(id, tier, { t: "gap" });
     } else if (hard(n).every(k => planReady(g, l, k))) {
       // A distant skill can have a low prior solely because of its level.
-      const nearTest = events.length > 0 && n.lv <= maxTestedLv + 1.5;
+      const nearTest = events.length > 0 && n.lv <= maxTestedLv + 0.25;
       const priority = l.p(id) < 0.5 && (e?.missed.has(id) || direct(id) || nearTest);
       add(id, priority ? 3 : 4, { t: "next", topic });
     }
