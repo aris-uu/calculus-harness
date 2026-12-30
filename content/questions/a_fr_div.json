@@ -62,7 +62,7 @@
       "bad": {
         "Rational(n,b)": [
           "",
-          "Itu nilai satu bagian dari $#n#$ jika dibagi rata menjadi $#b#$ bagian. Di sini yang dicari banyaknya potongan ukuran $1/#b#$."
+          "Itu nilai satu bagian dari $#n#$ jika dibagi rata menjadi $#b#$ bagian. Di sini yang dicari banyaknya potongan ukuran $\\frac{1}{#b#}$."
         ]
       },
       "steps": [
@@ -71,7 +71,7 @@
           "line": "1\\div\\frac1{#b#}=#b#",
           "skill": "a_fr_mean",
           "why": "Tepat $#b#$ potongan ukuran itu menyusun satu utuh.",
-          "ask": "Berapa kali $1/#b#$ termuat dalam satu satuan?",
+          "ask": "Berapa kali $\\frac{1}{#b#}$ termuat dalam satu satuan?",
           "a": "b",
           "l": "1\\div\\frac1{#b#} ="
         },

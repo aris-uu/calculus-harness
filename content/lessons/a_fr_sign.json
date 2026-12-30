@@ -2,6 +2,6 @@
   "skill": "a_fr_sign",
   "idea": "Pecahan berarti pembagian. Satu tanda negatif boleh diletakkan di pembilang, di penyebut, atau di depan pecahan. Dua tanda negatif saling meniadakan sehingga hasilnya positif.",
   "rule": "-\\frac ab=\\frac{-a}b=\\frac a{-b},\\qquad \\frac{-a}{-b}=-\\frac{-a}{b}=\\frac ab\\quad(b\\ne0)",
-  "trap": "Memindahkan satu tanda berbeda dari memberi tanda negatif pada pembilang dan penyebut sekaligus.",
-  "ex": 1
+  "trap": "Memberi tanda negatif di atas dan bawah sekaligus membuat nilainya positif: $\\frac{-2}{-3}=\\frac23$, tidak sama dengan $-\\frac23$.",
+  "ex": 2
 }

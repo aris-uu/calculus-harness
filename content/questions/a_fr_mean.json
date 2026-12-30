@@ -5,6 +5,7 @@
       "kind": "input",
       "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
       "ans": "Rational(n,d)",
+      "form": "fraction",
       "bad": {
         "Rational(n,d-n)": [
           "",
@@ -46,14 +47,14 @@
           "why": "Ada $#n#$ potong dengan ukuran yang sama.",
           "ask": "Berapa bagian dari satu batang yang diwarnai?",
           "a": "Rational(n,d)",
-          "l": "#n#\\times\\frac{1}{#d#} ="
+          "l": "\\text{Bagian berwarna} ="
         }
       ],
       "work": {
         "vals": {
           "\\text{Penyebut}": "d",
           "\\text{Pembilang}": "n",
-          "#n#\\times\\frac{1}{#d#}": "Rational(n,d)"
+          "\\text{Bagian berwarna}": "Rational(n,d)"
         }
       },
       "params": {
@@ -79,7 +80,7 @@
         [
           "$#b# - #a#$",
           "",
-          "Garis di antara kedua angka menyatakan pembagian. Angka mana yang menjadi pembagi?"
+          "Garis di antara kedua angka menunjukkan pembagian. Angka mana yang menjadi pembagi?"
         ]
       ],
       "msg": "Membagi $#a#$ satuan rata ke dalam $#b#$ kelompok memberi $\\frac{#a#}{#b#}$ satuan per kelompok.",

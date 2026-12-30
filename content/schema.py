@@ -112,7 +112,7 @@ def validate_curriculum(c):
     levels, groups = {}, {}
     for i, n in enumerate(c["nodes"]):
         path = f"nodes[{i}]"
-        fields(n, path, "id strand title en req lv conf topic kind", "description auto")
+        fields(n, path, "id strand title en req lv conf topic kind", "description auto soft")
         require(n["kind"] in ("concept", "skill"), path + ".kind", "expected concept or skill")
         if n["kind"] == "concept":
             require("auto" not in n, path + ".auto", "concepts cannot have automaticity settings")
@@ -147,6 +147,7 @@ def validate_curriculum(c):
         refs([n["topic"]], ids["gates"], path + ".topic")
         for key in ("req", "conf"):
             refs(n[key], ids["nodes"], f"{path}.{key}")
+        refs(n.get("soft", []), n["req"], path + ".soft")
     unused = ids["gates"] - {n["topic"] for n in c["nodes"]}
     require(not unused, "gates", f"topics without skills: {sorted(unused)}")
     try:
@@ -287,7 +288,12 @@ def validate_question(q, skills=None):
         require(isinstance(q.get(key, {}), dict), key, "expected object")
         for name, diagnosis in q.get(key, {}).items():
             if isinstance(diagnosis, list):
-                require(len(diagnosis) == 2 and isinstance(diagnosis[1], (str, type(None))), key, "expected [skill, message]")
+                sizes = (2, 3) if key == "bad" else (2,)
+                require(len(diagnosis) in sizes and isinstance(diagnosis[1], (str, type(None))),
+                        key, "expected [skill, message, passed?]" if key == "bad" else "expected [skill, message]")
+                if len(diagnosis) == 3:
+                    passed = diagnosis[2]
+                    refs(passed, skills if skills is not None else passed, f"bad.{name}.passed")
                 diagnosis = diagnosis[0]
             tag(diagnosis, skills, f"{key}.{name}")
     if kind == "input":

@@ -2,6 +2,6 @@
   "skill": "a_fr_addint",
   "idea": "Tulis bilangan bulat sebagai pecahan dengan penyebut yang sama. Setelah itu jumlahkan atau kurangkan pembilangnya seperti biasa.",
   "rule": "2+\\frac35=\\frac{10}{5}+\\frac35=\\frac{13}{5}",
-  "trap": "Mengurangi satu utuh berbeda dari mengurangi satu potong.",
+  "trap": "Untuk $2+\\frac35$, hasilnya $\\frac{13}{5}$, bukan $\\frac55$. Bilangan $2$ berarti $2$ satuan utuh ($\\frac{10}{5}$), bukan $2$ potong.",
   "ex": 2
 }

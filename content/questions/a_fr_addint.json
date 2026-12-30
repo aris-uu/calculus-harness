@@ -8,7 +8,7 @@
       "bad": {
         "Rational(a-n,b) if 2*a!=n*(b+1) else nan": [
           "",
-          "Kamu baru mengurangi $#n#$ potong ukuran $1/#b#$. Ada berapa potong dalam $#n#$ satuan utuh?"
+          "Kamu baru mengurangi $#n#$ potong ukuran $\\frac{1}{#b#}$. Ada berapa potong dalam $#n#$ satuan utuh?"
         ],
         "n-Rational(a,b) if 2*a!=n*(b+1) else nan": [
           "a_neg_sub",
@@ -24,12 +24,10 @@
       "steps": [
         {
           "do": "Ubah bilangan bulat",
-          "line": "#n#=\\frac{#n*b#}{#b#}",
+          "boxes": "#n#=\\frac{[[n*b]]}{#b#}",
           "skill": "a_fr_int",
-          "why": "Setiap satuan terdiri dari $#b#$ potongan, jadi $#n#$ satuan terdiri dari $#n*b#$ potongan.",
-          "ask": "Berapa potongan ukuran $1/#b#$ dalam $#n#$ satuan utuh?",
-          "a": "n*b",
-          "l": "\\text{Pembilang pengurang} ="
+          "why": "Setiap satuan terdiri dari $#b#$ potongan ukuran $\\frac{1}{#b#}$, jadi $#n#$ satuan terdiri dari $#n*b#$ potongan.",
+          "ask": "Tulis $#n#$ sebagai pecahan berpenyebut $#b#$."
         },
         {
           "do": "Kurangi pembilang",
@@ -43,7 +41,7 @@
         {
           "do": "Tulis pecahan",
           "line": "\\frac{#a-n*b#}{#b#}=#(a-n*b)/b#",
-          "why": "Ukuran setiap potongan tetap $1/#b#$. Tanda negatif di pembilang berlaku untuk seluruh pecahan.",
+          "why": "Ukuran setiap potongan tetap $\\frac{1}{#b#}$. Tanda negatif di pembilang berlaku untuk seluruh pecahan.",
           "ask": "Apa nilai selisihnya sebagai pecahan?",
           "a": "Rational(a,b)-n",
           "l": "\\frac{#a-n*b#}{#b#} ="
@@ -51,7 +49,6 @@
       ],
       "work": {
         "vals": {
-          "\\text{Pembilang pengurang}": "n*b",
           "#a#-#n*b#": "a-n*b",
           "\\frac{#a-n*b#}{#b#}": "Rational(a,b)-n"
         }
@@ -77,12 +74,10 @@
       "steps": [
         {
           "do": "Ubah bilangan bulat",
-          "line": "#n#=\\frac{#n*b#}{#b#}",
+          "boxes": "#n#=\\frac{[[n*b]]}{#b#}",
           "skill": "a_fr_int",
-          "why": "Tiap satuan terdiri dari $#b#$ potongan.",
-          "ask": "Berapa potongan ukuran $1/#b#$ dalam $#n#$ satuan?",
-          "a": "n*b",
-          "l": "\\text{Pembilang baru} ="
+          "why": "Tiap satuan terdiri dari $#b#$ potongan ukuran $\\frac{1}{#b#}$.",
+          "ask": "Tulis $#n#$ sebagai pecahan berpenyebut $#b#$."
         },
         {
           "do": "Jumlahkan",
@@ -119,12 +114,10 @@
       "steps": [
         {
           "do": "Ubah bilangan bulat",
-          "line": "#n#=\\frac{#n*b#}{#b#}",
+          "boxes": "#n#=\\frac{[[n*b]]}{#b#}",
           "skill": "a_fr_int",
-          "why": "Setiap satuan terdiri dari $#b#$ potongan ukuran $1/#b#$.",
-          "ask": "Berapa potongan ukuran $1/#b#$ dalam $#n#$ satuan?",
-          "a": "n*b",
-          "l": "\\text{Pembilang awal} ="
+          "why": "Setiap satuan terdiri dari $#b#$ potongan ukuran $\\frac{1}{#b#}$.",
+          "ask": "Tulis $#n#$ sebagai pecahan berpenyebut $#b#$."
         },
         {
           "do": "Kurangkan",

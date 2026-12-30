@@ -1,3 +1,4 @@
+import { assessLoad, C_WM } from "./load.ts";
 import { pickGridSkills } from "../speed.ts";
 import { isAtomic, loadLesson, loadQuestion, type Exam, type Graph, type Skill } from "../data.ts";
 import type { QMeta } from "../engine.ts";
@@ -84,6 +85,8 @@ function slowly(g: Graph, l: Learner, lesson: string, now: number) {
     const f = l.fluency(k);
     return k !== lesson && f?.state === "can" && !hidden(g, k) && !log.deferred().includes(k) && !l.attempts(k).some(a => a.mode === "warm" && localDay(a.t) === today);
   });
+  const load = assessLoad(g, l, lesson);
+  if (load.overloaded) return load.heavy.filter(x => g.byId.get(x.id)?.auto && ids.includes(x.id)).slice(0, 2).map(x => x.id);
   // slow ones first; what was never timed comes along to be timed
   const rank = (k: string) => { const f = l.fluency(k)!; return f.slow ? 0 : 1; };
   return ids.sort((a, b) => rank(a) - rank(b)).slice(0, WARM.skills);
@@ -231,9 +234,17 @@ async function tasksFor(g: Graph, goal: Goal, l: Learner, minutes: number): Prom
 
 type Version = { q: string; v: number };
 const key = ({ q, v }: Version) => q + "/" + v;
+function earlyLoad(g: Graph, l: Learner, id: string, qs: QMeta[]) {
+  if (!qs.some(q => q.u?.length)) return;
+  const loads = qs.map(q => assessLoad(g, l, id, q.id));
+  if (assessLoad(g, l, id).total < C_WM - 0.5 && loads.every(x => x.total < C_WM - 0.5 && !x.blocked.length)) return;
+  // Prefer lighter work within the unseen pool. Still cycle through every template.
+  return new Map(qs.map((q, i) => [q.id, Math.min(40, loads[i].total * 5) + (loads[i].blocked.length ? 45 : 0)]));
+}
+
 // Prefer unseen versions, alternate question types, and only start a new
 // cycle after exhausting the pool. Include unfinished-session work on replay.
-function pick(s: Session, qs: QMeta[], prefer?: string, reserved: Version[] = []): Version | undefined {
+function pick(s: Session, qs: QMeta[], load?: Map<string, number>, prefer?: string, reserved: Version[] = []): Version | undefined {
   const names = new Set(qs.map(q => q.id)), counts = new Map<string, number>();
   const previous = new Set<string>();
   let last: Version | undefined;
@@ -248,7 +259,7 @@ function pick(s: Session, qs: QMeta[], prefer?: string, reserved: Version[] = []
   let best: Version | undefined, min = Infinity;
   for (const q of qs) for (let v = 0; v < q.n; v++) {
     const x = { q: q.id, v };
-    const score = (counts.get(key(x)) ?? 0) * 100 + (prefer && prefer !== q.id ? 8 : 0)
+    const score = (counts.get(key(x)) ?? 0) * 100 + (load?.get(q.id) ?? 0) + (prefer && prefer !== q.id ? 8 : 0)
       + (s.run?.wins.some(k => k.startsWith(q.id + "/")) ? 4 : 0)
       + (q.id === last?.q ? 2 : 0) + (q.id === last?.q && v === last.v ? 1 : 0);
     if (score < min) { min = score; best = x; }
@@ -258,11 +269,21 @@ function pick(s: Session, qs: QMeta[], prefer?: string, reserved: Version[] = []
 
 const isRepair = (t: Task) => t.kind === "repair";
 const missing = (g: Graph, l: Learner, skills: string[]) => unique(skills.flatMap(k => g.byId.get(k)?.req ?? [])).filter(k => doubted(l, k));
-const supply = (g: Graph, l: Learner, skills: string[]) => { const supplied = missing(g, l, skills); return supplied.length ? { supplied } : {}; };
+function supply(g: Graph, l: Learner, skills: string[], guided?: string) {
+  const supplied = missing(g, l, skills);
+  if (guided) {
+    const load = assessLoad(g, l, skills[0], guided);
+    if (load.overloaded) for (const { id, cost } of load.heavy) {
+      if (cost >= 1.1 && l.fluency(id)?.slow && !supplied.includes(id)) supplied.push(id);
+    }
+  }
+  return supplied.length ? { supplied } : {};
+}
 const lessonOf = (x: Source) => "les" in x && x.les ? loadLesson(x.id).catch(() => undefined) : undefined;
 async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, why?: Why, reserved: Version[] = [], force?: Version): Promise<Activity | null> {
   const ex = (await lessonOf(x))?.ex; // its first version is the example of the lesson
-  const v = force ?? pick(s, x.qs, undefined, ex ? [{ q: ex, v: 0 }, ...reserved] : reserved);
+  const load = mode === "practice" && !s.run?.wins.length && !l.mastery(x.id).wins ? earlyLoad(g, l, x.id, x.qs) : undefined;
+  const v = force ?? pick(s, x.qs, load, undefined, ex ? [{ q: ex, v: 0 }, ...reserved] : reserved);
   if (!v) return null;
   const m = l.mastery(x.id);
   const labelled = mode === "detour" || (mode === "practice" && Math.max(s.run?.wins.length ?? 0, m.wins) < m.need - 1);
@@ -271,9 +292,10 @@ async function problem(g: Graph, l: Learner, s: Session, x: Source, mode: Mode, 
 /** A worked problem with steps left blank: a few late ones first (stage 1), then most. A skill for automaticity is short, so all of it is asked, from the first step on;
  *  the second time without the steps to be done in the head by then, if it has any (null when it has none). */
 async function guide(g: Graph, l: Learner, s: Session, x: Source, stage: number, why?: Why): Promise<Activity | null> {
-  const ex = (await lessonOf(x))?.ex, gone = missing(g, l, uses(x)), own = uses(x)[0];
+  const ex = (await lessonOf(x))?.ex, own = uses(x)[0];
   for (let qs = x.qs.filter(q => q.steps && q.n); qs.length;) {
-    const v = pick(s, qs, ex, ex ? [{ q: ex, v: 0 }] : [])!;
+    const v = pick(s, qs, stage === 1 ? earlyLoad(g, l, own, qs) : undefined, ex, ex ? [{ q: ex, v: 0 }] : [])!;
+    const gone = supply(g, l, uses(x), stage === 1 ? v.q : undefined).supplied ?? [];
     const st = (await loadQuestion(v.q).catch(() => undefined))?.v[v.v]?.st ?? [];
     const all = st.flatMap((step, i) => step.a || step.ba ? [i] : []), drop = st.flatMap((step, i) => step.m ? [i] : []), trick = !!x.auto?.trick, ask = all.filter(i => !gone.includes(st[i].k ?? ""));
     if (trick && stage > 1) {

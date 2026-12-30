@@ -12,7 +12,7 @@
         ],
         "Rational(a*b,d*d)": [
           "",
-          "Itu hasil mengalikan pecahan. Coba hitung banyak potongan ukuran $1/#d#$ setelah digabung."
+          "Itu hasil mengalikan pecahan. Coba hitung banyak potongan ukuran $\\frac{1}{#d#}$ setelah digabung."
         ]
       },
       "where": "a!=b and a<d and b<d",
@@ -21,7 +21,7 @@
           "do": "Jumlahkan pembilang",
           "line": "#a#+#b#=#a+b#",
           "skill": "a_add",
-          "why": "Keduanya menghitung potongan berukuran $1/#d#$.",
+          "why": "Keduanya menghitung potongan berukuran $\\frac{1}{#d#}$.",
           "ask": "Ada berapa potongan seluruhnya?",
           "a": "a+b",
           "l": "#a#+#b# ="

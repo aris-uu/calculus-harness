@@ -83,10 +83,10 @@ export async function show(root: HTMLElement, id: string) {
       let phase: "work" | "right" | "wrong" = "work", x = "", input: MathInput | undefined, timer = 0, away = document.hidden, card0: Said | undefined, note = "";
       const left = () => Math.max(0, ROUND - spent - (phase === "work" && !(first && !x) ? time.ms() : 0));
 
-      const settle = (ok: boolean, o: { typed?: string[]; pick?: unknown; tag?: string; skip?: boolean } = {}) => {
+      const settle = (ok: boolean, o: { typed?: string[]; pick?: unknown; passed?: string[]; tag?: string; skip?: boolean } = {}) => {
         pause.touch(); time.stop();
         const ms = time.ms(), think = first || away ? undefined : pause.longest();
-        const dr = { ...draft0(), ms, tries: o.skip ? 0 : 1, ...(think ? { think } : {}), ...(o.tag ? { more: { tag: o.tag } } : {}) };
+        const dr = { ...draft0(), ms, tries: o.skip ? 0 : 1, ...(think ? { think } : {}), more: { tag: o.tag, passed: o.passed } };
         const grade: Grade = !ok ? "wrong" : think !== undefined && think <= allowance(g, card.skill) ? "quick" : "slow";
         learn.record(attempt({ q: q.id, v: at, item: v, skills: [card.skill], mode: "warm", labelled: false, ctx }, dr, { out: ok ? "right" : o.skip ? "skip" : "wrong", typed: o.typed, pick: o.pick }));
         void learn.learner(g); // the allowance follows the pace
@@ -98,7 +98,7 @@ export async function show(root: HTMLElement, id: string) {
         misses = ok ? 0 : misses + 1;
       };
       const right = (o: { typed?: string[]; pick?: unknown }) => { settle(true, o); phase = "right"; draw(); timer = window.setTimeout(on, FLASH); };
-      const wrong = (o: { typed?: string[]; pick?: unknown; tag?: string; msg?: string; skip?: boolean }) => {
+      const wrong = (o: { typed?: string[]; pick?: unknown; passed?: string[]; tag?: string; msg?: string; skip?: boolean }) => {
         settle(false, o);
         // twice in a row: show how it goes, before more of the same
         if (!group && !mix && misses > 1 && how(card0!)) { misses = 0; end(); return void replay(card0!, { note: o.msg, on: () => { stop = () => end(); on(); } }); }
@@ -119,14 +119,14 @@ export async function show(root: HTMLElement, id: string) {
         if (k !== "back" && k !== "-" && x.length >= whole.length + (x.startsWith("-") && !whole.startsWith("-") ? 1 : 0) - (!x.startsWith("-") && whole.startsWith("-") ? 1 : 0)) return send();
         draw();
       };
-      const send = () => { if (!x || x === "-") return; const typed = [x], b = response(v as InputVariant, typed); wrong({ typed, tag: b?.tag, msg: b?.msg }); };
+      const send = () => { if (!x || x === "-") return; const typed = [x], b = response(v as InputVariant, typed); wrong({ typed, tag: b?.tag, msg: b?.msg, passed: b?.passed }); };
       const submit = () => {
         if (phase !== "work") return;
         if (input) {
           const typed = input.values(), r = check(v as InputVariant, typed);
           if (r.kind === "nudge") return input.nudge(r.field, r.code);
           const b = response(v as InputVariant, typed);
-          return r.kind === "right" ? right({ typed }) : wrong({ typed, tag: b?.tag ?? r.tag, msg: b?.msg ?? r.msg });
+          return r.kind === "right" ? right({ typed }) : wrong({ typed, tag: b?.tag ?? r.tag, msg: b?.msg ?? r.msg ?? fields!.formFeedback(r.reason), passed: r.passed ?? b?.passed });
         }
       };
       // names keep their places, so that only the question has to be read; formulas differ each time and are shuffled
@@ -189,7 +189,7 @@ export async function show(root: HTMLElement, id: string) {
     };
     addEventListener("keydown", keys);
     stop = () => { stop = () => {}; gone = true; removeEventListener("keydown", keys); film?.destroy(); };
-    const s = isTrick(n!) ? await import("./film/tricks.ts").then(m => m.film(x.q.id, x.item)).catch(() => undefined) : undefined;
+    const s = await import("./film/tricks.ts").then(m => m.film(x.q.id, x.item)).catch(() => undefined);
     if (gone || !alive) return;
     render(html`<header><md-icon-button aria-label=${o.back ? L("Kembali", "Back") : L("Berhenti", "Stop")} title=${o.back ? L("Kembali", "Back") : L("Berhenti", "Stop")} @click=${o.back ? on : () => { stop(); leave(); }}>${icon(o.back ? "back" : "close")}</md-icon-button><b class="title-m">${o.back ? title(n!) : L("Waktunya berhenti dulu", "The clock is paused")}</b></header>
       <div class="again"><div class="p">${text(x.p)}${x.item.f ? svg(x.item.f) : nothing}</div>${o.note ? html`<p class="body-l">${text(o.note)}</p>` : nothing}

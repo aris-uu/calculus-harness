@@ -8,7 +8,7 @@
 .skill .lesson { display: grid; gap: 16px; }
 .skill .lesson > * { min-width: 0; }
 .skill .lesson .idea { font-size: 16px; line-height: 28px; max-width: 60ch; text-wrap: pretty; }
-.skill .lesson .rule { padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-primary-container); color: var(--on-hero); text-align: center; }
+.skill .lesson .rule { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2em; padding: 20px 16px; border-radius: 16px; background: var(--md-sys-color-primary-container); color: var(--on-hero); text-align: center; }
 .skill .lesson .rule .katex-display { margin: 0; }
 .skill .lesson .plot { min-height: 240px; }
 .skill .lesson .pic { display: grid; justify-items: center; }

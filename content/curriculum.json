@@ -899,24 +899,29 @@
       "kind": "skill",
       "auto": {
         "secs": 6
-      }
+      },
+      "soft": [
+        "a_gcf"
+      ]
     },
     {
-      "id": "a_fr_mixed",
+      "id": "a_fr_cancel",
       "strand": "A",
-      "title": "Pecahan campuran dan pecahan biasa",
-      "en": "Mixed numbers and improper fractions",
+      "title": "Mencoret faktor yang sama",
+      "en": "Cancelling common factors",
       "req": [
-        "a_fr_mean",
-        "a_divlong"
+        "a_fr_simp"
       ],
-      "lv": 1.6,
+      "lv": 1.7,
       "conf": [],
       "topic": "fractions",
       "description": "",
       "kind": "skill",
       "auto": {
-        "secs": 6
+        "secs": 5,
+        "qs": [
+          "a_fr_cancel.1"
+        ]
       }
     },
     {
@@ -954,13 +959,54 @@
     {
       "id": "a_fr_add1",
       "strand": "A",
-      "title": "Menjumlah pecahan berpenyebut sama",
-      "en": "Adding fractions, same denominator",
+      "title": "Menjumlah dan mengurangkan pecahan berpenyebut sama",
+      "en": "Adding and subtracting like fractions",
       "req": [
         "a_fr_mean",
         "a_add"
       ],
       "lv": 1.5,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5
+      }
+    },
+    {
+      "id": "a_fr_mixed",
+      "strand": "A",
+      "title": "Pecahan campuran dan pecahan biasa",
+      "en": "Mixed numbers and improper fractions",
+      "req": [
+        "a_fr_mean",
+        "a_fr_int",
+        "a_fr_add1",
+        "a_divlong"
+      ],
+      "lv": 1.6,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 6,
+        "qs": [
+          "a_fr_mixed.1"
+        ]
+      }
+    },
+    {
+      "id": "a_fr_lcd",
+      "strand": "A",
+      "title": "Penyebut persekutuan terkecil",
+      "en": "Least common denominator",
+      "req": [
+        "a_lcm",
+        "a_fr_equiv"
+      ],
+      "lv": 1.8,
       "conf": [],
       "topic": "fractions",
       "description": "",
@@ -993,8 +1039,8 @@
     {
       "id": "a_fr_addint",
       "strand": "A",
-      "title": "Menjumlah pecahan dengan bilangan bulat",
-      "en": "Adding a fraction and an integer",
+      "title": "Menjumlah dan mengurangkan pecahan dengan bilangan bulat",
+      "en": "Adding and subtracting a fraction and an integer",
       "req": [
         "a_fr_int",
         "a_fr_add1",
@@ -1044,6 +1090,29 @@
       "kind": "concept"
     },
     {
+      "id": "a_fr_recip",
+      "strand": "A",
+      "title": "Kebalikan pecahan",
+      "en": "Reciprocal of a fraction",
+      "req": [
+        "a_fr_mul",
+        "a_fr_int"
+      ],
+      "lv": 1.9,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "qs": [
+          "a_fr_recip.1",
+          "a_fr_recip.2",
+          "a_fr_recip.3"
+        ]
+      }
+    },
+    {
       "id": "a_fr_div",
       "strand": "A",
       "title": "Membagi pecahan",
@@ -1062,22 +1131,6 @@
       "auto": {
         "secs": 9
       }
-    },
-    {
-      "id": "a_fr_complex",
-      "strand": "A",
-      "title": "Pecahan bertingkat",
-      "en": "Complex fractions",
-      "req": [
-        "a_fr_div",
-        "a_fr_add",
-        "a_fr_addint"
-      ],
-      "lv": 2.4,
-      "conf": [],
-      "topic": "fractions",
-      "description": "",
-      "kind": "concept"
     },
     {
       "id": "a_fr_sign",
@@ -1114,6 +1167,26 @@
       "auto": {
         "secs": 9
       }
+    },
+    {
+      "id": "a_fr_complex",
+      "strand": "A",
+      "title": "Pecahan bertingkat",
+      "en": "Complex fractions",
+      "req": [
+        "a_fr_div",
+        "a_fr_add",
+        "a_fr_addint"
+      ],
+      "lv": 2.4,
+      "conf": [],
+      "topic": "fractions",
+      "description": "",
+      "kind": "concept",
+      "soft": [
+        "a_fr_add",
+        "a_fr_addint"
+      ]
     },
     {
       "id": "a_dec_place",
@@ -1502,7 +1575,10 @@
       "conf": [],
       "topic": "expr",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_pow"
+      ]
     },
     {
       "id": "b_eval_neg",
@@ -1584,7 +1660,10 @@
       "kind": "skill",
       "auto": {
         "secs": 5
-      }
+      },
+      "soft": [
+        "b_terms"
+      ]
     },
     {
       "id": "b_unlike",
@@ -1749,7 +1828,10 @@
       "conf": [],
       "topic": "linear",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "b_dist_neg"
+      ]
     },
     {
       "id": "b_eq_frac",
@@ -2197,7 +2279,10 @@
       "kind": "skill",
       "auto": {
         "secs": 9
-      }
+      },
+      "soft": [
+        "b_dist_neg"
+      ]
     },
     {
       "id": "b_sq",
@@ -2741,7 +2826,10 @@
       "conf": [],
       "topic": "rational",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "b_q_fac"
+      ]
     },
     {
       "id": "b_rad_eq",
@@ -4036,7 +4124,10 @@
       "conf": [],
       "topic": "geometry",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "a_fr_mul"
+      ]
     },
     {
       "id": "d_area_comp",
@@ -6047,7 +6138,10 @@
       "conf": [],
       "topic": "deriv_def",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "t_notation"
+      ]
     },
     {
       "id": "t_def2",
@@ -6160,7 +6254,11 @@
       "conf": [],
       "topic": "deriv_rules",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "t_graph",
+        "b_eval_neg"
+      ]
     },
     {
       "id": "t_param",
@@ -6385,7 +6483,11 @@
       ],
       "topic": "chain",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "t_sincos",
+        "b_fac_gcf"
+      ]
     },
     {
       "id": "t_chain_root",
@@ -7226,7 +7328,10 @@
       "conf": [],
       "topic": "ftc",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "i_prop"
+      ]
     },
     {
       "id": "i_sub",
@@ -7243,7 +7348,10 @@
       "conf": [],
       "topic": "subst",
       "description": "",
-      "kind": "concept"
+      "kind": "concept",
+      "soft": [
+        "p_anti_trig"
+      ]
     },
     {
       "id": "i_sub_def",
@@ -10823,59 +10931,6 @@
           "set": "num",
           "ex": "(-)(-)=(+)"
         }
-      }
-    },
-    {
-      "id": "a_fr_cancel",
-      "strand": "A",
-      "title": "Mencoret faktor yang sama",
-      "en": "Cancelling common factors",
-      "req": [
-        "a_fr_simp"
-      ],
-      "lv": 1.7,
-      "conf": [],
-      "topic": "fractions",
-      "description": "",
-      "kind": "skill",
-      "auto": {
-        "secs": 5
-      }
-    },
-    {
-      "id": "a_fr_recip",
-      "strand": "A",
-      "title": "Kebalikan pecahan",
-      "en": "Reciprocal of a fraction",
-      "req": [
-        "a_fr_mul",
-        "a_fr_int"
-      ],
-      "lv": 1.9,
-      "conf": [],
-      "topic": "fractions",
-      "description": "",
-      "kind": "skill",
-      "auto": {
-        "secs": 3
-      }
-    },
-    {
-      "id": "a_fr_lcd",
-      "strand": "A",
-      "title": "Penyebut persekutuan terkecil",
-      "en": "Least common denominator",
-      "req": [
-        "a_lcm",
-        "a_fr_equiv"
-      ],
-      "lv": 1.8,
-      "conf": [],
-      "topic": "fractions",
-      "description": "",
-      "kind": "skill",
-      "auto": {
-        "secs": 5
       }
     },
     {

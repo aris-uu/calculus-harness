@@ -20,12 +20,10 @@
       "steps": [
         {
           "do": "Ubah bagian utuh",
-          "line": "#w#=\\frac{#w*b#}{#b#}",
+          "boxes": "#w#=\\frac{[[w*b]]}{#b#}",
           "skill": "a_fr_int",
-          "why": "Setiap satuan utuh terdiri dari $#b#$ potongan.",
-          "ask": "Berapa potong ukuran $1/#b#$ dalam $#w#$ satuan?",
-          "a": "w*b",
-          "l": "\\text{Potongan utuh} ="
+          "why": "Setiap satuan utuh terdiri dari $#b#$ potongan berukuran $\\frac{1}{#b#}$.",
+          "ask": "Tulis $#w#$ sebagai pecahan berpenyebut $#b#$."
         },
         {
           "do": "Gabungkan semua potongan",

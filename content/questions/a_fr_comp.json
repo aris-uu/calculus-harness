@@ -27,13 +27,13 @@
         {
           "do": "Bandingkan ukuran potongan",
           "line": "\\frac{#a#}{#b#}>\\frac{#a#}{#b+2#}",
-          "why": "Keduanya sama-sama $#a#$ potongan, dan potongan $1/#b#$ lebih besar daripada $1/#b+2#$.",
+          "why": "Keduanya sama-sama $#a#$ potongan, dan potongan $\\frac{1}{#b#}$ lebih besar daripada $\\frac{1}{#b+2#}$.",
           "ask": "Di antara dua pecahan berpembilang $#a#$, mana yang lebih besar?"
         },
         {
           "do": "Bandingkan sisanya",
           "line": "\\frac{#a#}{#b#}>\\frac{#a-1#}{#b#}>\\frac1{#b+4#}",
-          "why": "Pecahan tengah punya setidaknya satu potongan berukuran $1/#b#$, lebih besar dari $1/#b+4#$.",
+          "why": "Pecahan tengah punya setidaknya satu potongan berukuran $\\frac{1}{#b#}$, lebih besar dari $\\frac{1}{#b+4#}$.",
           "ask": "Apakah ada pecahan lain yang lebih besar?"
         }
       ],
@@ -113,12 +113,10 @@
         },
         {
           "do": "Ubah kedua pecahan",
-          "line": "\\frac{#a#}{#b#}=\\frac{#a*d#}{#b*d#},\\quad\\frac{#c#}{#d#}=\\frac{#c*b#}{#b*d#}",
+          "boxes": "\\frac{#a#}{#b#}=\\frac{[[a*d]]}{#b*d#},\\quad\\frac{#c#}{#d#}=\\frac{[[c*b]]}{#b*d#}",
           "skill": "a_fr_equiv",
           "why": "Kalikan pembilang dan penyebut tiap pecahan dengan penyebut pecahan lainnya.",
-          "ask": "Berapa pembilang baru untuk $\\frac{#a#}{#b#}$ dengan penyebut $#b*d#$?",
-          "a": "a*d",
-          "l": "\\text{Pembilang pertama} ="
+          "ask": "Isi kedua pembilang baru dengan penyebut $#b*d#$."
         },
         {
           "do": "Bandingkan pembilang",

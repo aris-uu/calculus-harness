@@ -2,7 +2,8 @@
 // `from` names the numbers a new one is made of: they morph into it.
 export type Role = "plain" | "a" | "b";
 export interface Tok {
-  id: string; tex: string; kind: "num" | "op" | "rel" | "open" | "close"; role: Role; from: string[];
+  id: string; tex: string; kind: "num" | "op" | "rel" | "open" | "close" | "frac"; role: Role; from: string[];
+  num?: Tok[]; den?: Tok[];
   /** Leaves this token of the line before as a copy, and is carried to its place. */
   copy?: string;
   /** Goes over (-1) or under (1) the line instead of along it. */
@@ -14,6 +15,8 @@ export interface Step { say: string; marks: Mark[]; toks: Tok[] }
 export interface Strategy { steps: Step[] }
 
 export const num = (id: string, tex: string | number, role: Role = "plain", ...from: string[]): Tok => ({ id, tex: String(tex), kind: "num", role, from });
+export const frac = (id: string, num: Tok[], den: Tok[], ...from: string[]): Tok => ({ id, tex: "", kind: "frac", role: "plain", from, num, den });
+export const leaves = (toks: Tok[]): Tok[] => toks.flatMap(t => t.kind === "frac" ? [t, ...leaves(t.num!), ...leaves(t.den!)] : [t]);
 export const op = (id: string, tex: string): Tok => ({ id, tex, kind: "op", role: "plain", from: [] });
 export const rel = (id: string, tex = "="): Tok => ({ id, tex, kind: "rel", role: "plain", from: [] });
 export const open = (id: string, lift?: number): Tok => ({ id, tex: "(", kind: "open", role: "plain", from: [], lift });
@@ -25,5 +28,6 @@ export const mark = (id: string, first: string, last = first, ...from: string[])
 export const step = (say: string, marks: Mark[], ...toks: Tok[]): Step => ({ say, marks, toks });
 /** An exponent. It is a token of its own, so that it can move by itself. */
 export const pow = (id: string, e: string | number, role: Role = "plain", ...from: string[]) => num(id, `{}^{${e}}`, role, ...from);
+const tokTex = (t: Tok): string => t.kind === "frac" ? `\\frac{${t.num!.map(tokTex).join(" ")}}{${t.den!.map(tokTex).join(" ")}}` : t.tex;
 /** The line as one piece of LaTeX. */
-export const line = (s: Step) => s.toks.map(t => t.tex).join(" ").replaceAll("{}^", "^");
+export const line = (s: Step) => s.toks.map(tokTex).join(" ").replaceAll("{}^", "^");

@@ -54,7 +54,7 @@ export const whyText = (g: Graph, w: Why): string => ({
   mix: () => L("Campuran materi yang baru dipelajari", "Mix of recent topics"),
   gap: () => L("Beberapa kali salah", "Missed a few times"),
   again: () => L("Coba lagi", "Try again"),
-  warm: () => { const by = nameOf(g, (w as { by: string }).by); return L(`Dipakai di ${lower(by)}`, `Used in ${lower(by)}`); },
+  warm: () => { const by = nameOf(g, (w as { by: string }).by); return L(`Supaya hitungannya lebih ringan saat kamu belajar ${lower(by)}`, `To make the calculations easier as you learn ${lower(by)}`); },
 }[w.t]());
 
 /** Active time in ms, on top of what a draft already has; stops while the app is in the background. */

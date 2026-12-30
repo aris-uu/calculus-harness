@@ -3,12 +3,20 @@
   "idea": "Bagi setiap potongan menjadi beberapa bagian sama besar. Ukuran tiap bagian mengecil, tetapi banyaknya bagian bertambah dengan faktor yang sama.",
   "rule": "\\frac23=\\frac{2\\times3}{3\\times3}=\\frac69",
   "fig": {
-    "$gen": "frac_bar",
+    "$gen": "frac_bars",
     "args": {
-      "n": 6,
-      "d": 9
+      "pairs": [
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          9
+        ]
+      ]
     }
   },
-  "trap": "Menambah bilangan yang sama pada pembilang dan penyebut bisa mengubah nilai pecahan.",
+  "trap": "Menambah bilangan yang sama mengubah nilai pecahan: $\\frac{2+1}{3+1}=\\frac34$, tidak sama dengan $\\frac23$. Gunakan perkalian atau pembagian dengan faktor yang sama.",
   "ex": 1
 }

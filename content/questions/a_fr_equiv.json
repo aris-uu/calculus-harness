@@ -21,8 +21,8 @@
           "do": "Cari faktor",
           "line": "#b*k#\\div#b#=#k#",
           "skill": "a_divfact",
-          "why": "Jumlah seluruh potongan berubah dari $#b#$ menjadi $#b*k#$.",
-          "ask": "Setiap potongan lama dibagi menjadi berapa bagian?",
+          "why": "Penyebut berubah dari $#b#$ menjadi $#b*k#$, yaitu dikali $#k#$.",
+          "ask": "Penyebut dikali berapa?",
           "a": "k",
           "l": "#b*k#\\div#b# ="
         },

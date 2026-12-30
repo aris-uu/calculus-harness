@@ -30,7 +30,7 @@ function stopwatch() {
   return { touch, stop() { touch(); document.removeEventListener("visibilitychange", flip); return { ms: Math.max(1, Math.round(now())), think: Math.round(most) }; } };
 }
 
-type Sent = { out: "right" | "wrong" | "skip"; ms: number; think: number; typed?: string[]; choice?: number; tag?: string };
+type Sent = { out: "right" | "wrong" | "skip"; ms: number; think: number; typed?: string[]; choice?: number; passed?: string[]; tag?: string };
 
 /** "lagi": 8 more questions after the end. "cepat": only the short questions, for a test finished before there were any. */
 export async function show(root: HTMLElement, arg: string) {
@@ -97,8 +97,8 @@ export async function show(root: HTMLElement, arg: string) {
     if (!alive) return;
     shown = Math.max(shown, more ? (ses.events.length - from) / 8 : E.progress());
     const q = item.v[v];
-    ask(q, r, async ({ out, ms, think, tag, typed, choice }) => {
-      E.answer(c, out, tag || undefined, ms);
+    ask(q, r, async ({ out, ms, think, tag, passed, typed, choice }) => {
+      E.answer(c, out, tag || undefined, ms, passed);
       ses.events.push({ ...E.events.at(-1)!, v, item: q, ms, think, ...(typed ? { typed } : {}), ...(choice !== undefined ? { choice } : {}) });
       save(ses);
       await turn();
@@ -108,7 +108,7 @@ export async function show(root: HTMLElement, arg: string) {
   const ask = (q: Variant, r: () => number, answered: (x: Sent) => Promise<void>) => {
     const time = stopwatch();
     let busy = false;
-    const done = async (out: "right" | "wrong" | "skip", x: { typed?: string[]; choice?: number; tag?: string }) => {
+    const done = async (out: "right" | "wrong" | "skip", x: { typed?: string[]; choice?: number; passed?: string[]; tag?: string }) => {
       if (busy) return;
       busy = true;
       const took = time.stop();
@@ -135,7 +135,7 @@ export async function show(root: HTMLElement, arg: string) {
       const submit = () => {
         const typed = input!.values(), res = check(q as InputVariant, typed);
         if (res.kind === "nudge") return input!.nudge(res.field, res.code);
-        done(res.kind, { typed, tag: res.kind === "wrong" ? res.tag : "" });
+        done(res.kind, { typed, ...(res.kind === "wrong" ? { tag: res.tag, passed: res.passed } : {}) });
       };
       input = mountMathInput(view.querySelector<HTMLElement>(".answer")!, q as InputVariant, { onSubmit: submit, onChange: time.touch });
       cleanup = () => { input!.destroy(); plot?.destroy(); };
@@ -144,7 +144,7 @@ export async function show(root: HTMLElement, arg: string) {
     }
   };
 
-  const choice = (q: ChoiceVariant, view: HTMLElement, body: (x: unknown) => unknown, done: (o: "right" | "wrong" | "skip", x: { choice?: number; tag?: string }) => void, r: () => number, end: () => void, touch: () => void) => {
+  const choice = (q: ChoiceVariant, view: HTMLElement, body: (x: unknown) => unknown, done: (o: "right" | "wrong" | "skip", x: { choice?: number; passed?: string[]; tag?: string }) => void, r: () => number, end: () => void, touch: () => void) => {
     const order = q.o.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     let sel = -1;

@@ -10,6 +10,7 @@ import { basics, speeds } from "./basics.ts";
 import { isAtomic, loadGraph, loadQuestion, type Graph } from "./data.ts";
 import { figuresIn, trusted } from "./figures.ts";
 import { L, title } from "./i18n.ts";
+import { assessLoad, cognitiveCost } from "./learn/load.ts";
 import { learnerOf } from "./learn/model.ts";
 import type { Attempt, Learner } from "./learn/types.ts";
 import { daysTo, iso } from "./learning.ts";
@@ -134,6 +135,10 @@ async function person(root: HTMLElement, id: string) {
   const list = (xs: Attempt[]) => html`<div class="pg log">${xs.length ? answerList(g, xs.slice(0, upto), { open, flip }, false) : html`<p class="body-l muted nothing">${L("Belum ada jawaban", "No answers yet")}</p>`}
     ${xs.length > upto ? html`<md-filled-tonal-button class="mid full" @click=${() => { upto += PAGE; draw(); }}>${L("Lebih lama", "Older")}</md-filled-tonal-button>` : nothing}</div>`;
   const mark = (k: string) => row({ start: markOf(learner, k), head: title(g.byId.get(k)!) });
+  const costs = g.nodes.filter(n => !isAtomic(n)).map(n => ({ n, cost: cognitiveCost(g, learner, n.id) }))
+    .filter(x => Number.isFinite(x.cost)).sort((a, b) => b.cost - a.cost).slice(0, 4);
+  const overloaded = g.nodes.filter(n => n.les && !learner.known(n.id) && n.req.every(k => n.soft?.includes(k) || learner.known(k)))
+    .map(n => ({ n, load: assessLoad(g, learner, n.id) })).filter(x => x.load.overloaded).slice(0, 4);
   const now = () => {
     const known = g.nodes.filter((n) => !isAtomic(n) && learner.known(n.id)).length, basic = basics(g, learner).map((x) => x.f.state), start = p.run?.events.length || log.length ? learner.start().slice(0, 4) : [], due = learner.due();
     return html`<div class="pg w2"><div class="col">
@@ -141,6 +146,8 @@ async function person(root: HTMLElement, id: string) {
       <ul class="group">${row({ head: L("Tes awal", "First test"), end: test(p.run) })}${row({ head: L("Jawaban latihan", "Practice answers"), end: log.length })}${row({ head: L("Terakhir aktif", "Last active"), end: when(p.last) })}
         ${row({ head: L("Otomatisasi", "Automaticity"), sub: speeds(basic), end: L(`${basic.filter((x) => x === "fluent").length} dari ${basic.length} lancar`, `${basic.filter((x) => x === "fluent").length} of ${basic.length} fluent`) })}</ul>
       ${start.length ? html`<section><h2 class="sec">${L("Dipelajari berikutnya", "To learn next")}</h2><ul class="group">${start.map(mark)}</ul></section>` : nothing}
+      ${costs.length ? html`<section><h2 class="sec">${L("Beban ingatan tertinggi", "Highest memory costs")}</h2><ul class="group">${costs.map(({ n, cost }) => row({ head: title(n), end: cost.toFixed(2) }))}</ul></section>` : nothing}
+      ${overloaded.length ? html`<section><h2 class="sec">${L("Materi yang perlu pemanasan", "Lessons over the memory budget")}</h2><ul class="group">${overloaded.map(({ n, load }) => row({ head: title(n), end: `${load.total.toFixed(2)} / ${load.budget}` }))}</ul></section>` : nothing}
       ${due.length ? html`<section><h2 class="sec">${L("Perlu diulang", "Due for review")}<span class="aside">${due.length}</span></h2><ul class="group">${due.slice(0, 4).map(mark)}</ul></section>` : nothing}
     </div><div class="col"><section><h2 class="sec">${L("Per bidang", "By area")}</h2>${areaList(g, learner, { open, flip }, false)}</section></div></div>`;
   };

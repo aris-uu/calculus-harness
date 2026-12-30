@@ -34,7 +34,7 @@ interface Evidence {
 }
 
 function prior(s = probe()) {
-  const key = s?.events.length ? JSON.stringify([s.seed, s.calc, s.events.map(e => [e.q, e.out, e.tag, e.ms])]) : "";
+  const key = s?.events.length ? JSON.stringify([s.seed, s.calc, s.events.map(e => [e.q, e.uses, e.guess, e.out, e.tag, e.passed, e.ms])]) : "";
   return { key, s, speed: key ? JSON.stringify([s!.events.map(e => e.think), s!.quick]) : "" };
 }
 
@@ -52,14 +52,15 @@ function begin(g: Graph, key: string, s: ReturnType<typeof probe>, speed: string
     data.set(n.id, { belief, seen: [], wins: new Set(), mixed: false, timed: timed.get(n.id) });
   }
   const tested = new Set(engine?.nodes.map(n => n.id)), missed = engine?.missed() ?? new Set<string>();
-  return { key, speed, log, data, tested, missed, count: 0, times: [] as number[], pace, lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
+  const proved = engine?.proved() ?? new Set<string>(), directMissed = engine?.directMissed() ?? new Set<string>(), directRight = engine?.directRight() ?? new Set<string>();
+  return { key, speed, log, data, tested, missed, proved, directMissed, directRight, count: 0, times: [] as number[], pace, lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
 }
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
 const intervalSize = 128;
 // Bump when the evidence rules change. A new graph, probe, timezone, or
 // out-of-order import invalidates the prefix. Attempt ids are immutable.
-const stamp = (g: Graph) => JSON.stringify([3, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
+const stamp = (g: Graph) => JSON.stringify([4, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
 function pack(g: Graph, r: Replay) {
   const { log, data, lost, recovered, ...rest } = r;
   const index = new Map(log.map((a, i) => [a.id, i]));
@@ -187,6 +188,12 @@ function apply(g: Graph, r: Replay, a: Attempt) {
     e.slip ??= version(a);
     update(e, a.t, 1);
   }
+  if (a.first === "wrong") for (const id of new Set(a.passed)) {
+    const e = r.data.get(id);
+    if (!e || miss.has(id) || id === a.tag) continue;
+    e.belief += (1 - e.belief) * 0.58 * 0.35;
+    update(e, a.t, 3, 0.35);
+  }
   if (!independent(a)) return;
 
   const pace = warm ? undefined : typical(r.times), grade = rating(a, pace && pace * cost(a));
@@ -247,25 +254,29 @@ export function learnerOf(g: Graph, from: { probe: ReturnType<typeof probe>; log
 function view(g: Graph, r: Replay, now: number): Learner {
   const { log } = r, count = r.count;
   // Keep views at a point in time, even if another screen appends an answer.
-  const skills = new Map<string, { state: SkillState; p: number; wins: number; passed?: number; due?: number; n: number; seen: Attempt[]; gap?: boolean }>();
+  const skills = new Map<string, { state: SkillState; recall: number; p: number; wins: number; passed?: number; due?: number; n: number; seen: Attempt[]; gap?: boolean }>();
   for (const [id, e] of r.data) {
     const recall = e.memory ? retrievability(e.memory, (now - e.last!) / DAY) : 1;
     const state = e.passed !== undefined ? now >= e.due! ? "refresh" : e.held ? "held" : "can"
       : e.wins.size || e.gap ? "learning" : "new";
     const need = needOf(g, id);
-    skills.set(id, { state, p: e.belief * recall, wins: Math.min(e.mixed ? need : Math.max(0, need - 1), e.wins.size),
+    skills.set(id, { state, recall, p: e.belief * recall, wins: Math.min(e.mixed ? need : Math.max(0, need - 1), e.wins.size),
       passed: e.passed, due: e.due, n: e.seen.length, seen: e.seen, gap: e.gap });
   }
   const then = [...r.recovered.values()].sort((a, b) => b.t - a.t);
   const state = (id: string) => skills.get(id)?.state ?? "new";
   const p = (id: string) => skills.get(id)?.p ?? 0;
-  const { tested, missed, data } = r;
+  const { tested, missed, proved, directMissed, directRight, data } = r;
   // Practice goes first. The belief without forgetting: a skill nobody has practised cannot fall due.
   const status = (id: string): Status => {
     const s = state(id), b = data.get(id)?.belief ?? 0;
-    // right answers since the test never make a skill less known than the test found it
-    if (s === "learning" && tested.has(id) && !data.get(id)?.gap && b > 0.7) return "placed";
-    return s !== "new" || !tested.has(id) ? s : b > 0.7 ? "placed" : b < 0.3 && missed.has(id) ? "missing" : "unsure";
+    if (!tested.has(id) || demonstrated(s) || data.get(id)?.gap) return s;
+    const placed = proved.has(id) && !directMissed.has(id) && b > (directRight.has(id) ? 0.5 : 0.7);
+    if (placed) return "placed";
+    if (s === "learning") return s;
+    if (directRight.has(id)) return "unsure";
+    if (directMissed.has(id)) return b < 0.3 || (b < 0.5 && missed.has(id)) ? "missing" : "unsure";
+    return b < 0.3 && missed.has(id) ? "missing" : "unsure";
   };
   // An untested fact borrows only its family's knowledge, never its speed.
   // seen includes direct answers (including warm-ups) and diagnosed misses.
@@ -287,7 +298,7 @@ function view(g: Graph, r: Replay, now: number): Learner {
     return known(id) ? "yes" : s === "missing" ? "no" : s === "new" ? undefined : "unsure";
   };
   const l: Learner = {
-    state, p,
+    state, p, recall: id => skills.get(id)?.recall ?? 1,
     status, known, verdict,
     mastery: id => ({ wins: skills.get(id)?.wins ?? 0, need: needOf(g, id) }),
     // facts come back in the warm-ups of their family, not one by one
@@ -307,10 +318,12 @@ function view(g: Graph, r: Replay, now: number): Learner {
       return vs.includes("no") ? "no" : vs.includes("unsure") ? "unsure" : vs.includes(undefined) ? undefined : "yes";
     },
     start() {
-      const open = g.nodes.filter(n => !isAtomic(n) && !known(n.id) && verdict(n.id));
+      const open = g.nodes.filter(n => !isAtomic(n) && !known(n.id) && verdict(n.id)
+        && !(directRight.has(n.id) && p(n.id) >= 0.35 && !missed.has(n.id)));
+      const hard = (n: Graph["nodes"][number]) => n.req.filter(k => !n.soft?.includes(k));
       const there = (k: string) => known(k) || p(k) >= 0.5;
-      const first = open.filter(n => p(n.id) < 0.5 && n.req.every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + g.opens.get(n.id)!) })).sort((a, b) => b.w - a.w);
-      return first.length ? first.map(x => x.id) : open.filter(n => n.req.every(known)).map(n => n.id).sort((a, b) => p(a) - p(b));
+      const first = open.filter(n => p(n.id) < 0.5 && hard(n).every(there)).map(n => ({ id: n.id, w: (1 - p(n.id)) * (1 + g.opens.get(n.id)!) })).sort((a, b) => b.w - a.w);
+      return first.length ? first.map(x => x.id) : open.filter(n => hard(n).every(known)).map(n => n.id).sort((a, b) => p(a) - p(b));
     },
     gaps(id) {
       const t = g.topic.get(id);

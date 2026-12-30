@@ -16,7 +16,7 @@ from studio_cli import preview
 
 ROOT = dsl.ROOT
 GOLDEN_COUNTS = dict(strands=11, topics=74, concepts=396, skills=297, atomicSkills=158,
-                     lessons=485, templates=1751, combos=84, exams=51, quizzes=8)
+                     lessons=485, templates=1756, combos=84, exams=51, quizzes=8)
 
 
 def cli(*args, data=None):
@@ -256,6 +256,58 @@ class Validation(unittest.TestCase):
                 schema.validate_question(dict(prompt="example", **q), {"a_add"})
         lesson = dict(skill="a_add", idea="test", ex=2)
         self.assertRaises(schema.Invalid, schema.validate_lesson, lesson, "a_add", 1)
+
+    def test_soft_subset_validation(self):
+        c = schema.read(ROOT / "curriculum.json")
+        index = {n["id"]: i for i, n in enumerate(c["nodes"])}
+        # Strict valid subset of req is accepted
+        ok = copy.deepcopy(c)
+        target = ok["nodes"][index["i_ftc1_chain"]]
+        target["soft"] = [target["req"][0]]
+        schema.validate_curriculum(ok)
+        # Empty soft list is accepted
+        target["soft"] = []
+        schema.validate_curriculum(ok)
+        # Unknown ID not in req is rejected
+        for bad_soft in (["missing"], ["a_add"], [target["req"][0], target["req"][0]]):
+            bad = copy.deepcopy(c)
+            bad["nodes"][index["i_ftc1_chain"]]["soft"] = bad_soft
+            with self.subTest(soft=bad_soft), self.assertRaises(schema.Invalid) as caught:
+                schema.validate_curriculum(bad)
+            self.assertTrue(caught.exception.path.endswith(".soft") or ".soft[" in caught.exception.path,
+                            caught.exception)
+
+    def test_bad_passed_validation_and_compilation(self):
+        skills = {"t_chain", "i_ftc1", "t_pow"}
+        q = dict(
+            kind="input",
+            prompt="Hitung #a#x",
+            ans="a*x",
+            params={"a": [2]},
+            bad={
+                "x": ["t_chain", "Kurang faktor #a#.", ["i_ftc1"]],
+                "a": ["t_pow", None, ["i_ftc1", "t_chain"]],
+                "a+x": ["t_chain", "Pesan singkat."],
+                "0": "t_pow",
+            },
+        )
+        schema.validate_question(q, skills)
+        compiled = dsl.compile_question("test", q)
+        bad = compiled["v"][0]["bad"]
+        self.assertEqual(bad, [
+            ["x", "t_chain", "Kurang faktor 2.", ["i_ftc1"]],
+            ["2", "t_pow", "", ["i_ftc1", "t_chain"]],
+            ["x + 2", "t_chain", "Pesan singkat."],
+            ["0", "t_pow"],
+        ])
+        for bad_rule in (
+            ["t_chain", "msg", ["missing"]],
+            ["t_chain", "msg", ["i_ftc1", "i_ftc1"]],
+            ["t_chain", "msg", "i_ftc1"],
+            ["t_chain", "msg", ["i_ftc1"], "extra"],
+        ):
+            with self.subTest(bad_rule=bad_rule), self.assertRaises(schema.Invalid):
+                schema.validate_question(dict(kind="input", prompt="x", ans="1", bad={"0": bad_rule}), skills)
 
     def test_registry(self):
         cat = generators.catalog()

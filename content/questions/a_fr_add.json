@@ -31,29 +31,18 @@
           "l": "\\operatorname{KPK}(#a#,#b#) ="
         },
         {
-          "do": "Ubah pecahan pertama",
-          "line": "\\frac{1\\times#L/a#}{#a#\\times#L/a#}=\\frac{#L/a#}{#L#}",
+          "do": "Ubah kedua pecahan",
+          "boxes": "\\frac{1}{#a#}+\\frac{1}{#b#}=\\frac{[[L/a]]}{#L#}+\\frac{[[L/b]]}{#L#}",
           "skill": "a_fr_equiv",
-          "why": "Penyebut $#a#$ dikali $#L/a#$ agar menjadi $#L#$, jadi pembilangnya juga dikali $#L/a#$.",
-          "ask": "Berapa pembilang baru untuk $\\frac1{#a#}$ dengan penyebut $#L#$?",
-          "a": "L/a",
-          "l": "\\text{Pembilang pertama} ="
-        },
-        {
-          "do": "Ubah pecahan kedua",
-          "line": "\\frac{1\\times#L/b#}{#b#\\times#L/b#}=\\frac{#L/b#}{#L#}",
-          "skill": "a_fr_equiv",
-          "why": "Penyebut $#b#$ dikali $#L/b#$ agar menjadi $#L#$, jadi pembilangnya menjadi $#L/b#$.",
-          "ask": "Berapa pembilang baru untuk $\\frac1{#b#}$ dengan penyebut $#L#$?",
-          "a": "L/b",
-          "l": "\\text{Pembilang kedua} ="
+          "why": "Penyebut $#a#$ dikali $#L/a#$ menjadi $#L#$ dan $#b#$ dikali $#L/b#$ menjadi $#L#$, jadi pembilangnya ikut dikali faktor yang sama.",
+          "ask": "Tulis kedua pecahan dengan penyebut $#L#$."
         },
         {
           "do": "Jumlahkan",
           "line": "\\frac{#L/a#+#L/b#}{#L#}=#Rational(1,a)+Rational(1,b)#",
           "skill": "a_fr_add1",
-          "why": "Kedua pecahan sudah berpenyebut $#L#$, jadi jumlahkan pembilangnya lalu sederhanakan bila perlu.",
-          "ask": "Berapa jumlah kedua pecahan sekarang?",
+          "why": "Kedua pecahan sudah berpenyebut $#L#$, jadi jumlahkan pembilangnya lalu sederhanakan bila bisa.",
+          "ask": "Berapa jumlah kedua pecahan sekarang? Sederhanakan bila bisa.",
           "a": "Rational(1,a)+Rational(1,b)",
           "l": "\\frac{#L/a#+#L/b#}{#L#} ="
         }
@@ -61,8 +50,6 @@
       "work": {
         "vals": {
           "\\operatorname{KPK}(#a#,#b#)": "L",
-          "\\text{Pembilang pertama}": "L/a",
-          "\\text{Pembilang kedua}": "L/b",
           "\\frac{#L/a#+#L/b#}{#L#}": "Rational(1,a)+Rational(1,b)"
         }
       },
@@ -116,22 +103,11 @@
           "l": "\\operatorname{KPK}(#a#,#b#) ="
         },
         {
-          "do": "Ubah pecahan pertama",
-          "line": "\\frac{#p#\\times#L/a#}{#a#\\times#L/a#}=\\frac{#p*L/a#}{#L#}",
+          "do": "Ubah kedua pecahan",
+          "boxes": "\\frac{#p#}{#a#}-\\frac{#q#}{#b#}=\\frac{[[p*L/a]]}{#L#}-\\frac{[[q*L/b]]}{#L#}",
           "skill": "a_fr_equiv",
-          "why": "Penyebut $#a#$ dikali $#L/a#$ menjadi $#L#$, jadi pembilangnya $#p#\\times#L/a#=#p*L/a#$.",
-          "ask": "Berapa pembilang baru untuk $\\frac{#p#}{#a#}$ dengan penyebut $#L#$?",
-          "a": "p*L/a",
-          "l": "\\text{Pembilang pertama} ="
-        },
-        {
-          "do": "Ubah pecahan kedua",
-          "line": "\\frac{#q#\\times#L/b#}{#b#\\times#L/b#}=\\frac{#q*L/b#}{#L#}",
-          "skill": "a_fr_equiv",
-          "why": "Penyebut $#b#$ dikali $#L/b#$ menjadi $#L#$, jadi pembilangnya $#q#\\times#L/b#=#q*L/b#$.",
-          "ask": "Berapa pembilang baru untuk $\\frac{#q#}{#b#}$ dengan penyebut $#L#$?",
-          "a": "q*L/b",
-          "l": "\\text{Pembilang kedua} ="
+          "why": "Penyebut $#a#$ dikali $#L/a#$ menjadi $#L#$ dan $#b#$ dikali $#L/b#$ menjadi $#L#$, jadi pembilangnya ikut dikali faktor yang sama.",
+          "ask": "Tulis kedua pecahan dengan penyebut $#L#$."
         },
         {
           "do": "Kurangi pembilang",
@@ -147,7 +123,7 @@
           "line": "\\frac{#p*L/a#-#q*L/b#}{#L#}=#Rational(p,a)-Rational(q,b)#",
           "skill": "a_fr_simp",
           "why": "Tulis selisih pembilang di atas penyebut $#L#$, lalu sederhanakan bila ada faktor bersama.",
-          "ask": "Berapa hasil pengurangan dalam bentuk pecahan sederhana?",
+          "ask": "Berapa hasil pengurangannya? Sederhanakan bila bisa.",
           "a": "Rational(p,a)-Rational(q,b)",
           "l": "\\frac{#p#}{#a#}-\\frac{#q#}{#b#} ="
         }
@@ -155,8 +131,6 @@
       "work": {
         "vals": {
           "\\operatorname{KPK}(#a#,#b#)": "L",
-          "\\text{Pembilang pertama}": "p*L/a",
-          "\\text{Pembilang kedua}": "q*L/b",
           "#p*L/a#-#q*L/b#": "p*L/a-q*L/b",
           "\\frac{#p#}{#a#}-\\frac{#q#}{#b#}": "Rational(p,a)-Rational(q,b)"
         }
@@ -215,29 +189,18 @@
           "l": "\\operatorname{KPK}(#a#,#b#) ="
         },
         {
-          "do": "Ubah pecahan pertama",
-          "line": "\\frac{#p#\\times#L/a#}{#a#\\times#L/a#}=\\frac{#p*L/a#}{#L#}",
+          "do": "Ubah kedua pecahan",
+          "boxes": "\\frac{#p#}{#a#}+\\frac{#q#}{#b#}=\\frac{[[p*L/a]]}{#L#}+\\frac{[[q*L/b]]}{#L#}",
           "skill": "a_fr_equiv",
-          "why": "Penyebut dikali $#L/a#$, jadi pembilangnya $#p#\\times#L/a#=#p*L/a#$.",
-          "ask": "Berapa pembilang baru untuk $\\frac{#p#}{#a#}$?",
-          "a": "p*L/a",
-          "l": "\\text{Pembilang pertama} ="
-        },
-        {
-          "do": "Ubah pecahan kedua",
-          "line": "\\frac{#q#\\times#L/b#}{#b#\\times#L/b#}=\\frac{#q*L/b#}{#L#}",
-          "skill": "a_fr_equiv",
-          "why": "Penyebut dikali $#L/b#$, jadi pembilangnya $#q#\\times#L/b#=#q*L/b#$.",
-          "ask": "Berapa pembilang baru untuk $\\frac{#q#}{#b#}$?",
-          "a": "q*L/b",
-          "l": "\\text{Pembilang kedua} ="
+          "why": "Penyebut $#a#$ dikali $#L/a#$ menjadi $#L#$ dan $#b#$ dikali $#L/b#$ menjadi $#L#$, jadi pembilangnya ikut dikali faktor yang sama.",
+          "ask": "Tulis kedua pecahan dengan penyebut $#L#$."
         },
         {
           "do": "Jumlahkan dan sederhanakan",
           "line": "\\frac{#p*L/a#+#q*L/b#}{#L#}=#Rational(p,a)+Rational(q,b)#",
           "skill": "a_fr_add1",
           "why": "Jumlahkan kedua pembilang baru di atas penyebut $#L#$, lalu sederhanakan bila ada faktor bersama.",
-          "ask": "Berapa hasil penjumlahan kedua pecahan?",
+          "ask": "Berapa hasil penjumlahan kedua pecahan? Sederhanakan bila bisa.",
           "a": "Rational(p,a)+Rational(q,b)",
           "l": "\\frac{#p#}{#a#}+\\frac{#q#}{#b#} ="
         }
@@ -245,8 +208,6 @@
       "work": {
         "vals": {
           "\\operatorname{KPK}(#a#,#b#)": "L",
-          "\\text{Pembilang pertama}": "p*L/a",
-          "\\text{Pembilang kedua}": "q*L/b",
           "\\frac{#p#}{#a#}+\\frac{#q#}{#b#}": "Rational(p,a)+Rational(q,b)"
         }
       },

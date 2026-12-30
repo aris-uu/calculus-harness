@@ -2,6 +2,6 @@
   "skill": "a_fr_lcd",
   "idea": "Cari kelipatan persekutuan terkecil dari kedua penyebut. Mulai dari kelipatan penyebut yang lebih besar sampai menemukan yang habis dibagi penyebut lainnya.",
   "rule": "\\operatorname{KPK}(4,6)=12",
-  "trap": "Periksa dulu apakah penyebut besar habis dibagi penyebut kecil. Jika ada faktor bersama, KPK lebih kecil dari hasil kali kedua penyebut.",
+  "trap": "Hasil kali penyebut tidak selalu paling kecil: untuk $\\frac14$ dan $\\frac16$, penyebut persekutuan terkecilnya $12$, bukan $24$.",
   "ex": 1
 }

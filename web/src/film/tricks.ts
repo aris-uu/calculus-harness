@@ -1,10 +1,11 @@
 // The animation of a mental-math trick, made for the numbers of any version of its question. undefined: this one has none, and is explained by its steps.
+import { FRACTIONS } from "./fractions.ts";
 import { L } from "../i18n.ts";
 import { close, copy, hop, mark, num, op, open, pow, rel, step, type Step, type Strategy } from "./tokens.ts";
 
 const X = "\\times", D = "\\div";
 type Variant = { p: string; st?: { x: string }[] };
-type Make = (n: number[], v: Variant, qid: string) => Step[] | undefined;
+export type Make = (n: number[], v: Variant, qid: string) => Step[] | undefined;
 const ints = (s: string) => (s.match(/\d+/g) ?? []).map(Number);
 /** The next multiple of 10 above, and how far it is. */
 const up = (n: number) => 10 - n % 10;
@@ -83,6 +84,7 @@ const search = (m: number, want: number, plus: boolean): Step[] | undefined => {
 };
 
 const TRICKS: Record<string, Make> = {
+  ...FRACTIONS,
   a_ns_pair10: pair("+"),
   a_ns_mul_pair: pair(X),
   a_ns_cancel_add: ([a, b, c], v, qid) => {

@@ -8,15 +8,28 @@
       "bad": {
         "-Rational(a*c,b-a)": [
           "b_eq_both",
-          "Besarnya sudah benar. Setelah suku $x$ dikumpulkan di satu ruas, periksa lagi tandanya."
+          "Besarnya sudah benar. Setelah suku $x$ dikumpulkan di satu ruas, periksa lagi tandanya.",
+          [
+            "b_eq_frac",
+            "b_dist"
+          ]
         ],
         "Rational(c,b-a)": [
           "b_dist",
-          "Saat mengalikan silang, $#a#$ mengalikan seluruh $x+#c#$, termasuk $#c#$."
+          "Saat mengalikan silang, $#a#$ mengalikan seluruh $x+#c#$, termasuk $#c#$.",
+          [
+            "b_eq_frac",
+            "b_eq_both"
+          ]
         ],
         "Piecewise((a*c, Abs(b-a)>1),(nan,True))": [
           "b_eq1",
-          "Itu nilai $#b-a#x$. Masih perlu dibagi."
+          "Itu nilai $#b-a#x$. Masih perlu dibagi.",
+          [
+            "b_eq_frac",
+            "b_dist",
+            "b_eq_both"
+          ]
         ]
       },
       "labels": [
@@ -129,11 +142,19 @@
       "bad": {
         "a": [
           "b_rat_undef",
-          "Hitungannya memang memberi $#a#$. Masukkan ke penyebutnya. Berapa nilainya?"
+          "Hitungannya memang memberi $#a#$. Masukkan ke penyebutnya. Berapa nilainya?",
+          [
+            "b_eq_frac",
+            "b_fac_tri"
+          ]
         ],
         "-b": [
           "b_zero",
-          "Setelah difaktorkan ada kurung $x#+-b#$. Berapa $x$ yang membuatnya nol?"
+          "Setelah difaktorkan ada kurung $x#+-b#$. Berapa $x$ yang membuatnya nol?",
+          [
+            "b_eq_frac",
+            "b_rat_undef"
+          ]
         ]
       },
       "labels": [
@@ -194,6 +215,84 @@
           5,
           6
         ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Selesaikan $\\dfrac{#k*c#}{x - #b#} = #k#$",
+      "ans": "b+c",
+      "bad": {
+        "c-b": [
+          "b_eq1",
+          "Setelah mendapat $x - #b# = #c#$, tambahkan $#b#$ ke kedua ruas.",
+          [
+            "b_eq_frac"
+          ]
+        ],
+        "Rational(k*c+b,k)": [
+          "b_dist",
+          "Saat membuka kurung $#k#(x - #b#)$, $#k#$ juga mengalikan $#b#$.",
+          [
+            "b_eq_frac"
+          ]
+        ],
+        "b": [
+          "b_rat_undef",
+          "$x = #b#$ membuat penyebutnya nol, jadi bukan penyelesaian."
+        ]
+      },
+      "labels": [
+        "$x =$"
+      ],
+      "where": "c!=2*b and k*c+b!=k*b",
+      "steps": [
+        {
+          "do": "Catat nilai yang dilarang",
+          "line": "x\\ne#b#",
+          "skill": "b_rat_undef",
+          "why": "Nilai ini membuat penyebutnya nol, jadi harus dibuang kalau muncul.",
+          "ask": "Di $x$ berapa penyebutnya nol?"
+        },
+        {
+          "do": "Hilangkan penyebut",
+          "line": "#k*c#=#k#(x-#b#)",
+          "skill": "b_eq_frac",
+          "why": "Kalikan kedua ruas dengan $x-#b#$.",
+          "ask": "Apa yang tersisa kalau kedua ruas dikali $x-#b#$?"
+        },
+        {
+          "do": "Bagi kedua ruas dengan $#k#$",
+          "line": "#c#=x-#b#",
+          "skill": "b_eq1",
+          "why": "$#k*c#\\div#k#=#c#$.",
+          "ask": "Berapa $x-#b#$?"
+        },
+        {
+          "do": "Selesaikan dan periksa",
+          "skill": "b_eq1",
+          "why": "Tambahkan $#b#$ ke kedua ruas. Nilainya bukan $#b#$, jadi jawabannya sah.",
+          "ask": "Berapa $x$, dan apakah nilainya boleh dipakai?",
+          "a": "b+c",
+          "l": "x ="
+        }
+      ],
+      "work": {
+        "solve": [
+          "x",
+          [
+            "b+c"
+          ]
+        ]
+      },
+      "first": {
+        "k": 2,
+        "b": 3,
+        "c": 4
+      },
+      "params": {
+        "k": "2..6",
+        "b": "1..6",
+        "c": "1..6"
       }
     }
   ]

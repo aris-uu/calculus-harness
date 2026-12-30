@@ -63,8 +63,8 @@ export const independent = (h: Help) => h <= 2;
 
 // ---- a wrong answer ----
 /** The response written for exactly this mistake. */
-export function response(v: InputVariant, typed: string[]): { tag: string; msg?: string } | null {
-  for (const [w, tag, msg] of v.bad ?? []) if (typed.some((t) => sameValue(w, t, !!v.pos))) return { tag, msg };
+export function response(v: InputVariant, typed: string[]): { tag: string; msg?: string; passed?: string[] } | null {
+  for (const [w, tag, msg, passed] of v.bad ?? []) if (typed.some((t) => sameValue(w, t, !!v.pos))) return { tag, msg, ...(passed ? { passed } : {}) };
   return null;
 }
 /** The one line to ask for when only a wrong answer is known: the middle of the steps still in doubt. null: nothing left worth asking. */
@@ -143,7 +143,7 @@ export function attempt(p: { q: string; v: number; item: Variant; skills: string
     id: uid(), t: now, q: p.q, v: p.v, item: p.item, skills: p.skills, out: r.out, first: d.first ?? r.out, help: m.key ? 6 : d.help,
     tries: d.tries, ms: Math.max(1, Math.round(d.ms)), mode: p.mode, labelled: p.labelled,
     ...(r.typed?.length ? { typed: r.typed } : {}), ...(r.lines?.length ? { lines: r.lines } : {}), ...(r.pick != null ? { pick: r.pick } : {}),
-    ...(m.tag ? { tag: m.tag } : {}), ...(uniq.length ? { failed: uniq } : {}), ...(m.unknown ? { unknown: m.unknown } : {}),
+    ...(m.passed?.length ? { passed: m.passed } : {}), ...(m.tag ? { tag: m.tag } : {}), ...(uniq.length ? { failed: uniq } : {}), ...(m.unknown ? { unknown: m.unknown } : {}),
     ...(d.think ? { think: Math.round(d.think) } : {}), ...(d.pace?.length ? { pace: d.pace.slice(0, 32) } : {}),
     ...(m.stuck ? { stuck: m.stuck } : {}), ...(m.flagged ? { flagged: m.flagged } : {}), ...(p.ctx ? { ctx: p.ctx } : {}),
   };

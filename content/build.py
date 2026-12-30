@@ -60,17 +60,25 @@ def graph(source, compiled, previous=None):
         req = node["req"]
         for r in req:
             visit(r)
-        indirect = set().union(*(ancestors[r] for r in req))
-        ancestors[k] = indirect.union(req)
+        # Only a hard path implies another hard prerequisite.
+        hard = [r for r in req if r not in node.get("soft", [])]
+        indirect = set().union(*(ancestors[r] for r in hard))
+        ancestors[k] = indirect.union(hard)
         n = {key: node[key] for key in ("id", "kind", "strand", "title", "en", "req", "lv", "conf")}
         if node.get("description"):
             n["description"] = node["description"]
-        n["req"] = [r for r in req if r not in indirect]
+        if node.get("soft"):
+            n["soft"] = node["soft"]
+        n["req"] = [r for r in req if r not in indirect or r not in hard]
         n.update(qs=questions(k), topic=node["topic"])
         inside = {}
         used = Counter()
         for i, q in enumerate(source.questions[k], 1):
-            skills = ({s.get("skill") for s in q.get("steps", [])} & macro_skills) - {k}
+            demand = list(dict.fromkeys(s["skill"] for s in q.get("steps", [])
+                                        if s.get("skill") in nodes and s["skill"] != k))
+            if k in compiled and demand:
+                n["qs"][i - 1].append(demand)  # steps already set the fifth field
+            skills = set(demand) & macro_skills
             used.update(skills)
             if skills and k in source.auto and f"{k}.{i}" in source.auto[k]["q"]:
                 inside[f"{k}.{i}"] = sorted(skills)

@@ -16,6 +16,6 @@
       "step": 0.25
     }
   },
-  "trap": "Kalau garis berlanjut sampai $2$, tetap pakai panjang dari $0$ ke $1$ sebagai satu utuh.",
+  "trap": "Jika garis berlanjut sampai $2$ dan ada $4$ selang dari $0$ ke $1$, ukuran satu langkah tetap $\\frac14$ (bukan $\\frac18$). Selalu hitung selang dari $0$ ke $1$ sebagai satu utuh.",
   "ex": 1
 }

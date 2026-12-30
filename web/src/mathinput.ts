@@ -8,7 +8,7 @@ import rightSvg from "@material-symbols/svg-400/rounded/chevron_right.svg?raw";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { L } from "./i18n.ts";
 import { MORE, FUNCTIONS, padFor, type KeyId } from "./keys.ts";
-import type { InputVariant } from "./math.ts";
+import type { InputVariant, Verdict } from "./math.ts";
 import { tex, text } from "./tex.ts";
 import "./mathinput.css";
 
@@ -47,12 +47,17 @@ export const NUDGE: Record<string, string> = {
   letter: L("Huruf ini tidak ada di soal", "This letter is not in the question"),
   finish: L("Hitung sampai selesai", "Finish the calculation"),
   factor: L("Faktorkan dulu", "Factor it first"),
+  frontsign: L("Letakkan tanda negatif di depan pecahan", "Put the minus sign in front of the fraction"),
   fraction: L("Tulis sebagai pecahan", "Write it as a fraction"),
   decimal: L("Tulis sebagai desimal", "Write it as a decimal"),
   single: L("Jadikan satu pecahan", "Combine into one fraction"),
   primes: L("Pecah lagi sampai semua faktornya prima", "Keep splitting until every factor is prime"),
   ratden: L("Hilangkan akar di penyebut", "Remove the root from the denominator"),
 };
+export function formFeedback(reason: Extract<Verdict, { kind: "wrong" }>["reason"]) {
+  if (reason === "lowest") return L("Nilainya sudah sama, tetapi pecahannya belum paling sederhana.", "The value is right, but the fraction isn't in lowest terms yet.");
+  if (reason === "signed") return L("Dua tanda negatif jadi positif. Kalau hanya ada satu, tulis di depan pecahan.", "Two negatives make a positive. Put a single minus sign in front of the fraction.");
+}
 const ARIA: Record<KeyId, string> = {
   more: L("Simbol lainnya","More symbols"), back: L("Angka","Numbers"), next: L("Baris berikutnya","Next line"),
   functions: L("Fungsi","Functions"), calculus: L("Kalkulus","Calculus"), letters: L("Huruf","Letters"),
@@ -97,15 +102,74 @@ const kind = (k: KeyId) =>
 const CHAR: Record<string, KeyId> = { "/": "frac", ":": "frac", "^": "pow", "|": "abs", "(": "(", ")": ")", ",": ",", ".": ",", "*": "*" };
 const REPEAT = new Set(["backspace", "left", "right"]);
 
+export type ShapeNode =
+  | { t: "text"; s: string }
+  | { t: "box" }
+  | { t: "break" }
+  | { t: "frac"; num: ShapeNode[]; den: ShapeNode[] }
+  | { t: "sup"; body: ShapeNode[] }
+  | { t: "rad"; idx?: string; body: ShapeNode[] };
+
+function readGroup(s: string, pos: number) {
+  if (s[pos] !== "{") return;
+  let depth = 1;
+  for (let i = pos + 1; i < s.length; i++) {
+    if (s[i] === "\\") i++;
+    else if (s[i] === "{") depth++;
+    else if (s[i] === "}" && --depth === 0) return { body: s.slice(pos + 1, i), end: i + 1 };
+  }
+}
+
+/** Leave complete formulas to KaTeX. Only open groups that need editable fields. */
+export function parseShape(shape: string): ShapeNode[] {
+  return parse(shape, true);
+  function parse(s: string, top: boolean): ShapeNode[] {
+    const nodes: ShapeNode[] = [];
+    const tokens = /\\square ?|\\quad(?![a-zA-Z])|\\[dt]?frac|\\sqrt(?:\[([^\]]*)\])?|\^|[{}]/g;
+    let start = 0, depth = 0;
+    function emit(end: number, node: ShapeNode) {
+      if (end > start) nodes.push({ t: "text", s: s.slice(start, end) });
+      nodes.push(node);
+      start = tokens.lastIndex;
+    }
+    for (let m; (m = tokens.exec(s));) {
+      const token = m[0];
+      if (token === "{") depth++;
+      else if (token === "}") depth--;
+      else if (token.startsWith("\\square")) emit(m.index, { t: "box" });
+      else if (token === "\\quad") {
+        if (top && !depth) emit(m.index, { t: "break" });
+      } else {
+        const a = readGroup(s, tokens.lastIndex);
+        if (!a) continue;
+        if (token.endsWith("frac")) {
+          const b = readGroup(s, a.end);
+          if (!b) continue;
+          tokens.lastIndex = b.end;
+          if (a.body.includes("\\square") || b.body.includes("\\square"))
+            emit(m.index, { t: "frac", num: parse(a.body, false), den: parse(b.body, false) });
+        } else {
+          tokens.lastIndex = a.end;
+          if (!a.body.includes("\\square")) continue;
+          const body = parse(a.body, false);
+          emit(m.index, token === "^" ? { t: "sup", body } : { t: "rad", ...(m[1] ? { idx: m[1] } : {}), body });
+        }
+      }
+    }
+    if (start < s.length) nodes.push({ t: "text", s: s.slice(start) });
+    return nodes;
+  }
+}
+
 let lastDestroyed = -Infinity;
 let ids = 0;
 
 /** instant: the caller takes a right answer by itself, so there is no key to confirm. shape: a line of LaTeX with a \square for each field, which then stand in it as boxes. */
 export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: { onSubmit(): void; onChange?(i: number): void; onFocus?(i: number): void; topic?: string; worksheet?: boolean; instant?: boolean; shape?: string }): MathInput {
-  const around = opts.shape?.split(/\\square ?/), tail = document.createElement("div"); tail.className = "mi-nudge"; tail.setAttribute("role", "status");
+  const shape = opts.shape === undefined ? undefined : parseShape(opts.shape), tail = document.createElement("div"); tail.className = "mi-nudge"; tail.setAttribute("role", "status");
   const pad = padFor(variant,opts.topic,opts.worksheet), uid = `mi${ids++}`;
   const root = document.createElement("div"), board = document.createElement("div");
-  root.className = around ? "mi boxes" : "mi";
+  root.className = shape ? "mi boxes" : "mi";
   board.className = `mi-board${pad.simple ? " simple" : ""}${opts.instant ? " instant" : ""}${performance.now() - lastDestroyed < 1000 ? "" : " enter"}`;
   board.setAttribute("role", "group");
   board.setAttribute("aria-label", L("Papan tik matematika","Math keyboard"));
@@ -115,19 +179,24 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   const fields: MathfieldElement[] = [], items: HTMLElement[] = [];
   const nudgedAt: string[] = [];
   /** What stands between two boxes. The empty groups give signs their usual spacing. */
-  function piece(s: string) {
-    const [one, two] = s.split("\\quad"); // two lines in one: the second starts on its own line, together with its boxes
-    if (two !== undefined) { piece(one); const br = document.createElement("span"); br.className = "mi-break"; root.append(br); return piece(two); }
-    if (!s.trim()) return; const e = document.createElement("span"); e.className = "mi-piece"; render(tex(`{}${s}{}`), e); root.append(e); }
-  function addField(i: number) {
-    const mf = new MathfieldElement(), label = opts.worksheet || around ? undefined : variant.l?.[i];
+  function span(parent: HTMLElement, name: string) {
+    const el = document.createElement("span");
+    el.className = name;
+    parent.append(el);
+    return el;
+  }
+  function piece(s: string, parent: HTMLElement = root) {
+    if (s.trim()) render(tex("{}" + s + "{}"), span(parent, "mi-piece"));
+  }
+  function addField(i: number, parent: HTMLElement = root) {
+    const mf = new MathfieldElement(), label = opts.worksheet || shape ? undefined : variant.l?.[i];
     mf.mathVirtualKeyboardPolicy = "manual";
     mf.smartMode = false;
     mf.smartFence = true;
     mf.smartSuperscript = false; // see leaveExponent
     mf.popoverPolicy = "off";
     mf.environmentPopoverPolicy = "off";
-    mf.setAttribute("aria-label", label?.replace(/[$\\{}=_\s]/g, "") ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : around ? L(`Kotak ${i+1} dari ${variant.a.length}`, `Box ${i+1} of ${variant.a.length}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
+    mf.setAttribute("aria-label", label?.replace(/[$\\{}=_\s]/g, "") ? label.replace(/[$\\{}=_]/g, "").trim() : opts.worksheet ? L(`Baris ${i+1}`, `Line ${i+1}`) : shape ? L(`Kotak ${i+1} dari ${variant.a.length}`, `Box ${i+1} of ${variant.a.length}`) : variant.a.length > 1 ? L(`Jawaban ${i+1}`,`Answer ${i+1}`) : L("Jawaban","Answer"));
     mf.setAttribute("aria-describedby", `${uid}-${i}`);
     mf.addEventListener("keydown", (e) => onKeydown(e, mf), { capture: true });
     mf.addEventListener("beforeinput", (e) => onText(e as InputEvent, mf), { capture: true });
@@ -144,9 +213,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
       </div>
       <div class="mi-nudge" id="${uid}-${i}" role="status"></div>
     `, item);
-    if (around && !i) piece(around[0]);
-    root.append(item);
-    if (around) piece(around[i + 1]);
+    parent.append(item);
     track(mf,mf);
     mf.menuItems = [];
     mf.inlineShortcuts = SHORTCUTS;
@@ -157,7 +224,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     while (fields.length < count) addField(fields.length);
     active = Math.min(count-1,active);
   }
-  const clear = (i: number) => { if (fields[i].getValue("latex") !== nudgedAt[i]) { items[i].classList.remove("nudged", "bad"); if (around) root.classList.remove("nudged"); } }; // MathLive's input event comes late
+  const clear = (i: number) => { if (fields[i].getValue("latex") !== nudgedAt[i]) { items[i].classList.remove("nudged", "bad"); if (shape) root.classList.remove("nudged"); } }; // MathLive's input event comes late
 
   // ---- editing ----
   // MathLive has no public way to ask where the caret is in the formula, so this reads its model (version pinned in package.json).
@@ -212,8 +279,8 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     if (!["backspace", "left", "right", "frac", "pow"].includes(k)) leaveExponent(mf, k);
     switch (k) {
       // past the end of a box the arrows go on to the next one
-      case "left": if (around && !mf.position && active) { turnTo(active - 1); fields[active].position = fields[active].lastOffset; } else step(mf, "moveToPreviousChar"); return;
-      case "right": if (around && mf.position === mf.lastOffset && active < fields.length - 1) { turnTo(active + 1); fields[active].position = 0; } else step(mf, "moveToNextChar"); return;
+      case "left": if (shape && !mf.position && active) { turnTo(active - 1); fields[active].position = fields[active].lastOffset; } else step(mf, "moveToPreviousChar"); return;
+      case "right": if (shape && mf.position === mf.lastOffset && active < fields.length - 1) { turnTo(active + 1); fields[active].position = 0; } else step(mf, "moveToNextChar"); return;
       case "backspace": {
         const p = emptyPower(mf), b = boxAt(mf), a = atomAt(mf);
         // at the start of a bracket: takes the bracket and its function away, keeps what is inside
@@ -264,7 +331,7 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
   const turnTo = (i: number) => { active = i; fields[i].focus(); };
   /** In a line with boxes, "done" goes to the next empty one first. */
   function submit() {
-    if (around && fields[active].getValue("latex").trim()) {
+    if (shape && fields[active].getValue("latex").trim()) {
       const n = fields.length, next = Array.from({ length: n - 1 }, (_, k) => (active + k + 1) % n).find((i) => !fields[i].getValue("latex").trim() || items[i].classList.contains("bad"));
       if (next !== undefined) return turnTo(next);
     }
@@ -348,8 +415,36 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     },true);
   }
   host.append(root);
-  resize(opts.worksheet ? 1 : variant.a.length);
-  if (around) root.append(tail);
+  function renderShape(nodes: ShapeNode[], parent: HTMLElement) {
+    for (const n of nodes) {
+      switch (n.t) {
+        case "text": piece(n.s, parent); break;
+        case "break": span(parent, "mi-break"); break;
+        case "box": addField(fields.length, parent); break;
+        case "frac": {
+          const frac = span(parent, "mi-frac");
+          renderShape(n.num, span(frac, "mi-num"));
+          span(frac, "mi-bar").setAttribute("aria-hidden", "true");
+          renderShape(n.den, span(frac, "mi-den"));
+          break;
+        }
+        case "sup": renderShape(n.body, span(parent, "mi-sup")); break;
+        case "rad": {
+          const rad = span(parent, "mi-rad");
+          if (n.idx) renderShape(parseShape(n.idx), span(rad, "mi-rad-index"));
+          const sign = span(rad, "mi-rad-sign");
+          sign.setAttribute("aria-hidden", "true");
+          render(html`<svg viewBox="0 0 24 50" preserveAspectRatio="none"><path d="M1 30 L6 27 L12 47 L22 1 H24" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`, sign);
+          renderShape(n.body, span(rad, "mi-rad-body"));
+          break;
+        }
+      }
+    }
+  }
+  if (shape) {
+    renderShape(shape, root);
+    root.append(tail);
+  } else resize(opts.worksheet ? 1 : variant.a.length);
   function press(k: KeyId, refocus = true) {
     if (disabled) return;
     if (k === "submit" || k === "next") { submit(); return; }
@@ -456,11 +551,11 @@ export function mountMathInput(host: HTMLElement, variant: InputVariant, opts: {
     },
     nudge(i, code) {
       const s = fields[i].getValue("latex"), fn = s.match(FN_EMPTY)?.[1] ?? (code === "noarg" ? s.match(new RegExp(`\\\\(${FN.join("|")})`))?.[1] ?? L("Fungsi","Function") : "");
-      (around ? tail : items[i].querySelector(".mi-nudge")!).textContent = fn && (code === "empty" || code === "noarg") ? L(`Isi dulu ${fn}`, `Fill in ${fn}`) : !s.trim() ? L("Belum diisi", "Still empty") : NUDGE[code] ?? NUDGE.finish;
+      (shape ? tail : items[i].querySelector(".mi-nudge")!).textContent = fn && (code === "empty" || code === "noarg") ? L(`Isi dulu ${fn}`, `Fill in ${fn}`) : !s.trim() ? L("Belum diisi", "Still empty") : NUDGE[code] ?? NUDGE.finish;
       items[i].classList.remove("nudged");
       void items[i].offsetWidth; // restart the motion
       items[i].classList.add("nudged");
-      if (around) root.classList.add("nudged");
+      if (shape) root.classList.add("nudged");
       nudgedAt[i] = s;
       active = i;
       fields[i].focus();

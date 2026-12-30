@@ -36,28 +36,39 @@ export async function mountLearn(page: HTMLElement, a: Extract<Activity, { t: "l
   const l = await loadLesson(a.skill), ex: Question | undefined = await loadQuestion(l.ex).catch(() => undefined), v = ex?.v[0], st = v?.st;
   const d = structuredClone(d0 ?? draft0()), open = new Set<number>(), plot = await plotFor(l), time = stopwatch(d.ms);
   const store = () => { d.ms = time.ms(); c.save(d); };
-  // a trick is shown as an animation, one move at a time; its explanation stays within reach
-  const made = v && isTrick(c.g.byId.get(a.skill)) ? (await import("./film/tricks.ts")).film(l.ex, v) : undefined, host = document.createElement("div");
-  let busy = false, dead = false, film: FilmView | undefined;
-  if (made) d.at = 1;
+  const trick = isTrick(c.g.byId.get(a.skill));
+  const made = v ? (await import("./film/tricks.ts")).film(l.ex, v) : undefined, host = document.createElement("div");
+  let busy = false, dead = false, mounting = false, film: FilmView | undefined;
+  if (made && trick) d.at = 1;
   const known = () => c.test(a.skill);
   const end = async () => { if (busy) return; busy = true; time.stop(); await c.pass(time.ms()); c.next(); };
   const go = () => {
-    if (made) { if (!film) return; if (!d.at) { d.at = 1; draw(); } else if (film.at < film.last) film.next(); else void end(); return; }
+    if (made) { if (!d.at) { d.at = 1; store(); draw(); } else if (!film) return; else if (film.at < film.last) film.next(); else void end(); return; }
     if (!d.at) { if (!st) return void end(); d.at = 1; d.steps = Math.max(1, d.steps); store(); draw(); page.querySelector(".pv-body")!.scrollTop = 0; }
     else if (d.steps < st!.length) { d.steps++; store(); draw(); page.querySelector(".step.last")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
     else void end();
   };
   const drawFilm = () => {
     const at = film?.at ?? 0, n = made!.steps.length, plain = c.s.open.length > 0 || c.s.goal.t === "test";
-    render(html`${bar(c, { title: nameOf(c.g, a.skill), why: a.why, menu: [...(d.at ? [{ icon: "info" as const, label: L("Penjelasan", "Explanation"), run: () => { d.at = 0; draw(); } }] : []), ...(plain ? [] : [{ icon: "check" as const, label: L("Aku sudah bisa", "I can do this"), run: known }])] })}
+    render(html`${bar(c, { title: nameOf(c.g, a.skill), why: a.why, menu: [...(d.at ? [{ icon: "info" as const, label: L("Penjelasan", "Explanation"), run: () => { d.at = 0; store(); draw(); } }] : []), ...(plain ? [] : [{ icon: "check" as const, label: L("Aku sudah bisa", "I can do this"), run: known }])] })}
       <div class="pv-body" tabindex="-1">${d.at ? html`<section class="pv-film" aria-label=${L("Contoh", "Example")}><div class="prompt">${text(v!.p)}</div>${host}
           <div class="moves"><md-icon-button aria-label=${L("Mundur satu langkah", "Back one step")} title=${L("Mundur satu langkah", "Back one step")} ?disabled=${!at} @click=${() => film?.back()}>${icon("left")}</md-icon-button>
             <span class="dots" role="img" aria-label=${L(`Langkah ${at + 1} dari ${n}`, `Step ${at + 1} of ${n}`)}>${made!.steps.map((_, i) => html`<i class=${i === at ? "on" : i < at ? "past" : ""}></i>`)}</span>
             <md-icon-button aria-label=${L("Ulangi langkah ini", "Replay this step")} title=${L("Ulangi langkah ini", "Replay this step")} ?disabled=${!at} @click=${() => film?.replay()}>${icon("restart")}</md-icon-button></div></section>`
         : html`<section class="teach" aria-label=${L("Penjelasan", "Explanation")}>${teach(l, plot?.el ?? null)}</section>`}</div>
-      ${dock({ label: !d.at ? L("Kembali ke contoh", "Back to the example") : at < n - 1 ? L("Langkah berikutnya", "Next step") : L("Coba sendiri", "Try it yourself"), run: go }, null)}`, page);
+      ${dock({ label: !d.at ? (trick ? L("Kembali ke contoh", "Back to the example") : L("Lihat contoh", "See an example")) : at < n - 1 ? L("Langkah berikutnya", "Next step") : L("Coba sendiri", "Try it yourself"), run: go }, null)}`, page);
     fit(page);
+    if (made && d.at === 1 && !film && !mounting) {
+      mounting = true;
+      void import("./film/film.ts").then(async m => {
+        if (!dead && d.at === 1) {
+          const x = await m.mountFilm(host, made, { steps: true, changed: () => { if (!dead && film) draw(); } });
+          if (dead) x.destroy();
+          else { film = x; draw(); }
+        }
+        mounting = false;
+      });
+    }
   };
   const draw = () => {
     if (made) return drawFilm();
@@ -73,7 +84,6 @@ export async function mountLearn(page: HTMLElement, a: Extract<Activity, { t: "l
   };
   draw(); focusMain(page);
   const off = [onEnter(go), onHide(store)];
-  if (made) void import("./film/film.ts").then((m) => m.mountFilm(host, made, { steps: true, changed: () => { if (!dead && film) draw(); } })).then((x) => { if (dead) x.destroy(); else { film = x; draw(); } });
   return { destroy() { dead = true; off.forEach((f) => f()); film?.destroy(); plot?.view.destroy(); time.stop(); } };
 }
 

@@ -8,11 +8,11 @@
 
 export type QKind = "input" | "mc" | "tap" | "flaw" | "order" | "match" | "signs" | "numline" | "graph";
 /** steps: has a worked solution. */
-export interface QMeta { id: string; kind: QKind; n: number; opts: number; steps?: boolean }
-export interface NodeMeta { id: string; req: string[]; lv: number; core: boolean; qs: QMeta[] }
+export interface QMeta { id: string; kind: QKind; n: number; opts: number; steps?: boolean; u?: string[] }
+export interface NodeMeta { id: string; req: string[]; soft?: string[]; lv: number; core: boolean; qs: QMeta[] }
 export interface ComboMeta { id: string; uses: string[]; qs: QMeta[] }
 export type Outcome = "right" | "wrong" | "skip";
-export interface Event { q: string; uses: string[]; out: Outcome; guess: number; tag?: string; ms?: number; think?: number }
+export interface Event { q: string; uses: string[]; out: Outcome; guess: number; tag?: string; passed?: string[]; ms?: number; think?: number }
 export interface Pick { id: string; uses: string[]; q: QMeta; gain: number; combo: boolean }
 
 type Factor = { set: number[]; w: number }; // w: log odds in favour of "has every skill in set"
@@ -21,7 +21,9 @@ const SLIP = 0.09, SLIP_MULTI = 0.16, SKIP_M = 0.03, SKIP_U = 0.4;
 export const PRIOR = { MU: 3.0, SD: 1.4, SLOPE: 1.7, SHIFT: 1.6, LEAK: 0.05 };
 const { MU, SD, SLOPE, SHIFT, LEAK } = PRIOR;
 const G0 = -1, GSTEP = 0.1, G = 101; // grid of abilities. SD is wide because some students already know calculus (levels 5 to 7.5): with 1.0 they were not believed
+export const SOFT_PENALTY = 1.4, TAG_PASS = 1.4;
 export const TAG_MULTI = -1.8, TAG_ONE = -1.1; // evidence from a recognised mistake against the skill it points to
+const degraded = Math.exp(-SOFT_PENALTY);
 const TAGGED = 0.4; // share of compound attempts without all the skills that show a recognised mistake (a guess)
 const START = 6; // how much finding the starting points counts, next to finding all gaps
 const SWEEPS = 2, SETTLE = 12;
@@ -41,12 +43,12 @@ export function rng(seed: number) {
 }
 /** Chance of a right answer without the skill. */
 export const guessRate = (q: QMeta, multi = false) => (q.kind === "mc" ? 0.8 / q.opts : multi ? 0.05 : 0.03);
-const outcomes = (g: number, multi: boolean): Record<Outcome, [number, number]> => {
-  const s = multi ? SLIP_MULTI : SLIP, sk = multi ? 0.06 : SKIP_M;
+const outcomes = (g: number, multi: boolean, size: number): Record<Outcome, [number, number]> => {
+  const s = multi ? Math.min(0.28, SLIP_MULTI + Math.max(0, size - 3) * 0.02) : SLIP, sk = multi ? 0.06 : SKIP_M;
   return { right: [1 - s, g], skip: [sk, SKIP_U], wrong: [s - sk, 1 - g - SKIP_U] };
 };
 /** Weight of evidence (log odds) for "has every skill this question needs". */
-export function evidence(out: Outcome, g: number, multi: boolean) { const [a, b] = outcomes(g, multi)[out]; return Math.log(a / b); }
+export function evidence(out: Outcome, g: number, multi: boolean, size = 2) { const [a, b] = outcomes(g, multi, size)[out]; return Math.log(a / b); }
 
 const PACE = 30e3, PACE_N = 3; // a typical answer, counted as this many answers until the student's own pace is known (a guess)
 const SLOW = 2, SLOWEST = 6, SLOW_MIN = 0.4; // times the usual pace: from where a right answer counts less, where it counts least, and how much then (guesses)
@@ -63,7 +65,8 @@ export function trust(before: Event[], e: Event) {
 export class Engine {
   nodes: NodeMeta[]; combos: ComboMeta[]; N: number; P: number;
   ix = new Map<string, number>();
-  par: number[][]; kid: number[][];
+  parHard: number[][]; parSoft: number[][];
+  kidHard: number[][]; kidSoft: number[][];
   private under: Int32Array[] = []; // a skill and everything that builds on it, parents first; only the small ones
   private about: number[][] = []; // the compound questions that touch each of these
   private was = new Uint8Array(BLOCK_MAX);
@@ -78,6 +81,8 @@ export class Engine {
   private pick: Pick | null | undefined;
   private bar = 0;
   // tables by ability: prior of each ability, log chance by level, odds of a ready skill, and what a child's state says about its last missing prerequisite
+  private L1s: Float64Array; private L0s: Float64Array;
+  private childDegraded: Float64Array; private childSoft: Float64Array;
   private lvs: number[]; private lvOf: Int32Array; private up: Float64Array; private L1: Float64Array; private L0: Float64Array; private odds: Float64Array; private childOdds: Float64Array;
 
   constructor(all: NodeMeta[], combos: ComboMeta[], opt: { seed?: number; particles?: number; all?: boolean; events?: Event[] } = {}) {
@@ -89,13 +94,20 @@ export class Engine {
     const N = (this.N = order.length), P = (this.P = opt.particles ?? 500);
     order.forEach((n, i) => this.ix.set(n.id, i));
     this.combos = combos.filter((c) => c.uses.every((u) => this.ix.has(u)));
-    this.par = order.map((n) => n.req.map((r) => this.ix.get(r)!));
-    this.kid = order.map(() => []);
-    this.par.forEach((ps, i) => ps.forEach((q) => this.kid[q].push(i)));
+    this.parHard = order.map(n => n.req.filter(r => !n.soft?.includes(r)).map(r => this.ix.get(r)!));
+    this.parSoft = order.map(n => n.req.filter(r => n.soft?.includes(r)).map(r => this.ix.get(r)!));
+    const children = (parents: number[][]) => {
+      const kids: number[][] = order.map(() => []);
+      parents.forEach((ps, i) => ps.forEach(q => kids[q].push(i)));
+      return kids;
+    };
+    this.kidHard = children(this.parHard);
+    this.kidSoft = children(this.parSoft);
+    const kids = this.kidHard.map((xs, i) => xs.concat(this.kidSoft[i]));
     this.at = order.map(() => []);
     for (let i = 0; i < N; i++) {
       const seen = new Set([i]), st = [i];
-      while (st.length && seen.size <= BLOCK_MAX) for (const c of this.kid[st.pop()!]) if (!seen.has(c)) { seen.add(c); st.push(c); }
+      while (st.length && seen.size <= BLOCK_MAX) for (const c of kids[st.pop()!]) if (!seen.has(c)) { seen.add(c); st.push(c); }
       if (seen.size > 1 && seen.size <= BLOCK_MAX) this.under.push(Int32Array.from(seen).sort());
     }
     this.rand = rng(opt.seed ?? 1);
@@ -104,16 +116,27 @@ export class Engine {
     const L = this.lvs.length;
     this.up = Float64Array.from({ length: G }, (_, t) => -((G0 + t * GSTEP - MU) ** 2) / (2 * SD * SD));
     this.L1 = new Float64Array(G * L); this.L0 = new Float64Array(G * L);
+    this.L1s = new Float64Array(G * L); this.L0s = new Float64Array(G * L);
+    this.childSoft = new Float64Array(2 * G * N); this.childDegraded = new Float64Array(2 * G * N);
     this.odds = new Float64Array(G * N); this.childOdds = new Float64Array(2 * G * N);
     const at = (t: number, lv: number) => SLOPE * (G0 + t * GSTEP - lv) + SHIFT;
     for (let t = 0; t < G; t++) {
-      this.lvs.forEach((lv, l) => { const x = at(t, lv); this.L1[t * L + l] = -Math.log1p(Math.exp(-x)); this.L0[t * L + l] = -Math.log1p(Math.exp(x)); });
-      for (let i = 0; i < N; i++) { const x = at(t, order[i].lv), j = t * N + i; this.odds[j] = Math.exp(x); this.childOdds[2 * j + 1] = sig(x) / LEAK; this.childOdds[2 * j] = sig(-x) / (1 - LEAK); }
+      this.lvs.forEach((lv, l) => { const x = at(t, lv); this.L1[t * L + l] = -Math.log1p(Math.exp(-x)); this.L0[t * L + l] = -Math.log1p(Math.exp(x));
+        this.L1s[t * L + l] = -Math.log1p(Math.exp(SOFT_PENALTY - x));
+        this.L0s[t * L + l] = -Math.log1p(Math.exp(x - SOFT_PENALTY));
+      });
+      for (let i = 0; i < N; i++) { const x = at(t, order[i].lv), j = t * N + i; this.odds[j] = Math.exp(x); this.childOdds[2 * j + 1] = sig(x) / LEAK; this.childOdds[2 * j] = sig(-x) / (1 - LEAK);
+        const y = x - SOFT_PENALTY;
+        this.childDegraded[2 * j + 1] = sig(y) / LEAK;
+        this.childDegraded[2 * j] = sig(-y) / (1 - LEAK);
+        this.childSoft[2 * j + 1] = sig(x) / sig(y);
+        this.childSoft[2 * j] = sig(-x) / sig(-y);
+      }
     }
     for (let k = 0; k < P; k++) {
       const z = Math.sqrt(-2 * Math.log(1 - this.rand())) * Math.cos(2 * Math.PI * this.rand());
       const t = (this.g[k] = Math.max(0, Math.min(G - 1, Math.round((MU + SD * z - G0) / GSTEP)))), o = k * N;
-      for (let i = 0; i < N; i++) this.S[o + i] = this.rand() < (this.par[i].every((q) => this.S[o + q]) ? sig(at(t, order[i].lv)) : LEAK) ? 1 : 0;
+      for (let i = 0; i < N; i++) this.S[o + i] = this.rand() < (this.parHard[i].every((q) => this.S[o + q]) ? sig(at(t, order[i].lv) - (this.parSoft[i].some(q => !this.S[o + q]) ? SOFT_PENALTY : 0)) : LEAK) ? 1 : 0;
     }
     // replay: take answers in until the particles start to disagree, then resample and move, as when answering live
     let w = new Float64Array(P), left = opt.events?.length ?? 0;
@@ -130,12 +153,16 @@ export class Engine {
   private learn(e: Event) {
     const out: Factor[] = [];
     const set = e.uses.map((u) => this.ix.get(u)).filter((x): x is number => x !== undefined);
-    const w = evidence(e.out, e.guess, e.uses.length > 1) * trust(this.events, e);
+    const w = evidence(e.out, e.guess, e.uses.length > 1, e.uses.length) * trust(this.events, e);
     // a miss says nothing sure when one of the skills is out of scope
     if (set.length && (w > 0 || set.length === e.uses.length)) out.push({ set, w });
     // a recognised mistake points at one skill
     const t = e.tag ? this.ix.get(e.tag) : undefined;
     if (t !== undefined && !(set.length === 1 && set[0] === t)) out.push({ set: [t], w: e.uses.length > 1 ? TAG_MULTI : TAG_ONE });
+    if (e.out === "wrong") for (const id of new Set(e.passed)) {
+      const ix = this.ix.get(id);
+      if (ix !== undefined && ix !== t) out.push({ set: [ix], w: TAG_PASS });
+    }
     for (const f of out) {
       if (f.set.length === 1) this.ev[f.set[0]] += f.w;
       else { this.joint.push(f); for (const i of f.set) this.at[i].push(this.joint.length - 1); }
@@ -172,7 +199,7 @@ export class Engine {
     const { S, N, ev, rand, odds, was } = this, b = t * N, u = Math.floor(rand() * this.under.length), ids = this.under[u], fs = this.about[u];
     let d = -this.fit(o, fs);
     for (let k = 0; k < ids.length; k++) {
-      const i = ids[k], x = odds[b + i], old = (was[k] = S[o + i]), now = rand() < (miss[i] ? LEAK : x / (1 + x)) ? 1 : 0;
+      const i = ids[k], x = odds[b + i] * (miss[N + i] ? degraded : 1), old = (was[k] = S[o + i]), now = rand() < (miss[i] ? LEAK : x / (1 + x)) ? 1 : 0;
       if (now !== old) { d += ev[i] * (now - old); S[o + i] = now; for (let z = kAt[i]; z < kAt[i + 1]; z++) miss[ks[z]] += old - now; }
     }
     d += this.fit(o, fs);
@@ -191,11 +218,14 @@ export class Engine {
 
   /** Gibbs over skills, Metropolis over ability, and block moves. The last `keep` rounds also give the marginals (averaged chances, less noisy than counts). */
   private sweep(times: number, keep = 1) {
-    const { S, N, P, kid, ev, rand, up, odds, childOdds, L1, L0, lvOf, at, joint, p } = this;
+    const { S, N, P, kidHard, kidSoft, ev, rand, up, odds, childOdds, childDegraded, childSoft, L1, L0, L1s, L0s, lvOf, at, joint, p } = this;
     const leak = LEAK / (1 - LEAK), L = this.lvs.length;
     const evO = ev.map(Math.exp), jo = joint.map((f) => Math.exp(f.w));
+    // Flatten both adjacency lists. Index i counts missing hard parents, N+i counts soft.
+    const kid = kidHard.map((xs, i) => xs.concat(kidSoft[i].map(c => N + c)));
+    const n1s = new Int32Array(L), n0s = new Int32Array(L);
     const kAt = new Int32Array(N + 1), ks = Int32Array.from(kid.flat()); kid.forEach((x, i) => (kAt[i + 1] = kAt[i] + x.length));
-    const miss = new Int32Array(N), n1 = new Int32Array(L), n0 = new Int32Array(L); // miss: prerequisites not mastered
+    const miss = new Int32Array(2 * N), n1 = new Int32Array(L), n0 = new Int32Array(L); // miss: prerequisites not mastered
     p.fill(0);
     this.about = this.under.map((ids) => [...new Set([...ids].flatMap((i) => at[i]))]);
     for (let k = 0; k < P; k++) {
@@ -205,21 +235,32 @@ export class Engine {
       let t = this.g[k];
       for (let r = 0; r < times; r++) {
         // ability only depends on how many ready skills of each level are mastered and not
-        n1.fill(0); n0.fill(0);
-        for (let i = 0; i < N; i++) if (!miss[i]) { if (S[o + i]) n1[lvOf[i]]++; else n0[lvOf[i]]++; }
+        n1.fill(0); n0.fill(0); n1s.fill(0); n0s.fill(0);
+        for (let i = 0; i < N; i++) if (!miss[i]) {
+          const counts = miss[N + i] ? (S[o + i] ? n1s : n0s) : (S[o + i] ? n1 : n0);
+          counts[lvOf[i]]++;
+        }
         for (let m = 0; m < 4; m++) {
           const u = t + (rand() < 0.5 ? -1 : 1) * (1 + Math.floor(rand() * 5));
           if (u < 0 || u >= G) continue;
           let d = up[u] - up[t];
-          for (let l = 0, a = t * L, b = u * L; l < L; l++, a++, b++) d += n1[l] * (L1[b] - L1[a]) + n0[l] * (L0[b] - L0[a]);
+          for (let l = 0, a = t * L, b = u * L; l < L; l++, a++, b++) d += n1[l] * (L1[b] - L1[a]) + n0[l] * (L0[b] - L0[a])
+            + n1s[l] * (L1s[b] - L1s[a]) + n0s[l] * (L0s[b] - L0s[a]);
           if (d >= 0 || rand() < Math.exp(d)) t = u;
         }
         if (this.under.length) for (let m = 0; m < BLOCKS; m++) this.block(o, t, miss, kAt, ks);
         const b = t * N, last = r >= times - keep;
         for (let i = N - 1; i >= 0; i--) {
           const old = S[o + i], z0 = kAt[i], z1 = kAt[i + 1], fs = at[i];
-          let x = evO[i] * (miss[i] ? leak : odds[b + i]);
-          for (let z = z0; z < z1; z++) { const c = ks[z]; if (miss[c] === 1 - old) x *= childOdds[2 * (b + c) + S[o + c]]; }
+          let x = evO[i] * (miss[i] ? leak : odds[b + i] * (miss[N + i] ? degraded : 1));
+          for (let z = z0; z < z1; z++) {
+            const edge = ks[z];
+            if (miss[edge] !== 1 - old) continue;
+            const soft = edge >= N, c = soft ? edge - N : edge;
+            if (soft && miss[c]) continue;
+            const ratio = soft ? childSoft : miss[N + c] ? childDegraded : childOdds;
+            x *= ratio[2 * (b + c) + S[o + c]];
+          }
           for (let z = 0; z < fs.length; z++) {
             const set = joint[fs[z]].set; let rest = true;
             for (let q = 0; q < set.length; q++) if (set[q] !== i && !S[o + set[q]]) { rest = false; break; }
@@ -236,8 +277,8 @@ export class Engine {
   }
 
   /** ms: time taken, if known. */
-  answer(c: Pick, out: Outcome, tag?: string, ms?: number) {
-    const e: Event = { q: c.q.id, uses: c.uses, out, guess: guessRate(c.q, c.combo), ...(tag ? { tag } : {}), ...(ms ? { ms } : {}) };
+  answer(c: Pick, out: Outcome, tag?: string, ms?: number, passed?: string[]) {
+    const e: Event = { q: c.q.id, uses: c.uses, out, guess: guessRate(c.q, c.combo), ...(passed?.length ? { passed } : {}), ...(tag ? { tag } : {}), ...(ms ? { ms } : {}) };
     const w = new Float64Array(this.P);
     this.weigh(w, this.learn(e));
     this.events.push(e);
@@ -266,7 +307,7 @@ export class Engine {
     const row = new Int32Array(2 * N * W), cnt = new Int32Array(2 * N); row.set(bits); cnt.set(tot);
     for (let i = 0; i < N; i++) for (let x = 0; x < W; x++) {
       let v = ~bits[i * W + x]; if (x === W - 1 && P & 31) v &= (1 << (P & 31)) - 1;
-      for (const q of this.par[i]) v &= bits[q * W + x];
+      for (const q of this.parHard[i]) v &= bits[q * W + x];
       row[(N + i) * W + x] = v; cnt[N + i] += pop(v);
     }
     let H0 = 0, F0 = 0; const live: number[] = [];
@@ -287,7 +328,7 @@ export class Engine {
       const qs = c.qs.filter((q) => (asked.get(q.id) ?? 0) === least && (least === 0 || q.n > 1));
       if (!qs.length) continue;
       const q = qs.reduce((a, b) => (guessRate(b) < guessRate(a) ? b : a));
-      const ch = Object.values(outcomes(guessRate(q, c.combo), c.combo)).map(([a, b]) => { const po = pi * a + (1 - pi) * b; return [po, (pi * a) / po]; });
+      const ch = Object.values(outcomes(guessRate(q, c.combo), c.combo, c.uses.length)).map(([a, b]) => { const po = pi * a + (1 - pi) * b; return [po, (pi * a) / po]; });
       // a compound question may also show which step went wrong: split part of "wrong" by the skill it points to
       const tags = c.combo ? c.uses.map((i) => {
         const has = new Int32Array(W); let nh = 0;
@@ -337,21 +378,59 @@ export class Engine {
     return this.bar;
   }
 
-  /** Skills that a question went wrong on, with what those need and what builds on them. Only for these is "can't do" more than a guess from the general level. */
+  proved(): Set<string> {
+    const out = new Set<string>();
+    const visit = (id: string) => {
+      const i = this.ix.get(id);
+      if (i === undefined || out.has(id)) return;
+      out.add(id);
+      for (const p of this.parHard[i]) visit(this.nodes[p].id);
+    };
+    for (const e of this.events) {
+      if (e.out === "right" && (e.uses.length > 1 || e.guess <= 0.3)) e.uses.forEach(visit);
+      if (e.out === "wrong") e.passed?.forEach(visit);
+    }
+    return out;
+  }
+
+  private direct() {
+    const right = new Set<string>(), missed = new Set<string>();
+    for (const e of this.events) if (e.uses.length === 1) {
+      const id = e.uses[0];
+      if (e.out === "right") {
+        missed.delete(id);
+        if (e.guess <= 0.05) right.add(id);
+      } else { right.delete(id); missed.add(id); }
+    }
+    return { right, missed };
+  }
+  directRight() { return this.direct().right; }
+  directMissed() { return this.direct().missed; }
+
+  /** Keep the walks separate so a doubtful parent never implicates its other children. */
   missed(): Set<string> {
-    const out = new Set<number>();
-    const walk = (i: number, next: number[][], seen = new Set<number>()) => { if (seen.has(i)) return; seen.add(i); out.add(i); next[i].forEach((x) => walk(x, next, seen)); };
-    for (const e of this.events) if (e.out !== "right") for (const u of [...e.uses, ...(e.tag ? [e.tag] : [])]) { const i = this.ix.get(u); if (i !== undefined) { walk(i, this.par); walk(i, this.kid); } }
-    return new Set([...out].map((i) => this.nodes[i].id));
+    const direct = new Set<number>(), down = new Set<number>(), up = new Set<number>();
+    for (const e of this.events) if (e.out !== "right") {
+      for (const id of e.tag ? [...e.uses, e.tag] : e.uses) {
+        const i = this.ix.get(id);
+        if (i === undefined) continue;
+        if (e.uses.length === 1 && id === e.uses[0]) direct.add(i);
+        if (id === e.tag || e.uses.length === 1) { if (this.p[i] < 0.5) { up.add(i); down.add(i); } }
+        else if (this.p[i] < 0.35) down.add(i);
+      }
+    }
+    for (const i of down) for (const c of this.kidHard[i]) if (this.p[c] < 0.5) down.add(c);
+    for (const i of up) for (const p of this.parHard[i]) if (this.p[p] < 0.5) up.add(p);
+    return new Set([...direct, ...down, ...up].map(i => this.nodes[i].id));
   }
 
   /** Skills not mastered whose prerequisites are: where to start. */
   frontier(): { id: string; p: number; unlocks: number }[] {
     const r: { id: string; p: number; unlocks: number }[] = [];
     for (let i = 0; i < this.N; i++) {
-      if (this.p[i] >= 0.5 || this.par[i].some((q) => this.p[q] < 0.5)) continue;
+      if (this.p[i] >= 0.5 || this.parHard[i].some((q) => this.p[q] < 0.5)) continue;
       const seen = new Set<number>(), st = [i];
-      while (st.length) for (const c of this.kid[st.pop()!]) if (!seen.has(c)) { seen.add(c); st.push(c); }
+      while (st.length) for (const c of this.kidHard[st.pop()!]) if (!seen.has(c)) { seen.add(c); st.push(c); }
       r.push({ id: this.nodes[i].id, p: this.p[i], unlocks: seen.size });
     }
     return r.sort((a, b) => (1 - b.p) * (1 + b.unlocks) - (1 - a.p) * (1 + a.unlocks));

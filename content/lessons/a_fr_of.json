@@ -2,6 +2,14 @@
   "skill": "a_fr_of",
   "idea": "Untuk mencari sebagian dari suatu jumlah, cari dulu nilai satu bagian. Kalikan dengan banyaknya bagian yang diminta.",
   "rule": "\\frac ab\\times N=a\\times(N\\div b)",
-  "trap": "Membagi dengan penyebut baru memberi nilai satu bagian.",
+  "fig": {
+    "$gen": "frac_of",
+    "args": {
+      "a": 3,
+      "b": 5,
+      "total": 20
+    }
+  },
+  "trap": "Untuk $\\frac35$ dari $20$, hasil $20\\div5=4$ baru nilai satu bagian. Kalikan lagi dengan $3$ untuk mendapat $12$.",
   "ex": 1
 }

@@ -3,5 +3,5 @@
   "idea": "Garis pecahan utama membagi seluruh pembilang dengan seluruh penyebut. Selesaikan kedua bagian secara terpisah, lalu bagi.",
   "rule": "\\frac{1+\\frac13}{1-\\frac13}=\\frac{4/3}{2/3}=2",
   "ex": 2,
-  "trap": "Yang bisa dicoret hanya faktor yang sama dan tak nol. Suku yang dijumlahkan belum tentu faktor."
+  "trap": "Pada $\\frac{1+\\frac13}{1-\\frac13}$, angka $1$ atau $\\frac13$ tidak boleh langsung dicoret karena berupa penjumlahan dan pengurangan. Hitung atas dan bawah dulu."
 }

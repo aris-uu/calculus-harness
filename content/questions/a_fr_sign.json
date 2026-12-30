@@ -49,6 +49,7 @@
       "kind": "input",
       "prompt": "Sederhanakan tanda pada $\\dfrac{#a#}{-#b#}$.",
       "ans": "-Rational(a,b)",
+      "form": "signed",
       "bad": {
         "Rational(a,b)": [
           "a_neg_div",
@@ -80,6 +81,7 @@
       "kind": "input",
       "prompt": "Sederhanakan tanda pada $\\dfrac{-#a#}{-#b#}$.",
       "ans": "Rational(a,b)",
+      "form": "signed",
       "bad": {
         "-Rational(a,b)": [
           "a_neg_div",
@@ -107,6 +109,7 @@
       "kind": "input",
       "prompt": "Sederhanakan tanda pada $-\\dfrac{-#a#}{#b#}$.",
       "ans": "Rational(a,b)",
+      "form": "signed",
       "bad": {
         "-Rational(a,b)": [
           "a_neg_div",

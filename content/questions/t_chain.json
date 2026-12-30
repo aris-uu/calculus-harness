@@ -8,23 +8,42 @@
       "bad": {
         "cos(a*x**n)": [
           "",
-          "Luarnya sudah benar. Bagaimana dengan $#a*x**n#$ di dalamnya? Ia juga berubah."
+          "Luarnya sudah benar. Bagaimana dengan $#a*x**n#$ di dalamnya? Ia juga berubah.",
+          [
+            "t_sincos"
+          ]
         ],
         "cos(a*n*x**(n-1))": [
           "",
-          "$#a*n*x**(n-1)#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?"
+          "$#a*n*x**(n-1)#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?",
+          [
+            "t_sincos",
+            "t_pow"
+          ]
         ],
         "a*n*x**(n-1)*sin(a*x**n)": [
           "t_sincos",
-          "Turunan dalamnya sudah mengalikan. Fungsi luarnya sendiri juga harus diturunkan: turunan $\\sin u$?"
+          "Turunan dalamnya sudah mengalikan. Fungsi luarnya sendiri juga harus diturunkan: turunan $\\sin u$?",
+          [
+            "t_pow",
+            "t_layers"
+          ]
         ],
         "a*n*x**(n-1)*cos(x)": [
           "t_input",
-          "Isi $\\cos$ hilang. Saat luarnya diturunkan, isinya tetap $#a*x**n#$."
+          "Isi $\\cos$ hilang. Saat luarnya diturunkan, isinya tetap $#a*x**n#$.",
+          [
+            "t_sincos",
+            "t_pow"
+          ]
         ],
         "-a*n*x**(n-1)*cos(a*x**n)": [
           "t_sincos",
-          "Hampir. Apakah turunan $\\sin u$ memakai tanda minus?"
+          "Hampir. Apakah turunan $\\sin u$ memakai tanda minus?",
+          [
+            "t_chain",
+            "t_pow"
+          ]
         ]
       },
       "form": "any",
@@ -87,19 +106,34 @@
       "bad": {
         "n*(a*x**2+b)**(n-1)": [
           "",
-          "Aturan pangkat untuk luarnya sudah benar. Isinya bukan $x$ saja: berapa turunan $#a*x**2+b#$?"
+          "Aturan pangkat untuk luarnya sudah benar. Isinya bukan $x$ saja: berapa turunan $#a*x**2+b#$?",
+          [
+            "t_pow"
+          ]
         ],
         "n*(2*a*x)**(n-1)": [
           "",
-          "$#2*a*x#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?"
+          "$#2*a*x#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?",
+          [
+            "t_pow",
+            "t_lin"
+          ]
         ],
         "2*a*x*(a*x**2+b)**(n-1)": [
           "t_pow",
-          "Turunan dalamnya sudah ada. Pangkat $#n#$ seharusnya turun ke depan."
+          "Turunan dalamnya sudah ada. Pangkat $#n#$ seharusnya turun ke depan.",
+          [
+            "t_chain",
+            "t_lin"
+          ]
         ],
         "2*a*n*x*(a*x**2+b)**n": [
           "t_pow",
-          "Tinggal pangkatnya: setelah $#n#$ turun ke depan, pangkatnya berkurang satu."
+          "Tinggal pangkatnya: setelah $#n#$ turun ke depan, pangkatnya berkurang satu.",
+          [
+            "t_chain",
+            "t_lin"
+          ]
         ]
       },
       "form": "any",
@@ -175,23 +209,43 @@
       "bad": {
         "-sin(a*x**2+b*x)": [
           "",
-          "Luarnya sudah benar, termasuk tandanya. Bagaimana dengan isinya, $#a*x**2+b*x#$?"
+          "Luarnya sudah benar, termasuk tandanya. Bagaimana dengan isinya, $#a*x**2+b*x#$?",
+          [
+            "t_sincos"
+          ]
         ],
         "-sin(2*a*x+b)": [
           "",
-          "$#2*a*x+b#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?"
+          "$#2*a*x+b#$ memang turunan dalamnya. Apakah ia mengganti isi, atau mengalikan?",
+          [
+            "t_sincos",
+            "t_lin"
+          ]
         ],
         "(2*a*x+b)*sin(a*x**2+b*x)": [
           "t_sincos",
-          "Hampir. Berapa turunan $\\cos u$, termasuk tandanya?"
+          "Hampir. Berapa turunan $\\cos u$, termasuk tandanya?",
+          [
+            "t_chain",
+            "t_lin"
+          ]
         ],
         "-2*a*x+b*sin(a*x**2+b*x)": [
           "b_dist",
-          "Turunan dalamnya punya dua suku, jadi harus diberi kurung supaya seluruhnya mengalikan."
+          "Turunan dalamnya punya dua suku, jadi harus diberi kurung supaya seluruhnya mengalikan.",
+          [
+            "t_chain",
+            "t_sincos",
+            "t_lin"
+          ]
         ],
         "-(2*a*x+b)*sin(2*a*x+b)": [
           "",
-          "Turunan dalamnya memang mengalikan. Tetapi isi $\\sin$ tetap $#a*x**2+b*x#$, tidak ikut diturunkan."
+          "Turunan dalamnya memang mengalikan. Tetapi isi $\\sin$ tetap $#a*x**2+b*x#$, tidak ikut diturunkan.",
+          [
+            "t_sincos",
+            "t_lin"
+          ]
         ]
       },
       "form": "any",
@@ -394,7 +448,11 @@
       "bad": {
         "1": [
           "",
-          "Itu kemiringan $\\sin x$ di $0$. Grafik $\\sin(#a#x)$ di sana lebih curam: isinya, $#a#x$, juga berubah."
+          "Itu kemiringan $\\sin x$ di $0$. Grafik $\\sin(#a#x)$ di sana lebih curam: isinya, $#a#x$, juga berubah.",
+          [
+            "t_sincos",
+            "d_axis"
+          ]
         ],
         "0": [
           "t_at",
@@ -435,6 +493,96 @@
       },
       "params": {
         "a": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Turunkan $y = (#a#x+#b#)^{#n#}$.",
+      "ans": "a*n*(a*x+b)**(n-1)",
+      "bad": {
+        "n*(a*x+b)**(n-1)": [
+          "",
+          "Aturan pangkat untuk luarnya sudah benar. Jangan lupa kalikan turunan $#a#x+#b#$, yaitu $#a#$.",
+          [
+            "t_pow"
+          ]
+        ],
+        "n*a**(n-1)": [
+          "",
+          "$#a#$ memang turunan dalamnya. Apakah ia mengganti isi kurung, atau mengalikan dari luar?",
+          [
+            "t_pow"
+          ]
+        ],
+        "a*(a*x+b)**(n-1)": [
+          "t_pow",
+          "Turunan dalamnya sudah mengalikan. Pangkat $#n#$ juga harus turun ke depan.",
+          [
+            "t_chain"
+          ]
+        ],
+        "a*n*(a*x+b)**n": [
+          "t_pow",
+          "Turunan dalamnya sudah benar. Setelah $#n#$ turun ke depan, pangkatnya berkurang satu.",
+          [
+            "t_chain"
+          ]
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$y' =$"
+      ],
+      "where": "a!=n",
+      "steps": [
+        {
+          "do": "Fungsi dalam",
+          "skill": "t_layers",
+          "why": "$y = u^{#n#}$.",
+          "ask": "Apa yang dipangkatkan $#n#$?",
+          "a": "a*x+b",
+          "l": "u ="
+        },
+        {
+          "do": "Turunan dalam",
+          "why": "Turunan $#a#x+#b#$ adalah $#a#$.",
+          "ask": "Berapa turunan $#a#x+#b#$?",
+          "a": "a",
+          "l": "\\dfrac{du}{dx} ="
+        },
+        {
+          "do": "Turunan luar",
+          "line": "\\dfrac{dy}{du} = #n#u^{#n-1#} = #n#(#a#x+#b#)^{#n-1#}",
+          "skill": "t_pow",
+          "why": "Isinya dibiarkan utuh.",
+          "ask": "Berapa turunan $u^{#n#}$ terhadap $u$?",
+          "a": "n*(a*x+b)**(n-1)",
+          "l": "\\dfrac{dy}{du} ="
+        },
+        {
+          "do": "Kalikan",
+          "line": "y' = #n#(#a#x+#b#)^{#n-1#} \\cdot #a# = #a*n#(#a#x+#b#)^{#n-1#}",
+          "why": "Laju luar dikali laju dalam. Bilangannya dikalikan di depan.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "a*n*(a*x+b)**(n-1)",
+          "l": "y' ="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(a*x+b)**n",
+          "y'": "a*n*(a*x+b)**(n-1)"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": 3,
+        "n": 4
+      },
+      "params": {
+        "a": "2..5",
+        "b": "1..7",
+        "n": "3..6"
       }
     }
   ]

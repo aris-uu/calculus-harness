@@ -49,6 +49,47 @@ def frac_bar(env, n, d):
 
 
 @figure
+def frac_bars(env, pairs):
+    """Stacked equal-width fraction bars with right-side n/d labels."""
+    resolved = []
+    for pair in pairs:
+        n, d = (int(_label(v, env)) for v in pair)
+        if not (0 < d <= 500 and 0 <= n <= d):
+            raise ValueError("invalid bar pair")
+        resolved.append((n, d))
+    if not resolved:
+        raise ValueError("expected at least one bar pair")
+    return figs.frac_bars(resolved)
+
+
+@figure
+def frac_grid(env, a, b, c, d):
+    """b x d area model for multiplying a/b and c/d."""
+    a, b, c, d = (int(_label(v, env)) for v in (a, b, c, d))
+    if not (0 < b <= 50 and 0 < d <= 50 and 0 <= a <= b and 0 <= c <= d):
+        raise ValueError("invalid fraction grid dimensions")
+    return figs.frac_grid(a, b, c, d)
+
+
+@figure
+def frac_mixed(env, w, a, b):
+    """w full bars plus one partial bar a/b."""
+    w, a, b = (int(_label(v, env)) for v in (w, a, b))
+    if not (0 <= w <= 20 and 0 < b <= 100 and 0 <= a <= b):
+        raise ValueError("invalid mixed fraction parameters")
+    return figs.frac_mixed(w, a, b)
+
+
+@figure
+def frac_of(env, a, b, total):
+    """b equal cells with a shaded for finding a/b of total."""
+    a, b, total = (int(_label(v, env)) for v in (a, b, total))
+    if not (0 < b <= 50 and 0 <= a <= b and total % b == 0):
+        raise ValueError("invalid fraction-of parameters")
+    return figs.frac_of(a, b, total)
+
+
+@figure
 def numline(env, ivs=(), lo=-6, hi=6, pts=(), step=1, labels=True):
     """Number line with intervals and labeled points."""
     return figs.numline(ivs, lo, hi, pts, step, labels)

@@ -2,6 +2,6 @@
   "skill": "a_fr_neg",
   "idea": "Pada penjumlahan dan pengurangan, bawa tanda setiap suku saat menyamakan penyebut; mengurangi pecahan negatif sama dengan menambah pecahan positif. Pada perkalian, dua faktor negatif menghasilkan positif dan satu faktor negatif menghasilkan negatif.",
   "rule": "-\\frac12-\\frac13=\\frac{-3-2}6=-\\frac56,\\qquad \\left(-\\frac ab\\right)\\left(-\\frac cd\\right)=\\frac{ac}{bd}",
-  "trap": "Periksa tanda setiap suku dan banyaknya faktor negatif sebelum menulis tanda jawaban akhir.",
+  "trap": "Mengurangi pecahan negatif sama dengan menambah: $-\\frac25-\\left(-\\frac35\\right)=-\\frac25+\\frac35=\\frac15$, bukan $-\\frac55$.",
   "ex": 1
 }

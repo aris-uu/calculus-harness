@@ -43,6 +43,21 @@ html:has(.mi-board) #app { padding-bottom: var(--mi-height, 0); }
 @media (max-width: 420px) { .mi.boxes { gap: 8px 0; } .boxes .mi-item .mi-field { min-width: 40px; padding: 0 5px; } .boxes .mi-piece { font-size: 21px; } }
 .boxes .mi-field { min-width: 52px; min-height: 52px; padding: 0 10px; border-radius: 12px; justify-content: center; }
 .boxes .mi-field math-field { flex: 0 1 auto; min-width: 20px; justify-content: center; }
+.boxes .mi-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; }
+.boxes .mi-num, .boxes .mi-den, .boxes .mi-rad-body { display: inline-flex; align-items: center; gap: 2px; }
+.boxes .mi-bar { width: 100%; min-width: 44px; height: 2px; background: currentColor; margin: 4px 0; border-radius: 1px; }
+.boxes .mi-sup { display: inline-flex; align-items: center; align-self: flex-start; margin-top: -6px; }
+.boxes .mi-rad { display: inline-flex; align-items: stretch; margin: 0 2px; }
+.boxes .mi-rad-sign { position: relative; width: 24px; }
+.boxes .mi-rad-sign svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.boxes .mi-rad-index { display: inline-flex; align-self: flex-start; margin: -8px -6px 14px 0; }
+.boxes .mi-rad-index .mi-piece { font-size: 16px; line-height: 24px; }
+.boxes .mi-rad-body { border-top: 2px solid currentColor; padding: 3px 4px 0 3px; }
+.boxes :is(.mi-frac, .mi-sup, .mi-rad) .mi-field { min-width: 44px; min-height: 44px; padding: 0 8px; }
+.boxes :is(.mi-frac, .mi-sup, .mi-rad) math-field { min-height: 0; }
+@media (max-width: 420px) {
+  .boxes :is(.mi-frac, .mi-sup, .mi-rad) .mi-field { min-width: 38px; min-height: 38px; padding: 0 5px; }
+}
 .boxes .mi-break { flex-basis: 100%; height: 0; }
 .boxes .mi-item > .mi-nudge { display: none; }
 .boxes > .mi-nudge { flex-basis: 100%; padding-inline: 0; }

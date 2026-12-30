@@ -336,7 +336,7 @@ def _variant(q, env):
             r["f"] = resolve_figure(q["fig"], env)
         bads = []
         for e, tag in (bad or {}).items():
-            tag, msg = _bad(tag)
+            tag, msg, *passed = _bad(tag)
             try:
                 w = ev(e, env)
             except ZeroDivisionError:
@@ -347,7 +347,7 @@ def _variant(q, env):
                 continue
             if same(w, vals[0]):
                 return None  # unlucky numbers: the mistake would look right
-            bads.append([tex(w), tag] + ([fill(msg, env)] if msg else []))
+            bads.append([tex(w), tag] + ([fill(msg, env) if msg else ""] if msg or passed else []) + passed)
         if bads:
             r["bad"] = bads
 

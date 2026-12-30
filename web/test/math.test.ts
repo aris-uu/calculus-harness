@@ -68,3 +68,25 @@ test("several answers", () => {
   assert.equal(k(q, "3", ""), "empty");
   assert.equal(k(v("$x$", "5"), "x=5"), "right");
 });
+
+test("lowest terms require reducing fractions and writing whole numbers without a denominator", () => {
+  for (const [answer, typed] of [["2", "\\frac{2}{1}"], ["-2", "\\frac{2}{-1}"], ["\\frac{2}{9}", "\\frac{4}{18}"]])
+    assert.deepEqual(check(v("", answer, { form: "lowest" }), [typed]), { kind: "wrong", tag: "a_fr_simp", reason: "lowest" });
+  assert.equal(k(v("", "2", { form: "lowest" }), "2"), "right");
+});
+
+test("signed fractions distinguish misplaced and redundant minus signs", () => {
+  const signed = (answer: string, typed: string) => check(v("", answer, { form: "signed" }), [typed]);
+  for (const [answer, typed] of [
+    ["-\\frac{1}{2}", "\\frac{1}{-2}"], ["\\frac{7}{9}", "\\frac{-7}{-9}"],
+    ["\\frac{6}{7}", "-\\frac{-6}{7}"], ["\\frac{7}{9}", "-\\frac{7}{-9}"],
+  ]) assert.deepEqual(signed(answer, typed), { kind: "wrong", tag: "a_fr_sign", reason: "signed" });
+  assert.deepEqual(signed("-\\frac{1}{2}", "\\frac{-1}{2}"), { kind: "nudge", code: "frontsign", field: 0 });
+  assert.deepEqual(signed("2", "1+1"), { kind: "nudge", code: "finish", field: 0 });
+  for (const x of ["-\\frac{1}{2}", "\\frac{7}{9}"]) assert.deepEqual(signed(x, x), { kind: "right" });
+});
+
+test("known mistakes can identify skills demonstrated by a wrong answer", () => {
+  assert.deepEqual(check({ p: "", a: ["2"], bad: [["-2", "sign", "Check the sign", ["divide"]]] }, ["-2"]),
+    { kind: "wrong", tag: "sign", msg: "Check the sign", passed: ["divide"] });
+});

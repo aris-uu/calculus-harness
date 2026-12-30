@@ -14,11 +14,11 @@ export function readRun(x: any, suffix = false): Run {
     fields(x.session,"seed started done calc events quick paced") && (x.session.calc === undefined || x.session.calc === 1) && (x.session.paced === undefined || x.session.paced === 1) && str(x.name,256));
   const s = x?.session, name = typeof x?.name === "string" ? x.name.trim().slice(0, 40) : "";
   if (!name || !int(s?.seed) || !int(s.started) || s.started < 0 || s.started > 4e12 || !Array.isArray(s.events) || (!suffix && !s.events.length) || s.events.length > 500) throw new Error("bad result");
-  valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag ms think v item typed choice") &&
+  valid(typeof s.done === "boolean" && s.events.every((e: any) => fields(e,"q uses out guess tag passed ms think v item typed choice") &&
     key(e.q) && safe(e) && (e.uses === undefined || list(e.uses,key)) && (e.out === undefined || outcome(e.out)) &&
     (e.guess === undefined || Number.isFinite(e.guess) && e.guess >= 0 && e.guess <= 1) &&
     (e.ms === undefined || Number.isFinite(e.ms) && e.ms >= 0) && (e.think === undefined || Number.isFinite(e.think) && e.think >= 0) && (e.v === undefined || integer(e.v)) &&
-    (e.tag === undefined || key(e.tag)) && (e.typed === undefined || list(e.typed,t => str(t,4096))) && (e.choice === undefined || integer(e.choice,255)) &&
+    (e.passed === undefined || list(e.passed,key)) && (e.tag === undefined || key(e.tag)) && (e.typed === undefined || list(e.typed,t => str(t,4096))) && (e.choice === undefined || integer(e.choice,255)) &&
     (e.item === undefined || variant(e.item) && (Object.hasOwn(e.item, "a") || Object.hasOwn(e.item, "o")))));
   valid(s.quick === undefined || Array.isArray(s.quick) && s.quick.length <= 60 && s.quick.every((e: any) => fields(e,"q v out ms think t") &&
     key(e.q) && integer(e.v) && outcome(e.out) && [e.ms, e.think, e.t].every((n) => Number.isFinite(n) && n >= 0)));
@@ -70,7 +70,7 @@ function variant(v: any) {
       ["a", "l", "k", "w", "q", "b"].every(k => s[k] === undefined || str(s[k], 4096)) &&
       (s.ba === undefined || list(s.ba, t => str(t, 4096), 16)) &&
       (s.m === undefined || s.m === 1))) || (v.l !== undefined && !strings(v.l)) ||
-    (v.bad !== undefined && !list(v.bad,b => strings(b) && b.length >= 2 && b.length <= 3))) return false;
+    (v.bad !== undefined && !list(v.bad,b => Array.isArray(b) && b.length >= 2 && b.length <= 4 && strings(b.slice(0,3)) && (b.length < 4 || list(b[3],key))))) return false;
   if (Object.hasOwn(v, "a")) return strings(v.a) && v.a.length > 0;
   if (Object.hasOwn(v, "o")) return strings(v.o) && v.o.length > 1;
   if (Object.hasOwn(v, "e")) return str(v.e,8192) && strings(v.ok);
@@ -84,7 +84,7 @@ function variant(v: any) {
 }
 export function readAttempts(x: any): Attempt[] {
   valid(fields(x, "name user attempts") && list(x.attempts, a => {
-    if (!fields(a, "id t q v item skills out first help tries ms mode labelled typed lines pick tag failed unknown stuck flagged ctx think pace")) return false;
+    if (!fields(a, "id t q v item skills out first help tries ms mode labelled typed lines pick tag passed failed unknown stuck flagged ctx think pace")) return false;
     const v = a.item;
     return key(a.id) && integer(a.t) && key(a.q) && integer(a.v, 100000) &&
       variant(v) &&
@@ -93,7 +93,7 @@ export function readAttempts(x: any): Attempt[] {
       modes.includes(a.mode) && typeof a.labelled === "boolean" &&
       (a.typed === undefined || list(a.typed, s => str(s, 4096))) &&
       (a.lines === undefined || list(a.lines, l => fields(l, "l x") && str(l.l, 1024) && str(l.x, 4096), 128)) &&
-      (a.failed === undefined || list(a.failed, key)) && (a.tag === undefined || a.tag === "" || key(a.tag)) &&
+      (a.passed === undefined || list(a.passed, key)) && (a.failed === undefined || list(a.failed, key)) && (a.tag === undefined || a.tag === "" || key(a.tag)) &&
       (a.stuck === undefined || ["start","question","algebra","rule"].includes(a.stuck)) &&
       (a.think === undefined || integer(a.think, 31 * 86400000)) &&
       (a.pace === undefined || list(a.pace, p => Array.isArray(p) && p.length === 2 && key(p[0]) && integer(p[1], 31 * 86400000))) &&
@@ -132,7 +132,7 @@ function draft(d: any) {
     (d.failed === undefined || list(d.failed,key)) && (d.first === undefined || ["right","wrong"].includes(d.first)) &&
     (d.think === undefined || integer(d.think, 31 * 86400000)) &&
     (d.pace === undefined || list(d.pace, p => Array.isArray(p) && p.length === 2 && key(p[0]) && integer(p[1], 31 * 86400000))) &&
-    (d.more === undefined || fields(d.more,"card reached hintAt stuck flagged tag unknown missed declined key marked typed shown rows"));
+    (d.more === undefined || fields(d.more,"card reached hintAt stuck flagged tag passed unknown missed declined key marked typed shown rows"));
 }
 export function readDraft(x: any) {
   valid(fields(x,"user at session") && integer(x.at,Date.now()+86400000) && x.at > 0);

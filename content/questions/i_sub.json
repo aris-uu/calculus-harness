@@ -7,12 +7,20 @@
       "ans": "U**(j+1)/(2*(j+1))+C",
       "bad": {
         "U**(j+1)/(j+1)+C": [
-          "",
-          "Coba turunkan jawabanmu: hasilnya dua kali fungsi di soal. Faktor apa yang kurang?"
+          "t_diff",
+          "Coba turunkan jawabanmu: hasilnya dua kali fungsi di soal. Faktor apa yang kurang?",
+          [
+            "p_anti_gen",
+            "c_decomp"
+          ]
         ],
         "U**(j+1)/(2*j)+C": [
           "p_anti",
-          "Pangkatnya sekarang $#j+1#$. Baginya juga dengan pangkat yang baru."
+          "Pangkatnya sekarang $#j+1#$. Baginya juga dengan pangkat yang baru.",
+          [
+            "t_diff",
+            "c_decomp"
+          ]
         ]
       },
       "form": "any",
@@ -78,11 +86,19 @@
       "bad": {
         "b*cos(a*x**2)/(2*a)+C": [
           "p_anti_trig",
-          "Tandanya terbalik. Turunan $\\cos u$ adalah $-\\sin u$."
+          "Tandanya terbalik. Turunan $\\cos u$ adalah $-\\sin u$.",
+          [
+            "i_sub",
+            "t_diff"
+          ]
         ],
         "-b*cos(a*x**2)+C": [
-          "",
-          "Faktor dari $du$ belum masuk. Kalau $du=#2*a#x\\,dx$, berapa $#b#x\\,dx$?"
+          "t_diff",
+          "Faktor dari $du$ belum masuk. Kalau $du=#2*a#x\\,dx$, berapa $#b#x\\,dx$?",
+          [
+            "p_anti_trig",
+            "c_decomp"
+          ]
         ]
       },
       "form": "any",
@@ -175,6 +191,86 @@
       "msg": "Masih kurang $+C$. Semua fungsi $\\sin(#a#x)+C$ punya turunan yang sama.",
       "params": {
         "a": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Gunakan substitusi $u = #a#x+#b#$ untuk menentukan $\\int #a#(#a#x+#b#)^{#j#}\\,dx$. Sertakan $+C$.",
+      "ans": "(a*x+b)**(j+1)/(j+1)+C",
+      "bad": {
+        "a*(a*x+b)**(j+1)/(j+1)+C": [
+          "t_diff",
+          "Faktor $#a#$ sudah terpakai bersama $dx$ untuk menjadi $du$, jadi tidak tertinggal di hasil.",
+          [
+            "p_anti_gen"
+          ]
+        ],
+        "(a*x+b)**(j+1)/j+C": [
+          "p_anti",
+          "Pangkat barunya $#j+1#$. Baginya juga dengan pangkat yang baru.",
+          [
+            "t_diff"
+          ]
+        ],
+        "u**(j+1)/(j+1)+C": [
+          "",
+          "Integral dalam $u$ sudah benar. Ganti kembali $u$ dengan $#a#x+#b#$.",
+          [
+            "p_anti_gen",
+            "t_diff"
+          ]
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Cari $du$",
+          "line": "du=#a#\\,dx",
+          "skill": "t_diff",
+          "why": "Turunan $#a#x+#b#$ adalah $#a#$.",
+          "ask": "Jika $u=#a#x+#b#$, berapa $du$?"
+        },
+        {
+          "do": "Tulis semuanya dalam $u$",
+          "line": "\\int #a#(#a#x+#b#)^{#j#}\\,dx=\\int u^{#j#}\\,du",
+          "why": "$(#a#x+#b#)^{#j#}$ menjadi $u^{#j#}$, dan $#a#\\,dx$ menjadi $du$.",
+          "ask": "Menjadi apa integralnya dalam $u$?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "\\frac{u^{#j+1#}}{#j+1#}+C",
+          "skill": "p_anti",
+          "why": "Pangkatnya naik menjadi $#j+1#$, lalu dibagi $#j+1#$.",
+          "ask": "Apa antiturunan $u^{#j#}$?",
+          "a": "u**(j+1)/(j+1)+C"
+        },
+        {
+          "do": "Tulis kembali dalam $x$",
+          "line": "\\frac{(#a#x+#b#)^{#j+1#}}{#j+1#}+C",
+          "why": "Ganti $u$ dengan $#a#x+#b#$.",
+          "ask": "Ganti $u$ dengan bentuk semulanya. Apa hasilnya?",
+          "a": "(a*x+b)**(j+1)/(j+1)+C"
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "a*x+b",
+          "u'": "a"
+        },
+        "integral": [
+          "a*(a*x+b)**j",
+          "x"
+        ]
+      },
+      "first": {
+        "a": 2,
+        "b": 3,
+        "j": 3
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..7",
+        "j": "2..5"
       }
     }
   ]

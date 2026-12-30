@@ -497,7 +497,17 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
     case "lowest": {
       if (!isLit(inp) || some(inp, (a) => a.t === "num" && !!a.dec)) return "fraction";
       const d = inp.t === "neg" ? inp.a : inp;
-      return d.t === "div" && gcd(evaluate(d.a, {}), evaluate(d.b, {})) !== 1 ? "wrong" : null;
+      if (d.t !== "div") return null;
+      const den = evaluate(d.b, {});
+      return Math.abs(den) === 1 || gcd(evaluate(d.a, {}), den) !== 1 ? "wrong" : null;
+    }
+    case "signed": {
+      if (!isLit(inp)) return "finish";
+      const hasNeg = (a: Ast) => some(a, x => x.t === "neg");
+      if (evaluate(ans, {}) >= 0) return hasNeg(inp) ? "wrong" : null;
+      if (inp.t === "neg") return hasNeg(inp.a) ? "wrong" : null;
+      if (inp.t === "div" && !hasNeg(inp.b) && hasNeg(inp.a)) return "frontsign";
+      return "wrong";
     }
     case "expanded":
       return some(inp, (a) => (a.t === "mul" && a.s.some((s) => s.t === "add")) || (a.t === "pow" && a.a.t === "add") || (a.t === "neg" && a.a.t === "add")) || size(inp) > 1.5 * size(ans) + 4 ? "finish" : null;
@@ -533,9 +543,9 @@ export function checkForm(form: string | undefined, inp: Ast, ans: Ast): string 
 }
 
 export interface InputVariant { p: string; a: string[]; l?: string[]; un?: 1; form?: string; pos?: 1; f?: string;
-  /** Known mistakes: value, the skill it reveals ("" if none), response. */
-  bad?: [string, string, string?][]; }
-export type Verdict = { kind: "nudge"; code: string; field: number } | { kind: "right" } | { kind: "wrong"; tag: string; msg?: string };
+  /** Known mistakes: value, the skill it reveals ("" if none), response, skills demonstrated. */
+  bad?: [string, string, string?, string[]?][]; }
+export type Verdict = { kind: "nudge"; code: string; field: number } | { kind: "right" } | { kind: "wrong"; tag: string; msg?: string; reason?: "lowest" | "signed"; passed?: string[] };
 
 function prompts(p: string): string[] {
   const out: string[] = [];
@@ -547,10 +557,10 @@ function prompts(p: string): string[] {
 export const strip = (s: string) => s.replace(/^\s*(?:[a-zA-Z](?:_\{?\d\}?)?'*(?:\(x\))?|dy\/dx|\\(?:d)?frac\{dy\}\{dx\})\s*=\s*/, "");
 
 export function knownMistake(v: InputVariant, inp: Ast[]) {
-  for (const [w, tag, msg] of v.bad ?? []) {
+  for (const [w, tag, msg, passed] of v.bad ?? []) {
     try {
       const mistake = parse(w);
-      if (inp.some(b => equal(mistake, b, !!v.pos))) return { tag, ...(msg ? { msg } : {}) };
+      if (inp.some(b => equal(mistake, b, !!v.pos))) return { tag, ...(msg ? { msg } : {}), ...(passed ? { passed } : {}) };
     } catch { /* a response we can't read is not evidence */ }
   }
 }
@@ -591,7 +601,11 @@ export function check(v: InputVariant, typed: string[]): Verdict {
     }
     if (v.form !== "any" && a.t !== "num" && echo.includes(JSON.stringify(a)) && JSON.stringify(target) !== JSON.stringify(a)) return nudge("finish", i);
     const f = checkForm(v.form, a, target);
-    if (f === "wrong") return { kind: "wrong", tag: "" };
+    if (f === "wrong") {
+      if (v.form === "lowest") return { kind: "wrong", tag: "a_fr_simp", reason: "lowest" };
+      if (v.form === "signed") return { kind: "wrong", tag: "a_fr_sign", reason: "signed" };
+      return { kind: "wrong", tag: "" };
+    }
     if (f) return nudge(f, i);
   }
   return { kind: "right" };

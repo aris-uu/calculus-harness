@@ -27,21 +27,21 @@
           "boxes": "\\frac{#a*k#}{#b*k#}=\\frac{[[a]]}{[[b]]}",
           "skill": "a_fr_cancel",
           "why": "$#k#$ adalah faktor terbesar yang sama dari $#a*k#$ dan $#b*k#$.",
-          "ask": "Bagi $#a*k#$ dan $#b*k#$ dengan $#k#$."
+          "ask": "Sederhanakan $\\frac{#a*k#}{#b*k#}$ dengan membagi faktor bersama terbesarnya."
         },
         {
           "do": "Coret pasangan kedua",
           "boxes": "\\frac{#c*m#}{#d*m#}=\\frac{[[c]]}{[[d]]}",
           "skill": "a_fr_cancel",
           "why": "$#m#$ adalah faktor terbesar yang sama dari $#c*m#$ dan $#d*m#$.",
-          "ask": "Bagi $#c*m#$ dan $#d*m#$ dengan $#m#$."
+          "ask": "Sederhanakan $\\frac{#c*m#}{#d*m#}$ dengan membagi faktor bersama terbesarnya."
         },
         {
           "do": "Coret menyilang",
           "boxes": "\\frac{#a#\\times#c#}{#b#\\times#d#}=\\frac{[[a/x]]\\times[[c/y]]}{[[b/y]]\\times[[d/x]]}",
           "skill": "a_fr_cancel",
           "why": "Semua faktor di atas dan di bawah dihubungkan tanda kali, jadi pasangan menyilang juga boleh dicoret.",
-          "ask": "Bagi $#a#$ dan $#d#$ dengan $#x#$. Bagi $#c#$ dan $#b#$ dengan $#y#$."
+          "ask": "Coret faktor bersama dari pasangan menyilang ($#a#$ dengan $#d#$, dan $#c#$ dengan $#b#$)."
         },
         {
           "do": "Kalikan yang tersisa",
@@ -100,14 +100,14 @@
           "boxes": "\\frac{#a*k#}{#b*k#}=\\frac{[[a]]}{[[b]]}",
           "skill": "a_fr_cancel",
           "why": "$#k#$ adalah faktor terbesar yang sama dari $#a*k#$ dan $#b*k#$.",
-          "ask": "Bagi $#a*k#$ dan $#b*k#$ dengan $#k#$."
+          "ask": "Sederhanakan pasangan menyilang $\\frac{#a*k#}{#b*k#}$ dengan membagi faktor bersama terbesarnya."
         },
         {
           "do": "Coret pasangan satunya",
           "boxes": "\\frac{#c*m#}{#d*m#}=\\frac{[[c]]}{[[d]]}",
           "skill": "a_fr_cancel",
           "why": "$#m#$ adalah faktor terbesar yang sama dari $#c*m#$ dan $#d*m#$.",
-          "ask": "Bagi $#c*m#$ dan $#d*m#$ dengan $#m#$."
+          "ask": "Sederhanakan pasangan menyilang $\\frac{#c*m#}{#d*m#}$ dengan membagi faktor bersama terbesarnya."
         },
         {
           "do": "Kalikan yang tersisa",

@@ -45,7 +45,7 @@
       "bad": {
         "-1": [
           "",
-          "Kedua bagian positif karena $#c#/#a#<1$. Mungkinkah hasil baginya negatif?"
+          "Kedua bagian positif karena $\\frac{#c#}{#a#}<1$. Mungkinkah hasil baginya negatif?"
         ],
         "1": [
           "",
@@ -62,7 +62,7 @@
           "do": "Hitung pembilang",
           "line": "1+\\frac{#c#}{#a#}=\\frac{#a#+#c#}{#a#}=\\frac{#a+c#}{#a#}",
           "skill": "a_fr_addint",
-          "why": "Ganti satu utuh dengan $#a#/#a#$ agar bagian-bagiannya seukuran.",
+          "why": "Ganti satu utuh dengan $\\frac{#a#}{#a#}$ agar bagian-bagiannya seukuran.",
           "ask": "Berapa nilai bagian atas dengan penyebut $#a#$?",
           "a": "Rational(a+c,a)",
           "l": "1+\\frac{#c#}{#a#} ="
@@ -71,7 +71,7 @@
           "do": "Hitung penyebut",
           "line": "1-\\frac{#c#}{#a#}=\\frac{#a#-#c#}{#a#}=\\frac{#a-c#}{#a#}",
           "skill": "a_fr_addint",
-          "why": "Di sini bagian sebesar $#c#/#a#$ diambil dari satu utuh.",
+          "why": "Di sini bagian sebesar $\\frac{#c#}{#a#}$ diambil dari satu utuh.",
           "ask": "Berapa nilai bagian bawah dengan penyebut $#a#$?",
           "a": "Rational(a-c,a)",
           "l": "1-\\frac{#c#}{#a#} ="

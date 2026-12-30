@@ -9,7 +9,10 @@ import { line, type Strategy } from "./tokens.ts";
 import "./film.css";
 
 const MOTION = 400, PAUSE = 1400, BOUNCE = .35; // ms, ms, share: tuned by hand on the mockup in dev/strategy-motion
-const spoken = (s: string) => s.replaceAll("\\times", "×").replaceAll("\\div", "÷").replace(/\^\{?(\w+)\}?/g, L(" pangkat $1", " to the power $1"));
+const spoken = (s: string) => {
+  while (/\\frac\{[^{}]*\}\{[^{}]*\}/.test(s)) s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, L("$1 per $2", "$1 over $2"));
+  return s.replaceAll("\\times", "×").replaceAll("\\div", "÷").replace(/\^\{?(\w+)\}?/g, L(" pangkat $1", " to the power $1"));
+};
 
 export interface FilmView {
   /** The move shown, from 0, and the last one. */

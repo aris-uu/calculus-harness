@@ -21,6 +21,7 @@ export interface Attempt {
   labelled: boolean;                 // the student could see which skill this is about
   typed?: string[]; lines?: Line[]; pick?: unknown; // the last answer, and the working
   tag?: string;                      // skill revealed by a recognised mistake
+  passed?: string[];
   failed?: string[];                 // skills of the steps that went wrong
   unknown?: string;                  // a wrong answer nobody has written a response for
   stuck?: Stuck; flagged?: string;   // "this feedback is wrong"
@@ -81,7 +82,7 @@ export interface Run { wins: string[]; fast: number; misses: number; count: numb
 /** Unfinished work on a problem: everything needed to come back to the same line. part: an answer without typing that is not complete yet, so not to be checked. */
 export interface Draft { lines: Line[]; at: number; value?: unknown; part?: unknown; help: Help; steps: number; tries: number; ms: number; first?: "right" | "wrong"; failed?: string[]; think?: number; pace?: [string, number][];
   /** The player's own notes: what it has said and shown on this question so far. */
-  more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[];
+  more?: { card?: Card; reached?: number; hintAt?: number; stuck?: Stuck; flagged?: string; tag?: string; passed?: string[]; unknown?: string; missed?: Record<string, number>; declined?: string[]; key?: boolean; marked?: number; typed?: string[];
     /** Hint levels shown for the step in hintAt. */ shown?: number[];
     /** The steps are open: which one each line stands for, the answer (-1) last. */ rows?: number[] } }
 /** What is shown under the student's work. step: number of a solution step. */
@@ -124,6 +125,7 @@ export interface Learner {
   state(skill: string): SkillState;
   /** Chance that the skill is mastered, 0 to 1. */
   p(skill: string): number;
+  recall(skill: string): number;
   /** Independent successes so far and needed. */
   mastery(skill: string): { wins: number; need: number };
   /** Skills due for review, most urgent first. */

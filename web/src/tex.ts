@@ -32,7 +32,16 @@ export const tex = (s: string, display = false) =>
     maxSize: 10,
     trust: (c) => trustHtmlData(c as { command: string; attributes?: Record<string, unknown> }),
   }));
-export const text = (s: string): TemplateResult => html`${s.split("$").map((t, i) => (i % 2 ? tex(t) : t))}`;
+export function text(s: string): TemplateResult {
+  const parts = s.split("$");
+  return html`${parts.map((part, i) => {
+    if (!(i % 2)) return part;
+    const punct = parts[i + 1]?.match(/^[.,;:?!)]+/)?.[0];
+    if (!punct) return tex(part);
+    parts[i + 1] = parts[i + 1].slice(punct.length);
+    return html`<span class="nowrap">${tex(part)}${punct}</span>`;
+  })}`;
+}
 /** SVG figures and options come from our own build, never from users. */
 export const svg = (s: string) => (isSafeSvg(s) ? unsafeHTML(s) : html``);
 /** A question option or figure: SVG or text. */

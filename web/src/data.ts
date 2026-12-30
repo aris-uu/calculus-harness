@@ -82,7 +82,7 @@ export interface Lesson { idea: string; ex: string; rule?: string; f?: string; g
 export const isChoice = (v: Variant): v is ChoiceVariant => "o" in v;
 export const isInput = (v: Variant): v is InputVariant => "a" in v;
 
-const qm = ([id, kind, n, opts, st]: [string, QKind, number, number, 1?]): QMeta => ({ id, kind, n, opts, ...(st ? { steps: true } : {}) });
+const qm = ([id, kind, n, opts, st, u]: [string, QKind, number, number, 1?, string[]?]): QMeta => ({ id, kind, n, opts, ...(st ? { steps: true } : {}), ...(u ? { u } : {}) });
 // Production groups lessons and topic banks by content hash. The dev server keeps using the individual, readable source files.
 const manifest = /* bank manifest */ undefined as undefined | { paths: Record<string,string>; integrity: Record<string,string> };
 const packs = new Map<string, Promise<Record<string, any>>>();
@@ -136,7 +136,11 @@ export function loadGraph(): Promise<Graph> {
 export const before = (g: Graph, t: Gate): string[] => [...new Set(t.skills.flatMap((k) => g.byId.get(k)?.req ?? []))].filter((k) => g.byId.get(k)?.topic !== t.id);
 const CALCULUS = ["L", "T", "P", "I", "X"]; // areas
 /** What the probe may use: it only knows typed and choice questions. Runs from before it covered calculus (no `calc`) keep to what comes before it. */
-export const probeNodes = (g: Graph, run: { calc?: 1 }): (Skill & NodeMeta)[] => g.nodes.filter(n => n.auto?.probe !== false).map((n) => ({ ...n, req: n.req.filter(id => g.byId.get(id)?.auto?.probe !== false), core: !!run.calc || !CALCULUS.includes(n.strand), qs: n.qs.filter((q) => q.kind === "input" || q.kind === "mc") }));
+export const probeNodes = (g: Graph, run: { calc?: 1 }): (Skill & NodeMeta)[] => g.nodes.filter(n => n.auto?.probe !== false).map(n => {
+  const req = n.req.filter(id => g.byId.get(id)?.auto?.probe !== false);
+  return { ...n, req, ...(n.soft ? { soft: n.soft.filter(id => req.includes(id)) } : {}),
+    core: !!run.calc || !CALCULUS.includes(n.strand), qs: n.qs.filter(q => q.kind === "input" || q.kind === "mc") };
+});
 
 /** Puts the step texts shared by all versions back into each version. */
 export function full(qs: (Question & { st?: Partial<Step>[] })[]): Question[] {

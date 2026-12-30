@@ -8,11 +8,26 @@
       "bad": {
         "cos(a*x**2+b)": [
           "t_chain",
-          "Bagian $\\cos$ sudah benar. Batas atasnya, $#a#x^2$, juga berubah kalau $x$ berubah. Berapa turunannya?"
+          "Bagian $\\cos$ sudah benar. Batas atasnya, $#a#x^2$, juga berubah kalau $x$ berubah. Berapa turunannya?",
+          [
+            "i_ftc1"
+          ]
         ],
         "cos(2*a*x+b)": [
           "c_comp_f",
-          "$#2*a#x$ memang turunan batas atasnya. Apakah ia mengganti isi $\\cos$, atau mengalikan?"
+          "$#2*a#x$ memang turunan batas atasnya. Apakah ia mengganti isi $\\cos$, atau mengalikan?",
+          [
+            "i_ftc1",
+            "t_pow"
+          ]
+        ],
+        "2*a*x*cos(t+b)": [
+          "c_fn_eval",
+          "Faktor $#2*a#x$ sudah benar, tetapi variabel $t$ belum diganti dengan batas atasnya, $#a#x^2$.",
+          [
+            "i_ftc1",
+            "t_chain"
+          ]
         ]
       },
       "labels": [
@@ -71,11 +86,27 @@
       "bad": {
         "2*x*(x**2+b)+a*(a*x+b)": [
           "i_prop",
-          "Kedua bagiannya benar. Yang dari batas bawah ditambah atau dikurangi?"
+          "Kedua bagiannya benar. Yang dari batas bawah ditambah atau dikurangi?",
+          [
+            "i_ftc1",
+            "t_chain"
+          ]
         ],
         "2*x*(x**2+b)": [
           "",
-          "Itu bagian dari batas atas. Batas bawahnya, $#a#x$, juga memuat $x$."
+          "Itu bagian dari batas atas. Batas bawahnya, $#a#x$, juga memuat $x$.",
+          [
+            "i_ftc1",
+            "t_chain"
+          ]
+        ],
+        "(x**2+b)-(a*x+b)": [
+          "t_chain",
+          "Kedua batas sudah masuk dan dikurangkan. Masing-masing masih perlu dikali turunan batasnya.",
+          [
+            "i_ftc1",
+            "i_prop"
+          ]
         ]
       },
       "form": "any",
@@ -159,14 +190,22 @@
       "bad": {
         "c-a": [
           "t_chain",
-          "Nilai $f$ di kedua batas sudah benar. Masing-masing masih dikali turunan batasnya. Berapa turunan $x^2$ di $x=0$?"
+          "Nilai $f$ di kedua batas sudah benar. Masing-masing masih dikali turunan batasnya. Berapa turunan $x^2$ di $x=0$?",
+          [
+            "i_ftc1",
+            "i_prop"
+          ]
         ],
         "-c": [
-          "",
-          "Yang dikurangkan bagian dari batas bawah. $f(#b#)$ berasal dari batas atas atau batas bawah?"
+          "i_prop",
+          "Yang dikurangkan bagian dari batas bawah. $f(#b#)$ berasal dari batas atas atau batas bawah?",
+          [
+            "i_ftc1",
+            "t_chain"
+          ]
         ]
       },
-      "where": "a!=c",
+      "where": "a!=c and a!=2*c",
       "steps": [
         {
           "do": "Turunkan $A$",
@@ -199,6 +238,87 @@
         "a": "2..8",
         "b": "1..4",
         "c": "2..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan turunan $H(x)=\\int_0^{#a#x}(t+#b#)\\,dt$.",
+      "ans": "a*(a*x+b)",
+      "bad": {
+        "a*x+b": [
+          "t_chain",
+          "Bagian penggantian $t$ sudah benar. Masih harus dikali turunan batas atasnya, yaitu $#a#$.",
+          [
+            "i_ftc1"
+          ]
+        ],
+        "a*(t+b)": [
+          "c_fn_eval",
+          "Faktor $#a#$ sudah benar, tetapi $t$ belum diganti dengan batas atasnya, $#a#x$.",
+          [
+            "i_ftc1",
+            "t_chain"
+          ]
+        ],
+        "a**2*x+b": [
+          "b_dist",
+          "Turunan batas atasnya sudah benar. Saat membuka kurung $#a#(#a#x+#b#)$, $#a#$ juga mengalikan $#b#$.",
+          [
+            "i_ftc1",
+            "t_chain"
+          ]
+        ]
+      },
+      "form": "any",
+      "labels": [
+        "$H'(x)=$"
+      ],
+      "steps": [
+        {
+          "do": "Beri nama batas atasnya",
+          "why": "$x$ hanya ada di batas atas, yaitu $#a#x$.",
+          "ask": "Bagian mana dari integral itu yang memuat $x$?",
+          "a": "a*x",
+          "l": "u="
+        },
+        {
+          "do": "Turunkan $H$ terhadap $u$",
+          "skill": "i_ftc1",
+          "why": "Teorema dasar kalkulus: ganti $t$ dengan batas atasnya, $u$.",
+          "ask": "Berapa turunan $\\int_0^u(t+#b#)\\,dt$ terhadap $u$?",
+          "a": "u+b",
+          "l": "\\frac{dH}{du}="
+        },
+        {
+          "do": "Turunkan $u$ terhadap $x$",
+          "why": "Turunan $#a#x$ adalah $#a#$.",
+          "ask": "Berapa turunan $#a#x$?",
+          "a": "a",
+          "l": "\\frac{du}{dx}="
+        },
+        {
+          "do": "Kalikan",
+          "line": "H'(x)=(#a#x+#b#)\\cdot #a#=#a**2#x+#a*b#",
+          "why": "Aturan rantai: $\\frac{dH}{dx}=\\frac{dH}{du}\\cdot\\frac{du}{dx}$. Lalu ganti $u$ kembali dengan $#a#x$.",
+          "ask": "Bagaimana kedua turunan itu digabung?",
+          "a": "a*(a*x+b)",
+          "l": "H'(x)="
+        }
+      ],
+      "work": {
+        "vals": {
+          "u": "a*x",
+          "u'": "a",
+          "H'": "a*(a*x+b)"
+        }
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "params": {
+        "a": "2..6",
+        "b": "1..7"
       }
     }
   ]

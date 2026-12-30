@@ -1,7 +1,7 @@
 {
   "skill": "a_fr_recip",
   "idea": "Tukar pembilang dan penyebut. Jika kamu mengalikan pecahan semula dengan kebalikannya, hasilnya satu.",
-  "rule": "\\frac ab\\cdot\\frac ba=1\\quad(a,b\\ne0)",
-  "trap": "Nol tidak memiliki kebalikan.",
+  "rule": "\\frac ab\\times\\frac ba=1\\quad(a,b\\ne0)",
+  "trap": "Kebalikan tidak mengubah tanda: kebalikan dari $\\frac23$ adalah $\\frac32$, bukan $-\\frac23$. Selain itu, $0$ tidak punya kebalikan karena tidak ada bilangan yang dikali $0$ hasilnya $1$.",
   "ex": 1
 }

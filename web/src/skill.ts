@@ -5,6 +5,7 @@ import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
 import { key } from "./answers.ts";
 import { pace } from "./basics.ts";
+import { ruleParts } from "./coach.ts";
 import { chart } from "./chart.ts";
 import { isAtomic, isFact, isTrick, loadGraph, loadLesson, loadQuestions, type Lesson, type PlotSpec, type Question } from "./data.ts";
 import type { FilmView } from "./film/film.ts";
@@ -79,7 +80,7 @@ export async function show(root: HTMLElement, id: string) {
         </section>` : nothing}
         ${made ? stage : nothing}
         ${lesson ? html`<section class="lesson"><p class="idea">${text(lesson.idea)}</p>
-          ${lesson.rule && !made ? html`<div class="rule scroll">${tex(lesson.rule, true)}</div>` : nothing}
+          ${lesson.rule && (!made || !trick) ? html`<div class="rule">${ruleParts(lesson.rule).map(x => html`<div class="scroll">${tex(x, true)}</div>`)}</div>` : nothing}
           ${lesson.g ? html`<div class="plot"></div>` : lesson.f ? html`<div class="pic">${svg(lesson.f)}</div>` : nothing}
           ${lesson.trap ? html`<p class="trap"><span role="img" aria-label=${L("Sering salah", "Common mistake")} title=${L("Sering salah", "Common mistake")}>${icon("warn")}</span><span>${text(lesson.trap)}</span></p>` : nothing}</section>` : nothing}
         ${missing ? html`<p class="body-l muted">${L("Penjelasan gagal dimuat. Periksa koneksimu.", "The explanation didn't load. Check your connection.")}</p>` : made ? nothing : example()}
@@ -91,7 +92,7 @@ export async function show(root: HTMLElement, id: string) {
     loadQuestions(id).then((qs) => { q = qs[0]; }, () => { missing = true; }),
   ]);
   if (lesson) q = (await loadQuestions(lesson.ex.split(".")[0]).catch(() => [])).find((x) => x.id === lesson!.ex) ?? q;
-  made = trick && q ? (await import("./film/tricks.ts")).film(q.id, q.v[0]) : undefined;
+  made = q ? (await import("./film/tricks.ts")).film(q.id, q.v[0]) : undefined;
   draw();
   if (made) void import("./film/film.ts").then((x) => alive ? x.mountFilm(stage, made!) : undefined).then((x) => { if (alive) film = x; else x?.destroy(); });
   const host = root.querySelector<HTMLElement>(".plot");

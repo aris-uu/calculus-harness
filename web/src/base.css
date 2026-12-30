@@ -35,6 +35,7 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 .bar .sp { flex: 1; }
 .katex { font-size: 1.12em; }
 /* figures made by content/figs.py */
+.nowrap { white-space: nowrap; }
 .fig { display: block; width: 100%; max-width: 300px; height: auto; }
 .fig.nl { max-width: 420px; }
 /* drawings of solids stay whole above the open keyboard */
@@ -52,6 +53,7 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 .fig .iv { stroke: var(--c1); stroke-width: 5; stroke-linecap: round; }
 .fig .sh { stroke: var(--md-sys-color-on-surface); stroke-width: 1.8; }
 .fig .fl { fill: var(--md-sys-color-primary-container); stroke: var(--md-sys-color-on-surface); }
+.fig .fl2 { fill: var(--md-sys-color-secondary-container); stroke: var(--md-sys-color-on-surface); }
 .fig .em { fill: none; stroke: var(--md-sys-color-on-surface); }
 .fig .lb { fill: var(--md-sys-color-on-surface); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

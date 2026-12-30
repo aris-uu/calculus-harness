@@ -2,6 +2,14 @@
   "skill": "a_fr_mixed",
   "idea": "Pecahan campuran adalah bilangan bulat ditambah pecahan. Untuk mengubah ke pecahan biasa, ubah bagian utuhnya lalu jumlahkan. Untuk arah sebaliknya, bagi pembilang dengan penyebut untuk mendapat hasil bagi dan sisa.",
   "rule": "2\\tfrac35=\\frac{2\\times5+3}{5}=\\frac{13}{5}",
-  "trap": "Pada pecahan campuran, penulisan berdampingan berarti penjumlahan.",
+  "fig": {
+    "$gen": "frac_mixed",
+    "args": {
+      "w": 2,
+      "a": 3,
+      "b": 5
+    }
+  },
+  "trap": "Pada $2\\tfrac35$, angka $2$ dan $\\frac35$ dijumlahkan menjadi $\\frac{13}{5}$, bukan dikalikan menjadi $\\frac65$.",
   "ex": 1
 }

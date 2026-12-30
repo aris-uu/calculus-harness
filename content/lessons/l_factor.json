@@ -2,6 +2,6 @@
   "skill": "l_factor",
   "idea": "Kalau pembilang dan penyebut berupa polinom dan keduanya $0$ di $x = c$, maka $x - c$ adalah faktor bersama. Faktorkan, coret $x - c$, lalu masukkan $x = c$. Mencoret boleh karena dalam limit $x \\neq c$.",
   "rule": "\\lim_{x\\to c} \\frac{(x - c)\\,p(x)}{(x - c)\\,q(x)} = \\lim_{x\\to c} \\frac{p(x)}{q(x)}",
-  "ex": 1,
+  "ex": 6,
   "trap": "Mencoret suku, bukan faktor. Pada $\\dfrac{x^2 - 4}{x - 2}$, $x^2$ dan $x$ tidak bisa dicoret sebelum pembilangnya difaktorkan."
 }

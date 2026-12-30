@@ -5,6 +5,7 @@
       "kind": "input",
       "prompt": "Titik $P$ berada di bilangan berapa? Tulis sebagai pecahan.",
       "ans": "Rational(n,d)",
+      "form": "fraction",
       "bad": {
         "n": [
           "a_fr_mean",
@@ -38,7 +39,7 @@
           "do": "Ukur satu langkah",
           "line": "1\\div#d#=\\frac{1}{#d#}",
           "skill": "a_fr_mean",
-          "why": "Satu satuan dibagi rata ke $#d#$ selang, jadi tiap langkah bernilai $1/#d#$.",
+          "why": "Satu satuan dibagi rata ke $#d#$ selang, jadi tiap langkah bernilai $\\frac{1}{#d#}$.",
           "ask": "Berapa nilai satu langkah pada garis bilangan ini?",
           "a": "Rational(1,d)",
           "l": "1\\div#d# ="
@@ -46,7 +47,7 @@
         {
           "do": "Hitung posisi titik",
           "line": "P=#n#\\times\\frac{1}{#d#}=\\frac{#n#}{#d#}",
-          "why": "Setiap langkah menambah $1/#d#$, termasuk setelah melewati $1$.",
+          "why": "Setiap langkah menambah $\\frac{1}{#d#}$, termasuk setelah melewati $1$.",
           "ask": "Setelah $#n#$ langkah dari $0$, di bilangan berapa titik $P$?",
           "a": "Rational(n,d)",
           "l": "P ="

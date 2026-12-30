@@ -137,6 +137,83 @@ def frac_bar(n, d):
         f'<rect class="{"fl" if i < n else "em"}" x="{_n(10+i*w)}" y="8" width="{_n(w)}" height="32"/>' for i in range(d)) + "</svg>"
 
 
+def frac_bars(pairs):
+    """Stacked equal-width fraction bars with right-side n/d labels."""
+    x0, bw, bh, gap, m = 10, 210, 28, 12, 8
+    h = 2 * m + len(pairs) * bh + max(0, len(pairs) - 1) * gap
+    o = [f'<svg class="fig nl" viewBox="0 0 276 {h}" role="img">']
+    for r, (n, d) in enumerate(pairs):
+        y = m + r * (bh + gap)
+        cw = bw / d
+        for i in range(d):
+            o.append(f'<rect class="{"fl" if i < n else "em"}" x="{_n(x0 + i * cw)}" y="{_n(y)}" width="{_n(cw)}" height="{bh}"/>')
+        o.append(f'<text class="lb" x="228" y="{_n(y + bh / 2 + 4.5)}">{escape(f"{n}/{d}", quote=True)}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def frac_grid(a, b, c, d):
+    """b x d area model for a/b x c/d with .fl2 row/column tints and .fl overlap."""
+    x0, y0, gw, gh = 54, 32, 168, 108
+    cw, ch = gw / d, gh / b
+    o = ['<svg class="fig" viewBox="0 0 246 170" role="img">']
+    for r in range(b):
+        for col in range(d):
+            cls = "fl" if (r < a and col < c) else "fl2" if (r < a or col < c) else "em"
+            o.append(f'<rect class="{cls}" x="{_n(x0 + col * cw)}" y="{_n(y0 + r * ch)}" width="{_n(cw)}" height="{_n(ch)}"/>')
+    if c > 0:
+        cx1 = x0 + c * cw
+        o.append(f'<path class="ax" d="M{_n(x0)} 26V22H{_n(cx1)}V26"/>')
+        o.append(f'<text class="lb" x="{_n((x0 + cx1) / 2)}" y="16" text-anchor="middle">{escape(f"{c}/{d}", quote=True)}</text>')
+    if a > 0:
+        ry1 = y0 + a * ch
+        o.append(f'<path class="ax" d="M48 {_n(y0)}H44V{_n(ry1)}H48"/>')
+        o.append(f'<text class="lb" x="38" y="{_n((y0 + ry1) / 2 + 4.5)}" text-anchor="end">{escape(f"{a}/{b}", quote=True)}</text>')
+    o.append(f'<text class="lb" x="{_n(x0 + gw / 2)}" y="160" text-anchor="middle">{escape(f"{a}/{b} × {c}/{d} = {a * c}/{b * d}", quote=True)}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def frac_mixed(w, a, b):
+    """w full bars + 1 partial bar, labeled 'w a/b = (wb+a)/b'."""
+    count = w + 1
+    W, m, y0, bh = 280, 10, 20, 28
+    gap = 10 if count <= 4 else 6
+    bw = (W - 2 * m - gap * (count - 1)) / count
+    cw = bw / b
+    o = [f'<svg class="fig nl" viewBox="0 0 {W} 76" role="img">']
+    for k in range(count):
+        bx = m + k * (bw + gap)
+        filled = b if k < w else a
+        for i in range(b):
+            o.append(f'<rect class="{"fl" if i < filled else "em"}" x="{_n(bx + i * cw)}" y="{y0}" width="{_n(cw)}" height="{bh}"/>')
+        o.append(f'<text x="{_n(bx + bw / 2)}" y="14" text-anchor="middle">{escape(f"{filled}/{b}", quote=True)}</text>')
+    o.append(f'<text class="lb" x="{_n(W / 2)}" y="68" text-anchor="middle">{escape(f"{w} {a}/{b} = {w * b + a}/{b}", quote=True)}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def frac_of(a, b, total):
+    """b cells (a shaded) with per-cell value total // b, top total bracket, and bottom a/b bracket."""
+    W, x0, bw, y0, bh = 260, 15, 230, 34, 30
+    cw = bw / b
+    part = total // b
+    o = [f'<svg class="fig nl" viewBox="0 0 {W} 98" role="img">']
+    o.append(f'<path class="ax" d="M{x0} 28V22H{x0 + bw}V28"/>')
+    o.append(f'<text class="lb" x="{_n(x0 + bw / 2)}" y="16" text-anchor="middle">{escape(str(total), quote=True)}</text>')
+    for i in range(b):
+        cx = x0 + i * cw
+        o.append(f'<rect class="{"fl" if i < a else "em"}" x="{_n(cx)}" y="{y0}" width="{_n(cw)}" height="{bh}"/>')
+        o.append(f'<text class="lb" x="{_n(cx + cw / 2)}" y="{_n(y0 + bh / 2 + 4.5)}" text-anchor="middle">{escape(str(part), quote=True)}</text>')
+    if a > 0:
+        ax1 = x0 + a * cw
+        lx = max(44.0, min(W - 44.0, (x0 + ax1) / 2))
+        o.append(f'<path class="ax" d="M{x0} 70V76H{_n(ax1)}V70"/>')
+        o.append(f'<text class="lb" x="{_n(lx)}" y="92" text-anchor="middle">{escape(f"{a}/{b} = {a * part}", quote=True)}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
 # ---------- solids (class "solid": small files, so dsl.py keeps all number versions) ----------
 def _svg(w, h, body):
     return f'<svg class="fig solid" viewBox="0 0 {w} {h}" role="img">' + "".join(body) + "</svg>"

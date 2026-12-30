@@ -12,14 +12,22 @@
         ],
         "c-b": [
           "b_fac_tri",
-          "Periksa pemfaktoranmu dengan mengalikannya lagi. Apakah $(#x-c#)(#x-b#)$ kembali menjadi $#expand((x-c)*(x+b))#$?"
+          "Periksa pemfaktoranmu dengan mengalikannya lagi. Apakah $(#x-c#)(#x-b#)$ kembali menjadi $#expand((x-c)*(x+b))#$?",
+          [
+            "b_rat_simp",
+            "l_subst"
+          ]
         ],
         "b": [
-          "l_factor",
-          "$#x+b#$ sudah tersisa dengan benar. Sekarang masukkan $x = #c#$, bukan $x = 0$."
+          "l_subst",
+          "$#x+b#$ sudah tersisa dengan benar. Sekarang masukkan $x = #c#$, bukan $x = 0$.",
+          [
+            "b_fac_tri",
+            "b_rat_simp"
+          ]
         ]
       },
-      "where": "b+c!=0 and b!=c",
+      "where": "b+c!=0 and b!=c and c!=2*b",
       "steps": [
         {
           "do": "Masukkan $x = #c#$",
@@ -191,11 +199,19 @@
         ],
         "Rational(a,k)": [
           "b_sq",
-          "Suku tengah dari $(#a# + h)^2$ adalah $2 \\cdot #a# \\cdot h$."
+          "Suku tengah dari $(#a# + h)^2$ adalah $2 \\cdot #a# \\cdot h$.",
+          [
+            "b_rat_simp",
+            "l_subst"
+          ]
         ],
         "2*a": [
           "b_rat_simp",
-          "Pembilangnya sudah benar. Penyebutnya $#k#h$, jadi bilangan $#k#$ masih tersisa setelah $h$ dicoret."
+          "Pembilangnya sudah benar. Penyebutnya $#k#h$, jadi bilangan $#k#$ masih tersisa setelah $h$ dicoret.",
+          [
+            "b_sq",
+            "l_subst"
+          ]
         ]
       },
       "where": "gcd(a,k)<k",
@@ -261,11 +277,18 @@
         ],
         "2*c**2": [
           "b_fac_cubes",
-          "Faktor keduanya punya tiga suku. Kalikan $(#x-c#)(x^2 + #c**2#)$: apakah hasilnya $x^3 #+-c**3#$?"
+          "Faktor keduanya punya tiga suku. Kalikan $(#x-c#)(x^2 + #c**2#)$: apakah hasilnya $x^3 #+-c**3#$?",
+          [
+            "b_rat_simp",
+            "l_subst"
+          ]
         ],
         "c**2": [
           "b_fac_cubes",
-          "Faktor keduanya $#x**2+c*x+c**2#$. Masukkan $x = #c#$ ke ketiga sukunya."
+          "Faktor keduanya $#x**2+c*x+c**2#$. Masukkan $x = #c#$ ke ketiga sukunya.",
+          [
+            "b_rat_simp"
+          ]
         ]
       },
       "steps": [
@@ -342,6 +365,78 @@
       "params": {
         "c": "2..6",
         "b": "1..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to #a#} \\dfrac{x^2 - #a**2#}{x - #a#}$.",
+      "ans": "2*a",
+      "bad": {
+        "0": [
+          "l_form",
+          "Mendapat $\\dfrac00$ tidak berarti limitnya $0$. Faktorkan $x^2 - #a**2#$, coret $x - #a#$, lalu masukkan $x = #a#$."
+        ],
+        "a": [
+          "l_subst",
+          "Setelah $x - #a#$ dicoret, tersisa $x + #a#$. Masukkan $x = #a#$ ke sana.",
+          [
+            "b_fac_ds",
+            "b_rat_simp"
+          ]
+        ],
+        "-2*a": [
+          "b_fac_ds",
+          "Periksa tandanya: $(x - #a#)(x + #a#) = x^2 - #a**2#$, jadi yang tersisa $x + #a#$.",
+          [
+            "b_rat_simp"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Masukkan $x = #a#$",
+          "line": "\\dfrac{0}{0}",
+          "skill": "l_form",
+          "why": "Pembilang dan penyebutnya $0$, jadi $x - #a#$ adalah faktor bersama.",
+          "ask": "Apa yang keluar kalau $x = #a#$ langsung dimasukkan?"
+        },
+        {
+          "do": "Faktorkan pembilang",
+          "skill": "b_fac_ds",
+          "why": "Selisih kuadrat: $x^2 - #a**2# = (x - #a#)(x + #a#)$.",
+          "ask": "Faktorkan $x^2 - #a**2#$.",
+          "a": "(x-a)*(x+a)",
+          "l": "x^2 - #a**2# ="
+        },
+        {
+          "do": "Coret $x - #a#$",
+          "skill": "b_rat_simp",
+          "why": "Berlaku untuk $x \\neq #a#$, dan limit tidak memakai $x = #a#$.",
+          "ask": "Apa yang tersisa setelah $x - #a#$ dicoret?",
+          "a": "x+a",
+          "l": "\\dfrac{x^2 - #a**2#}{x - #a#} ="
+        },
+        {
+          "do": "Masukkan $x = #a#$ lagi",
+          "skill": "l_subst",
+          "why": "$#a# + #a# = #2*a#$.",
+          "ask": "Berapa $x + #a#$ di $x = #a#$?",
+          "a": "2*a",
+          "l": "\\lim\\limits_{x\\to #a#} \\dfrac{x^2 - #a**2#}{x - #a#} ="
+        }
+      ],
+      "work": {
+        "limit": [
+          "(x**2-a**2)/(x-a)",
+          "x",
+          "a"
+        ]
+      },
+      "first": {
+        "a": 3
+      },
+      "params": {
+        "a": "2..9"
       }
     }
   ]

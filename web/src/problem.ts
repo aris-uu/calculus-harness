@@ -80,12 +80,15 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
     }
   }
   /** What a line is worth. A step that is asked for by name is held against that step; the answer against the question. */
-  function judge(all: Line[], i: number): LineVerdict {
+  function judge(all: Line[], i: number): LineVerdict & { passed?: string[] } {
     const { x } = all[i], r = linesMod!.checkLine(v as InputVariant, all, i), step = ws?.steps()[i] ?? -1, last = i === all.length - 1;
     if (r.kind === "ask" || r.kind === "side") return r;
     if (last || r.kind === "done") {
       const c = check(v as InputVariant, [x]);
-      return c.kind === "right" ? { kind: "done" } : c.kind === "nudge" ? { kind: "nudge", code: c.code } : { ...(r.kind === "wrong" ? r : {}), kind: "wrong", ...(c.tag ? { tag: c.tag } : {}), ...(c.msg ? { msg: c.msg } : {}) };
+      if (c.kind === "right") return { kind: "done" };
+      if (c.kind === "nudge") return { kind: "nudge", code: c.code };
+      const msg = c.msg ?? mathinput!.formFeedback(c.reason);
+      return { ...(r.kind === "wrong" ? r : {}), kind: "wrong", ...(c.tag ? { tag: c.tag } : {}), ...(msg ? { msg } : {}), passed: c.passed };
     }
     if ((r.kind === "unsure" || r.kind === "wrong") && all[i].l && st?.[step]?.a !== undefined) {
       const c = checkStep(stepQuestion(v, st, step), [x]);
@@ -99,7 +102,7 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
   function onLine(i: number) {
     if (phase !== "work") return;
     const all = ws!.lines(), r = judge(all, i), step = ws!.steps()[i], last = i === all.length - 1;
-    if (r.kind === "wrong") { ws!.mark(i, null); return miss({ typed: [all[i].x], tag: r.tag, msg: r.msg, step: r.step, ...(last ? { whole: true } : { line: i, whole: false }) }); }
+    if (r.kind === "wrong") { ws!.mark(i, null); return miss({ typed: [all[i].x], tag: r.tag, msg: r.msg, passed: r.passed, step: r.step, ...(last ? { whole: true } : { line: i, whole: false }) }); }
     ws!.mark(i, r);
     if (r.kind === "done") { if (!last) ws!.set(all.length - 1, all[i].x); return void right(); }
     if (r.kind !== "ok" && r.kind !== "unsure") return store();
@@ -130,17 +133,20 @@ export async function mountProblem(page: HTMLElement, a: Problem, d0: Draft | un
       if (r.kind === "nudge" || r.kind === "ask") return input!.nudge(0, r.kind === "ask" ? "ask" : r.code);
       if (r.kind === "side" && !quiet) return say({ t: "say", text: L("Ini salah satu langkahnya, belum jawabannya.", "This is one of the steps, not the answer yet."), known: true });
       if (r.kind === "done") return void right();
-      return miss({ typed: x, whole: true, ...(r.kind === "wrong" ? { tag: r.tag, msg: r.msg, step: r.step } : {}) });
+      return miss({ typed: x, whole: true, ...(r.kind === "wrong" ? { tag: r.tag, msg: r.msg, passed: r.passed, step: r.step } : {}) });
     }
     const x = input!.values(), r = check(v as InputVariant, x);
     if (r.kind === "nudge") return input!.nudge(r.field, r.code);
     if (r.kind === "right") return void right();
     const b = response(v as InputVariant, x);
-    miss({ typed: x, tag: b?.tag ?? r.tag, msg: b?.msg, whole: true });
+    miss({ typed: x, tag: b?.tag ?? r.tag, msg: b?.msg ?? r.msg ?? mathinput!.formFeedback(r.reason), passed: r.passed ?? b?.passed, whole: true });
   }
-  function miss(x: { typed: string[]; tag?: string; msg?: string; step?: number; line?: number; whole: boolean }) {
+  function miss(x: { typed: string[]; passed?: string[]; tag?: string; msg?: string; step?: number; line?: number; whole: boolean }) {
     d.tries++;
-    if (x.whole) d.first ??= "wrong"; else d.help = more(d.help, 1);
+    if (x.whole) {
+      d.first ??= "wrong";
+      m.passed = x.passed?.length ? x.passed : undefined;
+    } else d.help = more(d.help, 1);
     if (x.tag) m.tag = x.tag; else if (!x.msg) m.unknown ??= x.typed.join(" ; ");
     m.typed = typed && !ws ? x.typed : undefined;
     const sk = x.tag || (x.step !== undefined ? skillAt(st, x.step, own) : "");

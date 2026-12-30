@@ -3,7 +3,7 @@
   "questions": [
     {
       "kind": "input",
-      "prompt": "Sederhanakan $\\dfrac{#k# \\cdot #a#}{#k# \\cdot #b#}$.",
+      "prompt": "Sederhanakan $\\dfrac{#k# \\times #a#}{#k# \\times #b#}$.",
       "ans": "Rational(a,b)",
       "bad": {
         "Rational(a,b*k)": [
@@ -27,10 +27,10 @@
         },
         {
           "do": "Coret faktor sama",
-          "line": "\\frac{#k#\\cdot #a#}{#k#\\cdot #b#}=\\frac{#a#}{#b#}",
+          "line": "\\frac{#k#\\times #a#}{#k#\\times #b#}=\\frac{#a#}{#b#}",
           "ask": "Berapa pecahan yang tersisa setelah faktor $#k#$ dicoret?",
           "a": "Rational(a,b)",
-          "l": "\\frac{#k#\\cdot #a#}{#k#\\cdot #b#} =",
+          "l": "\\frac{#k#\\times #a#}{#k#\\times #b#} =",
           "why": "Membagi pembilang dan penyebut dengan $#k#$ menghasilkan $\\frac{#k#}{#k#}=1$, sehingga nilai pecahan tetap."
         }
       ],

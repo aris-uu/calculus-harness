@@ -2,6 +2,21 @@
   "skill": "a_fr_comp",
   "idea": "Jika penyebut sama, bandingkan pembilangnya. Jika pembilang sama dan positif, penyebut lebih kecil memberi nilai lebih besar. Untuk kasus umum, samakan penyebutnya atau bandingkan dengan setengah.",
   "rule": "\\frac ab>\\frac12\\iff 2a>b\\quad(b>0)",
+  "fig": {
+    "$gen": "frac_bars",
+    "args": {
+      "pairs": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    }
+  },
   "ex": 2,
-  "trap": "Penyebut lebih besar berarti satu utuh dibagi menjadi lebih banyak potongan yang lebih kecil."
+  "trap": "Penyebut lebih besar tidak berarti pecahan lebih besar: $\\frac35>\\frac37$ karena potongan per lima lebih besar daripada potongan per tujuh."
 }

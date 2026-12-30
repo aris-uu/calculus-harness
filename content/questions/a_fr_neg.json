@@ -8,7 +8,7 @@
       "bad": {
         "-Rational(1,a)+Rational(1,b)": [
           "a_neg_sub",
-          "Itu hasil menambahkan pecahan kedua. Di sini kamu harus bergerak ke arah mana dari $-1/#a#$?"
+          "Itu hasil menambahkan pecahan kedua. Di sini kamu harus bergerak ke arah mana dari $-\\frac{1}{#a#}$?"
         ],
         "-Rational(2,a+b)": [
           "a_fr_add",
@@ -31,8 +31,15 @@
           "l": "\\operatorname{KPK}(#a#,#b#) ="
         },
         {
-          "do": "Samakan penyebut dan kurangi",
-          "line": "-\\frac{#L/a#}{#L#}-\\frac{#L/b#}{#L#}=\\frac{-#L/a#-#L/b#}{#L#}",
+          "do": "Ubah kedua pecahan",
+          "boxes": "-\\frac{1}{#a#}-\\frac{1}{#b#}=-\\frac{[[L/a]]}{#L#}-\\frac{[[L/b]]}{#L#}",
+          "skill": "a_fr_equiv",
+          "why": "Samakan kedua penyebut ke $#L#$ dengan membawa tanda negatif masing-masing suku.",
+          "ask": "Tulis kedua pecahan dengan penyebut $#L#$."
+        },
+        {
+          "do": "Kurangi pembilang bertanda",
+          "line": "-#L/a#-#L/b#=#-L/a-L/b#",
           "skill": "a_neg_sub",
           "why": "Mulai di $-#L/a#$ lalu berkurang $#L/b#$ lagi ke arah kiri.",
           "ask": "Berapa pembilang barunya, yaitu $-#L/a#-#L/b#$?",
@@ -173,6 +180,13 @@
           "l": "\\operatorname{KPK}(#a#,#b#) ="
         },
         {
+          "do": "Ubah kedua pecahan",
+          "boxes": "-\\frac{1}{#a#}+\\frac{1}{#b#}=-\\frac{[[L/a]]}{#L#}+\\frac{[[L/b]]}{#L#}",
+          "skill": "a_fr_equiv",
+          "why": "Samakan kedua penyebut ke $#L#$ dengan menjaga tanda tiap suku.",
+          "ask": "Tulis kedua pecahan dengan penyebut $#L#$."
+        },
+        {
           "do": "Jumlahkan pembilang bertanda",
           "line": "-#L/a#+#L/b#=#L/b-L/a#",
           "skill": "a_neg_add",
@@ -233,10 +247,17 @@
       "steps": [
         {
           "do": "Ubah kurangi negatif",
-          "line": "-\\frac{#p#}{#d#}-\\left(-\\frac{#q#}{#d#}\\right)=-\\frac{#p#}{#d#}+\\frac{#q#}{#d#}",
+          "boxes": "-\\frac{#p#}{#d#}+\\frac{[[q]]}{[[d]]}",
           "skill": "a_neg_sub",
           "why": "Mengurangi bilangan negatif sama dengan menambah bilangan positifnya.",
-          "ask": "Setelah tanda disederhanakan, berapa hasil $-#p#+#q#$?",
+          "ask": "Ubah pengurangan pecahan negatif menjadi penjumlahan."
+        },
+        {
+          "do": "Jumlahkan pembilang bertanda",
+          "line": "-#p#+#q#=#q-p#",
+          "skill": "a_neg_add",
+          "why": "Penyebutnya sudah sama, jadi cukup hitung pembilang bertandanya.",
+          "ask": "Berapa hasil $-#p#+#q#$?",
           "a": "q-p",
           "l": "-#p#+#q# ="
         },

@@ -22,7 +22,7 @@
           "line": "1=\\frac{#b#}{#b#}",
           "skill": "a_fr_mean",
           "why": "Semua $#b#$ potongan membentuk tepat satu satuan utuh.",
-          "ask": "Berapa bagian berukuran $1/#b#$ yang membentuk satu utuh?",
+          "ask": "Berapa bagian berukuran $\\frac{1}{#b#}$ yang membentuk satu utuh?",
           "a": "b",
           "l": "\\text{Potongan per satuan} ="
         },
