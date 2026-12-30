@@ -47,7 +47,7 @@ const questions = {
   graduate: L("Pendidikan terakhir", "Highest education"),
 };
 const frequencies = { often: L("Rutin", "Often"), rare: L("Jarang", "Rarely"), long: L("Lama sekali", "It’s been years") };
-type Page = "survey" | "review" | "intro" | "run" | "map" | "day" | "profile";
+type Page = "survey" | "review" | "intro" | "run" | "map" | "offer" | "day" | "profile";
 
 export async function show(root: HTMLElement) {
   const [g, { mountMathInput }] = await Promise.all([loadGraph(), import("./mathinput.ts")]);
@@ -186,7 +186,7 @@ export async function show(root: HTMLElement) {
   function question(c: OnboardingController) {
     const v = variant, current = c.count + 1;
     return html`<div class="bar">
-      ${back(() => go(c.batch === "short" ? "intro" : c.batch === "daily" ? "day" : "map"))}
+      ${back(() => go(c.batch === "short" ? "intro" : c.batch === "daily" ? "day" : "offer"))}
       <div class="lin" role="progressbar" aria-label=${L("Kemajuan", "Progress")} aria-valuemin="0"
         aria-valuemax=${c.limit} aria-valuenow=${current} style="--lin:${current / c.limit}"><i></i></div>
       <span class="label-l muted">${current}/${c.limit}</span></div>
@@ -216,13 +216,36 @@ export async function show(root: HTMLElement) {
     const hero = html`<section class="target pt-lesson">${icon("book")}
       <p class="title-m">${page === "day" ? names[start] : L("Mulai dari", "Start with")}</p>
       <h2 class="headline-s wide">${text(title(lesson))}</h2></section>`;
-    if (page === "day") return html`${bar(() => go(complete ? "profile" : "map"))}
+    if (page === "day") return html`${bar(() => go(complete ? "profile" : "offer"))}
       <div class="pg"><h1 class="wide">${L("Belajar hari ini", "Today’s lesson")}</h1>${hero}
       ${!complete ? html`<ul class="group tasks">${row({
         click: () => { if (c.batch !== "daily" || c.isDone) c.startDailyBatch(); void load(); },
         start: html`<span class="disc">${icon("bolt")}</span>`,
         head: L("Cek harian · 3 soal", "Daily check · 3 questions"), end: icon("right"),
       })}</ul>` : nothing}</div>`;
+    if (page === "offer") return html`${bar(() => go("map"))}
+      <div class="pg"><h1 class="wide">${L("Mau hasil diagnostik yang lebih akurat?", "Want a more accurate diagnostic?")}</h1>
+      <div class="pt-offer">
+        <div class="pt-offer-card pt-offer-hero">
+          <span class="disc pt-strong">${icon("focus")}</span>
+          <p class="title-m">${L("Ketahui persis bagian mana yang perlu dipelajari", "See the exact parts you need to learn")}</p>
+        </div>
+        <div class="pt-offer-stats">
+          <div class="pt-offer-card">
+            <span class="disc pt-ready">${icon("list")}</span>
+            <p class="title-m">${L("12 soal", "12 questions")}</p>
+          </div>
+          <div class="pt-offer-card">
+            <span class="disc pt-ready">${icon("timer")}</span>
+            <p class="title-m">${L("5–8 menit", "5–8 minutes")}</p>
+          </div>
+        </div>
+      </div>
+      <div class="pt-actions">
+        ${primary(L("Ya, lengkapi profil keterampilan", "Yes, complete skill profile"), () => { if (c.batch !== "full" || c.isDone) c.startFullProfile(); void load(); }, "play")}
+        <md-text-button class="mid full pt-dim" @click=${() => go("day")}>
+          ${L("Tidak, langsung mulai belajar", "No, start learning now")}</md-text-button>
+      </div></div>`;
     if (page === "profile") {
       const proved = c.engine.proved();
       return html`${bar()}<div class="pg">
@@ -246,9 +269,7 @@ export async function show(root: HTMLElement) {
         <section><h2 class="sec">${labels[key]}</h2><ul class="group">
         ${map[key].map(id => row({ start: statusDisc(key), head: names[id], cls: key === "later" ? "muted" : "" }))}
         </ul></section>` : nothing)}
-      <div class="pt-actions">${learn}
-        <md-filled-tonal-button class="mid full" @click=${() => { if (c.batch !== "full" || c.isDone) c.startFullProfile(); void load(); }}>
-          ${L("Lengkapi profil keterampilan", "Complete skill profile")}</md-filled-tonal-button></div></div>`;
+      </div><div class="dock">${primary(next, () => go("offer"))}</div>`;
   }
 
   // The keyboard mounts on document.body, so preview the palette there too.
