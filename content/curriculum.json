@@ -55,6 +55,46 @@
       "id": "X",
       "title": "Fungsi transenden",
       "en": "Transcendental functions"
+    },
+    {
+      "id": "K",
+      "title": "Teknik integrasi",
+      "en": "Techniques of integration"
+    },
+    {
+      "id": "W",
+      "title": "Bentuk tak tentu dan integral tak wajar",
+      "en": "Indeterminate forms and improper integrals"
+    },
+    {
+      "id": "S",
+      "title": "Deret tak hingga",
+      "en": "Infinite series"
+    },
+    {
+      "id": "R",
+      "title": "Irisan kerucut, parametrik, dan polar",
+      "en": "Conics, parametric curves and polar coordinates"
+    },
+    {
+      "id": "V",
+      "title": "Geometri ruang dan vektor",
+      "en": "Geometry in space and vectors"
+    },
+    {
+      "id": "U",
+      "title": "Turunan fungsi peubah banyak",
+      "en": "Multivariable derivatives"
+    },
+    {
+      "id": "G",
+      "title": "Integral lipat",
+      "en": "Multiple integrals"
+    },
+    {
+      "id": "N",
+      "title": "Kalkulus vektor",
+      "en": "Vector calculus"
     }
   ],
   "gates": [
@@ -427,6 +467,141 @@
       "id": "hyper",
       "title": "Fungsi hiperbolik",
       "en": "Hyperbolic functions"
+    },
+    {
+      "id": "ibp",
+      "title": "Aturan dasar dan integrasi parsial",
+      "en": "Basic rules and integration by parts"
+    },
+    {
+      "id": "trigint",
+      "title": "Integral trigonometri",
+      "en": "Trigonometric integrals"
+    },
+    {
+      "id": "ratsub",
+      "title": "Substitusi merasionalkan dan trigonometri",
+      "en": "Rationalizing and trigonometric substitutions"
+    },
+    {
+      "id": "int_pf",
+      "title": "Pecahan parsial dan strategi integrasi",
+      "en": "Partial fractions and integration strategy"
+    },
+    {
+      "id": "lhopital",
+      "title": "Aturan L'Hôpital dan bentuk tak tentu",
+      "en": "L'Hôpital's rule and indeterminate forms"
+    },
+    {
+      "id": "improper",
+      "title": "Integral tak wajar",
+      "en": "Improper integrals"
+    },
+    {
+      "id": "infseq",
+      "title": "Barisan dan deret tak hingga",
+      "en": "Infinite sequences and series"
+    },
+    {
+      "id": "pos_tests",
+      "title": "Uji kekonvergenan deret suku positif",
+      "en": "Convergence tests for positive series"
+    },
+    {
+      "id": "alt_series",
+      "title": "Deret berganti tanda dan kekonvergenan mutlak",
+      "en": "Alternating series and absolute convergence"
+    },
+    {
+      "id": "taylor",
+      "title": "Deret pangkat dan deret Taylor",
+      "en": "Power series and Taylor series"
+    },
+    {
+      "id": "conic_tr",
+      "title": "Translasi dan rotasi irisan kerucut",
+      "en": "Translation and rotation of conics"
+    },
+    {
+      "id": "param_calc",
+      "title": "Kalkulus kurva parametrik",
+      "en": "Calculus of parametric curves"
+    },
+    {
+      "id": "polar_calc",
+      "title": "Grafik dan kalkulus polar",
+      "en": "Polar graphs and calculus"
+    },
+    {
+      "id": "space3d",
+      "title": "Koordinat dan vektor di ruang 3D",
+      "en": "3D coordinates and vectors"
+    },
+    {
+      "id": "vecfn",
+      "title": "Fungsi vektor dan gerak kurvilinear",
+      "en": "Vector-valued functions and motion"
+    },
+    {
+      "id": "lines_surf",
+      "title": "Garis, bidang, dan permukaan di ruang",
+      "en": "Lines, planes and surfaces in space"
+    },
+    {
+      "id": "cyl_sph",
+      "title": "Koordinat tabung dan bola",
+      "en": "Cylindrical and spherical coordinates"
+    },
+    {
+      "id": "mv_fn",
+      "title": "Fungsi dua peubah dan limitnya",
+      "en": "Multivariable functions and limits"
+    },
+    {
+      "id": "partials",
+      "title": "Turunan parsial dan aturan rantai",
+      "en": "Partial derivatives and the chain rule"
+    },
+    {
+      "id": "grad_plane",
+      "title": "Gradien, turunan berarah, dan bidang singgung",
+      "en": "Gradient, directional derivative and tangent plane"
+    },
+    {
+      "id": "mv_extrema",
+      "title": "Nilai ekstrem dan pengali Lagrange",
+      "en": "Multivariable extrema and Lagrange multipliers"
+    },
+    {
+      "id": "dbl_int",
+      "title": "Integral lipat dua",
+      "en": "Double integrals"
+    },
+    {
+      "id": "dbl_apps",
+      "title": "Integral lipat dua polar dan aplikasinya",
+      "en": "Polar double integrals and applications"
+    },
+    {
+      "id": "trp_int",
+      "title": "Integral lipat tiga dan Jacobian",
+      "en": "Triple integrals and change of variables"
+    },
+    {
+      "id": "line_int",
+      "title": "Medan vektor dan integral garis",
+      "en": "Vector fields and line integrals"
+    },
+    {
+      "id": "green_surf",
+      "title": "Teorema Green dan integral permukaan",
+      "en": "Green's theorem and surface integrals"
+    },
+    {
+      "id": "gauss_stokes",
+      "title": "Teorema Gauss dan Teorema Stokes",
+      "en": "Gauss's divergence theorem and Stokes's theorem"
     }
   ],
   "nodes": [
@@ -13038,6 +13213,1172 @@
         "secs": 6,
         "probe": false
       }
+    },
+    {
+      "id": "k_basic",
+      "strand": "K",
+      "title": "Aturan dasar dan penulisan ulang integral",
+      "en": "Basic integration rules and rewriting",
+      "req": [
+        "i_sub",
+        "x_ln_int",
+        "x_exp_int",
+        "x_invtrig_int"
+      ],
+      "lv": 7.3,
+      "conf": [],
+      "topic": "ibp",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 18
+      }
+    },
+    {
+      "id": "k_ibp",
+      "strand": "K",
+      "title": "Integrasi parsial",
+      "en": "Integration by parts",
+      "req": [
+        "k_basic",
+        "t_prod",
+        "x_ln_d"
+      ],
+      "lv": 7.4,
+      "conf": [
+        "i_sub"
+      ],
+      "topic": "ibp",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_ibp_rep",
+      "strand": "K",
+      "title": "Integrasi parsial berulang dan siklik",
+      "en": "Repeated and cyclic integration by parts",
+      "req": [
+        "k_ibp",
+        "t_sincos"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "ibp",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_trig_odd",
+      "strand": "K",
+      "title": "Integral pangkat ganjil sinus dan kosinus",
+      "en": "Integrals of odd powers of sine and cosine",
+      "req": [
+        "i_sub",
+        "d_pyid",
+        "p_anti_trig"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "trigint",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_trig_even",
+      "strand": "K",
+      "title": "Integral pangkat genap sinus dan kosinus",
+      "en": "Integrals of even powers of sine and cosine",
+      "req": [
+        "k_trig_odd",
+        "d_half"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "trigint",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_trig_tansec",
+      "strand": "K",
+      "title": "Integral pangkat tangen dan sekan",
+      "en": "Integrals of powers of tangent and secant",
+      "req": [
+        "k_trig_odd",
+        "d_pyid2",
+        "t_trig4",
+        "x_ln_int"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "trigint",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_ratsub",
+      "strand": "K",
+      "title": "Substitusi merasionalkan akar",
+      "en": "Rationalizing substitutions",
+      "req": [
+        "i_sub",
+        "x_ln_pdiv"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "ratsub",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_trigsub",
+      "strand": "K",
+      "title": "Substitusi trigonometri",
+      "en": "Trigonometric substitution",
+      "req": [
+        "k_trig_even",
+        "k_trig_tansec",
+        "x_invtrig_int",
+        "b_q_csq"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "ratsub",
+      "description": "",
+      "kind": "concept",
+      "soft": [
+        "k_trig_tansec"
+      ]
+    },
+    {
+      "id": "k_pf_int",
+      "strand": "K",
+      "title": "Integral fungsi rasional dengan pecahan parsial",
+      "en": "Integration using partial fractions",
+      "req": [
+        "f_pf",
+        "x_ln_int",
+        "x_ln_pdiv",
+        "x_invtrig_int"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "int_pf",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "k_strategy",
+      "strand": "K",
+      "title": "Memilih teknik integrasi",
+      "en": "Strategies for integration",
+      "req": [
+        "k_ibp",
+        "k_trig_odd",
+        "k_ratsub",
+        "k_trigsub",
+        "k_pf_int"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "int_pf",
+      "description": "",
+      "kind": "concept",
+      "soft": [
+        "k_trigsub"
+      ]
+    },
+    {
+      "id": "w_lh_00",
+      "strand": "W",
+      "title": "Aturan L'Hôpital untuk bentuk 0/0",
+      "en": "L'Hôpital's rule for 0/0",
+      "req": [
+        "l_form",
+        "t_chain",
+        "x_exp_d",
+        "x_ln_d"
+      ],
+      "lv": 7.4,
+      "conf": [],
+      "topic": "lhopital",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_lh_inf",
+      "strand": "W",
+      "title": "Aturan L'Hôpital untuk bentuk ∞/∞",
+      "en": "L'Hôpital's rule for ∞/∞",
+      "req": [
+        "w_lh_00",
+        "l_atinf"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "lhopital",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_lh_prod",
+      "strand": "W",
+      "title": "Bentuk tak tentu 0·∞ dan ∞ − ∞",
+      "en": "Indeterminate products and differences",
+      "req": [
+        "w_lh_inf",
+        "b_rat_add"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "lhopital",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_lh_pow",
+      "strand": "W",
+      "title": "Bentuk tak tentu pangkat 0⁰, 1^∞, dan ∞⁰",
+      "en": "Indeterminate powers 0⁰, 1^∞ and ∞⁰",
+      "req": [
+        "w_lh_prod",
+        "x_e_lim",
+        "e_log_pow"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "lhopital",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_imp_inf",
+      "strand": "W",
+      "title": "Integral tak wajar dengan batas tak hingga",
+      "en": "Improper integrals with infinite limits",
+      "req": [
+        "i_ftc2",
+        "l_atinf",
+        "x_exp_int"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "improper",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_imp_p",
+      "strand": "W",
+      "title": "Uji p untuk integral tak wajar",
+      "en": "p-integrals and convergence",
+      "req": [
+        "w_imp_inf",
+        "x_ln_int"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "improper",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_imp_disc",
+      "strand": "W",
+      "title": "Integral tak wajar dengan integran tak terbatas",
+      "en": "Improper integrals with infinite integrands",
+      "req": [
+        "w_imp_inf",
+        "l_onesided",
+        "l_infinite"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "improper",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "w_imp_comp",
+      "strand": "W",
+      "title": "Uji banding untuk integral tak wajar",
+      "en": "Comparison tests for improper integrals",
+      "req": [
+        "w_imp_p",
+        "w_imp_disc"
+      ],
+      "lv": 7.9,
+      "conf": [],
+      "topic": "improper",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_seq_lim",
+      "strand": "S",
+      "title": "Limit barisan tak hingga",
+      "en": "Limits of infinite sequences",
+      "req": [
+        "f_seq",
+        "l_atinf",
+        "l_squeeze"
+      ],
+      "lv": 7.4,
+      "conf": [],
+      "topic": "infseq",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_series",
+      "strand": "S",
+      "title": "Jumlah parsial dan deret teleskopik",
+      "en": "Partial sums and telescoping series",
+      "req": [
+        "s_seq_lim",
+        "f_geo_inf",
+        "f_sigma"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "infseq",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_divtest",
+      "strand": "S",
+      "title": "Uji suku ke-n untuk divergensi",
+      "en": "nth-term test for divergence",
+      "req": [
+        "s_series"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "infseq",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_int_p",
+      "strand": "S",
+      "title": "Uji integral dan deret-p",
+      "en": "The integral test and p-series",
+      "req": [
+        "s_divtest",
+        "w_imp_p"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "pos_tests",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_comp",
+      "strand": "S",
+      "title": "Uji banding langsung dan uji banding limit",
+      "en": "Direct and limit comparison tests",
+      "req": [
+        "s_int_p"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "pos_tests",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_ratio",
+      "strand": "S",
+      "title": "Uji rasio dan uji akar",
+      "en": "Ratio and root tests",
+      "req": [
+        "s_comp",
+        "f_fact"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "pos_tests",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_alt",
+      "strand": "S",
+      "title": "Uji deret berganti tanda dan batas galat",
+      "en": "Alternating series test and error bound",
+      "req": [
+        "s_divtest",
+        "s_seq_lim"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "alt_series",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_abs_cond",
+      "strand": "S",
+      "title": "Konvergen mutlak dan konvergen bersyarat",
+      "en": "Absolute and conditional convergence",
+      "req": [
+        "s_alt",
+        "s_comp",
+        "s_ratio"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "alt_series",
+      "description": "",
+      "kind": "concept",
+      "soft": [
+        "s_ratio"
+      ]
+    },
+    {
+      "id": "s_pow_roc",
+      "strand": "S",
+      "title": "Jari-jari dan selang kekonvergenan deret pangkat",
+      "en": "Radius and interval of convergence",
+      "req": [
+        "s_ratio",
+        "s_abs_cond"
+      ],
+      "lv": 7.9,
+      "conf": [],
+      "topic": "taylor",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_pow_ops",
+      "strand": "S",
+      "title": "Operasi pada deret pangkat",
+      "en": "Operations on power series",
+      "req": [
+        "s_pow_roc",
+        "f_geo_inf",
+        "p_anti"
+      ],
+      "lv": 8.0,
+      "conf": [],
+      "topic": "taylor",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_taylor",
+      "strand": "S",
+      "title": "Deret Taylor dan Maclaurin",
+      "en": "Taylor and Maclaurin series",
+      "req": [
+        "s_pow_ops",
+        "t_high",
+        "f_fact"
+      ],
+      "lv": 8.1,
+      "conf": [],
+      "topic": "taylor",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "s_taylor_err",
+      "strand": "S",
+      "title": "Hampiran polinomial Taylor dan sisa Lagrange",
+      "en": "Taylor approximation and Lagrange remainder",
+      "req": [
+        "s_taylor",
+        "t_linapprox"
+      ],
+      "lv": 8.2,
+      "conf": [],
+      "topic": "taylor",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_conic_std",
+      "strand": "R",
+      "title": "Fokus, puncak, dan eksentrisitas irisan kerucut",
+      "en": "Foci, vertices and eccentricity of conics",
+      "req": [
+        "f_parabola",
+        "f_ellipse",
+        "f_hyper",
+        "f_conic"
+      ],
+      "lv": 7.4,
+      "conf": [],
+      "topic": "conic_tr",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_conic_trans",
+      "strand": "R",
+      "title": "Translasi sumbu dengan melengkapkan kuadrat",
+      "en": "Translation of axes by completing the square",
+      "req": [
+        "r_conic_std",
+        "b_q_csq"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "conic_tr",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_conic_rot",
+      "strand": "R",
+      "title": "Rotasi sumbu dan diskriminan irisan kerucut",
+      "en": "Rotation of axes and discriminant",
+      "req": [
+        "r_conic_trans",
+        "d_double"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "conic_tr",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_param_tan",
+      "strand": "R",
+      "title": "Garis singgung kurva parametrik",
+      "en": "Tangent lines to parametric curves",
+      "req": [
+        "f_param",
+        "t_chain",
+        "t_tangent"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "param_calc",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_param_d2",
+      "strand": "R",
+      "title": "Turunan kedua dan kecekungan kurva parametrik",
+      "en": "Second derivatives and concavity of parametric curves",
+      "req": [
+        "r_param_tan",
+        "t_high",
+        "t_quot"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "param_calc",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_polar_graph",
+      "strand": "R",
+      "title": "Grafik persamaan polar dan simetrinya",
+      "en": "Graphs of polar equations and symmetry",
+      "req": [
+        "f_polar",
+        "d_g_sin"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "polar_calc",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_polar_area",
+      "strand": "R",
+      "title": "Luas daerah dalam koordinat polar",
+      "en": "Area in polar coordinates",
+      "req": [
+        "r_polar_graph",
+        "k_trig_even",
+        "i_ftc2"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "polar_calc",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "r_polar_tan",
+      "strand": "R",
+      "title": "Gradien garis singgung dan panjang busur polar",
+      "en": "Polar tangents and arc length",
+      "req": [
+        "r_polar_area",
+        "r_param_tan",
+        "i_arc_param"
+      ],
+      "lv": 8.0,
+      "conf": [],
+      "topic": "polar_calc",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_space",
+      "strand": "V",
+      "title": "Jarak, titik tengah, dan persamaan bola di ruang 3D",
+      "en": "3D distance, midpoint and spheres",
+      "req": [
+        "c_dist",
+        "c_circle"
+      ],
+      "lv": 7.4,
+      "conf": [],
+      "topic": "space3d",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_dot3",
+      "strand": "V",
+      "title": "Hasil kali titik, sudut, dan proyeksi vektor 3D",
+      "en": "3D dot product, angles and projections",
+      "req": [
+        "v_space",
+        "f_vec",
+        "f_dot"
+      ],
+      "lv": 7.5,
+      "conf": [],
+      "topic": "space3d",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_cross",
+      "strand": "V",
+      "title": "Hasil kali silang dan luas jajargenjang",
+      "en": "Cross product and parallelogram area",
+      "req": [
+        "v_dot3",
+        "f_det"
+      ],
+      "lv": 7.6,
+      "conf": [],
+      "topic": "space3d",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_vecfn",
+      "strand": "V",
+      "title": "Limit, turunan, dan integral fungsi vektor",
+      "en": "Calculus of vector-valued functions",
+      "req": [
+        "v_dot3",
+        "t_lin",
+        "i_ftc2"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "vecfn",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_motion",
+      "strand": "V",
+      "title": "Kecepatan, kelajuan, dan percepatan di ruang",
+      "en": "Velocity, speed and acceleration in space",
+      "req": [
+        "v_vecfn",
+        "t_motion",
+        "i_arc_param"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "vecfn",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_line3",
+      "strand": "V",
+      "title": "Persamaan garis dan garis singgung di ruang 3D",
+      "en": "Lines and tangent lines in 3D space",
+      "req": [
+        "v_dot3",
+        "f_param"
+      ],
+      "lv": 7.7,
+      "conf": [],
+      "topic": "lines_surf",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_plane",
+      "strand": "V",
+      "title": "Persamaan bidang dan jarak titik ke bidang",
+      "en": "Equations of planes and point-to-plane distance",
+      "req": [
+        "v_cross",
+        "v_line3"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "lines_surf",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_coords3",
+      "strand": "V",
+      "title": "Koordinat tabung dan koordinat bola",
+      "en": "Cylindrical and spherical coordinates",
+      "req": [
+        "v_space",
+        "f_polar"
+      ],
+      "lv": 7.9,
+      "conf": [],
+      "topic": "cyl_sph",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_quadric",
+      "strand": "V",
+      "title": "Silinder dan permukaan kuadrik",
+      "en": "Cylinders and quadric surfaces",
+      "req": [
+        "v_plane",
+        "r_conic_std"
+      ],
+      "lv": 8.0,
+      "conf": [],
+      "topic": "lines_surf",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "v_curv",
+      "strand": "V",
+      "title": "Kelengkungan dan komponen percepatan",
+      "en": "Curvature and components of acceleration",
+      "req": [
+        "v_motion",
+        "v_cross"
+      ],
+      "lv": 8.1,
+      "conf": [],
+      "topic": "vecfn",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_domain",
+      "strand": "U",
+      "title": "Daerah asal dan kurva ketinggian fungsi dua peubah",
+      "en": "Domain and level curves of functions of two variables",
+      "req": [
+        "c_dom_rt",
+        "c_dom_fr",
+        "r_conic_std"
+      ],
+      "lv": 7.8,
+      "conf": [],
+      "topic": "mv_fn",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_partial",
+      "strand": "U",
+      "title": "Turunan parsial pertama",
+      "en": "First-order partial derivatives",
+      "req": [
+        "u_domain",
+        "t_prod",
+        "t_chain"
+      ],
+      "lv": 7.9,
+      "conf": [],
+      "topic": "partials",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 14
+      }
+    },
+    {
+      "id": "u_lim2",
+      "strand": "U",
+      "title": "Limit dan kekontinuan fungsi dua peubah",
+      "en": "Limits and continuity of functions of two variables",
+      "req": [
+        "u_domain",
+        "l_form",
+        "f_polar"
+      ],
+      "lv": 8.0,
+      "conf": [],
+      "topic": "mv_fn",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_partial2",
+      "strand": "U",
+      "title": "Turunan parsial tingkat tinggi dan campuran",
+      "en": "Higher-order and mixed partial derivatives",
+      "req": [
+        "u_partial",
+        "t_high"
+      ],
+      "lv": 8.0,
+      "conf": [],
+      "topic": "partials",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_diff",
+      "strand": "U",
+      "title": "Keterdiferensialan dan diferensial total",
+      "en": "Differentiability and total differential",
+      "req": [
+        "u_partial",
+        "t_diff"
+      ],
+      "lv": 8.1,
+      "conf": [],
+      "topic": "partials",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_grad",
+      "strand": "U",
+      "title": "Gradien dan turunan berarah",
+      "en": "Gradients and directional derivatives",
+      "req": [
+        "u_partial",
+        "v_dot3"
+      ],
+      "lv": 8.1,
+      "conf": [],
+      "topic": "grad_plane",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_chain2",
+      "strand": "U",
+      "title": "Aturan rantai peubah banyak dan turunan implisit",
+      "en": "Multivariable chain rule and implicit differentiation",
+      "req": [
+        "u_diff",
+        "t_implicit"
+      ],
+      "lv": 8.2,
+      "conf": [],
+      "topic": "partials",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_tplane",
+      "strand": "U",
+      "title": "Bidang singgung dan hampiran linear",
+      "en": "Tangent planes and linear approximation",
+      "req": [
+        "u_grad",
+        "u_diff",
+        "v_plane"
+      ],
+      "lv": 8.2,
+      "conf": [],
+      "topic": "grad_plane",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_extrema2",
+      "strand": "U",
+      "title": "Titik kritis dan uji turunan kedua dua peubah",
+      "en": "Critical points and second derivative test",
+      "req": [
+        "u_partial2",
+        "p_second",
+        "b_sys"
+      ],
+      "lv": 8.4,
+      "conf": [],
+      "topic": "mv_extrema",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "u_lagrange",
+      "strand": "U",
+      "title": "Metode pengali Lagrange",
+      "en": "Method of Lagrange multipliers",
+      "req": [
+        "u_grad",
+        "u_extrema2"
+      ],
+      "lv": 8.5,
+      "conf": [],
+      "topic": "mv_extrema",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_rect",
+      "strand": "G",
+      "title": "Integral lipat dua pada persegi panjang",
+      "en": "Double integrals over rectangles",
+      "req": [
+        "u_partial",
+        "i_ftc2"
+      ],
+      "lv": 8.1,
+      "conf": [],
+      "topic": "dbl_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_region",
+      "strand": "G",
+      "title": "Integral lipat dua pada daerah umum",
+      "en": "Double integrals over general regions",
+      "req": [
+        "g_rect",
+        "i_area"
+      ],
+      "lv": 8.3,
+      "conf": [],
+      "topic": "dbl_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_reverse",
+      "strand": "G",
+      "title": "Membalik urutan integrasi",
+      "en": "Reversing the order of integration",
+      "req": [
+        "g_region",
+        "i_area_y"
+      ],
+      "lv": 8.4,
+      "conf": [],
+      "topic": "dbl_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_polar",
+      "strand": "G",
+      "title": "Integral lipat dua dalam koordinat polar",
+      "en": "Double integrals in polar coordinates",
+      "req": [
+        "g_region",
+        "r_polar_area"
+      ],
+      "lv": 8.4,
+      "conf": [],
+      "topic": "dbl_apps",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_mass2",
+      "strand": "G",
+      "title": "Massa dan pusat massa lamina",
+      "en": "Mass and center of mass of a lamina",
+      "req": [
+        "g_region",
+        "i_mass2"
+      ],
+      "lv": 8.5,
+      "conf": [],
+      "topic": "dbl_apps",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_triple",
+      "strand": "G",
+      "title": "Integral lipat tiga dalam koordinat kartesius",
+      "en": "Triple integrals in Cartesian coordinates",
+      "req": [
+        "g_region",
+        "v_plane"
+      ],
+      "lv": 8.5,
+      "conf": [],
+      "topic": "trp_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_surfarea",
+      "strand": "G",
+      "title": "Luas permukaan dengan integral lipat dua",
+      "en": "Surface area via double integrals",
+      "req": [
+        "g_polar",
+        "u_partial"
+      ],
+      "lv": 8.6,
+      "conf": [],
+      "topic": "dbl_apps",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_cyl_sph",
+      "strand": "G",
+      "title": "Integral lipat tiga dalam koordinat tabung dan bola",
+      "en": "Triple integrals in cylindrical and spherical coordinates",
+      "req": [
+        "g_triple",
+        "g_polar",
+        "v_coords3"
+      ],
+      "lv": 8.7,
+      "conf": [],
+      "topic": "trp_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "g_jacobian",
+      "strand": "G",
+      "title": "Perubahan peubah dan determinan Jacobian",
+      "en": "Change of variables and Jacobian",
+      "req": [
+        "g_region",
+        "u_partial",
+        "f_det"
+      ],
+      "lv": 8.8,
+      "conf": [],
+      "topic": "trp_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_field",
+      "strand": "N",
+      "title": "Medan vektor, divergensi, dan curl",
+      "en": "Vector fields, divergence and curl",
+      "req": [
+        "u_grad",
+        "v_cross"
+      ],
+      "lv": 8.4,
+      "conf": [],
+      "topic": "line_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_line",
+      "strand": "N",
+      "title": "Integral garis skalar dan medan vektor",
+      "en": "Scalar and vector line integrals",
+      "req": [
+        "n_field",
+        "v_vecfn",
+        "v_motion"
+      ],
+      "lv": 8.5,
+      "conf": [],
+      "topic": "line_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_cons",
+      "strand": "N",
+      "title": "Medan konservatif dan kebebasan lintasan",
+      "en": "Conservative fields and independence of path",
+      "req": [
+        "n_line",
+        "u_grad"
+      ],
+      "lv": 8.6,
+      "conf": [],
+      "topic": "line_int",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_green",
+      "strand": "N",
+      "title": "Teorema Green di bidang",
+      "en": "Green's theorem in the plane",
+      "req": [
+        "n_line",
+        "g_region"
+      ],
+      "lv": 8.7,
+      "conf": [],
+      "topic": "green_surf",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_surf",
+      "strand": "N",
+      "title": "Integral permukaan dan fluks",
+      "en": "Surface integrals and flux",
+      "req": [
+        "n_field",
+        "g_surfarea",
+        "v_cross"
+      ],
+      "lv": 8.8,
+      "conf": [],
+      "topic": "green_surf",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_gauss",
+      "strand": "N",
+      "title": "Teorema divergensi Gauss",
+      "en": "Gauss's divergence theorem",
+      "req": [
+        "n_surf",
+        "g_cyl_sph"
+      ],
+      "lv": 8.9,
+      "conf": [],
+      "topic": "gauss_stokes",
+      "description": "",
+      "kind": "concept"
+    },
+    {
+      "id": "n_stokes",
+      "strand": "N",
+      "title": "Teorema Stokes",
+      "en": "Stokes's theorem",
+      "req": [
+        "n_surf",
+        "n_green"
+      ],
+      "lv": 8.9,
+      "conf": [],
+      "topic": "gauss_stokes",
+      "description": "",
+      "kind": "concept"
     }
   ],
   "combos": [

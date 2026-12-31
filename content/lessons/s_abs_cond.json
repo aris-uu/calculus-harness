@@ -1,0 +1,7 @@
+{
+  "skill": "s_abs_cond",
+  "idea": "Jumlahkan dulu nilai mutlak tiap suku. Kalau deret itu konvergen, deret asal konvergen mutlak. Kalau deret nilai mutlak divergen, periksa lagi deret asal beserta tandanya.",
+  "rule": "\\begin{aligned}\\sum a_n&\\text{ konvergen}\\\\\\sum\\lvert a_n\\rvert&\\text{ divergen}\\end{aligned}\\qquad\\Rightarrow\\text{ bersyarat}",
+  "trap": "Deret $\\sum_{n=1}^\\infty(-1)^n/n$ konvergen bersyarat. Menghapus tandanya menghasilkan deret harmonik yang divergen.",
+  "ex": 1
+}

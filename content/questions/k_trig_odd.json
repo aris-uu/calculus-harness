@@ -1,0 +1,175 @@
+{
+  "owner": "k_trig_odd",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #b#\\sin^{#n#}x\\cos^{3}x\\,dx$. Sertakan $+C$.",
+      "ans": "b*(U**(n+1)/(n+1)-U**(n+3)/(n+3))+C",
+      "bad": {
+        "b*(U**(n+1)/(n+1)+U**(n+3)/(n+3))+C": [
+          "d_pyid",
+          "Cek identitas untuk $\\cos^2x$. Tanda apa yang menghubungkan kedua suku?"
+        ],
+        "b*U**(n+1)/(n+1)+C": [
+          "i_sub",
+          "Kamu sudah memakai $\\cos x\\,dx$. Faktor $\\cos^2x$ masih perlu diubah."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "sin(x)"
+      },
+      "steps": [
+        {
+          "do": "Sisihkan faktor",
+          "line": "#b#\\sin^{#n#}x\\cos^{3}x=#b#\\sin^{#n#}x\\,\\cos^2x\\,(\\cos x)",
+          "skill": "k_trig_odd",
+          "ask": "Faktor mana yang kamu sisihkan untuk $du$ jika $u=\\sin x$?",
+          "why": "Setelah $\\cos x$ dipisahkan, masih ada $\\cos^2x$ yang bisa diubah dengan identitas trigonometri."
+        },
+        {
+          "do": "Pilih $u$",
+          "line": "u=\\sin x,\\quad du=\\cos x\\,dx",
+          "skill": "t_sincos",
+          "ask": "Berapa $du$ jika $u=\\sin x$?",
+          "why": "Seluruh faktor $\\cos x\\,dx$ bisa diganti dengan $du$."
+        },
+        {
+          "do": "Ubah kuadrat",
+          "line": "\\cos^2x=1-\\sin^2x=1-u^2",
+          "skill": "d_pyid",
+          "ask": "Bagaimana menulis $\\cos^2x$ dalam $u$?",
+          "why": "Pakai $\\sin^2x+\\cos^2x=1$."
+        },
+        {
+          "do": "Kalikan dalam kurung",
+          "line": "#b#\\int u^{#n#}(1-u^2)\\,du=#b#\\int(u^{#n#}-u^{#n+2#})\\,du",
+          "skill": "i_sub",
+          "ask": "Apa dua suku setelah dikalikan?",
+          "why": "Saat dikalikan $u^2$, pangkat $u$ naik dua."
+        },
+        {
+          "do": "Integralkan tiap suku",
+          "line": "#b#\\left(\\frac{u^{#n+1#}}{#n+1#}-\\frac{u^{#n+3#}}{#n+3#}\\right)+C",
+          "skill": "p_anti",
+          "ask": "Berapa pangkat baru kedua suku?",
+          "why": "Setiap pangkat naik satu dan menjadi pembagi sukunya."
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "#b#\\left(\\frac{\\sin^{#n+1#}x}{#n+1#}-\\frac{\\sin^{#n+3#}x}{#n+3#}\\right)+C",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Setiap $u$ tadi mewakili $\\sin x$.",
+          "a": "b*(U**(n+1)/(n+1)-U**(n+3)/(n+3))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b*U**n*cos(x)**3",
+          "x"
+        ]
+      },
+      "params": {
+        "n": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #b#\\cos^{#n#}x\\sin^{3}x\\,dx$. Sertakan $+C$.",
+      "ans": "-b*(U**(n+1)/(n+1)-U**(n+3)/(n+3))+C",
+      "bad": {
+        "-b*(U**(n+1)/(n+1)+U**(n+3)/(n+3))+C": [
+          "d_pyid",
+          "Cek identitas untuk $\\sin^2x$. Tanda apa yang menghubungkan kedua suku?"
+        ],
+        "b*(U**(n+1)/(n+1)-U**(n+3)/(n+3))+C": [
+          "t_sincos",
+          "Turunan kosinus bertanda negatif. Di mana tanda itu dipakai?"
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "cos(x)"
+      },
+      "steps": [
+        {
+          "do": "Sisihkan faktor",
+          "line": "#b#\\cos^{#n#}x\\sin^{3}x=#b#\\cos^{#n#}x\\,\\sin^2x\\,(\\sin x)",
+          "skill": "k_trig_odd",
+          "ask": "Faktor mana yang kamu sisihkan untuk $du$ jika $u=\\cos x$?",
+          "why": "Setelah $\\sin x$ dipisahkan, masih ada $\\sin^2x$ yang bisa diubah dengan identitas trigonometri."
+        },
+        {
+          "do": "Pilih $u$",
+          "line": "u=\\cos x,\\quad du=-\\sin x\\,dx",
+          "skill": "t_sincos",
+          "ask": "Berapa $du$ jika $u=\\cos x$?",
+          "why": "Tanda minus dari turunan kosinus akan ikut ke depan integral."
+        },
+        {
+          "do": "Ubah kuadrat",
+          "line": "\\sin^2x=1-\\cos^2x=1-u^2",
+          "skill": "d_pyid",
+          "ask": "Bagaimana menulis $\\sin^2x$ dalam $u$?",
+          "why": "Pakai $\\sin^2x+\\cos^2x=1$."
+        },
+        {
+          "do": "Kalikan dalam kurung",
+          "line": "-#b#\\int u^{#n#}(1-u^2)\\,du=-#b#\\int(u^{#n#}-u^{#n+2#})\\,du",
+          "skill": "i_sub",
+          "ask": "Apa dua suku setelah dikalikan?",
+          "why": "Saat dikalikan $u^2$, pangkat $u$ naik dua."
+        },
+        {
+          "do": "Integralkan tiap suku",
+          "line": "-#b#\\left(\\frac{u^{#n+1#}}{#n+1#}-\\frac{u^{#n+3#}}{#n+3#}\\right)+C",
+          "skill": "p_anti",
+          "ask": "Berapa pangkat baru kedua suku?",
+          "why": "Setiap pangkat naik satu dan menjadi pembagi sukunya."
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "-#b#\\left(\\frac{\\cos^{#n+1#}x}{#n+1#}-\\frac{\\cos^{#n+3#}x}{#n+3#}\\right)+C",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Setiap $u$ tadi mewakili $\\cos x$.",
+          "a": "-b*(U**(n+1)/(n+1)-U**(n+3)/(n+3))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b*U**n*sin(x)**3",
+          "x"
+        ]
+      },
+      "params": {
+        "n": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $\\int\\sin^{#2*n+1#}x\\cos^{#2*b#}x\\,dx$, pilihan mana yang membuat sisanya polinom dalam $u$?",
+      "right": "$u=\\cos x$",
+      "wrongs": [
+        [
+          "$u=\\sin x$",
+          "k_trig_odd",
+          "Setelah satu kosinus diambil, pangkat kosinus yang tersisa ganjil."
+        ],
+        [
+          "$u=\\tan x$",
+          "t_trig4",
+          "Untuk tangen kamu perlu $\\sec^2x\\,dx$. Mengubah pangkat genap kosinus menjadi tangen justru memberi penyebut."
+        ]
+      ],
+      "msg": "Setelah satu sinus dipakai untuk $du$, tersisa $\\sin^{#2*n#}x=(1-u^2)^{#n#}$.",
+      "params": {
+        "n": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

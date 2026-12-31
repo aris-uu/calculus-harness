@@ -19,22 +19,26 @@ export function presetFromDemo(demo: Demo): Ratings {
     return result;
   };
   if (demo.activity === "school") {
-    if (demo.stage === "smp") return preset(1, 2);
-    return demo.stage === "sma" ? preset(1, 4) : preset(2, 4);
+    if (demo.stage === "smp") return preset(2, 3);
+    return demo.stage === "sma" ? preset(3, 5) : preset(4, 6);
   }
   if (demo.activity === "college") {
-    if (demo.stage === "other") return preset(1, 3);
-    return demo.stage === "calculus" ? preset(2, 5) : preset(1, 6);
+    if (demo.stage === "other") return preset(3, 4);
+    return demo.stage === "calculus" ? preset(4, 6) : preset(3, 6);
   }
-  if (demo.frequency === "long") return preset(0, 1);
+  if (demo.frequency === "long") {
+    return demo.stage === "post" ? preset(2, 3) : demo.stage === "degree" ? preset(1, 3) : preset(1, 2);
+  }
   const depth = { sma: 3, degree: 4, post: 5 }[demo.stage];
-  return demo.frequency === "often" ? preset(2, depth) : preset(1, depth - 1);
+  return demo.frequency === "often" ? preset(depth, Math.min(6, depth + 2)) : preset(depth - 1, Math.min(6, depth + 1));
 }
 
 const byStrand: Record<string, BandId> = {
   A: "frac", B: "alg", C: "fn", D: "trig", E: "fn", F: "alg",
   L: "diff", T: "diff", P: "diff", I: "int", X: "diff",
+  K: "int", W: "diff", S: "int", R: "trig", V: "trig", U: "diff", G: "int", N: "int",
 };
+const onboardingStrands = new Set(["A", "B", "C", "D", "E", "F", "L", "T", "P", "I", "X"]);
 export const area = (node: Skill) => node.strand === "X" && (node.id.endsWith("_int") || /^(int|integral|integration)$/.test(node.topic))
   ? "int" : byStrand[node.strand];
 const center: Record<BandId, number> = { frac: 1.7, alg: 3.2, fn: 3.5, trig: 3.6, diff: 5.6, int: 6.9 };
@@ -64,8 +68,8 @@ export class OnboardingController {
     this.g = g;
     this.seed = seed;
     this.ratings = { ...ratings };
-    const nodes = probeNodes(g, { calc: 1 });
-    this.engine = new Engine(nodes, g.combos, { seed, particles: 400 });
+    const nodes = probeNodes(g, { calc: 1 }).filter(n => onboardingStrands.has(n.strand));
+    this.engine = new Engine(nodes, g.combos.filter(c => c.uses.every(id => onboardingStrands.has(g.byId.get(id)?.strand ?? ""))), { seed, particles: 400 });
     this.opening = bands.find(b => ratings[b] === "unsure") ?? bands.findLast(b => ratings[b] === "can") ?? "frac";
 
     for (const item of [...nodes.filter(n => !isAtomic(n)), ...g.combos]) {

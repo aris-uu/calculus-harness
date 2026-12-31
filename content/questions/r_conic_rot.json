@@ -1,0 +1,132 @@
+{
+  "owner": "r_conic_rot",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa diskriminan irisan kerucut $#a#x^2+#b#xy+2y^2=1$?",
+      "params": {
+        "a": "3..6",
+        "b": "3..5"
+      },
+      "ans": "b*b-8*a",
+      "labels": [
+        "$\\Delta =$"
+      ],
+      "bad": {
+        "b-8*a": [
+          "",
+          "Kamu memakai koefisien $xy$ langsung. Di rumus diskriminan, berapa pangkatnya?"
+        ],
+        "b*b+8*a": [
+          "",
+          "Periksa tanda di depan $4AC$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca koefisien",
+          "line": "A=#a#,\\ B=#b#,\\ C=2",
+          "ask": "Berapa koefisien $x^2$, $xy$, dan $y^2$?",
+          "why": "Konstanta di ruas kanan tidak masuk ke diskriminan."
+        },
+        {
+          "do": "Masukkan ke rumus",
+          "line": "\\Delta=#b#^2-4\\cdot#a#\\cdot2",
+          "ask": "Bagaimana bentuk $B^2-4AC$ setelah angkanya masuk?",
+          "why": "Koefisien suku silang dikuadratkan."
+        },
+        {
+          "do": "Hitung selisih",
+          "line": "\\Delta=#b*b#-#8*a#=#b*b-8*a#",
+          "ask": "Berapa selisih kedua suku itu?",
+          "why": "Kerjakan pangkat dan perkalian sebelum pengurangan.",
+          "l": "\\Delta=",
+          "a": "b*b-8*a"
+        }
+      ],
+      "work": {
+        "vals": {
+          "B^2": "b*b",
+          "4AC": "8*a",
+          "\\Delta": "b*b-8*a"
+        }
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sumbu diputar agar suku silang pada $#a#x^2-#b#xy+2y^2=1$ hilang. Berapa $\\cot(2\\theta)$?",
+      "params": {
+        "a": "3..6",
+        "b": "3..5"
+      },
+      "ans": "(2-a)/b",
+      "labels": [
+        "$\\cot(2\\theta) =$"
+      ],
+      "bad": {
+        "(a-2)/b": [
+          "",
+          "Koefisien $xy$ ikut membawa tanda minus."
+        ],
+        "(2-a)/(2*b)": [
+          "",
+          "Angka dua mengalikan sudut. Penyebut rumusnya cukup $B$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca suku silang",
+          "line": "B=-#b#",
+          "ask": "Berapa koefisien $xy$ beserta tandanya?",
+          "why": "Bentuk umumnya memakai $+Bxy$.",
+          "l": "B=",
+          "a": "-b"
+        },
+        {
+          "do": "Kurangi koefisien kuadrat",
+          "line": "A-C=#a#-2=#a-2#",
+          "ask": "Berapa koefisien $x^2$ dikurangi koefisien $y^2$?",
+          "why": "Urutan pengurangan mengikuti rumus rotasi.",
+          "l": "A-C=",
+          "a": "a-2"
+        },
+        {
+          "do": "Bagi dengan $B$",
+          "line": "\\cot(2\\theta)=\\frac{#a-2#}{-#b#}=#(2-a)/b#",
+          "ask": "Berapa hasil bagi $(A-C)/B$?",
+          "why": "Dengan nilai ini, koefisien suku silang setelah rotasi menjadi nol.",
+          "l": "\\cot(2\\theta)=",
+          "a": "(2-a)/b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "B": "-b",
+          "A-C": "a-2",
+          "\\cot(2\\theta)": "(2-a)/b"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $#a#x^2+#2*a+1#xy+#a#y^2=1$, diketahui $\\Delta=#4*a+1#$. Apa jenis kurvanya dan sudut putar mana yang menghilangkan $xy$?",
+      "params": {
+        "a": "2..7"
+      },
+      "right": "Hiperbola, $45^\\circ$",
+      "wrongs": [
+        [
+          "Elips, $45^\\circ$",
+          "",
+          "Sudutnya cocok. Apa arti diskriminan positif?"
+        ],
+        [
+          "Hiperbola, $90^\\circ$",
+          "d_double",
+          "Yang perlu bernilai $90^\\circ$ adalah sudut ganda."
+        ]
+      ],
+      "msg": "Diskriminannya positif, jadi kurvanya hiperbola. Karena $A=C$, kita perlu $\\cot(2\\theta)=0$, misalnya $2\\theta=90^\\circ$."
+    }
+  ]
+}

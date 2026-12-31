@@ -1,0 +1,7 @@
+{
+  "skill": "u_lim2",
+  "idea": "Kalau dua lintasan memberi hasil berbeda, limitnya tidak ada. Untuk membuktikan limit di titik asal, kamu bisa pakai $x=r\\cos\\theta$ dan $y=r\\sin\\theta$ lalu cari batas yang berlaku untuk semua sudut. Fungsi kontinu kalau limitnya sama dengan nilai fungsi.",
+  "rule": "|f(x,y)-L|\\le Cr,\\quad r=\\sqrt{x^2+y^2}\\quad\\Longrightarrow\\quad \\lim_{(x,y)\\to(0,0)}f=L",
+  "trap": "Di kedua sumbu, $xy/(x^2+y^2)$ bernilai nol di luar titik asal. Di garis $y=x$ nilainya $1/2$, jadi dua hasil yang sama belum cukup.",
+  "ex": 1
+}

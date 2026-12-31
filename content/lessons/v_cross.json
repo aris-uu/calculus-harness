@@ -1,0 +1,7 @@
+{
+  "skill": "v_cross",
+  "idea": "Kalau kamu tahu dua vektor sisi yang berdekatan, kamu bisa mencari luas jajargenjang. Hasil kali silangnya tegak lurus pada kedua sisi, dan panjangnya sama dengan luas itu.",
+  "rule": "u\\times v=\\langle u_yv_z-u_zv_y,u_zv_x-u_xv_z,u_xv_y-u_yv_x\\rangle\\qquad L=\\|u\\times v\\|",
+  "trap": "Tanda kofaktor tengah negatif. Untuk $\\mathbf i\\times\\mathbf k$, komponen tengahnya $-1$, jadi hasilnya $-\\mathbf j$.",
+  "ex": 1
+}

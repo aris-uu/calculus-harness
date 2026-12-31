@@ -1,0 +1,7 @@
+{
+  "skill": "s_taylor",
+  "idea": "Untuk deret Taylor di pusat $a$, hitung nilai fungsi dan turunannya di $a$. Bagi turunan ke-$n$ dengan faktorial $n$ untuk mencari koefisien $(x-a)^n$. Kalau $a=0$, namanya deret Maclaurin.",
+  "rule": "P_N(x)=\\sum_{n=0}^N\\frac{f^{(n)}(a)}{\\operatorname{faktorial}(n)}(x-a)^n",
+  "trap": "Untuk $e^x$, turunan kedua di nol bernilai $1$. Koefisien $x^2$ adalah $1/2$ karena kamu masih harus membagi dengan faktorial dua.",
+  "ex": 1
+}

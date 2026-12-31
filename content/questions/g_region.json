@@ -1,0 +1,79 @@
+{
+  "owner": "g_region",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah $D$ ada di bawah parabola $y=#a#x^2$ dan di atas sumbu-$x$, dari $x=0$ sampai $x=#b#$. Berapa $\\iint_D x\\,dA$?",
+      "ans": "a*b**4/4",
+      "bad": {
+        "a*b**3/3": [
+          "i_area",
+          "Itu luas daerahnya. Tiap bagian luas masih dikali $x$."
+        ],
+        "a*b**4/2": [
+          "",
+          "Cek pangkat setelah $x$ dikali $#a#x^2$. Pangkat berapa yang jadi pembagi saat mencari antiturunan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih irisan tegak",
+          "line": "\\int_0^{#b#}\\int_0^{#a#x^2}x\\,dy\\,dx",
+          "ask": "Di mana irisan tegak mulai dan berakhir?",
+          "why": "Dari sumbu-$x$, irisan naik sampai parabola."
+        },
+        {
+          "do": "Integralkan terhadap $y$",
+          "line": "\\left[xy\\right]_0^{#a#x^2}",
+          "ask": "Apa antiturunan $x$ terhadap $y$?",
+          "why": "Nilai $x$ tetap sepanjang irisan."
+        },
+        {
+          "do": "Masukkan batas $y$",
+          "line": "x(#a#x^2)-0=#a#x^3",
+          "ask": "Berapa hasil integral dalam?",
+          "why": "Pangkat dijumlahkan saat mengalikan $x$ dengan $x^2$.",
+          "a": "a*x**3"
+        },
+        {
+          "do": "Integralkan terhadap $x$",
+          "line": "\\int_0^{#b#}#a#x^3\\,dx=\\left[\\frac{#a#x^4}{4}\\right]_0^{#b#}",
+          "ask": "Apa antiturunan $#a#x^3$?",
+          "why": "Naikkan pangkat menjadi empat, lalu bagi empat."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "\\frac{#a#\\cdot #b#^4}{4}-0=#a*b**4/4#",
+          "ask": "Berapa hasil integral luarnya?",
+          "why": "Nilai di batas bawah nol.",
+          "a": "a*b**4/4"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Segitiga dibatasi sumbu-$y$, garis $x+y=#a#$ dan sumbu-$x$. Untuk $0<y<#a#$, berapa batas $x$ pada irisan mendatar?",
+      "right": "$0\\le x\\le #a#-y$",
+      "wrongs": [
+        [
+          "$0\\le x\\le #a#+y$",
+          "",
+          "Dengan batas itu, irisan makin lebar ke atas. Padahal puncaknya di sumbu-$y$."
+        ],
+        [
+          "$#a#-y\\le x\\le #a#$",
+          "",
+          "Irisan ini mulai di garis miring lalu bergerak menjauhi sumbu-$y$."
+        ]
+      ],
+      "msg": "Dari $x=0$, kamu bergerak ke kanan sampai $x+y=#a#$.",
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "k_ibp",
+  "idea": "Kalau dua fungsi dikalikan, coba pilih $u$ yang lebih sederhana setelah diturunkan. Pastikan kamu bisa mencari $v$ dari $dv$.",
+  "rule": "\\int u\\,dv=uv-\\int v\\,du",
+  "trap": "Untuk $\\int xe^x\\,dx$, berhenti di $xe^x$ menyisakan suku tambahan $e^x$ saat dicek dengan turunan.",
+  "ex": 1
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "g_polar",
+  "idea": "Untuk cakram atau cincin, kamu bisa memakai jarak $r$ dari titik asal dan sudut $\\theta$. Ganti $x^2+y^2$ dengan $r^2$ dan sertakan faktor $r$ pada luas.",
+  "rule": "x=r\\cos\\theta,\\ y=r\\sin\\theta\\qquad dA=r\\,dr\\,d\\theta",
+  "trap": "Tanpa $r$, integral luas cakram berjari-jari $3$ memberi $6\\pi$. Luasnya $9\\pi$ karena panjang busur bertambah saat $r$ membesar.",
+  "ex": 1
+}

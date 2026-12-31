@@ -1,0 +1,93 @@
+{
+  "owner": "v_dot3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $u=\\langle#a#,2,#b#\\rangle$ dan $v=\\langle1,-2,2\\rangle$. Tentukan proyeksi vektor $u$ pada $v$.",
+      "params": {
+        "a": "3..6",
+        "b": "2..5"
+      },
+      "ans": [
+        "(a-4+2*b)/9",
+        "-2*(a-4+2*b)/9",
+        "2*(a-4+2*b)/9"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "bad": {
+        "(a-4+2*b)/3": [
+          "v_dot3",
+          "Ini proyeksi skalar. Untuk pengali $v$, bagi hasil kali titik dengan $\\|v\\|^2$."
+        ],
+        "a-4+2*b": [
+          "v_dot3",
+          "Hasil kali titik masih perlu dibagi dengan $v\\cdot v$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pasangkan komponen",
+          "line": "u\\cdot v=#a#-4+2(#b#)=#a-4+2*b#",
+          "ask": "Berapa hasil kali titiknya?",
+          "why": "Komponen kedua memberi $2(-2)=-4$.",
+          "l": "u\\cdot v=",
+          "a": "a-4+2*b",
+          "skill": "f_dot"
+        },
+        {
+          "do": "Hitung kuadrat panjang",
+          "line": "v\\cdot v=1+4+4=9",
+          "ask": "Berapa kuadrat panjang vektor tujuan?",
+          "why": "Proyeksi ini searah atau berlawanan arah dengan $v$.",
+          "l": "v\\cdot v=",
+          "a": "9"
+        },
+        {
+          "do": "Cari pengali",
+          "line": "c=\\dfrac{#a-4+2*b#}{9}=#(a-4+2*b)/9#",
+          "ask": "Berapa pengali $v$?",
+          "why": "Sisa $u-cv$ harus tegak lurus dengan $v$.",
+          "l": "c=",
+          "a": "(a-4+2*b)/9"
+        },
+        {
+          "do": "Kalikan tiap komponen",
+          "line": "cv=\\langle#(a-4+2*b)/9#,#-2*(a-4+2*b)/9#,#2*(a-4+2*b)/9#\\rangle",
+          "ask": "Apa hasil kali $c$ dengan $v$?",
+          "why": "Pengali yang sama berlaku untuk ketiga komponen.",
+          "boxes": "cv=\\langle[[(a-4+2*b)/9]],[[-2*(a-4+2*b)/9]],[[2*(a-4+2*b)/9]]\\rangle"
+        }
+      ],
+      "work": {
+        "vals": {
+          "u\\cdot v": "a-4+2*b",
+          "v\\cdot v": "9",
+          "c": "(a-4+2*b)/9"
+        }
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan tanda hasil kali titik dua vektor tak nol dengan sudut di antara keduanya.",
+      "pairs": [
+        [
+          "$u\\cdot v>0$",
+          "$0\\le\\theta<\\pi/2$"
+        ],
+        [
+          "$u\\cdot v=0$",
+          "$\\theta=\\pi/2$"
+        ],
+        [
+          "$u\\cdot v<0$",
+          "$\\pi/2<\\theta\\le\\pi$"
+        ]
+      ],
+      "msg": "Kedua panjang positif, jadi tanda hasil kali titik mengikuti tanda $\\cos\\theta$."
+    }
+  ]
+}

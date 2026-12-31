@@ -1,0 +1,71 @@
+{
+  "owner": "s_seq_lim",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diberikan $a_n=\\dfrac{#a#n+1}{#b#n+#c#}$. Berapa limit barisan ini saat $n\\to\\infty$?",
+      "ans": "a/b",
+      "bad": {
+        "b/a": [
+          "l_atinf",
+          "Cek urutannya. Koefisien mana yang ada di pembilang?"
+        ],
+        "1/c": [
+          "l_atinf",
+          "Kamu membagi dua konstanta. Apa yang terjadi pada keduanya setelah dibagi $n$?"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..6",
+        "c": "2..4"
+      },
+      "where": "a>b and (a>b*c or a<b*c)",
+      "steps": [
+        {
+          "do": "Bagi dengan $n$",
+          "line": "a_n=\\frac{#a#+1/n}{#b#+#c#/n}",
+          "ask": "Bagaimana bentuk pecahan setelah kedua bagian dibagi $n$?",
+          "why": "Membagi keduanya dengan bilangan yang sama menjaga nilai pecahan.",
+          "skill": "l_atinf"
+        },
+        {
+          "do": "Cari limit pecahan kecil",
+          "line": "\\frac1n\\to0,\\qquad\\frac{#c#}n\\to0",
+          "ask": "Ke mana kedua pecahan kecil itu mendekat?",
+          "why": "Pembilang tetap, sedangkan penyebut terus membesar.",
+          "skill": "l_atinf"
+        },
+        {
+          "do": "Hitung limitnya",
+          "line": "\\lim_{n\\to\\infty}a_n=\\frac{#a#+0}{#b#+0}=#a/b#",
+          "ask": "Berapa hasil bagi kedua limit?",
+          "why": "Limit penyebut tidak nol, jadi kamu boleh membagi kedua limit.",
+          "a": "a/b",
+          "l": "\\lim a_n="
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $a_n=\\dfrac{#a#\\sin n}{n}$, alasan mana yang membuktikan $a_n\\to0$?",
+      "right": "$-\\dfrac{#a#}n\\le a_n\\le\\dfrac{#a#}n$",
+      "wrongs": [
+        [
+          "$\\sin n\\to0$",
+          "s_seq_lim",
+          "Nilai sinus terus berayun saat $n$ bertambah."
+        ],
+        [
+          "$a_n$ terbatas",
+          "s_seq_lim",
+          "Barisan $(-1)^n$ juga terbatas. Apakah limitnya ada?"
+        ]
+      ],
+      "params": {
+        "a": "2..8"
+      },
+      "msg": "Kedua batas menuju nol, jadi teorema apit memberi limit yang sama untuk $a_n$."
+    }
+  ]
+}

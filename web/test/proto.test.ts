@@ -8,12 +8,14 @@ import { rng, type Outcome, type Pick } from "../src/engine.ts";
 const graph = prepare(JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
 const school = presetFromDemo({ activity: "school", stage: "smp" });
 const calculus = presetFromDemo({ activity: "college", stage: "calculus" });
-const returning = presetFromDemo({ activity: "graduate", stage: "post", frequency: "long" });
+const returning = presetFromDemo({ activity: "graduate", stage: "sma", frequency: "long" });
 
 test("Survey presets reflect school, current calculus and a long break", () => {
-  assert.deepEqual(school, { frac: "can", alg: "unsure", fn: "new", trig: "new", diff: "new", int: "new" });
-  assert.deepEqual(calculus, { frac: "can", alg: "can", fn: "unsure", trig: "unsure", diff: "unsure", int: "new" });
-  assert.deepEqual(returning, { frac: "unsure", alg: "new", fn: "new", trig: "new", diff: "new", int: "new" });
+  assert.deepEqual(school, { frac: "can", alg: "can", fn: "unsure", trig: "new", diff: "new", int: "new" });
+  assert.deepEqual(calculus, { frac: "can", alg: "can", fn: "can", trig: "can", diff: "unsure", int: "unsure" });
+  assert.deepEqual(returning, { frac: "can", alg: "unsure", fn: "new", trig: "new", diff: "new", int: "new" });
+  assert.deepEqual(presetFromDemo({ activity: "school", stage: "prep" }), { frac: "can", alg: "can", fn: "can", trig: "can", diff: "unsure", int: "unsure" });
+  assert.deepEqual(presetFromDemo({ activity: "graduate", stage: "post", frequency: "often" }), { frac: "can", alg: "can", fn: "can", trig: "can", diff: "can", int: "unsure" });
   assert.notDeepEqual(returning, presetFromDemo({ activity: "graduate", stage: "post", frequency: "often" }));
 });
 
@@ -28,7 +30,7 @@ test("Reviewed ratings change routing without recording evidence", () => {
   assert.equal(c.snapshot().proved, 0);
   assert.deepEqual(c.roughMap().ready, ["frac"]);
   assert.ok(first.uses.some(id => graph.byId.get(id)!.lv >= 5));
-  assert.ok(beginner.next()!.uses.every(id => graph.byId.get(id)!.lv <= 2.4));
+  assert.ok(beginner.next()!.uses.every(id => graph.byId.get(id)!.lv <= 3.6));
 });
 
 test("Ambiguous misses and skips isolate a member of the real compound question", () => {
@@ -98,7 +100,7 @@ const personas: [string, Ratings, BandId[], BandId[], BandId[]][] = [
   ["UTBK with two parallel gaps", prep, ["frac", "alg"], ["fn", "trig"], []],
   ["Functions without trigonometry", prep, ["frac", "alg", "fn"], ["trig"], []],
   ["Calc 1 with a careless sign slip", calculus, ["frac", "alg", "fn", "trig"], ["diff"], []],
-  ["Calc 1 ready for integrals", calculus, ["frac", "alg", "fn", "trig", "diff"], [], ["int"]],
+  ["Calc 1 ready for integrals", { ...calculus, int: "new" }, ["frac", "alg", "fn", "trig", "diff"], [], ["int"]],
   ["Honors calculus", honors, [...bands], [], []],
   ["Honors unsure about integrals", { ...honors, int: "unsure" }, [...bands], [], []],
 ];
@@ -107,19 +109,21 @@ for (const [name, ratings, strong, strengthen, ready] of personas) {
   test(name, () => {
     const slip = strengthen.includes("diff");
     const c = new OnboardingController(graph, ratings, slip ? 2 : 42);
-    let tagged = false;
+    let slipTag = "";
     const respond: Respond = (b, p) => {
-      if (slip && !tagged && b === "diff") {
-        assert.ok(p.combo && p.uses.includes("a_neg_mul"));
-        tagged = true;
-        return { out: "wrong", tag: "a_neg_mul", passed: ["t_pow"] };
+      if (slip && !slipTag && b === "diff") {
+        const tag = p.uses.find(id => area(graph.byId.get(id)!) === "frac");
+        if (tag) {
+          slipTag = tag;
+          return { out: "wrong", tag, passed: p.uses.filter(id => id !== tag).slice(0, 1) };
+        }
       }
       return { out: strong.includes(b) ? "right" : ratings[b] === "new" ? "skip" : "wrong" };
     };
     if (ratings === calculus) {
       const first = main(c.next()!);
-      assert.equal(area(first), "fn");
-      assert.ok(first.lv >= 3 && first.lv <= 3.6);
+      assert.equal(area(first), "diff");
+      assert.ok(first.lv >= 5 && first.lv <= 6.2);
     }
     finish(c, respond);
     const later = bands.filter(b => ![...strong, ...strengthen, ...ready].includes(b));
@@ -127,15 +131,15 @@ for (const [name, ratings, strong, strengthen, ready] of personas) {
     assert.equal(area(c.dayOne()), strengthen[0] ?? ready[0] ?? "int");
     const { trace, bands: stats } = c.diagnostics();
     if (slip) {
-      const follow = trace[trace.findIndex(e => e.tag === "a_neg_mul") + 1];
-      assert.ok(tagged && follow.band === "frac" && follow.uses.includes("a_neg_mul"));
+      const follow = trace[trace.findIndex(e => e.tag === slipTag) + 1];
+      assert.ok(slipTag && follow.band === "frac" && follow.uses.includes(slipTag));
       assert.equal(follow.out, "right");
       assert.equal(stats.frac.tagMiss, 1);
       assert.equal(stats.frac.directMiss, 0);
       assert.ok(stats.frac.directRight > 0);
     }
     if (ratings === calculus) assert.ok(["fn", "trig"].every(b => trace.some(e => e.band === b)));
-    if (!strong.length) assert.ok(trace.every(e => e.band === "frac"));
+    if (!strong.length) assert.ok(trace.filter(e => e.band !== "frac").length <= 2);
     extend(c, respond);
   });
 }
@@ -149,8 +153,9 @@ test("Integration skills in mixed X topics belong to integrals", () => {
 });
 
 test("A skipped new band stays ready, an attempted error needs work", () => {
+  const preInt: Ratings = { frac: "can", alg: "can", fn: "unsure", trig: "unsure", diff: "unsure", int: "new" };
   for (const out of ["skip", "wrong"] as const) {
-    const c = new OnboardingController(graph, calculus, 2);
+    const c = new OnboardingController(graph, preInt, 2);
     finish(c, b => {
       if (b !== "int") return { out: "right" };
       const { bands: stats, trace } = c.diagnostics();

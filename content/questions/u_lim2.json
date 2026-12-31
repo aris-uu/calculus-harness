@@ -1,0 +1,107 @@
+{
+  "owner": "u_lim2",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Untuk $f(x,y)=\\dfrac{#2*a#xy}{x^2+y^2}$, bandingkan lintasan $y=0$ dan $y=x$. Apa kesimpulanmu saat $(x,y)\\to(0,0)$?",
+      "right": "Limit tidak ada.",
+      "wrongs": [
+        [
+          "Limitnya $0$.",
+          "",
+          "Coba ganti kedua peubah dengan $x$."
+        ],
+        [
+          "Limitnya $#a#$.",
+          "",
+          "Di sepanjang sumbu-$x$, pembilangnya selalu nol."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Lewat sumbu x",
+          "line": "f(x,0)=\\frac{0}{x^2}=0",
+          "ask": "Berapa nilainya untuk $y=0$ dan $x$ tak nol?",
+          "why": "Faktor $y$ membuat pembilang nol."
+        },
+        {
+          "do": "Lewat diagonal",
+          "line": "f(x,x)=\\frac{#2*a#x^2}{2x^2}=#a#",
+          "ask": "Apa hasilnya di diagonal?",
+          "why": "Untuk $x$ tak nol, faktor $x^2$ bisa dicoret."
+        },
+        {
+          "do": "Bandingkan",
+          "line": "0\\ne #a#\\Rightarrow\\text{limit tidak ada}",
+          "ask": "Bisakah kedua hasil itu menuju satu nilai?",
+          "why": "Kedua lintasan menuju titik yang sama dengan nilai fungsi berbeda."
+        }
+      ],
+      "params": {
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Di luar titik asal, $f(x,y)=#b#+\\dfrac{#a#x^3}{x^2+y^2}$. Berapa $f(0,0)$ agar $f$ kontinu?",
+      "ans": "b",
+      "labels": [
+        "$f(0,0) =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..7"
+      },
+      "bad": {
+        "0": [
+          "",
+          "Pecahannya menuju nol. Masih ada suku tetap di depannya."
+        ],
+        "b+a": [
+          "",
+          "Setelah $r^3$ dibagi $r^2$, masih ada faktor $r$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ubah ke bentuk polar",
+          "line": "f=#b#+\\frac{#a#r^3\\cos^3\\theta}{r^2}",
+          "ask": "Bagaimana bentuk pecahan dalam $r$ dan sudutnya?",
+          "why": "Penyebutnya $r^2$ dan $x=r\\cos\\theta$.",
+          "skill": "f_polar"
+        },
+        {
+          "do": "Batasi selisih",
+          "line": "\\lvert f-#b#\\rvert=#a#r\\lvert\\cos^3\\theta\\rvert\\le #a#r",
+          "ask": "Seberapa besar selisihnya untuk sembarang sudut?",
+          "why": "Nilai mutlak kosinus paling besar $1$."
+        },
+        {
+          "do": "Samakan dengan limit",
+          "l": "f(0,0)=",
+          "a": "b",
+          "ask": "Nilai apa yang membuat fungsi kontinu?",
+          "why": "Saat $r\\to0$, batas $#a#r$ menuju nol dari arah mana pun."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Saat mendekati titik asal lewat kedua sumbu, nilai $f$ menuju $0$. Apa yang bisa kamu simpulkan tentang limit dua peubahnya?",
+      "right": "Jika limitnya ada, nilainya $0$.",
+      "wrongs": [
+        [
+          "Limitnya pasti $0$.",
+          "",
+          "Coba fungsi $xy/(x^2+y^2)$ di garis $y=x$."
+        ],
+        [
+          "Limitnya pasti tidak ada.",
+          "",
+          "Fungsi $x^2+y^2$ menuju nol dari semua arah."
+        ]
+      ],
+      "msg": "Dua lintasan sudah menentukan satu-satunya nilai yang mungkin. Lintasan lain masih bisa memberi hasil berbeda."
+    }
+  ]
+}

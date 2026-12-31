@@ -1,0 +1,196 @@
+{
+  "owner": "k_trigsub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int \\dfrac{#b#}{(#a**2#+x^2)^{3/2}}\\,dx$. Sertakan $+C$.",
+      "ans": "b*x/(a**2*U)+C",
+      "bad": {
+        "b*x/U+C": [
+          "k_trigsub",
+          "Pembilang dari $dx$ memberi $#a#$, sedangkan penyebut memberi $#a**3#$. Berapa hasil baginya?"
+        ],
+        "b*x/(a**2)+C": [
+          "k_trigsub",
+          "Dari $\\tan t=x/#a#$, hitung sisi miring sebelum menulis $\\sin t$."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "sqrt(a**2+x**2)"
+      },
+      "steps": [
+        {
+          "do": "Pilih tangen",
+          "line": "x=#a#\\tan t,\\quad \\lvert t\\rvert<\\pi/2",
+          "skill": "k_trigsub",
+          "ask": "Pilihan apa yang menghasilkan $1+\\tan^2t$?",
+          "why": "Dalam selang ini sekan positif."
+        },
+        {
+          "do": "Cari $dx$",
+          "line": "dx=#a#\\sec^2t\\,dt",
+          "skill": "t_trig4",
+          "ask": "Berapa turunan $x$ terhadap $t$?",
+          "why": "Turunan tangen adalah sekan kuadrat."
+        },
+        {
+          "do": "Ubah penyebut",
+          "line": "(#a**2#+x^2)^{3/2}=(#a**2#\\sec^2t)^{3/2}=#a**3#\\sec^3t",
+          "skill": "d_pyid2",
+          "ask": "Apa hasilnya setelah memakai identitas sekan?",
+          "why": "Akar dari $#a**2#\\sec^2t$ adalah $#a#\\sec t$, lalu dipangkatkan tiga."
+        },
+        {
+          "do": "Sederhanakan integral",
+          "line": "\\int\\frac{#a*b#\\sec^2t}{#a**3#\\sec^3t}\\,dt=#b/a**2#\\int\\cos t\\,dt",
+          "skill": "k_trigsub",
+          "ask": "Berapa sisa faktor sekan?",
+          "why": "Kebalikan sekan adalah kosinus."
+        },
+        {
+          "do": "Integralkan kosinus",
+          "line": "#b/a**2#\\sin t+C",
+          "skill": "p_anti_trig",
+          "ask": "Apa antiturunan $\\cos t$?",
+          "why": "Turunan sinus sama dengan kosinus."
+        },
+        {
+          "do": "Cari sinus",
+          "line": "\\sin t=\\frac{\\tan t}{\\sec t}=\\frac{x}{\\sqrt{#a**2#+x^2}}",
+          "skill": "k_trigsub",
+          "ask": "Bagaimana menulis $\\sin t$ dari tangen dan sekan?",
+          "why": "Bagi $x/#a#$ dengan $\\sqrt{#a**2#+x^2}/#a#$."
+        },
+        {
+          "do": "Tulis dalam $x$",
+          "line": "#b/a**2#\\frac{x}{\\sqrt{#a**2#+x^2}}+C",
+          "skill": "k_trigsub",
+          "ask": "Faktor apa yang mengalikan sinus tadi?",
+          "why": "Koefisien di depan sinus tetap sama.",
+          "a": "b*x/(a**2*U)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b/U**3",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $-#a#<x<#a#$, tentukan $\\int \\dfrac{#b#}{(#a**2#-x^2)^{3/2}}\\,dx$. Sertakan $+C$.",
+      "ans": "b*x/(a**2*U)+C",
+      "bad": {
+        "b*x/U+C": [
+          "k_trigsub",
+          "Penyebut memuat faktor $#a**3#$ dan $dx$ memberi $#a#$. Periksa koefisiennya."
+        ],
+        "b*asin(x/a)+C": [
+          "x_invtrig_int",
+          "Turunan jawabanmu punya penyebut berpangkat $\\frac12$. Di sini pangkatnya $\\frac32$."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "sqrt(a**2-x**2)"
+      },
+      "steps": [
+        {
+          "do": "Pilih sinus",
+          "line": "x=#a#\\sin t,\\quad -\\pi/2<t<\\pi/2",
+          "skill": "k_trigsub",
+          "ask": "Pilihan apa yang menghasilkan $1-\\sin^2t$?",
+          "why": "Pada selang ini kosinus positif."
+        },
+        {
+          "do": "Cari $dx$",
+          "line": "dx=#a#\\cos t\\,dt",
+          "skill": "t_sincos",
+          "ask": "Apa turunan $x$ terhadap $t$?",
+          "why": "Turunan sinus adalah kosinus."
+        },
+        {
+          "do": "Ubah penyebut",
+          "line": "(#a**2#-x^2)^{3/2}=(#a**2#\\cos^2t)^{3/2}=#a**3#\\cos^3t",
+          "skill": "d_pyid",
+          "ask": "Apa bentuk penyebut setelah substitusi?",
+          "why": "Pakai $1-\\sin^2t=\\cos^2t$ sebelum menarik akar."
+        },
+        {
+          "do": "Sederhanakan integral",
+          "line": "\\int\\frac{#a*b#\\cos t}{#a**3#\\cos^3t}\\,dt=#b/a**2#\\int\\sec^2t\\,dt",
+          "skill": "k_trigsub",
+          "ask": "Apa yang tersisa setelah satu kosinus dicoret?",
+          "why": "Kebalikan kuadrat kosinus adalah kuadrat sekan."
+        },
+        {
+          "do": "Integralkan sekan kuadrat",
+          "line": "#b/a**2#\\tan t+C",
+          "skill": "t_trig4",
+          "ask": "Fungsi apa yang turunannya $\\sec^2t$?",
+          "why": "Pola ini langsung cocok dengan turunan tangen."
+        },
+        {
+          "do": "Cari tangen",
+          "line": "\\tan t=\\frac{\\sin t}{\\cos t}=\\frac{x}{\\sqrt{#a**2#-x^2}}",
+          "skill": "k_trigsub",
+          "ask": "Berapa perbandingan sinus dan kosinus dalam $x$?",
+          "why": "Bagi $x/#a#$ dengan $\\sqrt{#a**2#-x^2}/#a#$."
+        },
+        {
+          "do": "Tulis dalam $x$",
+          "line": "#b/a**2#\\frac{x}{\\sqrt{#a**2#-x^2}}+C",
+          "skill": "k_trigsub",
+          "ask": "Apa hasilnya setelah mengganti tangen?",
+          "why": "Pengali di depan tangen tetap sama.",
+          "a": "b*x/(a**2*U)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b/U**3",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x>#a#$ dan $0<t<\\pi/2$, substitusi mana yang mengubah $\\sqrt{x^2-#a**2#}$ menjadi $#a#\\tan t$?",
+      "right": "$x=#a#\\sec t$",
+      "wrongs": [
+        [
+          "$x=#a#\\sin t$",
+          "k_trigsub",
+          "Nilai $x$ dengan pilihan ini tidak bisa melebihi $#a#$."
+        ],
+        [
+          "$x=#a#\\tan t$",
+          "d_pyid2",
+          "Di dalam akar muncul $\\tan^2t-1$, padahal kuadrat sekan sama dengan $\\tan^2t+1$."
+        ]
+      ],
+      "msg": "Identitas $\\sec^2t-1=\\tan^2t$ berlaku dan tangen positif di selang itu.",
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

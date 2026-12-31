@@ -1,0 +1,175 @@
+{
+  "owner": "k_trig_tansec",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #b#\\tan^{#n#}x\\sec^{4}x\\,dx$. Sertakan $+C$.",
+      "ans": "b*(U**(n+1)/(n+1)+U**(n+3)/(n+3))+C",
+      "bad": {
+        "b*(U**(n+1)/(n+1)-U**(n+3)/(n+3))+C": [
+          "d_pyid2",
+          "Cek identitas untuk $\\sec^2x$. Tanda apa yang menghubungkan kedua suku?"
+        ],
+        "b*U**(n+1)/(n+1)+C": [
+          "i_sub",
+          "Kamu sudah memakai $\\sec^2x\\,dx$. Faktor $\\sec^2x$ masih perlu diubah."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "tan(x)"
+      },
+      "steps": [
+        {
+          "do": "Sisihkan faktor",
+          "line": "#b#\\tan^{#n#}x\\sec^{4}x=#b#\\tan^{#n#}x\\,\\sec^2x\\,(\\sec^2x)",
+          "skill": "k_trig_tansec",
+          "ask": "Faktor mana yang kamu sisihkan untuk $du$ jika $u=\\tan x$?",
+          "why": "Setelah $\\sec^2x$ dipisahkan, masih ada $\\sec^2x$ yang bisa diubah dengan identitas trigonometri."
+        },
+        {
+          "do": "Pilih $u$",
+          "line": "u=\\tan x,\\quad du=\\sec^2x\\,dx",
+          "skill": "t_trig4",
+          "ask": "Berapa $du$ jika $u=\\tan x$?",
+          "why": "Seluruh faktor $\\sec^2x\\,dx$ bisa diganti dengan $du$."
+        },
+        {
+          "do": "Ubah kuadrat",
+          "line": "\\sec^2x=1+\\tan^2x=1+u^2",
+          "skill": "d_pyid2",
+          "ask": "Bagaimana menulis $\\sec^2x$ dalam $u$?",
+          "why": "Pakai $\\sec^2x-\\tan^2x=1$."
+        },
+        {
+          "do": "Kalikan dalam kurung",
+          "line": "#b#\\int u^{#n#}(1+u^2)\\,du=#b#\\int(u^{#n#}+u^{#n+2#})\\,du",
+          "skill": "i_sub",
+          "ask": "Apa dua suku setelah dikalikan?",
+          "why": "Saat dikalikan $u^2$, pangkat $u$ naik dua."
+        },
+        {
+          "do": "Integralkan tiap suku",
+          "line": "#b#\\left(\\frac{u^{#n+1#}}{#n+1#}+\\frac{u^{#n+3#}}{#n+3#}\\right)+C",
+          "skill": "p_anti",
+          "ask": "Berapa pangkat baru kedua suku?",
+          "why": "Setiap pangkat naik satu dan menjadi pembagi sukunya."
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "#b#\\left(\\frac{\\tan^{#n+1#}x}{#n+1#}+\\frac{\\tan^{#n+3#}x}{#n+3#}\\right)+C",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Setiap $u$ tadi mewakili $\\tan x$.",
+          "a": "b*(U**(n+1)/(n+1)+U**(n+3)/(n+3))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b*U**n*sec(x)**4",
+          "x"
+        ]
+      },
+      "params": {
+        "n": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #b#\\sec^{#n#}x\\tan^{3}x\\,dx$. Sertakan $+C$.",
+      "ans": "b*(U**(n+2)/(n+2)-U**n/n)+C",
+      "bad": {
+        "b*(U**(n+2)/(n+2)+U**n/n)+C": [
+          "d_pyid2",
+          "Cek identitas untuk $\\tan^2x$. Tanda apa yang menghubungkan kedua suku?"
+        ],
+        "b*(U**(n+3)/(n+3)-U**(n+1)/(n+1))+C": [
+          "t_trig4",
+          "Satu faktor $\\sec x$ sudah masuk ke $du$. Berapa pangkat yang tersisa?"
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "sec(x)"
+      },
+      "steps": [
+        {
+          "do": "Sisihkan faktor",
+          "line": "#b#\\sec^{#n#}x\\tan^{3}x=#b#\\sec^{#n-1#}x\\,\\tan^2x\\,(\\sec x\\tan x)",
+          "skill": "k_trig_tansec",
+          "ask": "Faktor mana yang kamu sisihkan untuk $du$ jika $u=\\sec x$?",
+          "why": "Ambil satu sekan dan satu tangen supaya sisa pangkat tangen genap."
+        },
+        {
+          "do": "Pilih $u$",
+          "line": "u=\\sec x,\\quad du=\\sec x\\tan x\\,dx",
+          "skill": "t_trig4",
+          "ask": "Berapa $du$ jika $u=\\sec x$?",
+          "why": "Seluruh faktor $\\sec x\\tan x\\,dx$ bisa diganti dengan $du$."
+        },
+        {
+          "do": "Ubah kuadrat",
+          "line": "\\tan^2x=\\sec^2x-1=u^2-1",
+          "skill": "d_pyid2",
+          "ask": "Bagaimana menulis $\\tan^2x$ dalam $u$?",
+          "why": "Pakai $\\sec^2x-\\tan^2x=1$."
+        },
+        {
+          "do": "Kalikan dalam kurung",
+          "line": "#b#\\int #u**(n-1)#(u^2-1)\\,du=#b#\\int(u^{#n+1#}-#u**(n-1)#)\\,du",
+          "skill": "i_sub",
+          "ask": "Apa dua suku setelah dikalikan?",
+          "why": "Saat dikalikan $u^2$, pangkat $u$ naik dua."
+        },
+        {
+          "do": "Integralkan tiap suku",
+          "line": "#b#\\left(\\frac{u^{#n+2#}}{#n+2#}-\\frac{u^{#n#}}{#n#}\\right)+C",
+          "skill": "p_anti",
+          "ask": "Berapa pangkat baru kedua suku?",
+          "why": "Setiap pangkat naik satu dan menjadi pembagi sukunya."
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "#b#\\left(\\frac{\\sec^{#n+2#}x}{#n+2#}-\\frac{\\sec^{#n#}x}{#n#}\\right)+C",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Setiap $u$ tadi mewakili $\\sec x$.",
+          "a": "b*(U**(n+2)/(n+2)-U**n/n)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b*U**n*tan(x)**3",
+          "x"
+        ]
+      },
+      "params": {
+        "n": "3..6",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $\\int\\tan^{#2*n#}x\\sec^{#2*b#}x\\,dx$, faktor mana yang bisa kamu ambil sebagai $du$ agar sisanya polinom dalam $\\tan x$?",
+      "right": "$\\sec^2x\\,dx$",
+      "wrongs": [
+        [
+          "$\\sec x\\tan x\\,dx$",
+          "t_trig4",
+          "Ini cocok untuk $u=\\sec x$. Masih ada sekan berpangkat ganjil."
+        ],
+        [
+          "$\\tan x\\,dx$",
+          "t_trig4",
+          "Turunan tangen adalah sekan kuadrat."
+        ]
+      ],
+      "msg": "Pangkat sekan yang tersisa genap, jadi semua pasangan sekan bisa diganti dengan $1+\\tan^2x$.",
+      "params": {
+        "n": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

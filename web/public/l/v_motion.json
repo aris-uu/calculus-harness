@@ -1,0 +1,1 @@
+{"idea":"Kalau kamu menurunkan posisi terhadap waktu, hasilnya vektor kecepatan. Panjang vektor itu adalah kelajuan. Turunkan kecepatan untuk mencari percepatan.","ex":"v_motion.1","rule":"v=r'(t)\\qquad \\|v\\|=\\sqrt{v_x^2+v_y^2+v_z^2}\\qquad a=v'(t)","trap":"Saat $v=\\langle-3,4,0\\rangle$, kelajuannya $5$. Menjumlahkan komponen langsung memberi $1$ dan mengabaikan arahnya."}

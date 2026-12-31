@@ -1,0 +1,163 @@
+{
+  "owner": "k_ratsub",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int \\dfrac{#b#x}{\\sqrt{x+#a#}}\\,dx$. Sertakan $+C$.",
+      "ans": "2*b*U**3/3-2*a*b*U+C",
+      "bad": {
+        "b*U**3/3-a*b*U+C": [
+          "t_diff",
+          "Cek turunan $u^2-#a#$. Ada faktor dua dari $dx$."
+        ],
+        "2*b*U**3/3+C": [
+          "k_ratsub",
+          "Jika $u^2=x+#a#$, berapa $x$ setelah $#a#$ dipindahkan?"
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "sqrt(x+a)"
+      },
+      "steps": [
+        {
+          "do": "Pilih akar",
+          "line": "u=\\sqrt{x+#a#}\\Rightarrow x=u^2-#a#",
+          "skill": "k_ratsub",
+          "ask": "Bagaimana menulis $x$ tanpa akar?",
+          "why": "Kuadratkan kedua ruas lalu kurangi dengan $#a#$."
+        },
+        {
+          "do": "Cari $dx$",
+          "line": "dx=2u\\,du",
+          "skill": "t_diff",
+          "ask": "Berapa turunan $x$ terhadap $u$?",
+          "why": "Suku tetap hilang saat diturunkan."
+        },
+        {
+          "do": "Coret faktor $u$",
+          "line": "\\int\\frac{#b#(u^2-#a#)}u\\,2u\\,du=#2*b#\\int(u^2-#a#)\\,du",
+          "skill": "k_ratsub",
+          "ask": "Faktor mana dari $dx$ yang habis dibagi penyebut?",
+          "why": "Akar di penyebut sama dengan $u$."
+        },
+        {
+          "do": "Integralkan polinom",
+          "line": "#2*b/3#u^3-#2*a*b#u+C",
+          "skill": "p_anti",
+          "ask": "Apa antiturunan kedua suku?",
+          "why": "Pangkat dua naik jadi tiga, sedangkan konstanta dikalikan $u$.",
+          "a": "2*b*u**3/3-2*a*b*u+C"
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "#2*b/3#(x+#a#)^{3/2}-#2*a*b#\\sqrt{x+#a#}+C",
+          "skill": "i_sub",
+          "ask": "Bagaimana menulis $u^3$ dalam $x$?",
+          "why": "Pangkat tiga dari akar sama dengan pangkat $\\frac32$.",
+          "a": "2*b*U**3/3-2*a*b*U+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b*x/U",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x>0$, tentukan $\\int \\dfrac{#b#}{\\sqrt{x}+#a#}\\,dx$. Sertakan $+C$.",
+      "ans": "2*b*U-2*a*b*log(U+a)+C",
+      "bad": {
+        "2*b*U+2*a*b*log(U+a)+C": [
+          "x_ln_pdiv",
+          "Agar $(u+#a#)$ menjadi $u$, kamu perlu mengurangi $#a#$."
+        ],
+        "b*log(U+a)+C": [
+          "t_diff",
+          "Apa yang terjadi pada faktor $2u$ dari $dx$?"
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "sqrt(x)"
+      },
+      "steps": [
+        {
+          "do": "Ganti akar",
+          "line": "u=\\sqrt{x},\\quad x=u^2,\\quad dx=2u\\,du",
+          "skill": "k_ratsub",
+          "ask": "Kalau $x=u^2$, berapa $dx$?",
+          "why": "Pilihan ini membuat penyebut linear dalam $u$."
+        },
+        {
+          "do": "Ganti semua bagian",
+          "line": "#2*b#\\int\\frac{u}{u+#a#}\\,du",
+          "skill": "i_sub",
+          "ask": "Apa pembilang setelah mengganti $dx$?",
+          "why": "Faktor $2u$ dari $dx$ dikalikan dengan $#b#$."
+        },
+        {
+          "do": "Bagi pembilang",
+          "line": "\\frac{u}{u+#a#}=\\frac{(u+#a#)-#a#}{u+#a#}=1-\\frac{#a#}{u+#a#}",
+          "skill": "x_ln_pdiv",
+          "ask": "Berapa sisa pembagian $u$ oleh $u+#a#$?",
+          "why": "Menambah lalu mengurangi $#a#$ membuat satu bagian sama dengan penyebut."
+        },
+        {
+          "do": "Integralkan kedua suku",
+          "line": "#2*b#u-#2*a*b#\\ln(u+#a#)+C",
+          "skill": "x_ln_int",
+          "ask": "Suku mana yang menghasilkan logaritma?",
+          "why": "Turunan $u+#a#$ adalah satu dan $u+#a#$ positif.",
+          "a": "2*b*u-2*a*b*log(u+a)+C"
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "#2*b#\\sqrt{x}-#2*a*b#\\ln(\\sqrt{x}+#a#)+C",
+          "skill": "i_sub",
+          "ask": "Apa hasilnya dalam $x$?",
+          "why": "Ganti kedua kemunculan $u$ dengan $\\sqrt{x}$.",
+          "a": "2*b*U-2*a*b*log(U+a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b/(U+a)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $\\int x\\sqrt[3]{#a#x+#b#}\\,dx$, pilihan mana yang membuat $x$ dan akar itu sekaligus menjadi polinom dalam $u$?",
+      "right": "$u=\\sqrt[3]{#a#x+#b#}$",
+      "wrongs": [
+        [
+          "$u=#a#x+#b#$",
+          "k_ratsub",
+          "Masih ada $\\sqrt[3]{u}$."
+        ],
+        [
+          "$u=\\sqrt{#a#x+#b#}$",
+          "k_ratsub",
+          "Akar pangkat tiga menjadi $\\sqrt[3]{u^2}$, jadi masih ada akar."
+        ]
+      ],
+      "msg": "Pangkatkan tiga untuk mendapat $x=(u^3-#b#)/#a#$, sedangkan akarnya langsung menjadi $u$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

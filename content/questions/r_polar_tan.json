@@ -1,0 +1,175 @@
+{
+  "owner": "r_polar_tan",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pada kurva $r=#a#+#b#\\sin\\theta$, berapa gradien garis singgung saat $\\theta=0$?",
+      "params": {
+        "a": "5..8",
+        "b": "2..4"
+      },
+      "ans": "a/b",
+      "labels": [
+        "$m =$"
+      ],
+      "bad": {
+        "b": [
+          "",
+          "Itu $r'(0)$. Untuk gradien, bandingkan laju perubahan $y$ dan $x$."
+        ],
+        "b/a": [
+          "r_param_tan",
+          "Perbandingannya terbalik. Koordinat mana yang berubah terhadap $x$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan jari-jari",
+          "line": "r'=#b#\\cos\\theta",
+          "ask": "Berapa $dr/d\\theta$?",
+          "why": "Turunan konstanta nol dan turunan sinus adalah kosinus.",
+          "l": "r'=",
+          "a": "b*cos(th)",
+          "skill": "t_sincos"
+        },
+        {
+          "do": "Masukkan sudut",
+          "line": "r(0)=#a#,\\quad r'(0)=#b#",
+          "ask": "Berapa jari-jari dan turunannya saat $\\theta=0$?",
+          "why": "Gunakan $\\sin 0=0$ dan $\\cos 0=1$."
+        },
+        {
+          "do": "Hitung laju $x$",
+          "line": "x'(0)=#b#\\cdot1-#a#\\cdot0=#b#",
+          "ask": "Berapa turunan $r\\cos\\theta$ di sudut itu?",
+          "why": "Aturan hasil kali memberi $x'=r'\\cos\\theta-r\\sin\\theta$.",
+          "l": "x'(0)=",
+          "a": "b",
+          "skill": "t_prod"
+        },
+        {
+          "do": "Hitung laju $y$",
+          "line": "y'(0)=#b#\\cdot0+#a#\\cdot1=#a#",
+          "ask": "Berapa turunan $r\\sin\\theta$ di sudut itu?",
+          "why": "Aturan hasil kali memberi $y'=r'\\sin\\theta+r\\cos\\theta$.",
+          "l": "y'(0)=",
+          "a": "a",
+          "skill": "t_prod"
+        },
+        {
+          "do": "Bagi kedua laju",
+          "line": "m=\\frac{y'(0)}{x'(0)}=#a/b#",
+          "ask": "Berapa gradiennya?",
+          "why": "Kedua laju memakai parameter yang sama.",
+          "l": "m=",
+          "a": "a/b",
+          "skill": "r_param_tan"
+        }
+      ],
+      "work": {
+        "vals": {
+          "r": "a+b*sin(th)",
+          "r'": "b*cos(th)",
+          "x'(0)": "b",
+          "y'(0)": "a",
+          "m": "a/b"
+        }
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Kurva $r=#a#\\cos\\theta$ ditelusuri dari $\\theta=0$ sampai $\\theta=\\pi/#b#$. Berapa panjang busurnya?",
+      "params": {
+        "a": "3..6",
+        "b": "2..4"
+      },
+      "ans": "a*pi/b",
+      "labels": [
+        "$L =$"
+      ],
+      "bad": {
+        "a*a*pi/b": [
+          "",
+          "Kamu mengintegralkan kuadrat kelajuan. Ambil akarnya dulu."
+        ],
+        "a*pi": [
+          "",
+          "Itu panjang satu putaran penuh kurva ini. Periksa batas akhirnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan jari-jari",
+          "line": "r'=-#a#\\sin\\theta",
+          "ask": "Berapa turunan $r$ terhadap sudut?",
+          "why": "Turunan kosinus adalah negatif sinus.",
+          "l": "r'=",
+          "a": "-a*sin(th)",
+          "skill": "t_sincos"
+        },
+        {
+          "do": "Jumlahkan kuadrat",
+          "line": "r^2+(r')^2=#a*a#(\\cos^2\\theta+\\sin^2\\theta)=#a*a#",
+          "ask": "Berapa jumlah kuadrat jari-jari dan turunannya?",
+          "why": "Jumlah kuadrat sinus dan kosinus selalu satu.",
+          "l": "r^2+(r')^2=",
+          "a": "a*a",
+          "skill": "d_pyid"
+        },
+        {
+          "do": "Ambil akar",
+          "line": "\\frac{ds}{d\\theta}=\\sqrt{#a*a#}=#a#",
+          "ask": "Berapa panjang busur per radian?",
+          "why": "Kelajuan adalah akar positif dari jumlah kuadrat tadi.",
+          "l": "\\frac{ds}{d\\theta}=",
+          "a": "a",
+          "skill": "i_arc_param"
+        },
+        {
+          "do": "Integralkan kelajuan",
+          "line": "L=\\int_0^{\\pi/#b#}#a#\\,d\\theta=\\left[#a#\\theta\\right]_0^{\\pi/#b#}",
+          "ask": "Apa antiturunan kelajuan pada selang ini?",
+          "why": "Kelajuannya tetap sepanjang busur."
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "L=#a#\\cdot\\frac{\\pi}{#b#}-0=#a*pi/b#",
+          "ask": "Berapa panjang busurnya?",
+          "why": "Nilai antiturunan di batas bawah nol.",
+          "l": "L=",
+          "a": "a*pi/b",
+          "skill": "i_ftc2"
+        }
+      ],
+      "work": {
+        "vals": {
+          "r": "a*cos(th)",
+          "r'": "-a*sin(th)",
+          "r^2+(r')^2": "a*a",
+          "L": "a*pi/b"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di suatu sudut, kurva polar punya $r=#a#$ dan $r'=0$. Apa arah garis singgungnya terhadap garis dari kutub ke titik itu?",
+      "params": {
+        "a": "2..8"
+      },
+      "right": "Tegak lurus",
+      "wrongs": [
+        [
+          "Sejajar",
+          "",
+          "Saat $r'=0$, jarak dari kutub sesaat tidak berubah."
+        ],
+        [
+          "Tidak ada garis singgung",
+          "",
+          "Cek kelajuannya. Nilainya $\\sqrt{#a*a#+0}$, jadi titik tetap bergerak."
+        ]
+      ],
+      "msg": "Saat $r'=0$, vektor singgungnya $#a#(-\\sin\\theta,\\cos\\theta)$. Vektor ini tegak lurus terhadap $(\\cos\\theta,\\sin\\theta)$."
+    }
+  ]
+}

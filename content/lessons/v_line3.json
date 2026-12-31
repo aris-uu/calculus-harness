@@ -1,0 +1,7 @@
+{
+  "skill": "v_line3",
+  "idea": "Untuk menentukan garis, kamu perlu satu titik dan satu vektor arah tak nol. Dari dua titik, ambil selisihnya sebagai arah. Untuk garis singgung, pakai turunan kurva jika turunannya tak nol.",
+  "rule": "X=P+s(Q-P)\\qquad X=r(t_0)+s\\,r'(t_0)",
+  "trap": "Kalau arah garis $\\langle2,0,3\\rangle$ dan titiknya $(1,4,5)$, maka $y=4$ sepanjang garis. Komponen arah nol tidak berarti $y=0$.",
+  "ex": 1
+}

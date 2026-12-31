@@ -1,0 +1,7 @@
+{
+  "skill": "v_curv",
+  "idea": "Saat kelajuan $s$ positif, $T$ adalah vektor satuan searah kecepatan. Saat lintasan membelok, normal satuan $N$ searah perubahan $T$. Komponen $a_T$ mengubah kelajuan dan $a_N$ membelokkan arah gerak.",
+  "rule": "s=\\|v\\|\\qquad T=\\dfrac v s\\qquad N=\\dfrac{T'}{\\|T'\\|}\\qquad a=a_TT+a_NN\\qquad a_T=\\dfrac{v\\cdot a}{s}\\qquad a_N=\\dfrac{\\|v\\times a\\|}{s}\\qquad \\kappa=\\dfrac{a_N}{s^2}",
+  "trap": "Saat $s=3$ dan $a_N=6$, kelengkungan $\\kappa=6/9=2/3$. Membagi dengan $3$ saja memberi $2$, yaitu laju perubahan arah per satuan waktu.",
+  "ex": 1
+}

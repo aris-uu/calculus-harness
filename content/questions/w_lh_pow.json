@@ -1,0 +1,184 @@
+{
+  "owner": "w_lh_pow",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to0^+}(1+#a#x)^{#b#/x}$.",
+      "ans": "exp(a*b)",
+      "bad": {
+        "a*b": [
+          "w_lh_pow",
+          "Itu limit $\\ln y$. Berapa limit $y$?"
+        ],
+        "exp(b)": [
+          "x_ln_d",
+          "Saat menurunkan $\\ln(1+#a#x)$, sertakan turunan $1+#a#x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Beri nama",
+          "line": "y=(1+#a#x)^{#b#/x}",
+          "ask": "Bentuk mana yang akan kamu logaritmakan?",
+          "why": "Basisnya positif untuk $x$ cukup dekat dengan nol."
+        },
+        {
+          "do": "Ambil logaritma",
+          "line": "\\ln y=\\dfrac{#b#\\ln(1+#a#x)}x",
+          "ask": "Berapa $\\ln y$ setelah pangkatnya turun?",
+          "why": "Aturan $\\ln(u^v)=v\\ln u$ mengubah pangkat menjadi faktor.",
+          "skill": "e_log_pow",
+          "a": "b*log(1+a*x)/x",
+          "l": "\\ln y="
+        },
+        {
+          "do": "Cek bentuknya",
+          "line": "\\dfrac{#b#\\ln1}{0}\\ \\leadsto\\ \\dfrac00",
+          "ask": "Apa bentuk limit pecahan ini?",
+          "why": "$\\ln 1=0$, jadi pembilangnya juga menuju nol.",
+          "skill": "l_form"
+        },
+        {
+          "do": "Pakai aturan L’Hôpital",
+          "line": "\\lim_{x\\to0^+}\\ln y=\\lim_{x\\to0^+}\\dfrac{#a*b#}{1+#a#x}",
+          "ask": "Apa limit hasil bagi turunannya?",
+          "why": "Turunan logaritmanya $\\frac{#a#}{1+#a#x}$ dan turunan $x$ adalah $1$.",
+          "skill": "w_lh_00"
+        },
+        {
+          "do": "Masukkan nol",
+          "line": "\\lim_{x\\to0^+}\\ln y=\\dfrac{#a*b#}{1+0}=#a*b#",
+          "ask": "Berapa limit logaritmanya?",
+          "why": "Penyebutnya menuju $1$.",
+          "skill": "l_subst",
+          "a": "a*b",
+          "l": "\\lim_{x\\to0^+}\\ln y="
+        },
+        {
+          "do": "Cari limit semula",
+          "line": "\\lim_{x\\to0^+}y=e^{#a*b#}",
+          "ask": "Berapa limit $y$?",
+          "why": "Karena $y=e^{\\ln y}$ dan fungsi eksponensial kontinu, gunakan limit tadi sebagai pangkat.",
+          "a": "exp(a*b)",
+          "l": "\\lim_{x\\to0^+}y="
+        }
+      ],
+      "work": {
+        "vals": {
+          "y": "(1+a*x)**(b/x)",
+          "\\ln y": "b*log(1+a*x)/x"
+        },
+        "limit": [
+          "(1+a*x)**(b/x)",
+          "x",
+          "0",
+          "+"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $y=(#a#x)^{#b#x}$ saat $x\\to 0^+$, berapa limit $y$?",
+      "right": "$1$",
+      "wrongs": [
+        [
+          "$0$",
+          "w_lh_pow",
+          "Yang menuju nol adalah $\\ln y$. Hitung $e^0$."
+        ],
+        [
+          "$e^{#b#}$",
+          "w_lh_pow",
+          "Cek apakah $\\ln y$ benar-benar menuju $#b#$."
+        ]
+      ],
+      "msg": "Limit $\\ln y$ adalah $0$, jadi $y\\to e^0=1$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "steps": [
+        {
+          "do": "Ambil logaritma",
+          "line": "\\ln y=\\dfrac{#b#\\ln(#a#x)}{1/x}",
+          "ask": "Bagaimana menulis logaritmanya sebagai pecahan?",
+          "why": "$#a#x\\to0^+$ dan $#b#x\\to0$. Turunkan pangkat menjadi faktor.",
+          "skill": "e_log_pow"
+        },
+        {
+          "do": "Pakai aturan L’Hôpital",
+          "line": "\\lim_{x\\to 0^+}\\ln y=\\lim_{x\\to 0^+}\\dfrac{#b#/x}{-1/x^2}",
+          "ask": "Apa limit hasil bagi turunannya?",
+          "why": "Pembilang dan penyebut sama-sama tak terbatas. Turunan $\\ln(#a#x)$ adalah $1/x$.",
+          "skill": "w_lh_inf"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "\\dfrac{#b#/x}{-1/x^2}=-#b#x\\to0",
+          "ask": "Ke mana pecahan ini menuju?",
+          "why": "Bagi pembilang dengan turunan penyebut, lalu ambil limitnya."
+        },
+        {
+          "do": "Cari limit semula",
+          "line": "y=e^{\\ln y}\\to e^0=1",
+          "ask": "Ke mana $y$ menuju?",
+          "why": "Fungsi eksponensial kontinu di $0$."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $y=(#a#x)^{#b#/x}$ saat $x\\to \\infty$, berapa limit $y$?",
+      "right": "$1$",
+      "wrongs": [
+        [
+          "$0$",
+          "w_lh_pow",
+          "Yang menuju nol adalah $\\ln y$. Hitung $e^0$."
+        ],
+        [
+          "$e^{#b#}$",
+          "w_lh_pow",
+          "Cek apakah $\\ln y$ benar-benar menuju $#b#$."
+        ]
+      ],
+      "msg": "Limit $\\ln y$ adalah $0$, jadi $y\\to e^0=1$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "steps": [
+        {
+          "do": "Ambil logaritma",
+          "line": "\\ln y=\\dfrac{#b#\\ln(#a#x)}x",
+          "ask": "Bagaimana menulis logaritmanya sebagai pecahan?",
+          "why": "$#a#x\\to\\infty$ dan $#b#/x\\to0$. Turunkan pangkat menjadi faktor.",
+          "skill": "e_log_pow"
+        },
+        {
+          "do": "Pakai aturan L’Hôpital",
+          "line": "\\lim_{x\\to \\infty}\\ln y=\\lim_{x\\to \\infty}\\dfrac{#b#/x}1",
+          "ask": "Apa limit hasil bagi turunannya?",
+          "why": "Pembilang dan penyebut sama-sama tak terbatas. Turunan $\\ln(#a#x)$ adalah $1/x$.",
+          "skill": "w_lh_inf"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "\\dfrac{#b#/x}1=\\dfrac{#b#}x\\to0",
+          "ask": "Ke mana pecahan ini menuju?",
+          "why": "Bagi pembilang dengan turunan penyebut, lalu ambil limitnya."
+        },
+        {
+          "do": "Cari limit semula",
+          "line": "y=e^{\\ln y}\\to e^0=1",
+          "ask": "Ke mana $y$ menuju?",
+          "why": "Fungsi eksponensial kontinu di $0$."
+        }
+      ]
+    }
+  ]
+}

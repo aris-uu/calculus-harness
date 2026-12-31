@@ -1,0 +1,164 @@
+{
+  "owner": "k_ibp",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int (#a#x+#b#)e^x\\,dx$. Sertakan $+C$.",
+      "ans": "(U-a)*exp(x)+C",
+      "bad": {
+        "U*exp(x)+C": [
+          "k_ibp",
+          "Ini baru $uv$. Berapa integral yang masih harus dikurangi?"
+        ],
+        "(U+a)*exp(x)+C": [
+          "k_ibp",
+          "Cek tanda di depan $\\int v\\,du$."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "a*x+b"
+      },
+      "steps": [
+        {
+          "do": "Pilih kedua bagian",
+          "line": "u=#a#x+#b#,\\quad dv=e^x\\,dx",
+          "skill": "k_ibp",
+          "ask": "Faktor mana yang turunannya konstan?",
+          "why": "Turunan fungsi linear membuat integral berikutnya lebih pendek."
+        },
+        {
+          "do": "Cari $du$ dan $v$",
+          "line": "du=#a#\\,dx,\\quad v=e^x",
+          "skill": "k_ibp",
+          "ask": "Apa turunan $u$ dan antiturunan $e^x$?",
+          "why": "Konstanta $#b#$ hilang saat diturunkan, sedangkan turunan $e^x$ tetap $e^x$."
+        },
+        {
+          "do": "Pakai rumus parsial",
+          "line": "(#a#x+#b#)e^x-#a#\\int e^x\\,dx",
+          "skill": "k_ibp",
+          "ask": "Apa yang dikurangi dari $uv$?",
+          "why": "Faktor $#a#$ dari $du$ bisa keluar dari integral."
+        },
+        {
+          "do": "Gabungkan suku",
+          "line": "(#a#x+#b#)e^x-#a#e^x+C",
+          "skill": "x_exp_int",
+          "ask": "Berapa hasil integral sisanya?",
+          "why": "Kedua suku punya faktor $e^x$.",
+          "a": "(U-a)*exp(x)+C"
+        },
+        {
+          "do": "Keluarkan $e^x$",
+          "line": "(#a#x+#b-a#)e^x+C",
+          "a": "(U-a)*exp(x)+C",
+          "skill": "k_ibp",
+          "ask": "Berapa suku tetap di dalam kurung?",
+          "why": "Koefisien $e^x$ yang tidak memuat $x$ adalah $#b#-#a#$."
+        }
+      ],
+      "work": {
+        "integral": [
+          "U*exp(x)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $x>0$, tentukan $\\int x^{#a#}\\ln(#b#x)\\,dx$. Sertakan $+C$.",
+      "ans": "V*log(b*x)-V/(a+1)+C",
+      "bad": {
+        "V*log(b*x)+C": [
+          "k_ibp",
+          "Hasil kali $uv$ masih perlu dikurangi dengan integral $v\\,du$."
+        ],
+        "V*log(b*x)-V+C": [
+          "p_anti",
+          "Saat mengintegralkan $x^{#a#}$ untuk kedua kalinya, kamu perlu membagi lagi dengan $#a+1#$."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "V": "x**(a+1)/(a+1)"
+      },
+      "steps": [
+        {
+          "do": "Pilih logaritma",
+          "line": "u=\\ln(#b#x),\\quad dv=x^{#a#}\\,dx",
+          "skill": "k_ibp",
+          "ask": "Faktor mana yang turunannya berupa pecahan?",
+          "why": "Turunan logaritma akan mengurangi pangkat $x$ di suku kedua."
+        },
+        {
+          "do": "Cari $du$",
+          "line": "du=\\frac{#b#}{#b#x}\\,dx=\\frac{dx}{x}",
+          "skill": "x_ln_d",
+          "ask": "Berapa turunan $\\ln(#b#x)$?",
+          "why": "Faktor $#b#$ dari aturan rantai habis dibagi $#b#$ di penyebut."
+        },
+        {
+          "do": "Integralkan pangkat",
+          "line": "v=\\frac{x^{#a+1#}}{#a+1#}",
+          "skill": "p_anti",
+          "ask": "Berapa $v$ jika $dv=x^{#a#}\\,dx$?",
+          "why": "Naikkan pangkat satu lalu bagi dengan pangkat baru.",
+          "a": "V",
+          "l": "v="
+        },
+        {
+          "do": "Pakai rumus parsial",
+          "line": "\\frac{x^{#a+1#}\\ln(#b#x)}{#a+1#}-\\frac1{#a+1#}\\int x^{#a#}\\,dx",
+          "skill": "k_ibp",
+          "ask": "Apa yang tersisa dalam $v\\,du$?",
+          "why": "Satu faktor $x$ habis dibagi $x$ dari $du$."
+        },
+        {
+          "do": "Integralkan sisanya",
+          "line": "\\frac{x^{#a+1#}\\ln(#b#x)}{#a+1#}-\\frac{x^{#a+1#}}{#(a+1)**2#}+C",
+          "skill": "p_anti",
+          "ask": "Berapa penyebut suku kedua sekarang?",
+          "why": "Faktor $\\frac1{#a+1#}$ muncul dua kali.",
+          "a": "V*log(b*x)-V/(a+1)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "x**a*log(b*x)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $\\int x^{#a#}\\cos(#b#x)\\,dx$, pilihan $u$ mana yang langsung menurunkan derajat polinom dalam integral berikutnya?",
+      "right": "$u=x^{#a#}$",
+      "wrongs": [
+        [
+          "$u=\\cos(#b#x)$",
+          "k_ibp",
+          "Kalau $dv=x^{#a#}\\,dx$, pangkat $x$ justru naik."
+        ],
+        [
+          "$u=x^{#a#}\\cos(#b#x)$",
+          "t_prod",
+          "Turunan hasil kali ini masih memuat $x^{#a#}$ dan nanti dikalikan $v=x$."
+        ]
+      ],
+      "msg": "Turunan $x^{#a#}$ berpangkat $#a-1#$, sedangkan antiturunan kosinus tetap berupa fungsi trigonometri.",
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      }
+    }
+  ]
+}

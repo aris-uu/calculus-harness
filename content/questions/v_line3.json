@@ -1,0 +1,86 @@
+{
+  "owner": "v_line3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Garis $X=P+s\\,d$ melalui $P=(#a#,-2,3)$ dan $Q=(-#b#,1,0)$. Jika $X=Q$ saat $s=1$, berapa komponen $d$?",
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      },
+      "ans": [
+        "-b-a",
+        "3",
+        "-3"
+      ],
+      "labels": [
+        "$d_x =$",
+        "$d_y =$",
+        "$d_z =$"
+      ],
+      "bad": {
+        "a+b": [
+          "v_line3",
+          "Itu arah dari $Q$ ke $P$. Mulai dari $P$ saat $s=0$."
+        ],
+        "-b": [
+          "v_line3",
+          "Ini nilai $x$ di titik akhir. Kurangi dengan nilai awal."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Masukkan parameter",
+          "line": "Q=P+1\\cdot d",
+          "ask": "Apa persamaan garis saat mencapai $Q$?",
+          "why": "Nilai parameter sudah ditentukan sehingga panjang langkahnya juga tetap."
+        },
+        {
+          "do": "Pisahkan vektor arah",
+          "line": "d=Q-P",
+          "ask": "Apa yang harus kamu kurangi dari kedua ruas?",
+          "why": "Selisih titik akhir dan awal memberi perpindahan."
+        },
+        {
+          "do": "Kurangi tiap komponen",
+          "line": "d=\\langle-#b#-#a#,1-(-2),0-3\\rangle",
+          "ask": "Bagaimana bentuk selisihnya?",
+          "why": "Pasangkan nilai pada sumbu yang sama.",
+          "skill": "f_vec"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "d=\\langle#-b-a#,3,-3\\rangle",
+          "ask": "Berapa ketiga komponen akhirnya?",
+          "why": "Mengurangi $-2$ sama dengan menambah $2$.",
+          "boxes": "d=\\langle[[-b-a]],[[3]],[[-3]]\\rangle"
+        }
+      ],
+      "work": {
+        "vals": {
+          "d_x": "-b-a",
+          "d_y": "3",
+          "d_z": "-3"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $t=1$, kurva melalui $P=(1,2,3)$ dengan $r'(1)=\\langle2,0,-1\\rangle$. Garis mana yang menyinggung kurva di $P$?",
+      "right": "$X=P+s\\langle-4,0,2\\rangle$",
+      "msg": "Arah garis ini $-2r'(1)$. Mengganti arah dengan kelipatan tak nol tetap memberi garis yang sama.",
+      "wrongs": [
+        [
+          "$X=P+s\\langle2,0,1\\rangle$",
+          "v_line3",
+          "Hanya tanda komponen terakhir yang berubah, jadi kedua arah tidak sejajar."
+        ],
+        [
+          "$X=P+s\\langle1,2,3\\rangle$",
+          "v_line3",
+          "Posisi $P$ menentukan titik yang dilalui. Arah singgung berasal dari turunan."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"idea":"Pada persegi panjang $R=[a,b]\\times[c,d]$, kamu bisa memilih urutan untuk fungsi kontinu. Kalau urutannya $dy\\,dx$, hitung terhadap $y$ dulu sambil menganggap $x$ tetap.","ex":"g_rect.1","rule":"\\iint_R f\\,dA=\\int_a^b\\int_c^d f(x,y)\\,dy\\,dx","trap":"Saat menghitung $\\int_0^3 x\\,dy$, hasilnya $3x$. Kalau kamu dapat $x^2/2$, kamu memakai $dx$."}

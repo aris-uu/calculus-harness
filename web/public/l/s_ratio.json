@@ -1,0 +1,1 @@
+{"idea":"Untuk suku positif, cari limit rasio $a_{n+1}/a_n$ atau akar $\\sqrt[n]{a_n}$. Sebut limitnya $L$. Kalau $L=1$, gunakan uji lain.","ex":"s_ratio.1","rule":"\\begin{aligned}L<1&\\qquad\\text{konvergen}\\\\L>1&\\qquad\\text{divergen}\\end{aligned}","trap":"Untuk $1/n^2$, rasio suku berurutan menuju $1$. Deretnya tetap konvergen karena $p=2$."}

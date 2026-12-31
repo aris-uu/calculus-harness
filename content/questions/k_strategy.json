@@ -1,0 +1,120 @@
+{
+  "owner": "k_strategy",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #2*b#x^3e^{x^2+#a#}\\,dx$. Sertakan $+C$.",
+      "ans": "b*(x**2-1)*exp(x**2+a)+C",
+      "bad": {
+        "b*exp(x**2+a)+C": [
+          "i_sub",
+          "Substitusi hanya memakai $2x\\,dx$. Faktor $x^2$ masih perlu dihitung."
+        ],
+        "b*x**2*exp(x**2+a)+C": [
+          "k_ibp",
+          "Ini baru hasil kali pada parsial. Integral apa yang perlu dikurangi?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Pisahkan faktor",
+          "line": "#b#\\int x^2 e^{x^2+#a#}(2x\\,dx)",
+          "skill": "k_strategy",
+          "ask": "Bagian mana yang cocok dengan turunan pangkat pada $e$?",
+          "why": "Menulis $x^3=x^2\\cdot x$ membuat faktor $2x$ terlihat."
+        },
+        {
+          "do": "Ganti pangkat",
+          "line": "u=x^2+#a#,\\quad du=2x\\,dx,\\quad x^2=u-#a#",
+          "skill": "i_sub",
+          "ask": "Apa pengganti $x^2$ dan $2x\\,dx$?",
+          "why": "Pilihan ini mengubah pangkat pada $e$ sekaligus menghilangkan faktor $2x$."
+        },
+        {
+          "do": "Tulis integral baru",
+          "line": "#b#\\int (u-#a#)e^u\\,du",
+          "skill": "i_sub",
+          "ask": "Bentuk apa yang tersisa setelah substitusi?",
+          "why": "Sekarang ada hasil kali fungsi linear dan eksponensial."
+        },
+        {
+          "do": "Pakai parsial",
+          "line": "#b#\\left((u-#a#)e^u-\\int e^u\\,du\\right)",
+          "skill": "k_ibp",
+          "ask": "Faktor mana yang perlu diturunkan supaya tinggal konstanta?",
+          "why": "Turunan $u-#a#$ adalah satu, sedangkan antiturunan $e^u$ tetap $e^u$."
+        },
+        {
+          "do": "Gabungkan suku",
+          "line": "#b#(u-#a#-1)e^u+C",
+          "skill": "x_exp_int",
+          "ask": "Apa hasilnya setelah mengurangi antiturunan $e^u$?",
+          "why": "Kedua suku punya faktor $e^u$."
+        },
+        {
+          "do": "Ganti kembali $u$",
+          "line": "#b#(x^2-1)e^{x^2+#a#}+C",
+          "skill": "i_sub",
+          "ask": "Apa pengganti $u-#a#$?",
+          "why": "Dari substitusi awal, $u-#a#=x^2$.",
+          "a": "b*(x**2-1)*exp(x**2+a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "2*b*x**3*exp(x**2+a)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $\\int\\dfrac{x}{x^2+#a+b#x+#a*b#}\\,dx$, langkah mana yang langsung memberi dua pecahan berpenyebut linear?",
+      "right": "Faktorkan menjadi $(x+#a#)(x+#b#)$ lalu pakai pecahan parsial.",
+      "wrongs": [
+        [
+          "Ganti penyebut dengan $u$ dan pakai $du=x\\,dx$.",
+          "i_sub",
+          "Turunan penyebut adalah $2x+#a+b#$ sehingga $du$ ini tidak cocok."
+        ],
+        [
+          "Pisahkan menjadi $\\dfrac{x}{x^2}+\\dfrac{x}{#a+b#x+#a*b#}$.",
+          "k_basic",
+          "Menjumlahkan dua pecahan ini memberi penyebut hasil kali, bukan jumlah."
+        ]
+      ],
+      "msg": "Jumlah kedua konstanta adalah $#a+b#$ dan hasil kalinya $#a*b#$. Kedua faktor berbeda.",
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada $\\int\\dfrac{\\sin x}{\\cos x\\sqrt{#a#-#b#\\cos x}}\\,dx$, pilihan mana yang langsung menghilangkan akar dan semua fungsi trigonometri?",
+      "right": "$u=\\sqrt{#a#-#b#\\cos x}$",
+      "wrongs": [
+        [
+          "$u=\\cos x$",
+          "k_ratsub",
+          "Sinus masuk ke $du$, tetapi masih ada $\\sqrt{#a#-#b#u}$."
+        ],
+        [
+          "$u=#a#-#b#\\cos x$",
+          "k_ratsub",
+          "Fungsi trigonometri hilang, tetapi masih ada $\\sqrt{u}$."
+        ]
+      ],
+      "msg": "Dari $u^2=#a#-#b#\\cos x$, kamu dapat $\\cos x=(#a#-u^2)/#b#$ dan $#b#\\sin x\\,dx=2u\\,du$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

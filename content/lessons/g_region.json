@@ -1,0 +1,27 @@
+{
+  "skill": "g_region",
+  "idea": "Untuk irisan tegak, kamu baca batas $y$ dari bawah ke atas. Untuk irisan mendatar, baca batas $x$ dari kiri ke kanan.",
+  "rule": "\\int_a^b\\int_{g(x)}^{h(x)}f\\,dy\\,dx\\qquad\\int_c^d\\int_{p(y)}^{q(y)}f\\,dx\\,dy",
+  "trap": "Di antara $y=x^2$ dan $y=x$ pada $[0,1]$, cek $x=1/2$. Batas bawahnya $1/4$, jadi menaruh $x$ di bawah membalik tanda.",
+  "ex": 1,
+  "viz": {
+    "x": [
+      -0.2,
+      1.2
+    ],
+    "y": [
+      -0.2,
+      1.3
+    ],
+    "fns": [
+      "x",
+      "x**2"
+    ],
+    "fill_": {
+      "fn": 0,
+      "g": 1,
+      "lo": 0,
+      "hi": 1
+    }
+  }
+}

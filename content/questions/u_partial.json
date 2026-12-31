@@ -1,0 +1,86 @@
+{
+  "owner": "u_partial",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan kedua turunan parsial $f(x,y)=#a#x^2y+#b#y$.",
+      "ans": [
+        "2*a*x*y",
+        "a*x**2+b"
+      ],
+      "labels": [
+        "$f_x =$",
+        "$f_y =$"
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      },
+      "bad": {
+        "2*a*x": [
+          "",
+          "$y$ mengalikan $x^2$. Faktor tetap itu masih ikut mengalikan."
+        ],
+        "2*a*x*y+b": [
+          "",
+          "Kalau $y$ tetap, apakah $#b#y$ berubah saat $x$ berubah?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tahan y tetap",
+          "l": "f_x=",
+          "a": "2*a*x*y",
+          "ask": "Apa turunan terhadap $x$?",
+          "why": "Koefisien $x^2$ adalah $#a#y$. Suku terakhir konstan."
+        },
+        {
+          "do": "Tahan x tetap",
+          "l": "f_y=",
+          "a": "a*x**2+b",
+          "ask": "Apa turunan terhadap $y$?",
+          "why": "Kedua suku linear dalam $y$. Jumlahkan koefisiennya."
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Jika $f(x,y)=xy^2+#a#x$, berapa $f_y(#b#,2)$?",
+      "ans": "4*b",
+      "labels": [
+        "$f_y(#b#,2) =$"
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      },
+      "bad": {
+        "4": [
+          "",
+          "Masih ada faktor $x$ di depan $y^2$."
+        ],
+        "4*b+a": [
+          "",
+          "Saat $y$ berubah, $#a#x$ tetap."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan terhadap y",
+          "l": "f_y=",
+          "a": "2*x*y",
+          "ask": "Suku mana yang berubah bersama $y$?",
+          "why": "Hanya suku pertama yang memuat $y$."
+        },
+        {
+          "do": "Masukkan titik",
+          "l": "f_y(#b#,2)=",
+          "a": "4*b",
+          "line": "f_y(#b#,2)=2\\cdot #b#\\cdot2=#4*b#",
+          "ask": "Berapa nilainya di titik itu?",
+          "why": "Masukkan $#b#$ untuk $x$ dan $2$ untuk $y$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "w_lh_inf",
+  "idea": "Kalau pembilang dan penyebut sama-sama menuju tak hingga, kamu bisa memakai L’Hôpital dengan syarat turunan yang sama seperti pada $\\frac00$. Cek lagi setelah tiap langkah. Begitu penyebutnya menuju bilangan tak nol, coba hitung limitnya langsung.",
+  "rule": "\\begin{gathered}|f|,|g|\\to\\infty,\\qquad\\lim\\dfrac{f'}{g'}=L\\\\\\Rightarrow\\lim\\dfrac fg=L\\end{gathered}",
+  "trap": "Pada $\\lim_{x\\to\\infty}\\dfrac{x^2}{e^x}$, sekali menurunkan masih memberi $\\dfrac{\\infty}{\\infty}$. Turunkan lagi sampai tersisa $\\dfrac2{e^x}\\to0$.",
+  "ex": 1
+}

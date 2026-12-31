@@ -1,0 +1,113 @@
+{
+  "owner": "s_ratio",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $a_n=\\dfrac{n^{#p#}}{#b#^n}$, hitung $L=\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}$.",
+      "ans": "1/b",
+      "bad": {
+        "1": [
+          "s_ratio",
+          "Bagian yang memuat $n$ memang menuju satu. Faktor tetap apa yang tersisa?"
+        ],
+        "b": [
+          "s_ratio",
+          "Cek urutannya. Faktor dari penyebut adalah $#b#^n/#b#^{n+1}$."
+        ]
+      },
+      "params": {
+        "p": "2..4",
+        "b": "2..8"
+      },
+      "steps": [
+        {
+          "do": "Naikkan indeks",
+          "line": "a_{n+1}=\\frac{(n+1)^{#p#}}{#b#^{n+1}}",
+          "ask": "Bagaimana bentuk suku berikutnya?",
+          "why": "Ganti kedua $n$ dengan $n+1$.",
+          "skill": "f_seq"
+        },
+        {
+          "do": "Bagi kedua suku",
+          "line": "\\frac{a_{n+1}}{a_n}=\\frac{(n+1)^{#p#}}{#b#^{n+1}}\\frac{#b#^n}{n^{#p#}}",
+          "ask": "Bagaimana bentuk rasionya?",
+          "why": "Untuk membagi dengan pecahan, kalikan dengan kebalikannya."
+        },
+        {
+          "do": "Sederhanakan rasionya",
+          "line": "\\frac{a_{n+1}}{a_n}=\\frac1{#b#}\\left(1+\\frac1n\\right)^{#p#}",
+          "ask": "Faktor apa yang tersisa setelah pangkatnya disederhanakan?",
+          "why": "Pangkat $#b#$ di penyebut lebih besar satu."
+        },
+        {
+          "do": "Ambil limit",
+          "line": "L=\\frac1{#b#}\\cdot1^{#p#}=#1/b#",
+          "ask": "Berapa limit rasionya?",
+          "why": "Karena $1/n\\to0$, isi kurung menuju satu.",
+          "skill": "s_seq_lim",
+          "a": "1/b",
+          "l": "L="
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Gunakan uji akar untuk $\\displaystyle\\sum_{n=1}^\\infty\\left(\\dfrac{#a#n}{#b#n+1}\\right)^n$. Apa hasilnya?",
+      "right": "Divergen",
+      "wrongs": [
+        [
+          "Konvergen",
+          "s_ratio",
+          "Bandingkan koefisien $n$ di atas dan di bawah."
+        ],
+        [
+          "Belum pasti",
+          "s_ratio",
+          "Uji akar baru tidak memberi keputusan kalau limitnya satu."
+        ]
+      ],
+      "params": {
+        "a": "3..8",
+        "b": "2..7"
+      },
+      "where": "a>b",
+      "steps": [
+        {
+          "do": "Ambil akar ke-$n$",
+          "line": "\\sqrt[n]{a_n}=\\frac{#a#n}{#b#n+1}",
+          "ask": "Apa isi pangkat ke-$n$ itu?",
+          "why": "Bilangan di dalam kurung positif, jadi akar ke-$n$ menghapus pangkatnya."
+        },
+        {
+          "do": "Bandingkan dengan satu",
+          "line": "L=#a/b#>1\\Rightarrow\\text{divergen}",
+          "ask": "Berapa limit akar ke-$n$ itu?",
+          "why": "Setelah dibagi $n$, pembilang menuju $#a#$ dan penyebut menuju $#b#$.",
+          "a": "a/b",
+          "l": "L="
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Uji rasio memberi $L=1$ untuk $\\sum_{n=1}^\\infty 1/n^{#p#}$. Apa langkah berikutnya?",
+      "right": "Pakai uji deret-$p$",
+      "wrongs": [
+        [
+          "Simpulkan divergen",
+          "s_ratio",
+          "Divergensi dari uji rasio perlu $L>1$."
+        ],
+        [
+          "Simpulkan konvergen dari rasio",
+          "s_ratio",
+          "Deret harmonik juga memberi $L=1$."
+        ]
+      ],
+      "params": {
+        "p": "2..6"
+      },
+      "msg": "Uji rasio belum cukup. Uji deret-$p$ memberi konvergen karena $#p#>1$."
+    }
+  ]
+}

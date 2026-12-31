@@ -1,0 +1,85 @@
+{
+  "owner": "g_surfarea",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Bidang $z=2x+2y$ terletak di atas persegi panjang dengan sudut berhadapan $(0,0)$ dan $(#a#,#b#)$. Sisinya sejajar sumbu koordinat. Berapa luas bagian bidang di atas persegi panjang itu?",
+      "ans": "3*a*b",
+      "bad": {
+        "a*b": [
+          "",
+          "Itu luas proyeksinya. Bidang miring punya luas lebih besar."
+        ],
+        "9*a*b": [
+          "",
+          "Jumlah di dalam akar sudah benar. Berapa akar kuadratnya?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari kedua kemiringan",
+          "line": "f_x=2,\\quad f_y=2",
+          "ask": "Berapa kedua turunan parsial dari $2x+2y$?",
+          "why": "Saat menurunkan terhadap satu peubah, suku yang hanya memuat peubah lain menjadi nol.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Hitung faktor luas",
+          "line": "\\sqrt{1+2^2+2^2}=\\sqrt9=3",
+          "ask": "Berapa kali luas permukaan dibandingkan luas proyeksinya?",
+          "why": "Kedua arah kemiringan ikut menentukan luas.",
+          "a": "3"
+        },
+        {
+          "do": "Tulis integral luas",
+          "line": "S=\\int_0^{#a#}\\int_0^{#b#}3\\,dy\\,dx",
+          "ask": "Dari mana batas kedua integral dibaca?",
+          "why": "Batasnya mengikuti sisi persegi panjang di bidang $xy$."
+        },
+        {
+          "do": "Hitung integral dalam",
+          "line": "[3y]_0^{#b#}=3\\cdot #b#=#3*b#",
+          "ask": "Berapa hasil setelah menghitung terhadap $y$?",
+          "why": "Faktor luas tetap sepanjang sisi yang panjangnya $#b#$.",
+          "a": "3*b"
+        },
+        {
+          "do": "Integralkan terhadap $x$",
+          "line": "S=\\int_0^{#a#}#3*b#\\,dx=[#3*b#x]_0^{#a#}",
+          "ask": "Apa antiturunan konstanta $#3*b#$?",
+          "why": "Hasil integral dalam sama untuk setiap $x$."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "S=#3*b#\\cdot #a#-0=#3*a*b#",
+          "ask": "Berapa luas bagian bidang itu?",
+          "why": "Lebar proyeksinya $#a#$ satuan.",
+          "a": "3*a*b",
+          "l": "S="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Paraboloid $z=x^2+y^2$ berada di atas cakram berjari-jari $3$ dengan pusat di titik asal. Apa bentuk $dS$ dalam koordinat polar?",
+      "right": "$r\\sqrt{1+4r^2}\\,dr\\,d\\theta$",
+      "wrongs": [
+        [
+          "$\\sqrt{1+4r^2}\\,dr\\,d\\theta$",
+          "",
+          "Kemiringannya sudah dihitung. Masih ada faktor $r$ dari $dA$."
+        ],
+        [
+          "$r\\sqrt{1+r^4}\\,dr\\,d\\theta$",
+          "",
+          "Itu memakai kuadrat tinggi. Yang dikuadratkan adalah masing-masing turunan parsial."
+        ]
+      ],
+      "msg": "Dari $f_x=2x$ dan $f_y=2y$, jumlah kuadratnya $4r^2$. Kalikan faktor luas dengan $r\\,dr\\,d\\theta$."
+    }
+  ]
+}

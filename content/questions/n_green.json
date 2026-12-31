@@ -1,0 +1,134 @@
+{
+  "owner": "n_green",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva $C$ mengitari persegi panjang berukuran $#c#$ kali $2$ sekali berlawanan arah jarum jam. Dengan teorema Green, berapa $\\oint_C #a#y\\,dx+#b#x\\,dy$?",
+      "ans": "2*c*(b-a)",
+      "bad": {
+        "2*c*(a-b)": [
+          "",
+          "Daerahnya di kiri saat kamu menyusuri batas. Mulai dari turunan koefisien $dy$ terhadap $x$."
+        ],
+        "2*c*(a+b)": [
+          "",
+          "Kedua turunan sudah masuk. Periksa tanda di depan $M_y$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari kedua turunan",
+          "line": "N_x=#b#,\\qquad M_y=#a#",
+          "skill": "u_grad",
+          "why": "Koefisien $dy$ adalah $#b#x$ dan koefisien $dx$ adalah $#a#y$.",
+          "ask": "Berapa $N_x$ dan $M_y$?"
+        },
+        {
+          "do": "Pakai teorema Green",
+          "line": "\\iint_D(#b#-#a#)\\,dA=\\iint_D #b-a#\\,dA",
+          "why": "Daerah $D$ di dalam persegi panjang ada di kiri sepanjang lintasan.",
+          "ask": "Apa integral di daerah $D$?"
+        },
+        {
+          "do": "Cari luas",
+          "line": "A=#c#\\cdot2=#2*c#",
+          "why": "Luas persegi panjang adalah panjang kali lebar.",
+          "ask": "Berapa luas $D$?",
+          "a": "2*c",
+          "l": "A="
+        },
+        {
+          "do": "Kalikan dengan luas",
+          "line": "#b-a#\\cdot #2*c#=#2*c*(b-a)#",
+          "why": "Nilai $N_x-M_y$ sama di setiap titik.",
+          "ask": "Berapa nilai integral garisnya?",
+          "a": "2*c*(b-a)"
+        }
+      ],
+      "params": {
+        "a": "2..3",
+        "b": "5..7",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Kurva $C$ mengitari segitiga dengan titik sudut $(0,0)$, $(#b#,0)$ dan $(0,#c#)$ sekali searah jarum jam. Berapa $\\oint_C #a#x\\,dy$?",
+      "ans": "-a*b*c/2",
+      "bad": {
+        "a*b*c/2": [
+          "",
+          "Itu nilai untuk arah berlawanan jarum jam. Di sisi mana letak segitiga saat kamu mengikuti $C$?"
+        ],
+        "-a*b*c": [
+          "",
+          "Kamu memakai luas persegi panjang. Berapa bagian yang ditempati segitiga?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kenali kedua koefisien",
+          "line": "M=0,\\qquad N=#a#x",
+          "why": "Tidak ada suku yang dikali $dx$.",
+          "ask": "Apa koefisien $dx$ dan $dy$?"
+        },
+        {
+          "do": "Hitung selisih turunan",
+          "line": "N_x-M_y=#a#-0=#a#",
+          "skill": "u_grad",
+          "why": "Hanya suku $#a#x$ yang perlu diturunkan.",
+          "ask": "Berapa $N_x-M_y$?",
+          "a": "a",
+          "l": "N_x-M_y="
+        },
+        {
+          "do": "Balik tanda",
+          "line": "-\\iint_D #a#\\,dA",
+          "why": "Daerah segitiga $D$ ada di kanan sepanjang lintasan.",
+          "ask": "Apa integral lipat dua untuk arah ini?"
+        },
+        {
+          "do": "Cari luas segitiga",
+          "line": "A=\\tfrac12\\cdot #b#\\cdot #c#=#b*c/2#",
+          "why": "Sisi pada sumbu $x$ tegak lurus terhadap sisi pada sumbu $y$.",
+          "ask": "Berapa luas segitiga?",
+          "a": "b*c/2",
+          "l": "A="
+        },
+        {
+          "do": "Kalikan dengan luas",
+          "line": "-#a#\\cdot #b*c/2#=#-a*b*c/2#",
+          "why": "Nilai yang diintegralkan konstan.",
+          "ask": "Berapa hasil akhirnya?",
+          "a": "-a*b*c/2"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": [
+          2,
+          4
+        ],
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Daerah berbentuk cincin dibatasi dua lingkaran. Untuk memakai teorema Green, kamu menelusuri batas luar berlawanan arah jarum jam. Bagaimana dengan batas dalam?",
+      "right": "Telusuri searah jarum jam.",
+      "wrongs": [
+        [
+          "Telusuri berlawanan arah jarum jam juga.",
+          "",
+          "Dengan arah ini, lubang ada di kiri dan daerah cincin di kanan."
+        ],
+        [
+          "Abaikan batas dalam.",
+          "",
+          "Lingkaran kecil juga bagian dari batas daerah yang diintegralkan."
+        ]
+      ],
+      "msg": "Di batas dalam, daerah cincin ada di luar lingkaran kecil sehingga kamu harus berjalan searah jarum jam agar daerah tetap di kiri."
+    }
+  ]
+}

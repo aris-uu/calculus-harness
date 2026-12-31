@@ -1,0 +1,87 @@
+{
+  "owner": "v_curv",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pada suatu saat, $v=\\langle#a#,0,0\\rangle$ dan $a=\\langle-#b#,#c#,0\\rangle$. Berapa kelengkungan lintasan saat itu?",
+      "params": {
+        "a": "2..5",
+        "b": "2..4",
+        "c": "2..5"
+      },
+      "ans": "c/(a*a)",
+      "labels": [
+        "$\\kappa =$"
+      ],
+      "bad": {
+        "c/a": [
+          "v_curv",
+          "Itu laju perubahan arah terhadap waktu. Untuk kelengkungan, bagi lagi dengan kelajuan."
+        ],
+        "c": [
+          "v_curv",
+          "Ini komponen normal percepatan. Bagaimana pengaruh kuadrat kelajuan?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari kelajuan",
+          "line": "s=\\|v\\|=#a#",
+          "ask": "Berapa panjang vektor kecepatan?",
+          "why": "Hanya komponen pertama yang tak nol.",
+          "l": "s=",
+          "a": "a",
+          "skill": "v_motion"
+        },
+        {
+          "do": "Hitung hasil kali silang",
+          "line": "v\\times a=\\langle0,0,#a#(#c#)\\rangle",
+          "ask": "Apa hasil kali silang kecepatan dan percepatan?",
+          "why": "Bagian percepatan yang sejajar dengan $v$ tidak memengaruhi hasil kali silang.",
+          "skill": "v_cross"
+        },
+        {
+          "do": "Cari komponen normal",
+          "line": "a_N=\\dfrac{#a*c#}{#a#}=#c#",
+          "ask": "Berapa panjang hasil kali silang dibagi kelajuan?",
+          "why": "Bagian ini yang membelokkan lintasan.",
+          "l": "a_N=",
+          "a": "c"
+        },
+        {
+          "do": "Hitung kelengkungan",
+          "line": "\\kappa=\\dfrac{#c#}{#a#^2}=#c/(a*a)#",
+          "ask": "Berapa kelengkungannya?",
+          "why": "Kelengkungan mengukur perubahan arah per satuan panjang lintasan.",
+          "l": "\\kappa=",
+          "a": "c/(a*a)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "s": "a",
+          "a_N": "c",
+          "\\kappa": "c/(a*a)"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Partikel mengitari lingkaran dengan kelajuan tetap dan positif. Bagaimana arah percepatannya?",
+      "right": "Searah $N$, menuju pusat.",
+      "msg": "Kelajuan tetap berarti $a_T=0$. Arah $T$ terus berubah ke arah pusat sehingga $a_N>0$.",
+      "wrongs": [
+        [
+          "Searah $T$, mengikuti gerak.",
+          "v_curv",
+          "Komponen positif searah $T$ akan menambah kelajuan."
+        ],
+        [
+          "Tidak punya arah karena nol.",
+          "v_curv",
+          "Kecepatan berubah arah meski panjangnya tetap."
+        ]
+      ]
+    }
+  ]
+}

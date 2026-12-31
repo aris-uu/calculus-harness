@@ -1,0 +1,169 @@
+{
+  "owner": "k_pf_int",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int \\dfrac{#a*b#}{x^2+#a#x}\\,dx$. Sertakan $+C$.",
+      "ans": "b*log(Abs(x))-b*log(Abs(x+a))+C",
+      "bad": {
+        "b*log(Abs(x))+b*log(Abs(x+a))+C": [
+          "f_pf",
+          "Coba satukan dua pecahan dengan tanda tambah. Apakah suku $x$ di pembilang hilang?"
+        ],
+        "log(Abs(x))-log(Abs(x+a))+C": [
+          "f_pf",
+          "Selisih dua pecahan dengan pembilang satu hanya memberi $#a#$ di pembilang gabungan."
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Faktorkan penyebut",
+          "line": "x^2+#a#x=x(x+#a#)",
+          "skill": "f_pf",
+          "ask": "Apa faktor bersama kedua suku?",
+          "why": "Kedua suku memuat $x$."
+        },
+        {
+          "do": "Pisahkan pecahan",
+          "line": "\\frac{#a*b#}{x(x+#a#)}=\\frac A x+\\frac B{x+#a#}",
+          "skill": "f_pf",
+          "ask": "Penyebut apa saja yang diperlukan?",
+          "why": "Kedua faktor linear berbeda, jadi masing-masing punya satu pembilang tetap."
+        },
+        {
+          "do": "Hilangkan penyebut",
+          "line": "#a*b#=A(x+#a#)+Bx",
+          "skill": "f_pf",
+          "ask": "Apa hasil perkalian dengan $x(x+#a#)$?",
+          "why": "Setiap pecahan menyisakan faktor yang lain."
+        },
+        {
+          "do": "Cari $A$",
+          "line": "x=0\\colon\\quad #a*b#=#a#A\\Rightarrow A=#b#",
+          "skill": "f_pf",
+          "ask": "Nilai $x$ mana yang menghilangkan $B$?",
+          "why": "Persamaan polinom tadi berlaku juga saat $x=0$."
+        },
+        {
+          "do": "Cari $B$",
+          "line": "x=-#a#\\colon\\quad #a*b#=-#a#B\\Rightarrow B=-#b#",
+          "skill": "f_pf",
+          "ask": "Nilai $x$ mana yang menghilangkan $A$?",
+          "why": "Faktor $x+#a#$ nol saat $x=-#a#$."
+        },
+        {
+          "do": "Masukkan koefisien",
+          "line": "#b#\\int\\frac{dx}{x}-#b#\\int\\frac{dx}{x+#a#}",
+          "skill": "k_pf_int",
+          "ask": "Bagaimana tanda di antara dua integral?",
+          "why": "Nilai $B$ negatif."
+        },
+        {
+          "do": "Integralkan keduanya",
+          "line": "#b#\\ln\\lvert x\\rvert-#b#\\ln\\lvert x+#a#\\rvert+C",
+          "skill": "x_ln_int",
+          "ask": "Apa antiturunan tiap pecahan?",
+          "why": "Turunan setiap penyebut satu. Tanda mutlak juga mencakup nilai penyebut negatif.",
+          "a": "b*log(Abs(x))-b*log(Abs(x+a))+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "a*b/(x*(x+a))",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int \\dfrac{x+#a+b#}{(x+#a#)^2}\\,dx$. Sertakan $+C$.",
+      "ans": "log(Abs(x+a))-b/(x+a)+C",
+      "bad": {
+        "log(Abs(x+a))+b/(x+a)+C": [
+          "p_anti",
+          "Turunan $1/(x+#a#)$ bertanda negatif. Tanda apa yang diperlukan di depannya?"
+        ],
+        "log(Abs(x+a))-(a+b)/(x+a)+C": [
+          "f_pf",
+          "Setelah $x+#a#$ diambil dari pembilang, berapa sisa konstantanya?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Pisahkan faktor berulang",
+          "line": "\\frac{x+#a+b#}{(x+#a#)^2}=\\frac A{x+#a#}+\\frac B{(x+#a#)^2}",
+          "skill": "f_pf",
+          "ask": "Pangkat penyebut apa saja yang muncul?",
+          "why": "Faktor linear muncul dua kali, jadi perlu pangkat satu dan dua."
+        },
+        {
+          "do": "Hilangkan penyebut",
+          "line": "x+#a+b#=A(x+#a#)+B",
+          "skill": "f_pf",
+          "ask": "Apa hasil perkalian dengan $(x+#a#)^2$?",
+          "why": "Suku pertama masih punya satu faktor $x+#a#$."
+        },
+        {
+          "do": "Bandingkan koefisien",
+          "line": "A=1,\\quad #a+b#=#a#+B\\Rightarrow B=#b#",
+          "skill": "f_pf",
+          "ask": "Berapa koefisien $x$ dan suku tetap di tiap ruas?",
+          "why": "Koefisien $x$ menentukan $A$. Sisanya menentukan $B$."
+        },
+        {
+          "do": "Pisahkan integral",
+          "line": "\\int\\frac{dx}{x+#a#}+#b#\\int(x+#a#)^{-2}\\,dx",
+          "skill": "k_pf_int",
+          "ask": "Bagaimana menulis pecahan kedua sebagai pangkat?",
+          "why": "Pangkat negatif memindahkan faktor dari penyebut ke pembilang."
+        },
+        {
+          "do": "Integralkan kedua suku",
+          "line": "\\ln\\lvert x+#a#\\rvert-\\frac{#b#}{x+#a#}+C",
+          "skill": "x_ln_int",
+          "ask": "Suku mana yang menghasilkan logaritma?",
+          "why": "Pangkat $-1$ memberi logaritma. Pangkat $-2$ naik menjadi $-1$ lalu dibagi $-1$.",
+          "a": "log(Abs(x+a))-b/(x+a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "(x+a+b)/(x+a)**2",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $\\dfrac{x+#b#}{x(x^2+#a#)}$, bentuk pecahan parsial mana yang lengkap sebelum koefisiennya dicari?",
+      "right": "$\\dfrac A x+\\dfrac{Bx+D}{x^2+#a#}$",
+      "wrongs": [
+        [
+          "$\\dfrac A x+\\dfrac B{x^2+#a#}$",
+          "f_pf",
+          "Tanpa suku linear di atas faktor kuadrat, koefisien $x^2$ memaksa $A=0$ dan suku tetap ikut hilang."
+        ],
+        [
+          "$\\dfrac A x+\\dfrac B{x+#a#}$",
+          "f_pf",
+          "Faktor kuadrat $x^2+#a#$ tidak sama dengan $x+#a#$."
+        ]
+      ],
+      "msg": "Faktor $x^2+#a#$ tidak punya akar real, jadi pembilangnya boleh linear.",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

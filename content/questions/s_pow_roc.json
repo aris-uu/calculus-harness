@@ -1,0 +1,110 @@
+{
+  "owner": "s_pow_roc",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jari-jari kekonvergenan $\\displaystyle\\sum_{n=1}^\\infty\\dfrac{(x-#c#)^n}{n\\,#b#^n}$?",
+      "ans": "b",
+      "bad": {
+        "1/b": [
+          "s_pow_roc",
+          "Itu faktor pengali jarak di limit rasio. Berapa jarak saat hasil kalinya satu?"
+        ],
+        "c": [
+          "s_pow_roc",
+          "Itu pusat deret. Berapa jarak dari pusat ke ujung selangnya?"
+        ]
+      },
+      "params": {
+        "c": "2..6",
+        "b": "2..7"
+      },
+      "where": "c>b or b>c",
+      "steps": [
+        {
+          "do": "Bentuk rasio mutlak",
+          "line": "\\left\\lvert\\frac{a_{n+1}}{a_n}\\right\\rvert=\\frac{\\lvert x-#c#\\rvert}{#b#}\\frac n{n+1}",
+          "ask": "Untuk $x\\ne #c#$, faktor apa yang tersisa dalam rasio?",
+          "why": "Pangkat di suku berikutnya naik satu. Di pusat, semua suku nol.",
+          "skill": "s_ratio"
+        },
+        {
+          "do": "Ambil limit",
+          "line": "L=\\frac{\\lvert x-#c#\\rvert}{#b#}",
+          "ask": "Berapa limit faktor $n/(n+1)$?",
+          "why": "Setelah dibagi $n$, faktor itu menjadi $1/(1+1/n)$ dan menuju satu.",
+          "skill": "s_seq_lim"
+        },
+        {
+          "do": "Cari jarak dari pusat",
+          "line": "L<1\\iff\\lvert x-#c#\\rvert<#b#",
+          "ask": "Kapan limit rasio kurang dari satu?",
+          "why": "Kalikan kedua ruas dengan $#b#$ yang positif."
+        },
+        {
+          "do": "Baca jari-jarinya",
+          "line": "R=#b#",
+          "ask": "Berapa jarak dari pusat ke salah satu ujung?",
+          "why": "Jari-jari adalah batas jarak dari pusat tempat deret konvergen mutlak.",
+          "a": "b",
+          "l": "R="
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tentukan selang kekonvergenan $\\displaystyle\\sum_{n=1}^\\infty\\dfrac{(x-#c#)^n}{n\\,#b#^n}$.",
+      "right": "$[#c-b#,#c+b#)$",
+      "wrongs": [
+        [
+          "$(#c-b#,#c+b#)$",
+          "s_alt",
+          "Coba ujung kiri. Tanda apa yang muncul dari $(-1)^n$?"
+        ],
+        [
+          "$[#c-b#,#c+b#]$",
+          "s_int_p",
+          "Di ujung kanan tersisa deret harmonik."
+        ],
+        [
+          "$(#c-b#,#c+b#]$",
+          "s_pow_roc",
+          "Di ujung mana nilai $(x-#c#)/#b#$ sama dengan $-1$?"
+        ]
+      ],
+      "params": {
+        "c": "2..5",
+        "b": "2..5"
+      },
+      "steps": [
+        {
+          "do": "Cari bagian dalam",
+          "line": "L=\\frac{\\lvert x-#c#\\rvert}{#b#}<1\\iff #c-b#<x<#c+b#",
+          "ask": "Untuk nilai $x$ mana limit rasio kurang dari satu?",
+          "why": "Faktor $n/(n+1)$ pada rasio menuju satu. Di pusat deretnya nol.",
+          "skill": "s_ratio"
+        },
+        {
+          "do": "Uji ujung kiri",
+          "line": "x=#c-b#:\\quad\\sum\\frac{(-1)^n}n\\text{ konvergen}",
+          "ask": "Apa deretnya di ujung kiri?",
+          "why": "Di sini $x-#c#=-#b#$. Besar sukunya turun menuju nol dan tandanya berganti.",
+          "skill": "s_alt"
+        },
+        {
+          "do": "Uji ujung kanan",
+          "line": "x=#c+b#:\\quad\\sum\\frac1n\\text{ divergen}",
+          "ask": "Apa deretnya di ujung kanan?",
+          "why": "Di sini $x-#c#=#b#$, jadi tersisa deret harmonik.",
+          "skill": "s_int_p"
+        },
+        {
+          "do": "Tulis selangnya",
+          "line": "[#c-b#,#c+b#)",
+          "ask": "Ujung mana yang masuk?",
+          "why": "Kurung siku di kiri menandai satu-satunya ujung yang ikut masuk."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "owner": "r_polar_graph",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Mawar $r=#a#\\sin(#n#\\theta)$ digambar untuk $0\\le\\theta\\le2\\pi$. Berapa banyak kelopak yang berbeda?",
+      "params": {
+        "a": "2..5",
+        "n": [
+          2,
+          4,
+          6
+        ]
+      },
+      "ans": "2*n",
+      "labels": [
+        "$N =$"
+      ],
+      "bad": {
+        "n": [
+          "",
+          "Kamu baru menghitung lengkungan saat $r$ positif. Untuk pengali sudut genap, lengkungan saat $r$ negatif mengisi arah lain."
+        ],
+        "4*n": [
+          "",
+          "Dari kutub ke ujung kelopak lalu kembali ke kutub dihitung sebagai satu kelopak. Jangan hitung perjalanan pergi dan pulang secara terpisah."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari sudut di kutub",
+          "line": "#n#\\theta=k\\pi,\\quad k\\in\\mathbb Z",
+          "ask": "Kapan $\\sin(#n#\\theta)=0$?",
+          "why": "Setiap kelipatan bulat $\\pi$ membuat sinus nol."
+        },
+        {
+          "do": "Cari lebar satu kelopak",
+          "line": "\\Delta\\theta=\\frac{\\pi}{#n#}",
+          "ask": "Berapa selisih dua sudut nol berurutan?",
+          "why": "Argumen sinus bertambah $\\pi$ dari satu nol ke nol berikutnya.",
+          "l": "\\Delta\\theta=",
+          "a": "pi/n",
+          "skill": "d_g_sin"
+        },
+        {
+          "do": "Hitung kelopak berbeda",
+          "line": "N=\\frac{2\\pi}{\\pi/#n#}=#2*n#",
+          "ask": "Berapa selang sepanjang $\\pi/#n#$ dalam satu putaran?",
+          "why": "Karena $#n#$ genap, lengkungan saat $r<0$ membentuk kelopak baru.",
+          "l": "N=",
+          "a": "2*n"
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\Delta\\theta": "pi/n",
+          "N": "2*n"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kardioid $r=#a#(1+\\cos\\theta)$ melalui kutub saat $\\theta=\\pi$. Mana sumbu simetrinya dan ke arah mana bagian terjauhnya menonjol?",
+      "params": {
+        "a": "2..7"
+      },
+      "right": "Sumbu-$x$, ke kanan",
+      "wrongs": [
+        [
+          "Sumbu-$x$, ke kiri",
+          "",
+          "Di arah kiri, $\\theta=\\pi$ dan $r=0$."
+        ],
+        [
+          "Sumbu-$y$, ke atas",
+          "",
+          "Bandingkan $r(0)$ dengan $r(\\pi)$. Apakah titik terkanan punya pasangan di kiri?"
+        ]
+      ],
+      "msg": "Nilai kosinus tetap saat $\\theta$ diganti dengan $-\\theta$. Nilai terbesar $r=#2*a#$ tercapai saat $\\theta=0$."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk mawar $r=#a#\\cos(#n#\\theta)$, apa yang terjadi saat $\\theta$ diganti dengan $\\theta+\\pi$?",
+      "params": {
+        "n": [
+          3,
+          5,
+          7
+        ],
+        "a": "2..5"
+      },
+      "right": "Titiknya tetap karena tanda $r$ dan arah sinar sama-sama berbalik.",
+      "wrongs": [
+        [
+          "Titiknya berseberangan karena $r$ tetap.",
+          "",
+          "Pengali sudutnya ganjil. Apa yang terjadi pada tanda kosinus?"
+        ],
+        [
+          "Titiknya selalu di kutub.",
+          "",
+          "Coba $\\theta=0$. Apakah $r(\\pi)$ nol?"
+        ]
+      ],
+      "msg": "Karena $#n#$ ganjil, $r(\\theta+\\pi)=-r(\\theta)$. Jari-jari negatif pada arah yang berlawanan memberi titik yang sama."
+    }
+  ]
+}

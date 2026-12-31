@@ -1,0 +1,7 @@
+{
+  "skill": "n_line",
+  "idea": "Tulis lintasan sebagai $\\mathbf r(t)$ dari $t=a$ sampai $t=b$. Untuk massa kawat, kalikan rapat massa dengan laju. Untuk kerja, kamu perlu hasil kali titik gaya dengan kecepatan.",
+  "rule": "\\int_C f\\,ds=\\int_a^b f(\\mathbf r(t))|\\mathbf r'(t)|\\,dt\\qquad \\int_C\\mathbf F\\cdot d\\mathbf r=\\int_a^b\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt",
+  "trap": "Kalau $\\mathbf r(t)=(3t,4t)$, panjang potongan kawatnya $ds=5\\,dt$. Memakai $dt$ saja membuat massa tinggal seperlimanya.",
+  "ex": 1
+}

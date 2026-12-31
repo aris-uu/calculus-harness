@@ -1,0 +1,93 @@
+{
+  "owner": "g_jacobian",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Persegi panjang di bidang $uv$ membentang dari $u=0$ sampai $u=2$ dan dari $v=0$ sampai $v=#b#$. Pemetaan $x=u+v$, $y=u-#a#v$ membawanya ke daerah $D$. Berapa $\\iint_D(x-y)\\,dA$?",
+      "ans": "(a+1)**2*b**2",
+      "bad": {
+        "(a+1)*b**2": [
+          "",
+          "Bentuk $x-y$ sudah diganti. Berapa faktor luas dari pemetaan itu?"
+        ],
+        "-(a+1)**2*b**2": [
+          "",
+          "Di seluruh daerah, $x-y$ tidak negatif. Cek tanda faktor luasnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung determinan",
+          "line": "J=\\begin{vmatrix}1&1\\\\1&-#a#\\end{vmatrix}=-#a#-1=#-a-1#",
+          "ask": "Berapa determinan matriks turunan parsial $x,y$ terhadap $u,v$?",
+          "why": "Baris pertama berisi turunan $x$, baris kedua turunan $y$. Kurangi hasil kali diagonal utama dengan hasil kali diagonal lainnya.",
+          "skill": "f_det"
+        },
+        {
+          "do": "Ganti kedua peubah",
+          "line": "x-y=u+v-(u-#a#v)=#a+1#v",
+          "ask": "Apa bentuk $x-y$ setelah substitusi?",
+          "why": "Tanda minus mengenai kedua suku dalam kurung.",
+          "a": "(a+1)*v"
+        },
+        {
+          "do": "Sertakan faktor luas",
+          "line": "\\int_0^2\\int_0^{#b#}#a+1#v\\cdot #a+1#\\,dv\\,du",
+          "ask": "Berapa faktor yang mengalikan $#a+1#v$?",
+          "why": "Nilai mutlak determinan adalah $#a+1#$, dan batasnya mengikuti persegi panjang semula."
+        },
+        {
+          "do": "Integralkan terhadap $v$",
+          "line": "\\left[\\frac{#(a+1)**2#v^2}{2}\\right]_0^{#b#}",
+          "ask": "Apa antiturunan $#(a+1)**2#v$?",
+          "why": "Kedua faktor konstan dikalikan sebelum mencari antiturunan."
+        },
+        {
+          "do": "Masukkan batas $v$",
+          "line": "\\frac{#(a+1)**2#\\cdot #b#^2}{2}=#(a+1)**2*b**2/2#",
+          "ask": "Berapa hasil integral dalam?",
+          "why": "Di batas bawah, $v^2=0$.",
+          "a": "(a+1)**2*b**2/2"
+        },
+        {
+          "do": "Integralkan terhadap $u$",
+          "line": "\\int_0^2 #(a+1)**2*b**2/2#\\,du=\\left[#(a+1)**2*b**2/2#u\\right]_0^2",
+          "ask": "Apa antiturunannya terhadap $u$?",
+          "why": "Tidak ada $u$ dalam hasil integral sebelumnya."
+        },
+        {
+          "do": "Masukkan batas $u$",
+          "line": "2\\cdot #(a+1)**2*b**2/2#=#(a+1)**2*b**2#",
+          "ask": "Berapa hasil pada seluruh persegi panjang?",
+          "why": "Panjang selang $u$ adalah dua.",
+          "a": "(a+1)**2*b**2"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kamu tahu $\\dfrac{\\partial(u,v)}{\\partial(x,y)}=-#a#$. Untuk pemetaan satu-satu ini, berapa $dx\\,dy$ dalam $du\\,dv$?",
+      "right": "$\\dfrac1{#a#}\\,du\\,dv$",
+      "wrongs": [
+        [
+          "$#a#\\,du\\,dv$",
+          "",
+          "Itu faktor dari bidang $xy$ ke $uv$. Yang diminta arah sebaliknya."
+        ],
+        [
+          "$-\\dfrac1{#a#}\\,du\\,dv$",
+          "",
+          "Determinan inversnya benar, tetapi luas memakai nilai mutlak."
+        ]
+      ],
+      "msg": "Determinan pemetaan balik adalah kebalikan determinan semula. Faktor luasnya positif.",
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

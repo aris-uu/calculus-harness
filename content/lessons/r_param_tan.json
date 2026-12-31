@@ -1,0 +1,7 @@
+{
+  "skill": "r_param_tan",
+  "idea": "Turunkan kedua koordinat terhadap $t$. Kalau $x'\\ne0$, kamu bisa membagi laju perubahan $y$ dengan laju perubahan $x$ untuk mendapat gradien. Kalau $x'=0$ dan $y'\\ne0$, garis singgungnya vertikal.",
+  "rule": "m=\\frac{y'(t)}{x'(t)}\\qquad y-y_0=m(x-x_0)",
+  "trap": "Untuk $x=t^2$ dan $y=3t$ saat $t=1$, gradiennya $3/2$. Angka $3$ saja baru laju perubahan $y$ terhadap $t$.",
+  "ex": 1
+}

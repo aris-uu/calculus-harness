@@ -1,0 +1,7 @@
+{
+  "skill": "v_plane",
+  "idea": "Vektor normal tegak lurus pada bidang. Kalau kamu tahu dua arah yang tidak sejajar di bidang itu, hasil kali silangnya bisa jadi normal. Jarak titik ke bidang diukur sepanjang arah normal.",
+  "rule": "n=\\langle A,B,C\\rangle\\qquad Ax+By+Cz=D\\qquad d(P,\\text{bidang})=\\dfrac{|Ax_P+By_P+Cz_P-D|}{\\sqrt{A^2+B^2+C^2}}",
+  "trap": "Untuk bidang $2x+2y-z=6$, titik asal berjarak $|-6|/3=2$. Tanpa membagi dengan panjang normal, kamu akan dapat $6$.",
+  "ex": 1
+}

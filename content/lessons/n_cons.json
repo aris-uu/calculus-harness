@@ -1,0 +1,7 @@
+{
+  "skill": "n_cons",
+  "idea": "Untuk $\\mathbf F=(M,N)$ dengan turunan pertama kontinu di seluruh bidang, cek apakah $M_y=N_x$. Kalau sama, kamu bisa mencari potensial $f$ dengan mengintegralkan $M$ terhadap $x$ lalu mencocokkan $f_y$ dengan $N$. Kerja hanya bergantung pada titik awal dan akhir.",
+  "rule": "\\nabla f=\\mathbf F\\qquad \\int_A^B\\mathbf F\\cdot d\\mathbf r=f(B)-f(A)",
+  "trap": "Saat $f_x=2xy$, tulis $f=x^2y+g(y)$. Kalau kamu langsung memakai konstanta, suku $3y$ dalam $f=x^2y+3y$ bisa terlewat.",
+  "ex": 1
+}

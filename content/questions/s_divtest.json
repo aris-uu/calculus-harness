@@ -1,0 +1,68 @@
+{
+  "owner": "s_divtest",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$a_n\\to #a#$. Apa hasil uji suku ke-$n$ untuk $\\sum a_n$?",
+      "right": "Divergen",
+      "wrongs": [
+        [
+          "Konvergen",
+          "s_divtest",
+          "Suku deret konvergen harus menuju nol."
+        ],
+        [
+          "Belum pasti",
+          "s_divtest",
+          "Limitnya berbeda dari nol."
+        ]
+      ],
+      "params": {
+        "a": "2..9"
+      },
+      "msg": "Limit sukunya $#a#$, jadi syarat perlu untuk konvergen gagal."
+    },
+    {
+      "kind": "mc",
+      "prompt": "$a_n=\\dfrac{#a#}n$. Apa hasil uji suku ke-$n$ untuk $\\sum a_n$?",
+      "right": "Belum pasti",
+      "wrongs": [
+        [
+          "Konvergen",
+          "s_divtest",
+          "Limit nol saja belum menjamin konvergensi."
+        ],
+        [
+          "Divergen",
+          "s_divtest",
+          "Deret ini memang divergen, tetapi kamu perlu uji lain untuk membuktikannya."
+        ]
+      ],
+      "params": {
+        "a": "2..8"
+      },
+      "msg": "Sukunya menuju nol, jadi uji ini belum memberi keputusan."
+    },
+    {
+      "kind": "mc",
+      "prompt": "$a_n=#a#(-1)^n$. Apa hasil uji suku ke-$n$ untuk $\\sum a_n$?",
+      "right": "Divergen",
+      "wrongs": [
+        [
+          "Konvergen",
+          "s_divtest",
+          "Jumlah parsial genap dan ganjil berbeda."
+        ],
+        [
+          "Belum pasti",
+          "s_divtest",
+          "Kalau limit suku tidak ada, suku juga tidak menuju nol."
+        ]
+      ],
+      "params": {
+        "a": "2..7"
+      },
+      "msg": "Sukunya bergantian antara $#a#$ dan $-#a#$ sehingga tidak menuju nol."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "skill": "w_imp_comp",
+  "idea": "Bandingkan dua fungsi dengan $0\\le f\\le g$ di dekat ujung yang bermasalah. Kalau integral fungsi yang lebih besar konvergen, yang lebih kecil juga konvergen. Kalau integral fungsi yang lebih kecil divergen, yang lebih besar juga divergen.",
+  "rule": "\\begin{gathered}0\\le f\\le g\\\\ \\int g<\\infty\\ \\Rightarrow\\ \\int f<\\infty\\\\ \\int f=\\infty\\ \\Rightarrow\\ \\int g=\\infty\\end{gathered}",
+  "trap": "Untuk $x\\ge1$, $1/x^2\\le1/x$. Walau $\\int_1^\\infty dx/x$ divergen, kamu belum bisa menyimpulkan apa pun dari batas atas itu. Justru $\\int_1^\\infty dx/x^2$ konvergen.",
+  "ex": 1
+}

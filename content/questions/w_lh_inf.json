@@ -1,0 +1,160 @@
+{
+  "owner": "w_lh_inf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to\\infty}\\dfrac{\\ln(x^{#a#})}{\\ln(#b#x)}$.",
+      "ans": "a",
+      "bad": {
+        "a/b": [
+          "x_ln_d",
+          "Cek turunan $\\ln(#b#x)$. Faktor $#b#$ juga muncul di penyebut."
+        ],
+        "1": [
+          "e_log_pow",
+          "Tulis $\\ln(x^{#a#})$ sebagai kelipatan $\\ln x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek bentuknya",
+          "line": "\\dfrac{\\infty}{\\infty}",
+          "ask": "Ke mana pembilang dan penyebut menuju?",
+          "why": "Keduanya terus membesar tanpa batas, jadi kamu bisa mencoba L’Hôpital."
+        },
+        {
+          "do": "Turunkan pangkat ke depan",
+          "line": "\\ln(x^{#a#})=#a#\\ln x",
+          "ask": "Bagaimana menulis pembilang sebagai kelipatan logaritma?",
+          "why": "Untuk $x>0$, pangkat di dalam logaritma bisa ditulis sebagai faktor.",
+          "skill": "e_log_pow",
+          "a": "a*log(x)",
+          "l": "\\ln(x^{#a#})="
+        },
+        {
+          "do": "Turunkan penyebut",
+          "line": "(\\ln(#b#x))^\\prime=\\dfrac{#b#}{#b#x}=\\dfrac1x",
+          "ask": "Apa turunan penyebutnya?",
+          "why": "Bagi turunan $#b#x$ dengan $#b#x$.",
+          "skill": "x_ln_d",
+          "a": "1/x",
+          "l": "(\\ln(#b#x))^\\prime="
+        },
+        {
+          "do": "Pakai aturan L’Hôpital",
+          "line": "\\lim_{x\\to\\infty}\\dfrac{#a#/x}{1/x}",
+          "ask": "Apa limit hasil bagi turunannya?",
+          "why": "Turunan $#a#\\ln x$ adalah $#a#/x$."
+        },
+        {
+          "do": "Coret faktor bersama",
+          "line": "\\lim_{x\\to\\infty}#a#=#a#",
+          "ask": "Berapa nilai limitnya?",
+          "why": "Faktor $1/x$ bisa dicoret untuk setiap $x>0$.",
+          "skill": "b_rat_simp",
+          "a": "a"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f": "a*log(x)",
+          "f'": "a/x",
+          "g": "log(b*x)",
+          "g'": "1/x"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "where": "a<b or b<a"
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to\\infty}\\dfrac{#a#x^2}{e^{#b#x}}$.",
+      "ans": "0",
+      "bad": {
+        "2*a/b**2": [
+          "w_lh_inf",
+          "Setelah dua kali diturunkan, penyebut masih memuat $e^{#b#x}$."
+        ],
+        "a/b": [
+          "l_atinf",
+          "Membandingkan koefisien tertinggi hanya berlaku untuk dua polinom berderajat sama."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek bentuknya",
+          "line": "\\dfrac{\\infty}{\\infty}",
+          "ask": "Ke mana pembilang dan penyebut menuju?",
+          "why": "Keduanya terus membesar tanpa batas, jadi kamu bisa mencoba L’Hôpital."
+        },
+        {
+          "do": "Turunkan kedua bagian",
+          "line": "\\lim_{x\\to\\infty}\\dfrac{#2*a#x}{#b#e^{#b#x}}",
+          "ask": "Apa limit setelah sekali memakai L’Hôpital?",
+          "why": "Pangkat $x$ turun satu dan turunan $#b#x$ menjadi faktor di penyebut."
+        },
+        {
+          "do": "Cek lagi",
+          "line": "#2*a#x\\to\\infty,\\quad #b#e^{#b#x}\\to\\infty",
+          "ask": "Bagaimana bentuknya sekarang?",
+          "why": "Keduanya masih menuju tak hingga, jadi L’Hôpital bisa dipakai lagi."
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "line": "\\lim_{x\\to\\infty}\\dfrac{#2*a#}{#b**2#e^{#b#x}}",
+          "ask": "Apa limit setelah langkah kedua?",
+          "why": "Penyebut mendapat satu faktor $#b#$ lagi.",
+          "skill": "x_exp_d"
+        },
+        {
+          "do": "Ambil limit",
+          "line": "\\dfrac{#2*a#}{#b**2#e^{#b#x}}\\to0",
+          "ask": "Berapa nilai limitnya?",
+          "why": "Pembilangnya tetap, sedangkan penyebutnya terus membesar.",
+          "skill": "l_atinf",
+          "a": "0"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f": "a*x**2",
+          "f'": "2*a*x",
+          "f''": "2*a",
+          "g": "exp(b*x)",
+          "g'": "b*exp(b*x)",
+          "g''": "b**2*exp(b*x)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "3..6"
+      },
+      "where": "a<b or b<a"
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mana yang bisa langsung memakai aturan L’Hôpital saat $x\\to\\infty$?",
+      "right": "$\\dfrac{\\ln x}{x^{#a#}}$",
+      "wrongs": [
+        [
+          "$\\dfrac{#b#}{x^{#a#}}$",
+          "l_form",
+          "Pembilangnya tetap $#b#$."
+        ],
+        [
+          "$\\dfrac{\\ln x}{#b#+e^{-#a#x}}$",
+          "l_atinf",
+          "Penyebutnya menuju $#b#$."
+        ]
+      ],
+      "msg": "$\\ln x$ dan $x^{#a#}$ sama-sama menuju tak hingga.",
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    }
+  ]
+}

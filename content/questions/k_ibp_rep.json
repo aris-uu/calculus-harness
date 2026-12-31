@@ -1,0 +1,170 @@
+{
+  "owner": "k_ibp_rep",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int (#a#x^2+#b#)e^x\\,dx$. Sertakan $+C$.",
+      "ans": "(a*x**2-2*a*x+b+2*a)*exp(x)+C",
+      "bad": {
+        "(a*x**2-2*a*x+b)*exp(x)+C": [
+          "k_ibp_rep",
+          "Integral $xe^x$ juga perlu dihitung dengan parsial. Turunan $xe^x$ masih punya suku $e^x$."
+        ],
+        "(a*x**2-2*a*x+b-2*a)*exp(x)+C": [
+          "k_ibp",
+          "Perhatikan tanda saat mengalikan $-#2*a#$ dengan $-e^x$."
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Turunkan polinom",
+          "line": "u=#a#x^2+#b#,\\quad du=#2*a#x\\,dx",
+          "skill": "t_diff",
+          "ask": "Bagian mana yang derajatnya bisa turun?",
+          "why": "Setelah satu kali diturunkan, polinom ini tinggal satu suku."
+        },
+        {
+          "do": "Pakai parsial",
+          "line": "(#a#x^2+#b#)e^x-#2*a#\\int xe^x\\,dx",
+          "skill": "k_ibp",
+          "ask": "Jika $dv=e^x\\,dx$, apa hasil parsial pertama?",
+          "why": "Karena $v=e^x$, suku yang dikurangi masih memuat $x$ kali $e^x$."
+        },
+        {
+          "do": "Ulangi pada sisanya",
+          "line": "\\int xe^x\\,dx=xe^x-\\int e^x\\,dx",
+          "skill": "k_ibp",
+          "ask": "Apa hasil parsial dengan $u=x$?",
+          "why": "Sekarang $du=dx$, jadi faktor $x$ hilang dari integral."
+        },
+        {
+          "do": "Masukkan hasil kedua",
+          "line": "(#a#x^2+#b#)e^x-#2*a#(xe^x-e^x)+C",
+          "skill": "k_ibp_rep",
+          "ask": "Bagian mana yang dikalikan $-#2*a#$?",
+          "why": "Faktor di luar integral berlaku untuk seluruh hasil parsial kedua."
+        },
+        {
+          "do": "Keluarkan $e^x$",
+          "line": "(#a#x^2-#2*a#x+#b+2*a#)e^x+C",
+          "skill": "k_ibp_rep",
+          "ask": "Berapa suku tetap di dalam kurung?",
+          "why": "Dua tanda minus memberi tambahan $#2*a#$ pada $#b#$.",
+          "a": "(a*x**2-2*a*x+b+2*a)*exp(x)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "(a*x**2+b)*exp(x)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #b#e^x\\sin(#a#x)\\,dx$. Sertakan $+C$.",
+      "ans": "b*exp(x)*(S-a*T)/(1+a**2)+C",
+      "bad": {
+        "b*exp(x)*(S-a*T)+C": [
+          "k_ibp_rep",
+          "Setelah suku integral digabung, berapa koefisien di depan $I$?"
+        ],
+        "b*exp(x)*(S+a*T)/(1+a**2)+C": [
+          "k_ibp",
+          "Pada parsial pertama, integral yang memuat kosinus dikurangi."
+        ]
+      },
+      "form": "any",
+      "let": {
+        "S": "sin(a*x)",
+        "T": "cos(a*x)"
+      },
+      "steps": [
+        {
+          "do": "Sisihkan faktor tetap",
+          "line": "I=\\int e^x\\sin(#a#x)\\,dx",
+          "skill": "k_ibp_rep",
+          "ask": "Integral mana yang perlu dihitung sebelum dikali $#b#$?",
+          "why": "Faktor tetap $#b#$ bisa dikeluarkan. Kita tambahkan $C$ di akhir."
+        },
+        {
+          "do": "Pakai parsial pertama",
+          "line": "I=e^x\\sin(#a#x)-#a#\\int e^x\\cos(#a#x)\\,dx",
+          "skill": "k_ibp",
+          "ask": "Apa hasilnya jika $u=\\sin(#a#x)$ dan $dv=e^x\\,dx$?",
+          "why": "Turunan sinus memberi faktor $#a#$ dan $v=e^x$."
+        },
+        {
+          "do": "Pakai parsial kedua",
+          "line": "\\int e^x\\cos(#a#x)\\,dx=e^x\\cos(#a#x)+#a#I",
+          "skill": "k_ibp",
+          "ask": "Apa hasilnya jika sekarang $u=\\cos(#a#x)$?",
+          "why": "Turunan kosinus bertanda negatif, jadi integral sinus muncul lagi dengan tanda positif."
+        },
+        {
+          "do": "Masukkan ke persamaan awal",
+          "line": "I=e^x\\sin(#a#x)-#a#e^x\\cos(#a#x)-#a**2#I",
+          "skill": "k_ibp_rep",
+          "ask": "Apa hasil perkalian $-#a#$ dengan $#a#I$?",
+          "why": "Kedua suku dari langkah kedua dikalikan $-#a#$."
+        },
+        {
+          "do": "Kumpulkan $I$",
+          "line": "#1+a**2#I=e^x(\\sin(#a#x)-#a#\\cos(#a#x))",
+          "skill": "k_ibp_rep",
+          "ask": "Berapa koefisien $I$ setelah digabung?",
+          "why": "Tambahkan $#a**2#I$ ke kedua ruas."
+        },
+        {
+          "do": "Cari $#b#I$",
+          "line": "#b/(1+a**2)#e^x(\\sin(#a#x)-#a#\\cos(#a#x))+C",
+          "skill": "k_ibp_rep",
+          "ask": "Bagaimana mendapatkan integral yang diminta?",
+          "why": "Bagi dengan $#1+a**2#$ lalu kalikan dengan faktor awal $#b#$.",
+          "a": "b*exp(x)*(S-a*T)/(1+a**2)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "b*exp(x)*S",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": [
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Setelah dua kali parsial, kamu dapat $I=F(x)-#a#I$ dengan konstanta disisihkan. Langkah mana yang memisahkan $I$?",
+      "right": "Tambahkan $#a#I$ ke kedua ruas.",
+      "wrongs": [
+        [
+          "Kurangi kedua ruas dengan $#a#I$.",
+          "k_ibp_rep",
+          "Di kanan malah ada $-#2*a#I$."
+        ],
+        [
+          "Bagi kedua ruas dengan $#a#$.",
+          "k_ibp_rep",
+          "Ruas kanan masih memuat $-I$ setelah dibagi."
+        ]
+      ],
+      "msg": "Ruas kiri menjadi $#a+1#I$ dan ruas kanan tinggal $F(x)$.",
+      "params": {
+        "a": "2..6"
+      }
+    }
+  ]
+}

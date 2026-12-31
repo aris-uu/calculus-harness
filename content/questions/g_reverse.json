@@ -1,0 +1,95 @@
+{
+  "owner": "g_reverse",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Balik urutan integrasinya. Berapa $\\int_0^{#a#\\sqrt{\\pi}}\\int_{y/#a#}^{\\sqrt{\\pi}} #b#\\sin(x^2)\\,dx\\,dy$?",
+      "ans": "a*b",
+      "bad": {
+        "b": [
+          "",
+          "Kalau $x=y/#a#$, berapa tinggi irisan di $x=1$?"
+        ],
+        "2*a*b": [
+          "i_sub_def",
+          "Cek $du$ untuk $u=x^2$. Ada faktor dua yang perlu dibagi."
+        ],
+        "a*b/2": [
+          "",
+          "Di batas bawah, $-\\cos 0=-1$. Apakah nilai ini sudah dikurangi?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca batas baru",
+          "line": "0\\le x\\le\\sqrt{\\pi},\\quad 0\\le y\\le #a#x",
+          "ask": "Untuk $x$ tetap, sampai mana $y$ naik?",
+          "why": "Syarat $x\\ge y/#a#$ sama dengan $y\\le #a#x$."
+        },
+        {
+          "do": "Balik urutannya",
+          "line": "\\int_0^{\\sqrt{\\pi}}\\int_0^{#a#x} #b#\\sin(x^2)\\,dy\\,dx",
+          "ask": "Bagaimana bentuk integral dengan $dy$ di dalam?",
+          "why": "Setiap irisan tegak mulai dari sumbu-$x$."
+        },
+        {
+          "do": "Integralkan terhadap $y$",
+          "line": "\\left[#b#y\\sin(x^2)\\right]_0^{#a#x}",
+          "ask": "Apa antiturunannya terhadap $y$?",
+          "why": "Nilai sinus tetap di sepanjang irisan."
+        },
+        {
+          "do": "Masukkan batas $y$",
+          "line": "#b#(#a#x)\\sin(x^2)=#a*b#x\\sin(x^2)",
+          "ask": "Faktor apa yang muncul dari tinggi irisan?",
+          "why": "Di $y=0$ hasilnya nol.",
+          "a": "a*b*x*sin(x**2)"
+        },
+        {
+          "do": "Ganti peubah",
+          "line": "u=x^2,\\quad du=2x\\,dx",
+          "ask": "Substitusi apa yang memakai faktor $x$?",
+          "why": "Turunan isi sinus sebanding dengan $x$."
+        },
+        {
+          "do": "Integralkan terhadap $u$",
+          "line": "\\frac{#a*b#}{2}\\int_0^\\pi\\sin u\\,du=\\frac{#a*b#}{2}[-\\cos u]_0^\\pi",
+          "ask": "Apa antiturunan sinus setelah batasnya diganti?",
+          "why": "Kuadrat dari $\\sqrt{\\pi}$ adalah $\\pi$, dan $x\\,dx=du/2$."
+        },
+        {
+          "do": "Masukkan batas $u$",
+          "line": "\\frac{#a*b#}{2}(1-(-1))=#a*b#",
+          "ask": "Berapa selisih nilai di kedua batas setelah dikali koefisiennya?",
+          "why": "Nilai kosinus di $\\pi$ dan $0$ berlawanan tanda.",
+          "a": "a*b"
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Urutan $\\int_0^{#a#}\\int_{x^2}^{#a**2#} f(x,y)\\,dy\\,dx$ dibalik. Batas mana yang mencakup daerah yang sama?",
+      "right": "$\\int_0^{#a**2#}\\int_0^{\\sqrt y} f\\,dx\\,dy$",
+      "wrongs": [
+        [
+          "$\\int_0^{#a**2#}\\int_{\\sqrt y}^{#a#} f\\,dx\\,dy$",
+          "",
+          "Di $y=0$, pilihan ini memberi seluruh sisi bawah. Daerah semula hanya memuat titik asal di sana."
+        ],
+        [
+          "$\\int_0^{#a**2#}\\int_0^{y^2} f\\,dx\\,dy$",
+          "",
+          "Untuk mencari $x$ dari $x^2=y$, ambil akar positif karena $x\\ge0$."
+        ]
+      ],
+      "msg": "Irisan mendatar mulai di sumbu-$y$ dan berhenti di parabola $x=\\sqrt y$.",
+      "params": {
+        "a": "2..6"
+      }
+    }
+  ]
+}

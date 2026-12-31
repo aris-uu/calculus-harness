@@ -134,12 +134,14 @@ export function loadGraph(): Promise<Graph> {
 }
 /** What has to be there before a topic: what its skills build on from other topics. */
 export const before = (g: Graph, t: Gate): string[] => [...new Set(t.skills.flatMap((k) => g.byId.get(k)?.req ?? []))].filter((k) => g.byId.get(k)?.topic !== t.id);
-const CALCULUS = ["L", "T", "P", "I", "X"]; // areas
+const CALCULUS = ["L", "T", "P", "I", "X"]; // Calc 1 areas
+const CALC2 = ["K", "W", "S", "R", "V", "U", "G", "N"]; // Calc 2 areas
 /** What the probe may use: it only knows typed and choice questions. Runs from before it covered calculus (no `calc`) keep to what comes before it. */
-export const probeNodes = (g: Graph, run: { calc?: 1 }): (Skill & NodeMeta)[] => g.nodes.filter(n => n.auto?.probe !== false).map(n => {
+export const probeNodes = (g: Graph, run: { calc?: 1 | 2 }): (Skill & NodeMeta)[] => g.nodes.filter(n => n.auto?.probe !== false).map(n => {
   const req = n.req.filter(id => g.byId.get(id)?.auto?.probe !== false);
+  const core = run.calc === 2 ? true : run.calc === 1 ? !CALC2.includes(n.strand) : (!CALCULUS.includes(n.strand) && !CALC2.includes(n.strand));
   return { ...n, req, ...(n.soft ? { soft: n.soft.filter(id => req.includes(id)) } : {}),
-    core: !!run.calc || !CALCULUS.includes(n.strand), qs: n.qs.filter(q => q.kind === "input" || q.kind === "mc") };
+    core, qs: n.qs.filter(q => q.kind === "input" || q.kind === "mc") };
 });
 
 /** Puts the step texts shared by all versions back into each version. */

@@ -1,0 +1,66 @@
+{
+  "owner": "u_partial2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Cari $f_{xy}$ untuk $f(x,y)=#a#x^2y^3+#b#xy$.",
+      "ans": "6*a*x*y**2+b",
+      "labels": [
+        "$f_{xy} =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "bad": {
+        "2*a*y**3": [
+          "",
+          "Itu $f_{xx}$. Peubah mana yang ditunjuk indeks kedua?"
+        ],
+        "6*a*x*y**2": [
+          "",
+          "Suku $#b#xy$ masih memuat $y$ setelah diturunkan terhadap $x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan terhadap x",
+          "l": "f_x=",
+          "a": "2*a*x*y**3+b*y",
+          "ask": "Apa hasil turunan pertama?",
+          "why": "Anggap $y^3$ dan $y$ tetap.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Turunkan terhadap y",
+          "l": "f_{xy}=",
+          "a": "6*a*x*y**2+b",
+          "ask": "Apa turunan $f_x$ terhadap $y$?",
+          "why": "Sekarang $x$ tetap. Pangkat tiga turun ke depan dan turunan $#b#y$ adalah $#b#$."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kedua turunan campuran kontinu di sekitar $P$. Jika $f_{yx}(P)=#a#$ dan $f_{xx}(P)=#b#$, apa yang pasti benar?",
+      "right": "$f_{xy}(P)=#a#$",
+      "wrongs": [
+        [
+          "$f_{xy}(P)=#b#$",
+          "",
+          "Indeks $xx$ memakai satu peubah dua kali."
+        ],
+        [
+          "$f_{yy}(P)=#b#$",
+          "",
+          "Menambahkan $y^2$ mengubah $f_{yy}$ tanpa mengubah kedua turunan yang diketahui."
+        ]
+      ],
+      "msg": "Syarat Clairaut terpenuhi. Menukar urutan $y$ lalu $x$ menjadi $x$ lalu $y$ memberi hasil yang sama.",
+      "params": {
+        "a": "2..6",
+        "b": "7..9"
+      }
+    }
+  ]
+}

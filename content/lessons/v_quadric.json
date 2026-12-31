@@ -1,0 +1,7 @@
+{
+  "skill": "v_quadric",
+  "idea": "Coba tetapkan satu peubah untuk melihat bentuk irisan. Kalau satu peubah tidak muncul, irisan yang sama berulang sepanjang arah itu. Pada kuadrik, perhatikan tanda suku kuadrat dan apakah ada peubah berpangkat satu.",
+  "rule": "x^2+y^2=R^2\\quad(\\text{silinder})\\qquad z=x^2+y^2\\quad(\\text{paraboloid})\\qquad z^2=x^2+y^2\\quad(\\text{kerucut})",
+  "trap": "Pada $x^2+y^2=4$, nilai $z$ bebas. Bentuknya silinder, sedangkan bola berjari-jari $2$ dengan pusat di titik asal perlu suku $+z^2$.",
+  "ex": 1
+}

@@ -1,0 +1,89 @@
+{
+  "owner": "s_pow_ops",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $\\lvert x\\rvert<1$, diketahui $f(x)=\\sum_{n=0}^\\infty #a#x^n$. Berapa koefisien $x^{#k#}$ dalam $f'(x)$?",
+      "ans": "a*(k+1)",
+      "bad": {
+        "a*k": [
+          "s_pow_ops",
+          "Turunan suku berpangkat $#k#$ punya pangkat $#k-1#$."
+        ],
+        "a": [
+          "s_pow_ops",
+          "Pangkat turun satu. Faktor apa yang ikut turun ke depan?"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "k": "2..7"
+      },
+      "steps": [
+        {
+          "do": "Cari pangkat awal",
+          "line": "n-1=#k#\\Rightarrow n=#k+1#",
+          "ask": "Pangkat berapa yang turun menjadi $#k#$?",
+          "why": "Turunan menurunkan pangkat satu tingkat.",
+          "a": "k+1",
+          "l": "n="
+        },
+        {
+          "do": "Turunkan sukunya",
+          "line": "\\frac d{dx}(#a#x^{#k+1#})=#a#\\cdot #k+1#x^{#k#}",
+          "ask": "Apa turunan suku berpangkat $#k+1#$?",
+          "why": "Pangkat semula menjadi faktor pengali.",
+          "skill": "t_pow",
+          "a": "a*(k+1)*x**k"
+        },
+        {
+          "do": "Baca koefisiennya",
+          "line": "#a#\\cdot #k+1#=#a*(k+1)#",
+          "ask": "Bilangan berapa yang mengalikan $x^{#k#}$?",
+          "why": "Hanya satu suku yang menghasilkan pangkat ini.",
+          "a": "a*(k+1)"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $\\lvert x\\rvert<1$, integralkan $\\sum_{n=0}^\\infty #a#t^n$ dari $0$ ke $x$. Deret mana hasilnya?",
+      "right": "$\\displaystyle\\sum_{n=0}^\\infty\\frac{#a#x^{n+1}}{n+1}$",
+      "wrongs": [
+        [
+          "$\\displaystyle\\sum_{n=0}^\\infty #a#x^{n+1}$",
+          "p_anti",
+          "Cek suku $t$. Saat diintegralkan, apa pembagi $x^2$?"
+        ],
+        [
+          "$\\displaystyle\\sum_{n=1}^\\infty\\frac{#a#x^{n+1}}{n+1}$",
+          "f_sigma",
+          "Integral suku saat $n=0$ adalah $#a#x$. Di mana suku itu?"
+        ]
+      ],
+      "params": {
+        "a": "2..7"
+      },
+      "msg": "Setiap pangkat naik satu lalu dibagi pangkat baru. Semua suku di batas bawah bernilai nol."
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan fungsi dengan deretnya untuk $\\lvert x\\rvert<1$.",
+      "pairs": [
+        [
+          "$\\dfrac1{1-x}$",
+          "$1+x+x^2+x^3+\\cdots$"
+        ],
+        [
+          "$\\dfrac1{(1-x)^2}$",
+          "$1+2x+3x^2+4x^3+\\cdots$"
+        ],
+        [
+          "$-\\ln(1-x)$",
+          "$x+\\dfrac{x^2}2+\\dfrac{x^3}3+\\cdots$"
+        ]
+      ],
+      "msg": "Mulai dari deret geometri. Turunannya memberi $1/(1-x)^2$ dan integralnya dari $0$ ke $x$ memberi $-\\ln(1-x)$."
+    }
+  ]
+}

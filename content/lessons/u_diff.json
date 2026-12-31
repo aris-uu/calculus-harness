@@ -1,0 +1,7 @@
+{
+  "skill": "u_diff",
+  "idea": "Kalau $z=f(x,y)$ terdiferensialkan, kamu bisa menaksir perubahan $z$ untuk langkah kecil. Kalikan tiap turunan parsial di titik awal dengan perubahan peubahnya, lalu jumlahkan. Turunan parsial yang kontinu di sekitar titik itu cukup untuk menjamin keterdiferensialan.",
+  "rule": "dz=f_x\\,dx+f_y\\,dy\\qquad \\Delta z\\approx dz",
+  "trap": "Untuk $z=x^2+y$ di $(1,0)$ dengan $dx=0{,}1$ dan $dy=0$, hasilnya $dz=0{,}2$. Perubahan tepatnya $0{,}21$.",
+  "ex": 1
+}

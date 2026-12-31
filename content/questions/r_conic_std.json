@@ -1,0 +1,131 @@
+{
+  "owner": "r_conic_std",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Elips $\\dfrac{x^2}{#a*a#}+\\dfrac{y^2}{#b*b#}=1$ punya sumbu panjang mendatar. Berapa eksentrisitasnya?",
+      "params": {
+        "a": "5..8",
+        "b": "2..4"
+      },
+      "where": "a>b",
+      "ans": "sqrt(a*a-b*b)/a",
+      "labels": [
+        "$e =$"
+      ],
+      "bad": {
+        "b/a": [
+          "",
+          "Itu perbandingan kedua setengah sumbu. Cari jarak pusat ke fokus dulu."
+        ],
+        "sqrt(a*a-b*b)": [
+          "",
+          "Itu jarak pusat ke fokus. Berapa perbandingannya dengan $#a#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca kedua penyebut",
+          "line": "a=#a#,\\quad b=#b#",
+          "ask": "Berapa panjang kedua setengah sumbu?",
+          "why": "Penyebut yang lebih besar adalah kuadrat setengah sumbu panjang.",
+          "skill": "f_ellipse"
+        },
+        {
+          "do": "Cari jarak fokus",
+          "line": "c=\\sqrt{#a*a#-#b*b#}=#sqrt(a*a-b*b)#",
+          "ask": "Berapa jarak pusat ke satu fokus?",
+          "why": "Untuk elips, $c^2=a^2-b^2$.",
+          "l": "c=",
+          "a": "sqrt(a*a-b*b)"
+        },
+        {
+          "do": "Bagi dengan $a$",
+          "line": "e=\\frac{c}{a}=#sqrt(a*a-b*b)/a#",
+          "ask": "Berapa nilai $c/a$?",
+          "why": "Eksentrisitas membandingkan jarak fokus dan jarak puncak dari pusat.",
+          "l": "e=",
+          "a": "sqrt(a*a-b*b)/a"
+        }
+      ],
+      "work": {
+        "vals": {
+          "c": "sqrt(a*a-b*b)",
+          "e": "sqrt(a*a-b*b)/a"
+        }
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hiperbola mendatar berpusat di $(0,0)$. Puncak kanannya $(#a#,0)$ dan fokus kanannya $(#c#,0)$. Berapa penyebut $y^2$ dalam bentuk $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$?",
+      "params": {
+        "a": "2..4",
+        "c": "5..8"
+      },
+      "ans": "c*c-a*a",
+      "labels": [
+        "$b^2 =$"
+      ],
+      "bad": {
+        "c*c+a*a": [
+          "",
+          "Yang sama dengan jumlah dua kuadrat adalah $c^2$. Coba tulis dulu persamaannya."
+        ],
+        "sqrt(c*c-a*a)": [
+          "",
+          "Itu $b$. Penyebutnya masih perlu dikuadratkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca jaraknya",
+          "line": "a=#a#,\\quad c=#c#",
+          "ask": "Berapa jarak pusat ke puncak dan ke fokus?",
+          "why": "Kedua titik ada di sumbu-$x$ positif."
+        },
+        {
+          "do": "Hubungkan ketiga jarak",
+          "line": "#c*c#=#a*a#+b^2",
+          "ask": "Bagaimana hubungan $c^2$ dengan $a^2$ dan $b^2$?",
+          "why": "Fokus hiperbola lebih jauh dari pusat daripada puncaknya."
+        },
+        {
+          "do": "Pisahkan $b^2$",
+          "line": "b^2=#c*c#-#a*a#=#c*c-a*a#",
+          "ask": "Berapa sisa setelah kedua ruas dikurangi $#a*a#$?",
+          "why": "Kita perlu penyebutnya, jadi berhenti di $b^2$.",
+          "l": "b^2=",
+          "a": "c*c-a*a"
+        }
+      ],
+      "work": {
+        "vals": {
+          "a": "a",
+          "c": "c",
+          "b^2": "c*c-a*a"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Parabola $y^2=-#4*p#x$ berpuncak di $(0,0)$. Mana fokus dan direktriksnya?",
+      "params": {
+        "p": "2..8"
+      },
+      "right": "$(-#p#,0)$ dan $x=#p#$",
+      "wrongs": [
+        [
+          "$(#p#,0)$ dan $x=-#p#$",
+          "",
+          "Parabola ini membuka ke kiri. Fokusnya di sisi mana?"
+        ],
+        [
+          "$(-#p#,0)$ dan $x=-#p#$",
+          "",
+          "Garis itu justru melewati fokus."
+        ]
+      ],
+      "msg": "Dari $4p=-#4*p#$, kita dapat $p=-#p#$. Fokus di kiri puncak dan direktriks di kanan, masing-masing berjarak $#p#$."
+    }
+  ]
+}

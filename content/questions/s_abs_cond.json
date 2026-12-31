@@ -1,0 +1,89 @@
+{
+  "owner": "s_abs_cond",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Tentukan sifat $\\displaystyle\\sum_{n=1}^\\infty(-1)^n\\dfrac{#a#}{\\sqrt n}$.",
+      "right": "Konvergen bersyarat",
+      "wrongs": [
+        [
+          "Konvergen mutlak",
+          "s_int_p",
+          "Setelah tanda dihapus, pangkat $n$ di penyebut hanya $1/2$."
+        ],
+        [
+          "Divergen",
+          "s_alt",
+          "Periksa deret yang masih berganti tanda. Apakah besar sukunya turun menuju nol?"
+        ]
+      ],
+      "params": {
+        "a": "2..9"
+      },
+      "steps": [
+        {
+          "do": "Periksa nilai mutlak",
+          "line": "\\sum\\lvert a_n\\rvert=\\sum\\frac{#a#}{n^{1/2}}\\quad\\text{divergen}",
+          "ask": "Bagaimana sifat deret setelah tandanya dihapus?",
+          "why": "Deret ini kelipatan deret-$p$ dengan $p=1/2$.",
+          "skill": "s_int_p"
+        },
+        {
+          "do": "Periksa deret asal",
+          "line": "\\frac{#a#}{\\sqrt n}\\downarrow0\\Rightarrow\\sum a_n\\text{ konvergen}",
+          "ask": "Apakah deret berganti tanda ini konvergen?",
+          "why": "Penyebut naik tanpa batas, jadi besar suku turun menuju nol.",
+          "skill": "s_alt"
+        },
+        {
+          "do": "Tentukan jenisnya",
+          "line": "\\sum a_n\\text{ konvergen bersyarat}",
+          "ask": "Jenis konvergensi apa yang sesuai dengan kedua hasil itu?",
+          "why": "Hanya deret yang masih punya tanda bergantian yang konvergen."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tentukan sifat $\\displaystyle\\sum_{n=1}^\\infty\\dfrac{(-1)^{n+1}}{n^{#p#}}$.",
+      "right": "Konvergen mutlak",
+      "wrongs": [
+        [
+          "Konvergen bersyarat",
+          "s_abs_cond",
+          "Coba hapus tanda berganti. Apakah deretnya divergen?"
+        ],
+        [
+          "Divergen",
+          "s_int_p",
+          "Bandingkan pangkat $#p#$ dengan satu."
+        ]
+      ],
+      "params": {
+        "p": "2..8"
+      },
+      "msg": "Deret nilai mutlaknya adalah deret-$p$ dengan $p=#p#>1$, jadi konvergen."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Tentukan sifat $\\displaystyle\\sum_{n=1}^\\infty(-1)^n\\left(#a#+\\dfrac1n\\right)$.",
+      "right": "Divergen",
+      "wrongs": [
+        [
+          "Konvergen bersyarat",
+          "s_alt",
+          "Besar sukunya turun, tetapi menuju bilangan berapa?"
+        ],
+        [
+          "Konvergen mutlak",
+          "s_divtest",
+          "Setiap nilai mutlak lebih besar dari $#a#$."
+        ]
+      ],
+      "params": {
+        "a": "2..6"
+      },
+      "msg": "Besar sukunya menuju $#a#$, jadi deret asal gagal memenuhi syarat suku menuju nol."
+    }
+  ]
+}

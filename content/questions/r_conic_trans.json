@@ -1,0 +1,148 @@
+{
+  "owner": "r_conic_trans",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Elips $x^2-#2*h#x+4y^2+#8*k#y=#25-h*h-4*k*k#$ berpusat di $(h,k)$. Berapa nilai $h$ dan $k$?",
+      "params": {
+        "h": "2..5",
+        "k": "1..3"
+      },
+      "ans": [
+        "h",
+        "-k"
+      ],
+      "labels": [
+        "$h =$",
+        "$k =$"
+      ],
+      "bad": {
+        "-h": [
+          "b_q_csq",
+          "Nilai $x$ berapa yang membuat $(x-#h#)^2$ nol?"
+        ],
+        "2*h": [
+          "b_q_csq",
+          "Koefisien $x$ adalah $-2h$. Bagi dulu dengan $-2$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Lengkapi kuadrat $x$",
+          "line": "x^2-#2*h#x=(x-#h#)^2-#h*h#",
+          "ask": "Kuadrat apa yang menghasilkan suku $-#2*h#x$?",
+          "why": "Setengah dari $-#2*h#$ adalah $-#h#$. Kuadratnya harus dikurangi lagi.",
+          "skill": "b_q_csq"
+        },
+        {
+          "do": "Keluarkan faktor empat",
+          "line": "4y^2+#8*k#y=4(y^2+#2*k#y)",
+          "ask": "Berapa koefisien $y$ di dalam kurung?",
+          "why": "Koefisien $y^2$ di dalam kurung harus satu."
+        },
+        {
+          "do": "Lengkapi kuadrat $y$",
+          "line": "4(y^2+#2*k#y)=4(y+#k#)^2-#4*k*k#",
+          "ask": "Berapa konstanta yang harus dikurangi di luar kurung?",
+          "why": "Tambahan $#k*k#$ di dalam kurung ikut dikali empat.",
+          "skill": "b_q_csq"
+        },
+        {
+          "do": "Pindahkan konstanta",
+          "line": "(x-#h#)^2+4(y+#k#)^2=25",
+          "ask": "Berapa ruas kanan setelah kedua konstanta dipindah?",
+          "why": "Tambahkan $#h*h#$ dan $#4*k*k#$ pada kedua ruas."
+        },
+        {
+          "do": "Baca pusatnya",
+          "line": "h=#h#,\\quad k=-#k#",
+          "ask": "Nilai $x$ dan $y$ berapa yang membuat kedua kuadrat nol?",
+          "why": "Di pusat, kedua koordinat yang baru bernilai nol."
+        }
+      ],
+      "work": {
+        "vals": {
+          "h": "h",
+          "k": "-k"
+        }
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Elips $\\dfrac{(x-#h#)^2}{25}+\\dfrac{(y+#k#)^2}{9}=1$ punya dua fokus. Berapa nilai $x$ fokus kanan?",
+      "params": {
+        "h": "1..3",
+        "k": "1..4"
+      },
+      "ans": "h+4",
+      "labels": [
+        "$x =$"
+      ],
+      "bad": {
+        "4": [
+          "",
+          "Empat itu jarak dari pusat. Di mana pusatnya?"
+        ],
+        "h+5": [
+          "r_conic_std",
+          "Itu nilai $x$ puncak kanan. Fokusnya lebih dekat ke pusat."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca pusatnya",
+          "line": "(h,k)=(#h#,-#k#)",
+          "ask": "Di mana kedua pembilang nol?",
+          "why": "Bentuknya $(x-h)^2$ dan $(y-k)^2$."
+        },
+        {
+          "do": "Cari jarak fokus",
+          "line": "c=\\sqrt{25-9}=4",
+          "ask": "Berapa jarak dari pusat ke fokus?",
+          "why": "Selisih penyebut pada elips adalah $c^2$.",
+          "l": "c=",
+          "a": "4",
+          "skill": "r_conic_std"
+        },
+        {
+          "do": "Geser ke kanan",
+          "line": "x=#h#+4=#h+4#",
+          "ask": "Berapa nilai $x$ setelah bergeser empat satuan ke kanan?",
+          "why": "Penyebut yang lebih besar ada di bawah suku $x$, jadi sumbu panjangnya mendatar.",
+          "l": "x=",
+          "a": "h+4"
+        }
+      ],
+      "work": {
+        "vals": {
+          "h": "h",
+          "k": "-k",
+          "c": "4",
+          "x": "h+4"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Setelah titik asal digeser ke $(-#h#,#k#)$, pasangan koordinat baru mana yang bernilai nol di sana?",
+      "params": {
+        "h": "2..4",
+        "k": "1..3"
+      },
+      "right": "$X=x+#h#,\\ Y=y-#k#$",
+      "wrongs": [
+        [
+          "$X=x-#h#,\\ Y=y+#k#$",
+          "",
+          "Coba masukkan $x=-#h#$. Apakah $X=0$?"
+        ],
+        [
+          "$X=x+#h#,\\ Y=y+#k#$",
+          "",
+          "Tanda pada $X$ cocok. Cek $Y$ saat $y=#k#$."
+        ]
+      ],
+      "msg": "Kurangi setiap koordinat dengan koordinat titik asal yang baru."
+    }
+  ]
+}

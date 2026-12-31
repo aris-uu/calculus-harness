@@ -1,0 +1,68 @@
+{
+  "owner": "u_diff",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Luas persegi panjang $A=xy$. Mula-mula $x=#a#$ dan $y=#b#$. Jika $dx=0{,}1$ dan $dy=-0{,}1$, berapa diferensial total $dA$?",
+      "ans": "(b-a)/10",
+      "labels": [
+        "$dA =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      },
+      "bad": {
+        "(b+a)/10": [
+          "",
+          "Sisi $y$ memendek. Apa tanda $dy$?"
+        ],
+        "(b-a)/10-1/100": [
+          "",
+          "Hasil kali $dx\\,dy$ ikut dalam perubahan tepat, tetapi tidak dalam diferensial."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari kedua turunan",
+          "line": "A_x=y,\\quad A_y=x",
+          "ask": "Bagaimana laju luas terhadap masing-masing sisi?",
+          "why": "Saat satu sisi berubah, sisi lainnya tetap.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Gunakan ukuran awal",
+          "line": "dA=#b#\\,dx+#a#\\,dy",
+          "ask": "Berapa koefisien masing-masing perubahan?",
+          "why": "Nilai turunan diambil sebelum sisi berubah."
+        },
+        {
+          "do": "Masukkan perubahan",
+          "l": "dA=",
+          "a": "(b-a)/10",
+          "line": "dA=\\frac{#b#}{10}-\\frac{#a#}{10}=#(b-a)/10#",
+          "ask": "Berapa perubahan luas menurut diferensial?",
+          "why": "Kedua perubahan sama besar tetapi berlawanan tanda."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kamu tahu $f_x$ dan $f_y$ ada di $P$. Data tambahan mana yang menjamin $f$ terdiferensialkan di $P$?",
+      "right": "Kedua turunan parsial kontinu di sekitar $P$.",
+      "wrongs": [
+        [
+          "Keduanya nol di $P$.",
+          "",
+          "Itu hanya memberi kemiringan di dua arah."
+        ],
+        [
+          "Nilai $f(P)$ nol.",
+          "",
+          "Menggeser grafik ke atas tidak mengubah kemiringannya."
+        ]
+      ],
+      "msg": "Kalau kedua turunan parsial kontinu di sekitar $P$, diferensial total memberi hampiran linear yang berlaku untuk semua arah."
+    }
+  ]
+}

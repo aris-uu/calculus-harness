@@ -15,11 +15,11 @@ const basics = ["a", "b", "c"];
 const graph = () => prepare({
   strands: [], combos: [], gates: [{ id: "base" }, { id: "goal" }],
   nodes: [
-    ...basics.map(id => ({ id, strand: "S", topic: "base", kind: "skill", req: [], lv: 1,
+    ...basics.map(id => ({ id, strand: "A", topic: "base", kind: "skill", req: [], lv: 1,
       auto: { s: 4, q: [id + ".1"] }, qs: [[id + ".1", "input", 3, 0]] })),
-    { id: "idea", topic: "goal", strand: "S", lv: 4, req: basics, soft: ["b"], drill: basics,
+    { id: "idea", topic: "goal", strand: "A", lv: 4, req: basics, soft: ["b"], drill: basics,
       qs: [["idea.1", "input", 3, 0, 1, basics], ["idea.2", "input", 3, 0, 1, ["a", "a", "idea"]]] },
-    { id: "later", topic: "base", strand: "S", lv: 5, req: ["c"], qs: [] },
+    { id: "later", topic: "base", strand: "A", lv: 5, req: ["c"], qs: [] },
   ],
 });
 let n = 0;

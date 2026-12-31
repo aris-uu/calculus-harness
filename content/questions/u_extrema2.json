@@ -1,0 +1,154 @@
+{
+  "owner": "u_extrema2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Cari titik stasioner $f(x,y)=x^2+y^2-#2*a#x-#2*b#y$.",
+      "ans": [
+        "a",
+        "b"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      },
+      "bad": {
+        "2*a": [
+          "",
+          "Persamaan pertama masih memuat $2x$. Bagi kedua ruas dengan $2$."
+        ],
+        "-a": [
+          "",
+          "Coba masukkan nilai itu ke $2x-#2*a#$. Apakah hasilnya nol?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari turunan parsial",
+          "line": "f_x=2x-#2*a#,\\quad f_y=2y-#2*b#",
+          "ask": "Apa kedua turunan pertama?",
+          "why": "Suku yang tidak memuat peubah yang sedang diturunkan dianggap konstan.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Nolkan keduanya",
+          "line": "2x-#2*a#=0,\\quad 2y-#2*b#=0",
+          "ask": "Syarat apa yang harus dipenuhi bersamaan?",
+          "why": "Di titik stasioner, kedua kemiringan nol."
+        },
+        {
+          "do": "Cari nilai x",
+          "l": "x=",
+          "a": "a",
+          "line": "2x=#2*a#\\Rightarrow x=#a#",
+          "ask": "Berapa solusi persamaan pertama?",
+          "why": "Pindahkan konstanta lalu bagi dengan dua."
+        },
+        {
+          "do": "Cari nilai y",
+          "l": "y=",
+          "a": "b",
+          "line": "2y=#2*b#\\Rightarrow y=#b#",
+          "ask": "Berapa solusi persamaan kedua?",
+          "why": "Kedua persamaan terpisah. Nilai $y$ bisa langsung dicari."
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Di titik stasioner, $f_{xx}=#a#$, $f_{yy}=#b#$ dan $f_{xy}=#c#$. Berapa diskriminan uji turunan kedua?",
+      "ans": "a*b-c*c",
+      "labels": [
+        "$D =$"
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "3..5",
+        "c": "2..4"
+      },
+      "bad": {
+        "a*b-c": [
+          "",
+          "Turunan campuran perlu dikuadratkan."
+        ],
+        "a*b+c*c": [
+          "",
+          "Periksa tanda di depan kuadrat turunan campuran."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kalikan turunan murni",
+          "l": "f_{xx}f_{yy}=",
+          "a": "a*b",
+          "line": "f_{xx}f_{yy}=#a#\\cdot #b#=#a*b#",
+          "ask": "Berapa hasil kali kedua turunan murni?",
+          "why": "Kedua turunan ini mengisi diagonal utama matriks turunan kedua."
+        },
+        {
+          "do": "Kuadratkan turunan campuran",
+          "l": "f_{xy}^2=",
+          "a": "c*c",
+          "line": "f_{xy}^2=#c#^2=#c*c#",
+          "ask": "Berapa kuadrat turunan campuran?",
+          "why": "Kedua turunan campuran sama jika kontinu di sekitar titik itu."
+        },
+        {
+          "do": "Hitung selisih",
+          "l": "D=",
+          "a": "a*b-c*c",
+          "line": "D=#a*b#-#c*c#=#a*b-c*c#",
+          "ask": "Berapa diskriminannya?",
+          "why": "Kurangi hasil kali turunan murni dengan kuadrat turunan campuran."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di titik stasioner fungsi dengan turunan kedua kontinu, $D=#d#$ dan $f_{xx}=#h#$. Apa kesimpulan uji turunan kedua?",
+      "right": "#s:hasil#",
+      "wrongs": [
+        [
+          "#s:alt#",
+          "",
+          "Cek dulu tanda $D$. Jika positif, lihat tanda $f_{xx}$."
+        ],
+        [
+          "#s:lain#",
+          "",
+          "Titik pelana muncul saat $D$ negatif. Untuk $D$ positif, cek arah lengkung."
+        ],
+        [
+          "Uji belum memberi kesimpulan.",
+          "",
+          "Itu terjadi saat $D=0$."
+        ]
+      ],
+      "msg": "#s:alasan#",
+      "params": {
+        "d": [
+          -6,
+          -3,
+          3,
+          6
+        ],
+        "h": [
+          -4,
+          -2,
+          2,
+          4
+        ]
+      },
+      "let": {
+        "hasil": "'Titik pelana' if d<0 else ('Minimum lokal' if h>0 else 'Maksimum lokal')",
+        "alt": "'Maksimum lokal' if h>0 else 'Minimum lokal'",
+        "lain": "('Minimum lokal' if h>0 else 'Maksimum lokal') if d<0 else 'Titik pelana'",
+        "alasan": "'Nilai D negatif, jadi ada arah naik dan arah turun.' if d<0 else ('Nilai D positif dan permukaan melengkung ke atas sepanjang arah x.' if h>0 else 'Nilai D positif dan permukaan melengkung ke bawah sepanjang arah x.')"
+      }
+    }
+  ]
+}

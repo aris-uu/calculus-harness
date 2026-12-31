@@ -1,0 +1,134 @@
+{
+  "owner": "n_gauss",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Bola berjari-jari $#b#$ berpusat di titik asal. Dengan teorema Gauss, berapa fluks keluar medan $\\mathbf F=(#a#x,2y,z)$ melalui permukaan bola?",
+      "ans": "4*(a+3)*b**3*pi/3",
+      "bad": {
+        "4*(a+3)*b**2*pi": [
+          "",
+          "Kamu memakai luas permukaan bola. Teorema Gauss menjumlahkan divergensi di seluruh isi bola."
+        ],
+        "4*b**3*pi/3": [
+          "n_field",
+          "Itu volume bola. Berapa divergensi yang harus dikalikan dengan volume itu?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung divergensi",
+          "line": "\\nabla\\cdot\\mathbf F=#a#+2+1=#a+3#",
+          "skill": "n_field",
+          "why": "Turunkan tiap komponen terhadap variabel searah.",
+          "ask": "Berapa jumlah ketiga turunan?",
+          "a": "a+3",
+          "l": "\\nabla\\cdot\\mathbf F="
+        },
+        {
+          "do": "Pakai teorema Gauss",
+          "line": "\\Phi=\\iiint_V #a+3#\\,dV",
+          "why": "Permukaan bola tertutup dan medannya mulus di seluruh bola $V$.",
+          "ask": "Apa integral volume untuk fluks keluar?"
+        },
+        {
+          "do": "Hitung volume bola",
+          "line": "\\operatorname{Vol}(V)=\\tfrac43\\pi\\cdot #b#^3=#4*b**3*pi/3#",
+          "skill": "g_cyl_sph",
+          "why": "Jari-jari bola dipangkatkan tiga.",
+          "ask": "Berapa volume bola?",
+          "a": "4*b**3*pi/3",
+          "l": "\\operatorname{Vol}(V)="
+        },
+        {
+          "do": "Kalikan dengan divergensi",
+          "line": "\\Phi=#a+3#\\cdot #4*b**3*pi/3#=#4*(a+3)*b**3*pi/3#",
+          "why": "Divergensinya sama di setiap titik bola.",
+          "ask": "Berapa fluks keluarnya?",
+          "a": "4*(a+3)*b**3*pi/3",
+          "l": "\\Phi="
+        }
+      ],
+      "params": {
+        "a": "2..7",
+        "b": "1..2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Sebuah balok membentang dari $x=0$ sampai $x=#b#$. Penampang tegak lurus sumbu $x$ luasnya $3$. Berapa fluks keluar $\\mathbf F=(#a#x^2,y,-z)$ melalui seluruh permukaan balok?",
+      "ans": "3*a*b**2",
+      "bad": {
+        "6*a*b**2": [
+          "",
+          "Itu hasil jika divergensi di $x=#b#$ dipakai di seluruh balok. Di $x=0$ divergensinya nol."
+        ],
+        "a*b**2": [
+          "",
+          "Kamu sudah mengintegralkan sepanjang $x$. Berapa luas tiap penampang?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung divergensi",
+          "line": "\\nabla\\cdot\\mathbf F=#2*a#x+1-1=#2*a#x",
+          "skill": "n_field",
+          "why": "Turunan $y$ dan $-z$ terhadap variabel masing-masing saling menghapus.",
+          "ask": "Apa divergensi medan ini?",
+          "a": "2*a*x",
+          "l": "\\nabla\\cdot\\mathbf F="
+        },
+        {
+          "do": "Pakai teorema Gauss",
+          "line": "\\Phi=\\iiint_V #2*a#x\\,dV",
+          "why": "Keenam sisi membungkus seluruh balok $V$.",
+          "ask": "Apa integral volume untuk fluksnya?"
+        },
+        {
+          "do": "Iris sepanjang sumbu $x$",
+          "line": "\\Phi=\\int_0^{#b#} #2*a#x\\cdot3\\,dx",
+          "why": "Pada tiap irisan, divergensi tetap dan volume irisan tipisnya $3\\,dx$.",
+          "ask": "Apa integral terhadap $x$ setelah menghitung tiap penampang?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "\\Phi=\\left[#3*a#x^2\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Koefisien $#6*a#$ dibagi dua saat pangkat naik.",
+          "ask": "Apa antiturunan $#6*a#x$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "\\Phi=#3*a#\\cdot #b#^2-0=#3*a*b**2#",
+          "skill": "i_ftc2",
+          "why": "Suku di batas bawah nol.",
+          "ask": "Berapa fluks keluarnya?",
+          "a": "3*a*b**2",
+          "l": "\\Phi="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kamu mencari fluks keluar lewat bagian lengkung setengah bola atas. Medannya mulus di seluruh setengah bola. Bagaimana memakai teorema Gauss?",
+      "right": "Tutup dengan cakram, lalu kurangi fluks total keluar dengan fluks cakram yang normalnya ke bawah.",
+      "wrongs": [
+        [
+          "Langsung pakai integral volume tanpa memperhitungkan alas.",
+          "",
+          "Integral volume juga mencakup fluks lewat alas."
+        ],
+        [
+          "Kurangi fluks total keluar dengan fluks cakram yang normalnya ke atas.",
+          "n_surf",
+          "Normal ke atas di alas justru mengarah ke dalam setengah bola."
+        ]
+      ],
+      "msg": "Di alas, arah keluar menjauhi isi setengah bola sehingga normalnya ke bawah."
+    }
+  ]
+}

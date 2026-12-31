@@ -1,0 +1,171 @@
+{
+  "owner": "w_lh_00",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to0}\\dfrac{e^{#a#x}-1}{\\sin(#b#x)}$.",
+      "ans": "a/b",
+      "bad": {
+        "0": [
+          "l_form",
+          "$\\frac00$ belum memberi nilai limit. Coba bandingkan turunannya."
+        ],
+        "1/b": [
+          "t_chain",
+          "Turunan $e^{#a#x}$ masih perlu dikali turunan $#a#x$."
+        ],
+        "a": [
+          "t_chain",
+          "Turunan $\\sin(#b#x)$ punya faktor $#b#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek bentuknya",
+          "line": "\\dfrac00",
+          "ask": "Apa bentuknya saat $x=0$?",
+          "why": "Pembilang dan penyebut sama-sama menuju nol.",
+          "skill": "l_form"
+        },
+        {
+          "do": "Turunkan pembilang",
+          "ask": "Apa turunan $e^{#a#x}-1$?",
+          "why": "Turunan $#a#x$ menjadi faktor di depan.",
+          "skill": "x_exp_d",
+          "a": "a*exp(a*x)",
+          "l": "(e^{#a#x}-1)^\\prime="
+        },
+        {
+          "do": "Turunkan penyebut",
+          "ask": "Apa turunan $\\sin(#b#x)$?",
+          "why": "Kalikan kosinus dengan turunan sudutnya.",
+          "skill": "t_chain",
+          "a": "b*cos(b*x)",
+          "l": "(\\sin(#b#x))^\\prime="
+        },
+        {
+          "do": "Pakai aturan L’Hôpital",
+          "line": "\\lim_{x\\to0}\\dfrac{#a#e^{#a#x}}{#b#\\cos(#b#x)}",
+          "ask": "Limit pecahan apa yang perlu dihitung?",
+          "why": "Bentuk awalnya $\\frac00$ dan turunan penyebut tidak nol di dekat $0$."
+        },
+        {
+          "do": "Masukkan nol",
+          "line": "\\dfrac{#a#\\cdot1}{#b#\\cdot1}=#a/b#",
+          "ask": "Berapa nilai limitnya?",
+          "why": "$e^0=\\cos 0=1$.",
+          "skill": "l_subst",
+          "a": "a/b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f": "exp(a*x)-1",
+          "f'": "a*exp(a*x)",
+          "g": "sin(b*x)",
+          "g'": "b*cos(b*x)"
+        },
+        "limit": [
+          "(exp(a*x)-1)/sin(b*x)",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "where": "a<b or b<a"
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to0}\\dfrac{1-\\cos(#a#x)}{#b#x^2}$.",
+      "ans": "a**2/(2*b)",
+      "bad": {
+        "a/(2*b)": [
+          "t_chain",
+          "Saat menurunkan sinus, kalikan lagi dengan turunan $#a#x$."
+        ],
+        "a**2/b": [
+          "t_pow",
+          "Cek faktor $2$ dari turunan $x^2$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek bentuknya",
+          "line": "\\dfrac00",
+          "ask": "Apa bentuknya saat $x=0$?",
+          "why": "Pembilang dan penyebut sama-sama menuju nol.",
+          "skill": "l_form"
+        },
+        {
+          "do": "Turunkan kedua bagian",
+          "line": "\\lim_{x\\to0}\\dfrac{#a#\\sin(#a#x)}{#2*b#x}",
+          "ask": "Apa bentuk limit setelah sekali memakai L’Hôpital?",
+          "why": "Dua tanda minus saling menghapus saat kamu menurunkan $-\\cos(#a#x)$.",
+          "a": "a*sin(a*x)/(2*b*x)",
+          "l": "\\dfrac{(1-\\cos(#a#x))^\\prime}{(#b#x^2)^\\prime}="
+        },
+        {
+          "do": "Cek lagi",
+          "line": "\\dfrac{#a#\\sin0}{#2*b#\\cdot0}\\ \\leadsto\\ \\dfrac00",
+          "ask": "Apa bentuknya sekarang?",
+          "why": "$\\sin 0=0$, jadi aturan yang sama bisa dipakai lagi.",
+          "skill": "l_form"
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "line": "\\lim_{x\\to0}\\dfrac{#a**2#\\cos(#a#x)}{#2*b#}",
+          "ask": "Apa bentuk limit yang baru?",
+          "why": "Turunan $\\sin(#a#x)$ membawa satu faktor $#a#$ lagi.",
+          "skill": "t_chain"
+        },
+        {
+          "do": "Masukkan nol",
+          "line": "\\dfrac{#a**2#\\cdot1}{#2*b#}=#a**2/(2*b)#",
+          "ask": "Berapa nilai limitnya?",
+          "why": "$\\cos0=1$ dan penyebutnya tetap $#2*b#$.",
+          "skill": "l_subst",
+          "a": "a**2/(2*b)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f": "1-cos(a*x)",
+          "f'": "a*sin(a*x)",
+          "f''": "a**2*cos(a*x)",
+          "g": "b*x**2",
+          "g'": "2*b*x",
+          "g''": "2*b"
+        },
+        "limit": [
+          "(1-cos(a*x))/(b*x**2)",
+          "x",
+          "0"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "flaw",
+      "prompt": "Baris mana yang pertama salah?",
+      "lines": [
+        "\\lim_{x\\to0}\\dfrac{\\cos(#a#x)}{x+#b#}",
+        "=\\lim_{x\\to0}\\dfrac{-#a#\\sin(#a#x)}1",
+        "=0"
+      ],
+      "wrong": 1,
+      "fix": "=\\dfrac{\\cos0}{#b#}=#1/b#",
+      "tag": "w_lh_00",
+      "msg": "Penyebutnya menuju $#b#$. Kamu bisa langsung memasukkan $0$, jadi aturan L’Hôpital tidak berlaku.",
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    }
+  ]
+}

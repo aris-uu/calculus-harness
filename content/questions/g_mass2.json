@@ -1,0 +1,151 @@
+{
+  "owner": "g_mass2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Lempeng persegi panjang punya sudut berhadapan $(0,0)$ dan $(#a#,#b#)$. Sisinya sejajar sumbu koordinat. Kerapatannya $\\rho(x,y)=2x$. Berapa massanya?",
+      "ans": "a**2*b",
+      "bad": {
+        "a*b": [
+          "",
+          "Itu luas lempeng. Kerapatannya berubah dari kiri ke kanan."
+        ],
+        "2*a**2*b": [
+          "",
+          "Itu hasil kalau seluruh lempeng punya kerapatan seperti di tepi kanan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tulis integral massa",
+          "line": "m=\\int_0^{#a#}\\int_0^{#b#}2x\\,dy\\,dx",
+          "ask": "Apa yang perlu diintegralkan pada lempeng?",
+          "why": "Setiap bagian kecil punya massa $2x\\,dA$."
+        },
+        {
+          "do": "Integralkan terhadap $y$",
+          "line": "\\left[2xy\\right]_0^{#b#}",
+          "ask": "Apa antiturunan $2x$ terhadap $y$?",
+          "why": "Kerapatannya tetap sepanjang irisan tegak."
+        },
+        {
+          "do": "Masukkan batas $y$",
+          "line": "2x\\cdot #b#-0=#2*b#x",
+          "ask": "Berapa hasil untuk satu irisan per satuan lebar?",
+          "why": "Tinggi setiap irisan sama, yaitu $#b#$.",
+          "a": "2*b*x"
+        },
+        {
+          "do": "Integralkan terhadap $x$",
+          "line": "m=\\int_0^{#a#}#2*b#x\\,dx=\\left[#b#x^2\\right]_0^{#a#}",
+          "ask": "Apa antiturunan $#2*b#x$?",
+          "why": "Saat pangkat naik menjadi dua, koefisien dibagi dua."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "m=#b#\\cdot #a#^2-0=#a**2*b#",
+          "ask": "Berapa massa seluruh lempeng?",
+          "why": "Irisan mencakup lempeng dari tepi kiri sampai tepi kanan.",
+          "a": "a**2*b",
+          "l": "m="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Lempeng segitiga ada di antara sumbu-$x$ dan $y=#b#x$, dari $x=0$ sampai $x=#a#$. Kerapatannya $\\rho=x$. Berapa koordinat $\\bar x$ pusat massanya?",
+      "ans": "3*a/4",
+      "bad": {
+        "2*a/3": [
+          "",
+          "Itu posisi pusat massa segitiga homogen. Di sini bagian kanan lebih rapat."
+        ],
+        "b*a**4/4": [
+          "",
+          "Itu momen terhadap sumbu-$y$. Masih perlu dibagi massa lempeng."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung massa tiap irisan",
+          "line": "\\int_0^{#b#x}x\\,dy=[xy]_0^{#b#x}=#b#x^2",
+          "ask": "Berapa massa per satuan lebar pada posisi $x$?",
+          "why": "Kerapatan $x$ tetap sepanjang irisan setinggi $#b#x$.",
+          "a": "b*x**2"
+        },
+        {
+          "do": "Integralkan untuk massa",
+          "line": "m=\\int_0^{#a#}#b#x^2\\,dx=\\left[\\frac{#b#x^3}{3}\\right]_0^{#a#}",
+          "ask": "Apa antiturunan massa per satuan lebar?",
+          "why": "Semua irisan dari kiri ke kanan ikut dihitung."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "m=\\frac{#b#\\cdot #a#^3}{3}=#b*a**3/3#",
+          "ask": "Berapa massa lempeng?",
+          "why": "Di ujung kiri, nilai antiturunannya nol.",
+          "a": "b*a**3/3",
+          "l": "m="
+        },
+        {
+          "do": "Kalikan dengan posisi",
+          "line": "x\\cdot #b#x^2=#b#x^3",
+          "ask": "Apa hasil kali posisi dan massa per satuan lebar?",
+          "why": "Semua titik di satu irisan punya jarak $x$ yang sama ke sumbu-$y$.",
+          "a": "b*x**3"
+        },
+        {
+          "do": "Integralkan untuk momen",
+          "line": "M_y=\\int_0^{#a#}#b#x^3\\,dx=\\left[\\frac{#b#x^4}{4}\\right]_0^{#a#}",
+          "ask": "Bagaimana menghitung momen terhadap sumbu-$y$?",
+          "why": "Untuk momen, tiap irisan diberi bobot sesuai jaraknya ke sumbu."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "M_y=\\frac{#b#\\cdot #a#^4}{4}=#b*a**4/4#",
+          "ask": "Berapa nilai momennya?",
+          "why": "Batasnya tetap kedua ujung lempeng.",
+          "a": "b*a**4/4",
+          "l": "M_y="
+        },
+        {
+          "do": "Bagi dengan massa",
+          "line": "\\bar x=\\frac{M_y}{m}=#b*a**4/4#\\div #b*a**3/3#=#3*a/4#",
+          "ask": "Berapa posisi rata-rata setelah memperhitungkan kerapatan?",
+          "why": "Membagi momen dengan massa memberi koordinat mendatar pusat massa.",
+          "a": "3*a/4",
+          "l": "\\bar x="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Lempeng $D$ bermassa $m$ punya kerapatan $\\rho(x,y)=#a#y$. Rumus umum mana yang memberi $\\bar x$?",
+      "right": "$\\dfrac1m\\iint_D #a#xy\\,dA$",
+      "wrongs": [
+        [
+          "$\\dfrac1m\\iint_D #a#y^2\\,dA$",
+          "",
+          "Faktor tambahan $y$ memberi posisi vertikal pusat massa."
+        ],
+        [
+          "$\\iint_D #a#xy\\,dA$",
+          "",
+          "Ini momen terhadap sumbu-$y$. Untuk mencari rata-rata, bagi dengan massa total."
+        ]
+      ],
+      "msg": "Untuk posisi mendatar, kalikan massa tiap bagian dengan $x$, jumlahkan, lalu bagi dengan $m$.",
+      "params": {
+        "a": "2..7"
+      }
+    }
+  ]
+}

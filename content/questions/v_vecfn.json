@@ -1,0 +1,145 @@
+{
+  "owner": "v_vecfn",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diberikan $r(t)=\\langle#a#t^2,#b#t-1,3\\rangle$. Tentukan $r'(#c#)$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..4",
+        "c": "3..5"
+      },
+      "ans": [
+        "2*a*c",
+        "b",
+        "0"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "bad": {
+        "a*c*c": [
+          "v_vecfn",
+          "Itu nilai komponen posisi. Turunkan dulu sebelum memasukkan waktu."
+        ],
+        "a*c": [
+          "v_vecfn",
+          "Pangkat dua juga menjadi faktor di depan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan suku kuadrat",
+          "line": "x'(t)=2(#a#)t=#2*a#t",
+          "ask": "Apa turunan komponen pertama?",
+          "why": "Pangkat dua turun menjadi satu.",
+          "l": "x'(t)=",
+          "a": "2*a*t",
+          "skill": "t_lin"
+        },
+        {
+          "do": "Turunkan dua komponen lain",
+          "line": "y'(t)=#b#,\\quad z'(t)=0",
+          "ask": "Apa turunan bagian linear dan konstan?",
+          "why": "Suku konstan hilang saat diturunkan."
+        },
+        {
+          "do": "Masukkan waktu",
+          "line": "r'(#c#)=\\langle#2*a*c#,#b#,0\\rangle",
+          "ask": "Apa nilai ketiga turunan pada waktu itu?",
+          "why": "Hanya komponen pertama yang masih bergantung pada $t$.",
+          "boxes": "r'(#c#)=\\langle[[2*a*c]],[[b]],[[0]]\\rangle"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x'(t)": "2*a*t"
+        }
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\int_0^{#b#}\\langle#a#t,3t^2,2\\rangle\\,dt$.",
+      "params": {
+        "a": "2..5",
+        "b": "3..5"
+      },
+      "ans": [
+        "a*b*b/2",
+        "b**3",
+        "2*b"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "bad": {
+        "a*b*b": [
+          "v_vecfn",
+          "Pangkat baru pada suku pertama juga menjadi pembagi."
+        ],
+        "a*b": [
+          "v_vecfn",
+          "Ini nilai fungsi pertama di batas atas. Cari antiturunannya dulu."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Integralkan komponen pertama",
+          "line": "\\int_0^{#b#}#a#t\\,dt=\\left[\\tfrac{#a#}{2}t^2\\right]_0^{#b#}=#a*b*b/2#",
+          "ask": "Berapa integral komponen pertama?",
+          "why": "Naikkan pangkat $t$ lalu bagi dengan pangkat baru.",
+          "l": "x=",
+          "a": "a*b*b/2",
+          "skill": "i_ftc2"
+        },
+        {
+          "do": "Integralkan komponen kedua",
+          "line": "\\int_0^{#b#}3t^2\\,dt=[t^3]_0^{#b#}=#b**3#",
+          "ask": "Berapa integral suku kuadrat?",
+          "why": "Turunan $t^3$ tepat $3t^2$.",
+          "l": "y=",
+          "a": "b**3",
+          "skill": "i_ftc2"
+        },
+        {
+          "do": "Integralkan konstanta",
+          "line": "\\int_0^{#b#}2\\,dt=[2t]_0^{#b#}=#2*b#",
+          "ask": "Berapa integral komponen terakhir?",
+          "why": "Nilai konstan dikali panjang selang.",
+          "l": "z=",
+          "a": "2*b",
+          "skill": "i_ftc2"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x": "a*b*b/2",
+          "y": "b**3",
+          "z": "2*b"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Saat $t\\to0$, dua komponen pertama $r(t)$ menuju $1$ dan $2$. Komponen ketiga adalah $\\sin(1/t)$. Apa kesimpulannya?",
+      "right": "Limit vektor tidak ada.",
+      "msg": "Komponen terakhir terus berosilasi sehingga tidak mendekati satu nilai.",
+      "wrongs": [
+        [
+          "Limitnya $\\langle1,2,0\\rangle$.",
+          "v_vecfn",
+          "Nilai sinus berulang kali mencapai $1$ dan $-1$ sedekat apa pun $t$ ke nol."
+        ],
+        [
+          "Limitnya $\\langle1,2\\rangle$.",
+          "v_vecfn",
+          "Komponen ketiga tidak bisa dihapus dari vektor ruang."
+        ]
+      ]
+    }
+  ]
+}

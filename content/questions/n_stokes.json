@@ -1,0 +1,139 @@
+{
+  "owner": "n_stokes",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva $C$ adalah perpotongan bidang $z=x$ dengan tabung $x^2+y^2=#b**2#$. Dari atas, $C$ ditelusuri sekali searah jarum jam. Untuk $\\mathbf F=(0,#a#x,z)$, berapa $\\oint_C\\mathbf F\\cdot d\\mathbf r$ menurut teorema Stokes?",
+      "ans": "-a*b**2*pi",
+      "bad": {
+        "a*b**2*pi": [
+          "",
+          "Itu hasil dengan normal ke atas. Coba lengkungkan jari kanan searah jarum jam dari atas."
+        ],
+        "-a*b**2*pi*sqrt(2)": [
+          "n_surf",
+          "Faktor kemiringan sudah masuk dalam $\\mathbf n\\,dS$. Luas mana yang masih perlu kamu pakai?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih permukaan",
+          "line": "S:\\ z=x,\\qquad D:\\ x^2+y^2\\le #b**2#",
+          "why": "Potongan bidang di dalam tabung berbatas $C$. Proyeksinya berupa cakram $D$.",
+          "ask": "Apa permukaan datar dan proyeksinya?"
+        },
+        {
+          "do": "Hitung curl",
+          "line": "\\nabla\\times\\mathbf F=(0,0,#a#)",
+          "skill": "n_field",
+          "why": "Hanya turunan $#a#x$ terhadap $x$ yang muncul dengan nilai tak nol dalam curl.",
+          "ask": "Berapa curl medan ini?"
+        },
+        {
+          "do": "Pilih normal ke bawah",
+          "line": "\\mathbf n\\,dS=(1,0,-1)\\,dA",
+          "skill": "n_surf",
+          "why": "Arah jarum jam dari atas memberi normal ke bawah, kebalikan dari $(-1,0,1)$.",
+          "ask": "Apa elemen luas berarah untuk lintasan ini?"
+        },
+        {
+          "do": "Ambil hasil kali titik",
+          "line": "(0,0,#a#)\\cdot(1,0,-1)=-#a#",
+          "why": "Hanya komponen vertikal curl yang tak nol.",
+          "ask": "Berapa koefisien $dA$ dalam fluks curl?",
+          "a": "-a"
+        },
+        {
+          "do": "Pakai teorema Stokes",
+          "line": "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_D(-#a#)\\,dA",
+          "why": "Sirkulasi sama dengan fluks curl melalui potongan bidang tadi.",
+          "ask": "Apa integral di cakram $D$?"
+        },
+        {
+          "do": "Kalikan dengan luas",
+          "line": "-#a#\\cdot\\pi\\cdot #b#^2=#-a*b**2*pi#",
+          "why": "Cakram proyeksinya berjari-jari $#b#$.",
+          "ask": "Berapa sirkulasinya?",
+          "a": "-a*b**2*pi"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Bola berjari-jari $#b#$ berpusat di titik asal. Ambil bagian permukaannya di atas bidang $xy$ dengan normal ke luar. Untuk $\\mathbf F=(-#a#y,x,0)$, berapa fluks $\\nabla\\times\\mathbf F$ lewat permukaan itu?",
+      "ans": "(a+1)*b**2*pi",
+      "bad": {
+        "2*(a+1)*b**2*pi": [
+          "n_surf",
+          "Itu memakai luas lengkung dengan anggapan normal selalu vertikal. Di dekat tepi, normal hampir mendatar."
+        ],
+        "(1-a)*b**2*pi": [
+          "n_field",
+          "Turunan $-#a#y$ terhadap $y$ adalah $-#a#$. Periksa tanda saat mengurangkannya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari batas permukaan",
+          "line": "C:\\ x^2+y^2=#b**2#,\\quad z=0",
+          "why": "Dilihat dari atas, arah positif di tepi setengah bola atas berlawanan arah jarum jam.",
+          "ask": "Di mana batas setengah bola?"
+        },
+        {
+          "do": "Ganti dengan cakram",
+          "line": "D:\\ x^2+y^2\\le #b**2#,\\quad z=0",
+          "why": "Menurut Stokes, kedua fluks curl sama karena batas dan arahnya sama. Medannya mulus di kedua permukaan.",
+          "ask": "Permukaan datar apa yang memiliki batas itu?"
+        },
+        {
+          "do": "Hitung curl",
+          "line": "\\nabla\\times\\mathbf F=(0,0,1-(-#a#))",
+          "skill": "n_field",
+          "why": "Komponen vertikal memakai $N_x-M_y$. Dua komponen lainnya nol.",
+          "ask": "Apa curl medan ini?"
+        },
+        {
+          "do": "Pakai normal ke atas",
+          "line": "(\\nabla\\times\\mathbf F)\\cdot\\mathbf k=#a+1#",
+          "why": "Normal $\\mathbf k$ memberi arah batas yang sama dengan permukaan semula.",
+          "ask": "Berapa komponen curl sepanjang normal cakram?",
+          "a": "a+1"
+        },
+        {
+          "do": "Kalikan dengan luas",
+          "line": "\\Phi=#a+1#\\cdot\\pi\\cdot #b#^2=#(a+1)*b**2*pi#",
+          "why": "Komponen normalnya tetap di seluruh cakram.",
+          "ask": "Berapa fluks curl lewat setengah bola?",
+          "a": "(a+1)*b**2*pi",
+          "l": "\\Phi="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dua permukaan mulus punya batas yang sama dan memberi arah lintasan yang sama pada batas itu. Medan $\\mathbf F$ mulus di sekitar keduanya. Apa yang pasti sama menurut Stokes?",
+      "right": "Fluks $\\nabla\\times\\mathbf F$ melalui kedua permukaan.",
+      "wrongs": [
+        [
+          "Fluks $\\mathbf F$ melalui kedua permukaan.",
+          "",
+          "Stokes menghubungkan sirkulasi dengan fluks curl. Fluks medan itu sendiri bisa berbeda."
+        ],
+        [
+          "Luas kedua permukaan.",
+          "",
+          "Cakram dan bagian lengkung setengah bola bisa punya tepi yang sama meski luasnya berbeda."
+        ]
+      ],
+      "msg": "Kedua fluks curl sama dengan sirkulasi medan sepanjang lintasan yang sama."
+    }
+  ]
+}

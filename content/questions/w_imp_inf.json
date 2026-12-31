@@ -1,0 +1,172 @@
+{
+  "owner": "w_imp_inf",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int_0^\\infty #a#e^{-#b#x}\\,dx$.",
+      "ans": "a/b",
+      "bad": {
+        "-a/b": [
+          "i_ftc2",
+          "Nilai di batas bawah negatif. Apa tandanya setelah dikurangkan?"
+        ],
+        "a": [
+          "x_exp_int",
+          "Turunkan $-#a#e^{-#b#x}$. Faktor $#b#$ perlu dibagi saat mencari antiturunan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti batas atas",
+          "line": "\\lim_{t\\to\\infty}\\int_0^t #a#e^{-#b#x}\\,dx",
+          "ask": "Bagaimana menulis integral sebagai limit?",
+          "why": "Kamu bisa memakai teorema dasar kalkulus pada interval berhingga $[0,t]$."
+        },
+        {
+          "do": "Cari antiturunan",
+          "line": "F(x)=-#a/b#e^{-#b#x}",
+          "ask": "Apa antiturunan fungsi ini?",
+          "why": "Bagi dengan $-#b#$, yaitu turunan pangkatnya.",
+          "skill": "x_exp_int",
+          "a": "-a*exp(-b*x)/b",
+          "l": "F(x)="
+        },
+        {
+          "do": "Masukkan kedua batas",
+          "line": "\\lim_{t\\to\\infty}\\left(-#a/b#e^{-#b#t}+#a/b#e^0\\right)",
+          "ask": "Berapa $F(t)-F(0)$ di dalam limit?",
+          "why": "Mengurangi nilai negatif di batas bawah membuat suku kedua positif.",
+          "skill": "i_ftc2"
+        },
+        {
+          "do": "Ambil limit",
+          "line": "-#a/b#\\cdot0+#a/b#\\cdot1=#a/b#",
+          "ask": "Berapa nilai integralnya?",
+          "why": "$e^{-#b#t}=1/e^{#b#t}\\to0$ dan $e^0=1$.",
+          "skill": "l_atinf",
+          "a": "a/b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "F": "-a*exp(-b*x)/b",
+          "F'": "a*exp(-b*x)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "where": "a<b or b<a"
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int_{-\\infty}^{-#b#}\\dfrac{#a#}{x^2}\\,dx$.",
+      "ans": "a/b",
+      "bad": {
+        "-a/b": [
+          "i_ftc2",
+          "Batas atasnya negatif. Periksa tanda saat memasukkannya ke $-#a#/x$."
+        ],
+        "a/b**2": [
+          "p_anti",
+          "Itu nilai fungsi di batas atas. Cari antiturunannya dulu."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ganti batas bawah",
+          "line": "\\lim_{t\\to-\\infty}\\int_t^{-#b#}\\dfrac{#a#}{x^2}\\,dx",
+          "ask": "Ke mana batas bawah sementara harus menuju?",
+          "why": "Daerahnya memanjang ke kiri dari $-#b#$."
+        },
+        {
+          "do": "Cari antiturunan",
+          "line": "F(x)=-\\dfrac{#a#}x",
+          "ask": "Apa antiturunan $#a#x^{-2}$?",
+          "why": "Pangkat naik menjadi $-1$, lalu koefisien dibagi $-1$.",
+          "skill": "p_anti",
+          "a": "-a/x",
+          "l": "F(x)="
+        },
+        {
+          "do": "Masukkan kedua batas",
+          "line": "\\lim_{t\\to-\\infty}\\left(\\dfrac{-#a#}{-#b#}+\\dfrac{#a#}t\\right)",
+          "ask": "Apa hasil $F(-#b#)-F(t)$?",
+          "why": "Nilai di $t$ dikurangkan karena $t$ batas bawah.",
+          "skill": "i_ftc2"
+        },
+        {
+          "do": "Ambil limit",
+          "line": "\\dfrac{#a#}{#b#}+0=#a/b#",
+          "ask": "Berapa nilai integralnya?",
+          "why": "Nilai mutlak $#a#/t$ makin kecil saat $t\\to-\\infty$.",
+          "skill": "l_atinf",
+          "a": "a/b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "F": "-a/x",
+          "F'": "a/x**2"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "where": "a<b or b<a"
+    },
+    {
+      "kind": "mc",
+      "prompt": "Apakah $\\int_0^\\infty e^{#a*x#}\\,dx$ konvergen atau divergen?",
+      "right": "#s:'Konvergen' if a<0 else 'Divergen'#",
+      "wrongs": [
+        [
+          "#s:'Divergen' if a<0 else 'Konvergen'#",
+          "w_imp_inf",
+          "Cek tanda pangkat saat $x$ makin besar."
+        ]
+      ],
+      "msg": "Saat $t\\to\\infty$, $e^{#a*t#}$ #s:\"menuju nol\" if a<0 else \"terus membesar\"#, jadi $\\dfrac{e^{#a*t#}-1}{#a#}$ #s:\"punya limit berhingga\" if a<0 else \"menuju tak hingga\"#.",
+      "params": {
+        "a": [
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari antiturunan",
+          "line": "F(x)=\\dfrac{e^{#a*x#}}{#a#}",
+          "ask": "Apa antiturunan fungsi ini?",
+          "why": "Turunan pangkatnya $#a#$, jadi bagi dengan $#a#$.",
+          "skill": "x_exp_int"
+        },
+        {
+          "do": "Potong di $t$",
+          "line": "\\int_0^t e^{#a*x#}\\,dx=\\dfrac{e^{#a*t#}-1}{#a#}",
+          "ask": "Berapa integralnya sampai $t$?",
+          "why": "Kurangi nilai di $t$ dengan nilai di nol.",
+          "skill": "i_ftc2"
+        },
+        {
+          "do": "Periksa limit",
+          "line": "\\lim_{t\\to\\infty}\\dfrac{e^{#a*t#}-1}{#a#}=#-1/a if a<0 else oo#",
+          "ask": "Apakah limitnya berhingga?",
+          "why": "$e^{#a*t#}$ #s:\"menuju nol\" if a<0 else \"tumbuh tanpa batas\"#."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "owner": "s_taylor_err",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Gunakan $P_2$ di pusat $0$ untuk menghampiri $f(1/#b#)$ dengan $f(x)=#a#\\sin x$. Berapa batas galat Lagrange jika $M=#a#$?",
+      "ans": "a/(6*b**3)",
+      "bad": {
+        "a/(2*b**2)": [
+          "s_taylor_err",
+          "Derajat dua memakai sisa orde tiga. Cek pangkat jarak dan faktorialnya."
+        ],
+        "a/b**3": [
+          "s_taylor_err",
+          "Jarak sudah dipangkatkan tiga. Berapa faktorial tiga?"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "3..6"
+      },
+      "steps": [
+        {
+          "do": "Cari orde sisa",
+          "line": "n+1=2+1=3",
+          "ask": "Turunan keberapa yang membatasi sisa ini?",
+          "why": "Orde sisa satu lebih tinggi dari derajat polinomial.",
+          "a": "3",
+          "l": "n+1="
+        },
+        {
+          "do": "Periksa batas turunan",
+          "line": "\\lvert f'''(t)\\rvert=#a#\\lvert\\cos t\\rvert\\le #a#",
+          "ask": "Mengapa $#a#$ bisa dipakai di seluruh selang?",
+          "why": "Turunan ketiganya $-#a#\\cos t$ dan nilai mutlak kosinus paling besar satu.",
+          "skill": "t_high"
+        },
+        {
+          "do": "Hitung jarak",
+          "line": "\\left\\lvert\\frac1{#b#}-0\\right\\rvert=\\frac1{#b#}",
+          "ask": "Berapa jarak titik yang ditaksir dari pusat?",
+          "why": "Pusatnya nol dan titiknya positif.",
+          "a": "1/b"
+        },
+        {
+          "do": "Masukkan ke rumus",
+          "line": "\\lvert R_2\\rvert\\le\\frac{#a#}{1\\cdot2\\cdot3}\\left(\\frac1{#b#}\\right)^3",
+          "ask": "Bagaimana bentuk batas sebelum disederhanakan?",
+          "why": "Faktorial tiga adalah hasil kali satu, dua, dan tiga."
+        },
+        {
+          "do": "Hitung batasnya",
+          "line": "\\frac{#a#}{6\\cdot #b**3#}=#a/(6*b**3)#",
+          "ask": "Berapa hasil akhirnya?",
+          "why": "Pangkat tiga berlaku juga pada penyebut jarak.",
+          "a": "a/(6*b**3)"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk menghampiri $e^x$ dengan $P_3$ di pusat $0$ pada $0\\le x\\le #b#$, berapa $M$ terkecil yang berlaku di seluruh selang?",
+      "right": "$e^{#b#}$",
+      "wrongs": [
+        [
+          "$1$",
+          "s_taylor_err",
+          "Itu nilai turunan di pusat saja. Coba ujung kanan."
+        ],
+        [
+          "$\\dfrac{e^{#b#}}{24}$",
+          "s_taylor_err",
+          "Faktorial empat baru dipakai setelah kamu menentukan batas turunannya."
+        ]
+      ],
+      "params": {
+        "b": "2..6"
+      },
+      "msg": "Turunan keempat tetap $e^x$. Karena fungsi ini naik, nilai terbesarnya ada di ujung kanan."
+    },
+    {
+      "kind": "input",
+      "prompt": "Di pusat $1$, fungsi $f$ punya polinomial Taylor $P_2(x)=#a#+#b#(x-1)-(x-1)^2$. Gunakan polinomial ini untuk menghampiri $f(3/2)$.",
+      "ans": "a+b/2-1/4",
+      "bad": {
+        "a+3*b/2-9/4": [
+          "s_taylor_err",
+          "Pusatnya satu. Hitung dulu selisih $3/2-1$."
+        ],
+        "a+b/2": [
+          "s_taylor",
+          "Itu hasil hampiran linear. Suku kuadrat masih perlu dikurangkan."
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "3..6"
+      },
+      "steps": [
+        {
+          "do": "Cari selisih",
+          "line": "x-1=\\frac32-1=\\frac12",
+          "ask": "Berapa selisih titik dan pusatnya?",
+          "why": "Polinomial ini memakai pangkat dari $x-1$.",
+          "a": "1/2",
+          "l": "x-1="
+        },
+        {
+          "do": "Masukkan selisih",
+          "line": "P_2(3/2)=#a#+#b#\\cdot\\frac12-\\left(\\frac12\\right)^2",
+          "ask": "Bagaimana bentuknya setelah selisih dimasukkan?",
+          "why": "Kedua suku yang memuat $x-1$ memakai selisih yang sama."
+        },
+        {
+          "do": "Hitung hampiran",
+          "line": "f(3/2)\\approx #a#+#b/2#-\\frac14=#a+b/2-1/4#",
+          "ask": "Berapa nilai polinomialnya?",
+          "why": "Kuadrat dari setengah adalah seperempat. Tanda minus tetap di luar kuadrat.",
+          "a": "a+b/2-1/4",
+          "l": "P_2(3/2)="
+        }
+      ]
+    }
+  ]
+}

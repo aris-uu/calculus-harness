@@ -1,0 +1,74 @@
+{
+  "owner": "u_grad",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Di titik $P$, $\\nabla f(P)=(#a#,#b#)$. Berapa turunan berarah di $P$ searah $\\mathbf v=(3,4)$?",
+      "ans": "(3*a+4*b)/5",
+      "labels": [
+        "$D_{\\mathbf u}f(P) =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      },
+      "bad": {
+        "3*a+4*b": [
+          "",
+          "Kamu sudah menghitung hasil kali titik. Berapa panjang $(3,4)$?"
+        ],
+        "(4*a+3*b)/5": [
+          "",
+          "Komponen pertama gradien berpasangan dengan $3/5$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung panjang",
+          "l": "\\lVert\\mathbf v\\rVert=",
+          "a": "5",
+          "line": "\\lVert\\mathbf v\\rVert=\\sqrt{3^2+4^2}=5",
+          "ask": "Berapa panjang vektor arah $\\mathbf v=(3,4)$?",
+          "why": "Kedua komponen membentuk sisi siku-siku."
+        },
+        {
+          "do": "Buat vektor satuan",
+          "line": "\\mathbf u=(3/5,4/5)",
+          "ask": "Apa arah yang sama dengan panjang satu?",
+          "why": "Bagi kedua komponen dengan panjangnya."
+        },
+        {
+          "do": "Hitung hasil kali titik",
+          "l": "D_{\\mathbf u}f(P)=",
+          "a": "(3*a+4*b)/5",
+          "line": "D_{\\mathbf u}f(P)=\\frac{#a#\\cdot3+#b#\\cdot4}{5}=#(3*a+4*b)/5#",
+          "ask": "Berapa laju per satuan jarak?",
+          "why": "Kalikan komponen yang seposisi lalu jumlahkan.",
+          "skill": "v_dot3"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Suhu di pelat punya gradien $(#a#,-#b#)$ di tempatmu berdiri. Ke arah mana suhu naik paling cepat?",
+      "right": "$(#a#,-#b#)$",
+      "wrongs": [
+        [
+          "$(-#a#,#b#)$",
+          "",
+          "Itu arah penurunan tercepat."
+        ],
+        [
+          "$(#b#,#a#)$",
+          "",
+          "Hasil kali titik dengan gradien nol. Suhu sesaat tidak berubah."
+        ]
+      ],
+      "msg": "Hasil kali titik gradien dengan vektor satuan paling besar saat keduanya searah.",
+      "params": {
+        "a": "2..5",
+        "b": "6..9"
+      }
+    }
+  ]
+}

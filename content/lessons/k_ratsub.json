@@ -1,0 +1,7 @@
+{
+  "skill": "k_ratsub",
+  "idea": "Kalau ada akar dari bentuk linear, coba pilih akar itu sebagai $u$. Tulis $x$ dan $dx$ dalam $u$ supaya kamu bisa menghitung integral tanpa akar.",
+  "rule": "u=\\sqrt{x+a}\\qquad x=u^2-a,\\quad dx=2u\\,du",
+  "trap": "Untuk $u=\\sqrt{x+3}$, menulis $dx=2\\,du$ melewatkan faktor $u$ dari turunan $u^2$.",
+  "ex": 1
+}

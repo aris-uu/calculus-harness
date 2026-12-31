@@ -1,0 +1,93 @@
+{
+  "owner": "g_triple",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Benda di oktan pertama dibatasi ketiga bidang koordinat dan bidang $x+y+z=#a#$. Kerapatannya tetap, yaitu $#b#$. Berapa massanya?",
+      "ans": "b*a**3/6",
+      "bad": {
+        "b*a**3": [
+          "",
+          "Itu massa kubus bersisi $#a#$. Tinggi benda ini turun saat $x$ atau $y$ bertambah."
+        ],
+        "b*a**3/2": [
+          "",
+          "Itu massa prisma dengan alas segitiga dan tinggi tetap $#a#$. Cek tinggi di tepi $x+y=#a#$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari atap dan alas",
+          "line": "z=#a#-x-y,\\quad z=0\\Rightarrow y=#a#-x",
+          "ask": "Berapa tinggi atap dan di mana atap menyentuh alas?",
+          "why": "Pada bidang $xy$, nilai $z$ nol. Garis potongnya membatasi segitiga di kuadran pertama."
+        },
+        {
+          "do": "Tulis integral massa",
+          "line": "m=\\int_0^{#a#}\\int_0^{#a#-x}\\int_0^{#a#-x-y}#b#\\,dz\\,dy\\,dx",
+          "ask": "Apa batas tiap peubah kalau $z$ dihitung dulu?",
+          "why": "Di atas tiap titik segitiga, $z$ naik dari nol sampai atap."
+        },
+        {
+          "do": "Integralkan terhadap $z$",
+          "line": "[#b#z]_0^{#a#-x-y}=#b#(#a#-x-y)",
+          "ask": "Berapa hasil integral paling dalam?",
+          "why": "Kerapatan tetap dikali tinggi kolom.",
+          "a": "b*(a-x-y)"
+        },
+        {
+          "do": "Integralkan terhadap $y$",
+          "line": "#b#\\left[(#a#-x)y-\\frac{y^2}{2}\\right]_0^{#a#-x}",
+          "ask": "Apa antiturunannya terhadap $y$?",
+          "why": "Selama menghitung terhadap $y$, nilai $#a#-x$ tetap."
+        },
+        {
+          "do": "Masukkan batas $y$",
+          "line": "#b#\\left((#a#-x)^2-\\frac{(#a#-x)^2}{2}\\right)=#b/2#(#a#-x)^2",
+          "ask": "Berapa sisanya setelah memasukkan $y=#a#-x$ dan $y=0$?",
+          "why": "Di batas atas, suku kedua setengah suku pertama.",
+          "a": "b*(a-x)**2/2"
+        },
+        {
+          "do": "Integralkan terhadap $x$",
+          "line": "\\int_0^{#a#}#b/2#(#a#-x)^2\\,dx=\\left[-\\frac{#b#}{6}(#a#-x)^3\\right]_0^{#a#}",
+          "ask": "Apa antiturunannya terhadap $x$?",
+          "why": "Tanda minus muncul karena turunan $#a#-x$ adalah $-1$."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "m=0-\\left(-\\frac{#b#\\cdot #a#^3}{6}\\right)=#b*a**3/6#",
+          "ask": "Berapa massa benda itu?",
+          "why": "Nilai di batas atas nol dan nilai di batas bawah negatif.",
+          "a": "b*a**3/6",
+          "l": "m="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Balok punya sudut berhadapan $(0,0,0)$ dan $(#a#,#a+1#,#a+2#)$. Semua rusuk sejajar sumbu koordinat. Integral mana yang memberi volumenya?",
+      "right": "$\\int_0^{#a#}\\int_0^{#a+1#}\\int_0^{#a+2#}1\\,dz\\,dy\\,dx$",
+      "wrongs": [
+        [
+          "$\\int_0^{#a#}\\int_0^{#a+1#}\\int_0^{#a+2#-x}1\\,dz\\,dy\\,dx$",
+          "",
+          "Atapnya jadi miring karena batas $z$ berubah saat $x$ bertambah."
+        ],
+        [
+          "$\\int_0^{#a#}\\int_0^{#a+1#}\\int_0^{#a+2#}z\\,dz\\,dy\\,dx$",
+          "",
+          "Faktor $z$ memberi bobot lebih besar pada bagian yang lebih tinggi."
+        ]
+      ],
+      "msg": "Semua batas balok ini tetap dan setiap bagian kecil dihitung sebesar volumenya sendiri.",
+      "params": {
+        "a": "2..6"
+      }
+    }
+  ]
+}

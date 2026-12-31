@@ -1,0 +1,124 @@
+{
+  "owner": "s_series",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\displaystyle\\sum_{n=#b#}^{\\infty}\\dfrac{#a#}{n(n+1)}$.",
+      "ans": "a/b",
+      "bad": {
+        "a": [
+          "f_sigma",
+          "Itu hasil kalau deret dimulai dari $n=1$. Dari mana deret ini dimulai?"
+        ],
+        "a/(b*(b+1))": [
+          "s_series",
+          "Itu baru suku pertama. Bagian mana yang terhapus oleh suku berikutnya?"
+        ]
+      },
+      "params": {
+        "a": "2..7",
+        "b": "2..5"
+      },
+      "where": "a>b or b>a",
+      "steps": [
+        {
+          "do": "Pisahkan pecahannya",
+          "line": "\\frac{#a#}{n(n+1)}=\\frac{#a#}n-\\frac{#a#}{n+1}",
+          "ask": "Dua pecahan apa yang selisihnya sama dengan suku ini?",
+          "why": "Kalau penyebutnya disamakan, pembilangnya menjadi $#a#(n+1)-#a#n=#a#$."
+        },
+        {
+          "do": "Tulis dua suku awal",
+          "line": "\\left(\\frac{#a#}{#b#}-\\frac{#a#}{#b+1#}\\right)+\\left(\\frac{#a#}{#b+1#}-\\frac{#a#}{#b+2#}\\right)",
+          "ask": "Bagaimana bentuk suku pertama dan kedua?",
+          "why": "Indeks awalnya $#b#$. Pecahan negatif muncul lagi dengan tanda positif pada suku berikutnya.",
+          "skill": "f_sigma"
+        },
+        {
+          "do": "Sisakan kedua ujung",
+          "line": "S_N=\\frac{#a#}{#b#}-\\frac{#a#}{N+1}",
+          "ask": "Apa yang tersisa sampai indeks $N$?",
+          "why": "Semua pecahan berpenyebut $#b+1#$ sampai $N$ saling menghapus."
+        },
+        {
+          "do": "Ambil limitnya",
+          "line": "\\lim_{N\\to\\infty}S_N=\\frac{#a#}{#b#}-0=#a/b#",
+          "ask": "Berapa limit jumlah parsialnya?",
+          "why": "Pecahan terakhir menuju nol karena pembilangnya tetap.",
+          "skill": "s_seq_lim",
+          "a": "a/b",
+          "l": "\\lim S_N="
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Berapa jumlah $\\displaystyle\\sum_{n=1}^{\\infty}\\dfrac{#a#}{#r#^n}$?",
+      "ans": "a/(r-1)",
+      "bad": {
+        "a*r/(r-1)": [
+          "f_sigma",
+          "Kamu ikut menjumlahkan suku untuk $n=0$."
+        ],
+        "a/r": [
+          "f_geo_inf",
+          "Itu suku pertama. Berapa faktor pengalinya untuk menjumlahkan seluruh deret?"
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "r": "3..6"
+      },
+      "steps": [
+        {
+          "do": "Cari suku pertama",
+          "line": "a_1=\\frac{#a#}{#r#}",
+          "ask": "Berapa nilai suku saat $n=1$?",
+          "why": "Pangkat pertama di penyebut adalah satu.",
+          "skill": "f_sigma",
+          "a": "a/r",
+          "l": "a_1="
+        },
+        {
+          "do": "Cari rasionya",
+          "line": "r=\\frac{#r#^n}{#r#^{n+1}}=\\frac1{#r#}",
+          "ask": "Berapa hasil bagi dua suku berurutan?",
+          "why": "Setiap kenaikan indeks membuat penyebut menjadi $#r#$ kali lipat.",
+          "skill": "f_geo_inf",
+          "a": "1/r",
+          "l": "r="
+        },
+        {
+          "do": "Jumlahkan deretnya",
+          "line": "S=\\frac{#a#/#r#}{1-1/#r#}=#a/(r-1)#",
+          "ask": "Berapa hasil $a_1/(1-r)$?",
+          "why": "Rasionya di antara nol dan satu, jadi rumus jumlah geometri tak hingga berlaku.",
+          "skill": "f_geo_inf",
+          "a": "a/(r-1)",
+          "l": "S="
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Jumlah parsial suatu deret adalah $S_N=#a#-\\dfrac1N$. Apa yang mendekati $#a#$?",
+      "right": "Jumlah $N$ suku pertama",
+      "wrongs": [
+        [
+          "Suku ke-$N$",
+          "s_series",
+          "Suku ke-$N$ sama dengan $S_N-S_{N-1}$ untuk $N>1$."
+        ],
+        [
+          "Setiap suku sejak awal",
+          "f_seq",
+          "Coba hitung $S_1$."
+        ]
+      ],
+      "params": {
+        "a": "2..8"
+      },
+      "msg": "Karena $1/N\\to0$, jumlah parsial menuju $#a#$."
+    }
+  ]
+}

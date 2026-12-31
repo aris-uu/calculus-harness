@@ -1,0 +1,133 @@
+{
+  "owner": "u_chain2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $z=x^2+#a#y$, $x=#b#t$ dan $y=t^2$. Pakai aturan rantai untuk mencari $\\dfrac{dz}{dt}$ saat $t=1$.",
+      "ans": "2*b**2+2*a",
+      "labels": [
+        "$\\dfrac{dz}{dt} =$"
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      },
+      "bad": {
+        "2*b**2": [
+          "",
+          "Itu baru perubahan lewat $x$. Bagaimana dengan $y$?"
+        ],
+        "2*b+2*a": [
+          "",
+          "Turunan $x$ terhadap $t$ adalah $#b#$. Kalikan dengan $z_x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari turunan parsial",
+          "line": "z_x=2x,\\quad z_y=#a#",
+          "ask": "Berapa laju $z$ terhadap tiap peubah?",
+          "why": "Tahan satu peubah saat menurunkan terhadap yang lain.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Cari laju masukan",
+          "line": "x'=#b#,\\quad y'=2t",
+          "ask": "Berapa laju $x$ dan $y$ terhadap $t$?",
+          "why": "Turunkan kedua rumus terhadap $t$.",
+          "skill": "t_pow"
+        },
+        {
+          "do": "Gabungkan kedua laju",
+          "line": "\\frac{dz}{dt}=2x\\cdot #b#+#a#\\cdot 2t",
+          "ask": "Bagaimana kedua laju masuk ke aturan rantai?",
+          "why": "Pasangkan $z_x$ dengan $x'$ dan $z_y$ dengan $y'$."
+        },
+        {
+          "do": "Masukkan waktu",
+          "l": "\\frac{dz}{dt}=",
+          "a": "2*b**2+2*a",
+          "line": "\\frac{dz}{dt}=2\\cdot #b#^2+#2*a#=#2*b**2+2*a#",
+          "ask": "Berapa laju saat $t=1$?",
+          "why": "Saat $t=1$, nilai $x$ adalah $#b#$."
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada kurva $x^2+#a#y^2=#b*b+a#$, berapa $\\dfrac{dy}{dx}$ di $(#b#,1)$?",
+      "ans": "-b/a",
+      "labels": [
+        "$\\dfrac{dy}{dx} =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "bad": {
+        "b/a": [
+          "",
+          "Saat suku $F_x$ pindah ruas, apa tandanya?"
+        ],
+        "-b": [
+          "",
+          "Koefisien $y^2$ juga ikut dalam $F_y$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Buat fungsi implisit",
+          "line": "F=x^2+#a#y^2-#b*b+a#",
+          "ask": "Fungsi mana yang nol pada kurva?",
+          "why": "Kurangi kedua ruas dengan konstanta di kanan."
+        },
+        {
+          "do": "Hitung kedua turunan",
+          "line": "F_x=2x,\\quad F_y=#2*a#y",
+          "ask": "Apa kedua turunan parsialnya?",
+          "why": "Konstanta hilang saat diturunkan.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Turunkan sepanjang kurva",
+          "line": "2x+#2*a#y\\,y'=0",
+          "ask": "Apa hasil menurunkan $F(x,y)=0$ terhadap $x$?",
+          "why": "Karena $y$ berubah bersama $x$, suku kedua memuat $y'$.",
+          "skill": "t_implicit"
+        },
+        {
+          "do": "Isolasi turunan",
+          "line": "y'=-\\frac{x}{#a#y}",
+          "ask": "Bagaimana bentuk $y'$ dalam $x$ dan $y$?",
+          "why": "Pindahkan $2x$ lalu bagi dengan $#2*a#y$."
+        },
+        {
+          "do": "Masukkan titik",
+          "l": "y'=",
+          "a": "-b/a",
+          "line": "y'=-\\frac{#b#}{#a#\\cdot1}=#-b/a#",
+          "ask": "Berapa kemiringannya di titik itu?",
+          "why": "Di titik ini $y=1$, jadi pembagian sah."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Pada suatu saat, $x$ berhenti sesaat dan $y$ masih berubah. Untuk $z=f(x,y)$ yang terdiferensialkan, suku apa yang tersisa pada $dz/dt$?",
+      "right": "$f_y\\,dy/dt$",
+      "wrongs": [
+        [
+          "$f_x\\,dx/dt$",
+          "",
+          "Laju $x$ saat itu nol."
+        ],
+        [
+          "$f_y$",
+          "",
+          "Laju terhadap $y$ masih perlu dikalikan dengan laju $y$ terhadap waktu."
+        ]
+      ],
+      "msg": "Karena $dx/dt=0$, suku yang memuat laju $x$ hilang."
+    }
+  ]
+}

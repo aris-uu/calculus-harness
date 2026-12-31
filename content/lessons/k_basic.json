@@ -1,0 +1,7 @@
+{
+  "skill": "k_basic",
+  "idea": "Rapikan pecahan dulu supaya kamu bisa melihat pola dasarnya. Kalau pembilangnya turunan penyebut, pakai logaritma.",
+  "rule": "\\int\\frac{u'}u\\,dx=\\ln|u|+C\\qquad\\int u'e^u\\,dx=e^u+C",
+  "trap": "Pada $\\int\\dfrac{x}{x^2+4}\\,dx$, menulis $\\ln(x^2+4)+C$ membuat hasil turunannya dua kali terlalu besar.",
+  "ex": 1
+}

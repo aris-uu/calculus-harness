@@ -1,0 +1,7 @@
+{
+  "skill": "w_imp_p",
+  "idea": "Perhatikan ujung yang kamu periksa. Di tak hingga, $1/x^p$ harus turun cukup cepat. Di dekat nol, pangkat yang terlalu besar justru membuat integralnya divergen.",
+  "rule": "\\begin{gathered}\\int_1^\\infty\\dfrac{dx}{x^p}\\ \\text{konvergen}\\iff p>1\\\\ \\int_0^1\\dfrac{dx}{x^p}\\ \\text{konvergen}\\iff p<1\\end{gathered}",
+  "trap": "Untuk $p=1$, kedua integral divergen. Antiturunannya $\\ln x$ tak terbatas baik saat $x\\to0^+$ maupun saat $x\\to\\infty$.",
+  "ex": 1
+}

@@ -1,0 +1,92 @@
+{
+  "owner": "g_cyl_sph",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tabung tegak berjari-jari $#a#$ berpusat pada sumbu-$z$. Alasnya di $z=0$ dan tutupnya di $z=#b#$. Hitung $\\iiint_E z\\,dV$ untuk isi tabung $E$.",
+      "ans": "pi*a**2*b**2/2",
+      "bad": {
+        "pi*a*b**2": [
+          "g_polar",
+          "Cek perubahan $dV$ ke koordinat tabung. Ada faktor $r$ dari luas alas."
+        ],
+        "pi*a**2*b**2": [
+          "",
+          "Itu hasil kalau semua titik diberi bobot $z=#b#$. Nilai $z$ berubah dari alas sampai tutup."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Gunakan koordinat tabung",
+          "line": "\\int_0^{2\\pi}\\int_0^{#a#}\\int_0^{#b#}zr\\,dz\\,dr\\,d\\theta",
+          "ask": "Apa batas dan faktor volume untuk tabung penuh?",
+          "why": "Alasnya cakram penuh, jadi sudut menempuh satu putaran dan $dA=r\\,dr\\,d\\theta$."
+        },
+        {
+          "do": "Integralkan terhadap $z$",
+          "line": "\\left[\\frac{rz^2}{2}\\right]_0^{#b#}",
+          "ask": "Apa antiturunan $zr$ terhadap $z$?",
+          "why": "Jarak ke sumbu tetap saat bergerak vertikal."
+        },
+        {
+          "do": "Masukkan batas $z$",
+          "line": "\\frac{r\\cdot #b#^2}{2}-0=#b**2/2#r",
+          "ask": "Apa hasilnya setelah batas tinggi dimasukkan?",
+          "why": "Di alas, nilai $z$ nol.",
+          "a": "b**2*r/2"
+        },
+        {
+          "do": "Integralkan terhadap $r$",
+          "line": "\\int_0^{#a#}#b**2/2#r\\,dr=\\left[\\frac{#b**2#r^2}{4}\\right]_0^{#a#}",
+          "ask": "Apa antiturunannya terhadap $r$?",
+          "why": "Antiturunan $r$ adalah $r^2/2$."
+        },
+        {
+          "do": "Masukkan batas $r$",
+          "line": "\\frac{#b**2#\\cdot #a#^2}{4}=#b**2*a**2/4#",
+          "ask": "Berapa hasil dari pusat sampai tepi alas?",
+          "why": "Di sumbu tabung, $r=0$.",
+          "a": "b**2*a**2/4"
+        },
+        {
+          "do": "Integralkan terhadap sudut",
+          "line": "\\int_0^{2\\pi}#b**2*a**2/4#\\,d\\theta=\\left[#b**2*a**2/4#\\theta\\right]_0^{2\\pi}",
+          "ask": "Apa antiturunannya terhadap $\\theta$?",
+          "why": "Hasilnya tidak bergantung pada arah."
+        },
+        {
+          "do": "Masukkan batas sudut",
+          "line": "#b**2*a**2/4#\\cdot2\\pi=#pi*a**2*b**2/2#",
+          "ask": "Berapa hasil untuk satu putaran?",
+          "why": "Selisih batas sudutnya $2\\pi$.",
+          "a": "pi*a**2*b**2/2"
+        }
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dalam bola berpusat di titik asal dengan jari-jari $#a#$, ambil bagian di atas kerucut $z=\\sqrt{x^2+y^2}$. Untuk satu putaran penuh, integral mana yang memberi volumenya?",
+      "right": "$\\int_0^{2\\pi}\\int_0^{\\pi/4}\\int_0^{#a#}\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+      "wrongs": [
+        [
+          "$\\int_0^{2\\pi}\\int_0^{\\pi/4}\\int_0^{#a#}\\rho^2\\,d\\rho\\,d\\phi\\,d\\theta$",
+          "",
+          "Dekat sumbu-$z$, lingkaran putarnya mengecil. Faktor $\\sin\\phi$ perlu ikut."
+        ],
+        [
+          "$\\int_0^{2\\pi}\\int_{\\pi/4}^{\\pi/2}\\int_0^{#a#}\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+          "",
+          "Ini bagian antara kerucut dan bidang $xy$."
+        ]
+      ],
+      "msg": "Dari sumbu-$z$ positif sampai kerucut, $\\phi$ bergerak dari $0$ ke $\\pi/4$. Faktor volumenya $\\rho^2\\sin\\phi$.",
+      "params": {
+        "a": "2..6"
+      }
+    }
+  ]
+}

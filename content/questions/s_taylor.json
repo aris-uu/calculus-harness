@@ -1,0 +1,142 @@
+{
+  "owner": "s_taylor",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan polinomial Maclaurin $P_2(x)$ untuk $f(x)=#a#e^{#b#x}$.",
+      "ans": "a+a*b*x+a*b**2*x**2/2",
+      "bad": {
+        "a+a*b*x+a*b**2*x**2": [
+          "s_taylor",
+          "Turunan keduanya sudah tepat. Berapa pembagi untuk suku kuadrat?"
+        ],
+        "a+a*b*x+a*b*x**2/2": [
+          "t_chain",
+          "Saat menurunkan eksponensial untuk kedua kalinya, faktor apa yang muncul lagi?"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      },
+      "steps": [
+        {
+          "do": "Cari nilai awal",
+          "line": "f(0)=#a#e^0=#a#",
+          "ask": "Berapa nilai fungsi di pusat?",
+          "why": "Polinomial Maclaurin berpusat di nol.",
+          "a": "a",
+          "l": "f(0)="
+        },
+        {
+          "do": "Cari turunan pertama",
+          "line": "f'(x)=#a*b#e^{#b#x}",
+          "ask": "Apa turunan pertama fungsi ini?",
+          "why": "Turunan $#b#x$ memberi faktor $#b#$.",
+          "skill": "t_chain"
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "line": "f''(x)=#a*b**2#e^{#b#x}",
+          "ask": "Apa turunan keduanya?",
+          "why": "Eksponensialnya tetap dan koefisien dikali $#b#$ lagi.",
+          "skill": "t_high"
+        },
+        {
+          "do": "Masukkan nol",
+          "line": "f'(0)=#a*b#,\\qquad f''(0)=#a*b**2#",
+          "ask": "Berapa nilai kedua turunan di nol?",
+          "why": "Faktor eksponensial bernilai satu di pusat."
+        },
+        {
+          "do": "Susun polinomial",
+          "line": "P_2(x)=#a#+#a*b#x+\\frac{#a*b**2#}{2}x^2",
+          "ask": "Bagaimana bentuk polinomial sampai pangkat dua?",
+          "why": "Faktorial dua adalah dua, jadi koefisien kuadratnya setengah nilai turunan kedua."
+        },
+        {
+          "do": "Sederhanakan koefisien",
+          "line": "P_2(x)=#a#+#a*b#x+#a*b**2/2#x^2",
+          "ask": "Berapa hasil setelah pembagian disederhanakan?",
+          "why": "Hanya koefisien kuadrat yang perlu dibagi dua.",
+          "a": "a+a*b*x+a*b**2*x**2/2",
+          "l": "P_2(x)="
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada deret Taylor $f(x)=#a#x^3$ di pusat $#b#$, berapa koefisien $(x-#b#)^2$?",
+      "ans": "3*a*b",
+      "bad": {
+        "0": [
+          "s_taylor",
+          "Di pusat nol memang tidak ada suku kuadrat. Di titik mana turunan kedua perlu dihitung?"
+        ],
+        "6*a*b": [
+          "s_taylor",
+          "Itu nilai turunan kedua. Cek pembagi pada rumus Taylor."
+        ]
+      },
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      },
+      "steps": [
+        {
+          "do": "Turunkan sekali",
+          "line": "f'(x)=#3*a#x^2",
+          "ask": "Apa turunan pertamanya?",
+          "why": "Pangkat tiga turun menjadi faktor pengali.",
+          "skill": "t_pow",
+          "a": "3*a*x**2",
+          "l": "f'(x)="
+        },
+        {
+          "do": "Cari turunan kedua",
+          "line": "f''(x)=#6*a#x",
+          "ask": "Apa turunan dari $#3*a#x^2$?",
+          "why": "Turunan $x^2$ adalah $2x$.",
+          "skill": "t_high",
+          "a": "6*a*x",
+          "l": "f''(x)="
+        },
+        {
+          "do": "Masukkan pusat",
+          "line": "f''(#b#)=#6*a#\\cdot #b#=#6*a*b#",
+          "ask": "Berapa nilai turunan kedua di pusat?",
+          "why": "Pangkat yang dipakai adalah $(x-#b#)^2$, jadi pusatnya $#b#$.",
+          "a": "6*a*b",
+          "l": "f''(#b#)="
+        },
+        {
+          "do": "Bagi dengan faktorial",
+          "line": "c_2=\\frac{#6*a*b#}{2}=#3*a*b#",
+          "ask": "Berapa koefisien kuadratnya?",
+          "why": "Faktorial dua sama dengan dua.",
+          "a": "3*a*b",
+          "l": "c_2="
+        }
+      ]
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan fungsi dengan awal deret Maclaurin yang sesuai.",
+      "pairs": [
+        [
+          "$e^x$",
+          "$1+x+\\dfrac{x^2}2+\\dfrac{x^3}6+\\cdots$"
+        ],
+        [
+          "$\\sin x$",
+          "$x-\\dfrac{x^3}6+\\dfrac{x^5}{120}-\\cdots$"
+        ],
+        [
+          "$\\cos x$",
+          "$1-\\dfrac{x^2}2+\\dfrac{x^4}{24}-\\cdots$"
+        ]
+      ],
+      "msg": "Di nol, hanya sinus yang bernilai nol. Dari dua fungsi lainnya, hanya eksponensial yang punya turunan pertama bernilai satu di nol."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "owner": "w_imp_comp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x\\ge1$, mana yang membuktikan $\\int_1^\\infty\\dfrac{dx}{x^{#n#}+#a#}$ konvergen?",
+      "right": "$\\dfrac1{x^{#n#}+#a#}\\le\\dfrac1{x^{#n#}}$",
+      "wrongs": [
+        [
+          "$\\dfrac1{x^{#n#}+#a#}\\le\\dfrac1x$",
+          "w_imp_p",
+          "Batas atas ini benar, tetapi $\\int_1^\\infty dx/x$ divergen."
+        ],
+        [
+          "$\\dfrac1{x^{#n#}+#a#}\\ge\\dfrac1{x^{#n#}}$",
+          "w_imp_comp",
+          "Coba $x=1$. Apakah $1/#a+1#$ lebih besar dari $1$?"
+        ]
+      ],
+      "msg": "Menambah $#a#$ memperbesar penyebut, dan integral batas atas $1/x^{#n#}$ konvergen karena $#n#>1$.",
+      "params": {
+        "n": "2..5",
+        "a": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $0<x\\le1$, mana yang membuktikan $\\int_0^1\\dfrac{#a#+x^{#n#}}x\\,dx$ divergen?",
+      "right": "$\\dfrac{#a#+x^{#n#}}x\\ge\\dfrac{#a#}x$",
+      "wrongs": [
+        [
+          "$\\dfrac{#a#+x^{#n#}}x\\le\\dfrac{#a+1#}x$",
+          "w_imp_comp",
+          "Batas atas yang integralnya divergen belum cukup. Kamu perlu batas bawah."
+        ],
+        [
+          "$\\dfrac{#a#+x^{#n#}}x\\ge #x**(n-1)#$",
+          "w_imp_p",
+          "Integral batas bawah ini berhingga. Cari suku yang tak terbatas di dekat nol."
+        ]
+      ],
+      "msg": "Suku $x^{#n#}$ positif dan $\\int_0^1\\dfrac{#a#}x\\,dx$ divergen, jadi integral yang lebih besar juga divergen.",
+      "params": {
+        "a": "2..6",
+        "n": "2..5"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $x\\ge1$, diketahui $0\\le f(x)\\le #a#/x$ dan $f$ kontinu. Apa kesimpulan tentang $\\int_1^\\infty f(x)\\,dx$?",
+      "right": "Belum bisa ditentukan",
+      "wrongs": [
+        [
+          "Divergen",
+          "w_imp_comp",
+          "Coba $f(x)=1/x^2$. Fungsi ini memenuhi batas itu dan integralnya konvergen."
+        ],
+        [
+          "Konvergen",
+          "w_imp_comp",
+          "Coba $f(x)=1/x$. Fungsi ini memenuhi batas itu dan integralnya divergen."
+        ]
+      ],
+      "msg": "Baik $1/x$ maupun $1/x^2$ memenuhi batas itu, padahal hanya integral $1/x^2$ yang konvergen.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

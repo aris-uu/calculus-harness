@@ -1,0 +1,7 @@
+{
+  "skill": "u_tplane",
+  "idea": "Bidang singgung punya tinggi dan kemiringan yang sama dengan permukaan di titik singgung. Di dekat $(a,b)$, kamu bisa memakai tinggi bidang untuk menaksir nilai fungsi.",
+  "rule": "z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)",
+  "trap": "Di $(2,1)$, langkah sepanjang sumbu-$x$ adalah $x-2$. Kalau kamu pakai $x$ saja, suku itu belum nol di titik singgung.",
+  "ex": 1
+}

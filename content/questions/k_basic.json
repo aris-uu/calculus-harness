@@ -1,0 +1,94 @@
+{
+  "owner": "k_basic",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int \\dfrac{#2*a#x}{#a#x^2+#b#}\\,dx$. Sertakan $+C$.",
+      "ans": "log(U)+C",
+      "bad": {
+        "log(U)/2+C": [
+          "i_sub",
+          "Faktor $2$ sudah ada di pembilang. Bandingkan dengan turunan penyebut."
+        ],
+        "1/U+C": [
+          "x_ln_int",
+          "Turunan kebalikan punya penyebut kuadrat. Fungsi apa yang turunannya $1/u$?"
+        ]
+      },
+      "form": "any",
+      "let": {
+        "U": "a*x**2+b"
+      },
+      "steps": [
+        {
+          "do": "Cek penyebut",
+          "line": "u=#a#x^2+#b#,\\quad du=#2*a#x\\,dx",
+          "skill": "t_diff",
+          "ask": "Apa turunan penyebutnya?",
+          "why": "Seluruh pembilang bersama $dx$ pas menjadi $du$."
+        },
+        {
+          "do": "Pakai logaritma",
+          "line": "\\int\\frac{du}{u}=\\ln(#a#x^2+#b#)+C",
+          "skill": "x_ln_int",
+          "ask": "Apa antiturunan $1/u$ dalam $x$?",
+          "why": "Nilai $u$ selalu positif, jadi tanda mutlak bisa dilepas.",
+          "a": "log(U)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "2*a*x/U",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int \\dfrac{e^{#a#x+#b#}}{e^{#b#}}\\,dx$. Sertakan $+C$.",
+      "ans": "exp(a*x)/a+C",
+      "bad": {
+        "exp(a*x)+C": [
+          "x_exp_int",
+          "Saat diturunkan, muncul faktor $#a#$. Bagaimana kamu bisa mencoretnya?"
+        ],
+        "a*exp(a*x)+C": [
+          "i_sub",
+          "Kalau $du=#a#\\,dx$, berapa $dx$ dalam $du$?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Kurangi pangkat",
+          "line": "\\frac{e^{#a#x+#b#}}{e^{#b#}}=e^{#a#x}",
+          "skill": "k_basic",
+          "ask": "Berapa selisih kedua pangkat?",
+          "why": "Kedua basis sama, jadi pangkat penyebut dikurangkan."
+        },
+        {
+          "do": "Bagi dengan $#a#$",
+          "line": "\\frac{e^{#a#x}}{#a#}+C",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunan $e^{#a#x}$?",
+          "why": "Turunan pangkatnya $#a#$, jadi perlu faktor $1/#a#$.",
+          "a": "exp(a*x)/a+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "exp(a*x+b)/exp(b)",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      }
+    }
+  ]
+}

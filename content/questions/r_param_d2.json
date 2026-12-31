@@ -1,0 +1,103 @@
+{
+  "owner": "r_param_d2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $x=t^2$ dan $y=#a#t^3$, berapa $\\dfrac{d^2y}{dx^2}$ saat $t=#b#$?",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      },
+      "ans": "3*a/(4*b)",
+      "labels": [
+        "$\\dfrac{d^2y}{dx^2} =$"
+      ],
+      "bad": {
+        "3*a/2": [
+          "",
+          "Itu $dm/dt$. Berapa $dx/dt$ saat $t=#b#$?"
+        ],
+        "3*a*b": [
+          "",
+          "Itu rasio $y''/x''$. Turunkan dulu gradien sebagai satu fungsi."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan kedua koordinat",
+          "line": "x'=2t,\\quad y'=#3*a#t^2",
+          "ask": "Berapa laju perubahan kedua koordinat?",
+          "why": "Pangkat menjadi pengali lalu berkurang satu.",
+          "skill": "t_pow"
+        },
+        {
+          "do": "Sederhanakan gradien",
+          "line": "m=\\frac{#3*a#t^2}{2t}=#3*a*t/2#",
+          "ask": "Bagaimana bentuk $y'/x'$ setelah disederhanakan?",
+          "why": "Karena $t$ di sekitar $#b#$ tidak nol, faktor $t$ bisa dicoret.",
+          "l": "m=",
+          "a": "3*a*t/2",
+          "skill": "r_param_tan"
+        },
+        {
+          "do": "Turunkan gradien",
+          "line": "m'=#3*a/2#",
+          "ask": "Berapa $dm/dt$?",
+          "why": "Gradiennya linear terhadap $t$.",
+          "l": "m'=",
+          "a": "3*a/2",
+          "skill": "t_pow"
+        },
+        {
+          "do": "Bagi dengan laju $x$",
+          "line": "\\frac{d^2y}{dx^2}=\\frac{#3*a#}{4t}",
+          "ask": "Bagaimana mengubah $dm/dt$ menjadi $dm/dx$?",
+          "why": "Pembagian dengan $2t$ memberi faktor tambahan $2t$ di penyebut.",
+          "l": "\\frac{d^2y}{dx^2}=",
+          "a": "3*a/(4*t)"
+        },
+        {
+          "do": "Masukkan parameter",
+          "line": "\\left.\\frac{d^2y}{dx^2}\\right|_{t=#b#}=\\frac{#3*a#}{4\\cdot#b#}=#3*a/(4*b)#",
+          "ask": "Berapa hasilnya saat $t=#b#$?",
+          "why": "Sekarang kedua turunan terhadap $x$ sudah selesai.",
+          "l": "\\left.\\frac{d^2y}{dx^2}\\right|_{t=#b#}=",
+          "a": "3*a/(4*b)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x(t)": "t**2",
+          "y(t)": "a*t**3",
+          "x'": "2*t",
+          "y'": "3*a*t**2",
+          "m(t)": "3*a*t/2",
+          "m'(t)": "3*a/2",
+          "\\frac{d^2y}{dx^2}": "3*a/(4*t)"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di sekitar suatu titik, $x'=-#a#$ dan gradiennya $m=#b#t$. Bagaimana kecekungan kurva jika dibaca dari kiri ke kanan?",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      },
+      "right": "Cekung ke bawah",
+      "wrongs": [
+        [
+          "Cekung ke atas",
+          "",
+          "Gradien bertambah terhadap $t$. Saat $t$ bertambah, ke arah mana $x$ bergerak?"
+        ],
+        [
+          "Garis lurus",
+          "",
+          "Nilai $x'$ tetap, tetapi gradiennya berubah."
+        ]
+      ],
+      "msg": "Saat $t$ bertambah, titik bergerak ke kiri. Dari kiri ke kanan gradien justru turun karena $dm/dx=-#b/a#$."
+    }
+  ]
+}

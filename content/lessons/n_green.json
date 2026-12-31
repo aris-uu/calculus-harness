@@ -1,0 +1,7 @@
+{
+  "skill": "n_green",
+  "idea": "Kalau $C$ mengelilingi daerah $D$ sekali dengan $D$ di kiri, kamu bisa menghitung integral garis lewat integral lipat dua. Pastikan $M,N$ punya turunan pertama kontinu di dalam dan di sekitar batas daerah. Balik tanda hasilnya kalau arah lintasan dibalik.",
+  "rule": "\\oint_C M\\,dx+N\\,dy=\\iint_D(N_x-M_y)\\,dA",
+  "trap": "Untuk $M=2y$ dan $N=5x$, urutannya $5-2=3$. Memakai $2-5$ membalik tanda seluruh integral.",
+  "ex": 1
+}

@@ -1,0 +1,137 @@
+{
+  "owner": "v_space",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ujung diameter sebuah bola ada di $A=(#a#,-2,1)$ dan $B=(#a+4#,2,#2*b+1#)$. Berapa jari-jarinya?",
+      "params": {
+        "a": "1..5",
+        "b": "1..5"
+      },
+      "ans": "sqrt(8+b*b)",
+      "labels": [
+        "$R =$"
+      ],
+      "bad": {
+        "2*sqrt(8+b*b)": [
+          "v_space",
+          "Itu panjang seluruh diameter. Berapa jarak dari pusat ke satu ujung?"
+        ],
+        "8+b*b": [
+          "v_space",
+          "Kamu sudah menghitung $R^2$. Ambil akarnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari selisih tiap komponen",
+          "line": "B-A=\\langle4,4,#2*b#\\rangle",
+          "ask": "Berapa perubahan dari $A$ ke $B$?",
+          "why": "Pada arah $y$, selisihnya $2-(-2)=4$."
+        },
+        {
+          "do": "Hitung panjang diameter",
+          "line": "AB=\\sqrt{4^2+4^2+#2*b#^2}=#2*sqrt(8+b*b)#",
+          "ask": "Berapa jarak kedua ujungnya?",
+          "why": "Pakai Pythagoras untuk ketiga arah.",
+          "l": "AB=",
+          "a": "2*sqrt(8+b*b)",
+          "skill": "c_dist"
+        },
+        {
+          "do": "Bagi dua",
+          "line": "R=\\tfrac12 AB=#sqrt(8+b*b)#",
+          "ask": "Berapa panjang separuh diameter?",
+          "why": "Pusat membagi diameter menjadi dua bagian sama panjang.",
+          "l": "R=",
+          "a": "sqrt(8+b*b)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "AB": "2*sqrt(8+b*b)",
+          "R": "sqrt(8+b*b)"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bola berdiameter $AB$ berpusat di $M$. Mana persamaan yang tepat untuk titik $P$ pada permukaannya?",
+      "right": "$PM^2=AB^2/4$",
+      "msg": "Jarak $PM$ adalah setengah diameter. Saat dikuadratkan, faktor $1/2$ jadi $1/4$.",
+      "wrongs": [
+        [
+          "$PM^2=AB^2/2$",
+          "v_space",
+          "Kuadratkan juga penyebutnya."
+        ],
+        [
+          "$PM^2=AB^2$",
+          "v_space",
+          "Jarak dari pusat ke permukaan hanya separuh $AB$."
+        ]
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Bola punya diameter dengan ujung $(#a#,-4,2)$ dan $(#a+2*b#,2,6)$. Di mana pusatnya?",
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      },
+      "ans": [
+        "a+b",
+        "-1",
+        "4"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "bad": {
+        "2*a+2*b": [
+          "v_space",
+          "Kedua nilai sudah dijumlahkan. Berapa rata-ratanya?"
+        ],
+        "b": [
+          "v_space",
+          "Ini separuh perubahan pada arah $x$. Tambahkan ke nilai awal."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari nilai $x$",
+          "line": "x=(#a#+#a+2*b#)/2=#a+b#",
+          "ask": "Berapa rata-rata kedua nilai $x$?",
+          "why": "Pusat berada di tengah diameter.",
+          "l": "x=",
+          "a": "a+b"
+        },
+        {
+          "do": "Cari nilai $y$",
+          "line": "y=(-4+2)/2=#-1#",
+          "ask": "Berapa rata-rata kedua nilai $y$?",
+          "why": "Tanda negatif pada nilai pertama ikut dihitung.",
+          "l": "y=",
+          "a": "-1"
+        },
+        {
+          "do": "Cari nilai $z$",
+          "line": "z=(2+6)/2=#4#",
+          "ask": "Berapa rata-rata kedua nilai $z$?",
+          "why": "Kedua ujung sama jauhnya dari pusat.",
+          "l": "z=",
+          "a": "4"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x": "a+b",
+          "y": "-1",
+          "z": "4"
+        }
+      }
+    }
+  ]
+}

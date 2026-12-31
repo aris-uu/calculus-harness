@@ -1,0 +1,75 @@
+{
+  "owner": "v_motion",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Posisi partikel $r(t)=\\langle#a#t,t^2,-#b#t\\rangle$. Berapa kelajuannya saat $t=#c#$?",
+      "params": {
+        "a": "2..5",
+        "b": "2..4",
+        "c": "2..4"
+      },
+      "ans": "sqrt(a*a+4*c*c+b*b)",
+      "labels": [
+        "$\\|v\\| =$"
+      ],
+      "bad": {
+        "a*a+4*c*c+b*b": [
+          "v_motion",
+          "Ini kuadrat kelajuan. Ambil akar positifnya."
+        ],
+        "sqrt(a*a+4*c*c)": [
+          "v_motion",
+          "Komponen pada arah $z$ ikut menentukan panjang meski tandanya negatif."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan posisi",
+          "line": "v(t)=\\langle#a#,2t,-#b#\\rangle",
+          "ask": "Bagaimana bentuk kecepatan setiap saat?",
+          "why": "Turunkan ketiga komponen terhadap waktu.",
+          "skill": "v_vecfn"
+        },
+        {
+          "do": "Masukkan waktu",
+          "line": "v(#c#)=\\langle#a#,#2*c#,-#b#\\rangle",
+          "ask": "Berapa kecepatan pada saat yang diminta?",
+          "why": "Komponen tengah berubah terhadap waktu."
+        },
+        {
+          "do": "Hitung panjangnya",
+          "line": "\\|v(#c#)\\|=\\sqrt{#a#^2+#2*c#^2+(-#b#)^2}=#sqrt(a*a+4*c*c+b*b)#",
+          "ask": "Berapa panjang vektor itu?",
+          "why": "Kelajuan mengukur seberapa cepat partikel bergerak tanpa melihat arahnya.",
+          "l": "\\|v(#c#)\\|=",
+          "a": "sqrt(a*a+4*c*c+b*b)",
+          "skill": "f_vec"
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\|v(#c#)\\|": "sqrt(a*a+4*c*c+b*b)"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Partikel bergerak dengan $v(t)=\\langle\\cos t,\\sin t,2\\rangle$. Mengapa percepatannya bisa tak nol meski kelajuannya tetap?",
+      "right": "Arah kecepatan berubah.",
+      "msg": "Panjangnya tetap $\\sqrt5$, tetapi $a(t)=\\langle-\\sin t,\\cos t,0\\rangle$ selalu punya panjang $1$.",
+      "wrongs": [
+        [
+          "Komponen vertikal bertambah.",
+          "v_motion",
+          "Komponen vertikal kecepatan selalu $2$."
+        ],
+        [
+          "Percepatan sama dengan kelajuan.",
+          "v_motion",
+          "Percepatan adalah turunan vektor kecepatan. Kelajuan hanya panjang vektor itu."
+        ]
+      ]
+    }
+  ]
+}

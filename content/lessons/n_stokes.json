@@ -1,0 +1,7 @@
+{
+  "skill": "n_stokes",
+  "idea": "Untuk menghitung sirkulasi sepanjang batas tertutup $C$, kamu bisa memilih permukaan $S$ dengan batas yang sama selama medan mulus di sekitar $S$. Hitung fluks curl lewat $S$. Arahkan ibu jari kanan sepanjang normal, lalu ikuti lengkungan jari lain untuk arah $C$.",
+  "rule": "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS",
+  "trap": "Kalau lingkaran mendatar ditelusuri searah jarum jam dari atas, normal cakram mengarah ke bawah. Memakai $\\mathbf k$ membuat hasil $-6\\pi$ berubah jadi $6\\pi$.",
+  "ex": 1
+}

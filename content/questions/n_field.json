@@ -1,0 +1,143 @@
+{
+  "owner": "n_field",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diberikan $\\mathbf F=(#a#x^2,xy,#b#z)$. Berapa divergensinya di $(#c#,1,0)$?",
+      "ans": "(2*a+1)*c+b",
+      "bad": {
+        "(2*a+1)*c": [
+          "",
+          "Nilai $#b#z$ memang nol di titik itu. Turunannya terhadap $z$ tetap $#b#$."
+        ],
+        "2*a*c+b+1": [
+          "",
+          "Saat menurunkan $xy$ terhadap $y$, yang tersisa $x$. Berapa nilai $x$ di titik itu?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan komponen pertama",
+          "line": "M_x=#2*a#x",
+          "skill": "u_grad",
+          "why": "Pangkat $2$ turun menjadi faktor di depan.",
+          "ask": "Apa turunan $#a#x^2$ terhadap $x$?",
+          "a": "2*a*x",
+          "l": "M_x="
+        },
+        {
+          "do": "Turunkan komponen kedua",
+          "line": "N_y=x",
+          "skill": "u_grad",
+          "why": "Saat $y$ berubah, $x$ tetap.",
+          "ask": "Apa turunan $xy$ terhadap $y$?",
+          "a": "x",
+          "l": "N_y="
+        },
+        {
+          "do": "Turunkan komponen ketiga",
+          "line": "P_z=#b#",
+          "skill": "u_grad",
+          "why": "Koefisien $z$ tetap saat $z$ berubah.",
+          "ask": "Apa turunan $#b#z$ terhadap $z$?",
+          "a": "b",
+          "l": "P_z="
+        },
+        {
+          "do": "Jumlahkan",
+          "line": "\\nabla\\cdot\\mathbf F=#2*a#x+x+#b#",
+          "why": "Divergensi memakai turunan tiap komponen terhadap variabel searah.",
+          "ask": "Berapa jumlah ketiga turunan?",
+          "a": "(2*a+1)*x+b",
+          "l": "\\nabla\\cdot\\mathbf F="
+        },
+        {
+          "do": "Masukkan titik",
+          "line": "#2*a+1#\\cdot #c#+#b#=#(2*a+1)*c+b#",
+          "skill": "c_fn_eval",
+          "why": "Hanya $x$ yang masih muncul.",
+          "ask": "Berapa hasilnya saat $x=#c#$?",
+          "a": "(2*a+1)*c+b"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "3..5",
+        "c": "2..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Medan vektornya $\\mathbf F=(#a#z,#b#x+2z,#c#y)$. Tentukan $\\nabla\\times\\mathbf F$.",
+      "ans": [
+        "c-2",
+        "a",
+        "b"
+      ],
+      "labels": [
+        "Komponen $i$:",
+        "Komponen $j$:",
+        "Komponen $k$:"
+      ],
+      "bad": {
+        "2-c": [
+          "",
+          "Periksa urutan di komponen $i$. Mulai dari turunan komponen ketiga terhadap $y$."
+        ],
+        "c+2": [
+          "",
+          "Kedua turunan itu dikurangkan. Bagaimana tanda di depan turunan $2z$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari komponen $i$",
+          "line": "P_y-N_z=#c#-2=#c-2#",
+          "why": "Suku $#b#x$ tetap saat $z$ berubah.",
+          "ask": "Berapa $P_y-N_z$?",
+          "a": "c-2",
+          "l": "P_y-N_z="
+        },
+        {
+          "do": "Cari komponen $j$",
+          "line": "M_z-P_x=#a#-0=#a#",
+          "why": "Komponen ketiga hanya bergantung pada $y$.",
+          "ask": "Berapa $M_z-P_x$?",
+          "a": "a",
+          "l": "M_z-P_x="
+        },
+        {
+          "do": "Cari komponen $k$",
+          "line": "N_x-M_y=#b#-0=#b#",
+          "why": "Suku $2z$ tetap saat $x$ berubah dan $M$ tak memuat $y$.",
+          "ask": "Berapa $N_x-M_y$?",
+          "a": "b",
+          "l": "N_x-M_y="
+        }
+      ],
+      "params": {
+        "a": "2..3",
+        "b": "4..5",
+        "c": "5..8"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di suatu titik, divergensi medan kecepatan fluida positif dan curl-nya nol. Apa artinya bagi aliran di sekitar titik itu?",
+      "right": "Lebih banyak fluida keluar daripada masuk, tanpa putaran lokal.",
+      "wrongs": [
+        [
+          "Lebih banyak fluida masuk daripada keluar.",
+          "",
+          "Aliran bersih ke dalam memberi divergensi negatif."
+        ],
+        [
+          "Fluida pasti diam di titik itu.",
+          "",
+          "Curl mengukur putaran lokal. Fluida bisa bergerak lurus tanpa berputar."
+        ]
+      ],
+      "msg": "Divergensi positif berarti ada aliran bersih ke luar, sedangkan curl nol berarti tak ada putaran lokal."
+    }
+  ]
+}

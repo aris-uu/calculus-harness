@@ -1,0 +1,74 @@
+{
+  "owner": "g_rect",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\int_0^{#b#}\\int_0^{#a#}(2x+y)\\,dy\\,dx$.",
+      "ans": "a*b**2+a**2*b/2",
+      "bad": {
+        "a*b**2": [
+          "",
+          "Suku $2x$ sudah dihitung. Berapa bagian dari $y$?"
+        ],
+        "a*b**2+a**2*b": [
+          "p_anti",
+          "Cek antiturunan $y$ terhadap $y$. Kalau kamu menurunkan $y^2$, hasilnya dua kali yang dibutuhkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Integralkan terhadap $y$",
+          "line": "\\left[2xy+\\frac{y^2}{2}\\right]_0^{#a#}",
+          "ask": "Apa antiturunan $2x+y$ terhadap $y$?",
+          "why": "Karena $x$ tetap, antiturunan $2x$ terhadap $y$ adalah $2xy$."
+        },
+        {
+          "do": "Masukkan batas $y$",
+          "line": "2x\\cdot #a#+\\frac{#a#^2}{2}=#2*a#x+#a**2/2#",
+          "ask": "Apa yang tersisa setelah memasukkan kedua batas $y$?",
+          "why": "Kedua suku nol saat $y=0$.",
+          "a": "2*a*x+a**2/2"
+        },
+        {
+          "do": "Integralkan terhadap $x$",
+          "line": "\\int_0^{#b#}(#2*a#x+#a**2/2#)\\,dx=\\left[#a#x^2+#a**2/2#x\\right]_0^{#b#}",
+          "ask": "Apa antiturunannya terhadap $x$?",
+          "why": "Suku kedua konstan terhadap $x$."
+        },
+        {
+          "do": "Masukkan batas $x$",
+          "line": "#a#\\cdot #b#^2+#a**2/2#\\cdot #b#=#a*b**2+a**2*b/2#",
+          "ask": "Berapa nilai integral luarnya?",
+          "why": "Di batas bawah kedua suku nol.",
+          "a": "a*b**2+a**2*b/2"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Fungsi $f$ kontinu pada persegi panjang dengan sudut berhadapan $(0,0)$ dan $(#a#,#b#)$. Sisinya sejajar sumbu koordinat. Kalau $dx$ di dalam, batas mana yang tepat untuk seluruh persegi panjang?",
+      "right": "$0\\le x\\le #a#$",
+      "wrongs": [
+        [
+          "$0\\le x\\le y$",
+          "",
+          "Batas $x=y$ membuat sisi miring."
+        ],
+        [
+          "$0\\le x\\le #a#+y$",
+          "",
+          "Di atas sumbu-$x$, batas kanan ini melewati sisi persegi panjang."
+        ]
+      ],
+      "msg": "Pada setiap ketinggian, irisan mendatar mulai di $x=0$ dan berakhir di $x=#a#$.",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

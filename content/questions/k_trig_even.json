@@ -1,0 +1,145 @@
+{
+  "owner": "k_trig_even",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #2*b#\\cos^2(#a#x)\\,dx$. Sertakan $+C$.",
+      "ans": "b*x+b*sin(2*a*x)/(2*a)+C",
+      "bad": {
+        "b*x-b*sin(2*a*x)/(2*a)+C": [
+          "d_half",
+          "Coba $x=0$ pada identitasmu. Kuadrat kosinus harus bernilai satu."
+        ],
+        "b*x+b*sin(2*a*x)+C": [
+          "i_sub",
+          "Turunan $\\sin(#2*a#x)$ memuat faktor $#2*a#$. Pembagi apa yang diperlukan?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Turunkan pangkat",
+          "line": "\\cos^2(#a#x)=\\frac{1+\\cos(#2*a#x)}2",
+          "skill": "d_half",
+          "ask": "Berapa sudut baru di dalam kosinus?",
+          "why": "Kuadrat kosinus memakai tanda tambah dalam rumus sudut ganda."
+        },
+        {
+          "do": "Pisahkan suku",
+          "line": "#b#\\int 1\\,dx+#b#\\int\\cos(#2*a#x)\\,dx",
+          "skill": "k_trig_even",
+          "ask": "Berapa pengali tiap integral?",
+          "why": "Faktor $#2*b#$ dibagi dua."
+        },
+        {
+          "do": "Integralkan keduanya",
+          "line": "#b#x+#b/(2*a)#\\sin(#2*a#x)+C",
+          "skill": "i_sub",
+          "ask": "Dengan angka berapa antiturunan kosinus dibagi?",
+          "why": "Turunan sudutnya $#2*a#$, jadi koefisien sinus adalah $#b#/#2*a#$.",
+          "a": "b*x+b*sin(2*a*x)/(2*a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "2*b*cos(a*x)**2",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Tentukan $\\int #8*b#\\sin^2(#a#x)\\cos^2(#a#x)\\,dx$. Sertakan $+C$.",
+      "ans": "b*x-b*sin(4*a*x)/(4*a)+C",
+      "bad": {
+        "2*b*x-b*sin(4*a*x)/(2*a)+C": [
+          "d_half",
+          "Faktor $\\frac12$ pada hasil kali sinus dan kosinus juga dikuadratkan."
+        ],
+        "b*x-b*sin(4*a*x)/(2*a)+C": [
+          "i_sub",
+          "Sudutnya sudah digandakan dua kali. Berapa turunan $#4*a#x$?"
+        ]
+      },
+      "form": "any",
+      "steps": [
+        {
+          "do": "Gabungkan hasil kali",
+          "line": "\\sin(#a#x)\\cos(#a#x)=\\tfrac12\\sin(#2*a#x)",
+          "skill": "d_half",
+          "ask": "Identitas mana yang menggabungkan kedua fungsi?",
+          "why": "Rumus sinus sudut ganda memuat dua kali hasil kali ini."
+        },
+        {
+          "do": "Kuadratkan kedua ruas",
+          "line": "#8*b#\\int\\tfrac14\\sin^2(#2*a#x)\\,dx",
+          "skill": "k_trig_even",
+          "ask": "Berapa kuadrat pengali sinus?",
+          "why": "Kuadrat $\\frac12$ adalah $\\frac14$."
+        },
+        {
+          "do": "Turunkan pangkat lagi",
+          "line": "#2*b#\\int\\frac{1-\\cos(#4*a#x)}2\\,dx",
+          "skill": "d_half",
+          "ask": "Menjadi apa kuadrat sinus tadi?",
+          "why": "Sudutnya menjadi dua kali $#2*a#x$, dan kuadrat sinus memakai tanda kurang."
+        },
+        {
+          "do": "Pisahkan integral",
+          "line": "#b#\\int 1\\,dx-#b#\\int\\cos(#4*a#x)\\,dx",
+          "skill": "k_trig_even",
+          "ask": "Berapa koefisien kedua suku?",
+          "why": "Pembagi dua berlaku untuk seluruh pembilang."
+        },
+        {
+          "do": "Integralkan keduanya",
+          "line": "#b#x-#b/(4*a)#\\sin(#4*a#x)+C",
+          "skill": "i_sub",
+          "ask": "Berapa koefisien sinus di hasil akhir?",
+          "why": "Antiturunan kosinus perlu dibagi dengan turunan sudutnya, yaitu $#4*a#$.",
+          "a": "b*x-b*sin(4*a*x)/(4*a)+C"
+        }
+      ],
+      "work": {
+        "integral": [
+          "8*b*sin(a*x)**2*cos(a*x)**2",
+          "x"
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kamu ingin mengubah $\\sin^{#2*b#}(#a#x)$ menjadi polinom dalam $\\cos(#2*a#x)$. Bentuk mana yang bisa langsung dikembangkan?",
+      "right": "$\\left(\\dfrac{1-\\cos(#2*a#x)}2\\right)^{#b#}$",
+      "wrongs": [
+        [
+          "$\\left(\\dfrac{1+\\cos(#2*a#x)}2\\right)^{#b#}$",
+          "d_half",
+          "Pada $x=0$, bentuk ini bernilai satu padahal sinusnya nol."
+        ],
+        [
+          "$\\dfrac{(1-\\cos(#2*a#x))^{#b#}}2$",
+          "d_half",
+          "Pembagi dua muncul pada setiap pasangan sinus, jadi ikut dipangkatkan."
+        ]
+      ],
+      "msg": "Ada $#b#$ pasangan sinus. Setiap pasangan memberi satu faktor yang sama.",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    }
+  ]
+}

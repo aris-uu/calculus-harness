@@ -1,0 +1,110 @@
+{
+  "owner": "u_lagrange",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Pakai pengali Lagrange untuk mencari nilai minimum $f=x^2+y^2$ dengan syarat $x+y=#2*a#$.",
+      "ans": "2*a*a",
+      "labels": [
+        "$f_{\\min} =$"
+      ],
+      "params": {
+        "a": "2..13"
+      },
+      "bad": {
+        "a": [
+          "",
+          "Itu nilai $x$ dan $y$. Masukkan keduanya ke $f$."
+        ],
+        "4*a*a": [
+          "",
+          "Itu kuadrat jumlah. Fungsi yang dicari adalah jumlah kuadrat."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari gradien syarat",
+          "line": "g=x+y,\\quad \\nabla g=(1,1)",
+          "ask": "Apa gradien ruas kiri syarat?",
+          "why": "Setiap peubah punya koefisien satu.",
+          "skill": "u_grad"
+        },
+        {
+          "do": "Hitung gradien tujuan",
+          "line": "\\nabla f=(2x,2y)",
+          "ask": "Apa gradien fungsi yang diminimumkan?",
+          "why": "Turunkan tiap kuadrat terhadap peubahnya.",
+          "skill": "u_grad"
+        },
+        {
+          "do": "Samakan komponen",
+          "line": "2x=\\lambda,\\quad 2y=\\lambda\\Rightarrow x=y",
+          "ask": "Apa hubungan $x$ dan $y$ setelah pengali dihilangkan?",
+          "why": "Kedua komponen gradien syarat sama."
+        },
+        {
+          "do": "Gunakan syarat",
+          "line": "2x=#2*a#\\Rightarrow x=y=#a#",
+          "ask": "Titik mana yang juga memenuhi syarat jumlah?",
+          "why": "Ganti $y$ dengan $x$ di persamaan garis."
+        },
+        {
+          "do": "Periksa minimum",
+          "line": "f=2(x-#a#)^2+#2*a*a#",
+          "ask": "Apa bentuk kuadrat sempurna di sepanjang garis?",
+          "why": "Ganti $y$ dengan $#2*a#-x$ lalu lengkapi kuadrat."
+        },
+        {
+          "do": "Hitung nilai minimum",
+          "l": "f_{\\min}=",
+          "a": "2*a*a",
+          "line": "f_{\\min}=#a#^2+#a#^2=#2*a*a#",
+          "ask": "Berapa nilai fungsi di titik itu?",
+          "why": "Suku kuadrat paling kecil saat $x=#a#$."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk mencari ekstrem $f=xy$ pada lingkaran $x^2+y^2=#a*a#$, pasangan persamaan mana yang perlu kamu pakai bersama syarat lingkaran?",
+      "right": "$y=2\\lambda x,\\quad x=2\\lambda y$",
+      "wrongs": [
+        [
+          "$x=2\\lambda x,\\quad y=2\\lambda y$",
+          "u_partial",
+          "Apa turunan $xy$ terhadap $x$ saat $y$ tetap?"
+        ],
+        [
+          "$y=\\lambda,\\quad x=\\lambda$",
+          "",
+          "Gradien $(1,1)$ cocok untuk syarat jumlah. Di sini kedua peubah dikuadratkan."
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Cari gradien tujuan",
+          "line": "\\nabla f=(y,x)",
+          "ask": "Berapa gradien hasil kali?",
+          "why": "Turunan terhadap satu faktor menyisakan faktor lainnya.",
+          "skill": "u_grad"
+        },
+        {
+          "do": "Cari gradien syarat",
+          "line": "\\nabla g=(2x,2y)",
+          "ask": "Apa gradien $g=x^2+y^2$?",
+          "why": "Kedua kuadrat diturunkan secara terpisah.",
+          "skill": "u_grad"
+        },
+        {
+          "do": "Pasangkan komponen",
+          "line": "y=2\\lambda x,\\quad x=2\\lambda y",
+          "ask": "Apa kedua persamaan pengali?",
+          "why": "Gunakan pengali yang sama untuk kedua komponen gradien syarat."
+        }
+      ],
+      "params": {
+        "a": "2..8"
+      }
+    }
+  ]
+}

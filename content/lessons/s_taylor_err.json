@@ -1,0 +1,7 @@
+{
+  "skill": "s_taylor_err",
+  "idea": "Gunakan $P_n(x)$ untuk menghampiri $f(x)$ di dekat pusat $a$. Cari batas atas $M$ untuk nilai mutlak turunan ke-$(n+1)$ di seluruh selang antara $a$ dan $x$. Masukkan jarak dari pusat ke rumus sisa Lagrange.",
+  "rule": "\\lvert f(x)-P_n(x)\\rvert\\le\\frac{M\\lvert x-a\\rvert^{n+1}}{\\operatorname{faktorial}(n+1)}",
+  "trap": "Untuk $P_2$ di pusat $1$ dan $x=1{,}2$, jaraknya $0{,}2$. Yang dipangkatkan tiga adalah $0{,}2$, bukan $1{,}2$.",
+  "ex": 1
+}

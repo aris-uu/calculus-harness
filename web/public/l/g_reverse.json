@@ -1,0 +1,1 @@
+{"idea":"Kalau integral dalam sulit, coba balik urutannya. Gambar daerah yang sama, lalu baca batasnya dengan irisan dari arah lain.","ex":"g_reverse.1","rule":"\\int_0^a\\int_y^a f\\,dx\\,dy=\\int_0^a\\int_0^x f\\,dy\\,dx","trap":"Kalau kamu hanya menukar $dx$ dan $dy$, batas $y$ bisa bergantung pada $y$ sendiri. Dari $y\\le x\\le a$, batas atas $y$ adalah $x$."}

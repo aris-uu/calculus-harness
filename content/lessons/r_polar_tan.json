@@ -1,0 +1,7 @@
+{
+  "skill": "r_polar_tan",
+  "idea": "Pakai $\\theta$ sebagai parameter pada $x=r\\cos\\theta$ dan $y=r\\sin\\theta$. Untuk gradien, kamu perlu menurunkan kedua hasil kali lalu membagi $y'$ dengan $x'$ jika $x'\\ne0$. Untuk panjang busur, integralkan kelajuan sepanjang selang sudut.",
+  "rule": "m=\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}\\qquad L=\\int_\\alpha^\\beta\\sqrt{r^2+(r')^2}\\,d\\theta",
+  "trap": "Untuk $r=2+\\sin\\theta$ saat $\\theta=0$, nilai $r'=1$ hanya menunjukkan perubahan jari-jari. Gradiennya $y'/x'=2/1=2$.",
+  "ex": 1
+}

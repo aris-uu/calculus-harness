@@ -1,0 +1,159 @@
+{
+  "owner": "w_lh_prod",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to0^+}#a#x\\ln(#b#x)$.",
+      "ans": "0",
+      "bad": {
+        "-a": [
+          "w_lh_prod",
+          "Cek pembagian $1/x$ dengan $-1/x^2$. Masih ada faktor $x$."
+        ],
+        "a": [
+          "t_chain",
+          "Kalau kamu mengalikan turunan kedua faktor, coba tulis dulu hasil kali itu sebagai pecahan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek kedua faktor",
+          "line": "#a#x\\to0,\\quad \\ln(#b#x)\\to-\\infty",
+          "ask": "Ke mana tiap faktor menuju?",
+          "why": "Nilai $#b#x$ mendekati nol dari kanan.",
+          "skill": "l_onesided"
+        },
+        {
+          "do": "Ubah menjadi pecahan",
+          "line": "#a#x\\ln(#b#x)=\\dfrac{#a#\\ln(#b#x)}{1/x}",
+          "ask": "Bagaimana memindahkan $x$ ke penyebut?",
+          "why": "Membagi dengan $1/x$ sama dengan mengalikan dengan $x$."
+        },
+        {
+          "do": "Pakai aturan L’Hôpital",
+          "line": "\\lim_{x\\to0^+}\\dfrac{#a#/x}{-1/x^2}",
+          "ask": "Apa hasil bagi turunannya?",
+          "why": "Bentuknya $-\\infty/\\infty$. Turunan $\\ln(#b#x)$ adalah $1/x$.",
+          "skill": "w_lh_inf"
+        },
+        {
+          "do": "Sederhanakan",
+          "line": "\\dfrac{#a#/x}{-1/x^2}=-#a#x",
+          "ask": "Apa yang tersisa setelah pecahan disederhanakan?",
+          "why": "Kalikan pembilang dan penyebut dengan $x^2$.",
+          "skill": "b_rat_simp",
+          "a": "-a*x",
+          "l": "\\dfrac{#a#/x}{-1/x^2}="
+        },
+        {
+          "do": "Ambil limit",
+          "line": "\\lim_{x\\to0^+}(-#a#x)=0",
+          "ask": "Berapa nilai limitnya?",
+          "why": "Faktor $#a#$ tetap saat $x$ mendekati nol.",
+          "skill": "l_subst",
+          "a": "0"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f": "a*log(b*x)",
+          "f'": "a/x",
+          "g": "1/x",
+          "g'": "-1/x**2"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Hitung $\\lim\\limits_{x\\to0^+}\\left(\\dfrac{#b#}x-\\dfrac{#b#}{x+#a#x^2}\\right)$.",
+      "ans": "a*b",
+      "bad": {
+        "0": [
+          "w_lh_prod",
+          "Kedua pecahan menuju tak hingga. Samakan penyebut sebelum mengurangkan."
+        ],
+        "-a*b": [
+          "b_rat_add",
+          "Periksa urutannya. Pembilang pertama dikali $x+#a#x^2$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek bentuknya",
+          "line": "\\infty-\\infty",
+          "ask": "Apa bentuk selisihnya?",
+          "why": "Kedua penyebut mendekati nol dari kanan.",
+          "skill": "l_infinite"
+        },
+        {
+          "do": "Samakan penyebut",
+          "line": "\\dfrac{#b#(1+#a#x)-#b#}{x(1+#a#x)}",
+          "ask": "Bagaimana menulis selisihnya sebagai satu pecahan?",
+          "why": "Faktorkan $x+#a#x^2=x(1+#a#x)$, lalu kalikan pecahan pertama dengan $\\frac{1+#a#x}{1+#a#x}$.",
+          "skill": "b_rat_add"
+        },
+        {
+          "do": "Jabarkan pembilang",
+          "line": "#b#(1+#a#x)-#b#=#a*b#x",
+          "ask": "Apa yang tersisa di pembilang?",
+          "why": "Kedua suku konstan saling menghapus.",
+          "skill": "b_poly_add",
+          "a": "a*b*x",
+          "l": "#b#(1+#a#x)-#b#="
+        },
+        {
+          "do": "Coret faktor $x$",
+          "line": "\\dfrac{#a*b#x}{x(1+#a#x)}=\\dfrac{#a*b#}{1+#a#x}",
+          "ask": "Apa pecahan yang tersisa?",
+          "why": "Nilai $x$ positif selama mendekati nol dari kanan.",
+          "skill": "b_rat_simp",
+          "a": "a*b/(1+a*x)",
+          "l": "\\dfrac{#a*b#x}{x(1+#a#x)}="
+        },
+        {
+          "do": "Masukkan nol",
+          "line": "\\dfrac{#a*b#}{1+#a#\\cdot0}=#a*b#",
+          "ask": "Berapa nilai limitnya?",
+          "why": "Penyebut sekarang menuju $1$.",
+          "skill": "l_subst",
+          "a": "a*b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "f": "b/x-b/(x+a*x**2)",
+          "g": "a*b/(1+a*x)"
+        }
+      },
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Saat $x\\to\\infty$, bentuk mana yang sama dengan $x(e^{#a#/x}-1)$ dan bisa langsung memakai L’Hôpital?",
+      "right": "$\\dfrac{e^{#a#/x}-1}{1/x}$",
+      "wrongs": [
+        [
+          "$\\dfrac{e^{#a#/x}-1}{x}$",
+          "w_lh_prod",
+          "Kamu membagi dengan $x$, padahal di soal ada perkalian dengan $x$."
+        ],
+        [
+          "$\\dfrac{1/x}{e^{#a#/x}-1}$",
+          "w_lh_prod",
+          "Pecahan ini kebalikan dari hasil kali di soal."
+        ]
+      ],
+      "msg": "Membagi dengan $1/x$ sama dengan mengalikan dengan $x$, dan pecahannya berbentuk $0/0$.",
+      "params": {
+        "a": "2..9"
+      }
+    }
+  ]
+}

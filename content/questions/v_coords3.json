@@ -1,0 +1,86 @@
+{
+  "owner": "v_coords3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Titik punya koordinat tabung $(r,\\theta,z)=(#2*a#,\\pi/3,-#b#)$. Berapa koordinat Kartesiusnya?",
+      "params": {
+        "a": "2..5",
+        "b": "2..5"
+      },
+      "ans": [
+        "a",
+        "a*sqrt(3)",
+        "-b"
+      ],
+      "labels": [
+        "$x =$",
+        "$y =$",
+        "$z =$"
+      ],
+      "bad": {
+        "a*sqrt(3)": [
+          "v_coords3",
+          "Nilai ini berasal dari sinus. Komponen $x$ memakai kosinus."
+        ],
+        "2*a": [
+          "v_coords3",
+          "Itu jarak ke sumbu $z$. Cari bagiannya pada arah $x$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari komponen mendatar",
+          "line": "x=#2*a#\\cos(\\pi/3)=#a#",
+          "ask": "Berapa nilai $x$?",
+          "why": "Kosinus sudut ini sama dengan $1/2$.",
+          "l": "x=",
+          "a": "a",
+          "skill": "f_polar"
+        },
+        {
+          "do": "Cari komponen kedua",
+          "line": "y=#2*a#\\sin(\\pi/3)=#a*sqrt(3)#",
+          "ask": "Berapa nilai $y$?",
+          "why": "Sinus sudut ini sama dengan $\\sqrt3/2$.",
+          "l": "y=",
+          "a": "a*sqrt(3)",
+          "skill": "f_polar"
+        },
+        {
+          "do": "Pertahankan tinggi",
+          "line": "z=-#b#",
+          "ask": "Berapa nilai $z$?",
+          "why": "Sistem tabung dan Kartesius memakai tinggi yang sama.",
+          "l": "z=",
+          "a": "-b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x": "a",
+          "y": "a*sqrt(3)",
+          "z": "-b"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Dalam koordinat bola, $\\rho>0$ dan $\\phi=2\\pi/3$. Di mana letak titiknya?",
+      "right": "Di bawah bidang $xy$.",
+      "msg": "Karena $\\cos(2\\pi/3)=-1/2$, tingginya $z=-\\rho/2$ untuk semua $\\theta$.",
+      "wrongs": [
+        [
+          "Di atas bidang $xy$.",
+          "v_coords3",
+          "Nilai sinus positif menentukan $r$, sedangkan $z$ memakai kosinus."
+        ],
+        [
+          "Harus di sisi $x<0$.",
+          "v_coords3",
+          "Tanda $x$ bergantung pada $\\theta$, yang masih bebas."
+        ]
+      ]
+    }
+  ]
+}

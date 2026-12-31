@@ -1,0 +1,128 @@
+{
+  "owner": "u_tplane",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tentukan bidang singgung permukaan $z=x^2+y^2$ saat $(x,y)=(#a#,#b#)$.",
+      "ans": "2*a*x+2*b*y-a*a-b*b",
+      "labels": [
+        "$z =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..4"
+      },
+      "bad": {
+        "2*a*x+2*b*y": [
+          "",
+          "Coba masukkan titik singgung. Apakah tingginya $#a*a+b*b#$?"
+        ],
+        "2*a*x+2*b*y-2*a*a-2*b*b": [
+          "",
+          "Itu perubahan tinggi. Tambahkan tinggi awal."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari tinggi awal",
+          "l": "z_0=",
+          "a": "a*a+b*b",
+          "line": "z_0=#a#^2+#b#^2=#a*a+b*b#",
+          "ask": "Berapa tinggi titik singgung?",
+          "why": "Titik itu terletak pada permukaan."
+        },
+        {
+          "do": "Cari kemiringan",
+          "line": "z_x=2x,\\quad z_y=2y",
+          "ask": "Apa kedua turunan parsialnya?",
+          "why": "Tiap kuadrat hanya berubah terhadap satu peubah.",
+          "skill": "u_partial"
+        },
+        {
+          "do": "Masukkan titik",
+          "line": "z_x(#a#,#b#)=#2*a#,\\quad z_y(#a#,#b#)=#2*b#",
+          "ask": "Berapa kemiringan di titik singgung?",
+          "why": "Bidang mengikuti kemiringan permukaan di kedua arah."
+        },
+        {
+          "do": "Susun bidang",
+          "line": "z=#a*a+b*b#+#2*a#(x-#a#)+#2*b#(y-#b#)",
+          "ask": "Bagaimana bentuk bidang sebelum disederhanakan?",
+          "why": "Kalikan kemiringan dengan langkah dari titik singgung lalu tambahkan tinggi awal."
+        },
+        {
+          "do": "Buka kurung",
+          "l": "z=",
+          "a": "2*a*x+2*b*y-a*a-b*b",
+          "ask": "Apa persamaan setelah suku tetap digabung?",
+          "why": "Dua suku dari dalam kurung mengurangi tinggi awal sebesar $#2*(a*a+b*b)#$."
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "prompt": "Di $(1,2)$, nilai $f$ adalah $#a#$ dan gradiennya $(#b#,2)$. Gunakan bidang singgung untuk menaksir $f(1{,}1,1{,}9)$.",
+      "ans": "a+(b-2)/10",
+      "labels": [
+        "$f(1{,}1,1{,}9)\\approx$"
+      ],
+      "params": {
+        "a": "3..6",
+        "b": "3..6"
+      },
+      "bad": {
+        "(b-2)/10": [
+          "",
+          "Itu perubahan tinggi. Mulai dari tinggi berapa?"
+        ],
+        "a+(b+2)/10": [
+          "",
+          "Nilai $y$ turun dari $2$ ke $1{,}9$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Hitung langkah",
+          "line": "dx=0{,}1,\\quad dy=-0{,}1",
+          "ask": "Berapa perubahan tiap peubah?",
+          "why": "Untuk tiap peubah, kurangi nilai akhir dengan nilai awal."
+        },
+        {
+          "do": "Taksir perubahan",
+          "l": "df=",
+          "a": "(b-2)/10",
+          "line": "df=#b#(0{,}1)+2(-0{,}1)=#(b-2)/10#",
+          "ask": "Berapa perubahan tinggi bidang?",
+          "why": "Komponen gradien memberi kemiringan di kedua arah.",
+          "skill": "u_diff"
+        },
+        {
+          "do": "Tambahkan tinggi awal",
+          "l": "z=",
+          "a": "a+(b-2)/10",
+          "line": "z=#a#+#(b-2)/10#=#a+(b-2)/10#",
+          "ask": "Berapa tinggi bidang di titik tujuan?",
+          "why": "Tinggi bidang di sana menjadi taksiran nilai fungsi."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Di titik singgung, gradien fungsi adalah $(0,0)$. Apa arti geometrisnya?",
+      "right": "Bidang singgung mendatar.",
+      "wrongs": [
+        [
+          "Tinggi permukaan nol.",
+          "",
+          "Gradien memberi kemiringan. Tinggi awal bisa berapa saja."
+        ],
+        [
+          "Permukaan selalu datar di sekitar titik itu.",
+          "",
+          "Coba $z=x^2+y^2$ di titik asal."
+        ]
+      ],
+      "msg": "Kedua koefisien langkah nol, jadi tinggi bidang singgung konstan."
+    }
+  ]
+}

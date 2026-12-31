@@ -1,0 +1,93 @@
+{
+  "owner": "r_polar_area",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa luas satu kelopak mawar $r=#a#\\sin(#n#\\theta)$ yang mulai terbentuk saat $\\theta=0$?",
+      "params": {
+        "a": "2..5",
+        "n": "2..4"
+      },
+      "ans": "a*a*pi/(4*n)",
+      "labels": [
+        "$A =$"
+      ],
+      "bad": {
+        "a*a*pi/(2*n)": [
+          "",
+          "Cek dua faktor $1/2$. Satu dari luas juring, satu lagi dari identitas sinus kuadrat."
+        ],
+        "a*pi/(4*n)": [
+          "",
+          "Saat $r$ dikuadratkan, faktor $#a#$ juga ikut dikuadratkan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari batas kelopak",
+          "line": "#n#\\theta=0,\\pi\\quad\\Rightarrow\\quad\\theta=0,\\frac{\\pi}{#n#}",
+          "ask": "Kapan kurva pertama kali kembali ke kutub?",
+          "why": "Sinus nol di $0$ dan $\\pi$, lalu positif di antaranya.",
+          "skill": "r_polar_graph"
+        },
+        {
+          "do": "Tulis luas juring",
+          "line": "A=\\frac12\\int_0^{\\pi/#n#}#a*a#\\sin^2(#n#\\theta)\\,d\\theta",
+          "ask": "Bagaimana bentuk integral untuk satu kelopak?",
+          "why": "Luas tiap juring tipis memakai kuadrat jari-jari."
+        },
+        {
+          "do": "Ubah sinus kuadrat",
+          "line": "A=\\frac{#a*a#}{4}\\int_0^{\\pi/#n#}(1-\\cos(#2*n#\\theta))\\,d\\theta",
+          "ask": "Bagaimana menghilangkan pangkat dua pada sinus?",
+          "why": "Gunakan $\\sin^2 u=(1-\\cos 2u)/2$.",
+          "skill": "k_trig_even"
+        },
+        {
+          "do": "Cari antiturunan",
+          "line": "A=\\frac{#a*a#}{4}\\left[\\theta-\\frac{\\sin(#2*n#\\theta)}{#2*n#}\\right]_0^{\\pi/#n#}",
+          "ask": "Apa antiturunan dari $1-\\cos(#2*n#\\theta)$?",
+          "why": "Bagi suku sinus dengan turunan sudutnya.",
+          "skill": "k_trig_even"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "A=\\frac{#a*a#}{4}\\cdot\\frac{\\pi}{#n#}=#a*a*pi/(4*n)#",
+          "ask": "Berapa luasnya setelah kedua batas dimasukkan?",
+          "why": "Suku sinus nol di kedua batas karena $\\sin 0=\\sin(2\\pi)=0$.",
+          "l": "A=",
+          "a": "a*a*pi/(4*n)",
+          "skill": "i_ftc2"
+        }
+      ],
+      "work": {
+        "vals": {
+          "r": "a*sin(n*th)",
+          "r^2": "a*a*sin(n*th)**2",
+          "A": "a*a*pi/(4*n)"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kardioid $r=#a#(1+\\cos\\theta)$ simetris terhadap sumbu-$x$. Selang $0$ sampai $\\pi$ menelusuri separuh atas. Integral mana yang memberi luas seluruh daerah di dalamnya?",
+      "params": {
+        "a": "2..6"
+      },
+      "right": "$\\displaystyle\\int_0^\\pi r^2\\,d\\theta$",
+      "wrongs": [
+        [
+          "$\\displaystyle\\frac12\\int_0^\\pi r^2\\,d\\theta$",
+          "",
+          "Itu luas separuh atas. Bagaimana dengan separuh bawah?"
+        ],
+        [
+          "$\\displaystyle 2\\int_0^\\pi r^2\\,d\\theta$",
+          "",
+          "Faktor dua untuk simetri sudah ada. Apakah faktor luas juring juga sudah masuk?"
+        ]
+      ],
+      "msg": "Dua bagian yang sama luas memberi faktor $2$, sehingga $2\\cdot\\tfrac12=1$."
+    }
+  ]
+}

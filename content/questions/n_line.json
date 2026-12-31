@@ -1,0 +1,157 @@
+{
+  "owner": "n_line",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kawat mengikuti $\\mathbf r(t)=(3t,4t)$ dari $t=0$ sampai $t=#b#$. Rapat massa per satuan panjangnya $\\rho(x,y)=#a#x$. Berapa massa kawat?",
+      "ans": "15*a*b**2/2",
+      "bad": {
+        "3*a*b**2/2": [
+          "v_motion",
+          "Kamu sudah memasukkan $x=3t$. Berapa panjang kawat per satuan $t$?"
+        ],
+        "15*a*b**2": [
+          "",
+          "Itu hasil memakai rapat massa di ujung untuk seluruh kawat. Di titik awal rapat massanya nol."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari kecepatan",
+          "line": "\\mathbf r'(t)=(3,4)",
+          "skill": "v_vecfn",
+          "why": "Turunkan $x$ dan $y$ terhadap $t$.",
+          "ask": "Apa turunan $\\mathbf r(t)$?"
+        },
+        {
+          "do": "Cari panjang potongan",
+          "line": "ds=\\sqrt{3^2+4^2}\\,dt=5\\,dt",
+          "skill": "v_motion",
+          "why": "Laju adalah panjang vektor kecepatan.",
+          "ask": "Berapa $ds$ dalam $dt$?"
+        },
+        {
+          "do": "Masukkan posisi",
+          "line": "\\rho(3t,4t)=#a#\\cdot3t=#3*a#t",
+          "why": "Di kawat ini $x=3t$.",
+          "ask": "Berapa rapat massa saat $t$?",
+          "a": "3*a*t",
+          "l": "\\rho(3t,4t)="
+        },
+        {
+          "do": "Susun integral",
+          "line": "m=\\int_0^{#b#}#3*a#t\\cdot5\\,dt",
+          "why": "Massa tiap potongan adalah rapat massa dikali panjangnya.",
+          "ask": "Apa integral untuk massa kawat?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "m=\\left[#15*a/2#t^2\\right]_0^{#b#}",
+          "skill": "p_anti",
+          "why": "Naikkan pangkat $t$ lalu bagi dengan $2$.",
+          "ask": "Apa antiturunan $#15*a#t$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "m=#15*a/2#\\cdot #b#^2-0=#15*a*b**2/2#",
+          "skill": "i_ftc2",
+          "why": "Di batas bawah $t^2=0$.",
+          "ask": "Berapa massa seluruh kawat?",
+          "a": "15*a*b**2/2",
+          "l": "m="
+        }
+      ],
+      "params": {
+        "a": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "b": "1..3"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Gaya $\\mathbf F=(#2*a#x,#b#)$ bekerja pada benda yang mengikuti $\\mathbf r(t)=(t,t^2)$ dari $t=0$ sampai $t=2$. Berapa kerja gaya itu?",
+      "ans": "4*(a+b)",
+      "bad": {
+        "4*a+2*b": [
+          "",
+          "Komponen kedua gaya harus dikali $dy/dt$. Apakah $y$ bertambah dengan laju tetap?"
+        ],
+        "4*a": [
+          "",
+          "Itu baru kerja sepanjang arah $x$. Perpindahan arah $y$ juga ada."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Masukkan lintasan",
+          "line": "\\mathbf F(\\mathbf r(t))=(#2*a#t,#b#)",
+          "why": "Sepanjang lintasan, $x=t$.",
+          "ask": "Berapa gaya saat $t$?"
+        },
+        {
+          "do": "Turunkan posisi",
+          "line": "\\mathbf r'(t)=(1,2t)",
+          "skill": "v_motion",
+          "why": "Turunan $t^2$ memberi kecepatan arah $y$.",
+          "ask": "Apa vektor kecepatannya?"
+        },
+        {
+          "do": "Kalikan lalu jumlahkan",
+          "line": "\\mathbf F\\cdot\\mathbf r'=#2*a#t+#b#\\cdot2t=#2*(a+b)#t",
+          "why": "Setiap komponen gaya dikali komponen kecepatan searah.",
+          "ask": "Berapa hasil kali titiknya?",
+          "a": "2*(a+b)*t",
+          "l": "\\mathbf F\\cdot\\mathbf r'="
+        },
+        {
+          "do": "Tulis integral",
+          "line": "W=\\int_0^2 #2*(a+b)#t\\,dt",
+          "why": "Benda bergerak dari $t=0$ sampai $t=2$.",
+          "ask": "Apa integral untuk kerja?"
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "W=\\left[#a+b#t^2\\right]_0^2",
+          "skill": "p_anti",
+          "why": "Bagi koefisien $t$ dengan pangkat baru.",
+          "ask": "Apa antiturunan $#2*(a+b)#t$?"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "W=#a+b#\\cdot 2^2-0=#4*(a+b)#",
+          "skill": "i_ftc2",
+          "why": "Nilai di awal nol.",
+          "ask": "Berapa kerja gaya itu?",
+          "a": "4*(a+b)",
+          "l": "W="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Kamu membalik arah lintasan $C$. Rapat massa dan medan gaya tetap. Apa yang terjadi pada massa kawat dan kerja gaya?",
+      "right": "Massa tetap, kerja berubah tanda.",
+      "wrongs": [
+        [
+          "Keduanya berubah tanda.",
+          "",
+          "Membalik arah penelusuran tidak mengubah panjang potongan kawat."
+        ],
+        [
+          "Keduanya tetap.",
+          "",
+          "Perpindahan tiap langkah berbalik arah, jadi hasil kali titik dengan gaya berubah tanda."
+        ]
+      ],
+      "msg": "Panjang $ds$ tetap positif, sedangkan $d\\mathbf r$ berbalik arah."
+    }
+  ]
+}

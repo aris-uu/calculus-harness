@@ -1,0 +1,83 @@
+{
+  "owner": "u_domain",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Di mana $f(x,y)=\\dfrac{1}{\\sqrt{#a*a#-x^2-y^2}}$ terdefinisi?",
+      "right": "$x^2+y^2<#a*a#$",
+      "wrongs": [
+        [
+          "$x^2+y^2\\le #a*a#$",
+          "c_dom_fr",
+          "Coba $(#a#,0)$. Berapa penyebutnya?"
+        ],
+        [
+          "$x^2+y^2>#a*a#$",
+          "c_dom_rt",
+          "Di luar lingkaran, apa tanda bilangan di dalam akar?"
+        ]
+      ],
+      "steps": [
+        {
+          "do": "Periksa penyebut",
+          "line": "#a*a#-x^2-y^2>0",
+          "ask": "Bolehkah isi akar nol?",
+          "why": "Akar harus real dan penyebut harus berbeda dari nol."
+        },
+        {
+          "do": "Cari daerahnya",
+          "line": "x^2+y^2<#a*a#",
+          "ask": "Di sisi mana dari lingkaran batasnya?",
+          "why": "Tambahkan $x^2+y^2$ ke kedua ruas. Titik pusat memenuhi syarat."
+        }
+      ],
+      "params": {
+        "a": "2..9"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk $f(x,y)=x^2+y^2+#b#$, berapa jari-jari kurva ketinggian $k=#a*a+b#$?",
+      "ans": "a",
+      "labels": [
+        "$r =$"
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "bad": {
+        "a*a": [
+          "r_conic_std",
+          "Di persamaan lingkaran, angka di ruas kanan itu $r$ atau $r^2$?"
+        ],
+        "sqrt(a*a+b)": [
+          "",
+          "Tinggi di pusat sudah $#b#$. Kurangi dulu tinggi itu."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tetapkan tinggi",
+          "line": "x^2+y^2+#b#=#a*a+b#",
+          "ask": "Apa persamaan untuk tinggi yang diminta?",
+          "why": "Tiap titik pada kurva punya nilai fungsi yang sama."
+        },
+        {
+          "do": "Pisahkan kuadrat",
+          "line": "x^2+y^2=#a*a#",
+          "ask": "Berapa jumlah kedua kuadrat?",
+          "why": "Kurangi kedua ruas dengan $#b#$."
+        },
+        {
+          "do": "Ambil akar positif",
+          "l": "r=",
+          "a": "a",
+          "ask": "Berapa jari-jarinya?",
+          "why": "Lingkaran berpusat di $(0,0)$ punya persamaan $x^2+y^2=r^2$.",
+          "skill": "r_conic_std"
+        }
+      ]
+    }
+  ]
+}

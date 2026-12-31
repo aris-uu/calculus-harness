@@ -1,0 +1,154 @@
+{
+  "owner": "r_param_tan",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva diberikan oleh $x=t^2$, $y=#a#t$. Berapa gradien garis singgung saat $t=#b#$?",
+      "params": {
+        "a": "3..6",
+        "b": "3..5"
+      },
+      "ans": "a/(2*b)",
+      "labels": [
+        "$m =$"
+      ],
+      "bad": {
+        "a": [
+          "",
+          "Itu turunan $y$ terhadap $t$. Berapa laju perubahan $x$?"
+        ],
+        "a/b": [
+          "",
+          "Itu $y/x$, gradien garis dari titik asal. Pakai perbandingan turunannya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan kedua koordinat",
+          "line": "x'=2t,\\quad y'=#a#",
+          "ask": "Berapa $dx/dt$ dan $dy/dt$?",
+          "why": "Turunan $t^2$ adalah $2t$ dan turunan fungsi linear sama dengan koefisien $t$.",
+          "skill": "t_pow"
+        },
+        {
+          "do": "Masukkan parameter",
+          "line": "x'(#b#)=2\\cdot#b#=#2*b#",
+          "ask": "Berapa laju perubahan $x$ saat $t=#b#$?",
+          "why": "Laju perubahan $x$ bergantung pada waktu, sedangkan $y'$ tetap.",
+          "l": "x'(#b#)=",
+          "a": "2*b"
+        },
+        {
+          "do": "Bagi kedua laju",
+          "line": "m=\\frac{y'(#b#)}{x'(#b#)}=#a/(2*b)#",
+          "ask": "Berapa perubahan $y$ per satuan perubahan $x$?",
+          "why": "Dari aturan rantai, $y'=m x'$.",
+          "l": "m=",
+          "a": "a/(2*b)"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x(t)": "t**2",
+          "y(t)": "a*t",
+          "x'": "2*t",
+          "y'": "a",
+          "m": "a/(2*b)"
+        }
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Pada kurva $x=#a#t$, $y=t^2$, garis singgung saat $t=#b#$ memotong sumbu-$y$. Berapa nilai $y$ di titik potong itu?",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      },
+      "ans": "-b*b",
+      "labels": [
+        "$y =$"
+      ],
+      "bad": {
+        "b*b": [
+          "",
+          "Itu tinggi titik singgung. Di sumbu-$y$, nilai $x$ harus nol."
+        ],
+        "2*b/a": [
+          "",
+          "Itu gradien. Masukkan $x=0$ ke persamaan garis singgung."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari titik singgung",
+          "line": "(x_0,y_0)=(#a*b#,#b*b#)",
+          "ask": "Di mana titiknya saat $t=#b#$?",
+          "why": "Gunakan nilai $t$ yang sama untuk kedua koordinat.",
+          "skill": "f_param"
+        },
+        {
+          "do": "Turunkan kedua koordinat",
+          "line": "x'=#a#,\\quad y'=2t",
+          "ask": "Berapa turunan kedua koordinat terhadap $t$?",
+          "why": "Pangkat dua pada $t$ turun menjadi pengali.",
+          "skill": "t_pow"
+        },
+        {
+          "do": "Hitung gradien",
+          "line": "m=\\frac{2\\cdot#b#}{#a#}=#2*b/a#",
+          "ask": "Berapa rasio $y'/x'$ saat $t=#b#$?",
+          "why": "Gradien mengukur perubahan $y$ terhadap $x$.",
+          "l": "m=",
+          "a": "2*b/a"
+        },
+        {
+          "do": "Tulis garis singgung",
+          "line": "y-#b*b#=\\frac{#2*b#}{#a#}(x-#a*b#)",
+          "ask": "Garis apa yang melalui titik tadi dengan gradien itu?",
+          "why": "Gunakan bentuk titik dan gradien.",
+          "skill": "t_tangent"
+        },
+        {
+          "do": "Masukkan $x=0$",
+          "line": "y=#b*b#-#2*b*b#=#-b*b#",
+          "ask": "Berapa nilai $y$ saat $x=0$?",
+          "why": "Semua titik pada sumbu-$y$ punya $x=0$.",
+          "l": "y=",
+          "a": "-b*b"
+        }
+      ],
+      "work": {
+        "vals": {
+          "x(t)": "a*t",
+          "y(t)": "t**2",
+          "x'": "a",
+          "y'": "2*t",
+          "m": "2*b/a",
+          "y_{\\text{potong}}": "-b*b"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Saat $t=0$, kurva $x=t^2+#a#$, $y=#b#t$ melalui $(#a#,0)$ dengan $x'=0$ dan $y'=#b#$. Mana garis singgungnya?",
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      },
+      "right": "$x=#a#$",
+      "wrongs": [
+        [
+          "$y=0$",
+          "",
+          "Garis mendatar membutuhkan $y'=0$ dan $x'\\ne0$."
+        ],
+        [
+          "Tidak ada garis singgung",
+          "",
+          "Gradien yang tak terdefinisi masih memungkinkan garis vertikal."
+        ]
+      ],
+      "msg": "Pada saat itu titik hanya bergerak ke arah vertikal. Garis vertikal melalui $(#a#,0)$ punya persamaan $x=#a#$."
+    }
+  ]
+}

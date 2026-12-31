@@ -1,0 +1,1 @@
+{"idea":"Untuk permukaan $z=f(x,y)$, mulai dari daerah proyeksinya $D$ di bidang $xy$. Kamu perlu kedua turunan parsial untuk menghitung seberapa miring permukaannya.","ex":"g_surfarea.1","rule":"S=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA","trap":"Kalau $z=2x+2y$, menghapus angka $1$ di dalam akar memberi $\\sqrt8$. Faktor luas yang benar $\\sqrt{1+4+4}=3$."}

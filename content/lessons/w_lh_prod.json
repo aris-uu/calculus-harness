@@ -1,0 +1,7 @@
+{
+  "skill": "w_lh_prod",
+  "idea": "Untuk $0\\cdot\\infty$, tulis salah satu faktor sebagai pembagi dengan membaliknya. Untuk $\\infty-\\infty$, kamu bisa menyamakan penyebut atau mengalikan dengan bentuk sekawan. Cek bentuk pecahannya sebelum memakai L’Hôpital.",
+  "rule": "\\begin{gathered}fg=\\dfrac{f}{1/g}\\qquad fg=\\dfrac{g}{1/f}\\\\ \\dfrac1u-\\dfrac1v=\\dfrac{v-u}{uv}\\end{gathered}",
+  "trap": "Pada $x\\ln x$ saat $x\\to0^+$, kamu belum bisa menyimpulkan hasilnya nol dari faktor $x$. Tulis $\\dfrac{\\ln x}{1/x}$ dulu.",
+  "ex": 1
+}

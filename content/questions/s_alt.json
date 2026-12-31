@@ -1,0 +1,69 @@
+{
+  "owner": "s_alt",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Untuk $\\displaystyle\\sum_{n=1}^\\infty\\dfrac{(-1)^{n+1}}{#a#n+1}$, berapa batas atas $\\lvert R_{#k#}\\rvert$ dari uji deret berganti tanda?",
+      "ans": "1/(a*(k+1)+1)",
+      "bad": {
+        "1/(a*k+1)": [
+          "s_alt",
+          "Suku ke-$#k#$ sudah masuk jumlah parsial. Cari besar suku sesudahnya."
+        ],
+        "1/(a*(k+1))": [
+          "f_seq",
+          "Indeksnya sudah tepat. Cek lagi konstanta di penyebut."
+        ]
+      },
+      "params": {
+        "a": "2..5",
+        "k": "3..8"
+      },
+      "steps": [
+        {
+          "do": "Periksa besar suku",
+          "line": "b_n=\\frac1{#a#n+1}\\downarrow0",
+          "ask": "Bagaimana perubahan besar sukunya?",
+          "why": "Penyebut terus membesar dan pembilang tetap satu."
+        },
+        {
+          "do": "Cari indeks berikutnya",
+          "line": "#k#+1=#k+1#",
+          "ask": "Suku keberapa yang pertama dilewati?",
+          "why": "Jumlah parsial berhenti di suku ke-$#k#$.",
+          "a": "k+1",
+          "l": "N+1="
+        },
+        {
+          "do": "Hitung batas galat",
+          "line": "\\lvert R_{#k#}\\rvert\\le b_{#k+1#}=\\frac1{#a#\\cdot #k+1#+1}=#1/(a*(k+1)+1)#",
+          "ask": "Berapa besar suku ke-$#k+1#$?",
+          "why": "Besar galat dibatasi oleh besar suku pertama yang dilewati.",
+          "a": "1/(a*(k+1)+1)",
+          "l": "b_{#k+1#}="
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Mengapa $\\displaystyle\\sum_{n=1}^\\infty(-1)^n\\dfrac n{n+#a#}$ divergen?",
+      "right": "Besar sukunya menuju $1$",
+      "wrongs": [
+        [
+          "Tandanya berganti",
+          "s_alt",
+          "Deret harmonik berganti tanda justru konvergen."
+        ],
+        [
+          "Besar sukunya selalu di bawah $1$",
+          "s_divtest",
+          "Suku $1/(n+1)^2$ juga di bawah satu, tetapi deretnya konvergen."
+        ]
+      ],
+      "params": {
+        "a": "2..9"
+      },
+      "msg": "Karena $n/(n+#a#)=1/(1+#a#/n)\\to1$, sukunya tidak menuju nol."
+    }
+  ]
+}

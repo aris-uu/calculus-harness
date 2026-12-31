@@ -1,0 +1,7 @@
+{
+  "skill": "u_partial",
+  "idea": "Untuk mencari $f_x$, kamu cukup mengubah $x$ sambil menjaga $y$ tetap. Untuk $f_y$, gantian $x$ yang tetap.",
+  "rule": "\\frac{\\partial}{\\partial x}(x^m y^n)=mx^{m-1}y^n\\qquad \\frac{\\partial}{\\partial y}(x^m y^n)=nx^m y^{n-1}",
+  "trap": "Saat menurunkan $3xy$ terhadap $x$, faktor $y$ tetap ada. Hasilnya $3y$, bukan $3$.",
+  "ex": 1
+}

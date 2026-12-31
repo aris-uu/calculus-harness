@@ -1,0 +1,7 @@
+{
+  "skill": "k_trigsub",
+  "idea": "Cocokkan tanda di dalam akar dengan identitas trigonometri. Untuk $a>0$, pilih sudut supaya akar yang kamu sederhanakan tetap tak negatif. Setelah diintegralkan, tulis lagi hasilnya dalam $x$.",
+  "rule": "\\begin{gathered}\\sqrt{a^2-x^2}\\colon x=a\\sin t\\qquad \\sqrt{a^2+x^2}\\colon x=a\\tan t\\\\ \\sqrt{x^2-a^2}\\colon x=a\\sec t\\end{gathered}",
+  "trap": "Untuk $x=3\\sin t$ dengan $|t|<\\pi/2$, akar $\\sqrt{9-x^2}$ menjadi $3\\cos t$. Menulis $\\cos t$ saja menghilangkan faktor $3$.",
+  "ex": 1
+}

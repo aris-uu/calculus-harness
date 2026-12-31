@@ -1,0 +1,7 @@
+{
+  "skill": "u_chain2",
+  "idea": "Kalau $x$ dan $y$ bergantung pada $t$, kamu perlu menghitung perubahan $z$ lewat keduanya. Untuk kurva $F(x,y)=0$, turunkan terhadap $x$ sambil menganggap $y$ fungsi dari $x$.",
+  "rule": "\\frac{dz}{dt}=z_x x'+z_y y'\\qquad \\frac{dy}{dx}=-\\frac{F_x}{F_y}\\quad(F_y\\ne0)",
+  "trap": "Untuk $z=xy$ dengan $x=t$ dan $y=t^2$, suku $yx'$ hanya memberi $t^2$. Tambahkan $xy'=2t^2$ agar hasilnya $3t^2$.",
+  "ex": 1
+}

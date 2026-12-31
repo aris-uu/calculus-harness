@@ -1,0 +1,7 @@
+{
+  "skill": "k_strategy",
+  "idea": "Cek dulu apakah ada fungsi dan turunannya. Kalau masih ada hasil kali setelah substitusi, kamu bisa lanjut dengan parsial. Untuk pecahan, cek faktor penyebut sebelum memilih antara pecahan parsial dan substitusi trigonometri.",
+  "rule": "\\int x^3 f(x^2)\\,dx=\\frac12\\int u f(u)\\,du\\qquad u=x^2",
+  "trap": "Pada $\\int x^3e^{x^2}\\,dx$, mengganti $x^3\\,dx$ dengan $\\frac12\\,du$ membuang satu faktor $x^2$. Hanya $x\\,dx$ yang masuk ke $\\frac12\\,du$.",
+  "ex": 1
+}

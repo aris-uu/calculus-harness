@@ -1,0 +1,7 @@
+{
+  "skill": "r_conic_trans",
+  "idea": "Lengkapi kuadrat untuk $x$ dan $y$ secara terpisah. Kalau pusatnya $(h,k)$, kamu bisa memakai $X=x-h$ dan $Y=y-k$. Untuk mencari fokus di koordinat semula, geser fokus sejauh pergeseran pusat.",
+  "rule": "x^2-2hx=(x-h)^2-h^2\\qquad F=(h\\pm c,k)\\ \\text{(mendatar)}",
+  "trap": "Pada $(x+3)^2+4(y-2)^2=16$, pusatnya $(-3,2)$. Membaca tanda langsung memberi $(3,-2)$.",
+  "ex": 1
+}

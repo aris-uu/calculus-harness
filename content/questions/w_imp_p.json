@@ -1,0 +1,75 @@
+{
+  "owner": "w_imp_p",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\int_1^\\infty\\dfrac{dx}{#x**(a/b)#}$ konvergen atau divergen?",
+      "right": "#s:'Konvergen' if a>b else 'Divergen'#",
+      "wrongs": [
+        [
+          "#s:'Divergen' if a>b else 'Konvergen'#",
+          "w_imp_p",
+          "Di tak hingga, bandingkan $p$ dengan $1$. Kalau sama, integralnya divergen."
+        ]
+      ],
+      "msg": "Di tak hingga, syarat konvergensinya $p>1$. Di sini $p=#a/b#$.",
+      "params": {
+        "a": "1..7",
+        "b": "1..5"
+      },
+      "first": {
+        "a": 1,
+        "b": 1
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\int_0^1\\dfrac{dx}{#x**(a/b)#}$ konvergen atau divergen?",
+      "right": "#s:'Konvergen' if a<b else 'Divergen'#",
+      "wrongs": [
+        [
+          "#s:'Divergen' if a<b else 'Konvergen'#",
+          "w_imp_p",
+          "Di dekat nol, bandingkan $p$ dengan $1$. Kalau sama, integralnya divergen."
+        ]
+      ],
+      "msg": "Di dekat nol, syarat konvergensinya $p<1$. Di sini $p=#a/b#$.",
+      "params": {
+        "a": "1..7",
+        "b": "1..5"
+      },
+      "first": {
+        "a": 1,
+        "b": 1
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $p=#a/b#$, integral mana yang konvergen?",
+      "right": "$\\int_#s:\"1^\\\\infty\" if a>b else \"0^1\"#\\dfrac{dx}{x^p}$",
+      "wrongs": [
+        [
+          "$\\int_#s:\"0^1\" if a>b else \"1^\\\\infty\"#\\dfrac{dx}{x^p}$",
+          "w_imp_p",
+          "Cek lagi di ujung mana pangkat besar membantu."
+        ],
+        [
+          "Keduanya",
+          "w_imp_p",
+          "Satu ujung perlu $p<1$, ujung lainnya perlu $p>1$."
+        ],
+        [
+          "Tidak ada",
+          "w_imp_p",
+          "Kedua integral sekaligus divergen hanya saat $p=1$."
+        ]
+      ],
+      "msg": "Karena $#a/b# #s:\">\" if a>b else \"<\"# 1$, integralnya konvergen #s:\"di tak hingga\" if a>b else \"di dekat nol\"#.",
+      "params": {
+        "a": "2..6",
+        "b": "2..6"
+      },
+      "where": "a<b or b<a"
+    }
+  ]
+}

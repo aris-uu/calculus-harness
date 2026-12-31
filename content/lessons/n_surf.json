@@ -1,0 +1,7 @@
+{
+  "skill": "n_surf",
+  "idea": "Untuk permukaan $z=g(x,y)$, pakai $\\mathbf v=(-g_x,-g_y,1)$ yang mengarah ke atas. Untuk integral skalar, kamu perlu panjang $\\mathbf v$. Untuk fluks, kalikan medan dengan $\\mathbf v$ lewat hasil kali titik, lalu balik tanda kalau normalnya ke bawah.",
+  "rule": "dS=|\\mathbf v|\\,dA\\qquad \\mathbf F\\cdot\\mathbf n\\,dS=\\mathbf F\\cdot\\mathbf v\\,dA\\quad(n_z>0)",
+  "trap": "Pada $z=2x+2y$, panjang $\\mathbf v$ sudah masuk ke $\\mathbf v=(-2,-2,1)$. Kalau hasil kali titiknya kamu kalikan lagi dengan $3$, fluksnya jadi tiga kali lipat.",
+  "ex": 1
+}

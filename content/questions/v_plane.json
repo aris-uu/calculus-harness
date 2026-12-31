@@ -1,0 +1,83 @@
+{
+  "owner": "v_plane",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jarak titik $P=(#a#,1,#b#)$ ke bidang $2x-2y+z=#2*a+b+3*c-2#$?",
+      "params": {
+        "a": "2..5",
+        "b": "2..5",
+        "c": "2..6"
+      },
+      "ans": "c",
+      "labels": [
+        "$d =$"
+      ],
+      "bad": {
+        "3*c": [
+          "v_plane",
+          "Ini nilai mutlak pembilang. Berapa panjang normal bidang?"
+        ],
+        "-c": [
+          "v_plane",
+          "Jarak selalu tak negatif. Ambil nilai mutlak selisihnya."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Baca normal bidang",
+          "line": "n=\\langle2,-2,1\\rangle",
+          "ask": "Apa vektor normalnya?",
+          "why": "Ambil koefisien $x,y,z$ sesuai urutan."
+        },
+        {
+          "do": "Hitung panjang normal",
+          "line": "\\|n\\|=\\sqrt{4+4+1}=3",
+          "ask": "Berapa panjang normalnya?",
+          "why": "Kuadrat komponen negatif juga positif.",
+          "l": "\\|n\\|=",
+          "a": "3",
+          "skill": "f_vec"
+        },
+        {
+          "do": "Masukkan titik",
+          "line": "2(#a#)-2+#b#-#2*a+b+3*c-2#=-#3*c#",
+          "ask": "Berapa selisih ruas kiri dan kanan di $P$?",
+          "why": "Titik pada bidang memberi selisih nol."
+        },
+        {
+          "do": "Hitung jarak",
+          "line": "d=\\dfrac{|-#3*c#|}{3}=#c#",
+          "ask": "Berapa jaraknya setelah dibagi panjang normal?",
+          "why": "Nilai mutlak membuat jarak sama untuk kedua sisi bidang.",
+          "l": "d=",
+          "a": "c"
+        }
+      ],
+      "work": {
+        "vals": {
+          "\\|n\\|": "3",
+          "d": "c"
+        }
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bidang melalui $(1,0,2)$ dan sejajar dengan $2x-y+3z=5$. Mana persamaannya?",
+      "right": "$2x-y+3z=8$",
+      "msg": "Normal tetap sama dan titik yang diberikan memenuhi $2(1)-0+3(2)=8$.",
+      "wrongs": [
+        [
+          "$2x-y+3z=5$",
+          "v_plane",
+          "Normalnya cocok, tapi titik yang diberikan tidak memenuhi persamaan ini."
+        ],
+        [
+          "$x+2z=5$",
+          "v_plane",
+          "Bidang ini melalui titik yang diminta, tetapi normalnya tidak sejajar dengan $\\langle2,-1,3\\rangle$."
+        ]
+      ]
+    }
+  ]
+}

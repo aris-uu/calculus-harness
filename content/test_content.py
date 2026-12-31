@@ -15,8 +15,8 @@ import schema
 from studio_cli import preview
 
 ROOT = dsl.ROOT
-GOLDEN_COUNTS = dict(strands=11, topics=74, concepts=396, skills=297, atomicSkills=158,
-                     lessons=485, templates=1780, combos=108, exams=51, quizzes=8)
+GOLDEN_COUNTS = dict(strands=19, topics=101, concepts=468, skills=299, atomicSkills=158,
+                     lessons=559, templates=1974, combos=108, exams=51, quizzes=8)
 
 
 def cli(*args, data=None):
@@ -111,7 +111,7 @@ class Validation(unittest.TestCase):
     def test_graph(self):
         c = schema.read(ROOT / "curriculum.json")
         ids = schema.validate_curriculum(c)
-        self.assertEqual(len(ids["nodes"]), 693)
+        self.assertEqual(len(ids["nodes"]), 767)
         for group, key, value in (("nodes", "req", ["missing"]), ("nodes", "topic", "missing"),
                                   ("nodes", "req", [c["nodes"][0]["id"]]), ("nodes", "lv", -1),
                                   ("combos", "uses", ["missing"]),
@@ -211,7 +211,7 @@ class Validation(unittest.TestCase):
         nodes = schema.read(build.PUBLIC / "graph.json")["nodes"]
         self.assertEqual({n["id"] for n in nodes}, set(sources))
         macros = {k for k, n in sources.items() if n["kind"] == "skill" and "group" not in n["auto"]}
-        self.assertEqual(len(macros), 139)
+        self.assertEqual(len(macros), 141)
         for n in nodes:
             with self.subTest(node=n["id"]):
                 source = sources[n["id"]]

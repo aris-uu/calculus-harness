@@ -1,0 +1,7 @@
+{
+  "skill": "u_partial2",
+  "idea": "Baca indeks dari kiri ke kanan. Untuk $f_{xy}$, kamu cari $f_x$ dulu lalu turunkan terhadap $y$. Menurut teorema Clairaut, urutannya boleh ditukar kalau kedua turunan campuran kontinu di sekitar titik itu.",
+  "rule": "f_{xx}=(f_x)_x\\qquad f_{xy}=(f_x)_y=f_{yx}\\ \\text{jika syarat Clairaut terpenuhi}",
+  "trap": "Untuk $x^2y^3$, menurunkan dua kali terhadap $x$ memberi $2y^3$. Turunan campurannya $6xy^2$.",
+  "ex": 1
+}

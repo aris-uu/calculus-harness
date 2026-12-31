@@ -1,0 +1,7 @@
+{
+  "skill": "v_vecfn",
+  "idea": "Untuk limit, turunan, atau integral, kerjakan tiap komponen secara terpisah. Limit vektor ada kalau semua komponennya punya limit hingga.",
+  "rule": "r=\\langle f,g,h\\rangle\\qquad r'=\\langle f',g',h'\\rangle\\qquad \\int_a^b r\\,dt=\\left\\langle\\int_a^b f\\,dt,\\int_a^b g\\,dt,\\int_a^b h\\,dt\\right\\rangle",
+  "trap": "Komponen konstan tetap punya tempat. Turunan $\\langle t,5,t^2\\rangle$ ialah $\\langle1,0,2t\\rangle$, bukan $\\langle1,2t\\rangle$.",
+  "ex": 1
+}

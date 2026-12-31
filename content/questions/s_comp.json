@@ -1,0 +1,91 @@
+{
+  "owner": "s_comp",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Diberikan $a_n=\\dfrac{#a#n+1}{n^3+#b#}$ dan $b_n=1/n^2$. Apa hasil uji banding limit untuk $\\sum a_n$?",
+      "right": "Konvergen",
+      "wrongs": [
+        [
+          "Divergen",
+          "s_comp",
+          "Limit rasio lebih dari satu boleh dipakai dalam uji banding limit."
+        ],
+        [
+          "Uji ini belum cukup",
+          "s_comp",
+          "Apakah limit hasil baginya positif dan hingga?"
+        ]
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..6"
+      },
+      "steps": [
+        {
+          "do": "Bagi dengan pembanding",
+          "line": "\\frac{a_n}{b_n}=\\frac{#a#n^3+n^2}{n^3+#b#}",
+          "ask": "Apa hasil bagi $a_n$ dengan $1/n^2$?",
+          "why": "Membagi dengan $1/n^2$ sama dengan mengalikan dengan $n^2$."
+        },
+        {
+          "do": "Cari limitnya",
+          "line": "\\lim_{n\\to\\infty}\\frac{#a#+1/n}{1+#b#/n^3}=#a#",
+          "ask": "Berapa limitnya setelah dibagi $n^3$?",
+          "why": "Kedua pecahan kecil menuju nol.",
+          "skill": "s_seq_lim",
+          "a": "a",
+          "l": "\\lim(a_n/b_n)="
+        },
+        {
+          "do": "Periksa pembanding",
+          "line": "\\sum\\frac1{n^2}\\text{ konvergen}\\Rightarrow\\sum a_n\\text{ konvergen}",
+          "ask": "Bagaimana sifat deret pembanding?",
+          "why": "Pangkatnya dua dan limit rasionya positif serta hingga."
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Batas mana yang membuktikan $\\displaystyle\\sum_{n=1}^\\infty\\dfrac1{n^2+#a#}$ konvergen?",
+      "right": "$\\dfrac1{n^2+#a#}\\le\\dfrac1{n^2}$",
+      "wrongs": [
+        [
+          "$\\dfrac1{n^2+#a#}\\le\\dfrac1n$",
+          "s_comp",
+          "Batas atas ini benar, tetapi deret harmonik divergen."
+        ],
+        [
+          "$\\dfrac1{n^2+#a#}\\ge\\dfrac1{n^2}$",
+          "s_comp",
+          "Coba $n=1$. Apakah $1/#a+1#$ lebih besar dari satu?"
+        ]
+      ],
+      "params": {
+        "a": "2..9"
+      },
+      "msg": "Menghapus $#a#$ memperkecil penyebut, jadi pecahan membesar. Deret batas atas konvergen karena $p=2$."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Untuk $n\\ge1$, diketahui $\\dfrac1{n+#a#}\\ge\\dfrac1{#a+1#n}$. Apa kesimpulannya untuk $\\sum_{n=1}^\\infty 1/(n+#a#)$?",
+      "right": "Divergen",
+      "wrongs": [
+        [
+          "Konvergen",
+          "s_divtest",
+          "Suku yang mengecil belum menjamin jumlahnya punya limit."
+        ],
+        [
+          "Belum bisa diputuskan",
+          "s_comp",
+          "Deret di kanan adalah kelipatan positif deret harmonik."
+        ]
+      ],
+      "params": {
+        "a": "2..8"
+      },
+      "msg": "Deret yang lebih kecil saja divergen, jadi jumlah parsial deret yang lebih besar juga tak terbatas."
+    }
+  ]
+}

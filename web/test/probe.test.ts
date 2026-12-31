@@ -8,6 +8,7 @@ import { readRun } from "../results-format.ts";
 const file = (p: string) => JSON.parse(readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8"));
 const g = prepare(file("graph.json"));
 const calc = (id: string) => "LTPIX".includes(g.byId.get(id)!.strand);
+const calc2 = (id: string) => "KWSRVUGN".includes(g.byId.get(id)!.strand);
 const run = (knows: (calculus: boolean) => boolean, seed: number) => {
   const E = new Engine(probeNodes(g, { calc: 1 }), g.combos, { seed });
   while (!E.done()) { const c = E.next()!; E.answer(c, c.uses.every((u) => knows(calc(u))) ? "right" : "skip"); }
@@ -17,7 +18,11 @@ const share = (E: Engine, calculus: boolean) => { const p = E.nodes.map((n, i) =
 
 test("every skill is covered, with a question the first test can ask", () => {
   const nodes = probeNodes(g, { calc: 1 });
-  for (const n of nodes) assert.ok(n.core && n.qs.length, n.id);
+  for (const n of nodes) assert.ok(n.qs.length, n.id);
+  for (const n of nodes.filter(x => !calc2(x.id))) assert.ok(n.core, n.id);
+  const all = probeNodes(g, { calc: 2 });
+  assert.equal(all.filter(x => calc2(x.id)).length, 74);
+  for (const n of all) assert.ok(n.core && n.qs.length, n.id);
 });
 test("calculus is asked of those who get that far, and hardly of others", () => {
   const asked = (E: Engine) => E.events.filter((e) => e.uses.some(calc)).length;
@@ -38,7 +43,7 @@ test("a topic waits for the topics it builds on", () => {
   assert.ok(b.length > 0 && b.every((k) => g.byId.get(k)!.topic !== "chain"));
 });
 test("the server accepts every question the first test may ask", () => {
-  for (const n of probeNodes(g, { calc: 1 }).filter((n) => n.core)) for (const q of full(file(`q/${n.id}.json`))) if (q.kind === "input" || q.kind === "mc") {
+  for (const n of probeNodes(g, { calc: 2 }).filter((n) => n.core)) for (const q of full(file(`q/${n.id}.json`))) if (q.kind === "input" || q.kind === "mc") {
     const s = readRun({ name: "x", session: { seed: 1, started: 1, done: true, calc: 1, events: q.v.map((item, v) => ({ q: q.id, uses: [n.id], out: "right", guess: 0.03, v, item, ms: 5 })) } }).session;
     assert.equal(s.calc, 1, q.id);
   }

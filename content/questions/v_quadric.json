@@ -1,0 +1,81 @@
+{
+  "owner": "v_quadric",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Paraboloid $z=#a#(x^2+y^2)$ dipotong bidang $z=#a*b*b#$. Berapa jari-jari lingkaran irisannya?",
+      "params": {
+        "a": "2..5",
+        "b": "2..6"
+      },
+      "ans": "b",
+      "labels": [
+        "$R =$"
+      ],
+      "bad": {
+        "b*b": [
+          "v_quadric",
+          "Itu kuadrat jari-jari pada persamaan lingkaran."
+        ],
+        "sqrt(a*b*b)": [
+          "v_quadric",
+          "Sebelum mengambil akar, bagi tinggi dengan faktor di depan $x^2+y^2$."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tetapkan tinggi",
+          "line": "#a#(x^2+y^2)=#a*b*b#",
+          "ask": "Apa persamaan setelah tinggi dimasukkan?",
+          "why": "Semua titik irisan punya nilai $z$ yang sama."
+        },
+        {
+          "do": "Bagi kedua ruas",
+          "line": "x^2+y^2=\\dfrac{#a*b*b#}{#a#}=#b*b#",
+          "ask": "Berapa nilai $x^2+y^2$?",
+          "why": "Koefisien kedua suku kuadrat harus satu agar jari-jari mudah dibaca.",
+          "l": "R^2=",
+          "a": "b*b"
+        },
+        {
+          "do": "Ambil akar positif",
+          "line": "R=\\sqrt{#b*b#}=#b#",
+          "ask": "Berapa jari-jarinya?",
+          "why": "Ruas kanan persamaan lingkaran adalah $R^2$.",
+          "l": "R=",
+          "a": "b",
+          "skill": "c_circle"
+        }
+      ],
+      "work": {
+        "vals": {
+          "R^2": "b*b",
+          "R": "b"
+        }
+      }
+    },
+    {
+      "kind": "match",
+      "prompt": "Pasangkan persamaan dengan permukaannya. Perhatikan irisan saat $z$ tetap.",
+      "pairs": [
+        [
+          "$x^2+y^2=9$",
+          "Silinder lingkaran"
+        ],
+        [
+          "$x^2+y^2=z^2$",
+          "Kerucut ganda"
+        ],
+        [
+          "$x^2+y^2=z$",
+          "Paraboloid eliptik"
+        ],
+        [
+          "$x^2+y^2+4z^2=9$",
+          "Elipsoid"
+        ]
+      ],
+      "msg": "Jari-jari irisan berturut-turut tetap, sama dengan $|z|$, sama dengan $\\sqrt z$ untuk $z\\ge0$, dan mengecil sampai nol saat $|z|$ mencapai $3/2$."
+    }
+  ]
+}

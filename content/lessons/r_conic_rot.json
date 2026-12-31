@@ -1,0 +1,7 @@
+{
+  "skill": "r_conic_rot",
+  "idea": "Untuk $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$, kamu bisa mengenali jenis kurva dari tanda $\\Delta$ jika kurvanya tak degenerat. Tanda negatif, nol, dan positif berturut-turut berarti elips (termasuk lingkaran), parabola, dan hiperbola. Jika $B\\ne0$, putar sumbu agar suku silang hilang.",
+  "rule": "\\Delta=B^2-4AC\\qquad \\cot(2\\theta)=\\frac{A-C}{B}",
+  "trap": "Kalau $A=C$ dan $B\\ne0$, kita bisa memilih $2\\theta=90^\\circ$. Memutar sumbu sejauh $90^\\circ$ alih-alih $45^\\circ$ masih menyisakan suku silang.",
+  "ex": 1
+}

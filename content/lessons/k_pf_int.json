@@ -1,0 +1,7 @@
+{
+  "skill": "k_pf_int",
+  "idea": "Kalau derajat pembilang setidaknya sama dengan derajat penyebut, bagi dulu. Faktorkan penyebut lalu buat satu pecahan untuk tiap pangkat faktor linear. Untuk faktor kuadrat yang tak bisa difaktorkan lagi, kamu perlu pembilang berbentuk $Ax+B$.",
+  "rule": "\\frac{P(x)}{x(x+a)^2}=\\frac A x+\\frac B{x+a}+\\frac D{(x+a)^2}\\qquad \\deg P<3,\\ a\\ne0",
+  "trap": "Pada $\\int\\dfrac{dx}{(x+2)^2}$, menulis $\\ln|x+2|+C$ mengabaikan pangkat dua. Hasilnya $-\\frac1{x+2}+C$.",
+  "ex": 1
+}

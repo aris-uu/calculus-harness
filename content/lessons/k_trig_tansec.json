@@ -1,0 +1,7 @@
+{
+  "skill": "k_trig_tansec",
+  "idea": "Kalau pangkat sekan genap dan positif, sisihkan $\\sec^2x\\,dx$. Kalau pangkat tangen ganjil dan ada sekan, kamu bisa menyisihkan $\\sec x\\tan x\\,dx$. Ubah sisanya dengan $\\sec^2x=1+\\tan^2x$.",
+  "rule": "u=\\tan x\\Rightarrow du=\\sec^2x\\,dx\\qquad u=\\sec x\\Rightarrow du=\\sec x\\tan x\\,dx",
+  "trap": "Pada $\\tan^3x\\sec^2x$, kalau kamu mengambil $\\sec x\\tan x$, sisanya $\\tan^2x\\sec x$. Satu sekan ikut terpakai.",
+  "ex": 1
+}

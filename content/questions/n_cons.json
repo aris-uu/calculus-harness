@@ -1,0 +1,150 @@
+{
+  "owner": "n_cons",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Gaya $\\mathbf F=(#a#y,#a#x+#b#)$ bekerja di seluruh bidang. Benda bergerak dari $A=(1,1)$ ke $B=(#c#,2)$. Berapa kerjanya lewat lintasan mulus mana pun?",
+      "ans": "a*(2*c-1)+b",
+      "bad": {
+        "2*a*c+2*b": [
+          "",
+          "Itu nilai potensial di $B$. Titik awalnya $(1,1)$, jadi berapa yang harus dikurangi?"
+        ],
+        "a*(2*c-1)": [
+          "u_grad",
+          "Turunkan $#a#xy$ terhadap $y$. Suku apa yang masih kurang agar hasilnya $#a#x+#b#$?"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cek kedua turunan",
+          "line": "M_y=#a#,\\qquad N_x=#a#",
+          "skill": "u_grad",
+          "why": "Keduanya sama di seluruh bidang, jadi ada potensial.",
+          "ask": "Berapa $M_y$ dan $N_x$?"
+        },
+        {
+          "do": "Integralkan terhadap $x$",
+          "line": "f=#a#xy+g(y)",
+          "why": "Turunan fungsi yang hanya memuat $y$ terhadap $x$ selalu nol.",
+          "ask": "Apa bentuk umum $f$ jika $f_x=#a#y$?"
+        },
+        {
+          "do": "Cocokkan dengan $N$",
+          "line": "f_y=#a#x+g'(y)=#a#x+#b#",
+          "skill": "u_grad",
+          "why": "Komponen kedua gaya harus sama dengan $f_y$.",
+          "ask": "Apa persamaan untuk $f_y$?"
+        },
+        {
+          "do": "Pilih satu potensial",
+          "line": "g'(y)=#b#\\implies f=#a#xy+#b#y",
+          "why": "Ambil $g(y)=#b#y$. Konstanta akan hilang saat dikurangkan.",
+          "ask": "Apa satu potensial untuk gaya ini?",
+          "a": "a*x*y+b*y",
+          "l": "f="
+        },
+        {
+          "do": "Masukkan titik akhir",
+          "line": "f(B)=#a#\\cdot #c#\\cdot2+#b#\\cdot2=#2*a*c+2*b#",
+          "skill": "c_fn_eval",
+          "why": "Di $B$, nilai $y$ pada kedua suku sama dengan $2$.",
+          "ask": "Berapa $f(#c#,2)$?",
+          "a": "2*a*c+2*b",
+          "l": "f(B)="
+        },
+        {
+          "do": "Masukkan titik awal",
+          "line": "f(A)=#a#\\cdot1\\cdot1+#b#\\cdot1=#a+b#",
+          "skill": "c_fn_eval",
+          "why": "Di $A$, nilai $xy$ dan $y$ sama dengan $1$.",
+          "ask": "Berapa $f(1,1)$?",
+          "a": "a+b",
+          "l": "f(A)="
+        },
+        {
+          "do": "Kurangkan",
+          "line": "W=#2*a*c+2*b#-#a+b#=#a*(2*c-1)+b#",
+          "why": "Kerja sama dengan perubahan potensial dari $A$ ke $B$.",
+          "ask": "Berapa $f(B)-f(A)$?",
+          "a": "a*(2*c-1)+b",
+          "l": "W="
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..3",
+        "c": "2..4"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Untuk nilai $k$ berapa medan $\\mathbf F=(kxy^2,#a#x^2y+#b#y)$ konservatif di seluruh bidang?",
+      "ans": "a",
+      "bad": {
+        "2*a": [
+          "u_grad",
+          "Turunan $ky^2x$ terhadap $y$ juga punya faktor $2$."
+        ],
+        "a/2": [
+          "u_grad",
+          "Periksa turunan $#a#x^2y$ terhadap $x$. Pangkat $2$ menjadi faktor di depan."
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan terhadap $y$",
+          "line": "M_y=2kxy",
+          "skill": "u_grad",
+          "why": "Saat $y$ berubah, $kx$ tetap.",
+          "ask": "Apa turunan $kxy^2$ terhadap $y$?"
+        },
+        {
+          "do": "Turunkan terhadap $x$",
+          "line": "N_x=#2*a#xy",
+          "skill": "u_grad",
+          "why": "Suku $#b#y$ tak memuat $x$.",
+          "ask": "Berapa $N_x$?",
+          "a": "2*a*x*y",
+          "l": "N_x="
+        },
+        {
+          "do": "Samakan kedua turunan",
+          "line": "2kxy=#2*a#xy",
+          "why": "Turunan polinom kontinu di seluruh bidang, jadi uji ini cukup.",
+          "ask": "Persamaan apa yang harus berlaku di setiap titik?"
+        },
+        {
+          "do": "Bandingkan koefisien",
+          "line": "2k=#2*a#\\implies k=#a#",
+          "why": "Agar sama untuk semua $x,y$, koefisien $xy$ harus sama.",
+          "ask": "Berapa nilai $k$?",
+          "a": "a",
+          "l": "k="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      }
+    },
+    {
+      "kind": "mc",
+      "prompt": "Medan dengan turunan pertama kontinu memenuhi $M_y=N_x$ di seluruh bidang kecuali di titik asal, tempat medan tak terdefinisi. Mengapa uji ini saja belum cukup?",
+      "right": "Ada lintasan tertutup yang mengelilingi lubang di daerah tempat medan terdefinisi.",
+      "wrongs": [
+        [
+          "Setiap medan yang tak terdefinisi di satu titik pasti tidak konservatif.",
+          "",
+          "Gradien $1/(x^2+y^2)$ punya potensial di luar titik asal."
+        ],
+        [
+          "Syaratnya harus $M_x=N_y$.",
+          "u_grad",
+          "Untuk $\\mathbf F=\\nabla f$, yang dibandingkan adalah turunan campuran $f_{xy}$ dan $f_{yx}$."
+        ]
+      ],
+      "msg": "Lintasan yang melingkari titik asal tak bisa diciutkan ke satu titik tanpa melewati lubang, jadi kerjanya masih perlu diperiksa."
+    }
+  ]
+}

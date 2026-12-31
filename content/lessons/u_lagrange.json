@@ -1,0 +1,7 @@
+{
+  "skill": "u_lagrange",
+  "idea": "Untuk mencari ekstrem $f$ dengan syarat $g=c$, cari titik yang memenuhi syarat dan punya gradien sejajar. Di titik dengan $\\nabla g\\ne0$, kamu bisa memakai pengali $\\lambda$. Bandingkan nilai $f$ di semua calon, termasuk titik dengan $\\nabla g=0$ dan ujung kurva jika ada.",
+  "rule": "\\nabla f=\\lambda\\nabla g\\qquad g(x,y)=c",
+  "trap": "Untuk $f=x^2+y^2$ dengan $x+y=6$, persamaan gradien hanya memberi $x=y$. Titik $(0,0)$ memenuhi hubungan itu tetapi tidak memenuhi syarat jumlah.",
+  "ex": 1
+}

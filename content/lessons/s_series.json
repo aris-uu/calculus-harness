@@ -1,0 +1,7 @@
+{
+  "skill": "s_series",
+  "idea": "Jumlahkan dulu $N$ suku pertama untuk membentuk jumlah parsial $S_N$. Pada deret teleskopik, suku di tengah saling menghapus. Kalau $S_N$ punya limit hingga, itulah jumlah deretnya.",
+  "rule": "S_N=\\sum_{n=1}^N a_n\\qquad S=\\lim_{N\\to\\infty}S_N",
+  "trap": "Pada $\\sum_{n=1}^N(1/n-1/(n+1))$, suku terakhir $-1/(N+1)$ masih ada. Jumlahnya baru mendekati $1$ saat $N$ membesar.",
+  "ex": 1
+}

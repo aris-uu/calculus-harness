@@ -1,0 +1,7 @@
+{
+  "skill": "s_divtest",
+  "idea": "Cek dulu limit suku ke-$n$. Kalau sukunya tidak menuju nol, deret pasti divergen. Kalau menuju nol, kamu masih perlu uji lain.",
+  "rule": "\\sum a_n\\text{ konvergen}\\ \\Rightarrow\\ a_n\\to0",
+  "trap": "Walau $1/n\\to0$, deret harmonik $\\sum_{n=1}^{\\infty}1/n$ divergen.",
+  "ex": 1
+}

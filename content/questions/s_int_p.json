@@ -1,0 +1,96 @@
+{
+  "owner": "s_int_p",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Gunakan uji integral untuk $\\displaystyle\\sum_{n=1}^{\\infty}\\dfrac{#a#}{(n+#b#)^2}$. Apa kesimpulannya?",
+      "right": "Konvergen",
+      "wrongs": [
+        [
+          "Divergen",
+          "w_imp_p",
+          "Cek limit $-#a#/(x+#b#)$ saat $x$ membesar."
+        ],
+        [
+          "Uji integral tidak berlaku",
+          "s_int_p",
+          "Untuk $x\\ge1$, penyebut positif dan terus membesar."
+        ]
+      ],
+      "params": {
+        "a": "2..6",
+        "b": "2..5"
+      },
+      "steps": [
+        {
+          "do": "Periksa fungsi",
+          "line": "f(x)=\\frac{#a#}{(x+#b#)^2},\\quad f'(x)=\\frac{#-2*a#}{(x+#b#)^3}",
+          "ask": "Apa tanda turunan fungsi ini untuk $x\\ge1$?",
+          "why": "Fungsinya positif dan kontinu di sana. Turunan negatif berarti fungsinya menurun."
+        },
+        {
+          "do": "Cari antiturunannya",
+          "line": "\\int_1^t f(x)\\,dx=\\left[-\\frac{#a#}{x+#b#}\\right]_1^t",
+          "ask": "Apa antiturunan fungsi ini?",
+          "why": "Turunan $(x+#b#)^{-1}$ adalah $-(x+#b#)^{-2}$.",
+          "skill": "p_anti"
+        },
+        {
+          "do": "Masukkan batas",
+          "line": "\\int_1^t f(x)\\,dx=\\frac{#a#}{#b+1#}-\\frac{#a#}{t+#b#}",
+          "ask": "Berapa selisih nilai di kedua batas?",
+          "why": "Di batas bawah, $1+#b#=#b+1#$."
+        },
+        {
+          "do": "Ambil limit",
+          "line": "\\int_1^\\infty f(x)\\,dx=#a/(b+1)#\\ \\Rightarrow\\ \\text{deret konvergen}",
+          "ask": "Apa kesimpulan dari nilai integral tak wajarnya?",
+          "why": "Saat $t\\to\\infty$, pecahan terakhir menuju nol. Nilai integral hingga.",
+          "skill": "w_imp_p"
+        }
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "Bagaimana sifat $\\displaystyle\\sum_{n=1}^{\\infty}\\dfrac{#a#}{\\sqrt n}$?",
+      "right": "Divergen karena $p=1/2$",
+      "wrongs": [
+        [
+          "Konvergen karena $p=2$",
+          "s_int_p",
+          "Akar kuadrat sama dengan pangkat setengah."
+        ],
+        [
+          "Konvergen karena sukunya menuju nol",
+          "s_divtest",
+          "Deret harmonik juga punya suku yang menuju nol."
+        ]
+      ],
+      "params": {
+        "a": "2..9"
+      },
+      "msg": "Karena $\\sqrt n=n^{1/2}$, pangkatnya di bawah satu. Faktor tetap $#a#$ tidak mengubah kesimpulan."
+    },
+    {
+      "kind": "mc",
+      "prompt": "Gunakan uji integral untuk $\\sum_{n=2}^\\infty\\dfrac{#a#}{n(\\ln n)^2}$. Substitusi mana yang langsung mengubah integralnya menjadi integral pangkat?",
+      "right": "$u=\\ln x$",
+      "wrongs": [
+        [
+          "$u=x^2$",
+          "s_int_p",
+          "Faktor $\\ln x$ masih tersisa sebagai logaritma."
+        ],
+        [
+          "$u=1/x$",
+          "s_int_p",
+          "Dengan pilihan ini $\\ln x$ berubah menjadi $-\\ln u$."
+        ]
+      ],
+      "params": {
+        "a": "2..7"
+      },
+      "msg": "Karena $du=dx/x$, integralnya menjadi $\\int_{\\ln 2}^\\infty #a#u^{-2}\\,du$ dan konvergen."
+    }
+  ]
+}

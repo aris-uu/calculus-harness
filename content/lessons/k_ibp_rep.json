@@ -1,0 +1,7 @@
+{
+  "skill": "k_ibp_rep",
+  "idea": "Ulangi integrasi parsial sampai polinomnya jadi konstanta. Kalau integral awal muncul lagi, beri nama $I$ lalu kumpulkan semua suku $I$ di satu ruas.",
+  "rule": "\\int x^2e^x\\,dx=x^2e^x-2\\int xe^x\\,dx\\qquad I=A-kI\\ \\Rightarrow\\ (1+k)I=A",
+  "trap": "Dari $I=A-4I$, membagi $A$ dengan $4$ melewatkan satu $I$ di kiri. Jumlahnya $5I$.",
+  "ex": 1
+}
