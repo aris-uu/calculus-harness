@@ -16,7 +16,7 @@ import { L, title } from "./i18n.ts";
 import { googleLogo, icon, microsoftLogo, type IconName } from "./icon.ts";
 import type { Attempt, Learner, Task, Why } from "./learn/types.ts";
 import { able, DAY, daysTo, goalName, iso, learn, midnight, monday, paperSkills, target, thenNow } from "./learning.ts";
-import { minutes, most, questions, quickMinutes } from "./length.ts";
+import { minutes, quickMinutes } from "./length.ts";
 import { MOST } from "./speed.ts";
 import { cookieShape, day, go, left, mark, mins, ofTotal, row, skillRow, strip, top } from "./parts.ts";
 import { whyText } from "./playerui.ts";
@@ -40,7 +40,10 @@ export async function show(root: HTMLElement): Promise<(() => void) | void> {
   const after = sessionStorage.getItem(AFTER);
   sessionStorage.removeItem(AFTER);
   if (after && after.startsWith("#/") && after !== location.hash) { location.replace(after); return; }
-  if (needsTest()) return first(root);
+  if (needsTest()) {
+    const onboarding = await import("./onboarding.ts");
+    return onboarding.show(root, "");
+  }
   const g = await loadGraph();
   return dashboard(root, g);
 }
@@ -80,22 +83,6 @@ function signin(root: HTMLElement) {
 }
 
 export const avatar = () => { const n = user() ?? "?"; return html`<a class="avatar" href="#/setelan" aria-label=${`${L("Setelan", "Settings")}, ${n}`} title=${L("Setelan", "Settings")}><md-ripple></md-ripple><md-focus-ring></md-focus-ring><span aria-hidden="true">${[...n][0].toLocaleUpperCase()}</span></a>`; };
-
-// ---- the first test, before anything else ----
-
-function first(root: HTMLElement) {
-  dispatchEvent(new CustomEvent("frame", { detail: "none" }));
-  const n = load()?.events.length ?? 0, rest = most(n);
-  render(html`${top({ cls: "w1", end: avatar() })}<div class="pg first">
-    <header><h1 class="wide">${n ? L("Lanjutkan tes awal", "Continue the first test") : L("Cari tahu harus mulai dari mana", "Find out where to start")}</h1></header>
-    <ul class="group">
-      ${row({ start: icon("timer"), head: n ? L(`Paling lama ${rest.minutes} menit lagi`, `Up to ${rest.minutes} more minutes`) : L(`Sekitar ${minutes()}`, `About ${minutes()}`) })}
-      ${row({ start: icon("paper"), head: n ? L(`Paling banyak ${rest.questions} soal lagi`, `Up to ${rest.questions} more questions`) : L(`Sekitar ${questions()}`, `About ${questions()}`) })}
-      ${row({ start: icon("bolt"), head: L(`Lalu soal singkat, paling lama ${quickMinutes(MOST)} menit`, `Then short questions, up to ${quickMinutes(MOST)} minutes`) })}
-      ${row({ start: icon("pause"), head: L("Bisa dilanjutkan nanti", "You can finish it later") })}
-    </ul>
-    <md-filled-button class="mid full" href="#/cek">${icon("play", "icon")}${n ? L("Lanjutkan", "Continue") : L("Mulai tes", "Start the test")}</md-filled-button></div>`, root);
-}
 
 // ---- the plan ----
 
@@ -193,11 +180,14 @@ async function dashboard(root: HTMLElement, g: Graph) {
   };
   const probe = () => {
     const p = load();
+    const extra = p?.done && p.events.length < 19 ? html`
+      ${row({ href: "#/cek/lengkap", start: icon("focus"), head: L("Lengkapi profil keterampilan", "Complete skill profile"), end: L("12 soal", "12 questions") })}
+      ${row({ href: "#/cek/harian", start: icon("bolt"), head: L("Cek harian", "Daily check"), end: L("3 soal", "3 questions") })}` : nothing;
     if (p?.paced && p.done) {
       const skills = basics(g, learner), n = skills.filter(x => x.f.state === "fluent").length;
-      return html`<ul class="group">${row({ href: "#/keterampilan", start: icon("bolt"), head: L("Otomatisasi", "Automaticity"), sub: L(`${n} dari ${skills.length} lancar`, `${n} of ${skills.length} fluent`), end: icon("right") })}</ul>`;
+      return html`<ul class="group">${row({ href: "#/keterampilan", start: icon("bolt"), head: L("Otomatisasi", "Automaticity"), sub: L(`${n} dari ${skills.length} lancar`, `${n} of ${skills.length} fluent`), end: icon("right") })}${extra}</ul>`;
     }
-    return p?.done ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}</ul>` : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`;
+    return p?.done ? html`<ul class="group">${row({ href: "#/cek/cepat", start: icon("bolt"), head: L("Ukur kecepatan", "Measure your speed"), end: L(`Maks. ${quickMinutes(MOST - (p.quick?.length ?? 0))} menit`, `Up to ${quickMinutes(MOST - (p.quick?.length ?? 0))} min`) })}${extra}</ul>` : html`<ul class="group">${row({ href: "#/cek", start: icon("flag"), head: p?.events.length ? L("Lanjutkan tes awal", "Continue the first test") : L("Tes awal", "First test"), end: p?.events.length ? icon("right") : minutes() })}</ul>`;
   };
   const mastered = () => { const f = learner.fixed(); return f.length ? html`<section><h2 class="sec">${L("Baru dikuasai", "Newly mastered")}</h2><ul class="group">${f.slice(0, 4).map((i) => skillRow(g, learner, i))}</ul></section>` : nothing; };
   const past = () => {

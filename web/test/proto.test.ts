@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { prepare } from "../src/data.ts";
-import { area, bands, OnboardingController, presetFromDemo, type BandId, type Ratings } from "../src/proto-engines.ts";
+import { readRun } from "../results-format.ts";
+import { full, isChoice, prepare } from "../src/data.ts";
+import { area, bands, defaultRatings, OnboardingController, presetFromDemo, type BandId, type Ratings } from "../src/proto-engines.ts";
 import { rng, type Outcome, type Pick } from "../src/engine.ts";
 
 const graph = prepare(JSON.parse(readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
@@ -228,4 +229,53 @@ test("Struggling learners step down in difficulty and get foundational Day-1 rec
   });
   assert.ok(Math.min(...levels.slice(2)) <= 1.2, `expected step-down to foundational arithmetic <= 1.2, got ${levels.join(",")}`);
   assert.ok(c.dayOne().lv <= 1.5, `expected foundational Day-1 lesson, got ${c.dayOne().id} (lv ${c.dayOne().lv})`);
+});
+
+test("OnboardingController resumes cleanly from persisted events and passes server readRun() validation", () => {
+  const seed = 777;
+  const firstHalf = new OnboardingController(graph, calculus, seed);
+  const answered: any[] = [];
+  const loadVariant = (qid: string, idx: number) => {
+    const owner = qid.startsWith("m_") ? "_combo" : qid.split(".")[0];
+    const qs = full(JSON.parse(readFileSync(new URL(`../public/q/${owner}.json`, import.meta.url), "utf8")));
+    const q = qs.find(x => x.id === qid)!;
+    const v = idx % q.v.length;
+    return { v, item: q.v[v] };
+  };
+  const step = (c: OnboardingController, out: Outcome) => {
+    const p = c.next()!;
+    const { v, item } = loadVariant(p.q.id, c.events.length);
+    c.answer(out, { ms: 5200 });
+    const ev = c.events.at(-1)!;
+    answered.push({
+      ...ev, v, item, ms: 5200, think: 2100,
+      ...(isChoice(item) ? { choice: 0 } : { typed: item.a }),
+    });
+  };
+  for (let i = 0; i < 3; i++) step(firstHalf, "right");
+  assert.equal(firstHalf.count, 3);
+  assert.equal(firstHalf.isDone, false);
+
+  // Resume mid-short-check after reload
+  const resumed = new OnboardingController(graph, calculus, seed, answered);
+  assert.equal(resumed.count, 3);
+  while (!resumed.isDone) step(resumed, "right");
+  assert.equal(resumed.events.length, 7);
+
+  // Extend into full profile from persisted events with defaultRatings fallback
+  const fullCtrl = new OnboardingController(graph, defaultRatings(), seed, answered);
+  fullCtrl.startFullProfile();
+  assert.equal(fullCtrl.count, 0);
+  assert.equal(fullCtrl.limit, 12);
+  while (!fullCtrl.isDone) step(fullCtrl, "right");
+  assert.equal(fullCtrl.events.length, 19);
+
+  // Server validation accepts the persisted session unchanged
+  const parsed = readRun({
+    name: "Faris",
+    session: { seed, started: Date.now(), done: true, calc: 1, events: answered },
+  });
+  assert.equal(parsed.session.events.length, 19);
+  assert.equal(parsed.session.calc, 1);
+  assert.equal(parsed.session.done, true);
 });

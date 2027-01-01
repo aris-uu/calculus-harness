@@ -104,7 +104,7 @@ export async function show(root: HTMLElement) {
         })}</ul>
       </section>
     </div>
-    <ul class="group more">${line({ href: s.done && !s.paced ? "#/cek/cepat" : "#/keterampilan", start: icon("bolt"), head: s.done && !s.paced ? L("Ukur kecepatan", "Measure your speed") : L("Otomatisasi", "Automaticity"), end: s.done && !s.paced ? icon("right") : L(`${ofTotal(fluent.length, quickly.length)} lancar`, `${ofTotal(fluent.length, quickly.length)} fluent`) })}${line({ click: resume, start: icon("play"), head: s.done ? L("Jawab 8 soal lagi", "Answer 8 more questions") : L("Lanjutkan tes awal", "Continue the first test"), end: icon("right") })}</ul>`;
+    <ul class="group more">${line({ href: s.done && !s.paced ? "#/cek/cepat" : "#/keterampilan", start: icon("bolt"), head: s.done && !s.paced ? L("Ukur kecepatan", "Measure your speed") : L("Otomatisasi", "Automaticity"), end: s.done && !s.paced ? icon("right") : L(`${ofTotal(fluent.length, quickly.length)} lancar`, `${ofTotal(fluent.length, quickly.length)} fluent`) })}${s.done && s.events.length < 19 ? line({ href: "#/cek/lengkap", start: icon("focus"), head: L("Lengkapi profil keterampilan", "Complete skill profile"), end: L("12 soal", "12 questions") }) : nothing}${line({ click: resume, start: icon("play"), head: s.done ? L("Jawab 8 soal lagi", "Answer 8 more questions") : L("Lanjutkan tes awal", "Continue the first test"), end: icon("right") })}</ul>`;
 
   const GROUP: [Verdict | "can", string][] = [["can", L("Sudah bisa", "Can do")], ["yes", L("Siap", "Ready")], ["unsure", L("Belum pasti", "Not sure yet")], ["no", L("Belum siap", "Not ready")]];
   const topics = () => html`<div class="cols groups">${GROUP.map(([k, label]) => {

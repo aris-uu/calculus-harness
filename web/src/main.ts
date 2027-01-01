@@ -21,7 +21,7 @@ type Screen = (root: HTMLElement, arg: string) => Promise<void | (() => void)> |
 /** open: works without a name. free: also before the first test. */
 const screens: Record<string, { load: () => Promise<{ show: Screen }>; name?: string; frame?: Frame; open?: 1; free?: 1 }> = {
   "": { load: () => import("./home.ts") },
-  cek: { load: () => import("./probe.ts"), name: L("Tes awal", "First test"), frame: "none", free: 1 },
+  cek: { load: () => import("./onboarding.ts"), name: L("Tes awal", "First test"), frame: "none", free: 1 },
   topik: { load: () => import("./topics.ts"), name: L("Topik", "Topics") },
   materi: { load: () => import("./skill.ts"), name: L("Materi", "Skill"), frame: "wide" },
   hafalan: { load: async () => { const { hafalan } = await import("./hafalan.ts"); return { show: async (root: HTMLElement, id: string) => hafalan(root, await loadGraph(), id || undefined) }; }, name: L("Hafalan", "Recall"), frame: "none" },

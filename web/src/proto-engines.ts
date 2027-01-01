@@ -1,5 +1,5 @@
 import { isAtomic, probeNodes, type Graph, type Skill } from "./data.ts";
-import { Engine, type Outcome, type Pick } from "./engine.ts";
+import { Engine, type Event, type Outcome, type Pick } from "./engine.ts";
 import { learnerOf } from "./learn/model.ts";
 import { recommend } from "./learn/recommend.ts";
 
@@ -52,6 +52,8 @@ const prerequisites: Record<BandId, BandId[]> = {
 };
 type Candidate = Pick & { main: Skill; band: BandId };
 
+export const defaultRatings = (): Ratings => ({ frac: "unsure", alg: "unsure", fn: "unsure", trig: "unsure", diff: "unsure", int: "unsure" });
+
 export class OnboardingController {
   readonly engine: Engine;
   readonly g: Graph;
@@ -64,12 +66,12 @@ export class OnboardingController {
   batch: "short" | "daily" | "full" = "short";
   limit = 7;
 
-  constructor(g: Graph, ratings: Ratings, seed = 42) {
+  constructor(g: Graph, ratings: Ratings, seed = 42, events?: Event[]) {
     this.g = g;
     this.seed = seed;
     this.ratings = { ...ratings };
     const nodes = probeNodes(g, { calc: 1 }).filter(n => onboardingStrands.has(n.strand));
-    this.engine = new Engine(nodes, g.combos.filter(c => c.uses.every(id => onboardingStrands.has(g.byId.get(id)?.strand ?? ""))), { seed, particles: 400 });
+    this.engine = new Engine(nodes, g.combos.filter(c => c.uses.every(id => onboardingStrands.has(g.byId.get(id)?.strand ?? ""))), { seed, particles: 400, events });
     this.opening = bands.find(b => ratings[b] === "unsure") ?? bands.findLast(b => ratings[b] === "can") ?? "frac";
 
     for (const item of [...nodes.filter(n => !isAtomic(n)), ...g.combos]) {
