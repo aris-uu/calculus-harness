@@ -1,0 +1,102 @@
+{
+  "owner": "m_r3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva polar $r=#a#\\cos(#b#\\theta)$ berbentuk mawar. Berapa luas satu kelopak yang mengarah ke kanan?",
+      "ans": "a**2*pi/(4*b)",
+      "bad": {
+        "a**2*pi/(2*b)": [
+          "r_polar_area",
+          "Selangnya sudah pas. Luas juring berjari-jari $r$ memuat faktor setengah.",
+          [
+            "r_polar_graph",
+            "k_trig_even",
+            "i_ftc2"
+          ]
+        ],
+        "a**2*pi/(8*b)": [
+          "r_polar_graph",
+          "Itu luas dari sumbu mendatar sampai ujung selang positif. Ada bagian yang sama besar di bawah sumbu.",
+          [
+            "r_polar_area",
+            "k_trig_even",
+            "i_ftc2"
+          ]
+        ],
+        "a**2*pi/(4*b**2)": [
+          "k_trig_even",
+          "Setelah sudut digandakan, pembagi tambahan dari integrasi hanya berlaku untuk suku kosinus. Cek suku konstanta.",
+          [
+            "r_polar_graph",
+            "r_polar_area",
+            "i_ftc2"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari dua sudut batas",
+          "skill": "r_polar_graph",
+          "ask": "Di mana $r$ pertama kali nol di kedua sisi $\\theta=0$?",
+          "why": "Saat sudut nol, jari-jari paling besar dan mengarah ke kanan. Dua nol terdekat membatasi satu kelopak.",
+          "line": "#b#\\theta=\\pm\\frac\\pi2\\Rightarrow\\theta=\\pm\\frac{\\pi}{#2*b#}"
+        },
+        {
+          "do": "Susun integral luas",
+          "skill": "r_polar_area",
+          "ask": "Bagaimana menulis luas satu kelopak?",
+          "why": "Jumlahkan luas juring kecil $\\frac12 r^2\\,d\\theta$ di antara kedua sudut tadi.",
+          "line": "A=\\frac{#a**2#}{2}\\int_{-\\pi/#2*b#}^{\\pi/#2*b#}\\cos^2(#b#\\theta)\\,d\\theta"
+        },
+        {
+          "do": "Turunkan pangkat kosinus",
+          "skill": "k_trig_even",
+          "ask": "Apa bentuk sudut gandanya?",
+          "why": "Gunakan identitas $\\cos(2u)=2\\cos^2u-1$.",
+          "line": "\\cos^2(#b#\\theta)=\\frac{1+\\cos(#2*b#\\theta)}2",
+          "a": "(1+cos(2*b*theta))/2"
+        },
+        {
+          "do": "Cari antiturunan",
+          "skill": "k_trig_even",
+          "ask": "Apa antiturunan bagian dalam setelah setengah dikeluarkan?",
+          "why": "Bagi sinus dengan turunan sudutnya.",
+          "line": "A=\\frac{#a**2#}4\\left[\\theta+\\frac{\\sin(#2*b#\\theta)}{#2*b#}\\right]_{-\\pi/#2*b#}^{\\pi/#2*b#}",
+          "a": "theta+sin(2*b*theta)/(2*b)"
+        },
+        {
+          "do": "Masukkan kedua sudut",
+          "skill": "i_ftc2",
+          "ask": "Apa yang tersisa di kedua batas?",
+          "why": "Sinus bernilai nol di $\\pi$ dan $-\\pi$.",
+          "line": "A=\\frac{#a**2#}4\\left(\\frac\\pi{#2*b#}-\\left(-\\frac\\pi{#2*b#}\\right)\\right)"
+        },
+        {
+          "do": "Hitung luas",
+          "skill": "i_ftc2",
+          "ask": "Berapa luas satu kelopak?",
+          "why": "Selisih sudutnya $\\pi/#b#$.",
+          "a": "a**2*pi/(4*b)",
+          "l": "A ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "work": {
+        "integral": [
+          "a**2*cos(b*x)**2/2",
+          "x",
+          "-pi/(2*b)",
+          "pi/(2*b)"
+        ]
+      }
+    }
+  ]
+}

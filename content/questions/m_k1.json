@@ -1,0 +1,113 @@
+{
+  "owner": "m_k1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\int_0^{#a#}x e^{#b#x}\\,dx$?",
+      "ans": "((a*b-1)*exp(a*b)+1)/b**2",
+      "bad": {
+        "((a*b-1)*exp(a*b)-1)/b**2": [
+          "a_neg_sub",
+          "Kedua batas sudah masuk. Apa tanda hasil $0-(-#1/b**2#)$?",
+          [
+            "k_ibp",
+            "x_exp_int",
+            "i_ftc2"
+          ]
+        ],
+        "(a*b-1)*exp(a*b)/b**2": [
+          "i_ftc2",
+          "Itu nilai di batas atas. Saat $x=0$, faktor $e^{#b#x}$ bernilai satu.",
+          [
+            "k_ibp",
+            "x_exp_int"
+          ]
+        ],
+        "a*exp(a*b)/b": [
+          "k_ibp",
+          "Itu bagian $uv$. Integral $v\\,du$ masih perlu dikurangkan.",
+          [
+            "x_exp_int",
+            "i_ftc2"
+          ]
+        ],
+        "((a*b-1)*exp(a*b)+1)/b": [
+          "x_exp_int",
+          "Cek faktor di depan eksponensial. Setiap kali diintegralkan, muncul pembagi $#b#$.",
+          [
+            "k_ibp",
+            "i_ftc2"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pilih bagian yang diturunkan",
+          "skill": "k_ibp",
+          "ask": "Faktor mana yang turunannya konstan?",
+          "why": "Turunan $x$ adalah satu, jadi integral berikutnya lebih sederhana.",
+          "line": "u=x,\\quad dv=e^{#b#x}\\,dx"
+        },
+        {
+          "do": "Cari pasangan parsial",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunan faktor eksponensialnya?",
+          "why": "Pembagi $#b#$ menghapus faktor dari turunan pangkatnya.",
+          "line": "du=dx,\\quad v=\\frac{e^{#b#x}}{#b#}",
+          "a": "exp(b*x)/b",
+          "l": "v ="
+        },
+        {
+          "do": "Kurangi integral sisanya",
+          "skill": "k_ibp",
+          "ask": "Bagaimana bentuk $uv-\\int v\\,du$?",
+          "why": "Pakai integrasi parsial untuk mencari satu antiturunan.",
+          "line": "F(x)=\\frac{xe^{#b#x}}{#b#}-\\frac1{#b#}\\int e^{#b#x}\\,dx"
+        },
+        {
+          "do": "Integralkan sekali lagi",
+          "skill": "x_exp_int",
+          "ask": "Berapa antiturunannya setelah penyebut disamakan?",
+          "why": "Faktor $1/#b#$ muncul lagi di suku kedua.",
+          "line": "F(x)=\\frac{(#b#x-1)e^{#b#x}}{#b**2#}",
+          "a": "exp(b*x)*(b*x-1)/b**2",
+          "l": "F(x) ="
+        },
+        {
+          "do": "Masukkan batas",
+          "skill": "i_ftc2",
+          "ask": "Berapa nilai di tiap batas?",
+          "why": "Di batas bawah, $#b#x-1$ bernilai negatif satu.",
+          "line": "F(#a#)-F(0)=\\frac{#a*b-1#e^{#a*b#}}{#b**2#}-\\left(-\\frac1{#b**2#}\\right)"
+        },
+        {
+          "do": "Kurangi bilangan negatif",
+          "skill": "a_neg_sub",
+          "ask": "Berapa nilai integralnya?",
+          "why": "Mengurangi bilangan negatif sama dengan menambah nilai mutlaknya.",
+          "a": "((a*b-1)*exp(a*b)+1)/b**2"
+        }
+      ],
+      "params": {
+        "a": "1..5",
+        "b": "2..4"
+      },
+      "first": {
+        "a": 1,
+        "b": 2
+      },
+      "work": {
+        "vals": {
+          "F(x)": "exp(b*x)*(b*x-1)/b**2"
+        },
+        "integral": [
+          "x*exp(b*x)",
+          "x",
+          "0",
+          "a"
+        ]
+      },
+      "where": "a*b<=12"
+    }
+  ]
+}

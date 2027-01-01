@@ -1,0 +1,88 @@
+{
+  "owner": "m_u1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x,y,z)=#a#x^2+#b#y+2z$. Berapa turunan berarah di $(1,1,1)$ searah $\\mathbf w=(2,3,6)$?",
+      "ans": "(4*a+3*b+12)/7",
+      "bad": {
+        "4*a+3*b+12": [
+          "u_grad",
+          "Hasil kali titik dengan $\\mathbf w$ sudah ada. Bagi dengan panjangnya agar arah yang dipakai punya panjang satu.",
+          [
+            "u_partial",
+            "v_dot3"
+          ]
+        ],
+        "(4*a+3*b+12)/49": [
+          "a_sqrt",
+          "Jumlah kuadratnya $49$. Berapa akar kuadratnya?",
+          [
+            "u_grad",
+            "u_partial",
+            "v_dot3"
+          ]
+        ],
+        "(2*a+3*b+12)/7": [
+          "u_partial",
+          "Arah satuannya cocok. Cek faktor dua saat menurunkan $#a#x^2$.",
+          [
+            "u_grad",
+            "v_dot3",
+            "a_sqrt"
+          ]
+        ]
+      },
+      "labels": [
+        "$D_{\\mathbf u}f =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan tiap suku",
+          "skill": "u_partial",
+          "ask": "Apa tiga turunan parsialnya?",
+          "why": "Saat satu variabel berubah, dua lainnya dianggap tetap.",
+          "line": "\\nabla f=(#2*a#x,#b#,2)"
+        },
+        {
+          "do": "Masukkan titik",
+          "skill": "u_partial",
+          "ask": "Berapa gradien di titik itu?",
+          "why": "Hanya komponen pertama yang bergantung pada $x$.",
+          "line": "\\nabla f(1,1,1)=(#2*a#,#b#,2)"
+        },
+        {
+          "do": "Cari panjang arah",
+          "skill": "a_sqrt",
+          "ask": "Berapa panjang $\\mathbf w$?",
+          "why": "Jumlah kuadrat komponen masih berupa kuadrat panjang.",
+          "line": "\\lvert\\mathbf w\\rvert=\\sqrt{4+9+36}=\\sqrt{49}=7",
+          "a": "7"
+        },
+        {
+          "do": "Buat vektor satuan",
+          "skill": "u_grad",
+          "ask": "Vektor satuan mana yang searah?",
+          "why": "Membagi dengan panjang menjaga arah dan membuat panjangnya satu.",
+          "line": "\\mathbf u=\\frac17(2,3,6)"
+        },
+        {
+          "do": "Kalikan dengan gradien",
+          "skill": "v_dot3",
+          "ask": "Berapa turunan berarahnya?",
+          "why": "Ambil hasil kali titik gradien dengan vektor satuan.",
+          "line": "D_{\\mathbf u}f=\\frac{#2*a#\\cdot2+#b#\\cdot3+2\\cdot6}{7}=#(4*a+3*b+12)/7#",
+          "a": "(4*a+3*b+12)/7"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      }
+    }
+  ]
+}

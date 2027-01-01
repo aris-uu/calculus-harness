@@ -1,0 +1,101 @@
+{
+  "owner": "m_g3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah $R$ adalah setengah cakram berjari-jari $#a#$ yang berpusat di titik asal. Daerah itu berada di atas sumbu-$x$. Berapa $\\iint_R #b#(x^2+y^2)\\,dA$ dalam koordinat polar?",
+      "ans": "pi*b*a**4/4",
+      "bad": {
+        "pi*b*a**3/3": [
+          "g_polar",
+          "Penggantian $x^2+y^2$ cocok. Elemen luas polar masih perlu faktor $r$.",
+          [
+            "r_polar_area",
+            "i_ftc2"
+          ]
+        ],
+        "pi*b*a**4/2": [
+          "r_polar_area",
+          "Itu hasil untuk satu putaran penuh. Berapa rentang sudut di atas sumbu-$x$?",
+          [
+            "g_polar",
+            "i_ftc2"
+          ]
+        ],
+        "pi*b*a**4": [
+          "i_ftc2",
+          "Pangkat empat sudah masuk. Cek pembagi saat mengintegralkan $r^3$.",
+          [
+            "g_polar",
+            "r_polar_area"
+          ]
+        ]
+      },
+      "labels": [
+        "$I =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari batas radial",
+          "skill": "g_region",
+          "ask": "Berapa rentang jarak dari pusat?",
+          "why": "Daerah terisi dari pusat sampai busur.",
+          "line": "0\\le r\\le #a#"
+        },
+        {
+          "do": "Cari batas sudut",
+          "skill": "r_polar_area",
+          "ask": "Sudut mana yang menyapu bagian atas?",
+          "why": "Setengah putaran dari sumbu-$x$ positif berakhir di sumbu-$x$ negatif.",
+          "line": "0\\le\\theta\\le\\pi"
+        },
+        {
+          "do": "Ubah ke polar",
+          "skill": "g_polar",
+          "ask": "Bagaimana bentuk fungsi dan elemen luas?",
+          "why": "Panjang busur kecil sebanding dengan jaraknya dari pusat.",
+          "line": "x^2+y^2=r^2,\\quad dA=r\\,dr\\,d\\theta"
+        },
+        {
+          "do": "Susun integral",
+          "skill": "g_polar",
+          "ask": "Berapa pangkat $r$ setelah dikalikan?",
+          "why": "Faktor $r$ pada luas mengalikan $r^2$ dari fungsi.",
+          "line": "I=\\int_0^\\pi\\int_0^{#a#}#b#r^3\\,dr\\,d\\theta"
+        },
+        {
+          "do": "Cari antiturunan radial",
+          "skill": "i_ftc2",
+          "ask": "Apa antiturunan terhadap $r$?",
+          "why": "Pangkat naik satu lalu menjadi pembagi.",
+          "line": "\\int_0^{#a#}#b#r^3\\,dr=\\left[\\frac{#b#r^4}{4}\\right]_0^{#a#}",
+          "a": "b*r**4/4"
+        },
+        {
+          "do": "Masukkan batas radial",
+          "skill": "i_ftc2",
+          "ask": "Berapa hasil integral dalam?",
+          "why": "Suku di pusat bernilai nol.",
+          "line": "\\frac{#b#\\cdot#a#^4}{4}-0=#b*a**4/4#",
+          "a": "b*a**4/4"
+        },
+        {
+          "do": "Integralkan terhadap sudut",
+          "skill": "i_ftc2",
+          "ask": "Berapa hasil akhirnya?",
+          "why": "Nilai integral radial tetap untuk semua sudut.",
+          "line": "I=#b*a**4/4#[\\theta]_0^\\pi=#pi*b*a**4/4#",
+          "a": "pi*b*a**4/4"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "3..6"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      }
+    }
+  ]
+}

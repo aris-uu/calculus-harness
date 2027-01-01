@@ -1,0 +1,103 @@
+{
+  "owner": "m_w1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Gunakan aturan L'Hôpital. Berapa $\\displaystyle\\lim_{x\\to0}\\dfrac{e^{#a#x}-1}{\\sin(#b#x)}$?",
+      "ans": "a/b",
+      "bad": {
+        "1/b": [
+          "t_chain",
+          "Turunan penyebut sudah pas. Kalikan juga eksponensial dengan turunan $#a#x$.",
+          [
+            "w_lh_00",
+            "t_sincos",
+            "x_exp_d"
+          ]
+        ],
+        "a": [
+          "t_chain",
+          "Turunan pembilang sudah pas. Apa turunan sudut pada sinus?",
+          [
+            "w_lh_00",
+            "t_sincos",
+            "x_exp_d"
+          ]
+        ],
+        "-a/b": [
+          "t_sincos",
+          "Kedua pengali sudah ada. Turunan sinus adalah kosinus dengan tanda positif.",
+          [
+            "w_lh_00",
+            "t_chain",
+            "x_exp_d"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Periksa bentuk limit",
+          "skill": "w_lh_00",
+          "ask": "Apa yang terjadi saat $x=0$?",
+          "why": "Kedua bagian menuju nol. Kita bisa memakai aturan L'Hôpital jika limit hasil bagi turunannya ada.",
+          "line": "\\frac{e^0-1}{\\sin 0}\\ \\to\\ \\frac00"
+        },
+        {
+          "do": "Turunkan fungsi luar",
+          "skill": "x_exp_d",
+          "ask": "Apa turunan pembilang terhadap $u=#a#x$?",
+          "why": "Eksponensial berbasis $e$ tetap sama dan turunan konstanta nol.",
+          "line": "\\frac{d}{du}(e^u-1)=e^u",
+          "a": "exp(u)"
+        },
+        {
+          "do": "Kalikan turunan pangkat",
+          "skill": "t_chain",
+          "ask": "Berapa turunan pembilang terhadap $x$?",
+          "why": "Untuk pembilang $f$, aturan rantai memberi faktor $#a#$.",
+          "line": "f'(x)=#a#e^{#a#x}",
+          "a": "a*exp(a*x)",
+          "l": "f'(x) ="
+        },
+        {
+          "do": "Turunkan penyebut",
+          "skill": "t_sincos",
+          "ask": "Berapa turunan sinus terhadap $x$?",
+          "why": "Untuk penyebut $g$, kalikan kosinus dengan turunan sudutnya.",
+          "line": "g'(x)=#b#\\cos(#b#x)",
+          "a": "b*cos(b*x)",
+          "l": "g'(x) ="
+        },
+        {
+          "do": "Bagi kedua turunan",
+          "skill": "w_lh_00",
+          "ask": "Berapa limit hasil bagi turunannya?",
+          "why": "Penyebut baru menuju $#b#$, jadi substitusi langsung bisa dipakai.",
+          "line": "\\lim_{x\\to0}\\frac{#a#e^{#a#x}}{#b#\\cos(#b#x)}=\\frac{#a#\\cdot1}{#b#\\cdot1}=#a/b#",
+          "a": "a/b"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 5
+      },
+      "work": {
+        "limit": [
+          "(exp(a*x)-1)/sin(b*x)",
+          "x",
+          "0"
+        ],
+        "vals": {
+          "f(x)": "exp(a*x)-1",
+          "f'(x)": "a*exp(a*x)",
+          "g(x)": "sin(b*x)",
+          "g'(x)": "b*cos(b*x)"
+        }
+      }
+    }
+  ]
+}

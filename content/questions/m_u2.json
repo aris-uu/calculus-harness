@@ -1,0 +1,94 @@
+{
+  "owner": "m_u2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Grafik $z=f(x,y)=#a#x^2+#b#y^2$ punya bidang singgung $z=L(x,y)$ di atas $(1,1)$. Berapa $L(1{,}1\\,;\\,0{,}9)$?",
+      "ans": "a+b+(a-b)/5",
+      "bad": {
+        "(a-b)/5": [
+          "u_tplane",
+          "Itu perubahan tinggi. Tambahkan tinggi awal untuk mendapat nilai pada bidang.",
+          [
+            "u_diff",
+            "u_partial"
+          ]
+        ],
+        "a+b+(a+b)/5": [
+          "u_diff",
+          "Nilai $y$ turun dari $1$ ke $0{,}9$. Apa tanda perubahan $y$?",
+          [
+            "u_tplane",
+            "u_partial"
+          ]
+        ],
+        "a+b+(a-b)/10": [
+          "u_partial",
+          "Perpindahannya cocok. Saat menurunkan kedua kuadrat, pangkat dua ikut menjadi pengali.",
+          [
+            "u_tplane",
+            "u_diff"
+          ]
+        ]
+      },
+      "labels": [
+        "$L(1{,}1\\,;\\,0{,}9) =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari tinggi awal",
+          "skill": "u_tplane",
+          "ask": "Berapa tinggi grafik di atas $(1,1)$?",
+          "why": "Bidang singgung melalui titik pada grafik itu.",
+          "line": "z_0=#a#\\cdot1^2+#b#\\cdot1^2=#a+b#",
+          "a": "a+b"
+        },
+        {
+          "do": "Cari kedua kemiringan",
+          "skill": "u_partial",
+          "ask": "Apa turunan parsial fungsi $f$?",
+          "why": "Suku yang tidak memuat variabel yang diturunkan menjadi nol.",
+          "line": "f_x=#2*a#x,\\quad f_y=#2*b#y"
+        },
+        {
+          "do": "Tulis bidang singgung",
+          "skill": "v_plane",
+          "ask": "Apa persamaan bidang melalui titik tadi?",
+          "why": "Di $(1,1)$ kedua kemiringannya $#2*a#$ dan $#2*b#$.",
+          "line": "L(x,y)-#a+b#=#2*a#(x-1)+#2*b#(y-1)"
+        },
+        {
+          "do": "Hitung perpindahan",
+          "skill": "u_diff",
+          "ask": "Berapa perubahan tiap koordinat?",
+          "why": "Kurangi nilai baru dengan nilai awal.",
+          "line": "dx=1{,}1-1=\\frac1{10},\\quad dy=0{,}9-1=-\\frac1{10}"
+        },
+        {
+          "do": "Hitung perubahan tinggi",
+          "skill": "u_diff",
+          "ask": "Berapa perubahan tinggi pada bidang?",
+          "why": "Diferensial total menjumlahkan perubahan dari kedua arah.",
+          "line": "dz=#2*a#\\cdot\\frac1{10}-#2*b#\\cdot\\frac1{10}=#(a-b)/5#",
+          "a": "(a-b)/5"
+        },
+        {
+          "do": "Tambahkan tinggi awal",
+          "skill": "u_tplane",
+          "ask": "Berapa tinggi bidang di titik baru?",
+          "why": "Nilai hampiran linear adalah tinggi awal ditambah diferensial.",
+          "line": "L=#a+b##+(a-b)/5#=#d:a+b+(a-b)/5#",
+          "a": "a+b+(a-b)/5"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 5
+      }
+    }
+  ]
+}

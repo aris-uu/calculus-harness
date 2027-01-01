@@ -1,0 +1,104 @@
+{
+  "owner": "m_v3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Posisi partikel pada heliks adalah $\\mathbf r(t)=(#a#\\cos t,#a#\\sin t,#b#t)$. Berapa kelengkungan lintasannya saat $t=0$?",
+      "ans": "a/(a**2+b**2)",
+      "bad": {
+        "a/sqrt(a**2+b**2)": [
+          "v_curv",
+          "Pembilangnya cocok. Cek pangkat kelajuan di penyebut rumus kelengkungan.",
+          [
+            "v_motion",
+            "v_cross",
+            "v_dot3"
+          ]
+        ],
+        "a**2/((a**2+b**2)*sqrt(a**2+b**2))": [
+          "v_cross",
+          "Itu hasil jika hanya komponen ketiga hasil kali silang yang dihitung. Cek komponen keduanya.",
+          [
+            "v_motion",
+            "v_dot3",
+            "v_curv"
+          ]
+        ],
+        "sqrt(a**2+b**2)/a**2": [
+          "v_dot3",
+          "Jika panjang kecepatan hanya $#a#$, ke mana komponen vertikal $#b#$ ikut dihitung?",
+          [
+            "v_motion",
+            "v_cross",
+            "v_curv"
+          ]
+        ]
+      },
+      "labels": [
+        "$\\kappa(0) =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari kecepatan",
+          "skill": "v_motion",
+          "ask": "Berapa turunan posisi?",
+          "why": "Turunan kosinus bertanda minus.",
+          "line": "\\mathbf v(t)=(-#a#\\sin t,#a#\\cos t,#b#)"
+        },
+        {
+          "do": "Cari percepatan",
+          "skill": "v_motion",
+          "ask": "Berapa turunan kecepatan?",
+          "why": "Kecepatan vertikal tetap.",
+          "line": "\\mathbf a(t)=(-#a#\\cos t,-#a#\\sin t,0)"
+        },
+        {
+          "do": "Masukkan waktu nol",
+          "skill": "v_motion",
+          "ask": "Apa kedua vektor saat $t=0$?",
+          "why": "Nilai sinusnya nol dan kosinusnya satu.",
+          "line": "\\mathbf v=(0,#a#,#b#),\\quad\\mathbf a=(-#a#,0,0)"
+        },
+        {
+          "do": "Hitung kuadrat kelajuan",
+          "skill": "v_dot3",
+          "ask": "Berapa kuadrat panjang kecepatan?",
+          "why": "Hasil kali titik vektor dengan dirinya sama dengan kuadrat panjangnya.",
+          "line": "\\mathbf v\\cdot\\mathbf v=#a#^2+#b#^2=#a**2+b**2#",
+          "a": "a**2+b**2"
+        },
+        {
+          "do": "Kalikan silang",
+          "skill": "v_cross",
+          "ask": "Berapa hasil kali silang kedua vektor?",
+          "why": "Komponen kedua berasal dari $#b#(-#a#)$ dan yang ketiga dari $-#a#(-#a#)$.",
+          "line": "\\mathbf v\\times\\mathbf a=(0,-#a*b#,#a**2#)"
+        },
+        {
+          "do": "Cari panjangnya",
+          "skill": "v_dot3",
+          "ask": "Berapa panjang hasil kali silang?",
+          "why": "Keluarkan faktor $#a#^2$ dari dalam akar.",
+          "line": "\\sqrt{#a*b#^2+#a**2#^2}=#a#\\sqrt{#a**2+b**2#}",
+          "a": "a*sqrt(a**2+b**2)"
+        },
+        {
+          "do": "Hitung kelengkungan",
+          "skill": "v_curv",
+          "ask": "Berapa kelengkungannya?",
+          "why": "Bagi panjang hasil kali silang dengan pangkat tiga kelajuan.",
+          "line": "\\kappa=\\frac{#a#\\sqrt{#a**2+b**2#}}{(\\sqrt{#a**2+b**2#})^3}=#a/(a**2+b**2)#",
+          "a": "a/(a**2+b**2)"
+        }
+      ],
+      "params": {
+        "a": "3..5",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 3,
+        "b": 2
+      }
+    }
+  ]
+}

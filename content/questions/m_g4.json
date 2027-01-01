@@ -1,0 +1,102 @@
+{
+  "owner": "m_g4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tabung pejal $T$ berjari-jari $#a#$ dengan sumbu berimpit dengan sumbu-$z$. Alasnya di $z=0$ dan tutupnya di $z=#b#$. Berapa $\\iiint_T z\\,dV$ dalam koordinat silinder?",
+      "ans": "pi*a**2*b**2/2",
+      "bad": {
+        "pi*a*b**2": [
+          "g_cyl_sph",
+          "Batas tinggi dan sudut cocok. Periksa faktor $r$ pada elemen volume.",
+          [
+            "g_triple",
+            "g_polar"
+          ]
+        ],
+        "pi*a**2*b**2": [
+          "g_triple",
+          "Luas alasnya cocok. Saat mengintegralkan $z$, pangkat baru juga menjadi pembagi.",
+          [
+            "g_cyl_sph",
+            "g_polar"
+          ]
+        ],
+        "pi*a**2*b**2/4": [
+          "g_polar",
+          "Hasil ini baru mencakup setengah putaran. Alas tabung berupa lingkaran penuh.",
+          [
+            "g_cyl_sph",
+            "g_triple"
+          ]
+        ]
+      },
+      "labels": [
+        "$I =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari batas tabung",
+          "skill": "v_coords3",
+          "ask": "Apa batas jarak dan tinggi?",
+          "why": "Jarak diukur dari sumbu-$z$ dan tinggi diukur dari alas.",
+          "line": "0\\le r\\le #a#,\\quad 0\\le z\\le #b#"
+        },
+        {
+          "do": "Tentukan sudut dan luas",
+          "skill": "g_polar",
+          "ask": "Bagaimana menyapu seluruh alas?",
+          "why": "Satu putaran mencakup semua arah dari pusat.",
+          "line": "0\\le\\theta\\le2\\pi,\\quad dA=r\\,dr\\,d\\theta"
+        },
+        {
+          "do": "Susun integral rangkap tiga",
+          "skill": "g_cyl_sph",
+          "ask": "Bagaimana menulis integral dalam koordinat silinder?",
+          "why": "Elemen volume adalah elemen luas alas dikali $dz$.",
+          "line": "I=\\int_0^{2\\pi}\\int_0^{#a#}\\int_0^{#b#}zr\\,dz\\,dr\\,d\\theta"
+        },
+        {
+          "do": "Cari antiturunan vertikal",
+          "skill": "g_triple",
+          "ask": "Apa antiturunan terhadap $z$ setelah $r$ dikeluarkan?",
+          "why": "Jarak dari sumbu tetap sepanjang garis vertikal.",
+          "line": "\\int_0^{#b#}z\\,dz=\\left[\\frac{z^2}2\\right]_0^{#b#}",
+          "a": "z**2/2"
+        },
+        {
+          "do": "Masukkan batas tinggi",
+          "skill": "g_triple",
+          "ask": "Berapa hasil integral terhadap $z$ tadi?",
+          "why": "Nilai antiturunan di alas nol.",
+          "line": "\\frac{#b#^2}2-0=#b**2/2#",
+          "a": "b**2/2"
+        },
+        {
+          "do": "Hitung faktor radial",
+          "skill": "g_polar",
+          "ask": "Berapa hasil integral terhadap $r$?",
+          "why": "Faktor radial berasal dari luas alas.",
+          "line": "\\int_0^{#a#}r\\,dr=\\left[\\frac{r^2}2\\right]_0^{#a#}=#a**2/2#",
+          "a": "a**2/2"
+        },
+        {
+          "do": "Kalikan dengan rentang sudut",
+          "skill": "g_triple",
+          "ask": "Berapa nilai integral rangkap tiga?",
+          "why": "Faktor yang tersisa tetap sepanjang satu putaran.",
+          "line": "I=#b**2/2#\\cdot#a**2/2#\\cdot2\\pi=#pi*a**2*b**2/2#",
+          "a": "pi*a**2*b**2/2"
+        }
+      ],
+      "params": {
+        "a": [3, 5, 6],
+        "b": "2..5"
+      },
+      "first": {
+        "a": 3,
+        "b": 2
+      }
+    }
+  ]
+}

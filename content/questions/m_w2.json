@@ -1,0 +1,105 @@
+{
+  "owner": "m_w2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\lim_{x\\to\\infty}(2x+1)^{\\frac{#a#}{\\ln(x^{#b#})}}$?",
+      "ans": "exp(a/b)",
+      "bad": {
+        "a/b": [
+          "w_lh_pow",
+          "Itu limit logaritmanya. Fungsi apa yang membatalkan $\\ln$?",
+          [
+            "w_lh_prod",
+            "w_lh_inf",
+            "x_ln_d"
+          ]
+        ],
+        "exp(a/(2*b))": [
+          "x_ln_d",
+          "Bentuk hasil bagi sudah pas. Pada turunan $\\ln(2x+1)$, masukkan juga turunan $2x+1$.",
+          [
+            "w_lh_pow",
+            "w_lh_prod",
+            "w_lh_inf"
+          ]
+        ],
+        "exp(2*a/b)": [
+          "w_lh_inf",
+          "Cek limit $2x/(2x+1)$. Bagi pembilang dan penyebut dengan $x$ sebelum mengambil limit.",
+          [
+            "w_lh_pow",
+            "w_lh_prod"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Ambil logaritma",
+          "skill": "w_lh_pow",
+          "ask": "Apa bentuk pangkat saat $x$ membesar?",
+          "why": "Basis menuju tak hingga dan pangkat menuju nol. Karena $y$ positif, kita bisa mencari limit $\\ln y$ dulu.",
+          "line": "y=(2x+1)^{#a#/\\ln(x^{#b#})}"
+        },
+        {
+          "do": "Ubah perkalian menjadi pecahan",
+          "skill": "w_lh_prod",
+          "ask": "Bagaimana menulis hasil kali sebagai satu rasio?",
+          "why": "Hasil kali berbentuk nol kali tak hingga. Rasio logaritma berbentuk tak hingga dibagi tak hingga.",
+          "line": "\\ln y=\\frac{#a#}{\\ln(x^{#b#})}\\ln(2x+1)=#a#\\frac{\\ln(2x+1)}{\\ln(x^{#b#})}"
+        },
+        {
+          "do": "Turunkan kedua logaritma",
+          "skill": "x_ln_d",
+          "ask": "Berapa turunan tiap logaritma?",
+          "why": "Bagi turunan masing-masing isi dengan isinya.",
+          "line": "\\begin{aligned}(\\ln(2x+1))'&=\\frac2{2x+1}\\\\(\\ln(x^{#b#}))'&=\\frac{#b#}x\\end{aligned}"
+        },
+        {
+          "do": "Pakai aturan L'Hôpital",
+          "skill": "w_lh_inf",
+          "ask": "Apa hasil bagi turunannya?",
+          "why": "Kedua logaritma menuju tak hingga dan turunan penyebut tidak nol.",
+          "line": "\\lim_{x\\to\\infty}\\ln y=#a#\\lim_{x\\to\\infty}\\frac{2/(2x+1)}{#b#/x}"
+        },
+        {
+          "do": "Bagi dengan pangkat tertinggi",
+          "skill": "w_lh_inf",
+          "ask": "Berapa limit logaritmanya?",
+          "why": "Setelah faktor $x$ dicoret, suku $1/x$ menuju nol.",
+          "line": "\\lim_{x\\to\\infty}\\frac{#2*a#}{#b#(2+1/x)}=#a/b#",
+          "a": "a/b"
+        },
+        {
+          "do": "Kembali ke bentuk pangkat",
+          "skill": "w_lh_pow",
+          "ask": "Berapa limit $y$?",
+          "why": "Fungsi eksponensial kontinu, jadi ambil $e$ pangkat limit logaritma tadi.",
+          "a": "exp(a/b)",
+          "l": "\\lim_{x\\to\\infty}y ="
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 5
+      },
+      "work": {
+        "limit": [
+          "(2*x+1)**(a/log(x**b))",
+          "x",
+          "oo"
+        ],
+        "vals": {
+          "f(x)": "log(2*x+1)",
+          "f'(x)": "2/(2*x+1)",
+          "g(x)": "log(x**b)",
+          "g'(x)": "b/x"
+        }
+      }
+    }
+  ]
+}

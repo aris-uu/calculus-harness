@@ -1,0 +1,101 @@
+{
+  "owner": "m_n1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Medan $\\mathbf F=(2xy,x^2+#2*a#y)$ bekerja sepanjang kurva $C$ dengan $x=#1+(b-1)*t#$ dan $y=1+t+\\sin(2\\pi t)$. Parameter $t$ naik dari $0$ ke $1$. Berapa $\\int_C\\mathbf F\\cdot d\\mathbf r$?",
+      "ans": "2*b**2+3*a-1",
+      "bad": {
+        "1-2*b**2-3*a": [
+          "n_line",
+          "Kedua nilai potensialnya cocok. Titik mana yang dicapai terakhir?",
+          [
+            "n_cons",
+            "u_grad"
+          ]
+        ],
+        "2*b**2+4*a": [
+          "n_cons",
+          "Itu potensial di ujung akhir. Berapa potensial di titik awal dengan konstanta yang sama?",
+          [
+            "n_line",
+            "u_grad"
+          ]
+        ],
+        "2*b**2-1": [
+          "u_grad",
+          "Suku $x^2y$ cocok dengan komponen pertama. Cek suku $#2*a#y$ di komponen kedua.",
+          [
+            "n_cons",
+            "n_line"
+          ]
+        ]
+      },
+      "labels": [
+        "$W =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari kedua ujung",
+          "skill": "n_line",
+          "ask": "Di mana kurva mulai dan berakhir?",
+          "why": "Masukkan $t=0$ lalu $t=1$. Sinus bernilai nol di kedua ujung.",
+          "line": "A=(1,1),\\quad B=(#b#,2)"
+        },
+        {
+          "do": "Cari calon potensial",
+          "skill": "u_grad",
+          "ask": "Fungsi apa yang turunan parsialnya terhadap $x$ sama dengan $2xy$?",
+          "why": "Suku yang hanya bergantung pada $y$ hilang saat diturunkan terhadap $x$.",
+          "line": "f_x=2xy\\Rightarrow f=x^2y+g(y)"
+        },
+        {
+          "do": "Cek komponen kedua",
+          "skill": "u_partial",
+          "ask": "Apa syarat untuk $g'(y)$?",
+          "why": "Gradien potensial harus sama dengan medan di setiap komponen.",
+          "line": "f_y=x^2+g'(y)=x^2+#2*a#y",
+          "a": "2*a*y"
+        },
+        {
+          "do": "Lengkapi potensial",
+          "skill": "u_grad",
+          "ask": "Apa potensialnya jika konstantanya nol?",
+          "why": "Antiturunan $#2*a#y$ memberi suku yang belum ada.",
+          "line": "g(y)=#a#y^2,\\quad f=x^2y+#a#y^2",
+          "a": "x**2*y+a*y**2"
+        },
+        {
+          "do": "Pakai selisih potensial",
+          "skill": "n_cons",
+          "ask": "Bagaimana menghitung integral dari kedua ujung?",
+          "why": "Karena $\\mathbf F=\\nabla f$, bentuk lintasan tidak memengaruhi hasil.",
+          "line": "W=f(B)-f(A)"
+        },
+        {
+          "do": "Hitung kedua nilai",
+          "skill": "n_cons",
+          "ask": "Berapa potensial di kedua ujung?",
+          "why": "Masukkan koordinat tiap titik ke fungsi yang sama.",
+          "line": "f(B)=2\\cdot#b#^2+4\\cdot#a#,\\quad f(A)=1+#a#"
+        },
+        {
+          "do": "Kurangi nilai awal",
+          "skill": "n_cons",
+          "ask": "Berapa usaha medan?",
+          "why": "Arah lintasan dari $A$ ke $B$ menentukan urutan pengurangan.",
+          "line": "W=#2*b**2+4*a#-#1+a#=#2*b**2+3*a-1#",
+          "a": "2*b**2+3*a-1"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      }
+    }
+  ]
+}

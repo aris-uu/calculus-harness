@@ -1,0 +1,100 @@
+{
+  "owner": "m_u4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $f(x,y)=x^2+2xy+#a#y^2-#2*b+2#x-#2*(b+a)#y$. Berapa nilai minimum lokalnya?",
+      "ans": "-b**2-2*b-a",
+      "bad": {
+        "b": [
+          "u_extrema2",
+          "Itu nilai $x$ di titik kritis. Masukkan kedua koordinat ke $f$ untuk mencari nilai minimum.",
+          [
+            "u_partial",
+            "b_sys"
+          ]
+        ],
+        "4*a-4": [
+          "u_extrema2",
+          "Itu diskriminan uji turunan kedua. Nilai minimum dihitung dari fungsi semula.",
+          [
+            "u_partial2"
+          ]
+        ],
+        "-(b+1)**2": [
+          "b_sys",
+          "Nilai ini didapat jika $y=0$. Kurangi kedua persamaan titik kritis untuk mencari $y$.",
+          [
+            "u_partial"
+          ]
+        ]
+      },
+      "labels": [
+        "$f_{\\min} =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari turunan parsial",
+          "skill": "u_partial",
+          "ask": "Berapa kedua turunan parsialnya?",
+          "why": "Suku $2xy$ memberi $2y$ terhadap $x$ dan $2x$ terhadap $y$.",
+          "line": "f_x=2x+2y-#2*b+2#,\\quad f_y=2x+#2*a#y-#2*(b+a)#"
+        },
+        {
+          "do": "Cari syarat titik kritis",
+          "skill": "u_extrema2",
+          "ask": "Persamaan apa yang dipenuhi titik kritis?",
+          "why": "Samakan kedua turunan dengan nol lalu bagi dua.",
+          "line": "x+y=#b+1#,\\quad x+#a#y=#b+a#"
+        },
+        {
+          "do": "Hilangkan variabel pertama",
+          "skill": "b_sys",
+          "ask": "Berapa $y$ setelah $x$ hilang?",
+          "why": "Kurangi persamaan kedua dengan persamaan pertama.",
+          "line": "(#a#-1)y=#b+a#-#b+1#\\Rightarrow y=1",
+          "a": "1"
+        },
+        {
+          "do": "Cari nilai $x$",
+          "skill": "b_sys",
+          "ask": "Berapa $x$ di titik kritis?",
+          "why": "Persamaan pertama memberi $x$ setelah $y$ diketahui.",
+          "line": "x=#b+1#-1=#b#",
+          "a": "b"
+        },
+        {
+          "do": "Turunkan sekali lagi",
+          "skill": "u_partial2",
+          "ask": "Apa tiga turunan keduanya?",
+          "why": "Untuk turunan campuran, turunkan $f_x$ terhadap $y$.",
+          "line": "f_{xx}=2,\\quad f_{yy}=#2*a#,\\quad f_{xy}=2"
+        },
+        {
+          "do": "Uji titik kritis",
+          "skill": "u_extrema2",
+          "ask": "Berapa diskriminannya?",
+          "why": "Karena $D>0$ dan $f_{xx}>0$, titik ini memberi minimum lokal.",
+          "line": "D=2\\cdot#2*a#-2^2=#4*a-4#>0",
+          "a": "4*a-4"
+        },
+        {
+          "do": "Hitung nilai minimum",
+          "skill": "u_extrema2",
+          "ask": "Berapa nilai fungsi di titik itu?",
+          "why": "Masukkan titik kritis ke fungsi semula.",
+          "line": "f(#b#,1)=#b**2#+#2*b#+#a#-#2*b*(b+1)#-#2*(b+a)#=#-b**2-2*b-a#",
+          "a": "-b**2-2*b-a"
+        }
+      ],
+      "params": {
+        "a": "3..5",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 3,
+        "b": 2
+      }
+    }
+  ]
+}

@@ -15330,6 +15330,258 @@
         "a_fr_simp",
         "b_eq1"
       ]
+    },
+    {
+      "id": "m_k1",
+      "uses": [
+        "k_ibp",
+        "x_exp_int",
+        "i_ftc2",
+        "a_neg_sub"
+      ]
+    },
+    {
+      "id": "m_k2",
+      "uses": [
+        "k_ibp_rep",
+        "k_ibp",
+        "x_exp_int",
+        "t_sincos"
+      ]
+    },
+    {
+      "id": "m_k3",
+      "uses": [
+        "k_trig_even",
+        "k_trig_odd",
+        "d_half",
+        "i_ftc2"
+      ]
+    },
+    {
+      "id": "m_k4",
+      "uses": [
+        "k_pf_int",
+        "f_pf",
+        "x_ln_int",
+        "i_ftc2"
+      ]
+    },
+    {
+      "id": "m_w1",
+      "uses": [
+        "w_lh_00",
+        "t_chain",
+        "x_exp_d",
+        "t_sincos"
+      ]
+    },
+    {
+      "id": "m_w2",
+      "uses": [
+        "w_lh_pow",
+        "w_lh_prod",
+        "w_lh_inf",
+        "x_ln_d"
+      ]
+    },
+    {
+      "id": "m_w3",
+      "uses": [
+        "w_imp_inf",
+        "k_ibp",
+        "l_atinf",
+        "x_exp_int"
+      ]
+    },
+    {
+      "id": "m_s1",
+      "uses": [
+        "s_series",
+        "s_seq_lim",
+        "f_pf",
+        "f_geo_inf"
+      ]
+    },
+    {
+      "id": "m_s2",
+      "uses": [
+        "s_pow_roc",
+        "s_ratio",
+        "f_fact",
+        "l_atinf"
+      ]
+    },
+    {
+      "id": "m_s3",
+      "uses": [
+        "s_pow_ops",
+        "s_pow_roc",
+        "f_geo_inf",
+        "p_anti"
+      ]
+    },
+    {
+      "id": "m_s4",
+      "uses": [
+        "s_taylor_err",
+        "s_taylor",
+        "t_high",
+        "f_fact"
+      ]
+    },
+    {
+      "id": "m_r1",
+      "uses": [
+        "r_conic_trans",
+        "r_conic_std",
+        "b_q_csq",
+        "c_dist"
+      ]
+    },
+    {
+      "id": "m_r2",
+      "uses": [
+        "r_param_d2",
+        "r_param_tan",
+        "t_pow",
+        "t_quot"
+      ]
+    },
+    {
+      "id": "m_r3",
+      "uses": [
+        "r_polar_area",
+        "r_polar_graph",
+        "k_trig_even",
+        "i_ftc2"
+      ]
+    },
+    {
+      "id": "m_v1",
+      "uses": [
+        "v_plane",
+        "v_cross",
+        "v_dot3",
+        "f_det"
+      ]
+    },
+    {
+      "id": "m_v2",
+      "uses": [
+        "v_motion",
+        "v_vecfn",
+        "v_line3",
+        "t_pow"
+      ]
+    },
+    {
+      "id": "m_v3",
+      "uses": [
+        "v_curv",
+        "v_motion",
+        "v_cross",
+        "v_dot3"
+      ]
+    },
+    {
+      "id": "m_u1",
+      "uses": [
+        "u_grad",
+        "u_partial",
+        "v_dot3",
+        "a_sqrt"
+      ]
+    },
+    {
+      "id": "m_u2",
+      "uses": [
+        "u_tplane",
+        "u_diff",
+        "u_partial",
+        "v_plane"
+      ]
+    },
+    {
+      "id": "m_u3",
+      "uses": [
+        "u_chain2",
+        "u_partial",
+        "t_chain",
+        "t_sincos"
+      ]
+    },
+    {
+      "id": "m_u4",
+      "uses": [
+        "u_extrema2",
+        "u_partial2",
+        "u_partial",
+        "b_sys"
+      ]
+    },
+    {
+      "id": "m_g1",
+      "uses": [
+        "g_region",
+        "g_rect",
+        "i_area",
+        "i_ftc2"
+      ]
+    },
+    {
+      "id": "m_g2",
+      "uses": [
+        "g_reverse",
+        "g_region",
+        "i_sub_def",
+        "x_exp_int"
+      ]
+    },
+    {
+      "id": "m_g3",
+      "uses": [
+        "g_polar",
+        "g_region",
+        "r_polar_area",
+        "i_ftc2"
+      ]
+    },
+    {
+      "id": "m_g4",
+      "uses": [
+        "g_cyl_sph",
+        "g_triple",
+        "v_coords3",
+        "g_polar"
+      ]
+    },
+    {
+      "id": "m_n1",
+      "uses": [
+        "n_cons",
+        "n_line",
+        "u_grad",
+        "u_partial"
+      ]
+    },
+    {
+      "id": "m_n2",
+      "uses": [
+        "n_green",
+        "n_line",
+        "g_region",
+        "u_partial"
+      ]
+    },
+    {
+      "id": "m_n3",
+      "uses": [
+        "n_gauss",
+        "n_surf",
+        "n_field",
+        "g_cyl_sph"
+      ]
     }
   ],
   "exams": [

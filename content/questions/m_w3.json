@@ -1,0 +1,114 @@
+{
+  "owner": "m_w3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\int_0^\\infty #a#x e^{-#b#x}\\,dx$?",
+      "ans": "a/b**2",
+      "bad": {
+        "a/b": [
+          "x_exp_int",
+          "Satu pembagi sudah ada. Saat mengintegralkan eksponensial untuk kedua kalinya, bagi lagi dengan $#b#$.",
+          [
+            "k_ibp",
+            "w_imp_inf",
+            "l_atinf"
+          ]
+        ],
+        "-a/b**2": [
+          "k_ibp",
+          "Cek tanda pada $uv-\\int v\\,du$. Faktor $v$ sendiri sudah negatif.",
+          [
+            "w_imp_inf",
+            "x_exp_int",
+            "l_atinf"
+          ]
+        ],
+        "a/b**2-a/b": [
+          "l_atinf",
+          "Periksa lagi limit $T/e^{#b#T}$. Penyebut tumbuh lebih cepat, jadi hasil baginya menuju nol.",
+          [
+            "k_ibp",
+            "x_exp_int",
+            "w_imp_inf"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pakai batas sementara",
+          "skill": "w_imp_inf",
+          "ask": "Bagaimana menghitung integral dengan batas atas tak hingga?",
+          "why": "Hitung dulu untuk $T$ berhingga, lalu ambil limit saat $T$ menuju tak hingga.",
+          "line": "I(T)=\\int_0^T #a#x e^{-#b#x}\\,dx"
+        },
+        {
+          "do": "Pilih pasangan parsial",
+          "skill": "k_ibp",
+          "ask": "Faktor mana yang diturunkan?",
+          "why": "Turunan faktor linear konstan.",
+          "line": "u=#a#x,\\quad dv=e^{-#b#x}\\,dx"
+        },
+        {
+          "do": "Cari antiturunan eksponensial",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunan untuk $dv$?",
+          "why": "Turunan pangkatnya negatif, jadi pembaginya juga negatif.",
+          "line": "du=#a#\\,dx,\\quad v=-\\frac{e^{-#b#x}}{#b#}",
+          "a": "-exp(-b*x)/b",
+          "l": "v ="
+        },
+        {
+          "do": "Pakai integrasi parsial",
+          "skill": "k_ibp",
+          "ask": "Apa bentuk $uv-\\int v\\,du$?",
+          "why": "Mengurangkan $v$ yang negatif memberi tanda tambah.",
+          "line": "I(T)=\\left[-\\frac{#a#xe^{-#b#x}}{#b#}\\right]_0^T+\\frac{#a#}{#b#}\\int_0^T e^{-#b#x}dx"
+        },
+        {
+          "do": "Integralkan suku terakhir",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunan lengkapnya?",
+          "why": "Bagi lagi dengan $-#b#$ lalu samakan penyebut.",
+          "line": "I(T)=\\left[-\\frac{#a#(#b#x+1)e^{-#b#x}}{#b**2#}\\right]_0^T",
+          "a": "-a*(b*x+1)*exp(-b*x)/b**2",
+          "l": "F(x) ="
+        },
+        {
+          "do": "Masukkan batas",
+          "skill": "w_imp_inf",
+          "ask": "Berapa integral sampai $T$?",
+          "why": "Di nol nilai antiturunannya $-#a/b**2#$.",
+          "line": "I(T)=\\frac{#a#}{#b**2#}\\left(1-\\frac{#b#T+1}{e^{#b#T}}\\right)"
+        },
+        {
+          "do": "Ambil limit",
+          "skill": "l_atinf",
+          "ask": "Berapa nilai integral saat $T$ menuju tak hingga?",
+          "why": "Eksponensial tumbuh lebih cepat daripada fungsi linear, jadi pecahannya menuju nol.",
+          "a": "a/b**2",
+          "l": "\\lim_{T\\to\\infty}I(T) ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "work": {
+        "vals": {
+          "F(x)": "-a*(b*x+1)*exp(-b*x)/b**2",
+          "F'(x)": "a*x*exp(-b*x)"
+        },
+        "limit": [
+          "a*(1-(b*x+1)*exp(-b*x))/b**2",
+          "x",
+          "oo"
+        ]
+      }
+    }
+  ]
+}

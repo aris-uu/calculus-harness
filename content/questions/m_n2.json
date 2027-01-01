@@ -1,0 +1,96 @@
+{
+  "owner": "m_n2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva $C$ mengelilingi segitiga dengan titik sudut $(0,0)$, $(#b#,0)$ dan $(0,4)$ sekali berlawanan arah jarum jam. Berapa $\\oint_C (2y\\,dx+#a#x\\,dy)$ menurut teorema Green?",
+      "ans": "2*b*(a-2)",
+      "bad": {
+        "2*b*(a+2)": [
+          "n_green",
+          "Kedua turunan cocok. Periksa tanda di antara $Q_x$ dan $P_y$ dalam teorema Green.",
+          [
+            "n_line",
+            "g_region",
+            "u_partial"
+          ]
+        ],
+        "2*b*(2-a)": [
+          "n_line",
+          "Nilai ini sesuai arah jarum jam. Cek arah lintasan yang diminta.",
+          [
+            "n_green",
+            "g_region",
+            "u_partial"
+          ]
+        ],
+        "4*b*(a-2)": [
+          "g_region",
+          "Selisih turunan cocok. Berapa bagian persegi panjang yang tertutup segitiga?",
+          [
+            "n_green",
+            "u_partial"
+          ]
+        ]
+      },
+      "labels": [
+        "$I =$"
+      ],
+      "steps": [
+        {
+          "do": "Baca kedua koefisien",
+          "skill": "n_line",
+          "ask": "Apa $P$ dan $Q$ pada $P\\,dx+Q\\,dy$?",
+          "why": "Pasangkan setiap koefisien dengan diferensialnya.",
+          "line": "P=2y,\\quad Q=#a#x"
+        },
+        {
+          "do": "Cari turunan parsial",
+          "skill": "u_partial",
+          "ask": "Berapa turunan $Q$ terhadap $x$ dan $P$ terhadap $y$?",
+          "why": "Kedua fungsi linear sehingga turunannya tetap.",
+          "line": "Q_x=#a#,\\quad P_y=2"
+        },
+        {
+          "do": "Terapkan teorema Green",
+          "skill": "n_green",
+          "ask": "Bagaimana bentuk integral di dalam segitiga $R$?",
+          "why": "Arah berlawanan jarum jam memberi orientasi positif.",
+          "line": "I=\\iint_R(Q_x-P_y)\\,dA"
+        },
+        {
+          "do": "Keluarkan konstanta",
+          "skill": "n_green",
+          "ask": "Berapa selisih $Q_x-P_y$?",
+          "why": "Selisih kedua turunan tidak bergantung pada posisi.",
+          "line": "I=(#a#-2)\\iint_R 1\\,dA",
+          "a": "a-2"
+        },
+        {
+          "do": "Cari luas segitiga",
+          "skill": "g_region",
+          "ask": "Berapa luas daerah di dalam kurva?",
+          "why": "Sisi pada kedua sumbu saling tegak lurus.",
+          "line": "\\iint_R1\\,dA=\\frac12\\cdot#b#\\cdot4=#2*b#",
+          "a": "2*b"
+        },
+        {
+          "do": "Kalikan dengan luas",
+          "skill": "n_green",
+          "ask": "Berapa nilai integral keliling?",
+          "why": "Setiap satuan luas dikalikan dengan selisih turunan yang sama.",
+          "line": "I=#a-2#\\cdot#2*b#=#2*b*(a-2)#",
+          "a": "2*b*(a-2)"
+        }
+      ],
+      "params": {
+        "a": [5, 7, 8],
+        "b": "2..5"
+      },
+      "first": {
+        "a": 5,
+        "b": 2
+      }
+    }
+  ]
+}

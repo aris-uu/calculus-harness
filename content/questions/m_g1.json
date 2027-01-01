@@ -1,0 +1,97 @@
+{
+  "owner": "m_g1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Daerah $R$ terletak di antara garis $y=x$ dan $y=#a#x$, dari $x=0$ sampai $x=#b#$. Berapa $\\iint_R x\\,dA$?",
+      "ans": "(a-1)*b**3/3",
+      "bad": {
+        "a*b**3/3": [
+          "g_region",
+          "Batas atas sudah masuk. Irisan mulai di $y=x$, jadi kurangi juga bagian di bawah garis itu.",
+          [
+            "g_rect",
+            "i_ftc2"
+          ]
+        ],
+        "(1-a)*b**3/3": [
+          "i_area",
+          "Hasilnya negatif padahal $x$ tidak negatif di sini. Garis mana yang lebih tinggi?",
+          [
+            "g_region",
+            "g_rect",
+            "i_ftc2"
+          ]
+        ],
+        "(a-1)*b**3": [
+          "i_ftc2",
+          "Pangkatnya sudah naik menjadi tiga. Cek pembagi pada antiturunan $x^2$.",
+          [
+            "g_region",
+            "g_rect",
+            "i_area"
+          ]
+        ]
+      },
+      "labels": [
+        "$\\iint_R x\\,dA =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari batas irisan",
+          "skill": "i_area",
+          "ask": "Dari mana sampai mana irisan tegaknya?",
+          "why": "Untuk $x$ positif, garis dengan kemiringan lebih besar ada di atas.",
+          "line": "x\\le y\\le #a#x"
+        },
+        {
+          "do": "Susun integral berulang",
+          "skill": "g_region",
+          "ask": "Bagaimana batas irisan masuk ke integral?",
+          "why": "Selesaikan satu irisan dahulu lalu geser dari kiri ke kanan.",
+          "line": "\\int_0^{#b#}\\int_x^{#a#x}x\\,dy\\,dx"
+        },
+        {
+          "do": "Integralkan terhadap $y$",
+          "skill": "g_rect",
+          "ask": "Apa antiturunan $x$ terhadap $y$?",
+          "why": "Nilai $x$ tetap di sepanjang irisan.",
+          "line": "\\int_x^{#a#x}x\\,dy=[xy]_x^{#a#x}",
+          "a": "x*y"
+        },
+        {
+          "do": "Masukkan batas irisan",
+          "skill": "i_ftc2",
+          "ask": "Berapa hasil integral dalam?",
+          "why": "Kurangi nilai di garis atas dengan nilai di garis bawah.",
+          "line": "x(#a#x)-x(x)=#(a-1)*x**2#",
+          "a": "(a-1)*x**2"
+        },
+        {
+          "do": "Cari antiturunan luar",
+          "skill": "i_ftc2",
+          "ask": "Apa antiturunannya terhadap $x$?",
+          "why": "Naikkan pangkat dua menjadi tiga lalu bagi tiga.",
+          "line": "\\int_0^{#b#}#(a-1)*x**2#\\,dx=\\left[\\frac{(#a#-1)x^3}{3}\\right]_0^{#b#}",
+          "a": "(a-1)*x**3/3"
+        },
+        {
+          "do": "Masukkan batas luar",
+          "skill": "i_ftc2",
+          "ask": "Berapa nilai integralnya?",
+          "why": "Batas bawah nol membuat suku kedua nol.",
+          "line": "\\frac{(#a#-1)#b#^3}{3}-0=#(a-1)*b**3/3#",
+          "a": "(a-1)*b**3/3"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      }
+    }
+  ]
+}

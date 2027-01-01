@@ -1,0 +1,103 @@
+{
+  "owner": "m_r1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Elips $9x^2-#18*h#x+25y^2-#50*k#y=#225-9*h**2-25*k**2#$ punya dua fokus. Berapa jarak dari $(0,0)$ ke fokus yang lebih kanan?",
+      "ans": "sqrt((h+4)**2+k**2)",
+      "bad": {
+        "sqrt((h+5)**2+k**2)": [
+          "r_conic_std",
+          "Itu jarak ke puncak kanan. Untuk fokus, pakai selisih kuadrat kedua setengah sumbu.",
+          [
+            "r_conic_trans",
+            "b_q_csq",
+            "c_dist"
+          ]
+        ],
+        "sqrt((h-4)**2+k**2)": [
+          "r_conic_trans",
+          "Itu jarak ke fokus kiri. Untuk fokus kanan, tambahkan jarak fokus ke nilai $x$ pusat.",
+          [
+            "r_conic_std",
+            "b_q_csq",
+            "c_dist"
+          ]
+        ],
+        "(h+4)**2+k**2": [
+          "c_dist",
+          "Kedua selisih koordinat sudah dikuadratkan. Ambil akar jumlahnya untuk mencari jarak.",
+          [
+            "r_conic_trans",
+            "b_q_csq",
+            "r_conic_std"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Keluarkan koefisien kuadrat",
+          "skill": "b_q_csq",
+          "ask": "Berapa koefisien linear di dalam kurung?",
+          "why": "Bagi tiap suku linear dengan koefisien kuadrat pasangannya.",
+          "line": "9(x^2-#2*h#x)+25(y^2-#2*k#y)=#225-9*h**2-25*k**2#"
+        },
+        {
+          "do": "Lengkapi kedua kuadrat",
+          "skill": "b_q_csq",
+          "ask": "Berapa yang ditambahkan ke ruas kanan?",
+          "why": "Tambahkan $9\\cdot #h#^2+25\\cdot #k#^2$ ke kedua ruas agar tiap kurung menjadi kuadrat sempurna.",
+          "line": "9(x-#h#)^2+25(y-#k#)^2=225"
+        },
+        {
+          "do": "Baca pusat elips",
+          "skill": "r_conic_trans",
+          "ask": "Apa bentuk bakunya setelah dibagi ruas kanan?",
+          "why": "Pusatnya $(#h#,#k#)$. Penyebut lebih besar ada di bawah suku $x$, jadi sumbu panjangnya mendatar.",
+          "line": "\\frac{(x-#h#)^2}{25}+\\frac{(y-#k#)^2}{9}=1"
+        },
+        {
+          "do": "Cari jarak fokus",
+          "skill": "r_conic_std",
+          "ask": "Berapa jarak pusat ke tiap fokus?",
+          "why": "Untuk elips, kuadrat jarak ini sama dengan selisih kuadrat kedua setengah sumbu.",
+          "line": "c=\\sqrt{25-9}=4",
+          "a": "4",
+          "l": "c ="
+        },
+        {
+          "do": "Geser ke kanan",
+          "skill": "r_conic_trans",
+          "ask": "Di mana fokus kanan?",
+          "why": "Dari pusat, geser empat satuan sepanjang sumbu panjang.",
+          "line": "F=(#h#+4,#k#)=(#h+4#,#k#)"
+        },
+        {
+          "do": "Hitung jarak",
+          "skill": "c_dist",
+          "ask": "Berapa jarak fokus itu dari titik asal?",
+          "why": "Selisih koordinat menjadi dua sisi siku-siku dalam teorema Pythagoras.",
+          "line": "d=\\sqrt{(#h+4#-0)^2+(#k#-0)^2}=#sqrt((h+4)**2+k**2)#",
+          "a": "sqrt((h+4)**2+k**2)",
+          "l": "d ="
+        }
+      ],
+      "params": {
+        "h": "1..4",
+        "k": "2..4"
+      },
+      "first": {
+        "h": 1,
+        "k": 2
+      },
+      "work": {
+        "vals": {
+          "c": "4",
+          "x_F": "h+4",
+          "y_F": "k",
+          "d": "sqrt((h+4)**2+k**2)"
+        }
+      }
+    }
+  ]
+}

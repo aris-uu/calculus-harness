@@ -1,0 +1,104 @@
+{
+  "owner": "m_k4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\int_0^{#b#}\\dfrac{#a#}{(x+2)(x+3)}\\,dx$?",
+      "ans": "a*log(3*(b+2)/(2*(b+3)))",
+      "bad": {
+        "a*log((b+2)/(b+3))": [
+          "i_ftc2",
+          "Itu nilai di batas atas. Di batas bawah masih ada $#a#\\ln(2/3)$.",
+          [
+            "k_pf_int",
+            "f_pf",
+            "x_ln_int"
+          ]
+        ],
+        "-a*log(3*(b+2)/(2*(b+3)))": [
+          "f_pf",
+          "Cek urutan pecahan. Mengalikan kembali dengan penyebut semula harus memberi pembilang positif.",
+          [
+            "k_pf_int",
+            "x_ln_int",
+            "i_ftc2"
+          ]
+        ],
+        "a*((b+2)/(b+3)-2/3)": [
+          "x_ln_int",
+          "Rasio di kedua batas sudah pas. Selisih dua logaritma menjadi logaritma rasio. Logaritmanya tetap ada.",
+          [
+            "k_pf_int",
+            "i_ftc2",
+            "f_pf"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Cari pembilang pecahan",
+          "skill": "f_pf",
+          "ask": "Persamaan apa yang didapat setelah penyebut dihilangkan?",
+          "why": "Pakai $A$ untuk penyebut $x+2$ dan $B$ untuk $x+3$.",
+          "line": "#a#=A(x+3)+B(x+2)"
+        },
+        {
+          "do": "Masukkan akar faktor",
+          "skill": "f_pf",
+          "ask": "Nilai $x$ mana yang menghapus satu suku?",
+          "why": "Setiap akar membuat salah satu faktor nol.",
+          "line": "x=-2\\Rightarrow A=#a#,\\quad x=-3\\Rightarrow B=-#a#"
+        },
+        {
+          "do": "Pisahkan integral",
+          "skill": "k_pf_int",
+          "ask": "Bagaimana bentuk integral setelah dipecah?",
+          "why": "Kedua pecahan punya pengali yang sama besar dengan tanda berlawanan.",
+          "line": "#a#\\int_0^{#b#}\\left(\\frac1{x+2}-\\frac1{x+3}\\right)dx"
+        },
+        {
+          "do": "Cari antiturunan",
+          "skill": "x_ln_int",
+          "ask": "Bagaimana menggabungkan kedua logaritma?",
+          "why": "Kedua penyebut positif di seluruh selang. Selisih logaritma memberi logaritma hasil bagi.",
+          "line": "F(x)=#a#\\ln\\frac{x+2}{x+3}",
+          "a": "a*log((x+2)/(x+3))",
+          "l": "F(x) ="
+        },
+        {
+          "do": "Masukkan batas",
+          "skill": "i_ftc2",
+          "ask": "Berapa nilai di tiap batas?",
+          "why": "Kurangi nilai di batas atas dengan nilai di nol.",
+          "line": "#a#\\left(\\ln\\frac{#b+2#}{#b+3#}-\\ln\\frac23\\right)"
+        },
+        {
+          "do": "Gabungkan logaritma",
+          "skill": "x_ln_int",
+          "ask": "Berapa nilai integralnya?",
+          "why": "Bagi pecahan pertama dengan $2/3$.",
+          "a": "a*log(3*(b+2)/(2*(b+3)))"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..3"
+      },
+      "first": {
+        "a": 2,
+        "b": 1
+      },
+      "work": {
+        "integral": [
+          "a/((x+2)*(x+3))",
+          "x",
+          "0",
+          "b"
+        ],
+        "vals": {
+          "F(x)": "a*log((x+2)/(x+3))"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "owner": "m_g2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tukar urutan integrasi pada $\\displaystyle\\int_0^{#a#}\\int_y^{#a#} #b#e^{x^2/#a**2#}\\,dx\\,dy$. Berapa nilainya?",
+      "ans": "a**2*b*(exp(1)-1)/2",
+      "bad": {
+        "a**2*b*(exp(1)-1)": [
+          "i_sub_def",
+          "Batas baru sudah cocok. Dari $u=x^2/#a**2#$, cek faktor dua pada $du$.",
+          [
+            "g_reverse",
+            "g_region",
+            "x_exp_int"
+          ]
+        ],
+        "a**2*b*exp(1)/2": [
+          "x_exp_int",
+          "Batas atas sudah masuk. Berapa $e^0$ di batas bawah?",
+          [
+            "g_reverse",
+            "i_sub_def"
+          ]
+        ],
+        "a**2*b*(1-exp(1))/2": [
+          "g_reverse",
+          "Setelah ditukar, $y$ bergerak dari sumbu-$x$ ke garis $y=x$. Cek urutan batasnya.",
+          [
+            "g_region",
+            "i_sub_def",
+            "x_exp_int"
+          ]
+        ]
+      },
+      "labels": [
+        "$I =$"
+      ],
+      "steps": [
+        {
+          "do": "Baca daerah asal",
+          "skill": "g_region",
+          "ask": "Apa hubungan $x$ dan $y$?",
+          "why": "Batas bawah untuk $x$ adalah $y$, jadi $x$ setidaknya sebesar $y$.",
+          "line": "0\\le y\\le x\\le #a#"
+        },
+        {
+          "do": "Tukar urutan",
+          "skill": "g_reverse",
+          "ask": "Bagaimana bentuk integral jika $y$ dihitung dahulu?",
+          "why": "Untuk tiap $x$, irisan tegak berakhir di $y=x$.",
+          "line": "I=\\int_0^{#a#}\\int_0^x #b#e^{x^2/#a**2#}\\,dy\\,dx"
+        },
+        {
+          "do": "Hitung integral dalam",
+          "skill": "g_region",
+          "ask": "Faktor apa yang muncul dari batas $y$?",
+          "why": "Eksponensial tetap sepanjang irisan yang panjangnya $x$.",
+          "line": "I=#b#\\int_0^{#a#}x e^{x^2/#a**2#}\\,dx"
+        },
+        {
+          "do": "Ganti variabel",
+          "skill": "i_sub_def",
+          "ask": "Bagaimana menulis $x\\,dx$ dalam $du$?",
+          "why": "Turunan pangkat pada eksponensial adalah $2x/#a**2#$.",
+          "line": "u=\\frac{x^2}{#a**2#},\\quad x\\,dx=\\frac{#a**2#}{2}\\,du"
+        },
+        {
+          "do": "Ganti kedua batas",
+          "skill": "i_sub_def",
+          "ask": "Apa integral dalam variabel baru?",
+          "why": "Batas $x=0$ memberi $u=0$ dan $x=#a#$ memberi $u=1$.",
+          "line": "I=\\frac{#a**2*b#}{2}\\int_0^1e^u\\,du"
+        },
+        {
+          "do": "Cari antiturunan",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunan $e^u$?",
+          "why": "Turunan $e^u$ sama dengan dirinya.",
+          "line": "I=\\frac{#a**2*b#}{2}[e^u]_0^1",
+          "a": "exp(u)"
+        },
+        {
+          "do": "Masukkan batas",
+          "skill": "x_exp_int",
+          "ask": "Berapa hasilnya?",
+          "why": "Nilai eksponensial di nol adalah satu.",
+          "line": "I=\\frac{#a**2*b#}{2}(e^1-e^0)=#a**2*b/2#(e-1)",
+          "a": "a**2*b*(exp(1)-1)/2"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      }
+    }
+  ]
+}

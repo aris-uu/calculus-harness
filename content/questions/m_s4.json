@@ -1,0 +1,99 @@
+{
+  "owner": "m_s4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Polinom Maclaurin derajat dua dipakai untuk menghampiri $f(x)=e^{-#a#x}$ di $x=1/#b#$. Gunakan nilai maksimum $|f^{(3)}(x)|$ dari $x=0$ sampai $x=1/#b#$. Berapa batas atas galat mutlak menurut rumus Lagrange?",
+      "ans": "a**3/(6*b**3)",
+      "bad": {
+        "a**3/b**3": [
+          "f_fact",
+          "Pangkat tiga sudah pas. Bagi juga dengan faktorial tiga.",
+          [
+            "t_high",
+            "s_taylor_err",
+            "s_taylor"
+          ]
+        ],
+        "a**2/(2*b**2)": [
+          "s_taylor",
+          "Itu besar suku kuadrat. Rumus sisa memakai orde sesudah derajat polinom.",
+          [
+            "s_taylor_err",
+            "t_high",
+            "f_fact"
+          ]
+        ],
+        "a**3*exp(-a/b)/(6*b**3)": [
+          "s_taylor_err",
+          "Itu nilai dari ujung kanan. Di ujung mana nilai mutlak turunan ketiga paling besar?",
+          [
+            "t_high",
+            "f_fact"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Tentukan orde sisa",
+          "skill": "s_taylor",
+          "ask": "Turunan orde berapa yang dipakai untuk sisa?",
+          "why": "Polinom memuat suku sampai derajat dua, jadi rumus sisa memakai orde berikutnya.",
+          "line": "2+1=3",
+          "a": "3"
+        },
+        {
+          "do": "Turunkan tiga kali",
+          "skill": "t_high",
+          "ask": "Berapa turunan yang diperlukan?",
+          "why": "Setiap kali diturunkan, muncul pengali $-#a#$.",
+          "line": "\\begin{aligned}f'(x)&=-#a#e^{-#a#x}\\\\ f''(x)&=#a**2#e^{-#a#x}\\\\ f'''(x)&=-#a**3#e^{-#a#x}\\end{aligned}",
+          "a": "-a**3*exp(-a*x)",
+          "l": "f'''(x) ="
+        },
+        {
+          "do": "Cari maksimum nilai mutlak",
+          "skill": "s_taylor_err",
+          "ask": "Di mana nilai mutlak turunan ketiga paling besar?",
+          "why": "Eksponensialnya turun dari satu saat $x$ bergerak dari nol ke $1/#b#$.",
+          "line": "M=|f'''(0)|=#a**3#",
+          "a": "a**3",
+          "l": "M ="
+        },
+        {
+          "do": "Hitung faktorial tiga",
+          "skill": "f_fact",
+          "ask": "Berapa pembagi untuk orde tiga?",
+          "why": "Faktorial mengalikan semua bilangan bulat positif sampai tiga.",
+          "line": "1\\cdot2\\cdot3=6",
+          "a": "6"
+        },
+        {
+          "do": "Masukkan jarak dari pusat",
+          "skill": "s_taylor_err",
+          "ask": "Berapa batas atas galat mutlaknya?",
+          "why": "Kalikan maksimum tadi dengan pangkat tiga jarak dari nol lalu bagi dengan faktorial tiga.",
+          "line": "\\left|R_2(1/#b#)\\right|\\le\\frac{#a**3#}{6}\\left(\\frac1{#b#}\\right)^3=#a**3/(6*b**3)#",
+          "a": "a**3/(6*b**3)"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "9..12"
+      },
+      "first": {
+        "a": 2,
+        "b": 9
+      },
+      "work": {
+        "vals": {
+          "f(x)": "exp(-a*x)",
+          "f'(x)": "-a*exp(-a*x)",
+          "f''(x)": "a**2*exp(-a*x)",
+          "f'''(x)": "-a**3*exp(-a*x)",
+          "M": "a**3"
+        }
+      }
+    }
+  ]
+}

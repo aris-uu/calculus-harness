@@ -1,0 +1,87 @@
+{
+  "owner": "m_v1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Bidang melalui $A=(1,2,#b#)$, $B=(2,#a+2#,#b#)$ dan $C=(1,3,#b+2#)$. Gunakan normal $\\mathbf n=\\overrightarrow{AB}\\times\\overrightarrow{AC}$. Berapa $d$ pada persamaan $\\mathbf n\\cdot(x,y,z)=d$?",
+      "ans": "2*a-4+b",
+      "bad": {
+        "2*a+4+b": [
+          "v_cross",
+          "Cek tanda komponen kedua. Minor itu perlu diberi tanda minus.",
+          [
+            "v_dot3",
+            "f_det"
+          ]
+        ],
+        "2*a+b": [
+          "v_dot3",
+          "Komponen kedua titik $A$ juga ikut dalam hasil kali titik. Berapa $(-2)\\cdot2$?",
+          [
+            "v_cross",
+            "f_det"
+          ]
+        ],
+        "4-2*a-b": [
+          "v_plane",
+          "Itu konstanta jika semua suku ada di kiri. Apa tandanya setelah dipindah ke kanan?",
+          [
+            "v_cross",
+            "v_dot3",
+            "f_det"
+          ]
+        ]
+      },
+      "labels": [
+        "$d =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari dua arah",
+          "skill": "v_cross",
+          "ask": "Apa dua vektor dari $A$?",
+          "why": "Kurangi tiap koordinat titik akhir dengan koordinat awal.",
+          "line": "\\overrightarrow{AB}=(1,#a#,0),\\quad\\overrightarrow{AC}=(0,1,2)"
+        },
+        {
+          "do": "Hitung minor kedua",
+          "skill": "f_det",
+          "ask": "Berapa determinan setelah kolom kedua dicoret?",
+          "why": "Kolom yang tersisa memuat komponen pertama dan ketiga.",
+          "line": "M_2=1\\cdot2-0\\cdot0=2",
+          "a": "2"
+        },
+        {
+          "do": "Susun normal",
+          "skill": "v_cross",
+          "ask": "Bagaimana tanda ketiga komponen?",
+          "why": "Urutan tanda pada hasil kali silang adalah $+,-,+$.",
+          "line": "\\mathbf n=(#a#\\cdot2,-M_2,1\\cdot1-#a#\\cdot0)"
+        },
+        {
+          "do": "Masukkan titik bidang",
+          "skill": "v_plane",
+          "ask": "Titik mana yang bisa dipakai?",
+          "why": "Setiap titik pada bidang memenuhi persamaannya.",
+          "line": "d=(#2*a#,-2,1)\\cdot(1,2,#b#)"
+        },
+        {
+          "do": "Kalikan lalu jumlahkan",
+          "skill": "v_dot3",
+          "ask": "Berapa nilai $d$?",
+          "why": "Kalikan komponen yang seposisi lalu jumlahkan.",
+          "line": "d=#2*a#-2\\cdot2+#b#=#2*a-4+b#",
+          "a": "2*a-4+b"
+        }
+      ],
+      "params": {
+        "a": "3..5",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 3,
+        "b": 2
+      }
+    }
+  ]
+}

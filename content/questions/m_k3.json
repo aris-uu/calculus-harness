@@ -1,0 +1,113 @@
+{
+  "owner": "m_k3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\int_0^{\\pi/2}(#a#\\sin^2 x+#b#\\sin^3 x)\\,dx$?",
+      "ans": "a*pi/4+2*b/3",
+      "bad": {
+        "a*pi/2+2*b/3": [
+          "d_half",
+          "Bagian pangkat tiga sudah pas. Cek pembagi dua dalam rumus penurun pangkat.",
+          [
+            "k_trig_odd",
+            "k_trig_even",
+            "i_ftc2"
+          ]
+        ],
+        "a*pi/4+4*b/3": [
+          "k_trig_odd",
+          "Bagian genap sudah pas. Saat menyisihkan satu sinus, cek tanda di $1-\\cos^2 x$.",
+          [
+            "k_trig_even",
+            "i_ftc2",
+            "d_half"
+          ]
+        ],
+        "a*pi/4": [
+          "i_ftc2",
+          "Itu bagian genap. Di batas bawah, $\\cos 0=1$, jadi bagian ganjil juga punya nilai.",
+          [
+            "k_trig_even",
+            "d_half"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan pangkat genap",
+          "skill": "d_half",
+          "ask": "Bagaimana menulis kuadrat sinus memakai sudut ganda?",
+          "why": "Pindahkan suku pada $\\cos 2x=1-2\\sin^2 x$ lalu bagi dua.",
+          "line": "\\sin^2 x=\\frac{1-\\cos 2x}{2}",
+          "a": "(1-cos(2*x))/2"
+        },
+        {
+          "do": "Integralkan bagian genap",
+          "skill": "k_trig_even",
+          "ask": "Berapa integral kuadrat sinus tanpa pengali?",
+          "why": "Sinus sudut ganda nol di kedua batas.",
+          "line": "\\left[\\frac x2-\\frac{\\sin 2x}{4}\\right]_0^{\\pi/2}=\\frac\\pi4",
+          "a": "pi/4"
+        },
+        {
+          "do": "Sisihkan satu sinus",
+          "skill": "k_trig_odd",
+          "ask": "Faktor mana yang cocok dengan turunan kosinus?",
+          "why": "Ganti dua faktor sinus dengan identitas Pythagoras.",
+          "line": "\\sin^3 x=(1-\\cos^2 x)\\sin x",
+          "a": "(1-cos(x)**2)*sin(x)"
+        },
+        {
+          "do": "Ganti dengan kosinus",
+          "skill": "k_trig_odd",
+          "ask": "Apa pengganti $\\sin x\\,dx$?",
+          "why": "Batas $u$ berubah dari satu ke nol. Tanda minus membalik urutannya.",
+          "line": "u=\\cos x,\\quad du=-\\sin x\\,dx",
+          "a": "cos(x)",
+          "l": "u ="
+        },
+        {
+          "do": "Integralkan bagian ganjil",
+          "skill": "k_trig_odd",
+          "ask": "Apa antiturunan polinom ini?",
+          "why": "Pangkat dua naik menjadi tiga lalu koefisiennya dibagi tiga.",
+          "line": "\\int_0^1(1-u^2)\\,du=\\left[u-\\frac{u^3}3\\right]_0^1",
+          "a": "u-u**3/3"
+        },
+        {
+          "do": "Masukkan batas",
+          "skill": "i_ftc2",
+          "ask": "Berapa nilai bagian ganjil tanpa pengali?",
+          "why": "Kedua suku nol saat $u=0$.",
+          "line": "1-\\frac13-0=\\frac23",
+          "a": "2/3"
+        },
+        {
+          "do": "Jumlahkan kedua bagian",
+          "skill": "i_ftc2",
+          "ask": "Berapa nilai integral semula?",
+          "why": "Setiap bagian dikali koefisiennya di soal.",
+          "line": "#a#\\cdot\\frac\\pi4+#b#\\cdot\\frac23=#a*pi/4+2*b/3#",
+          "a": "a*pi/4+2*b/3"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "2..4"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      },
+      "work": {
+        "integral": [
+          "a*sin(x)**2+b*sin(x)**3",
+          "x",
+          "0",
+          "pi/2"
+        ]
+      }
+    }
+  ]
+}

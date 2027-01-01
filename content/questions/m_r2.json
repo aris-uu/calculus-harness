@@ -1,0 +1,106 @@
+{
+  "owner": "m_r2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Kurva diberikan oleh $x=t^2+t$ dan $y=#a#t^2$. Berapa $\\dfrac{d^2y}{dx^2}$ saat $t=#b#$?",
+      "ans": "2*a/(2*b+1)**3",
+      "bad": {
+        "2*a/(2*b+1)**2": [
+          "r_param_d2",
+          "Itu turunan kemiringan terhadap $t$. Bagi sekali lagi dengan $dx/dt$.",
+          [
+            "r_param_tan",
+            "t_pow",
+            "t_quot"
+          ]
+        ],
+        "-2*a/(2*b+1)**3": [
+          "t_quot",
+          "Penyebut sudah pas. Di pembilang aturan hasil bagi, suku mana yang dikurangkan?",
+          [
+            "r_param_tan",
+            "t_pow",
+            "r_param_d2"
+          ]
+        ],
+        "2*a/(2*b)**3": [
+          "t_pow",
+          "Cek turunan $t^2+t$. Suku $t$ juga punya turunan.",
+          [
+            "r_param_tan",
+            "r_param_d2",
+            "t_quot"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Turunkan kedua koordinat",
+          "skill": "t_pow",
+          "ask": "Apa turunan tiap koordinat terhadap $t$?",
+          "why": "Pangkat dua menjadi pengali dan turunan $t$ adalah satu.",
+          "line": "x'(t)=2t+1,\\quad y'(t)=#2*a#t"
+        },
+        {
+          "do": "Cari kemiringan",
+          "skill": "r_param_tan",
+          "ask": "Bagaimana menghitung kemiringan dari dua turunan tadi?",
+          "why": "Bagi perubahan $y$ dengan perubahan $x$ untuk selang parameter yang sama.",
+          "line": "m(t)=\\frac{dy}{dx}=\\frac{#2*a#t}{2t+1}",
+          "a": "2*a*t/(2*t+1)",
+          "l": "m(t) ="
+        },
+        {
+          "do": "Turunkan hasil bagi",
+          "skill": "t_quot",
+          "ask": "Bagaimana bentuk turunan kemiringan terhadap $t$?",
+          "why": "Kalikan turunan pembilang dengan penyebut lalu kurangi hasil kali pembilang dengan turunan penyebut.",
+          "line": "m'(t)=\\frac{#2*a#(2t+1)-#2*a#t\\cdot2}{(2t+1)^2}"
+        },
+        {
+          "do": "Sederhanakan pembilang",
+          "skill": "t_quot",
+          "ask": "Apa yang tersisa setelah suku linear dicoret?",
+          "why": "Kedua suku yang memuat $t$ sama besar dan berlawanan tanda.",
+          "a": "2*a/(2*t+1)**2",
+          "l": "m'(t) ="
+        },
+        {
+          "do": "Turunkan terhadap $x$",
+          "skill": "r_param_d2",
+          "ask": "Pembagi apa yang mengubah turunan terhadap $t$ menjadi turunan terhadap $x$?",
+          "why": "Setiap kali menurunkan terhadap $x$, bagi turunan terhadap $t$ dengan $x'(t)$.",
+          "line": "\\frac{d^2y}{dx^2}=\\frac{m'(t)}{x'(t)}=\\frac{#2*a#}{(2t+1)^3}",
+          "a": "2*a/(2*t+1)**3"
+        },
+        {
+          "do": "Masukkan parameter",
+          "skill": "r_param_d2",
+          "ask": "Berapa nilai turunan kedua di titik itu?",
+          "why": "Saat $t=#b#$, nilai $x'(t)$ adalah $#2*b+1#$ dan tidak nol.",
+          "line": "\\frac{#2*a#}{(2\\cdot #b#+1)^3}=#2*a/(2*b+1)**3#",
+          "a": "2*a/(2*b+1)**3"
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "1..3"
+      },
+      "first": {
+        "a": 2,
+        "b": 1
+      },
+      "work": {
+        "vals": {
+          "x(t)": "t**2+t",
+          "x'(t)": "2*t+1",
+          "y(t)": "a*t**2",
+          "y'(t)": "2*a*t",
+          "m(t)": "2*a*t/(2*t+1)",
+          "m'(t)": "2*a/(2*t+1)**2"
+        }
+      }
+    }
+  ]
+}

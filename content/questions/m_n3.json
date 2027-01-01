@@ -1,0 +1,96 @@
+{
+  "owner": "m_n3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Tabung pejal $T$ berjari-jari $3$ dan tinggi $#b#$ bersumbu $z$. Medan vektornya $\\mathbf F=(#a#x,2y,3z)$. Berapa fluks keluar melalui seluruh permukaan tabung, termasuk alas dan tutupnya?",
+      "ans": "9*pi*b*(a+5)",
+      "bad": {
+        "-9*pi*b*(a+5)": [
+          "n_surf",
+          "Besar fluksnya cocok. Tanda minus membalik normal keluar menjadi normal masuk.",
+          [
+            "n_gauss",
+            "n_field",
+            "g_cyl_sph"
+          ]
+        ],
+        "3*pi*b*(a+5)": [
+          "g_cyl_sph",
+          "Divergensinya cocok. Cek pangkat jari-jari pada luas alas.",
+          [
+            "n_gauss",
+            "n_field"
+          ]
+        ],
+        "9*pi*b*(a+2)": [
+          "n_field",
+          "Bagian dari $x$ dan $y$ sudah ada. Berapa turunan $3z$ terhadap $z$?",
+          [
+            "n_gauss",
+            "n_surf",
+            "g_cyl_sph"
+          ]
+        ]
+      },
+      "labels": [
+        "$\\Phi =$"
+      ],
+      "steps": [
+        {
+          "do": "Pilih normal keluar",
+          "skill": "n_surf",
+          "ask": "Bagaimana menulis fluks seluruh permukaan?",
+          "why": "Pada batas $\\partial T$, vektor satuan $\\mathbf n$ mengarah keluar, termasuk ke bawah pada alas.",
+          "line": "\\Phi=\\iint_{\\partial T}\\mathbf F\\cdot\\mathbf n\\,dS"
+        },
+        {
+          "do": "Gunakan teorema Gauss",
+          "skill": "n_gauss",
+          "ask": "Integral volume apa yang sama dengan fluks ini?",
+          "why": "Permukaan tertutup dan medan punya turunan kontinu di seluruh tabung.",
+          "line": "\\Phi=\\iiint_T\\nabla\\cdot\\mathbf F\\,dV"
+        },
+        {
+          "do": "Hitung divergensi",
+          "skill": "n_field",
+          "ask": "Berapa jumlah turunan tiap komponen terhadap koordinatnya?",
+          "why": "Turunkan komponen pertama terhadap $x$, kedua terhadap $y$, dan ketiga terhadap $z$.",
+          "line": "\\nabla\\cdot\\mathbf F=#a#+2+3=#a+5#",
+          "a": "a+5"
+        },
+        {
+          "do": "Keluarkan konstanta",
+          "skill": "n_gauss",
+          "ask": "Faktor mana yang bisa dikeluarkan?",
+          "why": "Divergensi tetap di seluruh tabung.",
+          "line": "\\Phi=#a+5#\\iiint_T 1\\,dV"
+        },
+        {
+          "do": "Hitung volume tabung",
+          "skill": "g_cyl_sph",
+          "ask": "Berapa volume daerah tertutup itu?",
+          "why": "Luas setiap irisan mendatar sama dengan luas alas.",
+          "line": "\\iiint_T1\\,dV=\\pi\\cdot3^2\\cdot#b#=#9*pi*b#",
+          "a": "9*pi*b"
+        },
+        {
+          "do": "Hitung fluks keluar",
+          "skill": "n_gauss",
+          "ask": "Berapa fluks keluarnya?",
+          "why": "Kalikan divergensi tetap dengan volume.",
+          "line": "\\Phi=#a+5#\\cdot#9*pi*b#=#9*pi*b*(a+5)#",
+          "a": "9*pi*b*(a+5)"
+        }
+      ],
+      "params": {
+        "a": "4..6",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 4,
+        "b": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "owner": "m_s2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jari-jari kekonvergenan $\\displaystyle\\sum_{n=1}^\\infty\\binom{2n}{n}\\dfrac{(x-#a#)^n}{#b#^n}$?",
+      "ans": "b/4",
+      "bad": {
+        "4/b": [
+          "s_pow_roc",
+          "Itu pengali jarak dalam limit rasio. Berapa jarak saat rasionya satu?",
+          [
+            "s_ratio",
+            "l_atinf",
+            "f_fact"
+          ]
+        ],
+        "a+b/4": [
+          "s_pow_roc",
+          "Itu ujung kanan selang. Ukur jaraknya dari pusat $#a#$.",
+          [
+            "s_ratio",
+            "l_atinf",
+            "f_fact"
+          ]
+        ],
+        "b/2": [
+          "f_fact",
+          "Cek dua faktor baru di pembilang. Saat $n$ naik satu, $2n$ naik dua.",
+          [
+            "s_ratio",
+            "l_atinf"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Uraikan koefisien binomial",
+          "skill": "f_fact",
+          "ask": "Bagaimana menulis koefisien ini dengan faktorial?",
+          "why": "Huruf $F_n$ di sini berarti faktorial dari $n$. Kedua faktorial di penyebut sama.",
+          "line": "\\binom{2n}n=\\frac{F_{2n}}{F_n^2},\\quad F_n=1\\cdot2\\cdots n"
+        },
+        {
+          "do": "Coret faktor yang sama",
+          "skill": "f_fact",
+          "ask": "Faktor apa yang baru saat indeks naik satu?",
+          "why": "Pembilang mendapat dua faktor baru. Tiap faktorial di bawah mendapat satu.",
+          "line": "\\frac{\\binom{2n+2}{n+1}}{\\binom{2n}n}=\\frac{(2n+2)(2n+1)}{(n+1)^2}"
+        },
+        {
+          "do": "Bentuk rasio mutlak",
+          "skill": "s_ratio",
+          "ask": "Untuk suku $u_n$, apa rasio saat $x\\ne #a#$?",
+          "why": "Satu faktor $n+1$ bisa dicoret. Di pusat, semua suku nol.",
+          "line": "\\left|\\frac{u_{n+1}}{u_n}\\right|=\\frac{2(2n+1)}{n+1}\\frac{|x-#a#|}{#b#}"
+        },
+        {
+          "do": "Bagi dengan indeks",
+          "skill": "l_atinf",
+          "ask": "Berapa limit faktor yang memuat $n$?",
+          "why": "Suku $1/n$ menuju nol.",
+          "line": "\\lim_{n\\to\\infty}\\frac{2(2+1/n)}{1+1/n}=4",
+          "a": "4"
+        },
+        {
+          "do": "Terapkan uji rasio",
+          "skill": "s_ratio",
+          "ask": "Kapan limit rasio kurang dari satu?",
+          "why": "Deret konvergen jika limit rasio kurang dari satu dan divergen jika lebih dari satu.",
+          "line": "\\frac{4|x-#a#|}{#b#}<1\\iff |x-#a#|<\\frac{#b#}4"
+        },
+        {
+          "do": "Baca jari-jari",
+          "skill": "s_pow_roc",
+          "ask": "Berapa jarak dari pusat ke ujung selang?",
+          "why": "Status kedua ujung selang tidak mengubah jari-jari.",
+          "a": "b/4",
+          "l": "R ="
+        }
+      ],
+      "params": {
+        "a": "5..7",
+        "b": "5..8"
+      },
+      "first": {
+        "a": 5,
+        "b": 5
+      },
+      "work": {
+        "vals": {
+          "R": "b/4",
+          "L": "4*Abs(x-a)/b"
+        }
+      }
+    }
+  ]
+}

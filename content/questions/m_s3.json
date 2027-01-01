@@ -1,0 +1,103 @@
+{
+  "owner": "m_s3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Misalkan $F(x)=\\displaystyle\\int_0^x\\dfrac{#a#}{1-#b#t}\\,dt$. Berapa koefisien $x^{#m#}$ dalam deret Maclaurin $F$?",
+      "ans": "a*b**(m-1)/m",
+      "bad": {
+        "a*b**(m-1)": [
+          "p_anti",
+          "Indeksnya sudah pas. Setelah pangkat naik, bagi juga dengan pangkat baru.",
+          [
+            "s_pow_ops",
+            "f_geo_inf"
+          ]
+        ],
+        "a*b**m/(m+1)": [
+          "s_pow_ops",
+          "Itu koefisien $x^{#m+1#}$. Pangkat berapa yang menjadi $#m#$ setelah diintegralkan?",
+          [
+            "p_anti",
+            "f_geo_inf"
+          ]
+        ],
+        "a/(m*b**(m-1))": [
+          "f_geo_inf",
+          "Pangkat dan pembagi sudah pas. Rasio geometri di sini $#b#t$, jadi tiap suku dikali $#b#t$.",
+          [
+            "s_pow_ops",
+            "p_anti"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Kenali rasio geometri",
+          "skill": "f_geo_inf",
+          "ask": "Apa rasio deret geometri ini?",
+          "why": "Gunakan deret geometri dengan suku pertama $#a#$ dan rasio $#b#t$ jika $|#b#t|<1$.",
+          "line": "\\frac{#a#}{1-#b#t}=#a#\\sum_{n=0}^\\infty(#b#t)^n",
+          "a": "b*t",
+          "l": "r ="
+        },
+        {
+          "do": "Cari jari-jari",
+          "skill": "s_pow_roc",
+          "ask": "Berapa jari-jari deret itu?",
+          "why": "Bagi kedua ruas $|#b#t|<1$ dengan $#b#$.",
+          "a": "1/b",
+          "l": "R ="
+        },
+        {
+          "do": "Integralkan tiap pangkat",
+          "skill": "p_anti",
+          "ask": "Apa hasil integral pangkat ke-$n$?",
+          "why": "Pangkat naik satu lalu menjadi pembagi. Nilai di batas bawah nol.",
+          "line": "\\int_0^x t^n\\,dt=\\frac{x^{n+1}}{n+1}",
+          "a": "x**(n+1)/(n+1)"
+        },
+        {
+          "do": "Susun deret antiturunan",
+          "skill": "s_pow_ops",
+          "ask": "Apa bentuk deret setelah diintegralkan?",
+          "why": "Di dalam jari-jari tadi kita boleh mengintegralkan suku demi suku.",
+          "line": "F(x)=\\sum_{n=0}^\\infty\\frac{#a#\\cdot #b#^n}{n+1}x^{n+1}"
+        },
+        {
+          "do": "Cocokkan pangkat",
+          "skill": "s_pow_ops",
+          "ask": "Indeks mana yang memberi pangkat yang diminta?",
+          "why": "Pangkat $x$ sekarang satu lebih besar daripada indeksnya.",
+          "line": "n+1=#m#\\Rightarrow n=#m-1#",
+          "a": "m-1",
+          "l": "n ="
+        },
+        {
+          "do": "Hitung koefisien",
+          "skill": "p_anti",
+          "ask": "Berapa pengali pangkat itu?",
+          "why": "Masukkan indeks tadi ke pembilang dan pangkat baru ke penyebut.",
+          "line": "\\frac{#a#\\cdot #b#^{#m-1#}}{#m#}=#a*b**(m-1)/m#",
+          "a": "a*b**(m-1)/m"
+        }
+      ],
+      "params": {
+        "a": "2..3",
+        "b": "2..3",
+        "m": "3..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 2,
+        "m": 3
+      },
+      "work": {
+        "vals": {
+          "R": "1/b",
+          "c": "a*b**(m-1)/m"
+        }
+      }
+    }
+  ]
+}

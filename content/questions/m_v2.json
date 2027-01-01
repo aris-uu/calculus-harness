@@ -1,0 +1,79 @@
+{
+  "owner": "m_v2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Partikel bergerak dengan posisi $\\mathbf r(t)=(#a#t^2,#b#t,t^3)$. Gunakan $\\mathbf r'(1)$ sebagai arah garis singgung. Berapa kelajuan partikel saat $t=1$?",
+      "ans": "sqrt(4*a**2+b**2+9)",
+      "bad": {
+        "4*a**2+b**2+9": [
+          "v_motion",
+          "Itu kuadrat panjang vektor kecepatan. Ambil akarnya untuk mendapat kelajuan.",
+          [
+            "v_vecfn",
+            "t_pow"
+          ]
+        ],
+        "sqrt(a**2+b**2+9)": [
+          "t_pow",
+          "Pada turunan $#a#t^2$, pangkat dua ikut menjadi pengali.",
+          [
+            "v_motion",
+            "v_vecfn"
+          ]
+        ],
+        "sqrt(4*a**2+9)": [
+          "v_vecfn",
+          "Turunan $#b#t$ masih ada. Hanya konstanta yang turunannya nol.",
+          [
+            "v_motion",
+            "t_pow"
+          ]
+        ]
+      },
+      "labels": [
+        "$|\\mathbf v(1)| =$"
+      ],
+      "steps": [
+        {
+          "do": "Turunkan komponen pertama",
+          "skill": "t_pow",
+          "ask": "Berapa turunan koordinat $x$?",
+          "why": "Pangkat jadi pengali lalu berkurang satu.",
+          "line": "x'(t)=#a#\\cdot2t=#2*a#t",
+          "a": "2*a*t"
+        },
+        {
+          "do": "Turunkan komponen lainnya",
+          "skill": "v_vecfn",
+          "ask": "Apa turunan vektor posisi?",
+          "why": "Turunkan tiap koordinat terhadap waktu.",
+          "line": "\\mathbf r'(t)=(#2*a#t,#b#,3t^2)"
+        },
+        {
+          "do": "Cari arah garis singgung",
+          "skill": "v_line3",
+          "ask": "Vektor apa yang menyinggung lintasan saat $t=1$?",
+          "why": "Turunan posisi yang tak nol memberi arah garis singgung.",
+          "line": "\\mathbf r'(1)=(#2*a#,#b#,3)"
+        },
+        {
+          "do": "Hitung panjang vektor",
+          "skill": "v_motion",
+          "ask": "Berapa kelajuannya?",
+          "why": "Vektor singgung tadi adalah kecepatan. Kelajuan adalah panjangnya.",
+          "line": "\\lvert\\mathbf v(1)\\rvert=\\sqrt{#2*a#^2+#b#^2+3^2}=#sqrt(4*a**2+b**2+9)#",
+          "a": "sqrt(4*a**2+b**2+9)"
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 2
+      }
+    }
+  ]
+}

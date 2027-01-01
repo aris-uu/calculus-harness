@@ -1,0 +1,103 @@
+{
+  "owner": "m_s1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa jumlah $\\displaystyle\\sum_{n=1}^\\infty\\left(\\dfrac{#a#}{n(n+1)}+\\dfrac1{#b#^n}\\right)$?",
+      "ans": "a+1/(b-1)",
+      "bad": {
+        "a+b/(b-1)": [
+          "f_geo_inf",
+          "Bagian teleskopik sudah pas. Suku geometri pertama memakai $n=1$, jadi nilainya $1/#b#$.",
+          [
+            "f_pf",
+            "s_series",
+            "s_seq_lim"
+          ]
+        ],
+        "a+1/b": [
+          "f_geo_inf",
+          "Bagian teleskopik sudah pas. Bagian geometri masih punya suku setelah $1/#b#$.",
+          [
+            "f_pf",
+            "s_series",
+            "s_seq_lim"
+          ]
+        ],
+        "a/2+1/(b-1)": [
+          "s_series",
+          "Itu baru suku pertama dari bagian teleskopik. Tulis tiga suku untuk melihat mana yang saling menghapus.",
+          [
+            "f_pf",
+            "f_geo_inf"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Pisahkan kedua deret",
+          "skill": "s_series",
+          "ask": "Bagian mana yang punya rasio tetap?",
+          "why": "Bagian kedua geometri. Kita bisa menjumlahkan hasilnya setelah keduanya terbukti konvergen.",
+          "line": "T=\\sum_{n=1}^\\infty\\frac{#a#}{n(n+1)},\\quad G=\\sum_{n=1}^\\infty\\frac1{#b#^n}"
+        },
+        {
+          "do": "Pecah suku pertama",
+          "skill": "f_pf",
+          "ask": "Apa dua pecahan dengan penyebut berurutan?",
+          "why": "Jika disamakan penyebutnya, pembilangnya $#a#(n+1)-#a#n$.",
+          "line": "\\frac{#a#}{n(n+1)}=\\frac{#a#}n-\\frac{#a#}{n+1}",
+          "a": "a/n-a/(n+1)"
+        },
+        {
+          "do": "Jumlahkan sampai indeks $N$",
+          "skill": "s_series",
+          "ask": "Suku mana yang tersisa setelah dicoret?",
+          "why": "Setiap suku negatif kecuali yang terakhir punya pasangan positif di suku berikutnya.",
+          "line": "T_N=#a#\\left(1-\\frac12+\\frac12-\\frac13+\\cdots+\\frac1N-\\frac1{N+1}\\right)"
+        },
+        {
+          "do": "Ambil limit jumlah parsial",
+          "skill": "s_seq_lim",
+          "ask": "Berapa limit bagian teleskopik?",
+          "why": "Penyebut suku terakhir terus membesar, jadi suku itu menuju nol.",
+          "line": "T=\\lim_{N\\to\\infty}#a#\\left(1-\\frac1{N+1}\\right)=#a#",
+          "a": "a",
+          "l": "T ="
+        },
+        {
+          "do": "Jumlahkan deret geometri",
+          "skill": "f_geo_inf",
+          "ask": "Berapa jumlah bagian geometri?",
+          "why": "Suku pertama dan rasionya sama, yaitu $1/#b#$. Rasionya kurang dari satu.",
+          "line": "G=\\frac{1/#b#}{1-1/#b#}=#1/(b-1)#",
+          "a": "1/(b-1)",
+          "l": "G ="
+        },
+        {
+          "do": "Jumlahkan kedua hasil",
+          "skill": "s_series",
+          "ask": "Berapa jumlah deret semula?",
+          "why": "Kedua jumlah berhingga, jadi kita bisa menambahkannya.",
+          "a": "a+1/(b-1)",
+          "l": "T+G ="
+        }
+      ],
+      "params": {
+        "a": "2..5",
+        "b": "3..5"
+      },
+      "first": {
+        "a": 2,
+        "b": 3
+      },
+      "work": {
+        "vals": {
+          "T": "a",
+          "G": "1/(b-1)",
+          "S": "a+1/(b-1)"
+        }
+      }
+    }
+  ]
+}

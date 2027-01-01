@@ -1,0 +1,96 @@
+{
+  "owner": "m_u3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Diketahui $z=x^2+#b#y$, dengan $x=1+\\sin(#a#t)$ dan $y=\\sin t$. Berapa $\\dfrac{dz}{dt}$ saat $t=0$?",
+      "ans": "2*a+b",
+      "bad": {
+        "2+b": [
+          "t_chain",
+          "Turunan sinusnya cocok. Kalikan juga dengan turunan $#a#t$.",
+          [
+            "u_chain2",
+            "t_sincos"
+          ]
+        ],
+        "2*a": [
+          "u_chain2",
+          "Perubahan lewat $x$ sudah masuk. Nilai $y$ nol saat itu, tetapi bagaimana dengan turunannya?",
+          [
+            "u_partial",
+            "t_chain",
+            "t_sincos"
+          ]
+        ],
+        "a+b": [
+          "u_partial",
+          "Cek turunan $x^2$ di $x=1$. Berapa faktor yang mengalikan $x'$?",
+          [
+            "u_chain2",
+            "t_chain",
+            "t_sincos"
+          ]
+        ]
+      },
+      "labels": [
+        "$z'(0) =$"
+      ],
+      "steps": [
+        {
+          "do": "Cari titik awal",
+          "skill": "t_sincos",
+          "ask": "Berapa $x$ dan $y$ saat $t=0$?",
+          "why": "Kedua sinus bernilai nol.",
+          "line": "x(0)=1+\\sin 0=1,\\quad y(0)=0"
+        },
+        {
+          "do": "Cari turunan parsial",
+          "skill": "u_partial",
+          "ask": "Bagaimana $z$ berubah terhadap tiap variabel?",
+          "why": "Tahan variabel lainnya saat menurunkan.",
+          "line": "z_x=2x,\\quad z_y=#b#"
+        },
+        {
+          "do": "Turunkan sinus sederhana",
+          "skill": "t_sincos",
+          "ask": "Berapa laju perubahan $y$ saat itu?",
+          "why": "Turunan sinus adalah kosinus.",
+          "line": "y'(0)=\\cos 0=1",
+          "a": "1"
+        },
+        {
+          "do": "Turunkan sinus majemuk",
+          "skill": "t_chain",
+          "ask": "Berapa laju perubahan $x$ saat itu?",
+          "why": "Turunan masukan $#a#t$ menjadi pengali kosinus.",
+          "line": "x'(0)=#a#\\cos 0=#a#",
+          "a": "a"
+        },
+        {
+          "do": "Gabungkan kedua laju",
+          "skill": "u_chain2",
+          "ask": "Bagaimana kedua laju memengaruhi $z$?",
+          "why": "Baik $x$ maupun $y$ berubah terhadap waktu.",
+          "line": "\\frac{dz}{dt}=z_x x'+z_y y'"
+        },
+        {
+          "do": "Masukkan nilai awal",
+          "skill": "u_chain2",
+          "ask": "Berapa laju perubahan $z$ saat itu?",
+          "why": "Kedua turunan parsial dihitung di $(1,0)$.",
+          "line": "z'(0)=2\\cdot1\\cdot#a#+#b#\\cdot1=#2*a+b#",
+          "a": "2*a+b"
+        }
+      ],
+      "params": {
+        "a": "6..8",
+        "b": "2..5"
+      },
+      "first": {
+        "a": 6,
+        "b": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "owner": "m_k2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Berapa $\\displaystyle\\int_0^{\\pi/#b#}e^{#a#x}\\sin(#b#x)\\,dx$?",
+      "ans": "b*(exp(a*pi/b)+1)/(a**2+b**2)",
+      "bad": {
+        "b*(exp(a*pi/b)+1)/a**2": [
+          "k_ibp_rep",
+          "Suku dari kedua batas sudah pas. Pindahkan juga suku yang memuat integral awal ke kiri.",
+          [
+            "k_ibp",
+            "t_sincos",
+            "x_exp_int"
+          ]
+        ],
+        "b*(exp(a*pi/b)+1)/(a**2-b**2)": [
+          "k_ibp_rep",
+          "Saat integral awal muncul lagi, koefisiennya negatif di kanan. Apa tandanya setelah pindah ruas?",
+          [
+            "t_sincos",
+            "k_ibp",
+            "x_exp_int"
+          ]
+        ],
+        "-b*(exp(a*pi/b)+1)/(a**2+b**2)": [
+          "t_sincos",
+          "Cek tanda turunan kosinus dan tanda minus pada rumus parsial. Keduanya saling menghapus.",
+          [
+            "k_ibp_rep",
+            "x_exp_int",
+            "k_ibp"
+          ]
+        ],
+        "b*(exp(a*pi/b)+1)/(1+b**2)": [
+          "x_exp_int",
+          "Coba turunkan $e^{#a#x}$. Faktor apa yang perlu dibagi saat mencari antiturunannya?",
+          [
+            "k_ibp_rep",
+            "k_ibp",
+            "t_sincos"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "do": "Namai kedua integral",
+          "skill": "k_ibp",
+          "ask": "Integral apa yang muncul saat sinus diturunkan?",
+          "why": "Turunan sinus memuat kosinus. Dengan dua nama ini, kita bisa menulis hubungan kedua integral.",
+          "line": "\\begin{aligned}I&=\\int_0^{\\pi/#b#}e^{#a#x}\\sin(#b#x)\\,dx\\\\J&=\\int_0^{\\pi/#b#}e^{#a#x}\\cos(#b#x)\\,dx\\end{aligned}"
+        },
+        {
+          "do": "Integralkan faktor eksponensial",
+          "skill": "x_exp_int",
+          "ask": "Apa antiturunan yang dipakai dua kali?",
+          "why": "Turunan pangkatnya adalah $#a#$.",
+          "line": "dv=e^{#a#x}\\,dx,\\quad v=\\frac{e^{#a#x}}{#a#}",
+          "a": "exp(a*x)/a",
+          "l": "v ="
+        },
+        {
+          "do": "Turunkan kedua faktor",
+          "skill": "t_sincos",
+          "ask": "Apa turunan sinus dan kosinusnya?",
+          "why": "Turunan kosinus membawa tanda minus. Keduanya dikali turunan sudut.",
+          "line": "\\begin{aligned}(\\sin #b#x)'&=#b#\\cos #b#x\\\\(\\cos #b#x)'&=-#b#\\sin #b#x\\end{aligned}"
+        },
+        {
+          "do": "Pakai parsial pada sinus",
+          "skill": "k_ibp",
+          "ask": "Apa yang tersisa setelah kedua batas masuk?",
+          "why": "Sinus bernilai nol di kedua batas, jadi hanya suku dengan $J$ yang tersisa.",
+          "line": "I=\\left[\\frac{e^{#a#x}\\sin #b#x}{#a#}\\right]_0^{\\pi/#b#}-\\frac{#b#}{#a#}J"
+        },
+        {
+          "do": "Pakai parsial pada kosinus",
+          "skill": "k_ibp",
+          "ask": "Berapa nilai suku batas untuk kosinus?",
+          "why": "Kosinus berubah dari satu ke negatif satu. Dua tanda minus memberi suku positif yang memuat $I$.",
+          "line": "J=\\frac{-e^{#a*pi/b#}-1}{#a#}+\\frac{#b#}{#a#}I"
+        },
+        {
+          "do": "Ganti lalu kumpulkan",
+          "skill": "k_ibp_rep",
+          "ask": "Apa hasil mengganti $J$ di $I=-#b#J/#a#$?",
+          "why": "Kalikan dengan $#a**2#$ lalu pindahkan suku $-#b**2#I$ ke kiri.",
+          "line": "(#a**2#+#b**2#)I=#b#(e^{#a*pi/b#}+1)"
+        },
+        {
+          "do": "Bagi dengan koefisien",
+          "skill": "k_ibp_rep",
+          "ask": "Berapa nilai integral awal?",
+          "why": "Koefisien $I$ adalah $#a**2+b**2#$.",
+          "a": "b*(exp(a*pi/b)+1)/(a**2+b**2)",
+          "l": "I ="
+        }
+      ],
+      "params": {
+        "a": "2..4",
+        "b": "5..8"
+      },
+      "first": {
+        "a": 2,
+        "b": 5
+      },
+      "work": {
+        "integral": [
+          "exp(a*x)*sin(b*x)",
+          "x",
+          "0",
+          "pi/b"
+        ],
+        "vals": {
+          "I": "b*(exp(a*pi/b)+1)/(a**2+b**2)"
+        }
+      }
+    }
+  ]
+}
