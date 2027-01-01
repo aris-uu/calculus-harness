@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow4_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$4^{4}$",
+      "ans": "256",
+      "bad": {
+        "255": "a_ns_pow35",
+        "257": "a_ns_pow35"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$4^n = 256$",
+      "ans": "4",
+      "bad": {
+        "3": "a_ns_pow35",
+        "5": "a_ns_pow35"
+      }
+    }
+  ]
+}

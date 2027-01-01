@@ -1,3 +1,4 @@
+import { clearDeck, setIdentity as setRecallIdentity } from "./learn/hafalan.ts";
 // Progress lives on this device (localStorage); sync.ts sends a copy of each run to where the app is served from.
 // Two ways to say who you are, decided by the server (/api/me): signing in with Google or ITB, or, where that is not set up, only a name.
 // A name keeps people's progress apart on one device and protects nothing.
@@ -64,6 +65,7 @@ export const user = (): string | null => (who.providers.length ? who.user?.name 
 export const names = () => users.names.map(shown);
 const key = () => (who.providers.length ? who.user && owned(who.user) : users.on && users.names.length ? named(users.names[0]) : null);
 practice.identity(key, () => load());
+setRecallIdentity(() => key()?.slice(PROBE.length) ?? null);
 
 /** Asks the server who is signed in and takes over a newer run made on another device. Without a connection, what was last known stays. */
 export async function start() {
@@ -140,6 +142,7 @@ export function rename(raw: string): boolean {
 /** Takes the current person off this device's list; returns where their first test is kept. */
 export function forget(): string {
   const me = users.names[0], { [id(me)]: _, ...as } = users.as ?? {};
+  clearDeck(`:${id(me)}`);
   users = { on: false, names: users.names.slice(1), as };
   write(USERS, users);
   return named(me);

@@ -1,0 +1,23 @@
+{
+  "owner": "a_cube_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$3^3$",
+      "ans": "27",
+      "bad": {
+        "26": "a_ns_cubes",
+        "28": "a_ns_cubes"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt[3]{27}$",
+      "ans": "3",
+      "bad": {
+        "2": "a_ns_cubes",
+        "4": "a_ns_cubes"
+      }
+    }
+  ]
+}

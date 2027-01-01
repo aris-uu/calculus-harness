@@ -1,0 +1,23 @@
+{
+  "owner": "a_sq_19",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$19^2$",
+      "ans": "361",
+      "bad": {
+        "360": "a_sqrt",
+        "362": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{361}$",
+      "ans": "19",
+      "bad": {
+        "18": "a_sqrt",
+        "20": "a_sqrt"
+      }
+    }
+  ]
+}

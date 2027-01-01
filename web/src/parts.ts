@@ -52,78 +52,8 @@ export function gridSummary(g: Graph, learner: Learner, id: string) {
   if (!ids?.length) return "";
   const fs = ids.map(k => learner.fluency(k));
   const fluent = fs.filter(f => f?.state === "fluent").length;
-  const quick1 = fs.filter(f => f?.state === "can" && !f.slow && f.days.some(d => d.quick)).length;
-  const base = L(`${fluent}/${ids.length} fakta lancar`, `${fluent}/${ids.length} facts fluent`);
-  return quick1 ? `${base} · ${L(`${quick1} cepat (1/2 hari)`, `${quick1} quick (1/2 days)`)}` : base;
+  return L(`${fluent}/${ids.length} fakta lancar`, `${fluent}/${ids.length} facts fluent`);
 }
-const slowLabel = () => L("Lambat", "Slow");
-const isUntimed = (f: Fluency) => f.state === "can" && !f.days.length;
-const isQuickOne = (f: Fluency) => f.state === "can" && !f.slow && f.days.some(d => d.quick);
-const factStatus = (f: Fluency) => {
-  const last = f.days.at(-1);
-  if (f.state === "fluent") return last ? `${L("Lancar", "Fluent")} · ${secs(last.ms)}` : L("Lancar", "Fluent");
-  if (f.state === "no") return L("Belum", "Not yet");
-  if (f.slow) return last ? `${L("Bisa · lambat", "Can do · slow")} · ${secs(last.ms)}` : L("Bisa · lambat", "Can do · slow");
-  if (isQuickOne(f)) return `${L("Cepat · 1/2 hari", "Quick · 1/2 days")}${last ? ` · ${secs(last.ms)}` : ""}`;
-  if (isUntimed(f)) return L("Bisa · belum diukur", "Can do · not timed yet");
-  return last ? `${L("Bisa", "Can do")} · ${secs(last.ms)}` : L("Bisa", "Can do");
-};
-const quickOneMark = () => html`<svg class="mark quick" viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="12" cy="12" r="10"/><path class="tick" d=${CHECK}/></svg>`;
-
-/** The coordinates set the order. Operand labels come from the localized fact, even for offset grids. */
-export function fluencyGrid(g: Graph, learner: Learner, groupId: string, selected: string | undefined, onSelect: (id: string) => void) {
-  const ids = g.children.get(groupId);
-  if (!ids?.length) return nothing;
-  const rows = new Map<number, Map<number, Skill>>(), columns = new Map<number, string>(), labels = new Map<number, string>();
-  const strip: Skill[] = [];
-  let operation = "";
-  const isDiv = groupId === "a_divfact" || ids.some((id) => title(g.byId.get(id)!).includes("÷"));
-  for (const id of ids) {
-    const n = g.byId.get(id)!, grid = n.auto?.grid;
-    if (!grid) { strip.push(n); continue; }
-    const operands = title(n).match(/(\d+)\s*([×+−–-])\s*(\d+)/);
-    const isSub = !isDiv && !!operands && /[−–-]/.test(operands[2]);
-    // Subtraction stores [diff, subtrahend] in auto.grid; key rows by the actual minuend so cells match row/column headers.
-    const r = isSub ? Number(operands![1]) : grid[0];
-    const c = isSub ? Number(operands![3]) : grid[1];
-    if (!rows.has(r)) rows.set(r, new Map());
-    rows.get(r)!.set(c, n);
-    labels.set(r, isDiv ? String(grid[0]) : (operands?.[1] ?? String(r)));
-    columns.set(c, isDiv ? String(grid[1]) : (operands?.[3] ?? String(c)));
-    operation ||= isDiv ? "×↔÷" : (operands?.[2] ?? "");
-  }
-  const rowKeys = [...rows.keys()].sort((a, b) => a - b);
-  const cols = [...columns.keys()].sort((a, b) => a - b);
-  const cell = (n: Skill, showTitle = false) => {
-    const f = learner.fluency(n.id)!, label = `${title(n)}: ${factStatus(f)}`;
-    const cls = `fact ${f.state}${isUntimed(f) ? " untimed" : isQuickOne(f) ? " quick" : ""} label-l`;
-    return html`<button type="button" class=${cls} aria-pressed=${selected === n.id} aria-label=${label} title=${label} @click=${() => onSelect(n.id)}>
-      <md-ripple></md-ripple><md-focus-ring inward></md-focus-ring>${showTitle ? title(n) : nothing}
-      ${f.state === "fluent" ? icon("bolt") : f.state === "can" ? icon("check") : nothing}
-      ${f.slow ? html`<span class="slow">${icon("warn")}</span>` : nothing}</button>`;
-  };
-  const chosen = selected && ids.includes(selected) ? g.byId.get(selected) : undefined;
-  const facts = rows.size > 1 ? strip : ids.map(id => g.byId.get(id)!);
-  return html`<div class="fluency-grid">
-    <div class="legend body-m"><span>${fluencyMark("fluent")}${fluencyName("fluent")}</span>
-      <span>${quickOneMark()}${L("Cepat 1/2", "Quick 1/2")}</span>
-      <span>${fluencyMark("can")}${fluencyName("can")}</span>
-      <span>${fluencyMark("no")}${fluencyName("no")}</span>
-      <span>${icon("warn")}${slowLabel()}</span></div>
-    ${rows.size > 1 ? html`<div class="matrix"><table class="label-l" aria-label=${title(g.byId.get(groupId)!)}>
-      <thead><tr><th aria-label=${isDiv ? L("Faktor perkalian dan pembagian", "Multiplication and division factors") : nothing}>${operation}</th>${cols.map(c => html`<th scope="col">${columns.get(c)}</th>`)}</tr></thead>
-      <tbody>${rowKeys.map(r => { const row = rows.get(r)!; return html`<tr><th scope="row">${labels.get(r)}</th>
-        ${cols.map(c => html`<td>${row.has(c) ? cell(row.get(c)!) : nothing}</td>`)}</tr>`; })}</tbody>
-    </table></div>` : nothing}
-    ${facts.length ? html`<div class="facts">${facts.map(n => cell(n, true))}</div>` : nothing}
-    ${chosen ? html`<div class="fact-actions">
-      <div aria-live="polite"><b class="title-m">${title(chosen)}</b><p class="body-m">${factStatus(learner.fluency(chosen.id)!)}</p></div>
-      <md-filled-tonal-button href="#/latih/${chosen.id}">${L("Latih fakta ini", "Practise this fact")}</md-filled-tonal-button>
-      <md-icon-button href="#/materi/${chosen.id}" aria-label=${L("Buka materi", "Open skill")} title=${L("Buka materi", "Open skill")}>${icon("right")}</md-icon-button>
-    </div>` : nothing}
-  </div>`;
-}
-
 const sec = (ms: number) => Math.max(1, Math.round(ms / 1000));
 export const secs = (ms: number) => `${sec(ms)} ${L("detik", "s")}`;
 /** Thinking time, after what it was before. */

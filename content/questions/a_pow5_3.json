@@ -1,0 +1,14 @@
+{
+  "owner": "a_pow5_3",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$5^n = 125$",
+      "ans": "3",
+      "bad": {
+        "2": "a_ns_pow35",
+        "4": "a_ns_pow35"
+      }
+    }
+  ]
+}

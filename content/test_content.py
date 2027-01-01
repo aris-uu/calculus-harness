@@ -15,8 +15,8 @@ import schema
 from studio_cli import preview
 
 ROOT = dsl.ROOT
-GOLDEN_COUNTS = dict(strands=19, topics=101, concepts=468, skills=299, atomicSkills=158,
-                     lessons=559, templates=2002, combos=136, exams=51, quizzes=8)
+GOLDEN_COUNTS = dict(strands=19, topics=101, concepts=468, skills=605, atomicSkills=464,
+                     lessons=559, templates=2523, combos=136, exams=51, quizzes=8)
 
 
 def cli(*args, data=None):
@@ -111,7 +111,7 @@ class Validation(unittest.TestCase):
     def test_graph(self):
         c = schema.read(ROOT / "curriculum.json")
         ids = schema.validate_curriculum(c)
-        self.assertEqual(len(ids["nodes"]), 767)
+        self.assertEqual(len(ids["nodes"]), GOLDEN_COUNTS["concepts"] + GOLDEN_COUNTS["skills"])
         for group, key, value in (("nodes", "req", ["missing"]), ("nodes", "topic", "missing"),
                                   ("nodes", "req", [c["nodes"][0]["id"]]), ("nodes", "lv", -1),
                                   ("combos", "uses", ["missing"]),
@@ -182,28 +182,105 @@ class Validation(unittest.TestCase):
     def test_atomic_facts(self):
         c = schema.read(ROOT / "curriculum.json")
         nodes = {n["id"]: n for n in c["nodes"]}
-        pairs = [(x, y) for x in range(2, 10) for y in range(x, 10)]
-        expected = {f"a_mul_{x}x{y}": ("a_mulfact", [x, y], {f"${a} \\times {b}$": a * b for a, b in ((x, y), (y, x))})
-                    for x, y in pairs}
-        expected.update({f"a_add_{x}p{y}": ("a_add", [x, y], {f"${a} + {b}$": a + b for a, b in ((x, y), (y, x))})
-                         for x, y in pairs})
-        expected.update({f"a_div_{x}x{y}": ("a_divfact", [x, y], {f"${x * y} \\div {d}$": q for d, q in ((x, y), (y, x))})
-                         for x, y in pairs})
-        expected.update({f"a_sub_{x + y}m{y}": ("a_sub", [x, y], {f"${x + y} - {y}$": x})
-                         for x in range(2, 10) for y in range(2, 10) if x + y > 10})
-        expected.update({f"a_sq_{x}": ("a_sqrt", [1, x], {f"${x}^2$": x * x, f"$\\sqrt{{{x * x}}}$": x})
-                         for x in range(2, 16)})
+        expected = {}
+
+        def fact(k, group, grid, *questions):
+            expected[k] = group, grid, {"$" + prompt + "$": str(ans) for prompt, ans in questions}
+
+        for x in range(10):
+            for y in range(10):
+                # Coordinates are positive even when the operand is zero.
+                grid = [x + 1, y + 1]
+                if x <= y:
+                    fact(f"a_add_{x}p{y}", "a_add", grid, (f"{x} + {y}", x + y), (f"{y} + {x}", x + y))
+                fact(f"a_sub_{x+y}m{y}", "a_sub", grid, (f"{x+y} - {y}", x))
+        for x in range(1, 13):
+            for y in range(x, 13):
+                fact(f"a_mul_{x}x{y}", "a_mulfact", [x, y],
+                     (rf"{x} \times {y}", x*y), (rf"{y} \times {x}", x*y))
+                fact(f"a_div_{x}x{y}", "a_divfact", [x, y],
+                     (rf"{x*y} \div {x}", y), (rf"{x*y} \div {y}", x))
+        for x in range(1, 26):
+            fact(f"a_sq_{x}", "a_sqrt", [1, x], (f"{x}^2", x*x), (rf"\sqrt{{{x*x}}}", x))
+        for x in range(1, 13):
+            fact(f"a_cube_{x}", "a_ns_cubes", [1, x], (f"{x}^3", x**3), (rf"\sqrt[3]{{{x**3}}}", x))
+        for base, last in [(2, 16), (3, 6), (4, 5), (5, 5), (6, 4)]:
+            for n in range(0 if base == 2 else 2, last + 1):
+                # Forward questions for exponents 2 and 3 already belong to squares and cubes.
+                ways = [(f"{base}^n = {base**n}", n)]
+                if n not in (2, 3):
+                    ways.append((f"{base}^{{{n}}}", base**n))
+                fact(f"a_pow{base}_{n}", "a_ns_pow2" if base == 2 else "a_ns_pow35",
+                     [1, n + 1 if base == 2 else base*10 + n], *ways)
+        triples = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25),
+                   (20, 21, 29), (9, 40, 41), (12, 35, 37), (11, 60, 61)]
+        for i, (a, b, c) in enumerate(triples, 1):
+            self.assertEqual(a*a + b*b, c*c)
+            fact(f"d_pyth_{a}_{b}_{c}", "d_ns_pyth_prim", [1, i],
+                 (rf"{a}^2 + {b}^2 = x^2,\quad x>0", c), (rf"{a}^2 + x^2 = {c}^2,\quad x>0", b), (rf"x^2 + {b}^2 = {c}^2,\quad x>0", a))
+        sine = [0, "1/2", "sqrt(2)/2", "sqrt(3)/2", 1]
+        for row, (fn, values) in enumerate([("sin", sine), ("cos", sine[::-1]), ("tan", [0, "sqrt(3)/3", 1, "sqrt(3)"])]):
+            for col, (deg, divisor, ans) in enumerate(zip([0, 30, 45, 60, 90], [None, 6, 4, 3, 2], values)):
+                ways = [(rf"\{fn} {deg}^\circ", ans)]
+                if divisor:
+                    ways.append((rf"\{fn} \frac{{\pi}}{{{divisor}}}", ans))
+                fact(f"d_{fn}_{deg}", "d_special", [1, row*5 + col + 1], *ways)
+        import math
+        for row, deg in enumerate([90,120,135,150,180,210,225,240,270,300,315,330], 2):
+            for col, fn in enumerate(["sin","cos","tan"], 1):
+                if deg == 90 and fn != "tan":
+                    continue
+                k = f"d_{fn}_{deg}"
+                expected[k] = "d_special", [row,col], None
+                qs = schema.read(ROOT / f"questions/{k}.json")["questions"]
+                self.assertEqual(len(qs), 2)
+                for q in qs:
+                    if fn == "tan" and deg in (90,270):
+                        self.assertEqual(q["right"], "tidak terdefinisi")
+                    else:
+                        self.assertAlmostEqual(float(dsl.ev(q["ans"], {})), getattr(math,fn)(math.radians(deg)))
+        for row in range(1, 5):
+            for col, fn in enumerate(["sin","cos","tan"], 1):
+                k = f"d_sign_{fn}_{row}"
+                expected[k] = "d_quad_sign", [row,col], None
+                q, = schema.read(ROOT / f"questions/{k}.json")["questions"]
+                positive = row == 1 or (row,fn) in [(2,"sin"),(3,"tan"),(4,"cos")]
+                self.assertEqual(q["right"], "Positif" if positive else "Negatif")
+        for b, numerators in [(2, [1]), (4, [1, 3]), (5, [1, 2, 3, 4]), (8, [1, 3, 5, 7]),
+                              (10, [1]), (20, [1]), (25, [1]), (50, [1])]:
+            for a in numerators:
+                k = f"a_frac_dec_{a}_{b}"
+                expected[k] = "a_ns_frac_dec", [1, b*10 + a], None
+                qs = schema.read(ROOT / f"questions/{k}.json")["questions"]
+                self.assertEqual([q["form"] for q in qs], ["decimal", "lowest"])
+                for q in qs:
+                    self.assertEqual(q["params"], dict(a=[a], b=[b]))
+                    self.assertEqual(q["ans"], "Rational(a,b)")
+
         self.assertEqual({k for k, n in nodes.items() if n.get("auto", {}).get("group")}, set(expected))
+        prompts, cells = set(), set()
         for k, (group, grid, facts) in expected.items():
             with self.subTest(fact=k):
                 auto = nodes[k]["auto"]
                 self.assertEqual((auto["group"], auto["grid"], auto["probe"]), (group, grid, False))
                 self.assertIn(group, nodes[k]["req"])
+                self.assertNotIn((group, *grid), cells)
+                cells.add((group, *grid))
                 questions = schema.read(ROOT / f"questions/{k}.json")["questions"]
-                self.assertEqual({q["prompt"]: int(q["ans"]) for q in questions}, facts)
-                self.assertEqual(len(questions), len(facts))
+                if facts is not None:
+                    self.assertEqual({q["prompt"]: q["ans"] for q in questions}, facts)
+                    self.assertEqual(len(questions), len(facts))
                 for q in questions:
-                    self.assertNotIn(q["ans"], q["bad"])
+                    if q["kind"] == "input":
+                        self.assertNotIn(q["ans"], q["bad"])
+                for q in schema.read(build.PUBLIC / f"q/{k}.json"):
+                    self.assertEqual(q["kind"], "mc" if k.startswith("d_sign_") or k in ("d_tan_90","d_tan_270") else "input")
+                    self.assertEqual(len(q["v"]), 1)
+                    v = q["v"][0]
+                    if q["kind"] == "input":
+                        self.assertEqual(len(v["a"]), 1)
+                    self.assertNotIn(v["p"], prompts)
+                    prompts.add(v["p"])
 
     def test_public_graph(self):
         c = schema.read(ROOT / "curriculum.json")

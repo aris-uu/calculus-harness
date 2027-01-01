@@ -1,0 +1,1 @@
+[{"id":"d_sin_135.1","kind":"input","space":1,"v":[{"p":"$\\sin 135^\\circ$","a":["\\frac{\\sqrt{2}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_sin_135.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{3\\pi}{4}$","a":["\\frac{\\sqrt{2}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

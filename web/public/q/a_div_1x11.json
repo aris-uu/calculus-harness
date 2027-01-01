@@ -1,0 +1,1 @@
+[{"id":"a_div_1x11.1","kind":"input","space":1,"v":[{"p":"$11 \\div 1$","a":["11"],"bad":[["10","a_divfact"],["12","a_divfact"]]}]},{"id":"a_div_1x11.2","kind":"input","space":1,"v":[{"p":"$11 \\div 11$","a":["1"],"bad":[["0","a_divfact"],["2","a_divfact"]]}]}]

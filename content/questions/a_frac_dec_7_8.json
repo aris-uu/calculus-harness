@@ -1,0 +1,39 @@
+{
+  "owner": "a_frac_dec_7_8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "Ubah $\\dfrac{#a#}{#b#}$ menjadi desimal.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "Rational(b,a)": "a_ns_frac_dec"
+      },
+      "form": "decimal",
+      "params": {
+        "a": [
+          7
+        ],
+        "b": [
+          8
+        ]
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "Ubah $#d:a/b#$ menjadi pecahan paling sederhana.",
+      "ans": "Rational(a,b)",
+      "bad": {
+        "Rational(b,a)": "a_ns_frac_dec"
+      },
+      "form": "lowest",
+      "params": {
+        "a": [
+          7
+        ],
+        "b": [
+          8
+        ]
+      }
+    }
+  ]
+}

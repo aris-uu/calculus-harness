@@ -1,0 +1,25 @@
+{
+  "owner": "d_sin_300",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin 300^\\circ$",
+      "ans": "-sqrt(3)/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin \\frac{5\\pi}{3}$",
+      "ans": "-sqrt(3)/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

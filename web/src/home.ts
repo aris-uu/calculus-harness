@@ -1,3 +1,5 @@
+import { dueCount } from "./hafalan.ts";
+import { pool } from "./learn/drill.ts";
 // Beranda: signing in, the first test, and then the plan of the day.
 import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
@@ -156,7 +158,18 @@ async function dashboard(root: HTMLElement, g: Graph) {
     const s = learn.session(), tasks = (learn.day() ?? plan).tasks, all = over(), some = tasks.some((t) => t.done);
     const open = s && !s.ended && s.now ? s : null, own = open && open.goal.t !== "today" && open.goal.t !== "task", rest = tasks.filter((t) => !t.done).reduce((n, t) => n + t.minutes, 0), t = target(g);
     const next = tasks.find((x) => !x.done), more = () => go(t?.paper ? { t: "paper", id: t.paper.id } : t?.topics.length ? { t: "topic", id: t.topics.find((x) => learner.gate(x) !== "can") ?? t.topics[0] } : { t: "today" });
+    const count = dueCount(g, learner), mix = pool(g, learner).length > 0;
+    const drilled = learner.attempts().some(a => a.ctx?.startsWith("drill-") && iso(new Date(a.t)) === plan.date);
+    const start = () => {
+      if (open) location.hash = "#/latihan";
+      else if (mix && !drilled) location.hash = "#/latih/campur/hari";
+      else if (count) location.hash = "#/hafalan";
+      else if (tasks.length) void go({t:"today"});
+      else void more();
+    };
     const list = html`<ul class="group tasks">
+      ${row({href: mix ? "#/latih/campur/hari" : "#/keterampilan/peta", cls:drilled ? "done" : "", start:html`<span class="disc">${drilled ? mark("held") : icon("bolt")}</span>`, head:L("Latihan cepat","Speed drill"), end:drilled ? undefined : mix ? mins(1) : icon("right")})}
+      ${row({href:count ? "#/hafalan" : "#/keterampilan/fakta", start:html`<span class="disc">${icon("bookmark")}</span>`, head:L("Hafalan","Recall"), end:count ? L(`${count} kartu`,`${count} cards`) : icon("right")})}
       ${mocks(s).map((m) => row({ click: () => go(m.goal), start: html`<span class="disc">${icon("timer")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, m.goal))}`, `Continue ${lower(goalName(g, m.goal))}`), end: `${written(m)}/${m.mock!.items.length}` }))}
       ${own ? row({ cls: "now", href: "#/latihan", start: html`<span class="disc">${icon("play")}</span>`, head: L(`Lanjutkan ${lower(goalName(g, open.goal))}`, `Continue ${lower(goalName(g, open.goal))}`) }) : nothing}
       ${tasks.map((x) => row({
@@ -165,12 +178,12 @@ async function dashboard(root: HTMLElement, g: Graph) {
         start: x.done ? html`<span class="disc">${mark("held")}</span>` : html`<span class="disc">${icon(KIND[x.kind])}</span>`,
         head: label(g, x), sub: x.done ? undefined : under(g, x), end: x.done ? undefined : mins(x.minutes),
       }))}</ul>`;
-    if (all && !own) return html`<section class="today over"><div class="finish"><span class="shape">${cookieShape}${icon("check")}</span><h1 class="wide">${L("Selesai untuk hari ini", "Done for today")}</h1></div>${list}
+    if (all && !own && !count && (!mix || drilled)) return html`<section class="today over"><div class="finish"><span class="shape">${cookieShape}${icon("check")}</span><h1 class="wide">${L("Selesai untuk hari ini", "Done for today")}</h1></div>${list}
       ${learner.due().length ? html`<ul class="group tasks">${row({ click: () => go({ t: "review" }), start: html`<span class="disc">${icon("refresh")}</span>`, head: L("Ulang yang tersisa", "Review the rest"), end: learner.due().length })}</ul>` : nothing}
       <md-filled-tonal-button class="mid full" @click=${more}>${L("Lanjut lagi", "Keep going")}</md-filled-tonal-button>
       ${coming?.tasks.length ? html`<h2 class="sec">${L("Besok", "Tomorrow")}<span class="aside">${mins(coming.tasks.reduce((n, x) => n + x.minutes, 0))}</span></h2><ul class="group tasks">${coming.tasks.map((x) => row({ start: html`<span class="disc">${icon(KIND[x.kind])}</span>`, head: label(g, x), sub: under(g, x), end: mins(x.minutes) }))}</ul>` : nothing}</section>`;
-    return html`<section class="today"><h1 class="wide">${L("Hari ini", "Today")}${rest ? html`<span class="title-m muted">${mins(rest)}</span>` : nothing}</h1>${list}
-      <md-filled-button class="mid full" @click=${() => (open ? (location.hash = "#/latihan") : tasks.length ? go({ t: "today" }) : more())}>${icon("play", "icon")}${open || some ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button></section>`;
+    return html`<section class="today"><h1 class="wide">${L("Belajar hari ini", "Today")}${rest ? html`<span class="title-m muted">${mins(rest + (mix && !drilled ? 1 : 0))}</span>` : nothing}</h1>${list}
+      <md-filled-button class="mid full" @click=${start}>${icon("play", "icon")}${open || some ? L("Lanjutkan", "Continue") : L("Mulai", "Start")}</md-filled-button></section>`;
   };
 
   const week = () => {

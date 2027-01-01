@@ -1,0 +1,23 @@
+{
+  "owner": "a_mul_1x4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$1 \\times 4$",
+      "ans": "4",
+      "bad": {
+        "3": "a_mulfact",
+        "5": "a_mulfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$4 \\times 1$",
+      "ans": "4",
+      "bad": {
+        "3": "a_mulfact",
+        "5": "a_mulfact"
+      }
+    }
+  ]
+}

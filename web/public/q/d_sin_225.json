@@ -1,0 +1,1 @@
+[{"id":"d_sin_225.1","kind":"input","space":1,"v":[{"p":"$\\sin 225^\\circ$","a":["- \\frac{\\sqrt{2}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_sin_225.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{5\\pi}{4}$","a":["- \\frac{\\sqrt{2}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

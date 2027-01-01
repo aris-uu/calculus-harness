@@ -96,7 +96,7 @@ export async function mountWarmed(page: HTMLElement, a: Extract<Activity, { t: "
   const line = (k: string) => {
     const own = all.filter((x) => x.skills[0] === k), out = own.filter((x) => x.first !== "right").length > 1, f = l.fluency(k)!;
     const today = f.days.at(-1), last = f.days.at(-2), first = f.state === "fluent" && f.days.filter((d) => d.quick).length === 2 && today?.quick;
-    return row({ start: out ? mark("learning", l.mastery(k)) : fluencyMark(f.state), head: nameOf(c.g, k), sub: out ? L("Dipelajari lagi besok", "Learn again tomorrow") : first ? L("Sekarang lancar", "Fluent now") : f.state === "fluent" ? L("Lancar", "Fluent") : f.slow ? L("Masih lambat", "Still slow") : today?.quick ? L("Cepat · 1/2 hari menuju lancar", "Quick · 1/2 days to fluent") : L("Bisa", "Can do"),
+    return row({ start: out ? mark("learning", l.mastery(k)) : fluencyMark(f.state), head: nameOf(c.g, k), sub: out ? L("Dipelajari lagi besok", "Learn again tomorrow") : first ? L("Sekarang lancar", "Fluent now") : f.state === "fluent" ? L("Lancar", "Fluent") : f.slow ? L("Masih lambat", "Still slow") : today?.quick ? L("Cepat", "Quick") : L("Bisa", "Can do"),
       end: out || !today ? undefined : seconds(today.ms, last?.ms) });
   };
   let busy = false;

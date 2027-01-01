@@ -1,3 +1,4 @@
+import { dueCount } from "./hafalan.ts";
 // A drill: one minute of short questions on one screen. The answer counts as soon as it is complete, a right one moves on at once (formulas too; Enter sends a wrong one),
 // a wrong one is typed over and comes back soon. Route: latih/<skill or fact>, latih/campur for everything already known, mixed, or latih/campur/<area> for all of one area. The planner's warm-ups before a lesson stay in warm.ts.
 import "@material/web/button/filled-button.js";
@@ -6,19 +7,21 @@ import "@material/web/button/text-button.js";
 import { html, nothing, render } from "lit";
 import { key } from "./answers.ts";
 import { attempt, draft0, response, uid } from "./coach.ts";
-import { isAtomic, isFact, isInput, isTrick, loadGraph, loadQuestions, type ChoiceVariant, type InputVariant, type Question, type Variant } from "./data.ts";
+import { isAtomic, isInput, isTrick, loadGraph, loadQuestions, type ChoiceVariant, type InputVariant, type Question, type Variant } from "./data.ts";
 import type { FilmView } from "./film/film.ts";
 import { icon } from "./icon.ts";
 import { L, title } from "./i18n.ts";
-import { deck, drillable, facts, mixed, order, pool, quickToday, type Grade } from "./learn/drill.ts";
+import { deck, facts, mixed, order, type Grade } from "./learn/drill.ts";
 import { allowance } from "./learn/model.ts";
 import { learn } from "./learning.ts";
 import { check } from "./math.ts";
 import type { MathInput } from "./mathinput.ts";
-import { fluencyGrid, go, goBack, gridSummary, noLoad, row, secs, swap } from "./parts.ts";
-import { pauses, stopwatch } from "./playerui.ts";
+import { go, goBack, noLoad, row, swap } from "./parts.ts";
+import { isMemory, isSpeed, trigLessons } from "./learn/modes.ts";
+import { NEGATIVE_GROUP, NEGATIVE_MAP } from "./learn/negative.ts";
+import { median } from "./learn/speed-stats.ts";
 import { svg, tex, text } from "./tex.ts";
-import { LESSON, nextFact, nextTrick } from "./tricks.ts";
+import { LESSON } from "./tricks.ts";
 import { typed as asTyped } from "./typed.ts";
 import "./drill.css";
 
@@ -26,17 +29,22 @@ const ROUND = 60000, FLASH = 140; // ms: a round, and how long a right answer is
 /** One thing to answer. Facts have one card each, whichever way round it is asked; other skills have one per question. */
 interface Card { id: string; skill: string; ways: { q: Question; v: number; item: Variant }[] }
 interface Said { card: Card; q: Question; item: Variant; p: string; grade: Grade; ms?: number }
-const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
 
 export async function show(root: HTMLElement, id: string) {
+  const direction = id.match(/\/(root|power)$/)?.[1];
+  if (direction) id = id.split("/")[0];
+  const negId = NEGATIVE_GROUP[id] ? id : undefined;
+  if (negId) id = NEGATIVE_GROUP[negId];
   const g = await loadGraph(), n = g.byId.get(id), mix = /^campur(\/|$)/.test(id), sub = mix ? id.split("/")[1] : undefined;
   const mixKind = sub === "trik" || sub === "fakta" ? sub : undefined, area = mix && !mixKind ? g.strands.find(s => s.id === sub) : undefined, scope = mixKind ?? area?.id;
-  if (!mix && (!n || !drillable(n) && !g.children.get(id)?.length)) { location.replace("#/keterampilan"); return; }
+  if (!mix && !n) { location.replace("#/keterampilan"); return; }
+  if (!mix && n && !isSpeed(n)) { location.replace(`#/${isMemory(n) ? "hafalan" : "materi"}/${id}`); return; }
   const ids = mix ? [] : facts(g, id), group = ids.length ? n!.auto?.group ?? id : undefined;
-  const up = mixKind === "trik" ? "#/keterampilan/trik" : mixKind === "fakta" ? "#/keterampilan/fakta" : mix ? "#/keterampilan" : `#/materi/${group ?? id}`;
+  const side = direction && (group === "a_sqrt" || group === "a_ns_cubes") ? direction : undefined;
+  const up = negId ? `#/keterampilan/peta/${negId}` : mixKind === "trik" ? "#/keterampilan/trik" : mixKind === "fakta" ? "#/keterampilan/fakta" : mix ? "#/keterampilan" : `#/materi/${group ?? id}`;
   const cards = new Map<string, Card>();
   const fetchCards = async (from: string[]) => {
-    const all = await Promise.all(from.map(async k => ({ k, qs: (await loadQuestions(k)).filter(q => g.byId.get(k)!.auto!.q.includes(q.id) && (q.kind === "input" || q.kind === "mc")) })));
+    const all = await Promise.all(from.map(async k => ({ k, qs: (await loadQuestions(k)).filter(q => (side ? g.byId.get(k)!.auto!.q[side === "root" ? 1 : 0] === q.id : g.byId.get(k)!.auto!.q.includes(q.id)) && (q.kind === "input" || q.kind === "mc")) })));
     for (const { k, qs } of all) {
       const ways = qs.flatMap(q => q.v.flatMap((x, v) => { const item = asTyped(q, x); return item ? [{ q, v, item }] : []; }));
       if (group || mix) { if (ways.length) cards.set(k, { id: k, skill: k, ways }); }
@@ -50,11 +58,11 @@ export async function show(root: HTMLElement, id: string) {
   const el = document.createElement("div"); el.className = "drill"; root.append(el);
   const leave = () => goBack(up);
 
-  async function round() {
+  async function round(retry?: string[]) {
     stop();
     const l0 = await learn.learner(g);
     if (!alive) return;
-    if (mix) { // chosen anew every round: what was missed twice is no longer known
+    if (mix && !retry) {
       const chosen = mixed(g, l0, scope);
       cards.clear();
       try { await fetchCards(chosen); } catch (e) { console.warn(e); }
@@ -66,7 +74,8 @@ export async function show(root: HTMLElement, id: string) {
         return;
       }
     }
-    const names = [...cards.keys()], d = mix ? deck(names, undefined, k => isAtomic(g.byId.get(k)!) ? 1 : 2) : deck(group ? order(g, l0, names) : names.map(x => ({ x, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.x), group && id !== group ? id : undefined);
+    const names = retry ?? [...cards.keys()];
+    const d = retry ? deck(names) : mix ? deck(names, undefined, k => isAtomic(g.byId.get(k)!) ? 1 : 2) : deck(group ? order(g, l0, names) : names.map(x => ({ x, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.x), group && id !== group ? id : undefined);
     const ctx = `drill-${uid()}`, said: Said[] = [], turns = new Map<string, number>();
     let empty = false, misses = 0, spent = 0, end = () => {}; // time on the questions; reading a correction is free
     stop = () => end();
@@ -78,14 +87,15 @@ export async function show(root: HTMLElement, id: string) {
       const whole = isInput(v) && v.a.length === 1 && /^-?\d+$/.test(v.a[0]) ? v.a[0] : null, words = isInput(v) ? null : (v as ChoiceVariant).o; // words: names to recognise, the first one is right
       const fields = whole === null && !words ? await import("./mathinput.ts") : null;
       if (!alive) return;
-      const time = stopwatch(), pause = pauses(time), first = !said.length; // the first one also starts the clock: no speed from it
+      // Count only active answering time, starting after the controls mount.
+      let started: number | undefined, elapsed = 0, away = false, closed = false;
+      const activeMs = () => Math.round(elapsed + (started === undefined ? 0 : performance.now() - started));
       const work = document.createElement("div"); work.className = "work";
-      let phase: "work" | "right" | "wrong" = "work", x = "", input: MathInput | undefined, timer = 0, away = document.hidden, card0: Said | undefined, note = "";
-      const left = () => Math.max(0, ROUND - spent - (phase === "work" && !(first && !x) ? time.ms() : 0));
+      let phase: "work" | "right" | "wrong" = "work", x = "", input: MathInput | undefined, timer = 0, card0: Said | undefined, note = "";
+      const left = () => Math.max(0, ROUND - spent - (phase === "work" ? activeMs() : 0));
 
       const settle = (ok: boolean, o: { typed?: string[]; pick?: unknown; passed?: string[]; tag?: string; skip?: boolean } = {}) => {
-        pause.touch(); time.stop();
-        const ms = time.ms(), think = first || away ? undefined : pause.longest();
+        const ms = activeMs(), think = away || !ms ? undefined : ms;
         const dr = { ...draft0(), ms, tries: o.skip ? 0 : 1, ...(think ? { think } : {}), more: { tag: o.tag, passed: o.passed } };
         const grade: Grade = !ok ? "wrong" : think !== undefined && think <= allowance(g, card.skill) ? "quick" : "slow";
         learn.record(attempt({ q: q.id, v: at, item: v, skills: [card.skill], mode: "warm", labelled: false, ctx }, dr, { out: ok ? "right" : o.skip ? "skip" : "wrong", typed: o.typed, pick: o.pick }));
@@ -93,19 +103,26 @@ export async function show(root: HTMLElement, id: string) {
         d.answer(card.id, grade);
         // missed twice: that is something to learn again, not to speed up
         if (mix && !ok && said.filter(s => s.card === card && s.grade === "wrong").length) empty = !d.drop(card.id);
-        spent += first ? 0 : ms;
+        spent += ms;
         said.push(card0 = { card, q, item: q.v[at], p: v.p, grade, ms: think });
         misses = ok ? 0 : misses + 1;
       };
-      const right = (o: { typed?: string[]; pick?: unknown }) => { settle(true, o); phase = "right"; draw(); timer = window.setTimeout(on, FLASH); };
+      const expired = () => {
+        if (closed) return true;
+        if (phase !== "work" || left() > 0) return false;
+        result(said);
+        return true;
+      };
+      const right = (o: { typed?: string[]; pick?: unknown }) => { if (expired()) return; settle(true, o); phase = "right"; draw(); timer = window.setTimeout(on, FLASH); };
       const wrong = (o: { typed?: string[]; pick?: unknown; passed?: string[]; tag?: string; msg?: string; skip?: boolean }) => {
+        if (expired()) return;
         settle(false, o);
         // twice in a row: show how it goes, before more of the same
         if (!group && !mix && misses > 1 && how(card0!)) { misses = 0; end(); return void replay(card0!, { note: o.msg, on: () => { stop = () => end(); on(); } }); }
         phase = "wrong"; x = ""; note = o.msg ?? ""; input?.setDisabled(true); draw();
         if (whole === null) (document.activeElement as HTMLElement | null)?.blur?.(); // Enter goes on now
       };
-      const on = () => { if (!alive) return; end(); if (empty || spent >= ROUND) void result(said, l0, spent >= ROUND); else void ask(); };
+      const on = () => { if (!alive) return; end(); if (empty || spent >= ROUND) result(said); else void ask(); };
 
       /** Whole numbers: complete as soon as they have as many characters as the answer. Enter sends a shorter one. */
       const press = (k: string) => {
@@ -113,7 +130,6 @@ export async function show(root: HTMLElement, id: string) {
         if (k === "back") x = x.slice(0, -1);
         else if (k === "-") x = x.startsWith("-") ? x.slice(1) : `-${x}`;
         else if (x.length < 8) x += k;
-        if (phase === "work") pause.touch();
         if (phase === "wrong") { if (x === whole) return on(); if (x.length >= whole.length && k !== "-") x = ""; return draw(); }
         if (x === whole) return right({ typed: [x] });
         if (k !== "back" && k !== "-" && x.length >= whole.length + (x.startsWith("-") && !whole.startsWith("-") ? 1 : 0) - (!x.startsWith("-") && whole.startsWith("-") ? 1 : 0)) return send();
@@ -141,7 +157,7 @@ export async function show(root: HTMLElement, id: string) {
       const draw = () => {
         if (!alive) return;
         const s = Math.ceil(left() / 1000);
-        render(html`<header><md-icon-button aria-label=${L("Berhenti", "Stop")} title=${L("Berhenti", "Stop")} @click=${() => { end(); said.length ? void result(said, l0) : leave(); }}>${icon("close")}</md-icon-button>
+        render(html`<header><md-icon-button aria-label=${L("Berhenti", "Stop")} title=${L("Berhenti", "Stop")} @click=${() => { end(); said.length ? result(said) : leave(); }}>${icon("close")}</md-icon-button>
             <div class="clock" role="timer" aria-label=${L(`${s} detik lagi`, `${s} seconds left`)}><i style="scale:${left() / ROUND} 1"></i></div><b class="title-m">${s}</b></header>
           <div class="ask ${phase}"><div class=${v.p.replace(/\$[^$]*\$/g, "00").length > 60 ? "p long" : "p"}>${text(v.p)}${v.f ? svg(v.f) : nothing}</div>
             ${whole !== null ? html`<output class="x" aria-live="off">${isInput(v) && v.l?.[0] ? html`<span class="l">${text(v.l[0])}</span>` : nothing}<span>${x.replace("-", "−") || html`&nbsp;`}</span></output>`
@@ -161,18 +177,39 @@ export async function show(root: HTMLElement, id: string) {
         } else if (e.key === "Enter" && !e.repeat && phase === "wrong") { e.preventDefault(); on(); }
         else if (words && /^[1-9]$/.test(e.key) && !e.repeat) { e.preventDefault(); choose(names[+e.key - 1]); }
       };
-      const hid = () => { if (document.hidden) away = true; };
-      const tick = window.setInterval(() => { if (phase === "work") draw(); }, 250);
-      addEventListener("keydown", keys); document.addEventListener("visibilitychange", hid);
-      end = () => { end = () => {}; clearTimeout(timer); clearInterval(tick); removeEventListener("keydown", keys); document.removeEventListener("visibilitychange", hid); time.stop(); input?.destroy(); };
+      const interrupt = () => {
+        if (started !== undefined) elapsed += performance.now() - started;
+        started = undefined;
+        away = true;
+      };
+      const resume = () => { if (!document.hidden && document.hasFocus()) started ??= performance.now(); };
+      const visibility = () => document.hidden ? interrupt() : resume();
+      const tick = window.setInterval(() => {
+        if (started !== undefined && phase === "work" && !expired()) draw();
+      }, 200);
+      addEventListener("keydown", keys);
+      addEventListener("blur", interrupt);
+      addEventListener("focus", resume);
+      document.addEventListener("visibilitychange", visibility);
+      end = () => {
+        closed = true;
+        end = () => {};
+        clearTimeout(timer);
+        clearInterval(tick);
+        removeEventListener("keydown", keys);
+        removeEventListener("blur", interrupt);
+        removeEventListener("focus", resume);
+        document.removeEventListener("visibilitychange", visibility);
+        input?.destroy();
+      };
       draw();
       if (fields) { input = fields.mountMathInput(work, v as InputVariant, { instant: true, onSubmit: submit, onChange: () => {
         if (phase !== "work") return;
-        x ||= "."; pause.touch();
         const typed = input!.values(); // right as it stands: on to the next one. Anything else may be half an answer
         if (check(v as InputVariant, typed).kind === "right") right({ typed });
       } }); input.focus(0); }
       else (document.activeElement as HTMLElement | null)?.blur?.();
+      resume();
     };
     await ask();
   }
@@ -198,40 +235,55 @@ export async function show(root: HTMLElement, id: string) {
     if (s) { const v = await import("./film/film.ts").then(m => gone ? undefined : m.mountFilm(stage, s)); if (gone) v?.destroy(); else film = v; }
   }
 
-  /** What the minute changed, and what to do next. Enter goes again. full: the minute was used up. */
-  async function result(said: Said[], l0: Awaited<ReturnType<typeof learn.learner>>, full = false) {
-    stop(); // the last question
-    const l = await learn.learner(g);
-    if (!alive) return;
-    const right = said.filter(s => s.grade !== "wrong").length, weak = [...new Map(said.filter(s => s.grade === "wrong" || s.grade === "slow" && s.ms !== undefined).map(s => [s.card.id, s])).values()];
-    const today = ids.filter(k => quickToday(l.fluency(k))).length, more = today - ids.filter(k => quickToday(l0.fluency(k))).length;
-    const fluent = ids.filter(k => l.fluency(k)?.state === "fluent" && l0.fluency(k)?.state !== "fluent").length;
-    const from = mix ? pool(g, l, scope) : [], fluentNow = from.filter(k => l.fluency(k)?.state === "fluent").length;
-    const lost = mix ? [...new Set(said.filter(s => s.grade === "wrong").map(s => s.card.skill))].filter(k => !l.known(k)) : [];
-    const all = ids.length > 0 && today === ids.length;
-    let selected: string | undefined;
-    // one skill: how long an answer took, next to how it was before this round
-    const one = !group && !mix, was = l0.fluency(id)?.days.at(-1)?.ms, good = said.filter(s => s.grade !== "wrong" && s.ms !== undefined).map(s => s.ms!), now = good.length ? median(good) : undefined;
-    const most = Math.max(was ?? 0, now ?? 0), after = one && isTrick(n!) ? nextTrick(g, l, id) : undefined, afterFact = one && !after && isFact(n!) ? nextFact(g, l, id) : undefined, f = one ? l.fluency(id) : undefined;
-    const bar = (name: string, ms: number, cls = "") => html`<div class="bar-row ${cls}"><span class="label-l">${name}</span><div><i style="width:${100 * ms / most}%"></i></div><b class="label-l">${secs(ms)}</b></div>`;
+  function result(said: Said[]) {
+    stop();
+    const correct = said.filter(s => s.grade !== "wrong");
+    const speed = median(correct.flatMap(s => s.ms === undefined ? [] : [s.ms]));
+    const accuracy = said.length ? `${Math.round(100 * correct.length / said.length)}%` : "—";
+    const weak = new Map<string, Said>();
+    for (const s of said) {
+      if (s.grade === "wrong" || (s.grade === "slow" && s.ms !== undefined && !weak.has(s.card.id))) weak.set(s.card.id, s);
+    }
+    const one = !group && !mix;
     const again = () => void round();
-    const draw = () => render(html`<header><md-icon-button aria-label=${L("Tutup", "Close")} title=${L("Tutup", "Close")} @click=${leave}>${icon("close")}</md-icon-button><b class="title-m">${mixKind === "trik" ? L("Latihan semua trik", "All learned tricks") : mixKind === "fakta" ? L("Latihan semua fakta", "All learned facts") : mix ? area ? title(area) : L("Latihan campuran", "Mixed drill") : title(n!)}</b></header>
-      <div class="sum"><h1 class="headline-m">${one && full ? L(`${right} benar dalam 1 menit`, `${right} right in 1 minute`) : L(`${right} dari ${said.length} benar`, `${right} of ${said.length} right`)}</h1>
-        ${one && now ? html`<div class="bars">${was ? bar(L("Sebelumnya", "Before"), was) : nothing}${bar(L("Sekarang", "Now"), now, "now")}</div>` : nothing}
-        ${one ? html`<p class="body-l">${f?.state === "fluent" ? L("Sudah lancar.", "This is fluent now.") : L(`Target: ${secs(n!.auto!.s * 1000)}, di dua hari berbeda`, `Target: ${secs(n!.auto!.s * 1000)}, on two different days`)}</p>` : nothing}
-        ${group ? html`<p class="title-m">${L(`${today} dari ${ids.length} cepat hari ini`, `${today} of ${ids.length} quick today`)}${more > 0 ? ` (+${more})` : ""}</p>
-          <p class="body-m muted">${fluent ? L(`${fluent} fakta baru lancar. `, `${fluent} facts newly fluent. `) : ""}${all ? L("Semua sudah cepat hari ini. Ulangi di hari lain supaya jadi lancar.", "All quick for today. Repeat on another day to make them fluent.") : L("Cepat di dua hari berbeda berarti lancar.", "Quick on two different days means fluent.")}</p>` : nothing}
-        ${mix ? html`<p class="title-m">${mixKind === "trik" ? L(`${fluentNow} dari ${from.length} trik yang dipelajari sudah lancar`, `${fluentNow} of ${from.length} learned tricks are fluent`) : mixKind === "fakta" ? L(`${fluentNow} dari ${from.length} fakta yang dipelajari sudah lancar`, `${fluentNow} of ${from.length} learned facts are fluent`) : area ? L(`${fluentNow} dari ${from.length} lancar di bidang ini`, `${fluentNow} of ${from.length} fluent in this area`) : L(`${fluentNow} dari ${from.length} yang kamu bisa sudah lancar`, `${fluentNow} of the ${from.length} you know are fluent`)}</p>` : nothing}
-        ${lost.length ? html`<section><h2 class="sec">${area ? L("Pelajari dulu", "Learn first") : L("Pelajari lagi dulu", "Learn again first")}</h2><ul>${lost.map(k => html`<li><a href="#/materi/${k}">${title(g.byId.get(k)!)}</a></li>`)}</ul></section>` : nothing}
-        ${one && weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul class="group">${weak.map(s => row({ head: text(s.p), end: html`<span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : secs(s.ms!)}</span>${how(s) ? icon("restart") : nothing}`, ...(how(s) ? { click: () => void replay(s, { back: true, on: () => void result(said, l0, full) }) } : {}) }))}</ul></section>` : nothing}
-        ${!one && weak.length ? html`<section><h2 class="sec">${L("Masih salah atau lambat", "Wrong or slow this round")}</h2><ul>${weak.map(s => html`<li><span>${title(g.byId.get(s.card.skill)!)}</span><span class="muted">${s.grade === "wrong" ? L("salah", "wrong") : `${(s.ms! / 1000).toFixed(1)} ${L("dtk", "s")}`}</span></li>`)}</ul></section>` : nothing}
-        ${group ? html`<section><p class="body-m muted">${gridSummary(g, l, group)}</p>${fluencyGrid(g, l, group, selected, k => { selected = k; draw(); })}</section>` : nothing}</div>
-      <footer class=${one ? "end" : ""}>${one ? html`<md-filled-button @click=${again}>${L("Lagi · 1 menit", "Again · 1 min")}</md-filled-button><div>${after ? html`<md-text-button @click=${() => swap(`#/materi/${after.id}`)}>${L("Trik berikutnya", "Next trick")}</md-text-button>` : afterFact ? html`<md-text-button @click=${() => swap(`#/materi/${afterFact.id}`)}>${L("Fakta berikutnya", "Next fact")}</md-text-button>` : nothing}<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button></div>`
-        : all ? html`<md-text-button @click=${again}>${L("Lagi", "Again")}</md-text-button><md-filled-button @click=${leave}>${L("Selesai", "Done")}</md-filled-button>`
-        : html`<md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button><md-filled-button @click=${again}>${L("Lagi 1 menit", "Another minute")}</md-filled-button>`}</footer>`, el);
+    const retry = () => void round([...weak.keys()]);
+    const negHead: Record<string, string> = { "neg/add": L("Tambah negatif", "Add negatives"), "neg/sub": L("Kurang negatif", "Subtract negatives"), "neg/mul": L("Kali negatif", "Multiply negatives"), "neg/div": L("Bagi negatif", "Divide negatives") };
+    const heading = negId ? negHead[negId] : mixKind === "trik" ? L("Latihan trik", "Trick drill") : mixKind === "fakta" ? L("Latihan fakta", "Fact drill")
+      : side ? group === "a_sqrt" ? (side === "root" ? L("Akar kuadrat","Square roots") : L("Kuadrat","Squares"))
+        : (side === "root" ? L("Akar pangkat tiga","Cube roots") : L("Kubik","Cubes"))
+      : mix ? area ? title(area) : L("Latihan campuran", "Mixed drill") : title(n!);
+    const daily = sub === "hari";
+    const next = async () => {
+      if (dueCount(g, await learn.learner(g))) swap("#/hafalan");
+      else if (learn.session()?.now && !learn.session()?.ended) swap("#/latihan");
+      else if (learn.day()?.tasks.some(t => !t.done)) await go({t:"today"});
+      else swap("#/");
+    };
+    const draw = () => render(html`<header><md-icon-button aria-label=${L("Tutup", "Close")} @click=${leave}>${icon("close")}</md-icon-button><b class="title-m">${heading}</b></header>
+      <div class="sum">
+        <h1 class="headline-m">${L(`${correct.length} dari ${said.length} benar`, `${correct.length} of ${said.length} correct`)}</h1>
+        <dl class="metrics">
+          <div><dt class="label-l">${L("Waktu median", "Median time")}</dt><dd>${speed === undefined ? "—" : `${speed} ms`}</dd></div>
+          <div><dt class="label-l">${L("Akurasi", "Accuracy")}</dt><dd>${accuracy}</dd></div>
+        </dl>
+        <a class="map-link label-l" href=${group ? `#/keterampilan/peta/${negId ?? NEGATIVE_MAP[group] ?? (trigLessons.has(group) ? "d_special" : group)}${side ? "/" + side : ""}` : "#/keterampilan/peta"}>${L("Peta kecepatan", "Speed map")}</a>
+        ${weak.size ? html`<section><h2 class="title-m">${L("Salah atau lambat", "Incorrect or slow")}</h2>
+          <ul class="group">${[...weak.values()].map(s => row({
+            head: one || side ? text(s.p) : title(g.byId.get(s.card.skill)!),
+            end: html`<span class="muted">${s.grade === "wrong" ? L("Salah", "Incorrect") : `${s.ms} ms`}</span>${one && how(s) ? icon("restart") : nothing}`,
+            ...(one && how(s) ? { click: () => void replay(s, { back: true, on: () => result(said) }) } : {}),
+          }))}</ul></section>` : nothing}
+      </div>
+      <footer class="end">
+        ${daily ? html`<md-filled-button @click=${next}>${L("Lanjut", "Continue")}</md-filled-button>
+          ${weak.size ? html`<md-text-button @click=${retry}>${L("Ulangi","Retry")}</md-text-button>` : nothing}`
+          : weak.size ? html`<md-filled-button @click=${retry}>${L(`Ulangi ${weak.size} soal · 60 dtk`, `Retry ${weak.size} ${weak.size === 1 ? "card" : "cards"} · 60 s`)}</md-filled-button>
+          <div><md-text-button @click=${again}>${L("Putaran baru", "New round")}</md-text-button><md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button></div>`
+          : html`<md-filled-button @click=${again}>${L("Lagi · 60 dtk", "Again · 60 s")}</md-filled-button><md-text-button @click=${leave}>${L("Selesai", "Done")}</md-text-button>`}
+      </footer>`, el);
     const since = performance.now(), keys = (e: KeyboardEvent) => { // someone still typing doesn't skip the result
       if (e.key !== "Enter" || e.repeat || performance.now() - since < 500 || (e.target as HTMLElement).closest?.("button, a, md-text-button, md-filled-button, md-filled-tonal-button, md-icon-button")) return;
-      e.preventDefault(); all ? leave() : again();
+      e.preventDefault(); daily ? void next() : weak.size ? retry() : again();
     };
     const links = (e: MouseEvent) => { // a link from the result takes its place: "back" must not land on a round that is over
       const to = e.composedPath().find((x): x is HTMLAnchorElement => x instanceof HTMLAnchorElement)?.hash;

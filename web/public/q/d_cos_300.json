@@ -1,0 +1,1 @@
+[{"id":"d_cos_300.1","kind":"input","space":1,"v":[{"p":"$\\cos 300^\\circ$","a":["\\frac{1}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_cos_300.2","kind":"input","space":1,"v":[{"p":"$\\cos \\frac{5\\pi}{3}$","a":["\\frac{1}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

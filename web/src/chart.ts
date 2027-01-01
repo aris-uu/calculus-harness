@@ -13,7 +13,7 @@ export function chart(p: Point[], at: number, move: (i: number) => void) {
     <div class="area" @pointermove=${pick} @pointerdown=${pick} @pointerleave=${() => move(-1)}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${svgt`<path d=${"M" + p.map((x, k) => `${X(k)} ${Y(x.v)}`).join("L")}/>`}${at >= 0 ? svgt`<path class="at" d="M${X(i)} 0V100"/>` : nothing}</svg>
       <i style="left:${X(i)}%;top:${Y(p[i].v)}%"></i>
-      ${at >= 0 ? html`<span class="tip body-s" style="left:clamp(48px, ${X(i)}%, calc(100% - 48px))"><b>${p[i].value}</b> ${p[i].when}</span>` : nothing}
+      ${at >= 0 ? html`<span class="tip body-s" style="left:clamp(84px, ${X(i)}%, calc(100% - 84px))"><b>${p[i].value}</b> ${p[i].when}</span>` : nothing}
     </div>
-    <figcaption class="body-m"><span>${p[0].when} · ${p[0].value}</span><span>${last.when} · ${last.value}</span></figcaption></figure>`;
+    <figcaption class="body-m"><span><b>${p[0].value}</b>${p[0].when}</span><span><b>${last.value}</b>${last.when}</span></figcaption></figure>`;
 }

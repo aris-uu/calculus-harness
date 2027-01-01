@@ -1,0 +1,23 @@
+{
+  "owner": "d_cos_60",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 60^\\circ$",
+      "ans": "1/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\frac{\\pi}{3}$",
+      "ans": "1/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

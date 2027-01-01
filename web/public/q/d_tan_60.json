@@ -1,0 +1,1 @@
+[{"id":"d_tan_60.1","kind":"input","space":1,"v":[{"p":"$\\tan 60^\\circ$","a":["\\sqrt{3}"],"bad":[["0","d_special"],["1","d_special"]]}]},{"id":"d_tan_60.2","kind":"input","space":1,"v":[{"p":"$\\tan \\frac{\\pi}{3}$","a":["\\sqrt{3}"],"bad":[["0","d_special"],["1","d_special"]]}]}]

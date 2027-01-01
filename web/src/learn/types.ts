@@ -105,12 +105,12 @@ export interface Profile {
   hide?: string[];    // topics the student has put aside
   share?: Record<string, boolean>; // class id: may the lecturer see me by name
 }
-/** How quick a basic skill goes. no: can't do it yet. can: right, but not yet quick on two days. fluent: right and quick on two days, or in the first test. */
+/** Fluency reflects recent speed and accuracy, independent of date. */
 export interface Fluency {
   state: "no" | "can" | "fluent";
   /** Days with right answers, oldest first: t is in that day, ms the usual thinking time. quick: right and quick that day. */
   days: { t: number; ms: number; quick: boolean }[];
-  /** Slow the last time, or while solving something bigger. */
+  /** Most recent correct retrievals were slow. */
   slow: boolean;
 }
 /** The one source for what a student can do. Screens, plan and class summary read it from here and never work it out from the first test or the attempts themselves. */

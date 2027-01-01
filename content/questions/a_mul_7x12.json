@@ -1,0 +1,23 @@
+{
+  "owner": "a_mul_7x12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$7 \\times 12$",
+      "ans": "84",
+      "bad": {
+        "83": "a_mulfact",
+        "85": "a_mulfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$12 \\times 7$",
+      "ans": "84",
+      "bad": {
+        "83": "a_mulfact",
+        "85": "a_mulfact"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_12_35_37",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$12^2 + 35^2 = x^2,\\quad x>0$",
+      "ans": "37",
+      "bad": {
+        "36": "d_ns_pyth_prim",
+        "38": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$12^2 + x^2 = 37^2,\\quad x>0$",
+      "ans": "35",
+      "bad": {
+        "34": "d_ns_pyth_prim",
+        "36": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 35^2 = 37^2,\\quad x>0$",
+      "ans": "12",
+      "bad": {
+        "11": "d_ns_pyth_prim",
+        "13": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

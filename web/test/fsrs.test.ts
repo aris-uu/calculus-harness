@@ -29,6 +29,6 @@ test("a whole history", () => {
 });
 test("an attempt as a grade", () => {
   const a = { first: "right", out: "right", help: 0, tries: 1, ms: 20000 } as Attempt;
-  assert.equal(rating(a), 3); assert.equal(rating(a, 40000), 4); assert.equal(rating(a, 9000), 2);
+  assert.equal(rating(a), 3); assert.equal(rating({ ...a, ms: 120000 }), 3);
   assert.equal(rating({ ...a, help: 1 }), 2); assert.equal(rating({ ...a, first: "wrong" }), 1); assert.equal(rating({ ...a, out: "skip" }), 1);
 });

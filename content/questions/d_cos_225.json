@@ -1,0 +1,25 @@
+{
+  "owner": "d_cos_225",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 225^\\circ$",
+      "ans": "-sqrt(2)/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\frac{5\\pi}{4}$",
+      "ans": "-sqrt(2)/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "owner": "a_pow4_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$4^n = 16$",
+      "ans": "2",
+      "bad": {
+        "1": "a_ns_pow35",
+        "3": "a_ns_pow35"
+      }
+    }
+  ]
+}

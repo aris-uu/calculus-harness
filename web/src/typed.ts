@@ -31,12 +31,12 @@ const FORM: Record<string, string> = {
 const LEAVE = new Set(["e_ln.2", "d_tan_val.2"]);
 
 /** Skills that are about recognising or choosing a sign/form: these keep their choices. */
-const TAP = new Set(["t_pick", "a_ns_divis_fast", "a_ns_prime", "i_ns_usub", "i_ns_method", "l_ns_form", "a_neg_mul_sign", "d_quad_sign", "b_fac_sign", "b_fac_cubes", "c_hv"]);
+const TAP = new Set(["t_pick", "a_ns_divis_fast", "a_ns_prime", "i_ns_usub", "i_ns_method", "l_ns_form", "a_neg_mul_sign", "d_quad_sign", "d_tan_90", "d_tan_270", "b_fac_sign", "b_fac_cubes", "c_hv"]);
 /** One question to type. A choice between names stays as it is: which rule fits is a matter of recognising. null: not for a drill. */
 export function typed(q: Question, v: Variant): Variant | null {
   if (isInput(v)) return v;
   if (q.kind !== "mc" || LEAVE.has(q.id)) return null;
-  if (TAP.has(q.id.split(".")[0])) return v;
+  if (q.id.startsWith("d_sign_") || TAP.has(q.id.split(".")[0])) return v;
   const c = v as ChoiceVariant, keep = { ...(c.f ? { f: c.f } : {}), ...(c.st ? { st: c.st } : {}) };
   const a = one(c.o[0]);
   if (a === null) return null;

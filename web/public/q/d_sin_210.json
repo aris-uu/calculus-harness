@@ -1,0 +1,1 @@
+[{"id":"d_sin_210.1","kind":"input","space":1,"v":[{"p":"$\\sin 210^\\circ$","a":["- \\frac{1}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_sin_210.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{7\\pi}{6}$","a":["- \\frac{1}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

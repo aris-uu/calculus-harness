@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{6}$",
+      "ans": "64",
+      "bad": {
+        "63": "a_ns_pow2",
+        "65": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 64$",
+      "ans": "6",
+      "bad": {
+        "5": "a_ns_pow2",
+        "7": "a_ns_pow2"
+      }
+    }
+  ]
+}

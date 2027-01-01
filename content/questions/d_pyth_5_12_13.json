@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_5_12_13",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$5^2 + 12^2 = x^2,\\quad x>0$",
+      "ans": "13",
+      "bad": {
+        "12": "d_ns_pyth_prim",
+        "14": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$5^2 + x^2 = 13^2,\\quad x>0$",
+      "ans": "12",
+      "bad": {
+        "11": "d_ns_pyth_prim",
+        "13": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 12^2 = 13^2,\\quad x>0$",
+      "ans": "5",
+      "bad": {
+        "4": "d_ns_pyth_prim",
+        "6": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

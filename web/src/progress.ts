@@ -86,7 +86,7 @@ export async function show(root: HTMLElement, arg: string) {
       ${past.length ? html`<section><h2 class="sec">${L("Dulu dan sekarang", "Then and now")}</h2><div class="stack">${past.slice(0, 3).map(([a, b]) => before(safeAttempt(a), safeAttempt(b)))}</div></section>` : nothing}
     </div><div class="col">
       <section><h2 class="sec">${L("Per bidang", "By area")}</h2>${areaList(g, learner, { open, flip })}</section>
-      ${basic.length ? html`<ul class="group">${row({ href: "#/keterampilan", start: icon("bolt"), head: L("Otomatisasi", "Automaticity"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}
+      ${basic.length ? html`<ul class="group">${row({ href: "#/keterampilan/peta", start: icon("bolt"), head: L("Peta kecepatan", "Speed map"), sub: speeds(basic), end: html`<span class="n">${L(`${quick} dari ${basic.length} lancar`, `${quick} of ${basic.length} fluent`)}</span>` })}</ul>` : nothing}
       ${test}
     </div></div>`;
   };

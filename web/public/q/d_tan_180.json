@@ -1,0 +1,1 @@
+[{"id":"d_tan_180.1","kind":"input","space":1,"v":[{"p":"$\\tan 180^\\circ$","a":["0"],"bad":[["1","d_axis"],["-1","d_axis"]]}]},{"id":"d_tan_180.2","kind":"input","space":1,"v":[{"p":"$\\tan \\pi$","a":["0"],"bad":[["1","d_axis"],["-1","d_axis"]]}]}]

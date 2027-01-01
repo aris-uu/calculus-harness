@@ -1,0 +1,1 @@
+[{"id":"a_frac_dec_1_2.1","kind":"input","space":1,"v":[{"p":"Ubah $\\dfrac{1}{2}$ menjadi desimal.","a":["0{,}5"],"form":"decimal","bad":[["2","a_ns_frac_dec"]]}]},{"id":"a_frac_dec_1_2.2","kind":"input","space":1,"v":[{"p":"Ubah $0{,}5$ menjadi pecahan paling sederhana.","a":["\\frac{1}{2}"],"form":"lowest","bad":[["2","a_ns_frac_dec"]]}]}]

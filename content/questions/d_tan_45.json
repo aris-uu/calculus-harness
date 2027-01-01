@@ -1,0 +1,23 @@
+{
+  "owner": "d_tan_45",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\tan 45^\\circ$",
+      "ans": "1",
+      "bad": {
+        "0": "d_special",
+        "2": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\tan \\frac{\\pi}{4}$",
+      "ans": "1",
+      "bad": {
+        "0": "d_special",
+        "2": "d_special"
+      }
+    }
+  ]
+}

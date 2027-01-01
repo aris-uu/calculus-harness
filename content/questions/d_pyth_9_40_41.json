@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_9_40_41",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$9^2 + 40^2 = x^2,\\quad x>0$",
+      "ans": "41",
+      "bad": {
+        "40": "d_ns_pyth_prim",
+        "42": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$9^2 + x^2 = 41^2,\\quad x>0$",
+      "ans": "40",
+      "bad": {
+        "39": "d_ns_pyth_prim",
+        "41": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 40^2 = 41^2,\\quad x>0$",
+      "ans": "9",
+      "bad": {
+        "8": "d_ns_pyth_prim",
+        "10": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

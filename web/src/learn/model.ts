@@ -1,3 +1,6 @@
+import { isSpeed, trigLessons } from "./modes.ts";
+import { recoveredNegativeId } from "./negative.ts";
+import { median, WINDOW } from "./speed-stats.ts";
 import { before, isAtomic, isSkill, probeNodes, type Graph } from "../data.ts";
 import { Engine, type Event } from "../engine.ts";
 import { hard, planReady, recommend, type PlanningLearner } from "./recommend.ts";
@@ -54,14 +57,14 @@ function begin(g: Graph, key: string, s: ReturnType<typeof probe>, speed: string
   }
   const tested = new Set(engine?.nodes.map(n => n.id)), missed = engine?.missed() ?? new Set<string>();
   const proved = engine?.proved() ?? new Set<string>(), directMissed = engine?.directMissed() ?? new Set<string>(), directRight = engine?.directRight() ?? new Set<string>();
-  return { key, speed, log, data, tested, missed, proved, directMissed, directRight, count: 0, times: [] as number[], pace, lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
+  return { key, speed, log, data, tested, missed, proved, directMissed, directRight, count: 0, pace, lost: new Map<string, Attempt>(), recovered: new Map<string, Attempt>() };
 }
 type Replay = ReturnType<typeof initial>;
 const cache = new WeakMap<Graph, Replay>();
 const intervalSize = 128;
 // Bump when the evidence rules change. A new graph, probe, timezone, or
 // out-of-order import invalidates the prefix. Attempt ids are immutable.
-const stamp = (g: Graph) => JSON.stringify([4, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
+const stamp = (g: Graph) => JSON.stringify([6, Intl.DateTimeFormat().resolvedOptions().timeZone, g.nodes, g.combos, g.exams]);
 function pack(g: Graph, r: Replay) {
   const { log, data, lost, recovered, ...rest } = r;
   const index = new Map(log.map((a, i) => [a.id, i]));
@@ -110,25 +113,11 @@ function update(e: Evidence, t: number, grade: Rating, weight = 1) {
   if (e.passed !== undefined && !e.held) e.due = Math.min(e.due, dueDay(e.passed, FIRST));
 }
 
-function typical(times: number[]) {
-  if (times.length < 3) return undefined;
-  return times.slice().sort((a, b) => a - b)[times.length >> 1];
-}
-function cost(a: Attempt) { return a.skills.length > 1 ? 1.5 : "o" in a.item ? 0.8 : 1; }
-
-/** Pace before this attempt. The bounded window keeps replay linear and
- * gives the student's more recent work greater influence. */
-export function fast(g: Graph, a: Attempt) {
-  const times = cache.get(g)?.times ?? [];
-  const pace = typical(times);
-  return rating(a, pace && pace * cost(a)) === 4;
-}
-
 // ---- quickness ----
 
-/** Count a number grid once, even when its individual facts can all be drilled. */
+/** Count each directly drillable fact once, excluding family containers. */
 export function basicSkills(g: Graph, l: Learner) {
-  return g.nodes.filter(n => isSkill(n) && !isAtomic(n)).map(n => ({ n, f: l.fluency(n.id)! }));
+  return g.nodes.filter(n => isSkill(n) && isSpeed(n) && !trigLessons.has(n.id) && !g.children.has(n.id)).map(n => ({ n, f: l.fluency(n.id)! }));
 }
 
 /** How long the next answer to a basic skill may take to think of and still be quick, in ms. As of the last replay. */
@@ -137,34 +126,32 @@ export const allowance = (g: Graph, id: string) => allowed(cache.get(g)?.pace ??
 /** Notes how long an answer to a basic skill took to think of. */
 function time(g: Graph, r: Replay, a: Attempt) {
   const own = a.skills.length === 1 ? g.byId.get(a.skills[0]) : undefined;
-  if (own?.auto?.q.includes(a.q) && a.think !== undefined && a.think <= LOST && a.help <= 2) {
+  if (a.mode === "warm" && own?.auto?.q.includes(a.q) && a.think !== undefined && a.think > 0 && a.think <= LOST && a.help <= 2) {
     const ok = a.first === "right" && a.out === "right", most = allowed(r.pace, own.auto.s);
     (r.data.get(own.id)!.timed ??= []).push({ t: a.t, ms: a.think, ok, quick: ok && a.think <= most, ctx: a.ctx });
     if (ok) { r.pace.push(a.think / (own.auto.s * 1000)); if (r.pace.length > 40) r.pace.shift(); }
   }
-  // inside a longer problem there is more to think about: only what took far too long says something
-  for (const [k, ms] of a.pace ?? []) {
-    const b = g.byId.get(k)?.auto;
-    if (b && ms <= 3 * LOST) (r.data.get(k)!.timed ??= []).push({ t: a.t, ms, ok: true, quick: ms <= 3 * allowed(r.pace, b.s), step: true });
-  }
 }
-const FLUENT = 2; // quick days
-/** Quick in the first test counts at once, as a skill known from it does, until practice shows it slow.
- * fact: a single fact can't be guessed quickly, so once is enough for a day, as long as most answers were quick. */
-function fluency(known: boolean, entries: Timed[] = [], fact = false): Fluency {
-  const timed = entries.filter(x => !x.part).sort((a, b) => a.t - b.t), tests = timed.filter(x => x.test);
-  const tested = tests.length ? tests.at(-1)!.quick : entries.some(x => x.part);
+
+// Calendar days are a display grouping only. Judge recent independent
+// retrievals, keeping incorrect responses out of the latency estimate.
+function fluency(known: boolean, entries: Timed[] = []): Fluency {
+  const timed = entries.filter(x => !x.part && !x.step).sort((a,b) => a.t-b.t);
   const by = new Map<string, Timed[]>();
-  for (const x of timed) if (!x.step) { const d = new Date(x.t).toDateString(); by.set(d, [...(by.get(d) ?? []), x]); }
-  let dull = false; // most answers of the last day took too long
+  for (const x of timed) {
+    const key = new Date(x.t).toDateString();
+    if (!by.has(key)) by.set(key, []);
+    by.get(key)!.push(x);
+  }
   const days = [...by.values()].flatMap(xs => {
-    const right = xs.filter(x => x.ok), ms = right.map(x => x.ms).sort((a, b) => a - b), n = right.filter(x => x.quick).length;
-    if (ms.length) dull = n < right.length / 2;
-    return ms.length ? [{ t: xs.at(-1)!.t, ms: ms[ms.length >> 1], quick: fact ? n > xs.length / 2 : (n > 1 || right.some(x => x.test)) && n >= 0.75 * xs.length }] : [];
+    const ms = median(xs.filter(x => x.ok).map(x => x.ms));
+    return ms === undefined ? [] : [{t:xs.at(-1)!.t, ms, quick:xs.filter(x => x.quick).length > xs.length/2}];
   });
-  const last = timed.at(-1), late = !!last?.step && !last.quick, quick = days.filter(d => d.quick).length;
-  const slow = late || dull;
-  return { state: !known ? "no" : (tested || quick >= FLUENT) && !slow ? "fluent" : "can", days, slow };
+  const recent = timed.slice(-WINDOW), right = recent.filter(x => x.ok);
+  const slow = right.filter(x => x.quick).length < right.length/2;
+  const accurate = right.length >= 0.85 * recent.length;
+  const fluent = recent.length ? accurate && !slow : entries.some(x => x.part && x.quick);
+  return {state: !known ? "no" : fluent ? "fluent" : "can", days, slow};
 }
 
 function apply(g: Graph, r: Replay, a: Attempt) {
@@ -176,6 +163,19 @@ function apply(g: Graph, r: Replay, a: Attempt) {
   time(g, r, a);
   if (isolated && a.first === "wrong" && !miss.size) miss.add(a.skills[0]);
   for (const id of new Set([...direct, ...miss])) r.data.get(id)?.seen.push(a);
+
+  // Recover exact negative-fact history from historical aggregate a_neg_* attempts.
+  const neg = recoveredNegativeId(a);
+  const negData = neg ? r.data.get(neg) : undefined;
+  const negNode = neg ? g.byId.get(neg) : undefined;
+  if (negData && negNode?.auto) {
+    negData.seen.push(a);
+    if (a.mode === "warm" && a.think !== undefined && a.think > 0 && a.think <= LOST && a.help <= 2) {
+      const ok = a.first === "right" && a.out === "right", most = allowed(r.pace, negNode.auto.s);
+      (negData.timed ??= []).push({ t: a.t, ms: a.think, ok, quick: ok && a.think <= most, ctx: a.ctx });
+    }
+    if (independent(a)) negData.wins.add(version(a));
+  }
 
   if (a.first === "wrong") {
     r.lost.set(a.q, a);
@@ -202,11 +202,7 @@ function apply(g: Graph, r: Replay, a: Attempt) {
   }
   if (!independent(a)) return;
 
-  const pace = warm ? undefined : typical(r.times), grade = rating(a, pace && pace * cost(a));
-  if (!warm && !a.help && a.ms > 0) {
-    r.times.push(a.ms / cost(a));
-    if (r.times.length > 31) r.times.shift();
-  }
+  const grade = rating(a);
   const before = r.lost.get(a.q);
   if (before) { r.recovered.set(a.q, before); r.lost.delete(a.q); }
 
@@ -292,7 +288,7 @@ function view(g: Graph, r: Replay, now: number, events: readonly Event[], hide: 
   };
   const known = (id: string): boolean => {
     const group = inherits(id);
-    if (group) return known(group);
+    if (group) return known(group) && g.byId.get(id)!.req.every(k => k === group || known(k));
     const s = status(id);
     if (s === "placed" || demonstrated(s)) return true;
     // a fact is known once it went right: there is nothing more to it, whatever its family's state
@@ -347,7 +343,7 @@ function view(g: Graph, r: Replay, now: number, events: readonly Event[], hide: 
       const node = g.byId.get(id);
       if (!node || !isSkill(node)) return undefined;
       const group = inherits(id);
-      return group ? { state: known(group) ? "can" : "no", days: [], slow: false } : fluency(known(id), data.get(id)?.timed, !!g.byId.get(id)?.auto?.group);
+      return group ? { state: known(id) ? "can" : "no", days: [], slow: false } : fluency(known(id), data.get(id)?.timed);
     },
     fixed: () => [...skills.keys()].filter(id => (skills.get(id)!.passed ?? -Infinity) >= now - 7 * DAY)
       .sort((a, b) => skills.get(b)!.passed! - skills.get(a)!.passed!),

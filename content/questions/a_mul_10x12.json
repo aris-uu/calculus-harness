@@ -1,0 +1,23 @@
+{
+  "owner": "a_mul_10x12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$10 \\times 12$",
+      "ans": "120",
+      "bad": {
+        "119": "a_mulfact",
+        "121": "a_mulfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$12 \\times 10$",
+      "ans": "120",
+      "bad": {
+        "119": "a_mulfact",
+        "121": "a_mulfact"
+      }
+    }
+  ]
+}

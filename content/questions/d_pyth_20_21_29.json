@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_20_21_29",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$20^2 + 21^2 = x^2,\\quad x>0$",
+      "ans": "29",
+      "bad": {
+        "28": "d_ns_pyth_prim",
+        "30": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$20^2 + x^2 = 29^2,\\quad x>0$",
+      "ans": "21",
+      "bad": {
+        "20": "d_ns_pyth_prim",
+        "22": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 21^2 = 29^2,\\quad x>0$",
+      "ans": "20",
+      "bad": {
+        "19": "d_ns_pyth_prim",
+        "21": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

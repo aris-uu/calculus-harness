@@ -1,0 +1,1 @@
+[{"id":"d_cos_60.1","kind":"input","space":1,"v":[{"p":"$\\cos 60^\\circ$","a":["\\frac{1}{2}"],"bad":[["0","d_special"],["1","d_special"]]}]},{"id":"d_cos_60.2","kind":"input","space":1,"v":[{"p":"$\\cos \\frac{\\pi}{3}$","a":["\\frac{1}{2}"],"bad":[["0","d_special"],["1","d_special"]]}]}]

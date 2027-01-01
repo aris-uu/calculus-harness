@@ -1,0 +1,14 @@
+{
+  "owner": "a_pow2_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^n = 4$",
+      "ans": "2",
+      "bad": {
+        "1": "a_ns_pow2",
+        "3": "a_ns_pow2"
+      }
+    }
+  ]
+}

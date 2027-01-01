@@ -1,0 +1,1 @@
+[{"id":"d_tan_225.1","kind":"input","space":1,"v":[{"p":"$\\tan 225^\\circ$","a":["1"],"bad":[["0","d_ref"],["-1","d_ref"]]}]},{"id":"d_tan_225.2","kind":"input","space":1,"v":[{"p":"$\\tan \\frac{5\\pi}{4}$","a":["1"],"bad":[["0","d_ref"],["-1","d_ref"]]}]}]

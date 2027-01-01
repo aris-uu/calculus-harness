@@ -1,0 +1,1 @@
+[{"id":"d_tan_45.1","kind":"input","space":1,"v":[{"p":"$\\tan 45^\\circ$","a":["1"],"bad":[["0","d_special"],["2","d_special"]]}]},{"id":"d_tan_45.2","kind":"input","space":1,"v":[{"p":"$\\tan \\frac{\\pi}{4}$","a":["1"],"bad":[["0","d_special"],["2","d_special"]]}]}]

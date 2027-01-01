@@ -1,0 +1,1 @@
+[{"id":"d_cos_150.1","kind":"input","space":1,"v":[{"p":"$\\cos 150^\\circ$","a":["- \\frac{\\sqrt{3}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_cos_150.2","kind":"input","space":1,"v":[{"p":"$\\cos \\frac{5\\pi}{6}$","a":["- \\frac{\\sqrt{3}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

@@ -1,0 +1,144 @@
+/* Where there is room, three panes: the list of maps, the map, what is chosen. On phones the list and the chosen fact are sheets over the map. */
+.heatmap { container-type: inline-size; width: 100%; min-width: 0; }
+.heat-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.heat-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; max-width: 560px; margin: 0 auto; }
+.heat-list, .heat-side { display: none; }
+.heat-all { justify-self: start; margin-top: 4px; }
+@media (pointer: coarse) { .heat-all { justify-self: stretch; --md-filled-button-container-height: 48px; --md-filled-button-container-shape: 24px; --md-filled-tonal-button-container-height: 48px; --md-filled-tonal-button-container-shape: 24px; } }
+.own .heat-main { margin: 0; }
+
+/* M3 state layer: the text colour over the container. An element of its own for every cell would be 144 ripples. */
+:is(.heat-picker, .heat-option, .heat-cell, .heat-tile) { position: relative; border: 0; font-family: inherit; cursor: pointer; outline: none; touch-action: manipulation; }
+:is(.heat-picker, .heat-option, .heat-cell, .heat-tile)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity .15s; pointer-events: none; }
+@media (hover: hover) { :is(.heat-picker, .heat-option, .heat-cell, .heat-tile):hover::before { opacity: .08; } }
+:is(.heat-picker, .heat-option, .heat-cell, .heat-tile):active::before { opacity: .12; }
+:is(.heat-picker, .heat-option):focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; z-index: 1; }
+
+.heat-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.heat-tools .join { flex: 1; }
+.heat-picker { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 8px 12px 8px 16px; border-radius: 16px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); text-align: start; }
+.heat-picker span { min-width: 0; overflow-wrap: anywhere; }
+.heat-picker md-icon { flex: none; color: var(--md-sys-color-on-surface-variant); }
+.heat-chart { flex: none; --md-filled-tonal-button-container-height: 48px; --md-filled-tonal-button-container-shape: 24px; }
+
+/* the maps to choose from, each with the colour of its middle fact */
+:is(.heat-list, .heat-sheet) h3 { padding: 0 12px 4px; color: var(--md-sys-color-on-surface-variant); }
+.heat-option { display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%; min-height: 48px; padding: 4px 12px; border-radius: 24px; background: none; color: var(--md-sys-color-on-surface-variant); text-align: start; }
+.heat-option span { min-width: 0; overflow-wrap: break-word; }
+.heat-option[aria-pressed="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.heat-option i { flex: none; width: 16px; height: 16px; border-radius: 5px; }
+
+/* the colour bar */
+.heat-scale { display: grid; gap: 4px; padding: 4px 0; font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface-variant); }
+.heat-scale .bar-of { position: relative; height: 12px; border-radius: 6px; }
+.heat-scale .bar-of i { position: absolute; top: -4px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--md-sys-color-on-surface); box-shadow: 0 0 0 2px var(--md-sys-color-surface); transition: left .3s var(--ease); }
+.heat-scale .ticks { display: grid; grid-template-columns: repeat(3, 1fr); }
+.heat-scale .ticks span:nth-child(2) { text-align: center; }
+.heat-scale .ticks span:last-child { text-align: end; }
+.heat-scale .bar-of.off { background: var(--md-sys-color-surface-container-highest); }
+/* what the colours are compared with, and the cells without a colour */
+.heat-scale .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.heat-main .join.small { flex: none; width: 176px; }
+.heat-main .join.small button { height: 32px; margin: 8px 0; font-size: 12px; }
+.heat-main .join.small button::after { inset: -8px 0; }
+.heat-main .join.many button { padding: 0 2px; font-size: 13px; letter-spacing: 0; white-space: nowrap; }
+.heat-scale .keys { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.heat-scale .keys span { display: flex; align-items: center; gap: 6px; }
+.heat-scale .keys i { width: 12px; height: 12px; border-radius: 4px; }
+
+/* the map. All columns fit the narrowest phone, so nothing scrolls sideways */
+.heatmap .blank { background: none; color: var(--md-sys-color-on-surface-variant); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); }
+.heatmap .few { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+.heatmap .keys .blank, .heat-option .blank { box-shadow: inset 0 0 0 1px var(--md-sys-color-outline); }
+.heat-grid { display: grid; grid-template-columns: 24px repeat(var(--cols), minmax(0, 1fr)); gap: 4px; align-items: center; font-variant-numeric: tabular-nums; }
+.heat-grid > div { display: contents; }
+.heat-grid .head { display: grid; place-content: center; justify-items: center; min-width: 0; color: var(--md-sys-color-on-surface-variant); }
+.heat-grid .head:not(.label-l) { font-size: 12px; line-height: 16px; font-weight: 500; }
+.heat-grid .head.on { color: var(--md-sys-color-on-surface); font-weight: 700; }
+.heat-grid .head small { letter-spacing: 0; line-height: 14px; }
+.heat-cell { width: 100%; min-width: 0; aspect-ratio: 1; padding: 0; border-radius: 8px; }
+.heat-grid.dense { grid-template-columns: 20px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; }
+.heat-grid.dense .head { font-size: 11px; }
+.heat-grid.dense .heat-cell { border-radius: 6px; }
+.heat-grid.quadrants { grid-template-columns: 56px repeat(3, minmax(0, 88px)); }
+/* powers beside their roots, in columns side by side */
+.heat-pairs { display: grid; grid-template-columns: repeat(var(--blocks), minmax(0, 1fr)); gap: 12px; align-items: start; max-width: 520px; }
+.heat-pairs .heat-grid { grid-template-columns: 20px repeat(2, minmax(0, 1fr)); }
+.heat-pairs .head { min-height: 24px; }
+.heat-pairs .katex { font-size: 14px; }
+/* the unit circle */
+.heat-circle { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 4px auto; }
+.heat-circle::before { content: ""; position: absolute; inset: 5%; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 50%; }
+.heat-circle::after { content: ""; position: absolute; inset: 21%; pointer-events: none; background: linear-gradient(var(--md-sys-color-outline-variant) 0 0) center / 100% 1px no-repeat, linear-gradient(var(--md-sys-color-outline-variant) 0 0) center / 1px 100% no-repeat; }
+.heat-circle > * { position: absolute; transform: translate(-50%, -50%); }
+.heat-circle .heat-cell { position: absolute; width: 8.6%; z-index: 1; }
+.heat-circle .blank { background-color: var(--md-sys-color-surface); }
+.heat-circle > span { color: var(--md-sys-color-on-surface-variant); pointer-events: none; white-space: nowrap; }
+.heat-circle > span.on { color: var(--md-sys-color-on-surface); font-weight: 700; }
+/* tan 90° and 270°: struck through, in the colour the text would have */
+.heatmap .undef { background-image: linear-gradient(to top right, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) !important; }
+.heat-cell:is([aria-selected="true"], [aria-pressed="true"]), .heat-tile[aria-pressed="true"] { z-index: 2; outline: 3px solid var(--md-sys-color-on-surface); outline-offset: 0; }
+:is(.heat-cell, .heat-tile):focus-visible { z-index: 3; outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+
+/* dark: an outline that can be seen, and a gap between the ring of the chosen cell and a light cell */
+.heatmap.night .blank { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline) 70%, var(--md-sys-color-surface)); }
+.night .heat-cell:is([aria-selected="true"], [aria-pressed="true"]), .night .heat-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--md-sys-color-surface) !important; }
+
+/* facts that make no table carry their own name */
+.heat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 152px), 1fr)); gap: 4px; }
+.heat-tile { min-width: 0; min-height: 56px; padding: 8px 12px; border-radius: 12px; text-align: start; overflow-wrap: anywhere; }
+.heat-tiles.squares { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+.squares .heat-tile { min-height: 0; aspect-ratio: 1; padding: 0; text-align: center; overflow-wrap: normal; font-size: 16px; }
+
+/* a whole family, or one fact: in the pane or in the sheet */
+.heat-side, .heat-more > div { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+.heat-more > div { display: grid; }
+:is(.heat-side, .heat-sheet) header { display: flex; align-items: center; min-height: 48px; }
+:is(.heat-side, .heat-sheet) h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:is(.heat-side, .heat-sheet) header md-icon-button { flex: none; }
+:is(.heat-side, .heat-sheet) header md-icon-button:last-child { margin-right: -12px; }
+:is(.heat-side, .heat-sheet) dl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; margin: 0; }
+:is(.heat-side, .heat-sheet) dt { color: var(--md-sys-color-on-surface-variant); }
+:is(.heat-side, .heat-sheet) dd { margin: 0; font-variant-numeric: tabular-nums; }
+.heat-trend h3 { padding: 0 !important; margin-bottom: 20px; }
+.heat-trend .chart i { box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-low); }
+.heat-trend .chart .area { margin: 0 7px; }
+.heat-trend > p { display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 128px; padding: 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); text-align: center; }
+.heat-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.heat-acts > * { --md-filled-button-container-height: 48px; --md-filled-button-container-shape: 24px; --md-text-button-container-height: 48px; --md-text-button-container-shape: 24px; }
+
+/* M3 modal bottom sheet */
+.heat-sheet { width: 100%; max-width: 640px; max-height: calc(100dvh - 24px); margin: auto auto 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container-low); box-shadow: var(--el1); overflow: auto; overscroll-behavior: contain; }
+.heat-sheet > div { padding: 12px 24px calc(24px + env(safe-area-inset-bottom)); }
+.heat-pick > div { padding-inline: 12px; }
+.heat-pick header { padding-inline: 12px; }
+.heat-pick section + section { margin-top: 12px; }
+.heat-pick section > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
+.heat-sheet::backdrop { background: color-mix(in srgb, var(--md-sys-color-scrim, #000) 32%, transparent); }
+.heat-sheet[open] { animation: heat-rise .35s var(--ease-in); }
+.heat-sheet[open]::backdrop { animation: appear-scrim .2s; }
+@keyframes heat-rise { from { transform: translateY(100%); } }
+@keyframes appear-scrim { from { opacity: 0; } }
+html:has(.heat-sheet[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .heat-sheet[open], .heat-sheet[open]::backdrop { animation: none; } .heat-scale .bar-of i { transition: none; } }
+
+@container (min-width: 480px) {
+  .heat-grid.dense { grid-template-columns: 28px repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
+  .heat-grid.dense .head { font-size: 12px; }
+  .heat-grid.dense .heat-cell { border-radius: 8px; }
+}
+/* the chosen fact beside the map */
+@container (min-width: 720px) {
+  .heat-body { grid-template-columns: minmax(0, 1fr) 304px; }
+  .heat-main { max-width: none; }
+  .heat-chart { display: none; }
+  .heat-side { display: grid; position: sticky; top: 16px; padding: 16px 20px 20px; border-radius: 16px; background: var(--md-sys-color-surface-container-low); }
+}
+/* and the list of maps too */
+@container (min-width: 1000px) {
+  .heatmap:not(.own) .heat-body { grid-template-columns: 208px minmax(0, 1fr) 304px; }
+  .heat-list { display: grid; gap: 12px; margin-left: -12px; }
+  .heat-list .heat-option { min-height: 40px; }
+  .heatmap:not(.own) .heat-tools { display: none; }
+}
+@media (pointer: coarse) { .heat-list .heat-option { min-height: 48px !important; } }

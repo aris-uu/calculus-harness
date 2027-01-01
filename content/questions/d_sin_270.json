@@ -1,0 +1,23 @@
+{
+  "owner": "d_sin_270",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin 270^\\circ$",
+      "ans": "-1",
+      "bad": {
+        "0": "d_axis",
+        "1": "d_axis"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin \\frac{3\\pi}{2}$",
+      "ans": "-1",
+      "bad": {
+        "0": "d_axis",
+        "1": "d_axis"
+      }
+    }
+  ]
+}

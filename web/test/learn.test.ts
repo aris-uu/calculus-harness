@@ -416,17 +416,17 @@ test("an unfinished mock is put on hold and picked up where it was", async () =>
 const DAY = 864e5;
 /** Skill a becomes a basic one: b's steps use it. */
 const basics = async () => { const g = await student(); Object.assign(g.byId.get("a")!, { kind: "skill", auto: { q: ["a.0"], s: 4 } }); g.byId.get("b")!.drill = ["a"]; g.byId.get("c")!.drill = ["a"]; log.setProfile({ target: { topics: ["t"] } }); return g; };
-const quick = (days: number, secs: number[], o: Partial<Attempt> = {}) => secs.forEach((x, i) => log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"], labelled: false, think: x * 1000, t: Date.now() - days * DAY + i, ...o })));
+const quick = (days: number, secs: number[], o: Partial<Attempt> = {}) => secs.forEach((x, i) => log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"], mode: "warm", labelled: false, think: x * 1000, t: Date.now() - days * DAY + i, ...o })));
 
-test("fluent: right and quick on two different days; slow again when it slows down", async () => {
+test("fluent: recent speed counts immediately and guided steps never affect it", async () => {
   const g = await basics(), f = async () => { const x = (await learner(g)).fluency("a")!; return [x.state, x.slow]; };
   assert.deepEqual(await f(), ["no", false]);
   assert.equal((await learner(g)).fluency("b"), undefined);
   quick(9, [9, 9, 9]); assert.deepEqual(await f(), ["can", true]);
-  quick(5, [3, 3, 3]); assert.deepEqual(await f(), ["can", false]);
-  quick(5, [3, 3]); assert.deepEqual(await f(), ["can", false], "the same day does not count twice");
+  quick(5, [3, 3, 3]); assert.deepEqual(await f(), ["fluent", false]);
+  quick(5, [3, 3]); assert.deepEqual(await f(), ["fluent", false], "no second day required");
   quick(3, [3, 80, 3]); assert.deepEqual(await f(), ["fluent", false], "a break is not thinking time");
-  log.record(attempt({ q: "c.0", v: 0, skills: ["c"], mode: "guided", pace: [["a", 40000]] })); assert.deepEqual(await f(), ["can", true]);
+  log.record(attempt({ q: "c.0", v: 0, skills: ["c"], mode: "guided", pace: [["a", 40000]] })); assert.deepEqual(await f(), ["fluent", false]);
 });
 test("only a lesson whose basic skills go right but slowly gets a warm-up", async () => {
   let g = await basics();
@@ -534,7 +534,7 @@ test("facts that were practised long ago come back with their family, not in the
   assert.deepEqual(l.due(), ["family"]);
 });
 
-test("replay checkpoints use version 4 for the unified graph", async () => {
+test("replay checkpoints use version 6 for drill-only speed and negative fact recovery", async () => {
   const g = await student();
   for (let i = 0; i < 128; i++) log.record(attempt({ q: "a.0", v: i % 4, skills: ["a"] }));
   await learner(g);
@@ -545,7 +545,7 @@ test("replay checkpoints use version 4 for the unified graph", async () => {
   const db = await result(indexedDB.open("calc-trainer.practice.v1"));
   const saved = await result(db.transaction("meta").objectStore("meta").get([`s${person}`, "replay"]));
   db.close();
-  assert.equal(JSON.parse(saved.stamp)[0], 4);
+  assert.equal(JSON.parse(saved.stamp)[0], 6);
   for (const field of ["proved", "directMissed", "directRight"]) assert.ok(saved[field] instanceof Set);
 });
 

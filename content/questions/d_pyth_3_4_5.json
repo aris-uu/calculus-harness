@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_3_4_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$3^2 + 4^2 = x^2,\\quad x>0$",
+      "ans": "5",
+      "bad": {
+        "4": "d_ns_pyth_prim",
+        "6": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$3^2 + x^2 = 5^2,\\quad x>0$",
+      "ans": "4",
+      "bad": {
+        "3": "d_ns_pyth_prim",
+        "5": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 4^2 = 5^2,\\quad x>0$",
+      "ans": "3",
+      "bad": {
+        "2": "d_ns_pyth_prim",
+        "4": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

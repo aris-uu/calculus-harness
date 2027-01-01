@@ -1,0 +1,43 @@
+{
+  "owner": "d_tan_90",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\tan 90^\\circ$",
+      "right": "tidak terdefinisi",
+      "wrongs": [
+        [
+          "$0$",
+          "d_axis"
+        ],
+        [
+          "$1$",
+          "d_axis"
+        ],
+        [
+          "$-1$",
+          "d_axis"
+        ]
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\tan \\frac{\\pi}{2}$",
+      "right": "tidak terdefinisi",
+      "wrongs": [
+        [
+          "$0$",
+          "d_axis"
+        ],
+        [
+          "$1$",
+          "d_axis"
+        ],
+        [
+          "$-1$",
+          "d_axis"
+        ]
+      ]
+    }
+  ]
+}

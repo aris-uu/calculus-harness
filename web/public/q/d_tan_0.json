@@ -1,0 +1,1 @@
+[{"id":"d_tan_0.1","kind":"input","space":1,"v":[{"p":"$\\tan 0^\\circ$","a":["0"],"bad":[["-1","d_special"],["1","d_special"]]}]}]

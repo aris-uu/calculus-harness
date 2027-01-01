@@ -1,0 +1,23 @@
+{
+  "owner": "a_cube_6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$6^3$",
+      "ans": "216",
+      "bad": {
+        "215": "a_ns_cubes",
+        "217": "a_ns_cubes"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt[3]{216}$",
+      "ans": "6",
+      "bad": {
+        "5": "a_ns_cubes",
+        "7": "a_ns_cubes"
+      }
+    }
+  ]
+}

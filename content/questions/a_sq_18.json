@@ -1,0 +1,23 @@
+{
+  "owner": "a_sq_18",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$18^2$",
+      "ans": "324",
+      "bad": {
+        "323": "a_sqrt",
+        "325": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{324}$",
+      "ans": "18",
+      "bad": {
+        "17": "a_sqrt",
+        "19": "a_sqrt"
+      }
+    }
+  ]
+}

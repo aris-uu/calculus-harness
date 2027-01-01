@@ -1,0 +1,14 @@
+{
+  "owner": "d_cos_0",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 0^\\circ$",
+      "ans": "1",
+      "bad": {
+        "0": "d_special",
+        "2": "d_special"
+      }
+    }
+  ]
+}

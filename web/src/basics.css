@@ -1,28 +1,14 @@
 .basics { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.basics .col { display: grid; gap: 28px; align-content: start; min-width: 0; }
-.basics .total { display: grid; gap: 12px; }
-.basics .total p { display: flex; align-items: baseline; gap: 12px; }
-.basics .total b { font-size: 57px; line-height: 64px; font-weight: 700; font-stretch: 145%; letter-spacing: -.04em; color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; }
-.basics .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.basics .trail { display: flex; align-items: center; gap: 8px; }
-.basics .sub .track { margin: 8px 0 4px; height: 8px; }
-.basics .grids { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.basics .grids > .sec { margin-bottom: -12px; }
-.basics .grids md-filled-tonal-button { justify-self: start; }
-
-/* the trick to learn next: the one filled button of the page */
-.basics .fresh { display: grid; gap: 16px; padding: 20px; border-radius: 28px; background: var(--md-sys-color-primary-container); color: var(--on-hero); }
-.basics .fresh a { position: relative; display: grid; gap: 16px; border-radius: 16px; color: inherit; text-decoration: none; outline: none; }
-.basics .fresh .ex { display: grid; place-items: center; min-height: 96px; padding: 12px 8px; border-radius: 16px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: clamp(16px, 5vw, 22px); white-space: nowrap; overflow: auto hidden; }
-.basics .fresh .do { display: flex; justify-content: flex-end; gap: 8px; }
-.basics .fresh md-text-button { --md-text-button-label-text-color: var(--on-hero); --md-text-button-hover-label-text-color: var(--on-hero); --md-text-button-focus-label-text-color: var(--on-hero); --md-text-button-pressed-label-text-color: var(--on-hero); --md-text-button-hover-state-layer-color: var(--on-hero); }
-.basics .drill-all { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-.basics .drill-all md-filled-button { max-width: 100%; text-wrap: wrap; } /* two lines where the screen is narrow */
 .basics .tricks > li { display: flex; align-items: center; padding-right: 12px; }
 .basics .tricks .row { flex: 1; min-width: 0; padding-right: 8px; }
 .basics .tricks .sub { padding-block: 2px; }
 .basics .tricks md-filled-tonal-button { flex: none; }
 
-.basics .in .pair { display: flex; align-items: center; }
-.basics .in .pair .mini { flex: 1; min-width: 0; }
-.basics .in .area { margin: 8px 16px; --md-filled-tonal-button-with-leading-icon-leading-space: 12px; --md-filled-tonal-button-with-leading-icon-trailing-space: 16px; }
+.basics .pg.w2 { grid-template-columns: minmax(0, 1fr); }
+/* under the map, which takes the whole width: the other ways to practise, side by side */
+@media (min-width: 1000px) {
+  .basics .pg.w2 > .group { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .basics .pg.w2 > .group > li { border-radius: 4px; }
+  .basics .pg.w2 > .group > li:first-child { border-start-start-radius: 16px; border-end-start-radius: 16px; }
+  .basics .pg.w2 > .group > li:last-child { border-start-end-radius: 16px; border-end-end-radius: 16px; }
+}

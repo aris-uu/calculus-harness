@@ -1,0 +1,16 @@
+{
+  "owner": "d_sign_tan_2",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $\\theta$ di kuadran II, apa tanda $\\tan\\theta$?",
+      "right": "Negatif",
+      "wrongs": [
+        [
+          "Positif",
+          "d_quad"
+        ]
+      ]
+    }
+  ]
+}

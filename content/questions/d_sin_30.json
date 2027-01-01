@@ -1,0 +1,23 @@
+{
+  "owner": "d_sin_30",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin 30^\\circ$",
+      "ans": "1/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin \\frac{\\pi}{6}$",
+      "ans": "1/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

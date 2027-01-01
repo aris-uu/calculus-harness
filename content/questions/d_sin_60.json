@@ -1,0 +1,23 @@
+{
+  "owner": "d_sin_60",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin 60^\\circ$",
+      "ans": "sqrt(3)/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin \\frac{\\pi}{3}$",
+      "ans": "sqrt(3)/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

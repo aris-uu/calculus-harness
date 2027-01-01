@@ -1,0 +1,25 @@
+{
+  "owner": "d_sin_150",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin 150^\\circ$",
+      "ans": "1/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin \\frac{5\\pi}{6}$",
+      "ans": "1/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { planReady, recommend as route } from "./recommend.ts";
 import { loadLesson, loadQuestion, type Exam, type Graph, type Skill } from "../data.ts";
 import type { QMeta } from "../engine.ts";
 import * as log from "./log.ts";
-import { demonstrated, fast, independent, learner, ready } from "./model.ts";
+import { demonstrated, independent, learner, ready } from "./model.ts";
 import type { Activity, Attempt, Day, Draft, Goal, Learner, Mode, Run, Session, Task, Why } from "./types.ts";
 
 const minute = 60000;
@@ -349,7 +349,6 @@ function tally(g: Graph, l: Learner, r: Run, t: Task, now: Activity, x?: Attempt
   r.count++;
   if (independent(x)) {
     r.wins = unique([...r.wins, key(now)]); r.misses = 0;
-    if (fast(g, x)) r.fast++;
     return;
   }
   r.misses++; r.repair = failed;
@@ -428,8 +427,6 @@ async function step(g: Graph, l: Learner, s: Session): Promise<Activity | null> 
       if (!x || !usable(g, k)) return null;
       if (r.count >= ALONE || r.misses > 1 || (cram && late) || (!r.known && r.count && demonstrated(l.state(k)) && !(s.goal.t === "skill" && s.goal.again))) return null;
       if (r.test) return problem(g, l, s, x, "test", why);
-      // two quick successes: the last one comes unlabelled in the mix
-      if (r.wins.length === 2 && r.fast >= 2 && s.queue!.some(y => y.kind === "mix" && y.skills.includes(k))) return null;
       if (!r.learnt && x.les) return { t: "learn", skill: k, why };
       if (r.guided < r.need) {
         const a = await guide(g, l, s, x, r.guided + 1, why);

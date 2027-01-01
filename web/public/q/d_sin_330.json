@@ -1,0 +1,1 @@
+[{"id":"d_sin_330.1","kind":"input","space":1,"v":[{"p":"$\\sin 330^\\circ$","a":["- \\frac{1}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_sin_330.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{11\\pi}{6}$","a":["- \\frac{1}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

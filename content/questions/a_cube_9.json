@@ -1,0 +1,23 @@
+{
+  "owner": "a_cube_9",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$9^3$",
+      "ans": "729",
+      "bad": {
+        "728": "a_ns_cubes",
+        "730": "a_ns_cubes"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt[3]{729}$",
+      "ans": "9",
+      "bad": {
+        "8": "a_ns_cubes",
+        "10": "a_ns_cubes"
+      }
+    }
+  ]
+}

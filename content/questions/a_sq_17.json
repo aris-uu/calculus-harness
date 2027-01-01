@@ -1,0 +1,23 @@
+{
+  "owner": "a_sq_17",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$17^2$",
+      "ans": "289",
+      "bad": {
+        "288": "a_sqrt",
+        "290": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{289}$",
+      "ans": "17",
+      "bad": {
+        "16": "a_sqrt",
+        "18": "a_sqrt"
+      }
+    }
+  ]
+}

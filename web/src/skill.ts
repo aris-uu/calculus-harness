@@ -1,3 +1,6 @@
+import { heatmap } from "./heatmap.ts";
+import { isMemory, isSpeed, trigLessons } from "./learn/modes.ts";
+import { NEGATIVE_SUB_LESSONS } from "./learn/negative.ts";
 // Materi: one skill. What it is, an example worked step by step, what it needs and what it opens, and practising it.
 import "@material/web/button/filled-button.js";
 import "@material/web/button/filled-tonal-button.js";
@@ -14,7 +17,7 @@ import { L, lang, title } from "./i18n.ts";
 import { icon } from "./icon.ts";
 import { drillable } from "./learn/drill.ts";
 import { able, learn } from "./learning.ts";
-import { day, fluencyGrid, fluencyMark, fluencyName, go, gridSummary, mark, nodeKindBadge, ofTotal, secs, skillRow, stateName, top } from "./parts.ts";
+import { day, fluencyMark, fluencyName, go, gridSummary, mark, nodeKindBadge, ofTotal, secs, skillRow, stateName, top } from "./parts.ts";
 import { svg, tex, text } from "./tex.ts";
 import { LESSON } from "./tricks.ts";
 import "./skill.css";
@@ -27,10 +30,9 @@ export async function show(root: HTMLElement, id: string) {
   const learner = await learn.learner(g), st = learner.state(id), m = learner.mastery(id), topic = n.topic && g.topic.get(n.topic);
   const parent = n.auto?.group ? g.byId.get(n.auto.group) : undefined;
   const summary = gridSummary(g, learner, id);
-  let selected: string | undefined;
   const opens = g.nodes.filter((x) => !isAtomic(x) && x.req.includes(id)).map((x) => x.id), ready = able(st);
   let made: Strategy | undefined, lesson: Lesson | undefined, q: Question | undefined, missing = false, plot: { destroy(): void } | undefined, alive = true;
-  const fl = learner.fluency(id), f = fl?.state === "no" ? undefined : fl; // how quick, once it goes right
+  const fl = isSpeed(n) ? learner.fluency(id) : undefined, f = fl?.state === "no" ? undefined : fl; // how quick, once it goes right
   let shown = 0, at = -1, film: FilmView | undefined;
   const why = new Set<number>(), trick = isTrick(n), fact = isFact(n) && !parent && !summary, stage = document.createElement("div"); // stage: where the animation of a trick goes, if it has one
   stage.className = "stage";
@@ -52,10 +54,10 @@ export async function show(root: HTMLElement, id: string) {
   /** Thinking time from day to day. */
   const time = () => {
     if (!f?.days.length) return nothing;
-    const quick = f.days.filter((d) => d.quick).length, p = f.days.slice(-12);
+    const p = f.days.slice(-12);
     return html`<section class="pace"><h2 class="sec">${L("Waktu berpikir", "Thinking time")}${p.length < 3 ? html`<span class="aside">${pace(f)}</span>` : nothing}</h2>
       ${p.length > 2 ? chart(p.map((d) => ({ v: d.ms, value: secs(d.ms), when: day(d.t) })), at, (i) => { if (i !== at) { at = i; draw(); } }) : nothing}
-      ${f.state === "can" && quick ? html`<p class="body-l">${L(`Cepat dan benar di ${quick} hari`, `Quick and right on ${quick} ${quick === 1 ? "day" : "days"}`)}</p>` : nothing}</section>`;
+</section>`;
   };
   const quick = drillable(n) && !summary, known = quick && (!!f || ready), fresh = !!n.les && !m.wins; // fresh: practising starts with the lesson
   const plain = (name: string, run: () => void) => html`<md-text-button class="mid" @click=${run}>${name}</md-text-button>`, drill = L("Latihan cepat · 1 menit", "Speed drill · 1 min");
@@ -71,13 +73,10 @@ export async function show(root: HTMLElement, id: string) {
     render(html`<div class="skill detail">${top({ cls: "w2", back: parent ? `#/materi/${parent.id}` : trick ? "#/keterampilan/trik" : fact ? "#/keterampilan/fakta" : topic ? `#/topik/${topic.id}` : "#/topik", end: html`<md-icon-button href="#/graf/${parent?.id ?? id}" aria-label=${L("Lihat di peta", "Show on the map")} title=${L("Lihat di peta", "Show on the map")}>${icon("graph")}</md-icon-button>` })}
       <div class="pg w2"><div class="read">
         <header>${parent ? html`<a class="title-m" href="#/materi/${parent.id}">${icon("left")}${title(parent)}</a>` : trick ? html`<a class="title-m" href="#/keterampilan/trik">${L("Trik berhitung", "Math tricks")}</a>` : fact ? html`<a class="title-m" href="#/keterampilan/fakta">${L("Fakta hafalan", "Facts to remember")}</a>` : topic && title(topic) !== title(n) ? html`<a class="title-m" href="#/topik/${topic.id}">${title(topic)}</a>` : nothing}<h1 class="wide">${title(n)}</h1>
-          <div class="kind label-l">${nodeKindBadge(n)}${n.auto ? html`<span>≤ ${n.auto.s.toLocaleString(lang === "en" ? "en-GB" : "id-ID")} ${L("dtk", "s")}</span>` : nothing}</div>
+          <div class="kind label-l">${nodeKindBadge(n)}${n.auto && isSpeed(n) ? html`<span>≤ ${n.auto.s.toLocaleString(lang === "en" ? "en-GB" : "id-ID")} ${L("dtk", "s")}</span>` : nothing}</div>
           <p class="state title-m">${f && st !== "refresh" ? html`${fluencyMark(f.state)}${fluencyName(f.state)}` : html`${mark(learner.status(id), m)}${stateName(learner.status(id))}`}${st === "learning" ? html`<span class="muted">${ofTotal(m.wins, m.need)}</span>` : nothing}</p></header>
-        ${summary ? html`<section class="family"><h2 class="sec">${L("Grid kefasihan", "Fluency grid")}</h2>
-          <p class="body-m muted">${summary}</p>
-          ${fluencyGrid(g, learner, id, selected, k => { selected = k; draw(); })}
-          <md-filled-tonal-button href="#/latih/${id}">${icon("bolt", "icon")}${L("Latih fakta lemah · 1 menit", "Practise weak facts · 1 min")}</md-filled-tonal-button>
-        </section>` : nothing}
+        ${summary || trigLessons.has(id) || NEGATIVE_SUB_LESSONS.has(id) ? heatmap(g, learner, id, true) : nothing}
+        ${isMemory(n) ? html`<md-filled-tonal-button href="#/hafalan/${id}">${L("Hafalan","Recall")}</md-filled-tonal-button>` : nothing}
         ${made ? stage : nothing}
         ${lesson ? html`<section class="lesson"><p class="idea">${text(lesson.idea)}</p>
           ${lesson.rule && (!made || !trick) ? html`<div class="rule">${ruleParts(lesson.rule).map(x => html`<div class="scroll">${tex(x, true)}</div>`)}</div>` : nothing}

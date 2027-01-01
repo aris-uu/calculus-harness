@@ -1,3 +1,4 @@
+import { isSpeed } from "./learn/modes.ts";
 // The second part of the first test: short questions that measure how long a known basic skill takes to think of.
 import type { Graph } from "./data.ts";
 import type { Learner } from "./learn/types.ts";
@@ -17,10 +18,10 @@ export const allowed = (pace: number[], secs: number) => {
 };
 const skill = (q: string) => q.split(".")[0];
 
-/** What the first test says about quickness: both parts, as far as they asked about one basic skill. */
+/** What the first test says about quickness: only the explicit speed check. */
 export function measured(g: Graph, s: Session | null) {
   const basic = (q: string) => { const b = g.byId.get(skill(q))?.auto; return b?.q.includes(q) ? b : undefined; };
-  const all = [...(s?.events ?? []).filter((e) => e.uses.length === 1).map((e) => ({ ...e, t: s!.started })), ...(s?.quick ?? [])].filter((e) => basic(e.q));
+  const all = (s?.quick ?? []).filter(e => basic(e.q) && (isSpeed(g.byId.get(skill(e.q))) || g.children.has(skill(e.q))));
   const pace = all.filter((e) => e.out === "right" && e.think! <= LOST).map((e) => e.think! / (basic(e.q)!.s * 1000)).slice(-40);
   const timed = new Map<string, Timed[]>(), add = (k: string, x: Timed) => timed.set(k, [...(timed.get(k) ?? []), x]);
   for (const e of all) {
@@ -28,7 +29,7 @@ export function measured(g: Graph, s: Session | null) {
     if (e.think === undefined ? !ok || e.ms! > most : e.think > LOST) continue; // older runs kept only the whole time: that can show quick, not slow
     const quick = ok && (e.think ?? e.ms!) <= most;
     add(skill(e.q), { t: e.t, ms: e.think ?? e.ms!, ok, quick, test: true });
-    if (quick) for (const k of b.u?.[e.q] ?? []) add(k, { t: e.t, ms: 0, ok, quick, test: true, part: true });
+    if (quick) for (const k of b.u?.[e.q] ?? []) if (isSpeed(g.byId.get(k))) add(k, { t: e.t, ms: 0, ok, quick, test: true, part: true });
   }
   return { pace, timed };
 }
@@ -36,7 +37,7 @@ export function measured(g: Graph, s: Session | null) {
 /** The next question: the one that says something about the most known skills not measured yet, then the one that more lessons lean on. left: how many are still to come if all go quickly. */
 export function nextQuick(g: Graph, known: (id: string) => boolean, s: Session) {
   const asked = new Set((s.quick ?? []).map((x) => skill(x.q))), seen = measured(g, s).timed;
-  const open = new Set(g.nodes.filter((n) => n.auto && n.auto.probe !== false && known(n.id) && !asked.has(n.id) && !seen.has(n.id)).map((n) => n.id));
+  const open = new Set(g.nodes.filter((n) => (isSpeed(n) || g.children.has(n.id)) && n.auto && n.auto.probe !== false && known(n.id) && !asked.has(n.id) && !seen.has(n.id)).map((n) => n.id));
   const used = new Map<string, number>();
   for (const n of g.nodes) for (const k of n.drill ?? []) used.set(k, (used.get(k) ?? 0) + 1);
   let first: string | undefined, left = 0;

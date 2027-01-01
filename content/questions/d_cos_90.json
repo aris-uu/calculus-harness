@@ -1,0 +1,23 @@
+{
+  "owner": "d_cos_90",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 90^\\circ$",
+      "ans": "0",
+      "bad": {
+        "-1": "d_special",
+        "1": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\frac{\\pi}{2}$",
+      "ans": "0",
+      "bad": {
+        "-1": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

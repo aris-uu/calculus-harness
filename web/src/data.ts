@@ -2,6 +2,7 @@
 // English texts are the same files under public/en/. The shapes below are written by content/dsl.py.
 import type { ComboMeta, NodeMeta, QKind, QMeta } from "./engine.ts";
 import { lang } from "./i18n.ts";
+import { negativeQuestions, negativeSkills } from "./learn/negative.ts";
 import type { InputVariant as MathVariant } from "./math.ts";
 
 export interface Strand { id: string; title: string; en: string }
@@ -105,6 +106,10 @@ let graph: Promise<Graph> | undefined;
 export function prepare(g: any): Graph {
   for (const n of [...g.nodes, ...g.combos, ...(g.exams ??= [])]) n.qs = n.qs.map(qm);
   g.quizzes ??= [];
+  if (g.nodes.some((n: Skill) => n.id === "a_neg_add")) {
+    const have = new Set(g.nodes.map((n: Skill) => n.id));
+    for (const s of negativeSkills()) if (!have.has(s.id)) g.nodes.push(s);
+  }
   g.byId = new Map(g.nodes.map((n: Skill) => [n.id, n]));
   const children = new Map<string, string[]>();
   for (const n of g.nodes) {
@@ -151,7 +156,10 @@ export function full(qs: (Question & { st?: Partial<Step>[] })[]): Question[] {
 }
 const questions = new Map<string, Promise<Question[]>>(), lessons = new Map<string, Promise<Lesson>>();
 /** Questions of one skill or exam problem, or of all compound questions ("_combo"). */
-export const loadQuestions = (id: string) => kept(questions, id, () => local(`q/${id}.json`).then(full));
+export const loadQuestions = (id: string) => {
+  const neg = negativeQuestions(id);
+  return neg ? Promise.resolve(neg) : kept(questions, id, () => local(`q/${id}.json`).then(full));
+};
 /** Question ids are "<skill or exam problem>.<n>"; compound ones start with "m_". */
 export async function loadQuestion(qid: string): Promise<Question> {
   const f = qid.startsWith("m_") ? "_combo" : qid.split(".")[0];

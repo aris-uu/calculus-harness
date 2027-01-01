@@ -1,0 +1,1 @@
+[{"id":"d_sin_90.1","kind":"input","space":1,"v":[{"p":"$\\sin 90^\\circ$","a":["1"],"bad":[["0","d_special"],["2","d_special"]]}]},{"id":"d_sin_90.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{\\pi}{2}$","a":["1"],"bad":[["0","d_special"],["2","d_special"]]}]}]

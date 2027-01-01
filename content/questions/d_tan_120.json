@@ -1,0 +1,25 @@
+{
+  "owner": "d_tan_120",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\tan 120^\\circ$",
+      "ans": "-sqrt(3)",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\tan \\frac{2\\pi}{3}$",
+      "ans": "-sqrt(3)",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

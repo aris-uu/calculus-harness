@@ -1,0 +1,23 @@
+{
+  "owner": "d_sin_90",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\sin 90^\\circ$",
+      "ans": "1",
+      "bad": {
+        "0": "d_special",
+        "2": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sin \\frac{\\pi}{2}$",
+      "ans": "1",
+      "bad": {
+        "0": "d_special",
+        "2": "d_special"
+      }
+    }
+  ]
+}

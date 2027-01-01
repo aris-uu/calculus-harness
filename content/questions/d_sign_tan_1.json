@@ -1,0 +1,16 @@
+{
+  "owner": "d_sign_tan_1",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $\\theta$ di kuadran I, apa tanda $\\tan\\theta$?",
+      "right": "Positif",
+      "wrongs": [
+        [
+          "Negatif",
+          "d_quad"
+        ]
+      ]
+    }
+  ]
+}

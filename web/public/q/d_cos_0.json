@@ -1,0 +1,1 @@
+[{"id":"d_cos_0.1","kind":"input","space":1,"v":[{"p":"$\\cos 0^\\circ$","a":["1"],"bad":[["0","d_special"],["2","d_special"]]}]}]

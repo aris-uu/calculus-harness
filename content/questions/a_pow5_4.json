@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow5_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$5^{4}$",
+      "ans": "625",
+      "bad": {
+        "624": "a_ns_pow35",
+        "626": "a_ns_pow35"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$5^n = 625$",
+      "ans": "4",
+      "bad": {
+        "3": "a_ns_pow35",
+        "5": "a_ns_pow35"
+      }
+    }
+  ]
+}

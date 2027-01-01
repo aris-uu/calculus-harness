@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_16",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{16}$",
+      "ans": "65536",
+      "bad": {
+        "65535": "a_ns_pow2",
+        "65537": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 65536$",
+      "ans": "16",
+      "bad": {
+        "15": "a_ns_pow2",
+        "17": "a_ns_pow2"
+      }
+    }
+  ]
+}

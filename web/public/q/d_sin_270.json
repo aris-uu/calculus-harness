@@ -1,0 +1,1 @@
+[{"id":"d_sin_270.1","kind":"input","space":1,"v":[{"p":"$\\sin 270^\\circ$","a":["-1"],"bad":[["0","d_axis"],["1","d_axis"]]}]},{"id":"d_sin_270.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{3\\pi}{2}$","a":["-1"],"bad":[["0","d_axis"],["1","d_axis"]]}]}]

@@ -1,0 +1,1 @@
+[{"id":"d_cos_90.1","kind":"input","space":1,"v":[{"p":"$\\cos 90^\\circ$","a":["0"],"bad":[["-1","d_special"],["1","d_special"]]}]},{"id":"d_cos_90.2","kind":"input","space":1,"v":[{"p":"$\\cos \\frac{\\pi}{2}$","a":["0"],"bad":[["-1","d_special"],["1","d_special"]]}]}]

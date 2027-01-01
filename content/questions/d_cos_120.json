@@ -1,0 +1,25 @@
+{
+  "owner": "d_cos_120",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 120^\\circ$",
+      "ans": "-1/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\frac{2\\pi}{3}$",
+      "ans": "-1/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+[{"id":"d_sin_300.1","kind":"input","space":1,"v":[{"p":"$\\sin 300^\\circ$","a":["- \\frac{\\sqrt{3}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_sin_300.2","kind":"input","space":1,"v":[{"p":"$\\sin \\frac{5\\pi}{3}$","a":["- \\frac{\\sqrt{3}}{2}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow3_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$3^{5}$",
+      "ans": "243",
+      "bad": {
+        "242": "a_ns_pow35",
+        "244": "a_ns_pow35"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$3^n = 243$",
+      "ans": "5",
+      "bad": {
+        "4": "a_ns_pow35",
+        "6": "a_ns_pow35"
+      }
+    }
+  ]
+}

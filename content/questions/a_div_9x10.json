@@ -1,0 +1,23 @@
+{
+  "owner": "a_div_9x10",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$90 \\div 9$",
+      "ans": "10",
+      "bad": {
+        "9": "a_divfact",
+        "11": "a_divfact"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$90 \\div 10$",
+      "ans": "9",
+      "bad": {
+        "8": "a_divfact",
+        "10": "a_divfact"
+      }
+    }
+  ]
+}

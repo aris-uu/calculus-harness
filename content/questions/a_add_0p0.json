@@ -1,0 +1,14 @@
+{
+  "owner": "a_add_0p0",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$0 + 0$",
+      "ans": "0",
+      "bad": {
+        "-1": "a_add",
+        "1": "a_add"
+      }
+    }
+  ]
+}

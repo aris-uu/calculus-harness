@@ -1,0 +1,23 @@
+{
+  "owner": "a_cube_4",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$4^3$",
+      "ans": "64",
+      "bad": {
+        "63": "a_ns_cubes",
+        "65": "a_ns_cubes"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt[3]{64}$",
+      "ans": "4",
+      "bad": {
+        "3": "a_ns_cubes",
+        "5": "a_ns_cubes"
+      }
+    }
+  ]
+}

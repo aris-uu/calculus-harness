@@ -1,0 +1,1 @@
+[{"id":"d_cos_180.1","kind":"input","space":1,"v":[{"p":"$\\cos 180^\\circ$","a":["-1"],"bad":[["0","d_axis"],["1","d_axis"]]}]},{"id":"d_cos_180.2","kind":"input","space":1,"v":[{"p":"$\\cos \\pi$","a":["-1"],"bad":[["0","d_axis"],["1","d_axis"]]}]}]

@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_7",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{7}$",
+      "ans": "128",
+      "bad": {
+        "127": "a_ns_pow2",
+        "129": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 128$",
+      "ans": "7",
+      "bad": {
+        "6": "a_ns_pow2",
+        "8": "a_ns_pow2"
+      }
+    }
+  ]
+}

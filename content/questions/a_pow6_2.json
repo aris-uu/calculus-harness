@@ -1,0 +1,14 @@
+{
+  "owner": "a_pow6_2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$6^n = 36$",
+      "ans": "2",
+      "bad": {
+        "1": "a_ns_pow35",
+        "3": "a_ns_pow35"
+      }
+    }
+  ]
+}

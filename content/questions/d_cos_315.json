@@ -1,0 +1,25 @@
+{
+  "owner": "d_cos_315",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 315^\\circ$",
+      "ans": "sqrt(2)/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\frac{7\\pi}{4}$",
+      "ans": "sqrt(2)/2",
+      "bad": {
+        "0": "d_ref",
+        "1": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

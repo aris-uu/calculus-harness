@@ -1,0 +1,23 @@
+{
+  "owner": "a_add_1p6",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$1 + 6$",
+      "ans": "7",
+      "bad": {
+        "6": "a_add",
+        "8": "a_add"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$6 + 1$",
+      "ans": "7",
+      "bad": {
+        "6": "a_add",
+        "8": "a_add"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "owner": "d_tan_0",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\tan 0^\\circ$",
+      "ans": "0",
+      "bad": {
+        "-1": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

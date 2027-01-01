@@ -1,0 +1,23 @@
+{
+  "owner": "d_tan_30",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\tan 30^\\circ$",
+      "ans": "sqrt(3)/3",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\tan \\frac{\\pi}{6}$",
+      "ans": "sqrt(3)/3",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

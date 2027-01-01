@@ -95,8 +95,8 @@ export function review(previous: Memory | null, days: number, grade: Rating): Me
 
 // Application policy. A first full miss takes precedence over a later correction.
 // An answer corrected before submission has first=right and tries>1.
-export function rating(a: Attempt, pace?: number): Rating {
+export function rating(a: Attempt): Rating {
   if (a.first !== "right" || a.out !== "right") return 1;
-  if (a.help || a.tries > 1 || a.ms > 2 * (pace ?? 30000)) return 2;
-  return pace && a.ms > 0 && a.ms < 0.65 * pace ? 4 : 3;
+  if (a.help || a.tries > 1) return 2;
+  return 3;
 }

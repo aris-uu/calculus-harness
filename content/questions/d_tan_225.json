@@ -1,0 +1,23 @@
+{
+  "owner": "d_tan_225",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\tan 225^\\circ$",
+      "ans": "1",
+      "bad": {
+        "0": "d_ref",
+        "-1": "d_ref"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\tan \\frac{5\\pi}{4}$",
+      "ans": "1",
+      "bad": {
+        "0": "d_ref",
+        "-1": "d_ref"
+      }
+    }
+  ]
+}

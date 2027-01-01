@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_5",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{5}$",
+      "ans": "32",
+      "bad": {
+        "31": "a_ns_pow2",
+        "33": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 32$",
+      "ans": "5",
+      "bad": {
+        "4": "a_ns_pow2",
+        "6": "a_ns_pow2"
+      }
+    }
+  ]
+}

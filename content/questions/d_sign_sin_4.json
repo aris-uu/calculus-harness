@@ -1,0 +1,16 @@
+{
+  "owner": "d_sign_sin_4",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $\\theta$ di kuadran IV, apa tanda $\\sin\\theta$?",
+      "right": "Negatif",
+      "wrongs": [
+        [
+          "Positif",
+          "d_quad"
+        ]
+      ]
+    }
+  ]
+}

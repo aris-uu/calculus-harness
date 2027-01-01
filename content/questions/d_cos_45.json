@@ -1,0 +1,23 @@
+{
+  "owner": "d_cos_45",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 45^\\circ$",
+      "ans": "sqrt(2)/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\frac{\\pi}{4}$",
+      "ans": "sqrt(2)/2",
+      "bad": {
+        "0": "d_special",
+        "1": "d_special"
+      }
+    }
+  ]
+}

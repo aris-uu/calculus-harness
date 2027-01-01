@@ -1,0 +1,16 @@
+{
+  "owner": "d_sign_tan_4",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "Jika $\\theta$ di kuadran IV, apa tanda $\\tan\\theta$?",
+      "right": "Negatif",
+      "wrongs": [
+        [
+          "Positif",
+          "d_quad"
+        ]
+      ]
+    }
+  ]
+}

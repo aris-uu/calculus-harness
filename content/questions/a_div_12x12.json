@@ -1,0 +1,14 @@
+{
+  "owner": "a_div_12x12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$144 \\div 12$",
+      "ans": "12",
+      "bad": {
+        "11": "a_divfact",
+        "13": "a_divfact"
+      }
+    }
+  ]
+}

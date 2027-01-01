@@ -1,0 +1,14 @@
+{
+  "owner": "a_mul_1x1",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$1 \\times 1$",
+      "ans": "1",
+      "bad": {
+        "0": "a_mulfact",
+        "2": "a_mulfact"
+      }
+    }
+  ]
+}

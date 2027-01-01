@@ -1,0 +1,1 @@
+[{"id":"a_frac_dec_3_4.1","kind":"input","space":1,"v":[{"p":"Ubah $\\dfrac{3}{4}$ menjadi desimal.","a":["0{,}75"],"form":"decimal","bad":[["\\frac{4}{3}","a_ns_frac_dec"]]}]},{"id":"a_frac_dec_3_4.2","kind":"input","space":1,"v":[{"p":"Ubah $0{,}75$ menjadi pecahan paling sederhana.","a":["\\frac{3}{4}"],"form":"lowest","bad":[["\\frac{4}{3}","a_ns_frac_dec"]]}]}]

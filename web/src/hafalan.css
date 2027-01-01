@@ -1,0 +1,242 @@
+/* Untimed Hafalan (Recall): minimalist Material 3 flashcard review with four FSRS grades. */
+.hafalan {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+.hafalan > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  flex: none;
+}
+
+.hafalan > header .lin {
+  flex: 1;
+}
+
+.hafalan > header .haf-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hafalan > header .haf-count {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.haf-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0;
+  min-width: 0;
+}
+
+.haf-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 24px;
+  width: 100%;
+  padding: 32px 24px;
+  border-radius: 28px;
+  background: var(--md-sys-color-surface-container-low);
+  text-align: center;
+  animation: haf-in .22s var(--ease-in);
+}
+
+@keyframes haf-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.haf-q {
+  font-size: 26px;
+  line-height: 38px;
+  text-wrap: balance;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.haf-q.long {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.haf-fig {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.haf-fig > svg {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  height: auto;
+}
+
+.haf-a {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  justify-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  animation: haf-reveal .2s var(--ease-in);
+}
+
+@keyframes haf-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.haf-key {
+  max-width: 100%;
+  font-size: clamp(17px, 5vw, 24px);
+  line-height: 36px;
+  color: var(--md-sys-color-primary);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.haf-key .vals {
+  justify-content: center;
+}
+
+.haf-msg {
+  max-width: 44ch;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.hafalan > footer {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  padding-top: 4px;
+}
+
+.haf-grades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.haf-grade {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+  transition: border-radius .18s var(--ease);
+}
+
+.haf-grade:active {
+  border-radius: 10px;
+}
+
+.haf-grade:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+.haf-grade .haf-int {
+  opacity: .8;
+  font-variant-numeric: tabular-nums;
+}
+
+.haf-grade.g1 {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.haf-grade.g2 {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.haf-grade.g3 {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.haf-grade.g4 {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.haf-end {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px 0;
+  animation: haf-in .25s var(--ease-in);
+}
+
+.haf-end .shape {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.haf-end .cookie {
+  position: absolute;
+  inset: 0;
+  fill: var(--md-sys-color-primary);
+  animation: pop .9s .08s var(--spring) backwards;
+}
+
+.haf-end .shape md-icon {
+  position: relative;
+  --md-icon-size: 44px;
+  width: 44px;
+  height: 44px;
+  color: var(--md-sys-color-on-primary);
+}
+
+.haf-meta {
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 380px) {
+  .haf-grades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .haf-card {
+    padding: 24px 16px;
+  }
+}
+
+@media (min-width: 640px) {
+  .hafalan {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  .haf-card {
+    padding: 40px 32px;
+  }
+}

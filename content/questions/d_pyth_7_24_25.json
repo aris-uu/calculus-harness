@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_7_24_25",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$7^2 + 24^2 = x^2,\\quad x>0$",
+      "ans": "25",
+      "bad": {
+        "24": "d_ns_pyth_prim",
+        "26": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$7^2 + x^2 = 25^2,\\quad x>0$",
+      "ans": "24",
+      "bad": {
+        "23": "d_ns_pyth_prim",
+        "25": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 24^2 = 25^2,\\quad x>0$",
+      "ans": "7",
+      "bad": {
+        "6": "d_ns_pyth_prim",
+        "8": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

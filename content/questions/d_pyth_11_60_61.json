@@ -1,0 +1,32 @@
+{
+  "owner": "d_pyth_11_60_61",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$11^2 + 60^2 = x^2,\\quad x>0$",
+      "ans": "61",
+      "bad": {
+        "60": "d_ns_pyth_prim",
+        "62": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$11^2 + x^2 = 61^2,\\quad x>0$",
+      "ans": "60",
+      "bad": {
+        "59": "d_ns_pyth_prim",
+        "61": "d_ns_pyth_prim"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$x^2 + 60^2 = 61^2,\\quad x>0$",
+      "ans": "11",
+      "bad": {
+        "10": "d_ns_pyth_prim",
+        "12": "d_ns_pyth_prim"
+      }
+    }
+  ]
+}

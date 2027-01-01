@@ -27,7 +27,7 @@ test("every trick has a group, and there are lessons for all", () => {
 });
 test("standalone facts are distinct from tricks, grouped in FACT_SETS, and have lessons", async () => {
   const f = standaloneFacts(g), ts = new Set(tricks(g).map(x => x.id));
-  assert.equal(f.length, 21);
+  assert.equal(f.length, 14);
   for (const x of f) { assert.ok(FACT_SETS.some(([k]) => k === x.auto!.fact!.set), x.id); assert.ok(x.les, x.id); assert.ok(!ts.has(x.id), x.id); }
   await log.start(`fact${++person}`);
   const l = await learner(g), a = nextFact(g, l)!, b = nextFact(g, l, a.id)!;

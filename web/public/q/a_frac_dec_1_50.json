@@ -1,0 +1,1 @@
+[{"id":"a_frac_dec_1_50.1","kind":"input","space":1,"v":[{"p":"Ubah $\\dfrac{1}{50}$ menjadi desimal.","a":["0{,}02"],"form":"decimal","bad":[["50","a_ns_frac_dec"]]}]},{"id":"a_frac_dec_1_50.2","kind":"input","space":1,"v":[{"p":"Ubah $0{,}02$ menjadi pecahan paling sederhana.","a":["\\frac{1}{50}"],"form":"lowest","bad":[["50","a_ns_frac_dec"]]}]}]

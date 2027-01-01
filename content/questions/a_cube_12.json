@@ -1,0 +1,23 @@
+{
+  "owner": "a_cube_12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$12^3$",
+      "ans": "1728",
+      "bad": {
+        "1727": "a_ns_cubes",
+        "1729": "a_ns_cubes"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt[3]{1728}$",
+      "ans": "12",
+      "bad": {
+        "11": "a_ns_cubes",
+        "13": "a_ns_cubes"
+      }
+    }
+  ]
+}

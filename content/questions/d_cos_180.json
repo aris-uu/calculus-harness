@@ -1,0 +1,23 @@
+{
+  "owner": "d_cos_180",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$\\cos 180^\\circ$",
+      "ans": "-1",
+      "bad": {
+        "0": "d_axis",
+        "1": "d_axis"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\cos \\pi$",
+      "ans": "-1",
+      "bad": {
+        "0": "d_axis",
+        "1": "d_axis"
+      }
+    }
+  ]
+}

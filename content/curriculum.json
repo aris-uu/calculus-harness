@@ -8349,8 +8349,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          2
+          3,
+          3
         ],
         "probe": false
       }
@@ -8395,8 +8395,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          3
+          3,
+          4
         ],
         "probe": false
       }
@@ -8441,8 +8441,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          4
+          3,
+          5
         ],
         "probe": false
       }
@@ -8487,8 +8487,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          5
+          3,
+          6
         ],
         "probe": false
       }
@@ -8533,8 +8533,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          6
+          3,
+          7
         ],
         "probe": false
       }
@@ -8579,8 +8579,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          7
+          3,
+          8
         ],
         "probe": false
       }
@@ -8625,8 +8625,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          8
+          3,
+          9
         ],
         "probe": false
       }
@@ -8671,8 +8671,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          2,
-          9
+          3,
+          10
         ],
         "probe": false
       }
@@ -8717,8 +8717,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          3
+          4,
+          4
         ],
         "probe": false
       }
@@ -8763,8 +8763,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          4
+          4,
+          5
         ],
         "probe": false
       }
@@ -8809,8 +8809,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          5
+          4,
+          6
         ],
         "probe": false
       }
@@ -8855,8 +8855,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          6
+          4,
+          7
         ],
         "probe": false
       }
@@ -8901,8 +8901,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          7
+          4,
+          8
         ],
         "probe": false
       }
@@ -8947,8 +8947,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          8
+          4,
+          9
         ],
         "probe": false
       }
@@ -8993,8 +8993,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          3,
-          9
+          4,
+          10
         ],
         "probe": false
       }
@@ -9039,8 +9039,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          4,
-          4
+          5,
+          5
         ],
         "probe": false
       }
@@ -9085,8 +9085,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          4,
-          5
+          5,
+          6
         ],
         "probe": false
       }
@@ -9131,8 +9131,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          4,
-          6
+          5,
+          7
         ],
         "probe": false
       }
@@ -9177,8 +9177,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          4,
-          7
+          5,
+          8
         ],
         "probe": false
       }
@@ -9223,8 +9223,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          4,
-          8
+          5,
+          9
         ],
         "probe": false
       }
@@ -9269,8 +9269,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          4,
-          9
+          5,
+          10
         ],
         "probe": false
       }
@@ -9315,8 +9315,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          5,
-          5
+          6,
+          6
         ],
         "probe": false
       }
@@ -9361,8 +9361,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          5,
-          6
+          6,
+          7
         ],
         "probe": false
       }
@@ -9407,8 +9407,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          5,
-          7
+          6,
+          8
         ],
         "probe": false
       }
@@ -9453,8 +9453,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          5,
-          8
+          6,
+          9
         ],
         "probe": false
       }
@@ -9499,8 +9499,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          5,
-          9
+          6,
+          10
         ],
         "probe": false
       }
@@ -9545,8 +9545,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          6,
-          6
+          7,
+          7
         ],
         "probe": false
       }
@@ -9591,8 +9591,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          6,
-          7
+          7,
+          8
         ],
         "probe": false
       }
@@ -9637,8 +9637,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          6,
-          8
+          7,
+          9
         ],
         "probe": false
       }
@@ -9683,8 +9683,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          6,
-          9
+          7,
+          10
         ],
         "probe": false
       }
@@ -9729,8 +9729,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          7,
-          7
+          8,
+          8
         ],
         "probe": false
       }
@@ -9775,8 +9775,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          7,
-          8
+          8,
+          9
         ],
         "probe": false
       }
@@ -9821,8 +9821,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          7,
-          9
+          8,
+          10
         ],
         "probe": false
       }
@@ -9867,8 +9867,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          8,
-          8
+          9,
+          9
         ],
         "probe": false
       }
@@ -9913,8 +9913,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          8,
-          9
+          9,
+          10
         ],
         "probe": false
       }
@@ -9959,8 +9959,8 @@
         "secs": 2.5,
         "group": "a_add",
         "grid": [
-          9,
-          9
+          10,
+          10
         ],
         "probe": false
       }
@@ -9982,8 +9982,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          2,
-          9
+          3,
+          10
         ],
         "probe": false
       }
@@ -10005,8 +10005,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          3,
-          8
+          4,
+          9
         ],
         "probe": false
       }
@@ -10028,8 +10028,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          3,
-          9
+          4,
+          10
         ],
         "probe": false
       }
@@ -10051,8 +10051,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          4,
-          7
+          5,
+          8
         ],
         "probe": false
       }
@@ -10074,8 +10074,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          4,
-          8
+          5,
+          9
         ],
         "probe": false
       }
@@ -10097,8 +10097,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          4,
-          9
+          5,
+          10
         ],
         "probe": false
       }
@@ -10120,8 +10120,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          5,
-          6
+          6,
+          7
         ],
         "probe": false
       }
@@ -10143,8 +10143,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          5,
-          7
+          6,
+          8
         ],
         "probe": false
       }
@@ -10166,8 +10166,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          5,
-          8
+          6,
+          9
         ],
         "probe": false
       }
@@ -10189,8 +10189,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          5,
-          9
+          6,
+          10
         ],
         "probe": false
       }
@@ -10212,8 +10212,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          6,
-          5
+          7,
+          6
         ],
         "probe": false
       }
@@ -10235,8 +10235,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          6,
-          6
+          7,
+          7
         ],
         "probe": false
       }
@@ -10258,8 +10258,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          6,
-          7
+          7,
+          8
         ],
         "probe": false
       }
@@ -10281,8 +10281,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          6,
-          8
+          7,
+          9
         ],
         "probe": false
       }
@@ -10304,8 +10304,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          6,
-          9
+          7,
+          10
         ],
         "probe": false
       }
@@ -10327,8 +10327,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          7,
-          4
+          8,
+          5
         ],
         "probe": false
       }
@@ -10350,8 +10350,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          7,
-          5
+          8,
+          6
         ],
         "probe": false
       }
@@ -10373,8 +10373,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          7,
-          6
+          8,
+          7
         ],
         "probe": false
       }
@@ -10396,8 +10396,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          7,
-          7
+          8,
+          8
         ],
         "probe": false
       }
@@ -10419,8 +10419,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          7,
-          8
+          8,
+          9
         ],
         "probe": false
       }
@@ -10442,8 +10442,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          7,
-          9
+          8,
+          10
         ],
         "probe": false
       }
@@ -10465,8 +10465,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          3
+          9,
+          4
         ],
         "probe": false
       }
@@ -10488,8 +10488,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          4
+          9,
+          5
         ],
         "probe": false
       }
@@ -10511,8 +10511,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          5
+          9,
+          6
         ],
         "probe": false
       }
@@ -10534,8 +10534,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          6
+          9,
+          7
         ],
         "probe": false
       }
@@ -10557,8 +10557,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          7
+          9,
+          8
         ],
         "probe": false
       }
@@ -10580,8 +10580,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          8
+          9,
+          9
         ],
         "probe": false
       }
@@ -10603,8 +10603,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          8,
-          9
+          9,
+          10
         ],
         "probe": false
       }
@@ -10626,8 +10626,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          2
+          10,
+          3
         ],
         "probe": false
       }
@@ -10649,8 +10649,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          3
+          10,
+          4
         ],
         "probe": false
       }
@@ -10672,8 +10672,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          4
+          10,
+          5
         ],
         "probe": false
       }
@@ -10695,8 +10695,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          5
+          10,
+          6
         ],
         "probe": false
       }
@@ -10718,8 +10718,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          6
+          10,
+          7
         ],
         "probe": false
       }
@@ -10741,8 +10741,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          7
+          10,
+          8
         ],
         "probe": false
       }
@@ -10764,8 +10764,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          8
+          10,
+          9
         ],
         "probe": false
       }
@@ -10787,8 +10787,8 @@
         "secs": 3,
         "group": "a_sub",
         "grid": [
-          9,
-          9
+          10,
+          10
         ],
         "probe": false
       }
@@ -11111,6 +11111,6802 @@
         "grid": [
           1,
           15
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p0",
+      "strand": "A",
+      "title": "0 + 0",
+      "en": "0 + 0",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_0m0",
+      "strand": "A",
+      "title": "0 − 0",
+      "en": "0 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p1",
+      "strand": "A",
+      "title": "0 + 1",
+      "en": "0 + 1",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_1m1",
+      "strand": "A",
+      "title": "1 − 1",
+      "en": "1 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p2",
+      "strand": "A",
+      "title": "0 + 2",
+      "en": "0 + 2",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_2m2",
+      "strand": "A",
+      "title": "2 − 2",
+      "en": "2 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p3",
+      "strand": "A",
+      "title": "0 + 3",
+      "en": "0 + 3",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_3m3",
+      "strand": "A",
+      "title": "3 − 3",
+      "en": "3 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p4",
+      "strand": "A",
+      "title": "0 + 4",
+      "en": "0 + 4",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_4m4",
+      "strand": "A",
+      "title": "4 − 4",
+      "en": "4 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p5",
+      "strand": "A",
+      "title": "0 + 5",
+      "en": "0 + 5",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_5m5",
+      "strand": "A",
+      "title": "5 − 5",
+      "en": "5 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p6",
+      "strand": "A",
+      "title": "0 + 6",
+      "en": "0 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m6",
+      "strand": "A",
+      "title": "6 − 6",
+      "en": "6 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p7",
+      "strand": "A",
+      "title": "0 + 7",
+      "en": "0 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m7",
+      "strand": "A",
+      "title": "7 − 7",
+      "en": "7 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p8",
+      "strand": "A",
+      "title": "0 + 8",
+      "en": "0 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m8",
+      "strand": "A",
+      "title": "8 − 8",
+      "en": "8 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_0p9",
+      "strand": "A",
+      "title": "0 + 9",
+      "en": "0 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m9",
+      "strand": "A",
+      "title": "9 − 9",
+      "en": "9 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_1m0",
+      "strand": "A",
+      "title": "1 − 0",
+      "en": "1 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p1",
+      "strand": "A",
+      "title": "1 + 1",
+      "en": "1 + 1",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_2m1",
+      "strand": "A",
+      "title": "2 − 1",
+      "en": "2 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p2",
+      "strand": "A",
+      "title": "1 + 2",
+      "en": "1 + 2",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_3m2",
+      "strand": "A",
+      "title": "3 − 2",
+      "en": "3 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p3",
+      "strand": "A",
+      "title": "1 + 3",
+      "en": "1 + 3",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_4m3",
+      "strand": "A",
+      "title": "4 − 3",
+      "en": "4 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p4",
+      "strand": "A",
+      "title": "1 + 4",
+      "en": "1 + 4",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_5m4",
+      "strand": "A",
+      "title": "5 − 4",
+      "en": "5 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p5",
+      "strand": "A",
+      "title": "1 + 5",
+      "en": "1 + 5",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m5",
+      "strand": "A",
+      "title": "6 − 5",
+      "en": "6 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p6",
+      "strand": "A",
+      "title": "1 + 6",
+      "en": "1 + 6",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m6",
+      "strand": "A",
+      "title": "7 − 6",
+      "en": "7 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p7",
+      "strand": "A",
+      "title": "1 + 7",
+      "en": "1 + 7",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m7",
+      "strand": "A",
+      "title": "8 − 7",
+      "en": "8 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p8",
+      "strand": "A",
+      "title": "1 + 8",
+      "en": "1 + 8",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m8",
+      "strand": "A",
+      "title": "9 − 8",
+      "en": "9 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_add_1p9",
+      "strand": "A",
+      "title": "1 + 9",
+      "en": "1 + 9",
+      "req": [
+        "a_add"
+      ],
+      "lv": 0.4,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_add",
+        "grid": [
+          2,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m9",
+      "strand": "A",
+      "title": "10 − 9",
+      "en": "10 − 9",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          2,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_2m0",
+      "strand": "A",
+      "title": "2 − 0",
+      "en": "2 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_3m1",
+      "strand": "A",
+      "title": "3 − 1",
+      "en": "3 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_4m2",
+      "strand": "A",
+      "title": "4 − 2",
+      "en": "4 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_5m3",
+      "strand": "A",
+      "title": "5 − 3",
+      "en": "5 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m4",
+      "strand": "A",
+      "title": "6 − 4",
+      "en": "6 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m5",
+      "strand": "A",
+      "title": "7 − 5",
+      "en": "7 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m6",
+      "strand": "A",
+      "title": "8 − 6",
+      "en": "8 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m7",
+      "strand": "A",
+      "title": "9 − 7",
+      "en": "9 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m8",
+      "strand": "A",
+      "title": "10 − 8",
+      "en": "10 − 8",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          3,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_3m0",
+      "strand": "A",
+      "title": "3 − 0",
+      "en": "3 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_4m1",
+      "strand": "A",
+      "title": "4 − 1",
+      "en": "4 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_5m2",
+      "strand": "A",
+      "title": "5 − 2",
+      "en": "5 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m3",
+      "strand": "A",
+      "title": "6 − 3",
+      "en": "6 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m4",
+      "strand": "A",
+      "title": "7 − 4",
+      "en": "7 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m5",
+      "strand": "A",
+      "title": "8 − 5",
+      "en": "8 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m6",
+      "strand": "A",
+      "title": "9 − 6",
+      "en": "9 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m7",
+      "strand": "A",
+      "title": "10 − 7",
+      "en": "10 − 7",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          4,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_4m0",
+      "strand": "A",
+      "title": "4 − 0",
+      "en": "4 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_5m1",
+      "strand": "A",
+      "title": "5 − 1",
+      "en": "5 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m2",
+      "strand": "A",
+      "title": "6 − 2",
+      "en": "6 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m3",
+      "strand": "A",
+      "title": "7 − 3",
+      "en": "7 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m4",
+      "strand": "A",
+      "title": "8 − 4",
+      "en": "8 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m5",
+      "strand": "A",
+      "title": "9 − 5",
+      "en": "9 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m6",
+      "strand": "A",
+      "title": "10 − 6",
+      "en": "10 − 6",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          5,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_5m0",
+      "strand": "A",
+      "title": "5 − 0",
+      "en": "5 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m1",
+      "strand": "A",
+      "title": "6 − 1",
+      "en": "6 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m2",
+      "strand": "A",
+      "title": "7 − 2",
+      "en": "7 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m3",
+      "strand": "A",
+      "title": "8 − 3",
+      "en": "8 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m4",
+      "strand": "A",
+      "title": "9 − 4",
+      "en": "9 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m5",
+      "strand": "A",
+      "title": "10 − 5",
+      "en": "10 − 5",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          6,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_6m0",
+      "strand": "A",
+      "title": "6 − 0",
+      "en": "6 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m1",
+      "strand": "A",
+      "title": "7 − 1",
+      "en": "7 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m2",
+      "strand": "A",
+      "title": "8 − 2",
+      "en": "8 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m3",
+      "strand": "A",
+      "title": "9 − 3",
+      "en": "9 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m4",
+      "strand": "A",
+      "title": "10 − 4",
+      "en": "10 − 4",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          7,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_7m0",
+      "strand": "A",
+      "title": "7 − 0",
+      "en": "7 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m1",
+      "strand": "A",
+      "title": "8 − 1",
+      "en": "8 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m2",
+      "strand": "A",
+      "title": "9 − 2",
+      "en": "9 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m3",
+      "strand": "A",
+      "title": "10 − 3",
+      "en": "10 − 3",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          8,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_8m0",
+      "strand": "A",
+      "title": "8 − 0",
+      "en": "8 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m1",
+      "strand": "A",
+      "title": "9 − 1",
+      "en": "9 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m2",
+      "strand": "A",
+      "title": "10 − 2",
+      "en": "10 − 2",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          9,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_9m0",
+      "strand": "A",
+      "title": "9 − 0",
+      "en": "9 − 0",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          10,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sub_10m1",
+      "strand": "A",
+      "title": "10 − 1",
+      "en": "10 − 1",
+      "req": [
+        "a_sub"
+      ],
+      "lv": 0.5,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sub",
+        "grid": [
+          10,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x1",
+      "strand": "A",
+      "title": "1 × 1",
+      "en": "1 × 1",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x1",
+      "strand": "A",
+      "title": "1 ÷ 1",
+      "en": "1 ÷ 1",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x2",
+      "strand": "A",
+      "title": "1 × 2",
+      "en": "1 × 2",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x2",
+      "strand": "A",
+      "title": "2 ÷ 1 · 2 ÷ 2",
+      "en": "2 ÷ 1 · 2 ÷ 2",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x3",
+      "strand": "A",
+      "title": "1 × 3",
+      "en": "1 × 3",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x3",
+      "strand": "A",
+      "title": "3 ÷ 1 · 3 ÷ 3",
+      "en": "3 ÷ 1 · 3 ÷ 3",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x4",
+      "strand": "A",
+      "title": "1 × 4",
+      "en": "1 × 4",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x4",
+      "strand": "A",
+      "title": "4 ÷ 1 · 4 ÷ 4",
+      "en": "4 ÷ 1 · 4 ÷ 4",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x5",
+      "strand": "A",
+      "title": "1 × 5",
+      "en": "1 × 5",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x5",
+      "strand": "A",
+      "title": "5 ÷ 1 · 5 ÷ 5",
+      "en": "5 ÷ 1 · 5 ÷ 5",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x6",
+      "strand": "A",
+      "title": "1 × 6",
+      "en": "1 × 6",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x6",
+      "strand": "A",
+      "title": "6 ÷ 1 · 6 ÷ 6",
+      "en": "6 ÷ 1 · 6 ÷ 6",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x7",
+      "strand": "A",
+      "title": "1 × 7",
+      "en": "1 × 7",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x7",
+      "strand": "A",
+      "title": "7 ÷ 1 · 7 ÷ 7",
+      "en": "7 ÷ 1 · 7 ÷ 7",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x8",
+      "strand": "A",
+      "title": "1 × 8",
+      "en": "1 × 8",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x8",
+      "strand": "A",
+      "title": "8 ÷ 1 · 8 ÷ 8",
+      "en": "8 ÷ 1 · 8 ÷ 8",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x9",
+      "strand": "A",
+      "title": "1 × 9",
+      "en": "1 × 9",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x9",
+      "strand": "A",
+      "title": "9 ÷ 1 · 9 ÷ 9",
+      "en": "9 ÷ 1 · 9 ÷ 9",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x10",
+      "strand": "A",
+      "title": "1 × 10",
+      "en": "1 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x10",
+      "strand": "A",
+      "title": "10 ÷ 1 · 10 ÷ 10",
+      "en": "10 ÷ 1 · 10 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x11",
+      "strand": "A",
+      "title": "1 × 11",
+      "en": "1 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x11",
+      "strand": "A",
+      "title": "11 ÷ 1 · 11 ÷ 11",
+      "en": "11 ÷ 1 · 11 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_1x12",
+      "strand": "A",
+      "title": "1 × 12",
+      "en": "1 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          1,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_1x12",
+      "strand": "A",
+      "title": "12 ÷ 1 · 12 ÷ 12",
+      "en": "12 ÷ 1 · 12 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          1,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x10",
+      "strand": "A",
+      "title": "2 × 10",
+      "en": "2 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x10",
+      "strand": "A",
+      "title": "20 ÷ 2 · 20 ÷ 10",
+      "en": "20 ÷ 2 · 20 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x11",
+      "strand": "A",
+      "title": "2 × 11",
+      "en": "2 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x11",
+      "strand": "A",
+      "title": "22 ÷ 2 · 22 ÷ 11",
+      "en": "22 ÷ 2 · 22 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_2x12",
+      "strand": "A",
+      "title": "2 × 12",
+      "en": "2 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          2,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_2x12",
+      "strand": "A",
+      "title": "24 ÷ 2 · 24 ÷ 12",
+      "en": "24 ÷ 2 · 24 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          2,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x10",
+      "strand": "A",
+      "title": "3 × 10",
+      "en": "3 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x10",
+      "strand": "A",
+      "title": "30 ÷ 3 · 30 ÷ 10",
+      "en": "30 ÷ 3 · 30 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x11",
+      "strand": "A",
+      "title": "3 × 11",
+      "en": "3 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x11",
+      "strand": "A",
+      "title": "33 ÷ 3 · 33 ÷ 11",
+      "en": "33 ÷ 3 · 33 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_3x12",
+      "strand": "A",
+      "title": "3 × 12",
+      "en": "3 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          3,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_3x12",
+      "strand": "A",
+      "title": "36 ÷ 3 · 36 ÷ 12",
+      "en": "36 ÷ 3 · 36 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          3,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x10",
+      "strand": "A",
+      "title": "4 × 10",
+      "en": "4 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x10",
+      "strand": "A",
+      "title": "40 ÷ 4 · 40 ÷ 10",
+      "en": "40 ÷ 4 · 40 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x11",
+      "strand": "A",
+      "title": "4 × 11",
+      "en": "4 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x11",
+      "strand": "A",
+      "title": "44 ÷ 4 · 44 ÷ 11",
+      "en": "44 ÷ 4 · 44 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_4x12",
+      "strand": "A",
+      "title": "4 × 12",
+      "en": "4 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          4,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_4x12",
+      "strand": "A",
+      "title": "48 ÷ 4 · 48 ÷ 12",
+      "en": "48 ÷ 4 · 48 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          4,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x10",
+      "strand": "A",
+      "title": "5 × 10",
+      "en": "5 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x10",
+      "strand": "A",
+      "title": "50 ÷ 5 · 50 ÷ 10",
+      "en": "50 ÷ 5 · 50 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x11",
+      "strand": "A",
+      "title": "5 × 11",
+      "en": "5 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x11",
+      "strand": "A",
+      "title": "55 ÷ 5 · 55 ÷ 11",
+      "en": "55 ÷ 5 · 55 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_5x12",
+      "strand": "A",
+      "title": "5 × 12",
+      "en": "5 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          5,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_5x12",
+      "strand": "A",
+      "title": "60 ÷ 5 · 60 ÷ 12",
+      "en": "60 ÷ 5 · 60 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          5,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x10",
+      "strand": "A",
+      "title": "6 × 10",
+      "en": "6 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x10",
+      "strand": "A",
+      "title": "60 ÷ 6 · 60 ÷ 10",
+      "en": "60 ÷ 6 · 60 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x11",
+      "strand": "A",
+      "title": "6 × 11",
+      "en": "6 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x11",
+      "strand": "A",
+      "title": "66 ÷ 6 · 66 ÷ 11",
+      "en": "66 ÷ 6 · 66 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_6x12",
+      "strand": "A",
+      "title": "6 × 12",
+      "en": "6 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          6,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_6x12",
+      "strand": "A",
+      "title": "72 ÷ 6 · 72 ÷ 12",
+      "en": "72 ÷ 6 · 72 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          6,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_7x10",
+      "strand": "A",
+      "title": "7 × 10",
+      "en": "7 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          7,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_7x10",
+      "strand": "A",
+      "title": "70 ÷ 7 · 70 ÷ 10",
+      "en": "70 ÷ 7 · 70 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          7,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_7x11",
+      "strand": "A",
+      "title": "7 × 11",
+      "en": "7 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          7,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_7x11",
+      "strand": "A",
+      "title": "77 ÷ 7 · 77 ÷ 11",
+      "en": "77 ÷ 7 · 77 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          7,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_7x12",
+      "strand": "A",
+      "title": "7 × 12",
+      "en": "7 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          7,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_7x12",
+      "strand": "A",
+      "title": "84 ÷ 7 · 84 ÷ 12",
+      "en": "84 ÷ 7 · 84 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          7,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_8x10",
+      "strand": "A",
+      "title": "8 × 10",
+      "en": "8 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          8,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_8x10",
+      "strand": "A",
+      "title": "80 ÷ 8 · 80 ÷ 10",
+      "en": "80 ÷ 8 · 80 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          8,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_8x11",
+      "strand": "A",
+      "title": "8 × 11",
+      "en": "8 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          8,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_8x11",
+      "strand": "A",
+      "title": "88 ÷ 8 · 88 ÷ 11",
+      "en": "88 ÷ 8 · 88 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          8,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_8x12",
+      "strand": "A",
+      "title": "8 × 12",
+      "en": "8 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          8,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_8x12",
+      "strand": "A",
+      "title": "96 ÷ 8 · 96 ÷ 12",
+      "en": "96 ÷ 8 · 96 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          8,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_9x10",
+      "strand": "A",
+      "title": "9 × 10",
+      "en": "9 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          9,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_9x10",
+      "strand": "A",
+      "title": "90 ÷ 9 · 90 ÷ 10",
+      "en": "90 ÷ 9 · 90 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          9,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_9x11",
+      "strand": "A",
+      "title": "9 × 11",
+      "en": "9 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          9,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_9x11",
+      "strand": "A",
+      "title": "99 ÷ 9 · 99 ÷ 11",
+      "en": "99 ÷ 9 · 99 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          9,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_9x12",
+      "strand": "A",
+      "title": "9 × 12",
+      "en": "9 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          9,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_9x12",
+      "strand": "A",
+      "title": "108 ÷ 9 · 108 ÷ 12",
+      "en": "108 ÷ 9 · 108 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          9,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_10x10",
+      "strand": "A",
+      "title": "10 × 10",
+      "en": "10 × 10",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          10,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_10x10",
+      "strand": "A",
+      "title": "100 ÷ 10",
+      "en": "100 ÷ 10",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          10,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_10x11",
+      "strand": "A",
+      "title": "10 × 11",
+      "en": "10 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          10,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_10x11",
+      "strand": "A",
+      "title": "110 ÷ 10 · 110 ÷ 11",
+      "en": "110 ÷ 10 · 110 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          10,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_10x12",
+      "strand": "A",
+      "title": "10 × 12",
+      "en": "10 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          10,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_10x12",
+      "strand": "A",
+      "title": "120 ÷ 10 · 120 ÷ 12",
+      "en": "120 ÷ 10 · 120 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          10,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_11x11",
+      "strand": "A",
+      "title": "11 × 11",
+      "en": "11 × 11",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          11,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_11x11",
+      "strand": "A",
+      "title": "121 ÷ 11",
+      "en": "121 ÷ 11",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          11,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_11x12",
+      "strand": "A",
+      "title": "11 × 12",
+      "en": "11 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          11,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_11x12",
+      "strand": "A",
+      "title": "132 ÷ 11 · 132 ÷ 12",
+      "en": "132 ÷ 11 · 132 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          11,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_mul_12x12",
+      "strand": "A",
+      "title": "12 × 12",
+      "en": "12 × 12",
+      "req": [
+        "a_mulfact"
+      ],
+      "lv": 0.6,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 2.5,
+        "group": "a_mulfact",
+        "grid": [
+          12,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_div_12x12",
+      "strand": "A",
+      "title": "144 ÷ 12",
+      "en": "144 ÷ 12",
+      "req": [
+        "a_divfact"
+      ],
+      "lv": 0.8,
+      "conf": [],
+      "topic": "whole",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_divfact",
+        "grid": [
+          12,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_1",
+      "strand": "A",
+      "title": "1² dan √1",
+      "en": "1² and √1",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_16",
+      "strand": "A",
+      "title": "16² dan √256",
+      "en": "16² and √256",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          16
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_17",
+      "strand": "A",
+      "title": "17² dan √289",
+      "en": "17² and √289",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          17
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_18",
+      "strand": "A",
+      "title": "18² dan √324",
+      "en": "18² and √324",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          18
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_19",
+      "strand": "A",
+      "title": "19² dan √361",
+      "en": "19² and √361",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          19
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_20",
+      "strand": "A",
+      "title": "20² dan √400",
+      "en": "20² and √400",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          20
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_21",
+      "strand": "A",
+      "title": "21² dan √441",
+      "en": "21² and √441",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          21
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_22",
+      "strand": "A",
+      "title": "22² dan √484",
+      "en": "22² and √484",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          22
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_23",
+      "strand": "A",
+      "title": "23² dan √529",
+      "en": "23² and √529",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          23
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_24",
+      "strand": "A",
+      "title": "24² dan √576",
+      "en": "24² and √576",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          24
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_sq_25",
+      "strand": "A",
+      "title": "25² dan √625",
+      "en": "25² and √625",
+      "req": [
+        "a_sqrt"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "powers",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_sqrt",
+        "grid": [
+          1,
+          25
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_1",
+      "strand": "A",
+      "title": "1³ dan ∛1",
+      "en": "1³ and ∛1",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_2",
+      "strand": "A",
+      "title": "2³ dan ∛8",
+      "en": "2³ and ∛8",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_3",
+      "strand": "A",
+      "title": "3³ dan ∛27",
+      "en": "3³ and ∛27",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_4",
+      "strand": "A",
+      "title": "4³ dan ∛64",
+      "en": "4³ and ∛64",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_5",
+      "strand": "A",
+      "title": "5³ dan ∛125",
+      "en": "5³ and ∛125",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_6",
+      "strand": "A",
+      "title": "6³ dan ∛216",
+      "en": "6³ and ∛216",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_7",
+      "strand": "A",
+      "title": "7³ dan ∛343",
+      "en": "7³ and ∛343",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_8",
+      "strand": "A",
+      "title": "8³ dan ∛512",
+      "en": "8³ and ∛512",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_9",
+      "strand": "A",
+      "title": "9³ dan ∛729",
+      "en": "9³ and ∛729",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_10",
+      "strand": "A",
+      "title": "10³ dan ∛1000",
+      "en": "10³ and ∛1000",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_11",
+      "strand": "A",
+      "title": "11³ dan ∛1331",
+      "en": "11³ and ∛1331",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_cube_12",
+      "strand": "A",
+      "title": "12³ dan ∛1728",
+      "en": "12³ and ∛1728",
+      "req": [
+        "a_ns_cubes"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_cubes",
+        "grid": [
+          1,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_0",
+      "strand": "A",
+      "title": "2⁰",
+      "en": "2⁰",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_1",
+      "strand": "A",
+      "title": "2¹",
+      "en": "2¹",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_2",
+      "strand": "A",
+      "title": "2²",
+      "en": "2²",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_3",
+      "strand": "A",
+      "title": "2³",
+      "en": "2³",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_4",
+      "strand": "A",
+      "title": "2⁴",
+      "en": "2⁴",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_5",
+      "strand": "A",
+      "title": "2⁵",
+      "en": "2⁵",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_6",
+      "strand": "A",
+      "title": "2⁶",
+      "en": "2⁶",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_7",
+      "strand": "A",
+      "title": "2⁷",
+      "en": "2⁷",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_8",
+      "strand": "A",
+      "title": "2⁸",
+      "en": "2⁸",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_9",
+      "strand": "A",
+      "title": "2⁹",
+      "en": "2⁹",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_10",
+      "strand": "A",
+      "title": "2¹⁰",
+      "en": "2¹⁰",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_11",
+      "strand": "A",
+      "title": "2¹¹",
+      "en": "2¹¹",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_12",
+      "strand": "A",
+      "title": "2¹²",
+      "en": "2¹²",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          13
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_13",
+      "strand": "A",
+      "title": "2¹³",
+      "en": "2¹³",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          14
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_14",
+      "strand": "A",
+      "title": "2¹⁴",
+      "en": "2¹⁴",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          15
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_15",
+      "strand": "A",
+      "title": "2¹⁵",
+      "en": "2¹⁵",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          16
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow2_16",
+      "strand": "A",
+      "title": "2¹⁶",
+      "en": "2¹⁶",
+      "req": [
+        "a_ns_pow2"
+      ],
+      "lv": 1.5,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow2",
+        "grid": [
+          1,
+          17
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow3_2",
+      "strand": "A",
+      "title": "3²",
+      "en": "3²",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          32
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow3_3",
+      "strand": "A",
+      "title": "3³",
+      "en": "3³",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          33
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow3_4",
+      "strand": "A",
+      "title": "3⁴",
+      "en": "3⁴",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          34
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow3_5",
+      "strand": "A",
+      "title": "3⁵",
+      "en": "3⁵",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          35
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow3_6",
+      "strand": "A",
+      "title": "3⁶",
+      "en": "3⁶",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          36
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow4_2",
+      "strand": "A",
+      "title": "4²",
+      "en": "4²",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          42
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow4_3",
+      "strand": "A",
+      "title": "4³",
+      "en": "4³",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          43
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow4_4",
+      "strand": "A",
+      "title": "4⁴",
+      "en": "4⁴",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          44
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow4_5",
+      "strand": "A",
+      "title": "4⁵",
+      "en": "4⁵",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          45
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow5_2",
+      "strand": "A",
+      "title": "5²",
+      "en": "5²",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          52
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow5_3",
+      "strand": "A",
+      "title": "5³",
+      "en": "5³",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          53
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow5_4",
+      "strand": "A",
+      "title": "5⁴",
+      "en": "5⁴",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          54
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow5_5",
+      "strand": "A",
+      "title": "5⁵",
+      "en": "5⁵",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          55
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow6_2",
+      "strand": "A",
+      "title": "6²",
+      "en": "6²",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          62
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow6_3",
+      "strand": "A",
+      "title": "6³",
+      "en": "6³",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          63
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_pow6_4",
+      "strand": "A",
+      "title": "6⁴",
+      "en": "6⁴",
+      "req": [
+        "a_ns_pow35"
+      ],
+      "lv": 1.7,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_pow35",
+        "grid": [
+          1,
+          64
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_3_4_5",
+      "strand": "D",
+      "title": "3 · 4 · 5",
+      "en": "3 · 4 · 5",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_5_12_13",
+      "strand": "D",
+      "title": "5 · 12 · 13",
+      "en": "5 · 12 · 13",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_8_15_17",
+      "strand": "D",
+      "title": "8 · 15 · 17",
+      "en": "8 · 15 · 17",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_7_24_25",
+      "strand": "D",
+      "title": "7 · 24 · 25",
+      "en": "7 · 24 · 25",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_20_21_29",
+      "strand": "D",
+      "title": "20 · 21 · 29",
+      "en": "20 · 21 · 29",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_9_40_41",
+      "strand": "D",
+      "title": "9 · 40 · 41",
+      "en": "9 · 40 · 41",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_12_35_37",
+      "strand": "D",
+      "title": "12 · 35 · 37",
+      "en": "12 · 35 · 37",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_pyth_11_60_61",
+      "strand": "D",
+      "title": "11 · 60 · 61",
+      "en": "11 · 60 · 61",
+      "req": [
+        "d_ns_pyth_prim"
+      ],
+      "lv": 2.6,
+      "conf": [],
+      "topic": "geometry",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_ns_pyth_prim",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_0",
+      "strand": "D",
+      "title": "sin 0°",
+      "en": "sin 0°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_30",
+      "strand": "D",
+      "title": "sin 30°",
+      "en": "sin 30°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_45",
+      "strand": "D",
+      "title": "sin 45°",
+      "en": "sin 45°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_60",
+      "strand": "D",
+      "title": "sin 60°",
+      "en": "sin 60°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          4
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_90",
+      "strand": "D",
+      "title": "sin 90°",
+      "en": "sin 90°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          5
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_0",
+      "strand": "D",
+      "title": "cos 0°",
+      "en": "cos 0°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          6
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_30",
+      "strand": "D",
+      "title": "cos 30°",
+      "en": "cos 30°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          7
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_45",
+      "strand": "D",
+      "title": "cos 45°",
+      "en": "cos 45°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          8
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_60",
+      "strand": "D",
+      "title": "cos 60°",
+      "en": "cos 60°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          9
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_90",
+      "strand": "D",
+      "title": "cos 90°",
+      "en": "cos 90°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          10
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_0",
+      "strand": "D",
+      "title": "tan 0°",
+      "en": "tan 0°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          11
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_30",
+      "strand": "D",
+      "title": "tan 30°",
+      "en": "tan 30°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          12
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_45",
+      "strand": "D",
+      "title": "tan 45°",
+      "en": "tan 45°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          13
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_60",
+      "strand": "D",
+      "title": "tan 60°",
+      "en": "tan 60°",
+      "req": [
+        "d_special"
+      ],
+      "lv": 3.4,
+      "conf": [],
+      "topic": "triangles",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          1,
+          14
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_90",
+      "strand": "D",
+      "title": "tan 90°",
+      "en": "tan 90°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_120",
+      "strand": "D",
+      "title": "sin 120°",
+      "en": "sin 120°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          3,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_120",
+      "strand": "D",
+      "title": "cos 120°",
+      "en": "cos 120°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          3,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_120",
+      "strand": "D",
+      "title": "tan 120°",
+      "en": "tan 120°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          3,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_135",
+      "strand": "D",
+      "title": "sin 135°",
+      "en": "sin 135°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          4,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_135",
+      "strand": "D",
+      "title": "cos 135°",
+      "en": "cos 135°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          4,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_135",
+      "strand": "D",
+      "title": "tan 135°",
+      "en": "tan 135°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          4,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_150",
+      "strand": "D",
+      "title": "sin 150°",
+      "en": "sin 150°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          5,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_150",
+      "strand": "D",
+      "title": "cos 150°",
+      "en": "cos 150°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          5,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_150",
+      "strand": "D",
+      "title": "tan 150°",
+      "en": "tan 150°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          5,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_180",
+      "strand": "D",
+      "title": "sin 180°",
+      "en": "sin 180°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          6,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_180",
+      "strand": "D",
+      "title": "cos 180°",
+      "en": "cos 180°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          6,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_180",
+      "strand": "D",
+      "title": "tan 180°",
+      "en": "tan 180°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          6,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_210",
+      "strand": "D",
+      "title": "sin 210°",
+      "en": "sin 210°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          7,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_210",
+      "strand": "D",
+      "title": "cos 210°",
+      "en": "cos 210°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          7,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_210",
+      "strand": "D",
+      "title": "tan 210°",
+      "en": "tan 210°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          7,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_225",
+      "strand": "D",
+      "title": "sin 225°",
+      "en": "sin 225°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          8,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_225",
+      "strand": "D",
+      "title": "cos 225°",
+      "en": "cos 225°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          8,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_225",
+      "strand": "D",
+      "title": "tan 225°",
+      "en": "tan 225°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          8,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_240",
+      "strand": "D",
+      "title": "sin 240°",
+      "en": "sin 240°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          9,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_240",
+      "strand": "D",
+      "title": "cos 240°",
+      "en": "cos 240°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          9,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_240",
+      "strand": "D",
+      "title": "tan 240°",
+      "en": "tan 240°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          9,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_270",
+      "strand": "D",
+      "title": "sin 270°",
+      "en": "sin 270°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          10,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_270",
+      "strand": "D",
+      "title": "cos 270°",
+      "en": "cos 270°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          10,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_270",
+      "strand": "D",
+      "title": "tan 270°",
+      "en": "tan 270°",
+      "req": [
+        "d_special",
+        "d_axis"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          10,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_300",
+      "strand": "D",
+      "title": "sin 300°",
+      "en": "sin 300°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          11,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_300",
+      "strand": "D",
+      "title": "cos 300°",
+      "en": "cos 300°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          11,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_300",
+      "strand": "D",
+      "title": "tan 300°",
+      "en": "tan 300°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          11,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_315",
+      "strand": "D",
+      "title": "sin 315°",
+      "en": "sin 315°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          12,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_315",
+      "strand": "D",
+      "title": "cos 315°",
+      "en": "cos 315°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          12,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_315",
+      "strand": "D",
+      "title": "tan 315°",
+      "en": "tan 315°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          12,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sin_330",
+      "strand": "D",
+      "title": "sin 330°",
+      "en": "sin 330°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          13,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_cos_330",
+      "strand": "D",
+      "title": "cos 330°",
+      "en": "cos 330°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          13,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_tan_330",
+      "strand": "D",
+      "title": "tan 330°",
+      "en": "tan 330°",
+      "req": [
+        "d_special",
+        "d_ref"
+      ],
+      "lv": 4,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 5,
+        "group": "d_special",
+        "grid": [
+          13,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_2",
+      "strand": "A",
+      "title": "1/2",
+      "en": "1/2",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          21
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_4",
+      "strand": "A",
+      "title": "1/4",
+      "en": "1/4",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          41
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_3_4",
+      "strand": "A",
+      "title": "3/4",
+      "en": "3/4",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          43
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_5",
+      "strand": "A",
+      "title": "1/5",
+      "en": "1/5",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          51
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_2_5",
+      "strand": "A",
+      "title": "2/5",
+      "en": "2/5",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          52
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_3_5",
+      "strand": "A",
+      "title": "3/5",
+      "en": "3/5",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          53
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_4_5",
+      "strand": "A",
+      "title": "4/5",
+      "en": "4/5",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          54
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_8",
+      "strand": "A",
+      "title": "1/8",
+      "en": "1/8",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          81
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_3_8",
+      "strand": "A",
+      "title": "3/8",
+      "en": "3/8",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          83
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_5_8",
+      "strand": "A",
+      "title": "5/8",
+      "en": "5/8",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          85
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_7_8",
+      "strand": "A",
+      "title": "7/8",
+      "en": "7/8",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          87
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_10",
+      "strand": "A",
+      "title": "1/10",
+      "en": "1/10",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          101
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_20",
+      "strand": "A",
+      "title": "1/20",
+      "en": "1/20",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          201
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_25",
+      "strand": "A",
+      "title": "1/25",
+      "en": "1/25",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          251
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "a_frac_dec_1_50",
+      "strand": "A",
+      "title": "1/50",
+      "en": "1/50",
+      "req": [
+        "a_ns_frac_dec"
+      ],
+      "lv": 2.0,
+      "conf": [],
+      "topic": "sense",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 4,
+        "group": "a_ns_frac_dec",
+        "grid": [
+          1,
+          501
         ],
         "probe": false
       }
@@ -14379,6 +21175,282 @@
       "topic": "gauss_stokes",
       "description": "",
       "kind": "concept"
+    },
+    {
+      "id": "d_sign_sin_1",
+      "strand": "D",
+      "title": "sin · Kuadran I",
+      "en": "sin · Quadrant I",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          1,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_cos_1",
+      "strand": "D",
+      "title": "cos · Kuadran I",
+      "en": "cos · Quadrant I",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          1,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_tan_1",
+      "strand": "D",
+      "title": "tan · Kuadran I",
+      "en": "tan · Quadrant I",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          1,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_sin_2",
+      "strand": "D",
+      "title": "sin · Kuadran II",
+      "en": "sin · Quadrant II",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          2,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_cos_2",
+      "strand": "D",
+      "title": "cos · Kuadran II",
+      "en": "cos · Quadrant II",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          2,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_tan_2",
+      "strand": "D",
+      "title": "tan · Kuadran II",
+      "en": "tan · Quadrant II",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          2,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_sin_3",
+      "strand": "D",
+      "title": "sin · Kuadran III",
+      "en": "sin · Quadrant III",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          3,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_cos_3",
+      "strand": "D",
+      "title": "cos · Kuadran III",
+      "en": "cos · Quadrant III",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          3,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_tan_3",
+      "strand": "D",
+      "title": "tan · Kuadran III",
+      "en": "tan · Quadrant III",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          3,
+          3
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_sin_4",
+      "strand": "D",
+      "title": "sin · Kuadran IV",
+      "en": "sin · Quadrant IV",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          4,
+          1
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_cos_4",
+      "strand": "D",
+      "title": "cos · Kuadran IV",
+      "en": "cos · Quadrant IV",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          4,
+          2
+        ],
+        "probe": false
+      }
+    },
+    {
+      "id": "d_sign_tan_4",
+      "strand": "D",
+      "title": "tan · Kuadran IV",
+      "en": "tan · Quadrant IV",
+      "req": [
+        "d_quad_sign"
+      ],
+      "lv": 3.5,
+      "conf": [],
+      "topic": "trigfn",
+      "description": "",
+      "kind": "skill",
+      "auto": {
+        "secs": 3,
+        "group": "d_quad_sign",
+        "grid": [
+          4,
+          3
+        ],
+        "probe": false
+      }
     }
   ],
   "combos": [

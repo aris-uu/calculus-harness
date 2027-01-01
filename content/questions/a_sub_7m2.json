@@ -1,0 +1,14 @@
+{
+  "owner": "a_sub_7m2",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$7 - 2$",
+      "ans": "5",
+      "bad": {
+        "4": "a_sub",
+        "6": "a_sub"
+      }
+    }
+  ]
+}

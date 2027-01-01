@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_8",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{8}$",
+      "ans": "256",
+      "bad": {
+        "255": "a_ns_pow2",
+        "257": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 256$",
+      "ans": "8",
+      "bad": {
+        "7": "a_ns_pow2",
+        "9": "a_ns_pow2"
+      }
+    }
+  ]
+}

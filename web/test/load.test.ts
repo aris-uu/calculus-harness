@@ -33,8 +33,8 @@ async function student(slow: boolean) {
   await log.start("load" + ++n);
   log.setProfile({ target: { topics: ["goal"] } });
   const now = Date.now();
-  for (const day of [1, 0]) for (const k of basics) for (const v of [0, 1, 2])
-    log.record(attempt(k, { v, think: slow ? 12000 : 1500, t: now - day * 86400000 - 10 + v }));
+  for (const day of (slow ? [2, 1] : [1, 0])) for (const k of basics) for (const v of [0, 1, 2])
+    log.record(attempt(k, { mode: "warm", v, think: slow ? 12000 : 1500, t: now - day * 86400000 - 10 + v }));
   return g;
 }
 

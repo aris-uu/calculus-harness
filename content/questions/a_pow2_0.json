@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_0",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{0}$",
+      "ans": "1",
+      "bad": {
+        "0": "a_ns_pow2",
+        "2": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 1$",
+      "ans": "0",
+      "bad": {
+        "-1": "a_ns_pow2",
+        "1": "a_ns_pow2"
+      }
+    }
+  ]
+}

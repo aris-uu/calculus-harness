@@ -1,0 +1,1 @@
+[{"id":"d_tan_240.1","kind":"input","space":1,"v":[{"p":"$\\tan 240^\\circ$","a":["\\sqrt{3}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]},{"id":"d_tan_240.2","kind":"input","space":1,"v":[{"p":"$\\tan \\frac{4\\pi}{3}$","a":["\\sqrt{3}"],"bad":[["0","d_ref"],["1","d_ref"],["-1","d_ref"]]}]}]

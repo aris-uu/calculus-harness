@@ -28,6 +28,8 @@ body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-sur
 .body-m { font-size: 14px; line-height: 20px; letter-spacing: .018em; }
 .body-s { font-size: 12px; line-height: 16px; letter-spacing: .033em; }
 .label-l { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .007em; }
+.label-m { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .042em; }
+.label-s { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: .045em; }
 h1, h2, h3, p { margin: 0; font-weight: 400; }
 .muted { color: var(--md-sys-color-on-surface-variant); }
 /* small top app bar */

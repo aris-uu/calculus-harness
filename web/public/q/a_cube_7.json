@@ -1,0 +1,1 @@
+[{"id":"a_cube_7.1","kind":"input","space":1,"v":[{"p":"$7^3$","a":["343"],"bad":[["342","a_ns_cubes"],["344","a_ns_cubes"]]}]},{"id":"a_cube_7.2","kind":"input","space":1,"v":[{"p":"$\\sqrt[3]{343}$","a":["7"],"bad":[["6","a_ns_cubes"],["8","a_ns_cubes"]]}]}]

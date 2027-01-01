@@ -1,0 +1,23 @@
+{
+  "owner": "a_sq_16",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$16^2$",
+      "ans": "256",
+      "bad": {
+        "255": "a_sqrt",
+        "257": "a_sqrt"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$\\sqrt{256}$",
+      "ans": "16",
+      "bad": {
+        "15": "a_sqrt",
+        "17": "a_sqrt"
+      }
+    }
+  ]
+}

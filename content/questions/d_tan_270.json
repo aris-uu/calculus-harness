@@ -1,0 +1,43 @@
+{
+  "owner": "d_tan_270",
+  "questions": [
+    {
+      "kind": "mc",
+      "prompt": "$\\tan 270^\\circ$",
+      "right": "tidak terdefinisi",
+      "wrongs": [
+        [
+          "$0$",
+          "d_axis"
+        ],
+        [
+          "$1$",
+          "d_axis"
+        ],
+        [
+          "$-1$",
+          "d_axis"
+        ]
+      ]
+    },
+    {
+      "kind": "mc",
+      "prompt": "$\\tan \\frac{3\\pi}{2}$",
+      "right": "tidak terdefinisi",
+      "wrongs": [
+        [
+          "$0$",
+          "d_axis"
+        ],
+        [
+          "$1$",
+          "d_axis"
+        ],
+        [
+          "$-1$",
+          "d_axis"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "owner": "a_pow2_12",
+  "questions": [
+    {
+      "kind": "input",
+      "prompt": "$2^{12}$",
+      "ans": "4096",
+      "bad": {
+        "4095": "a_ns_pow2",
+        "4097": "a_ns_pow2"
+      }
+    },
+    {
+      "kind": "input",
+      "prompt": "$2^n = 4096$",
+      "ans": "12",
+      "bad": {
+        "11": "a_ns_pow2",
+        "13": "a_ns_pow2"
+      }
+    }
+  ]
+}
